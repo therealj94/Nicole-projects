@@ -1,14 +1,14 @@
 # Guion: ¿Llueven peces en Yoro? (especial Rutas Secretas)
 # (id, quien, linea_es, subtitulo_en, escena, tipo)  tipo: 'lip' = personaje en cuadro hablando, 'vo' = voz en off
-VOICE = {'G': '5rpOswWClIYBLr0xKelj', 'K': 'H2VB6CdqpxIvCmfeEgjO', 'V': 'JLjbyFxQ9y50fnjDTvoD', 'A': None}
-PITCH = {'V': 1.06}
+VOICE = {'N': 'anxpogu2yu4T91ajAsSp', 'G': '5rpOswWClIYBLr0xKelj', 'K': 'H2VB6CdqpxIvCmfeEgjO', 'V': 'JLjbyFxQ9y50fnjDTvoD', 'A': None}
+PITCH = {'V': 1.06, 'N': 1.19}
 P1 = [
  ('a1', 'G', 'En Honduras hay un pueblo donde, dicen… llueven peces.', "In Honduras there's a town where, they say… it rains fish.",
   'Night thunderstorm over a small Honduran colonial town in a green mountain valley (Yoro), heavy rain, lightning, warm streetlights, tiled roofs, white colonial church tower. No characters.', 'vo'),
  ('a2', 'K', '¡Qué aguacero! ¡Corran, corran!', 'What a downpour! Run, run!',
   'Night, heavy rain on a cobblestone street of a small Honduran town. Kevin and Valentina run toward a covered porch with wooden columns, holding their hands over their heads; the guara flies beside them. Kevin in front, shouting happily.', 'lip'),
- ('a3', 'V', '¡Kevin, mira! ¡Hay peces en la calle!', 'Kevin, look! There are fish in the street!',
-  'Next morning, bright sun after the storm, the same wet cobblestone street with puddles; small silver fish flopping in the puddles. Valentina points at them amazed, Kevin behind her, the guara on a porch railing.', 'lip'),
+ ('a3', 'N', '¡Kevin, mira! ¡Hay peces en la calle!', 'Kevin, look! There are fish in the street!',
+  'Next morning, bright sun after the storm, the same wet cobblestone street with puddles; small silver fish flopping in the puddles. Antonella, Valentina and Kevin stand side by side at the same distance from the camera, full bodies visible, so their heights compare clearly: little Antonella (much shorter, reaching only their shoulders) points at the fish amazed; the guara on a porch railing.', 'lip'),
  ('a4', 'K', 'Eso no puede ser… ¿de dónde salieron?', "That can't be… where did they come from?",
   'Close shot: Kevin kneeling by a puddle with tiny silver fish, scratching his head, confused, Valentina next to him.', 'lip'),
  ('a5', 'A', 'Es la lluvia de peces, mijitos. Pasa casi cada año, con los primeros aguaceros fuertes, entre mayo y julio.',
@@ -34,8 +34,8 @@ P2 = [
   'The guara with a magnifying glass leads Kevin and Valentina along the wet street of Yoro in the morning, the kids with a notebook and a small glass jar.', 'lip'),
  ('b2', 'V', 'Pista número uno: son peces de agua dulce… y el mar queda lejísimos.', 'Clue number one: they are freshwater fish… and the sea is very far away.',
   'Valentina writes in her notebook, a little map doodle of Honduras with the sea far from Yoro.', 'lip'),
- ('b3', 'K', '¡Miren! Este pececito parece que no puede ver.', "Look! This little fish doesn't seem to see.",
-  'Kevin holds a small glass jar with water and one tiny pale silver fish inside, looking at it closely, amazed.', 'lip'),
+ ('b3', 'N', '¡Miren! Este pececito parece que no puede ver.', "Look! This little fish doesn't seem to see.",
+  'Antonella holds a small glass jar with water and one tiny pale silver fish inside, looking at it closely, amazed; Kevin and Valentina lean in beside her.', 'lip'),
  ('b4', 'G', 'Pista número dos: dicen que estos peces son ciegos.', 'Clue number two: they say these fish are blind.',
   'The guara looks at the fish in the jar through its magnifying glass, the fish magnified with pale cloudy eyes.', 'lip'),
  ('b5', 'G', 'Algunos creen que una tromba los trae del mar… pero el mar está lejos, y estos peces son de río.',
@@ -55,8 +55,8 @@ P2 = [
  ('b11', 'G', 'Cada año, el pueblo lo celebra con el Festival de la Lluvia de Peces, con desfile y carnaval.',
   'Every year the town celebrates with the Rain of Fish Festival, with a parade and a carnival.',
   'Colorful festive parade in the streets of Yoro: dancers, music band, papel picado, big cardboard fish decorations, people cheering; Kevin, Valentina and the guara dancing with the crowd.', 'vo'),
- ('b12', 'V', '¡Honduras tiene misterios de verdad!', 'Honduras has real mysteries!',
-  'Valentina laughs happily during the festival with confetti, Kevin next to her.', 'lip'),
+ ('b12', 'N', '¡Honduras tiene misterios de verdad!', 'Honduras has real mysteries!',
+  'Antonella laughs happily during the festival with confetti, Valentina and Kevin next to her.', 'lip'),
  ('b13', 'G', 'Y tú, ¿qué crees: milagro o ciencia? Escríbelo en los comentarios.', 'And you, what do you think: miracle or science? Write it in the comments.',
   'The guara looks straight at the camera, friendly, festival lights behind.', 'lip'),
  ('b14', 'G', 'Yoro es la cabecera del departamento de Yoro, en el centro norte de Honduras.', 'Yoro is the capital of the department of Yoro, in north-central Honduras.',

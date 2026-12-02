@@ -34,7 +34,7 @@ im = bg('sf/b4.png'); grad(im, True, 560, 215); grad(im, False, 640, 230)
 lines(im, 170, [('¿Milagro', FX, 76, (255, 255, 255)), ('o ciencia?', FX, 76, YEL)])
 lines(im, 1560, [('PARTE 2', FM, 104, YEL), ('El misterio · Mañana', FB, 44, TEAL)]); logo(im); save(im, 'Yoro_historia_3_parte2')
 # miniatura YouTube Shorts (9:16)
-im = bg('thumb_art.png'); grad(im, True, 760, 225)
+im = bg('thumb_art3.png'); grad(im, True, 760, 225)
 d = ImageDraw.Draw(im)
 d.text((W / 2, 150), 'RUTAS SECRETAS', font=ImageFont.truetype(FX, 46), fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=INK)
 for i, t in enumerate(['¿LLUEVEN', 'PECES', 'EN YORO?']):

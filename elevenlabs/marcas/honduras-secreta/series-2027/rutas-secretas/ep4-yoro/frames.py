@@ -4,16 +4,18 @@ from concurrent.futures import ThreadPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); from spec import *
 EL = '/home/user/Nicole-projects/elevenlabs/el.py'; os.makedirs(f'{D}/sf', exist_ok=True)
 DESC = {
- 'K': 'Kevin: Honduran boy about 9, spiky black hair, royal blue long-sleeve sweater, denim shorts, colorful sneakers (exactly as in his reference)',
- 'V': 'Valentina: girl about 9, long wavy brown hair, yellow-tinted round glasses, cream long-sleeve shirt with small prints, blue denim overalls, white sneakers (exactly as in her reference)',
+ 'K': 'Kevin: Honduran boy about 9 with dark brown skin, spiky black hair, royal blue long-sleeve sweater, denim shorts, colorful sneakers (exactly as in his reference)',
+ 'V': 'Valentina: 9-year-old girl, taller and older than Antonella, long wavy brown hair, yellow-tinted round glasses, cream long-sleeve shirt with small prints, blue denim overalls, white sneakers (exactly as in her reference)',
  'G': 'the guara: 3D scarlet macaw with red feathers, blue and yellow wings, exactly two wings, beak with no teeth, wearing a beige bucket hat with the Honduras Secreta logo patch (exactly as in its reference)',
+ 'N': 'Antonella: a little 5-year-old girl, clearly much smaller and younger than Valentina and Kevin (her head reaches only about their shoulder), toddler-like round face and short chubby limbs, with very curly voluminous dark hair (colocha), black round glasses, warm brown skin, yellow t-shirt, light denim shorts, white sneakers (exactly as in her reference)',
  'A': 'the grandmother: kind Honduran abuela about 70, gray hair in a low bun, flowered dress, light blue apron, sandals (exactly as in her reference)',
 }
-REF = {'K': 'ref/kevin.jpg', 'V': 'ref/vale.jpg', 'G': 'ref/guara.jpg', 'A': 'ref/abuela.png'}
+REF = {'N': 'ref/anto.jpg', 'K': 'ref/kevin.jpg', 'V': 'ref/vale.jpg', 'G': 'ref/guara.jpg', 'A': 'ref/abuela.png'}
 def who(scene):
     s = scene.lower(); w = ''
     if 'kevin' in s: w += 'K'
     if 'valentina' in s: w += 'V'
+    if 'antonella' in s: w += 'N'
     if 'guara' in s: w += 'G'
     if 'grandmother' in s: w += 'A'
     if 'kids' in s: w += ('K' if 'K' not in w else '') + ('V' if 'V' not in w else '')
