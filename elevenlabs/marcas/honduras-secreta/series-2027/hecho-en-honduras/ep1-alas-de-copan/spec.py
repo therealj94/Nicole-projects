@@ -6,7 +6,7 @@ HOME = 'a cozy colorful Honduran home craft room with a big wooden table, colore
 P1 = [
  ('c1', 'G', '¿Y si un traje pudiera volar?', 'What if a dress could fly?',
   f'Close-up of the guara standing on the wooden table in {HOME}, holding one red feather with the tip of its wing, looking at camera with a curious playful smile.', 'lip', 'G'),
- ('c2', 'V', '¡Antonella, mira! Hay un desfile de trajes inspirados en Honduras.', 'Antonella, look! There is a show of costumes inspired by Honduras.',
+ ('c2', 'V', '¡Lucía, mira! Hay un desfile de trajes inspirados en Honduras.', 'Lucía, look! There is a show of costumes inspired by Honduras.',
   f'In {HOME}: Valentina (9) holds up a colorful poster with drawings of costumes (no readable text) and shows it excitedly to little Antonella (5), who looks at it with wide eyes.', 'lip', 'VN'),
  ('c3', 'N', '¡Yo quiero hacer uno de la guara!', 'I want to make one of the guara!',
   f'In {HOME}: little Antonella (5) jumps with her arms up, super excited, pointing at the guara standing on the table; Valentina smiles behind her.', 'lip', 'NVG'),
@@ -28,7 +28,7 @@ P1 = [
 P2 = [
  ('d1', 'G', '¡Manos a la obra!', "Let's get to work!",
   'Wide shot of the creative workshop from the workshop reference: feathers and fabric rolls everywhere, two dress forms (a tall one with a half-finished macaw wing-cape and a small one with a half-finished flame-feather skirt). The guara flies in happily over the girls.', 'lip', 'GVNT'),
- ('d2', 'V', 'Cada pluma va cortada a mano.', 'Every feather is cut by hand.',
+ ('d2', 'V', 'Nuestras plumas son de tela reciclada. ¡Ninguna guara perdió una pluma!', 'Our feathers are made of recycled fabric. No guara lost a single feather!',
   'In the workshop: close shot of only ONE girl, Valentina (9), alone in the frame, carefully cutting a red silk feather with scissors and pinning it on the big macaw wing-cape on the tall dress form.', 'lip', 'VT'),
  ('d3', 'N', '¡Mis plumas van en espiral, como fuego!', 'My feathers go in a spiral, like fire!',
   'In a bright colorful sewing workshop full of feathers and fabric rolls: little Antonella (5) stands on a small stool gluing orange and gold spiral feathers onto the small flame-feather skirt on the child-size dress form, very happy.', 'lip', 'N'),

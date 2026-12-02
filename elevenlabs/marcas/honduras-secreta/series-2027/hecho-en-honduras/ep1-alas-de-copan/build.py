@@ -62,7 +62,7 @@ for s in P:
     sid, w, line, en, scene, typ, refs = s
     cd = dur(f'clips/{sid}.mp4'); vd = dur(f'vo/{sid}.wav') if w != '-' else 0
     pre = 0.35
-    L = min(cd - 0.05, max(2.4, pre + vd + 0.55)) if w != '-' else min(cd - 0.05, 4.2)
+    L = max(2.4, pre + vd + 0.55) if w != '-' else min(cd - 0.05, 4.2)
     segs.append(dict(id=sid, start=t, len=L, vo=vd, pre=pre, en=en)); t += L
 END = 3.6; TOTAL = t + END
 # overlays
@@ -76,7 +76,7 @@ endcard().save(f'ov/end{PART}.png'); ovs.append((f'ov/end{PART}.png', t, TOTAL))
 inp = []; fc = []
 for i, g in enumerate(segs):
     inp += ['-i', f"clips/{g['id']}.mp4"]
-    fc.append(f"[{i}:v]trim=0:{g['len']:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v{i}]")
+    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{g['len']:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v{i}]")
 n = len(segs)
 last = segs[-1]['id']
 inp += ['-ss', f"{segs[-1]['len'] - 0.1:.3f}", '-i', f'clips/{last}.mp4']

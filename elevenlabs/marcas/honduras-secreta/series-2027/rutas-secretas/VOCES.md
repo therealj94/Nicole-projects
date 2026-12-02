@@ -27,3 +27,8 @@
 - Valentina: 9 años, lentes amarillos, pelo castaño ondulado, overol. Más alta y mayor que Antonella.
 - Antonella: 5 años, pelo colocho (rizos), lentes negros, camiseta amarilla. Más pequeña; su cabeza llega a los hombros de Kevin y Valentina.
 - La guara: voz José Latam (5rpOswWClIYBLr0xKelj). Debe sonar latinoamericana, nunca con acento de España (revisar el modelo de voz).
+
+## Cambio de nombres (pedido por Nicole)
+- Las niñas ya NO se llaman Valentina ni Antonella en pantalla, voz ni textos.
+- Camila = la mayor (9 años, lentes amarillos; antes "Valentina"). Lucía = la pequeña (5 años, colocha, lentes negros; antes "Antonella").
+- Las plumas de los trajes de "Hecho en Honduras" siempre son de tela reciclada; decirlo en pantalla o voz.
