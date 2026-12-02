@@ -32,3 +32,7 @@
 - Las niñas ya NO se llaman Valentina ni Antonella en pantalla, voz ni textos.
 - Camila = la mayor (9 años, lentes amarillos; antes "Valentina"). Lucía = la pequeña (5 años, colocha, lentes negros; antes "Antonella").
 - Las plumas de los trajes de "Hecho en Honduras" siempre son de tela reciclada; decirlo en pantalla o voz.
+
+## Formatos (pedido por Nicole)
+- Solo formato vertical 9:16 (Reels de Instagram y Facebook, Shorts de YouTube) y su versión _movil.
+- Ya NO se hacen versiones horizontales para YouTube.
