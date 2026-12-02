@@ -17,3 +17,8 @@
 ## Ep. 3 La Ceiba
 - Don Félix: Kai Caribe A (CNUU0G6gN0nD5TtwHbDS) — opción A.
 - Doña Carey (cameo): Grandma Titina (UOxKeHS7lixzgw35mtAR), la misma del episodio 1.
+
+## Ep. 4 Yoro (lluvia de peces)
+- Abuela de Yoro: Luisa · Narradora de Cuentos (efcRUax7uSa9kpBwtDPe) — opción A.
+- Personajes: la guara, Kevin y Valentina.
+- Omitidos por fuentes contradictorias: el año del milagro del padre Subirana y el año del primer festival.
