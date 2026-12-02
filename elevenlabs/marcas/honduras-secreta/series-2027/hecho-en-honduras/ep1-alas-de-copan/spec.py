@@ -1,0 +1,51 @@
+# Hecho en Honduras · Ep. 1 "Alas de Copán y Guara de Fuego"
+# (id, quien, linea_es, subtitulo_en, escena, tipo, refs)
+VOICE = {'G': '5rpOswWClIYBLr0xKelj', 'K': 'H2VB6CdqpxIvCmfeEgjO', 'V': 'JLjbyFxQ9y50fnjDTvoD', 'N': 'anxpogu2yu4T91ajAsSp'}
+PITCH = {'V': 1.06, 'N': 1.19}
+HOME = 'a cozy colorful Honduran home craft room with a big wooden table, colored pencils, fabric scraps and red, yellow and blue feathers, warm afternoon window light'
+P1 = [
+ ('c1', 'G', '¿Y si un traje pudiera volar?', 'What if a dress could fly?',
+  f'Close-up of the guara standing on the wooden table in {HOME}, holding one red feather with the tip of its wing, looking at camera with a curious playful smile.', 'lip', 'G'),
+ ('c2', 'V', '¡Antonella, mira! Hay un desfile de trajes inspirados en Honduras.', 'Antonella, look! There is a show of costumes inspired by Honduras.',
+  f'In {HOME}: Valentina (9) holds up a colorful poster with drawings of costumes (no readable text) and shows it excitedly to little Antonella (5), who looks at it with wide eyes.', 'lip', 'VN'),
+ ('c3', 'N', '¡Yo quiero hacer uno de la guara!', 'I want to make one of the guara!',
+  f'In {HOME}: little Antonella (5) jumps with her arms up, super excited, pointing at the guara standing on the table; Valentina smiles behind her.', 'lip', 'NVG'),
+ ('c4', 'G', '¿De mí? ¡Qué honor!', 'Of me? What an honor!',
+  f'In {HOME}: close-up of the guara on the table touching its chest with one wing, flattered and blushing, eyes sparkling.', 'lip', 'G'),
+ ('c5', 'V', 'La guara roja es el ave nacional de Honduras desde 1993.', 'The scarlet macaw has been the national bird of Honduras since 1993.',
+  f'In {HOME}: Valentina (9) reads from a big open illustrated book showing a painting of a scarlet macaw; the book cover is plain with no words at all, adjusting her yellow glasses; Antonella listens.', 'lip', 'VN'),
+ ('c6', 'K', 'Y en Copán, en la cancha del juego de pelota, hay guacamayas talladas en piedra.', 'And in Copán, on the ball court, there are macaws carved in stone.',
+  f'In {HOME}: Kevin enters holding a tablet that shows the ancient Maya ball court of Copán with big stone macaw head sculptures; the girls lean in to look.', 'lip', 'KVN'),
+ ('c7', '-', '', '',
+  'Cinematic shot of the ancient Maya Great Ball Court of Copán ruins in Honduras at golden hour: sloped stone benches topped with large carved stone scarlet-macaw-head sculptures, green grass, trees. A real scarlet macaw flies over. No people.', 'vo', ''),
+ ('c8', 'V', 'Mi traje se va a llamar Alas de Copán, con alas que se abren de verdad.', "My costume will be called Wings of Copán, with wings that really open.",
+  f'In {HOME}: Valentina (9) draws in a sketchbook; on the page a watercolor sketch of a girl with huge open macaw wings and a sunburst feather headdress (as in the costume reference). She smiles proudly.', 'lip', 'VC'),
+ ('c9', 'N', '¡Y el mío, Guara de Fuego! Con una falda como llamas.', 'And mine, Fire Guara! With a skirt like flames.',
+  f'In {HOME}: little Antonella (5) kneels on a chair and colors her sketch with crayons: a little girl in a puffy red-orange-gold flame-feather skirt (as in the costume reference). Her tongue is out in concentration.', 'lip', 'ND'),
+ ('c10', 'G', 'Dos trajes, dos guaras… ¿lo lograrán? ¡Descúbrelo en la parte dos!', 'Two costumes, two guaras… will they make it? Find out in part two!',
+  f'In {HOME}: the guara stands between the two sketchbooks on the table, looking at camera with a mysterious smile, raising one wing.', 'lip', 'G'),
+]
+P2 = [
+ ('d1', 'G', '¡Manos a la obra!', "Let's get to work!",
+  'Wide shot of the creative workshop from the workshop reference: feathers and fabric rolls everywhere, two dress forms (a tall one with a half-finished macaw wing-cape and a small one with a half-finished flame-feather skirt). The guara flies in happily over the girls.', 'lip', 'GVNT'),
+ ('d2', 'V', 'Cada pluma va cortada a mano.', 'Every feather is cut by hand.',
+  'In the workshop: close shot of only ONE girl, Valentina (9), alone in the frame, carefully cutting a red silk feather with scissors and pinning it on the big macaw wing-cape on the tall dress form.', 'lip', 'VT'),
+ ('d3', 'N', '¡Mis plumas van en espiral, como fuego!', 'My feathers go in a spiral, like fire!',
+  'In a bright colorful sewing workshop full of feathers and fabric rolls: little Antonella (5) stands on a small stool gluing orange and gold spiral feathers onto the small flame-feather skirt on the child-size dress form, very happy.', 'lip', 'N'),
+ ('d4', 'K', 'Eh… ¿alguien me ayuda?', 'Uh… can someone help me?',
+  'In a bright colorful sewing workshop full of feathers and fabric rolls: Kevin, alone in the frame with no other people, is comically tangled from shoulders to toes in red ribbon, his whole face clearly visible and uncovered, looking embarrassed and funny; feathers floating around.', 'lip', 'K'),
+ ('d5', 'V', '¡Miren! ¡Las alas se abren!', 'Look! The wings open!',
+  'In the workshop: Valentina pulls a small cord and the huge macaw wing-cape on the tall dress form opens wide like real wings (red, yellow, electric blue, gold embroidery); Antonella and the guara gasp in amazement.', 'lip', 'VNGT'),
+ ('d6', 'G', '¡Desde Honduras… Alas de Copán y Guara de Fuego!', 'From Honduras… Wings of Copán and Fire Guara!',
+  'Night runway on a Maya-inspired carved stone stage with golden spotlights and confetti, as in the runway reference: the guara stands on a stone pedestal at the side holding a microphone with its wing, announcing proudly; audience of kids cheering.', 'lip', 'GP'),
+ ('d7', '-', '', '',
+  'Night runway as in the runway reference: Valentina (9) walks toward the camera wearing the Alas de Copán costume (sunburst feather headdress with jade macaw head, red-to-yellow feather bodice with long sleeves, full ankle-length closed feather skirt with NO slit, legs not visible, two huge open macaw wings), spotlights and confetti, audience cheering.', 'vo', 'VCP'),
+ ('d8', '-', '', '',
+  'Night runway as in the runway reference: little Antonella (5) walks toward the camera wearing the Guara de Fuego costume (tiny golden macaw tiara, white painted bodice, puffy flame-feather skirt, long red tail feathers with blue tips), twirling happily, spotlights and confetti.', 'vo', 'NDP'),
+ ('d9', 'V', 'Cada detalle cuenta una historia de Honduras.', 'Every detail tells a story of Honduras.',
+  'Night runway exactly as in the runway reference: Valentina and little Antonella hand in hand at the end of the runway in their costumes, smiling; the guara on the pedestal at the side.', 'lip', 'PG'),
+ ('d10', 'N', '¡Hecho en Honduras!', 'Made in Honduras!',
+  'Night runway: close shot of little Antonella (5) in her Guara de Fuego costume raising both arms joyfully, confetti falling, Valentina laughing next to her.', 'lip', 'NVDP'),
+ ('d11', 'G', '¿Cuál traje te gustó más? Escríbelo en los comentarios.', 'Which costume did you like best? Write it in the comments.',
+  'Night runway: close-up of the guara on its pedestal with the microphone, looking straight at camera with a friendly smile, confetti and spotlights behind.', 'lip', 'GP'),
+]
