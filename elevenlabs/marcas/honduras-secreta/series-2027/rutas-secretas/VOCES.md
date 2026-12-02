@@ -22,3 +22,8 @@
 - Abuela de Yoro: Luisa · Narradora de Cuentos (efcRUax7uSa9kpBwtDPe) — opción A.
 - Personajes: la guara, Kevin y Valentina.
 - Omitidos por fuentes contradictorias: el año del milagro del padre Subirana y el año del primer festival.
+
+## Reglas de personajes (aclaradas por Nicole)
+- Valentina: 9 años, lentes amarillos, pelo castaño ondulado, overol. Más alta y mayor que Antonella.
+- Antonella: 5 años, pelo colocho (rizos), lentes negros, camiseta amarilla. Más pequeña; su cabeza llega a los hombros de Kevin y Valentina.
+- La guara: voz José Latam (5rpOswWClIYBLr0xKelj). Debe sonar latinoamericana, nunca con acento de España (revisar el modelo de voz).
