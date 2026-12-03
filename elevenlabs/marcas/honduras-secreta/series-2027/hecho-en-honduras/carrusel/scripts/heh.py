@@ -16,7 +16,7 @@ for i in range(2,7): A[f'c{i}']=f'{H}/e{i}/ref/cos_c.png'; A[f'l{i}']=f'{H}/e{i}
 P={k:put(v,k) for k,v in A.items()}
 meta=json.load(open('real/meta.json'))
 def real(n):
-    m=meta[n]; return f'real/{n}.jpg', f'Foto: {m["artist"]} · {m["lic"]} · Wikimedia Commons'
+    m=meta[n]; return f'real/{n}.jpg', m.get('credit') or f'Foto: {m["artist"]} · {m["lic"]} · Wikimedia Commons'
 css=open('car.css').read()
 S=[]
 def sec(body,cls=''): S.append(f'<section class="s {cls}">{body}<img class="logo" src="img/logo.png"></section>')
