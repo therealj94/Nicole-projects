@@ -46,8 +46,8 @@ def endcard():
     if PART == '1':
         d.text((W / 2, 720), 'CONTINUARÁ…', font=ImageFont.truetype(FM, 120), fill=YEL, anchor='mm')
         d.text((W / 2, 820), 'To be continued…', font=ImageFont.truetype(FB, 44), fill=(230, 230, 230), anchor='mm')
-        d.text((W / 2, 980), 'Parte 2: el taller y la pasarela', font=ImageFont.truetype(FX, 58), fill=(255, 255, 255), anchor='mm')
-        d.text((W / 2, 1050), 'Part 2: the workshop and the runway', font=ImageFont.truetype(FB, 40), fill=(46, 190, 186), anchor='mm')
+        d.text((W / 2, 980), 'Parte 2: el taller y el canopy', font=ImageFont.truetype(FX, 58), fill=(255, 255, 255), anchor='mm')
+        d.text((W / 2, 1050), 'Part 2: the workshop and the zipline', font=ImageFont.truetype(FB, 40), fill=(46, 190, 186), anchor='mm')
     else:
         d.text((W / 2, 700), '¿Cuál te gustó más?', font=ImageFont.truetype(FM, 100), fill=YEL, anchor='mm')
         d.text((W / 2, 800), 'Which one did you like best?', font=ImageFont.truetype(FB, 44), fill=(230, 230, 230), anchor='mm')
