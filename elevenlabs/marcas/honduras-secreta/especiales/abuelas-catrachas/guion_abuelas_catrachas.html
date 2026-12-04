@@ -1,0 +1,82 @@
+<title>Cosas de abuela catracha · Guion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: guion en columna de lectura; cada escena es un bloque con tiempo, lugar, acción y diálogo como en un guion de cine. Dos mundos de color: Honduras cálida (cartón, café, hoja de plátano) y la ciudad fría (azul nieve). */
+:root{
+  --bg:#f6f1e7; --paper:#fffcf6; --fg:#24201b; --muted:#6c6357; --line:#dfd5c3;
+  --hn:#c2581b; --cold:#6a3fa0; --leaf:#3f7a4c; --red:#c4231c;
+  --display:Fraunces,Georgia,serif; --body:Inter,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--paper:#1f1b16;--fg:#efe8dc;--muted:#a99f90;--line:#3a332a;--hn:#f0a05a;--cold:#b897ea;--leaf:#7fbf8c;--red:#ef6a5f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130f;--paper:#1f1b16;--fg:#efe8dc;--muted:#a99f90;--line:#3a332a;--hn:#f0a05a;--cold:#b897ea;--leaf:#7fbf8c;--red:#ef6a5f;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:44px 80px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,8vw,66px);font-weight:800}
+h2{font-size:28px;font-weight:800;margin-bottom:14px}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lede{font:italic 500 20px/1.5 var(--display);color:var(--muted);margin-top:14px;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{font:500 12px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+section{margin-top:52px;display:flex;flex-direction:column;gap:14px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.who{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--paper)}
+.who p{font-size:14px;color:var(--muted)}
+.scene{display:grid;grid-template-columns:96px 1fr;gap:18px;padding-block:20px;border-top:1px solid var(--line)}
+.tc{font:500 13px/1.5 var(--mono);color:var(--muted)}
+.tc b{display:block;font:800 26px var(--display);color:var(--fg)}
+.scene.hn .tc b{color:var(--hn)} .scene.cold .tc b{color:var(--cold)}
+.body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.slug{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.scene.hn .slug{color:var(--hn)} .scene.cold .slug{color:var(--cold)}
+.dlg{margin:2px 0 2px 18px;padding-left:14px;border-left:3px solid var(--line)}
+.dlg b{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
+.dlg i{font:italic 500 18px/1.45 var(--display)}
+.meta{font-size:13px;color:var(--muted)}
+.meta span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.letter{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;font:italic 500 20px/1.6 var(--display)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+td:first-child{font:500 12px var(--mono);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.end{border:2px solid var(--hn);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:560px){.scene{grid-template-columns:1fr;gap:6px}.tc b{display:inline;margin-right:8px}}
+</style>
+<div class="wrap">
+  <p class="eyebrow">Honduras Secreta · Especial de comedia · Guion v1</p>
+  <h1 style="margin-top:12px">Cosas de abuela catracha</h1>
+  <p class="lede">La guara nos cuenta las 9 cosas que hace toda abuela hondureña, con la abuela Chayo y su nieto Kevin. Mucha risa y un final con abrazo.</p>
+  <div class="chips"><span class="chip">≈ 85 s</span><span class="chip">12 escenas</span><span class="chip">100 % animación</span><span class="chip">Vertical 9:16 + horizontal 16:9</span><span class="chip">Subtítulos en inglés</span><span class="chip">Fecha: por definir en el calendario</span></div>
+  <section><p class="eyebrow">Personajes</p><h2>Reparto</h2><div class="cast">
+   <div class="who"><h3 style="color:var(--red)">La guara</h3><p>La narradora, con la voz de José latam. Cuenta la lista y también sufre la pomada y que le digan “perico”.</p></div>
+   <div class="who"><h3 style="color:var(--hn)">Abuela Chayo</h3><p>La abuela del barrio que ya salió en El Año Viejo: unos 75 años, pelo gris recogido, lentes, delantal floreado y chancletas. Regañona y amorosísima.</p></div>
+   <div class="who"><h3 style="color:var(--cold)">Kevin</h3><p>Su nieto, de 10 años, el mismo de Kevin y las estatuas. Es el que se lleva cada “abuelada”.</p></div></div>
+  <p class="meta">Nombre propuesto: Chayo, de Rosario, porque en El Año Viejo la abuela no tenía nombre.</p></section>
+  <section><p class="eyebrow">Guion</p><h2>Escena por escena</h2><div id="scenes"></div></section>
+  <section><p class="eyebrow">Sonido</p><h2>Música y voces</h2><ul>
+   <li><b>Música:</b> marimba alegre y juguetona para la lista, con un golpe cómico en cada rótulo. En el abrazo final pasa a una marimba lenta. Instrumental.</li>
+   <li><b>Voces:</b> la guara con José latam, y la abuela con la misma voz de El Año Viejo (Grandma Titina). Para Kevin hay que escoger: la voz de Kevin y las estatuas o la de El Año Viejo.</li>
+   <li><b>Efectos:</b> el plato que cae, la avalancha de bolsas, el “uuuh” de la lata, el coro de la moneda, el “¡hmpf!” de la guara y el rechinido de la mecedora.</li></ul></section>
+  <section><p class="eyebrow">Producción</p><h2>Cómo lo hacemos</h2><ul>
+   <li>Primero la ficha de la abuela Chayo y de su casa (cocina, sala, porche), para que sean iguales en todas las tomas.</li>
+   <li>Unas 15 tomas en vertical, con la sincronía por línea que usamos en La Encomienda y El Año Viejo.</li>
+   <li>La guara con dos alas, sin manos, sin dientes y con su sombrero beige con el parche del logo.</li>
+   <li>La pomada y la lata de galletas van sin marca ni logo.</li>
+   <li>Subtítulos en inglés para la diáspora, versión horizontal para YouTube y copias livianas para el celular.</li></ul></section>
+  <div class="end" style="margin-top:52px"><h3>Para aprobar</h3><ul>
+   <li>Las 9 “abueladas” y los diálogos. Si querés cambiar o agregar alguna, decime.</li>
+   <li>El nombre de la abuela: Chayo.</li>
+   <li>Qué voz usamos para Kevin.</li>
+   <li>Con tu visto bueno empiezo por la ficha de la abuela y su casa.</li></ul></div>
+</div>
+<script>
+const S=[{"t": "0–5 s", "w": "hn", "s": "Porche de la casa de la abuela · tarde", "a": "Casa de barrio con macetas en latas, una mecedora y ropa en el tendedero. La guara aterriza en la baranda y le habla a la cámara.", "d": [["La guara", "Si tenés abuela catracha… esto ya lo viviste."]], "m": "Título: COSAS DE ABUELA CATRACHA, escrito con marcador. Música alegre de marimba."}, {"t": "5–12 s", "w": "hn", "s": "N.º 1 · ¿Ya comiste?", "a": "Kevin entra por la puerta. La abuela Chayo, sin saludar, ya tiene el plato en la mano. Corte: el plato tiene una montaña de frijoles, huevo, plátano y tortillas.", "d": [["Abuela Chayo", "¿Ya comiste, cipote?"], ["Kevin", "Sí, abuela, ya comí."], ["Abuela Chayo", "Ah, pues comé otro poquito."]], "m": "Rótulo: 1 · ¿YA COMISTE? Efecto: el plato aterriza en la mesa con un “¡pum!”."}, {"t": "12–20 s", "w": "hn", "s": "N.º 2 · El vaporú lo cura todo", "a": "La abuela con un frasco de pomada sin marca. Kevin se queja de todo; ella responde lo mismo. Al final la guara levanta un ala y termina brillando de pomada.", "d": [["Kevin", "Abuela, me duele la panza."], ["Abuela Chayo", "Vaporú."], ["Kevin", "Me duele la cabeza."], ["Abuela Chayo", "Vaporú."], ["La guara", "Me duele el ala…"], ["Abuela Chayo", "¡Vaporú!"]], "m": "Rótulo: 2 · EL VAPORÚ LO CURA TODO. El frasco va sin logo."}, {"t": "20–27 s", "w": "hn", "s": "N.º 3 · La lata de galletas", "a": "Kevin encuentra la lata azul de galletas en el ropero, con ojos brillantes. La abre: hilos, agujas y botones.", "d": [["Kevin", "¡Otra vez!"], ["La guara", "Nunca son galletas. Nunca."]], "m": "Rótulo: 3 · LA LATA DE GALLETAS. Efecto: un “uuuh” de decepción. La lata va sin marca."}, {"t": "27–34 s", "w": "hn", "s": "N.º 4 · La bolsa de las bolsas", "a": "La abuela abre la gaveta de la cocina y cae una avalancha de bolsas plásticas, todas metidas dentro de una bolsa más grande.", "d": [["Abuela Chayo", "No las botés, que un día sirven."], ["La guara", "La abuela reciclaba antes de que fuera moda."]], "m": "Rótulo: 4 · LA BOLSA DE LAS BOLSAS."}, {"t": "34–41 s", "w": "hn", "s": "N.º 5 · Ponete suéter, que cae el sereno", "a": "Atardecer caluroso. Kevin va a salir al patio en camiseta; la abuela lo detiene con un suéter de lana. Corte: Kevin sudando con el suéter puesto, junto a un termómetro que marca 32 °C.", "d": [["Abuela Chayo", "¡Ponete suéter, que está cayendo el sereno!"], ["Kevin", "Abuela… estamos a treinta y dos grados."]], "m": "Rótulo: 5 · ¡QUE CAE EL SERENO!"}, {"t": "41–48 s", "w": "hn", "s": "N.º 6 · No te bañés después de planchar", "a": "La abuela termina de planchar una camisa. Kevin pasa con la toalla al hombro rumbo al baño y ella lo detiene asustada.", "d": [["Abuela Chayo", "¡No te vayás a bañar, que acabo de planchar… te vas a pasmar!"], ["Kevin", "¡Pero si la que planchó fuiste vos, abuela!"]], "m": "Rótulo: 6 · ¡TE VAS A PASMAR! La guara se encoge de hombros con las alas."}, {"t": "48–55 s", "w": "hn", "s": "N.º 7 · Te llama con todos los nombres", "a": "La abuela desde la cocina llama a Kevin, que está en la sala. Se equivoca de nombre una y otra vez antes de rendirse.", "d": [["Abuela Chayo", "¡Carlos! ¡José! ¡Mario! ¡Vos, el de la camisa azul, vení!"], ["Kevin", "Abuela, soy Kevin."], ["Abuela Chayo", "Eso dije."], ["La guara", "A mí me ha dicho “perico”."]], "m": "Rótulo: 7 · TODOS LOS NOMBRES MENOS EL TUYO. Efecto: la guara ofendida, con un “¡hmpf!”."}, {"t": "55–61 s", "w": "hn", "s": "N.º 8 · El pisto en el pañuelo", "a": "La abuela saca un pañuelo amarrado y deshace un nudo, otro y otro… hasta que aparece una moneda. Se la da a Kevin con mucho orgullo.", "d": [["Abuela Chayo", "Tomá, pa’ tu fresco."], ["Kevin", "Gracias, abuela."]], "m": "Rótulo: 8 · EL PISTO EN EL PAÑUELO. Efecto: un coro celestial cuando aparece la moneda."}, {"t": "61–67 s", "w": "hn", "s": "N.º 9 · La bendición… y las tortillas", "a": "En la puerta, Kevin se despide. La abuela le da la bendición y le pone en las manos una bolsa con tortillas, de la bolsa de las bolsas.", "d": [["Kevin", "La bendición, abuela."], ["Abuela Chayo", "Dios te bendiga, mi amor… y llevate estas tortillas."]], "m": "Rótulo: 9 · LA BENDICIÓN (Y LAS TORTILLAS)."}, {"t": "67–77 s", "w": "cold", "s": "Porche · anochecer", "a": "La música baja y se vuelve suave. La abuela en su mecedora; Kevin regresa corriendo y la abraza. La guara se acurruca en el hombro de ella.", "d": [["La guara", "Nos regañan, nos ponen suéter y nos dan comida de más… pero no hay amor como el de una abuela catracha."]], "m": "Música: marimba lenta y emotiva."}, {"t": "77–85 s", "w": "hn", "s": "Cierre", "a": "La guara a cámara. Desde adentro se escucha a la abuela; la guara contesta rápido.", "d": [["La guara", "¿Cuál de estas hace la tuya? Contanos en los comentarios… y si tu abuela está lejos, mandale este video."], ["Abuela Chayo", "¿Y vos ya comiste?"], ["La guara", "¡Sí, abuela!"]], "m": "Tarjeta final: logo, @honduras.secreta en Instagram, TikTok y X, y Honduras Secreta en Facebook."}]
+document.getElementById('scenes').innerHTML=S.map((x,i)=>`<article class="scene ${x.w}"><div class="tc"><b>${i+1}</b>${x.t}</div><div class="body"><p class="slug">${x.s}</p><p>${x.a}</p>${x.d.map(d=>`<div class="dlg"><b>${d[0]}</b><i>“${d[1]}”</i></div>`).join('')}<p class="meta"><span>Sonido y pantalla</span>${x.m}</p></div></article>`).join('');
+</script>
