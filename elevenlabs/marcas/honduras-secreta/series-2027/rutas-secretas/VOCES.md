@@ -39,4 +39,4 @@
 
 ## Ep. 1 Roatán · Parte 3
 - Keila (amiga del futuro, isleña adulta): LUCIA - SUAVE, CÁLIDA, PLACENTERA (pPM4mM2SeUKR5pdrzgwS) — opción D, modelo Eleven v4.
-- Samuel: pendiente de elegir.
+- Samuel (12 años, isleño): Ricky Morales (NcsYuFDomtPipTwqZ4Dc) — opción A, Eleven v4, con el tono subido 10 % (rubberband pitch=1.10). Nicole pidió voz juvenil, no añiñada.

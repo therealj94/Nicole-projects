@@ -40,7 +40,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 ## 4. Personajes de Roatán Parte 3
 - **Samuel:** ficha aprobada en `rutas-secretas/ref/samuel/Samuel_ficha.png` y `Samuel_cara.png`.
   - 12 años, pelo castaño ondulado más liso, nariz refinada de rasgos ingleses.
-  - Voz: pendiente de elegir.
+  - Voz: Ricky Morales (`NcsYuFDomtPipTwqZ4Dc`), Eleven v4, tono subido 10 % (rubberband pitch=1.10). Juvenil, no añiñada.
 - **Keila:** ficha aprobada en `rutas-secretas/ref/keila/Keila_ficha.png`.
   - Adulta, pelo rubio platinado ondulado, blusa verde lima con cuello en V, pantalón de lino blanco, sandalias, aretes y collar de colores, libro de cuero sin título.
   - Voz: LUCIA - SUAVE, CÁLIDA, PLACENTERA (`pPM4mM2SeUKR5pdrzgwS`), Eleven v4.
