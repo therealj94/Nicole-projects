@@ -43,7 +43,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
   - Voz: pendiente de elegir.
 - **Keila:** ficha aprobada en `rutas-secretas/ref/keila/Keila_ficha.png`.
   - Adulta, pelo rubio platinado ondulado, blusa verde lima con cuello en V, pantalón de lino blanco, sandalias, aretes y collar de colores, libro de cuero sin título.
-  - Voz: pendiente de elegir.
+  - Voz: LUCIA - SUAVE, CÁLIDA, PLACENTERA (`pPM4mM2SeUKR5pdrzgwS`), Eleven v4.
 - **La goleta:** ficha en `rutas-secretas/ref/samuel/Barco_goleta_ficha.png`.
 
 ## 5. Otras reglas

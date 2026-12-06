@@ -36,3 +36,7 @@
 ## Formatos (pedido por Nicole)
 - Solo formato vertical 9:16 (Reels de Instagram y Facebook, Shorts de YouTube) y su versión _movil.
 - Ya NO se hacen versiones horizontales para YouTube.
+
+## Ep. 1 Roatán · Parte 3
+- Keila (amiga del futuro, isleña adulta): LUCIA - SUAVE, CÁLIDA, PLACENTERA (pPM4mM2SeUKR5pdrzgwS) — opción D, modelo Eleven v4.
+- Samuel: pendiente de elegir.
