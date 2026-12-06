@@ -7,6 +7,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - **Cuadros: siempre Seedream 5.5 (`bytedance-seedream-5.5`) en el canvas de ElevenLabs Flows, 9:16, 2K.**
 - **Animación: Kling 4.0 en el canvas.**
 - No usar Gemini, GPT Image ni otros modelos para cuadros de la serie, ni siquiera en moodboards o visual boards. Con otros modelos el estilo cambia: sale más plano, tipo ilustración 2D o libro de cuentos.
+- Otro modelo (GPT Image, Gemini, etc.) solo se usa para retoques puntuales que no cambian el estilo, por ejemplo pegar el logo o corregir una zona pequeña, y únicamente con el visto bueno de Nicole.
 - La referencia de estilo va siempre conectada como imagen 1: un cuadro aprobado del mismo episodio. En Rutas Secretas · Roatán es el fotograma de Kevin y la guara en el muelle (Parte 1, 0:05).
 - Antes de entregar, revisar cada cuadro junto a la referencia de estilo. Si uno se ve plano, de otra técnica o con franjas o paneles, se repite.
 
