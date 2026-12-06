@@ -1,0 +1,52 @@
+# Honduras Secreta 2027 · Reglas fijas de personajes, estilo y voces
+
+Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si algo no coincide, no se entrega.
+
+## 1. Estilo de animación (uno solo)
+- Animación 3D estilizada de película familiar: el mismo estilo de los cuadros de la Parte 1 de Roatán y de Garífunas Parte 2.
+- **Cuadros: siempre Seedream 5.5 (`bytedance-seedream-5.5`) en el canvas de ElevenLabs Flows, 9:16, 2K.**
+- **Animación: Kling 4.0 en el canvas.**
+- No usar Gemini, GPT Image ni otros modelos para cuadros de la serie, ni siquiera en moodboards o visual boards. Con otros modelos el estilo cambia: sale más plano, tipo ilustración 2D o libro de cuentos.
+- La referencia de estilo va siempre conectada como imagen 1: un cuadro aprobado del mismo episodio. En Rutas Secretas · Roatán es el fotograma de Kevin y la guara en el muelle (Parte 1, 0:05).
+- Antes de entregar, revisar cada cuadro junto a la referencia de estilo. Si uno se ve plano, de otra técnica o con franjas o paneles, se repite.
+
+## 2. La guara (José)
+- Referencias obligatorias en cada cuadro donde aparece:
+  - `marcas/honduras-secreta/jose_guitarra_estilo_oficial.png` (estilo oficial).
+  - Un cuadro aprobado del episodio.
+- Guacamaya roja con cara blanca y líneas de plumas rojas, ojos grandes y redondos.
+- Exactamente **dos alas** con plumas amarillas y azules: **sin manos, sin dedos y sin dientes**. Exactamente dos patas.
+- Tamaño real y constante: pequeña al lado de Kevin, como en la Parte 1.
+- **Sombrero:** pescador (bucket hat) beige con el parche rectangular crema al frente.
+- **Logo del parche:** es SOLO el logo oficial, `marcas/honduras-secreta/logo_honduras_secreta_oficial.png`:
+  - «HONDURAS» en letras de colores con líneas.
+  - «Secreta» en cursiva verde.
+  - «más de lo que imaginas!».
+  - La guacamaya volando a la derecha.
+- **Paso obligatorio:** la IA casi nunca dibuja bien el logo. En cada cuadro final se pega el logo oficial sobre el parche, ajustado a la perspectiva y a la luz del cuadro, y se revisa con zoom. En video se usa `hat_logo.py`.
+- **Voz:** solo «José latam» (`5rpOswWClIYBLr0xKelj`).
+  - Acento latinoamericano y hondureño, nunca de España.
+  - Sin etiquetas de tono en femenino; frases no demasiado cortas; natural, sin estirar el audio ni usar cambiador de voz.
+  - Antes de usar cada frase, comparar el timbre con frases ya aprobadas (correlación espectral ≥ 0,97). Si no llega, se regenera.
+  - La sincronía se ajusta moviendo el VIDEO a la voz, nunca el audio.
+- Pico siempre sin dientes cuando habla.
+
+## 3. Kevin
+- Niño hondureño de 10 años, pelo negro en picos, piel morena.
+- En Rutas Secretas · Roatán: camisa de licra azul de manga corta y short de baño azul estampado. Se usa el cuadro de la Parte 1 como referencia.
+- Voz: `H2VB6CdqpxIvCmfeEgjO` (opción 2).
+
+## 4. Personajes de Roatán Parte 3
+- **Samuel:** ficha aprobada en `rutas-secretas/ref/samuel/Samuel_ficha.png` y `Samuel_cara.png`.
+  - 12 años, pelo castaño ondulado más liso, nariz refinada de rasgos ingleses.
+  - Voz: pendiente de elegir.
+- **Keila:** ficha aprobada en `rutas-secretas/ref/keila/Keila_ficha.png`.
+  - Adulta, pelo rubio platinado ondulado, blusa verde lima con cuello en V, pantalón de lino blanco, sandalias, aretes y collar de colores, libro de cuero sin título.
+  - Voz: pendiente de elegir.
+- **La goleta:** ficha en `rutas-secretas/ref/samuel/Barco_goleta_ficha.png`.
+
+## 5. Otras reglas
+- No tapar caras con texto. Dejar libre de caras el 15 % superior del cuadro, que es donde van los subtítulos.
+- Sin logos de marcas en productos.
+- Cada personaje lleva su ficha aprobada conectada como referencia. No cambiar el diseño ni la voz de un personaje sin preguntar.
+- Voces de cada serie: `rutas-secretas/VOCES.md` y `kevin-y-las-estatuas/VOCES.md`.
