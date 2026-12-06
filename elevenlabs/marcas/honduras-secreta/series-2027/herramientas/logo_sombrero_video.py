@@ -24,23 +24,49 @@ def qmask(Q, grow):
     c = Q.mean(0); Qg = (c + (Q - c) * grow).astype(np.int32)
     m = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(m, Qg, 255); return m
 # seguimiento del propio parche: puntos dentro del parche (ampliado un poco), homografía cuadro a cuadro
-Qs = [None] * n; Qs[0] = Q0.copy(); Q = Q0.copy()
-pts = cv2.goodFeaturesToTrack(G[0], 80, 0.005, 2, mask=qmask(Q, 1.25))
-for i in range(n - 1):
-    if pts is None or len(pts) < 8:
-        pts = cv2.goodFeaturesToTrack(G[i], 80, 0.003, 2, mask=qmask(Q, 1.25))
-    p1, st, _ = cv2.calcOpticalFlowPyrLK(G[i], G[i + 1], pts, None, winSize=(15, 15), maxLevel=3)
-    b, _, _ = cv2.calcOpticalFlowPyrLK(G[i + 1], G[i], p1, None, winSize=(15, 15), maxLevel=3)
-    good = (st[:, 0] == 1) & (np.linalg.norm((b - pts).reshape(-1, 2), axis=1) < 0.8)
-    if good.sum() >= 8:
-        Hm, inl = cv2.findHomography(pts[good], p1[good], cv2.RANSAC, 1.5)
-        if Hm is not None:
-            Q = cv2.perspectiveTransform(Q[None], Hm)[0]
-            pts = p1[good][inl[:, 0] > 0].reshape(-1, 1, 2)
-    elif good.sum() >= 3:
-        d = np.median((p1[good] - pts[good]).reshape(-1, 2), 0); Q = Q + d; pts = p1[good].reshape(-1, 1, 2)
-    Qs[i + 1] = Q.astype(np.float32).copy()
-    pts = cv2.goodFeaturesToTrack(G[i + 1], 80, 0.003, 2, mask=qmask(Q, 1.25)) if (i + 1) % 6 == 0 else pts
+def track(i0, Qi, i1):
+    """Sigue el parche desde el cuadro i0 (esquinas Qi) hasta i1 (hacia adelante o atrás); devuelve {cuadro: Q}."""
+    out = {i0: Qi.copy()}; Q = Qi.copy(); d = 1 if i1 >= i0 else -1
+    pts = cv2.goodFeaturesToTrack(G[i0], 80, 0.005, 2, mask=qmask(Q, 1.25)); c = 0
+    for i in range(i0, i1, d):
+        j = i + d; c += 1
+        if pts is None or len(pts) < 8:
+            pts = cv2.goodFeaturesToTrack(G[i], 80, 0.003, 2, mask=qmask(Q, 1.25))
+        if pts is not None:
+            p1, st, _ = cv2.calcOpticalFlowPyrLK(G[i], G[j], pts, None, winSize=(15, 15), maxLevel=3)
+            b, _, _ = cv2.calcOpticalFlowPyrLK(G[j], G[i], p1, None, winSize=(15, 15), maxLevel=3)
+            good = (st[:, 0] == 1) & (np.linalg.norm((b - pts).reshape(-1, 2), axis=1) < 0.8)
+            if good.sum() >= 8:
+                Hm, inl = cv2.findHomography(pts[good], p1[good], cv2.RANSAC, 1.5)
+                if Hm is not None:
+                    Q = cv2.perspectiveTransform(Q[None], Hm)[0]
+                    pts = p1[good][inl[:, 0] > 0].reshape(-1, 1, 2)
+            elif good.sum() >= 3:
+                dd = np.median((p1[good] - pts[good]).reshape(-1, 2), 0); Q = Q + dd; pts = p1[good].reshape(-1, 1, 2)
+        out[j] = Q.astype(np.float32).copy()
+        if c % 6 == 0: pts = cv2.goodFeaturesToTrack(G[j], 80, 0.003, 2, mask=qmask(Q, 1.25))
+    return out
+# Claves opcionales (variable de entorno KEYS = archivo JSON {"cuadro": [[x,y]x4]} en píxeles del VIDEO):
+# entre dos claves se mezcla el seguimiento hacia adelante desde la primera y hacia atrás desde la segunda.
+K = {0: Q0}
+if os.environ.get('KEYS'):
+    import json
+    K.update({int(k): np.float32(v) for k, v in json.load(open(os.environ['KEYS'])).items()})
+# SKIP (variable de entorno, p. ej. "8-15,60-62"): cuadros con mucho barrido donde no se pega nada;
+# si un tramo entre claves tiene cuadros omitidos, antes se usa solo el seguimiento hacia adelante y después solo hacia atrás.
+SK = set()
+for r in filter(None, os.environ.get('SKIP', '').split(',')):
+    a_, b_ = [int(x) for x in r.split('-')]; SK.update(range(a_, b_ + 1))
+ks = sorted(K); Qs = [None] * n
+for a, b in zip(ks, ks[1:]):
+    fw, bw = track(a, K[a], b), track(b, K[b], a)
+    gap = [i for i in range(a, b + 1) if i in SK]
+    for i in range(a, b + 1):
+        if gap: w = 0.0 if i < gap[0] else 1.0
+        else: w = (i - a) / (b - a); w = w * w * (3 - 2 * w)
+        Qs[i] = (fw[i] * (1 - w) + bw[i] * w).astype(np.float32)
+last = track(ks[-1], K[ks[-1]], n - 1)
+for i in range(ks[-1], n): Qs[i] = last[i]
 Qa = np.array(Qs).reshape(n, 8); k = 5
 Qa = np.array([np.convolve(np.pad(Qa[:, c], k // 2, mode='edge'), np.ones(k) / k, mode='valid') for c in range(8)]).T.reshape(n, 4, 2).astype(np.float32)
 lg = cv2.imread(LOGO, cv2.IMREAD_UNCHANGED).astype(np.float32)
@@ -73,7 +99,7 @@ def paste(im, Q):
 tmp = out + '.noaudio.mp4'
 wr = cv2.VideoWriter(tmp, cv2.VideoWriter_fourcc(*'mp4v'), fps, (W, H))
 for i, f in enumerate(F):
-    if A0 <= i <= B0:
+    if A0 <= i <= B0 and i not in SK:
         f = paste(f, Qa[i])
     wr.write(f)
 wr.release()
