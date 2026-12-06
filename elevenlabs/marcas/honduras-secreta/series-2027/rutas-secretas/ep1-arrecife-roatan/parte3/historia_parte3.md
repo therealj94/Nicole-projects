@@ -5,15 +5,16 @@
 | | Documento 1 | Documento 2 |
 |---|---|---|
 | Qué es | Crónica "The New British Colony of Bay Islands", *Illustrated London News*, 29 de enero de 1853, págs. 71–72, con dos grabados | Proclama del presidente Santos Guardiola "a los habitantes de las Islas de la Bahía", Comayagua, 24 de abril de 1861 |
-| Qué cuenta | La ceremonia de 1852 en Coxen Hole en que Gran Bretaña **proclamó las islas como colonia británica** | El **regreso de las islas a Honduras** tras el tratado Wyke–Cruz (1859) |
+| Qué cuenta | La ceremonia de 1852 en Coxen Hole en que Gran Bretaña **proclamó las islas como colonia británica** | El **regreso de las islas a Honduras** tras el tratado Wyke–Cruz (22 de abril de 1861) |
 | Papel en la historia | El principio | El final |
 
 **Corrección importante:** en 1852 no se cedieron las islas a Honduras. Ese año ocurrió lo contrario: Gran Bretaña las declaró colonia suya.
 
 - **1852:** Gran Bretaña proclama la colonia en Coxen Hole.
-- **28 de noviembre de 1859:** Gran Bretaña y Honduras firman el tratado Wyke–Cruz, que devuelve las islas a Honduras.
+- **22 de abril de 1861:** tratado Wyke–Cruz. Gran Bretaña devuelve las islas a Honduras: el gobernador inglés Alexander W. Moir entrega «las islas» al comisionado hondureño R. Padilla Durán.
 - **24 de abril de 1861:** Guardiola anuncia el regreso a los isleños con su proclama.
-- **1 de junio de 1861:** fecha más citada en que Honduras tomó posesión de las islas.
+
+> **Decisión del equipo (fechas del tratado):** en la serie se usa el **22 de abril de 1861** como fecha del tratado Wyke–Cruz. Otras fuentes dan el 28 de noviembre de 1859 como fecha de firma (McLaughlin, *Oral History Forum*; Parlamento británico) y hablan de un canje de ratificaciones en Comayagua el 18 de abril de 1860 (blog que cita los *British and Foreign State Papers*). El 22 de abril de 1861 está respaldado como la fecha del cumplimiento y la entrega de las islas.
 
 La ceremonia que describe el periódico y la carta de Guardiola son los dos extremos de la misma historia.
 
@@ -58,9 +59,9 @@ La ceremonia que describe el periódico y la carta de Guardiola son los dos extr
    - Samuel: "Ese día dijeron que las islas eran una colonia inglesa."
    - Kevin: "¿Y Honduras qué dijo?"
    - Keila: "Que eran suyas. Y no lo olvidó."
-7. **1859.** Dos manos firman un tratado. Cartel: *Tratado Wyke–Cruz · 1859*.
-8. **Comayagua, abril de 1861.** Guardiola firma la proclama. Voz en off: "Las islas que habitáis han sido restituidas a Honduras, su legítimo dueño…" y promete respetar los derechos de los isleños.
-9. **Coxen Hole, 1861.** Baja la bandera británica y la gente mira el horizonte.
+7. **22 de abril de 1861.** Dos manos firman el tratado. Cartel: *Tratado Wyke–Cruz · 22 de abril de 1861*.
+8. **Coxen Hole, 1861.** Baja la bandera británica y la gente mira el horizonte.
+9. **Comayagua, 24 de abril de 1861.** Guardiola firma la proclama. Voz en off: "Las islas que habitáis han sido restituidas a Honduras, su legítimo dueño…" y promete respetar los derechos de los isleños.
    - Keila: "Mis tatarabuelos estaban aquí. Desde entonces somos isleños… y somos hondureños."
 10. **Regreso al muelle.**
     - Samuel: "¿Y sabés por qué a algunos isleños nos dicen caracoles?"
@@ -71,7 +72,7 @@ La ceremonia que describe el periódico y la carta de Guardiola son los dos extr
 ## 3. Pendiente de verificar antes de producir
 - **Bandera de Honduras en 1861:** la bandera actual, con las cinco estrellas, es de 1866. En 1861 no se debe mostrar con estrellas. Propuesta: no izar ninguna bandera hondureña en pantalla y solo arriar la británica, hasta confirmar cuál se usó.
 - **Quién arrió la bandera en 1861:** algunas fuentes turísticas mencionan al teniente gobernador Thomas Price, pero ninguna fuente sólida lo confirma. Por eso no se nombra.
-- **Fechas de la entrega:** la mayoría de fuentes dicen 1 de junio de 1861, otras dan pasos intermedios (1860). En pantalla se puede usar solo "1861".
+- **Fechas de la entrega:** resuelto. Se usa el 22 de abril de 1861 (ver la decisión del equipo arriba).
 - **Vestimenta:**
   - Los Royal Marines de esa época solían llevar casaca roja, pero el artículo no lo dice. Hay que confirmarlo con una fuente de uniformes antes de dibujarlos.
   - Para los isleños, propongo ropa sencilla de algodón y sombreros de paja, como en el grabado.
@@ -87,5 +88,7 @@ La ceremonia que describe el periódico y la carta de Guardiola son los dos extr
 - National Archives (UK), Bay Islands correspondence: https://discovery.nationalarchives.gov.uk/details/r/C4225
 - Proclama de Guardiola, 24/04/1861: http://hondurasensusmanos.com/011-departamento-de-islas-de-la-bahia/
 - La Prensa, Islas de la Bahía colonia británica: https://www.laprensa.hn/honduras/islas_de_la_bahia_roatan_guanaja_colonia_britanica_honduras_historia_piratas_caribe-OALP1418897
-- Entrega de 1861: https://www.britishempire.co.uk/maproom/bayislands.htm
+- Entrega del 22/04/1861 (Moir → Padilla Durán): https://islasdelabahiaedgardo.es.tl/Tratado-Lennox-Wyke_Cruz.htm
+- McLaughlin, "A Sad and Bitter Day", Oral History Forum: https://caymannature.wordpress.com/wp-content/uploads/2018/07/bay-islands-honduras_145-599-1-pb.pdf
+- Canje de ratificaciones (cita BFSP): https://inomnemterram.wordpress.com/tag/tratado-de-28-de-noviembre-de-1859-cruz-wyke/
 - "Caracoles": https://diarioroatan.com/descubre-por-que-a-muchos-islenos-les-llaman-caracoles/ · https://caribella.diarioroatan.com/caracoles-sobrenombre-que-se-convirtio-en-identidad-islena/ · https://en.wikipedia.org/wiki/Roat%C3%A1n
