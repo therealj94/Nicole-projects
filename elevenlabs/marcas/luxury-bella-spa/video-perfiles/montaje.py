@@ -35,7 +35,7 @@ F_PH = font('Montserrat%5Bwght%5D.ttf', 44, 700)
 # --- secciones: (clips, inicio, fin) en tiempo de video
 n = lambda k: (cortes[k][0] + OFF, cortes[k][1] + OFF)
 secs = [('gancho', ['V00']), ('obrero', ['V01', 'V02', 'V03']), ('enfermera', ['V04', 'V05', 'V06']),
-        ('maestra', ['V07', 'V08', 'V09']), ('cierre', ['V10'])]
+        ('maestra', ['V07', 'V08', 'V09']), ('mama', ['V11', 'V12', 'V13']), ('cierre', ['V10'])]
 bounds = [0.0]
 for i in range(1, len(secs)):
     prev_end = n(secs[i - 1][0])[1]; nxt = n(secs[i][0])[0]
