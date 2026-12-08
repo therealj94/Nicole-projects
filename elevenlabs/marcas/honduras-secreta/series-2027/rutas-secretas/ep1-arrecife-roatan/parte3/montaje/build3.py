@@ -88,9 +88,9 @@ def retime(clip, L, segs, out):
     return M
 MAXR = 1.45
 RT = {
- '02': ('logo02.mp4', 10.04, [(0.08, 4.7, '02_samuel_en'), (5.14, 9.58, '02_keila')]),
- '06': ('raw06.mp4', 10.04, [(0.68, 4.9, '06_samuel_en'), (5.16, 6.94, '06_keila')]),
- '10': ('logo10.mp4', 12.04, [(0.16, 4.4, '10_keila'), (4.6, 7.54, '10_samuel_en'), (8.42, 11.14, '10_keila_b')]),
+ '02': ('logo02_libro.mp4', 10.04, [(0.08, 4.7, '02_samuel_en'), (5.14, 9.58, '02_keila')]),
+ '06': ('raw06_libro.mp4', 10.04, [(0.68, 4.9, '06_samuel_en'), (5.16, 6.94, '06_keila')]),
+ '10': ('logo10_libro.mp4', 12.04, [(0.16, 4.4, '10_keila'), (4.6, 7.54, '10_samuel_en'), (8.42, 11.14, '10_keila_b')]),
 }
 MAPS = {}
 for sc, (clip, L, segs) in RT.items():
@@ -102,13 +102,13 @@ S = [
  ('rt02.mp4', MAPS['02'](10.04), [('02_samuel_en', at('02', .08, '02_samuel_en'), [("¡Hola! Me llamo Samuel y traje a mi sobrina bisnieta del futuro para que traduzca.", 0, None)]),
                         ('02_keila', at('02', 5.14, '02_keila'), [("Hi, I'm Keila.", 0, 1.3), ("I come from the future to tell you my great-grandparents' story.", 1.3, None)])], None),
  ('libro_insert.mp4', 3.0, [], None),
- ('logo03.mp4', 6.8, [('03_kevin', .34, [("What's happening?", 0, None)]), ('03_keila', 1.92, [("Hold on tight: we're going to 1852!", 0, None)])], None),
+ ('logo03_libro.mp4', 6.8, [('03_kevin', .34, [("What's happening?", 0, None)]), ('03_keila', 1.92, [("Hold on tight: we're going to 1852!", 0, None)])], None),
  ('raw04.mp4', 9.6, [('04_keila', .5, [("Many families had come from the Cayman Islands.", 0, 3.7), ("They grew bananas, coconuts and other tropical fruits,", 3.7, 7.2), ("and shipped them by schooner to New Orleans.", 7.2, None)])], 'Coxen Hole, Roatán · 1852'),
  ('logo05.mp4', 4.6, [('05_guara', .70, [("Look, Kevin! I can stand like a soldier too!", 0, None)])], None),
  ('rt06.mp4', MAPS['06'](10.04) - 0.3, [('06_samuel_en', at('06', .68, '06_samuel_en'), [("Ese día dijeron que las islas eran una colonia inglesa.", 0, 3.2), ("¿Y qué pensó Honduras de eso?", 3.2, None)]),
                        ('06_keila', at('06', 5.16, '06_keila'), [("That they were hers. And she never forgot.", 0, None)])], None),
  ('raw07.mp4', 8.9, [('07_keila', .6, [("Years later, Great Britain and Honduras signed the Wyke–Cruz Treaty.", 0, 5.6), ("The islands were ceded to Honduras.", 5.6, None)])], 'Tratado Wyke–Cruz · 22 de abril de 1861'),
- ('logo08.mp4', 6.0, [('08_keila', .70, [("That day the island changed flags… but the people stayed.", 0, None)])], None),
+ ('logo08_libro.mp4', 6.0, [('08_keila', .70, [("That day the island changed flags… but the people stayed.", 0, None)])], None),
  ('raw09.mp4', 6.8, [('09_keila', .8, [("“The islands you inhabit have been restored to Honduras, their rightful owner…”", 0, None)])], 'Comayagua · 24 de abril de 1861'),
  ('rt10.mp4', MAPS['10'](12.04), [('10_keila', at('10', .16, '10_keila'), [("Ever since, we are islanders… and we are Hondurans.", 0, None)]),
                         ('10_samuel_en', at('10', 4.6, '10_samuel_en'), [("¿Sabés por qué nos llaman caracoles?", 0, None)]),
