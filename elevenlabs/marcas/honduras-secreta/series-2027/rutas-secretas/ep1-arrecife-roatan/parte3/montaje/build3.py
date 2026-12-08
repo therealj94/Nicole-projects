@@ -36,14 +36,23 @@ def place(text, y=1720):
     w = d.textlength(text, font=f); x = (W - w) / 2
     d.rounded_rectangle((x - 30, y - 50, x + w + 30, y + 46), 10, fill=(246, 236, 214, 235)); d.text((x, y - 42), text, font=f, fill=(120, 60, 20))
     return im.rotate(-2, resample=Image.BICUBIC, center=(540, y))
+COVER = Image.open('/home/user/Nicole-projects/elevenlabs/marcas/honduras-secreta/series-2027/rutas-secretas/ref/keila/Piece_of_the_Puzzle_portada.png').convert('RGBA')
 def endcard():
     im = Image.new('RGBA', (W, H), (10, 18, 30, 215)); d = ImageDraw.Draw(im)
-    d.text((W / 2, 700), 'CONTINUARÁ…', font=ImageFont.truetype(FM, 120), fill=YEL, anchor='mm')
-    d.text((W / 2, 800), 'To be continued…', font=ImageFont.truetype(FB, 44), fill=(230, 230, 230), anchor='mm')
-    d.text((W / 2, 960), 'Parte 4: ¿por qué «caracoles»?', font=ImageFont.truetype(FX, 54), fill=(255, 255, 255), anchor='mm')
-    d.text((W / 2, 1030), 'Part 4: why "caracoles"?', font=ImageFont.truetype(FB, 40), fill=(46, 190, 186), anchor='mm')
-    lw = 440; lg = LOGO.resize((lw, int(LOGO.height * lw / LOGO.width))); im.alpha_composite(lg, ((W - lw) // 2, 1230))
-    d.text((W / 2, 1230 + lg.height + 60), '@honduras.secreta', font=ImageFont.truetype(FX, 44), fill=(255, 255, 255), anchor='mm')
+    d.text((W / 2, 400), 'CONTINUARÁ…', font=ImageFont.truetype(FM, 110), fill=YEL, anchor='mm')
+    d.text((W / 2, 490), 'To be continued…', font=ImageFont.truetype(FB, 40), fill=(230, 230, 230), anchor='mm')
+    d.text((W / 2, 580), 'Parte 4: ¿por qué «caracoles»?', font=ImageFont.truetype(FX, 50), fill=(255, 255, 255), anchor='mm')
+    d.text((W / 2, 640), 'Part 4: why "caracoles"?', font=ImageFont.truetype(FB, 36), fill=(46, 190, 186), anchor='mm')
+    cw = 330; cv_ = COVER.resize((cw, int(COVER.height * cw / COVER.width)), Image.LANCZOS)
+    sh = Image.new('RGBA', (cw + 40, cv_.height + 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((20, 20, cw + 20, cv_.height + 20), fill=(0, 0, 0, 150))
+    from PIL import ImageFilter; sh = sh.filter(ImageFilter.GaussianBlur(12))
+    cx = (W - cw) // 2; cy = 730; im.alpha_composite(sh, (cx - 12, cy - 8)); im.alpha_composite(cv_, (cx, cy))
+    y = cy + cv_.height + 60
+    d.text((W / 2, y), 'Basado en el libro «Piece of the Puzzle»', font=ImageFont.truetype(FX, 40), fill=(255, 255, 255), anchor='mm')
+    d.text((W / 2, y + 54), 'de Keila Rochelle Thompson Gough', font=ImageFont.truetype(FB, 38), fill=YEL, anchor='mm')
+    d.text((W / 2, y + 104), 'Based on the book by Keila Rochelle Thompson Gough', font=ImageFont.truetype(FB, 30), fill=(46, 190, 186), anchor='mm')
+    lw = 300; lg = LOGO.resize((lw, int(LOGO.height * lw / LOGO.width))); ly = y + 160; im.alpha_composite(lg, ((W - lw) // 2, ly))
+    d.text((W / 2, ly + lg.height + 45), '@honduras.secreta', font=ImageFont.truetype(FX, 40), fill=(255, 255, 255), anchor='mm')
     return im
 # Re-cronometrado: los tramos donde Kling habla se estiran/encogen a la duración del habla de la voz aprobada
 V3 = ('keila', 'samuel')
@@ -105,7 +114,7 @@ S = [
                         ('10_keila_b', at('10', 8.42, '10_keila_b'), [("He asks: why do they call us caracoles in the future?", 0, 4.6), ("That… in the next part.", 4.6, None)])], None),
 ]
 S = [(c, max(L, max(a + words(w)[1] + 0.45 for w, a, _ in vs)), vs, pl) for c, L, vs, pl in S]
-END = 3.6; t = 0; starts = []
+END = 5.0; t = 0; starts = []
 for s in S: starts.append(t); t += s[1]
 TOTAL = t + END
 ovs = []; title().save('ov/title.png'); ovs.append(('ov/title.png', 0.3, S[0][1] - 0.05))
