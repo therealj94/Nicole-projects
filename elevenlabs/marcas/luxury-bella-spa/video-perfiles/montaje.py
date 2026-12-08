@@ -63,8 +63,8 @@ for (k, clips), a, b in zip(secs, bounds[:-1], bounds[1:]):
         alloc = [D]
     else:  # tratamiento (central) recibe más tiempo
         wts = [1, 1.5, 1]; s = sum(wts); alloc = [D * w / s for w in wts]
-    for (f, fps), L, d in zip(data, lens, alloc):
-        timeline.append((f, fps, d, k))
+    for (f, fps), L, d, c in zip(data, lens, alloc, clips):
+        timeline.append((f, fps, d, k, c))
 
 # --- subtítulos por frase (zona superior, sin tapar rostros)
 frases, cur = [], []
@@ -123,11 +123,12 @@ pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '
                       stdin=subprocess.PIPE)
 t0, gi = 0.0, 0
 XF = 0.25  # fundido corto entre secciones
+INICIO = {'V11'}  # clips que se usan desde el inicio (la mamá luego se da la vuelta)
 prev_last = None
-for idx, (fr, fps, d, k) in enumerate(timeline):
+for idx, (fr, fps, d, k, cn) in enumerate(timeline):
     nfr = int(round(d * FPS)); L = len(fr) / fps
     speed = min(1.0, L / d) if d > 0 else 1  # si el clip es más corto, se ralentiza un poco
-    start = max(0.0, L - d * speed) * 0.5 if k != 'cierre' else 0.0
+    start = max(0.0, L - d * speed) * 0.5 if k != 'cierre' and cn not in INICIO else 0.0
     for i in range(nfr):
         t = t0 + i / FPS
         src = start + (i / FPS) * speed
