@@ -40,3 +40,27 @@ Estado: borrador de investigación. Falta la explicación de Keila, que será la
 - Museo de Roatán.
 - Barcos de pesca.
 - Veda del caracol en Honduras.
+
+## 4. Platillos isleños (propuesta: 3)
+
+### 1. Coconut bread (pan de coco)
+- **Ingredientes:** harina, levadura, aceite de coco, azúcar y leche de coco sacada de coco rallado a mano.
+- **Cómo se come:** acompaña sopas y guisos.
+- **Origen:** caribeño, por la migración antillana. También es un pan garífuna.
+- **Fuentes:** https://therecipeisland.blog/coconut-bread/ · https://en.wikipedia.org/wiki/Pan_de_coco_(Honduran_cuisine) · https://www.buenprovecho.hn/nuestro-sabor/sabores-exoticos-que-destacan-en-islas-de-la-bahia/2/
+
+### 2. Johnny cakes ("journey cakes")
+- **Ingredientes:** harina, polvo de hornear, manteca y leche de coco; se hornean.
+- **El nombre:** "journey" vendría de que se llevaban de viaje. Es tradición oral.
+- **Fuente:** https://therecipeisland.blog/johnny-cakes/
+
+### 3. Conch soup (sopa de caracol)
+- **Ingredientes:** caracol, leche de coco, yuca y guineo verde; se sirve con arroz.
+- **Compartida con los garífunas,** a los que se asocia por la canción.
+- **Sensibilidad:** el caracol reina está protegido en las Islas de la Bahía, y en 2025 se restableció la veda. No mostrar niños sacando caracol del arrecife.
+- **Fuentes:** https://www.eluniverso.com/larevista/turismo/roatan-una-isla-y-una-sopa-nota/ · http://www.roatanonline.com/caribbean_recipes.htm · https://oceanographicmagazine.com/features/curse-of-the-conch-2/ · https://coral.org/en/blog/honduras-issues-nationwide-fishing-ban-to-protect-coral-reefs-grouper-and-key-marine-species
+
+### Descartados por falta de respaldo para las Islas de la Bahía
+- Rundown (rondón)
+- Bando
+- Fish tea
