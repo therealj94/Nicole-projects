@@ -1,7 +1,7 @@
 # "El Sueñito de La Esperanza" · Borrador de historia para revisión (unos 70 s)
 
 **Personajes:**
-- Kevin, Camila (9), Lucía (5) y Colmillín.
+- Kevin, Camila (9), Lucía (5) y Colmillín (la guacamaya de Aventura Secreta).
 - "Don Rafa": personaje inspirado en Rafael Manzanares Aguilar, no idéntico. Unos 50 años, cabello oscuro ondulado hacia atrás, cara redonda y sonriente, traje oscuro con flor en la solapa.
 
 **Lugar:** La Gruta, en La Esperanza (Intibucá). Escalinata ancha de piedra y santuario blanco con dos torrecitas. Mañana fría con neblina, pinares y techos de teja roja al fondo.

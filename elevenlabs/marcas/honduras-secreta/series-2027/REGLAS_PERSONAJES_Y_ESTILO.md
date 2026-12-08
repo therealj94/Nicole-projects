@@ -11,7 +11,8 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - La referencia de estilo va siempre conectada como imagen 1: un cuadro aprobado del mismo episodio. En Rutas Secretas · Roatán es el fotograma de Kevin y la guara en el muelle (Parte 1, 0:05).
 - Antes de entregar, revisar cada cuadro junto a la referencia de estilo. Si uno se ve plano, de otra técnica o con franjas o paneles, se repite.
 
-## 2. La guara (José)
+## 2. La guara: Colmillín (antes «José»)
+- **Nombre oficial desde ahora: Colmillín**, la guacamaya de Aventura Secreta.
 - Referencias obligatorias en cada cuadro donde aparece:
   - `marcas/honduras-secreta/jose_guitarra_estilo_oficial.png` (estilo oficial).
   - Un cuadro aprobado del episodio.
