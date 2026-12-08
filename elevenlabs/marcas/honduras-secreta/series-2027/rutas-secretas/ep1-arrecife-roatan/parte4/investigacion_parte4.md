@@ -64,3 +64,16 @@ Estado: borrador de investigación. Falta la explicación de Keila, que será la
 - Rundown (rondón)
 - Bando
 - Fish tea
+
+## 5. Platillos que pidió el equipo
+
+### Corn rice (cornrice)
+- **Qué es:** postre isleño. No lleva arroz: es maíz pozolero (hominy) cocido en leche de coco con leche, azúcar, canela, vainilla y nuez moscada.
+- **Preparación tradicional:** el maíz se remoja y se hierve con ceniza de leña; luego se pela grano a grano y se cocina en fogón de leña.
+- **Cuándo se come:** como recuerdo de la abuela, y los domingos. Esto es tradición oral, de los comentarios del blog.
+- **Fuente:** https://therecipeisland.blog/corn-rice/ (documentado, blog desde Roatán)
+
+### Macoy
+- **Qué es:** "Sopa de macoy (pescado e iguana), receta tradicional de Punta Gorda". Punta Gorda es el pueblo garífuna.
+- **Fuente:** El Heraldo, https://www.elheraldo.hn/entretenimiento/1338591-468/el-sabor-del-caribe-la-fusión-perfecta-entre-la-cocina-y-la (documentado, una sola nota y sin receta)
+- **Pendiente:** confirmar con el equipo si es este plato y si se presenta como garífuna.
