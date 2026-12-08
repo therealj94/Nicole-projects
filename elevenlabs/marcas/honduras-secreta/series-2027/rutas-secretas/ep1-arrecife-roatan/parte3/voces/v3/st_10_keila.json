@@ -1,0 +1,113 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "Desde entonces somos isleños y somos hondureños",
+ "words": [
+  {
+   "text": "Desde",
+   "start": 0.08,
+   "end": 0.34,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.34,
+   "end": 0.38,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "entonces",
+   "start": 0.38,
+   "end": 1.06,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.06,
+   "end": 1.24,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "somos",
+   "start": 1.24,
+   "end": 1.54,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.54,
+   "end": 1.6,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "isleños",
+   "start": 1.6,
+   "end": 2.32,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.32,
+   "end": 2.88,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 2.88,
+   "end": 2.94,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.94,
+   "end": 3.08,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "somos",
+   "start": 3.08,
+   "end": 3.52,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 3.52,
+   "end": 3.64,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "hondureños",
+   "start": 3.64,
+   "end": 4.54,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "ilP2nJkGdDa622rdpLIc",
+ "audio_duration_secs": 4.72
+}

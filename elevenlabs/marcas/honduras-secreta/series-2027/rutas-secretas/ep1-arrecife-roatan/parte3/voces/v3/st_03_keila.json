@@ -1,0 +1,97 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "Agárrense fuerte. Nos vamos a 1852",
+ "words": [
+  {
+   "text": "Agárrense",
+   "start": 0.12,
+   "end": 0.7,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.7,
+   "end": 0.82,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "fuerte.",
+   "start": 0.82,
+   "end": 1.24,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.24,
+   "end": 1.7,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "Nos",
+   "start": 1.7,
+   "end": 1.88,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.88,
+   "end": 1.98,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "vamos",
+   "start": 1.98,
+   "end": 2.34,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.34,
+   "end": 2.48,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "a",
+   "start": 2.48,
+   "end": 2.58,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.58,
+   "end": 2.7,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "1852",
+   "start": 2.72,
+   "end": 4.8,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "v50IjhWY9TCICQrz6TdB",
+ "audio_duration_secs": 5.04
+}

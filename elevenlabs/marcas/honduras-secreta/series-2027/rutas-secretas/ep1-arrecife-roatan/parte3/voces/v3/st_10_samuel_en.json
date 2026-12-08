@@ -1,0 +1,129 @@
+{
+ "language_code": "eng",
+ "language_probability": 1.0,
+ "text": "Do you know why they call us Caracoles?",
+ "words": [
+  {
+   "text": "Do",
+   "start": 0.1,
+   "end": 0.2,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.2,
+   "end": 0.26,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "you",
+   "start": 0.26,
+   "end": 0.32,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.32,
+   "end": 0.38,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "know",
+   "start": 0.38,
+   "end": 0.54,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.54,
+   "end": 0.7,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "why",
+   "start": 0.72,
+   "end": 1.0,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.0,
+   "end": 1.06,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "they",
+   "start": 1.06,
+   "end": 1.2,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.2,
+   "end": 1.26,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "call",
+   "start": 1.26,
+   "end": 1.44,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.44,
+   "end": 1.5,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "us",
+   "start": 1.5,
+   "end": 1.64,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.64,
+   "end": 1.74,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": -0.64
+  },
+  {
+   "text": "Caracoles?",
+   "start": 1.74,
+   "end": 2.54,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.19
+  }
+ ],
+ "transcription_id": "BPWFQoJavxsfy1iYMqKy",
+ "audio_duration_secs": 2.72
+}

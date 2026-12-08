@@ -1,0 +1,113 @@
+{
+ "language_code": "spa",
+ "language_probability": 1.0,
+ "text": "Que eran suyas y no lo olvidó",
+ "words": [
+  {
+   "text": "Que",
+   "start": 0.06,
+   "end": 0.2,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": -0.58
+  },
+  {
+   "text": " ",
+   "start": 0.2,
+   "end": 0.24,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "eran",
+   "start": 0.26,
+   "end": 0.5,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 0.5,
+   "end": 0.64,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "suyas",
+   "start": 0.64,
+   "end": 1.2,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.2,
+   "end": 1.62,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "y",
+   "start": 1.62,
+   "end": 1.7,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 1.7,
+   "end": 1.86,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "no",
+   "start": 1.86,
+   "end": 2.04,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.04,
+   "end": 2.08,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "lo",
+   "start": 2.08,
+   "end": 2.16,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": " ",
+   "start": 2.16,
+   "end": 2.22,
+   "type": "spacing",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  },
+  {
+   "text": "olvidó",
+   "start": 2.22,
+   "end": 2.68,
+   "type": "word",
+   "speaker_id": "speaker_0",
+   "logprob": 0.0
+  }
+ ],
+ "transcription_id": "mXWnp4bLfceMjoXRuA50",
+ "audio_duration_secs": 2.88
+}
