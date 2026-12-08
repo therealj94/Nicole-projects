@@ -101,6 +101,7 @@ S = [
  ('logo01.mp4', 4.2, [('01_guara', .12, [("That ship? I saw it sail away this morning…", 0, None)])], None),
  ('rt02.mp4', MAPS['02'](10.04), [('02_samuel_en', at('02', .08, '02_samuel_en'), [("¡Hola! Me llamo Samuel y traje a mi sobrina bisnieta del futuro para que traduzca.", 0, None)]),
                         ('02_keila', at('02', 5.14, '02_keila'), [("Hi, I'm Keila.", 0, 1.3), ("I come from the future to tell you my great-grandparents' story.", 1.3, None)])], None),
+ ('libro_insert.mp4', 3.0, [], None),
  ('logo03.mp4', 6.8, [('03_kevin', .34, [("What's happening?", 0, None)]), ('03_keila', 1.92, [("Hold on tight: we're going to 1852!", 0, None)])], None),
  ('raw04.mp4', 9.6, [('04_keila', .5, [("Many families had come from the Cayman Islands.", 0, 3.7), ("They grew bananas, coconuts and other tropical fruits,", 3.7, 7.2), ("and shipped them by schooner to New Orleans.", 7.2, None)])], 'Coxen Hole, Roatán · 1852'),
  ('logo05.mp4', 4.6, [('05_guara', .70, [("Look, Kevin! I can stand like a soldier too!", 0, None)])], None),
@@ -113,7 +114,7 @@ S = [
                         ('10_samuel_en', at('10', 4.6, '10_samuel_en'), [("¿Sabés por qué nos llaman caracoles?", 0, None)]),
                         ('10_keila_b', at('10', 8.42, '10_keila_b'), [("He asks: why do they call us caracoles in the future?", 0, 4.6), ("That… in the next part.", 4.6, None)])], None),
 ]
-S = [(c, max(L, max(a + words(w)[1] + 0.45 for w, a, _ in vs)), vs, pl) for c, L, vs, pl in S]
+S = [(c, max(L, max((a + words(w)[1] + 0.45 for w, a, _ in vs), default=0)), vs, pl) for c, L, vs, pl in S]
 END = 5.0; t = 0; starts = []
 for s in S: starts.append(t); t += s[1]
 TOTAL = t + END
@@ -148,8 +149,8 @@ for wav, at in voices:
     inp += ['-i', wavpath(wav)]; ms = int(at * 1000)
     af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms},volume=1.25[a{m}]"); m += 1
 # ambiente de agua nativo de Kling en la escena 04 (sin habla)
-inp += ['-i', 'raw04.mp4']; ms = int(starts[3] * 1000)
-af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{S[3][1]:.2f},afade=in:d=0.4,afade=out:st={S[3][1] - 0.6:.2f}:d=0.6,volume=0.35,adelay={ms}|{ms}[a{m}]"); m += 1
+inp += ['-i', 'raw04.mp4']; I4 = [c for c, *_ in S].index('raw04.mp4'); ms = int(starts[I4] * 1000)
+af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{S[I4][1]:.2f},afade=in:d=0.4,afade=out:st={S[I4][1] - 0.6:.2f}:d=0.6,volume=0.35,adelay={ms}|{ms}[a{m}]"); m += 1
 inp += ['-i', 'au/m3.mp3']
 af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{TOTAL:.2f},volume=0.17,afade=in:d=1,afade=out:st={TOTAL - 2:.2f}:d=2[mus]")
 af.append(''.join(f'[a{i}]' for i in range(m)) + f'[mus]amix=inputs={m + 1}:normalize=0:duration=longest,atrim=0:{TOTAL:.2f},alimiter=limit=0.95[aout]')
