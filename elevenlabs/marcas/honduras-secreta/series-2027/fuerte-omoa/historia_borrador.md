@@ -13,7 +13,7 @@ En "Guardiana y Piratita" ya contamos el fuerte a través de los trajes. Este vi
 2. **Vista aérea del triángulo.**
    - Camila: "¡Tiene forma de triángulo… y un lado curvo!"
    - Kevin: "Así lo diseñaron, para resistir mejor."
-3. **Colmillín olfatea el muro.**
+3. **Colmillín se posa en el muro y lo picotea.**
    - Kevin: "Está hecho de ladrillo y piedra de coral. Lo empezaron en 1759 y lo terminaron en 1775."
 4. **Mural o flashback.** Trabajadores cargan piedra.
    - Camila: "¿Quién lo construyó?"
