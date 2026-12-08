@@ -42,6 +42,7 @@ for i in range(1, len(secs)):
     bounds.append((prev_end + nxt) / 2)
 END_NARR = n('cierre')[1]
 TOTAL = END_NARR + 4.2
+CARD_T = END_NARR - 0.4
 bounds.append(TOTAL)
 
 def clip_frames(name):
@@ -101,15 +102,12 @@ def logo_light(width):
     lg = logo.resize((width, int(logo.height * width / logo.width)), Image.LANCZOS)
     a = np.array(lg); a[..., :3] = IVORY; return Image.fromarray(a)
 
-LOGO = logo_light(420)
+LOGO = logo_light(520)
 def card_layer(p):  # p 0..1 aparición
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    g = np.zeros((H, W, 4), np.uint8); y0 = int(H * 0.52)
-    ramp = np.clip((np.arange(H) - y0) / (H * 0.16), 0, 1)
-    g[..., 3] = (ramp[:, None] * 225 * p).astype(np.uint8); im = Image.fromarray(g)
     d = ImageDraw.Draw(im); a = int(255 * p)
     lg = LOGO.copy(); al = np.array(lg); al[..., 3] = (al[..., 3] * p).astype(np.uint8); lg = Image.fromarray(al)
-    ly = int(H * 0.60); im.alpha_composite(lg, ((W - lg.width) // 2, ly))
+    ly = int(H * 0.30); im.alpha_composite(lg, ((W - lg.width) // 2, ly))
     y = ly + lg.height + 26
     for txt, f, col in [(TXT['cta'], F_CTA, GOLD), (PHONES, F_PH, IVORY), (TXT['addr'], F_ADDR, IVORY)]:
         tw = f.getlength(txt); d.text(((W - tw) / 2, y), txt, font=f, fill=col + (a,))
@@ -138,9 +136,12 @@ for idx, (fr, fps, d, k) in enumerate(timeline):
             al = i / (XF * FPS); f = cv2.addWeighted(prev_last, 1 - al, f, al, 0)
         # gradación cálida suave
         f = cv2.convertScaleAbs(f, alpha=1.03, beta=2)
+        p = np.clip((t - CARD_T) / 0.8, 0, 1) if k == 'cierre' else 0
+        if p > 0:  # fondo desenfocado y oscurecido bajo la tarjeta
+            bl = (cv2.GaussianBlur(f, (0, 0), 18) * 0.55).astype(np.uint8)
+            f = cv2.addWeighted(f, 1 - p, bl, p, 0)
         im = Image.fromarray(cv2.cvtColor(f, cv2.COLOR_BGR2RGB)).convert('RGBA')
         if k == 'cierre':
-            p = np.clip((t - (END_NARR - 2.6)) / 0.8, 0, 1)
             if p > 0: im.alpha_composite(card_layer(p))
         else:
             c = caption_layer(t)
@@ -156,10 +157,10 @@ pr.stdin.close(); pr.wait()
 
 # --- audio: narración + música con ducking, -14 LUFS
 mus = f'{HERE}/voz/musica_spa.mp3'
-fc = (f"[1:a]adelay={int(OFF*1000)}|{int(OFF*1000)},apad,atrim=0:{t0:.2f},volume=1.0[v];"
+fc = (f"[1:a]adelay={int(OFF*1000)}|{int(OFF*1000)},apad,atrim=0:{t0:.2f},volume=1.0,asplit=2[v][v2];"
       f"[2:a]atrim=0:{t0:.2f},afade=t=out:st={t0-1.5:.2f}:d=1.5,volume=0.55[m];"
       f"[m][v]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=350[md];"
-      f"[md][v]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+      f"[md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-i', voz, '-i', mus, '-filter_complex', fc,
                 '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', OUT], check=True)
 os.remove(tmp)
