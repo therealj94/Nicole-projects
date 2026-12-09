@@ -1,0 +1,25 @@
+import subprocess,sys,concurrent.futures as cf
+S="Stylized 3D animated film, one continuous shot, no cuts, no text, no subtitles. "
+M=" Colmillín the scarlet macaw keeps exactly two wings and two legs, and the cream patch on the front of its beige bucket hat keeps the same printed colorful logo, unchanged."
+E=" Only these characters; nobody else appears."
+P={
+'01':(7,S+"The children sit in the small wooden boat gliding slowly across the calm lake at sunrise; Kevin in the orange life vest points toward the forested shore and speaks in Spanish with natural lip movement, excited; Camila and little Lucía smile and look where he points; Colmillín flaps its wings and flies gently above the boat. Water ripples, mist drifts over the lake. Smooth slow camera tracking alongside the boat."+M+E),
+'02':(5,S+"The children walk along the forest path beside the lake; little Lucía in the yellow t-shirt opens her arms and looks around, speaking in Spanish with natural lip movement, puzzled and funny; Camila smiles; Kevin walks with Colmillín perched on his shoulder, the macaw tilting its head. Leaves sway, sunbeams flicker. Smooth slow camera tracking backward ahead of them."+M+E),
+'03':(8,S+"Camila in the denim overalls places her hand on the mossy stone at the foot of the big grassy mound and looks up, speaking in Spanish with natural lip movement, amazed; Kevin and little Lucía look up at the mound with wide eyes; Colmillín on the rock flaps its wings excitedly. Grass and roots, gentle breeze in the leaves. Smooth slow camera tilting up from the children toward the top of the tree-covered mound."+M+E),
+'04':(6,"Stylized 3D animated film in warm sepia flashback tones, one continuous shot, no cuts, no text. Ancient village by the lake about 2,800 years ago: small silhouetted people carry baskets of clay and shape a large earthen platform with their hands, others walk between thatched huts. Smoke rises gently, mist over the lake. Smooth slow camera crane drifting over the construction. Respectful, calm mood. Faces not detailed."),
+'05':(8,"Stylized 3D animated film in warm sepia flashback tones, one continuous shot, no cuts, no text. Small silhouetted people carry stones and place them on the large stepped platform by the lake, workers climb the steps carrying blocks, the structure rising tall. Dust floats in the warm light. Smooth slow camera rising and orbiting slightly around the structure. Respectful, calm mood. Faces not detailed."),
+'06':(5,S+"Little Lucía in the yellow t-shirt, finger on her chin, looks up and asks a question in Spanish with natural lip movement, curious; Camila and Kevin look at her and smile; Colmillín on the branch tilts its head and blinks. Leaves move in the breeze, dappled sunlight. Gentle slow camera push-in toward Lucía."+M+E),
+'07':(10,S+"Camila crouches at little Lucía's height and explains warmly in Spanish with natural lip movement and open-hand gestures; Lucía listens with wide eyes and nods; Kevin smiles and nods, Colmillín on his shoulder bobs its head. The lake shimmers behind them, palm leaves sway. Smooth slow camera arc around the group."+M+E),
+'08':(8,S+"Kevin points along the long ancient ditch and speaks in Spanish with natural lip movement, mysterious and puzzled; Camila and little Lucía walk with him on the wooden path and peek over the edge; Colmillín glides above the ditch toward the lake. Ferns sway, water glints. Smooth slow camera tracking forward along the ditch."+M+E),
+'09':(6,"Stylized 3D animated film in warm golden flashback tones, one continuous shot, no cuts, no text. Ancient ballcourt between stone walls: silhouetted players run and bounce a rubber ball with their hips, spectators on the walls raise their arms and cheer. Dust in the sunlight. Smooth slow camera push forward down the court. Joyful, respectful mood, silhouettes only."),
+'10':(6,S+"In the museum the children lean toward the glass case with the small green jade figurine and ancient clay pots; little Lucía presses her hands near the glass and says something in Spanish with natural lip movement, delighted; Camila and Kevin smile in wonder; Colmillín perched on top of the case bobs its head. The jade glows softly. Gentle slow camera push-in toward the jade figurine."+M+E),
+'11':(9,S+"On the hanging rope bridge above the forest, the children wave goodbye to the camera; Kevin raises his arms and speaks in Spanish with natural lip movement, proud and happy; Camila and little Lucía wave and laugh; Colmillín flies beside them flapping its wings. The bridge sways gently, the lake and mountains shine behind. Smooth slow camera pull-back revealing the lake."+M+E),
+}
+def run(k):
+    d,p=P[k]
+    r=subprocess.run(['python3','/home/user/Nicole-projects/elevenlabs/el.py','video',p,'-o',f'clips_orig/y{k}.mp4','--model','kling-4','--ar','9:16','--dur',str(d),'--res','1080p','--start',f'sf_logo/y{k}.png','--no-audio'],capture_output=True,text=True)
+    return k,r.returncode,r.stdout[-200:],r.stderr[-400:]
+ks=sys.argv[1:] or list(P)
+with cf.ThreadPoolExecutor(6) as ex:
+    for res in ex.map(run,ks): print(res,flush=True)
+print('total s',sum(P[k][0] for k in ks))
