@@ -68,7 +68,7 @@ for lo, hi in ([] if 'quads' in cfg else cfg['ranges']):
 lg = cv2.imread(LOGO, -1).astype(np.float32); TW, TH = 600, 400
 def texture(aspect, bg):
     th = int(TW / aspect); tex = np.zeros((th, TW, 3), np.float32) + bg
-    m = 0.10; aw, ah = TW * (1 - 2 * m), th * (1 - 2 * m); s = min(aw / lg.shape[1], ah / lg.shape[0])
+    m = cfg.get('margin', 0.10); aw, ah = TW * (1 - 2 * m), th * (1 - 2 * m); s = min(aw / lg.shape[1], ah / lg.shape[0])
     L = cv2.resize(lg, (int(lg.shape[1] * s), int(lg.shape[0] * s)), interpolation=cv2.INTER_AREA)
     y = (th - L.shape[0]) // 2; x = (TW - L.shape[1]) // 2; a = L[..., 3:] / 255
     tex[y:y + L.shape[0], x:x + L.shape[1]] = tex[y:y + L.shape[0], x:x + L.shape[1]] * (1 - a) + L[..., :3] * a
@@ -98,10 +98,10 @@ for t in range(n):
         th = tex.shape[0]; S = np.float32([[0, 0], [TW, 0], [TW, th], [0, th]])
         M = cv2.getPerspectiveTransform(S, q)
         m = np.zeros(G[t].shape, np.uint8); cv2.fillConvexPoly(m, q.astype(np.int32), 255)
-        gain = np.clip(cv2.mean(G[t], mask=m)[0] / max(lum0, 1), .5, 1.6)
+        gain = np.clip(cv2.mean(G[t], mask=m)[0] / max(lum0, 1), cfg.get('gmin', .5), 1.6) * cfg.get('boost', 1.0)
         w = cv2.warpPerspective(tex * gain, M, (W_, H_), flags=cv2.INTER_AREA)
         a = cv2.warpPerspective(al, M, (W_, H_)) * alpha_t(t) * cfg.get('opacity', 0.97)
-        size = np.linalg.norm(q[1] - q[0]); w = cv2.GaussianBlur(w, (0, 0), max(.5, 60 / max(size, 1) * .35))
+        size = np.linalg.norm(q[1] - q[0]); w = cv2.GaussianBlur(w, (0, 0), max(.5, 60 / max(size, 1) * .35) * cfg.get('blur', 1.0))
         f = np.clip(f * (1 - a[..., None]) + w * a[..., None], 0, 255).astype(np.uint8)
     if check is not None:
         if t in check:
