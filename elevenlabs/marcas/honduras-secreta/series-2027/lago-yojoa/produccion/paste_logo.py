@@ -1,37 +1,48 @@
-import cv2,numpy as np,json
-L=cv2.imread('/home/user/Nicole-projects/elevenlabs/marcas/honduras-secreta/logo_honduras_secreta_oficial.png',cv2.IMREAD_UNCHANGED)
-Q={'01':[[629,1023],[670,1020],[673,1048],[630,1051]],
-'02':[[1210,1069],[1271,1067],[1273,1095],[1211,1098]],
-'03':[[1253,1650],[1315,1659],[1317,1687],[1252,1677]],
-'06':[[250,1042],[307,1047],[309,1078],[252,1072]],
-'07':[[1180,880],[1254,882],[1244,920],[1166,916]],
-'08':[[740,404],[759,406],[758,417],[740,415]],
-'10':[[1042,433],[1168,420],[1170,472],[1043,497]],
-'11':[[1082,855],[1162,863],[1162,895],[1081,889]]}
-G=1.18
-if L.shape[2]==3: L=np.dstack([L,np.full(L.shape[:2],255,np.uint8)])
+# Logo "impreso" sobre el parche: conserva la textura, la luz y la costura del parche original.
+import cv2,numpy as np
+L=cv2.imread('/home/user/Nicole-projects/elevenlabs/marcas/honduras-secreta/logo_honduras_secreta_oficial.png',cv2.IMREAD_UNCHANGED).astype(np.float32)
+Q={'01':[[625,1028],[668,1025],[669,1046],[632,1051]],
+'02':[[1223,1064],[1276,1079],[1264,1105],[1205,1092]],
+'03':[[1247,1651],[1318,1666],[1299,1700],[1231,1684]],
+'06':[[246,1036],[345,1029],[348,1071],[266,1083]],
+'07':[[1180,886],[1254,883],[1243,920],[1169,921]],
+'08':[[733,405],[755,405],[755,418],[733,418]],
+'10':[[1049,443],[1169,421],[1168,475],[1049,488]],
+'11':[[1089,860],[1150,863],[1149,903],[1081,892]]}
+MX,MY=0.07,0.12   # margen interior (para no tapar la costura)
+tiles=[]
 for k,q in Q.items():
-    im=cv2.imread(f'sf/y{k}.png').astype(np.float32)
-    q=np.float32(q);c=q.mean(0);q=c+(q-c)*G
-    w=int(np.linalg.norm(q[1]-q[0]));h=int(np.linalg.norm(q[3]-q[0]))
-    S=4;W,H=max(w*S,80),max(h*S,40)
-    # patch color from original center
-    m=np.zeros(im.shape[:2],np.uint8);cv2.fillPoly(m,[np.int32(c+(q-c)*0.6)],1)
-    bg=np.array(cv2.mean(im,mask=m)[:3],np.float32)
-    tex=np.zeros((H,W,3),np.float32)+np.float32([235,240,245])  # light cream
-    lh,lw=L.shape[:2];sc=min(W*0.86/lw,H*0.80/lh);nw,nh=int(lw*sc),int(lh*sc)
-    lr=cv2.resize(L,(nw,nh),interpolation=cv2.INTER_AREA).astype(np.float32);a=lr[:,:,3:]/255
-    x0,y0=(W-nw)//2,(H-nh)//2
-    tex[y0:y0+nh,x0:x0+nw]=tex[y0:y0+nh,x0:x0+nw]*(1-a)+lr[:,:,:3]*a
-    # shading: scale by luminance ratio of patch vs cream
-    lum=bg.mean()/240.0;tex*=np.clip(lum,0.6,1.1)
-    al=np.zeros((H,W),np.float32);r=max(3,S*2);cv2.rectangle(al,(r,r),(W-r,H-r),1,-1);al=cv2.GaussianBlur(al,(0,0),r*0.6)
+    im=cv2.imread(f'sf/y{k}.png').astype(np.float32);Hh,Ww=im.shape[:2]
+    q=np.float32(q)
+    w=np.linalg.norm(q[1]-q[0]);h=np.linalg.norm(q[3]-q[0])
+    # logo a 3x del tamaño destino para un remuestreo limpio
+    W=int(w*3);H=int(h*3)
+    lh,lw=L.shape[:2];sc=min(W*(1-2*MX)/lw,H*(1-2*MY)/lh);nw,nh=max(1,int(lw*sc)),max(1,int(lh*sc))
+    # trazos más gruesos para que el logo se lea en tamaño pequeño
+    k_=max(1,int(round(lw/nw*0.6)))|1
+    Lb=L.copy();Lb[:,:,3]=cv2.dilate(L[:,:,3],np.ones((k_,k_),np.uint8))
+    rgb=L[:,:,:3]*(L[:,:,3:]/255.0);aa=cv2.dilate(L[:,:,3],np.ones((k_,k_),np.uint8))
+    # rellena el color en el borde engrosado
+    for _ in range(3):
+        bl=cv2.dilate(rgb,np.ones((k_,k_),np.uint8));msk=(L[:,:,3]<128)[:,:,None];rgb=np.where(msk,bl,rgb)
+    Lb[:,:,:3]=rgb;Lb[:,:,3]=aa
+    lr=cv2.resize(Lb,(nw,nh),interpolation=cv2.INTER_AREA)
+    can=np.zeros((H,W,4),np.float32);x0,y0=(W-nw)//2,(H-nh)//2;can[y0:y0+nh,x0:x0+nw]=lr
     M=cv2.getPerspectiveTransform(np.float32([[0,0],[W,0],[W,H],[0,H]]),q)
-    wt=cv2.warpPerspective(tex,M,(im.shape[1],im.shape[0]),flags=cv2.INTER_AREA)
-    wa=cv2.warpPerspective(al,M,(im.shape[1],im.shape[0]))[:,:,None]*0.97
-    out=im*(1-wa)+wt*wa
-    cv2.imwrite(f'sf_logo/y{k}.png',out.astype(np.uint8))
-    cx,cy=c.astype(int);rr=int(max(w,h)*1.6)
-    cr=out[max(cy-rr,0):cy+rr,max(cx-rr,0):cx+rr];cv2.imwrite(f'chk/lg{k}.jpg',cv2.resize(cr,(300,300)))
-import glob
-cv2.imwrite('chk/logos.jpg',np.hstack([cv2.imread(f'chk/lg{k}.jpg') for k in Q]))
+    wc=cv2.warpPerspective(can,M,(Ww,Hh),flags=cv2.INTER_AREA)
+    a=np.clip(wc[:,:,3:]/255.0*1.35,0,1)**0.8;col=wc[:,:,:3]
+    # luz del parche: el parche original suavizado, normalizado a su brillo medio
+    m=np.zeros((Hh,Ww),np.uint8);cv2.fillConvexPoly(m,np.int32(q),255)
+    pm=np.array(cv2.mean(im,mask=m)[:3],np.float32)
+    shade=cv2.GaussianBlur(im,(0,0),max(1.0,w/40))/np.maximum(pm,1)
+    shade=np.clip(shade.mean(2,keepdims=True),0.6,1.35)
+    # tinta: color del logo con la luz del parche y una pizca del tono crema (aspecto de impresión en tela)
+    ink=np.clip(col*np.minimum(shade,1.05),0,255)
+    g=ink.mean(2,keepdims=True);ink=np.clip(g+(ink-g)*1.25,0,255)
+    grain=(im-cv2.GaussianBlur(im,(0,0),1.2))   # textura de la tela
+    out=im*(1-a)+(ink+grain*0.5)*a
+    cv2.imwrite(f'sf_logo/y{k}.png',np.clip(out,0,255).astype(np.uint8))
+    c=q.mean(0).astype(int);r=int(max(w,h)*0.9)+6
+    crop=np.clip(out,0,255).astype(np.uint8)[c[1]-r:c[1]+r,c[0]-r:c[0]+r]
+    tiles.append(cv2.resize(crop,(300,300),interpolation=cv2.INTER_CUBIC))
+cv2.imwrite('chk/logos2.jpg',np.hstack(tiles))
