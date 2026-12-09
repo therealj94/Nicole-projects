@@ -77,13 +77,21 @@ for g in segs:
         f = f'ov/sub_{v}.png'; sub(EN[v]).save(f); ovs.append((f, g['start'] + a, g['start'] + a + vd + 0.2))
 endcard().save('ov/end.png'); ovs.append(('ov/end.png', t, TOTAL))
 inp = []; fc = []
+XF = {'e05': 0.9}  # fundido suave de este cuadro al siguiente
+ext = {}
+for i, g in enumerate(segs):
+    if g['id'] in XF: ext[i] = ext.get(i, 0) + XF[g['id']] / 2; ext[i + 1] = ext.get(i + 1, 0) + XF[g['id']] / 2
 for i, g in enumerate(segs):
     inp += ['-i', f"clips/{g['id']}.mp4"]
-    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{g['len']:.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v{i}]")
+    fc.append(f"[{i}:v]tpad=stop_mode=clone:stop_duration=3,trim=0:{g['len'] + ext.get(i, 0):.3f},setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v{i}]")
 n = len(segs); last = segs[-1]
 inp += ['-ss', f"{min(last['len'], dur('clips/' + last['id'] + '.mp4')) - 0.1:.3f}", '-i', f"clips/{last['id']}.mp4"]
 fc.append(f"[{n}:v]trim=0:0.05,setpts=PTS-STARTPTS,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,tpad=stop_mode=clone:stop_duration={END}[vend]")
-fc.append(''.join(f'[v{i}]' for i in range(n)) + f'[vend]concat=n={n + 1}:v=1:a=0[base]')
+lab = [f'[v{i}]' for i in range(n)]
+for i, g in enumerate(segs):
+    if g['id'] in XF:
+        d = XF[g['id']]; fc.append(f"{lab[i]}{lab[i + 1]}xfade=transition=fade:duration={d}:offset={g['len'] - d / 2:.3f}[x{i}]"); lab[i] = f'[x{i}]'; lab[i + 1] = ''
+fc.append(''.join(l for l in lab if l) + f"[vend]concat=n={sum(1 for l in lab if l) + 1}:v=1:a=0[base]")
 cur = 'base'; k = n + 1
 for j, (f, a, b) in enumerate(ovs):
     inp += ['-loop', '1', '-t', f'{TOTAL:.2f}', '-i', f]

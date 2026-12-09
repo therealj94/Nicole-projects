@@ -52,3 +52,11 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - Sin logos de marcas en productos.
 - Cada personaje lleva su ficha aprobada conectada como referencia. No cambiar el diseño ni la voz de un personaje sin preguntar.
 - Voces de cada serie: `rutas-secretas/VOCES.md` y `kevin-y-las-estatuas/VOCES.md`.
+
+## 6. Animación fluida (pedido de Nicole, dic. 2026)
+Omoa y La Esperanza se vieron menos fluidos que Yoro, Marimba y Pulhapanzak. Al medirlo, los clips tenían cerca de 40 % menos movimiento (mucha "cámara fija" y personajes parados hablando) y varios clips de solo 3 segundos. Desde ahora:
+- Clips de Kling de 5 segundos como mínimo (nunca 3 s). Las tomas largas, de 8 a 10 s.
+- Siempre algo en movimiento: un movimiento de cámara suave (acercarse, alejarse, deslizarse o girar alrededor) y acción continua de los personajes (caminar, gesticular, el pelo y la ropa moviéndose, el viento o la neblina pasando). No escribir "Static camera" salvo que se pida.
+- El clip debe durar más que el tramo que se usa en el montaje, para que no se congele el último cuadro.
+- Cuando cambia de golpe el lugar o la dirección en que caminan, usar un fundido suave entre tomas en vez de un corte seco.
+- Al ensayar ahora con la misma voz, se cuenta lo que dura de verdad la frase y se elige la duración del clip a partir de eso.
