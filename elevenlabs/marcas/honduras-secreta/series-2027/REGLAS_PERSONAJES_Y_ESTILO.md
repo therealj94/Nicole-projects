@@ -59,4 +59,4 @@ Omoa y La Esperanza se vieron menos fluidos que Yoro, Marimba y Pulhapanzak. Al 
 - Siempre algo en movimiento: un movimiento de cámara suave (acercarse, alejarse, deslizarse o girar alrededor) y acción continua de los personajes (caminar, gesticular, el pelo y la ropa moviéndose, el viento o la neblina pasando). No escribir "Static camera" salvo que se pida.
 - El clip debe durar más que el tramo que se usa en el montaje, para que no se congele el último cuadro.
 - Cuando cambia de golpe el lugar o la dirección en que caminan, usar un fundido suave entre tomas en vez de un corte seco.
-- Al ensayar ahora con la misma voz, se cuenta lo que dura de verdad la frase y se elige la duración del clip a partir de eso.
+- La duración de cada clip se elige a partir de lo que dura de verdad la voz de esa escena, más un margen.
