@@ -25,7 +25,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
   - «Secreta» en cursiva verde.
   - «más de lo que imaginas!».
   - La guacamaya volando a la derecha.
-- **Paso obligatorio:** la IA casi nunca dibuja bien el logo. En cada cuadro final se pega el logo oficial sobre el parche, ajustado a la perspectiva y a la luz del cuadro, y se revisa con zoom. En video se usa `hat_logo.py`.
+- **Paso obligatorio:** la IA casi nunca dibuja bien el logo. En cada cuadro final se pega el logo oficial sobre el parche, ajustado a la perspectiva y a la luz del cuadro, y se revisa con zoom. En video se usa `logo_track.py` (sigue el sombrero desde cuadros clave y pega el logo oficial cuadro por cuadro; se revisa con zoom en varias tomas).
 - **Voz:** solo «José latam» (`5rpOswWClIYBLr0xKelj`).
   - Acento latinoamericano y hondureño, nunca de España.
   - Sin etiquetas de tono en femenino; frases no demasiado cortas; natural, sin estirar el audio ni usar cambiador de voz.
