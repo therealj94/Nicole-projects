@@ -32,17 +32,17 @@ EN = {'p1_01': "This is my home... the Río Plátano rainforest.",
  'p2_17': "We can help: protect the forest, never buy wild birds, and report it if we see one in a cage.",
  'p2_18': "Yu... the sun. My home is beautiful. Help me keep it alive."}
 if PART == '1':
-    SEG = [('p1_01', ['p1_01'], 'jungle', .3, 4.6), ('p1_02', ['p1_02'], 'wings', .45, 0), ('p1_03', ['p1_03a', 'p1_03b'], 'river', .25, 0),
-           ('p1_04', ['p1_04', 'p1_04ba', 'p1_04bb'], 'purr', .4, 0), ('p1_05', ['p1_05'], 'paddle', .35, 0), ('p1_06', ['p1_06a', 'p1_06b'], 'river', .25, 0),
-           ('p1_07', ['p1_07'], 'lagoon', .35, 0), ('p1_08', ['p1_08a', 'p1_08b'], 'village', .3, 0), ('p1_09', ['p1_09a', 'p1_09b'], 'glow', .4, 0),
+    SEG = [('p1_01', ['p1_01'], 'jungle', .3, 4.6), ('p1_02', [('p1_02', 1.6)], 'wings', .45, 0), ('p1_03', [('p1_03a', 0.05), ('p1_03b', 2.5)], 'river', .25, 0),
+           ('p1_04', [('p1_04ba', 0.6), ('p1_04bb', 2.45), ('p1_04', 6.3)], 'purr', .4, 0), ('p1_05', ['p1_05'], 'paddle', .35, 0), ('p1_06', ['p1_06a', 'p1_06b'], 'river', .25, 0),
+           ('p1_07', [('p1_07', 2.2)], 'lagoon', .35, 0), ('p1_08', [('p1_08a', 0.3), ('p1_08b', 6.6)], 'village', .3, 0), ('p1_09', ['p1_09a', 'p1_09b'], 'glow', .4, 0),
            ('p1_10', ['p1_10'], 'parrots', .35, 0), ('p1_11', ['p1_10b'], 'wings', .35, 0)]
     TITLE = ('Apawsa, la voz', 'del río Plátano'); MUS = 'au/musica_p1.mp3'; OUT = 'out/Rio_Platano_Parte1_vertical.mp4'
     TAGS = [('p1_02', 'Río Plátano, La Mosquitia')]; XF = {'p1_06': 1.0, 'p1_07': 1.0}; GOLD = ()
     END_TXT = ('Continuará...', 'To be continued...', '¿Qué esconde la pluma de Apawsa?', "What is Apawsa's feather hiding?")
 else:
     SEG = [('p1_11', ['p2_00'], 'wings', .35, 3.6), ('p2_11', ['p2_11'], 'leaves', .3, 0), ('p2_12', ['p2_12'], 'parrots', .35, 0),
-           ('p2_13', ['p2_13'], 'wind', .45, 0), ('p2_14', ['p2_14'], 'wind', .35, 0), ('p2_15', ['p2_15a', 'p2_15b'], 'wind', .25, 0),
-           ('p2_16', ['p2_16', 'p2_16b'], 'leaves', .25, 0), ('p2_17', ['p2_17'], 'river', .3, 0), ('p2_18', ['p2_18'], 'jungle', .3, 0)]
+           ('p2_13', [('p2_13', 3.4)], 'wind', .45, 0), ('p2_14', ['p2_14'], 'wind', .35, 0), ('p2_15', ['p2_15a', 'p2_15b'], 'wind', .25, 0),
+           ('p2_16', [('p2_16', 1.4), ('p2_16b', 3.75)], 'leaves', .25, 0), ('p2_17', ['p2_17'], 'river', .3, 0), ('p2_18', ['p2_18'], 'jungle', .3, 0)]
     TITLE = ('La pluma', 'de Pankira'); MUS = 'au/musica_p2.mp3'; OUT = 'out/Rio_Platano_Parte2_vertical.mp4'
     TAGS = []; XF = {'p1_11': 1.0, 'p2_12': 1.0}; GOLD = ('p2_11', 'p2_12')
     END_TXT = ('¡Gracias por acompañarnos!', 'Thank you for joining us!', '¿Cómo cuidarías tú la selva?', 'How would you protect the rainforest?')
@@ -65,6 +65,7 @@ segs = []; t = 0.0; PRE, GAP = 0.3, 0.25
 for sid, vs, sfx, vol, fixed in SEG:
     lines = []; x = PRE
     for v in vs:
+        if isinstance(v, tuple): v, x = v
         vd = dur(f'vo/{v}.wav'); lines.append((v, x, vd)); x += vd + GAP
     L = max(2.4, fixed, x - GAP + 0.45)
     segs.append(dict(id=sid, start=t, len=L, lines=lines, sfx=sfx, vol=vol)); t += L
@@ -76,8 +77,10 @@ for i, (sid, txt) in enumerate(TAGS):
 if GOLD:
     f = f'ov/{P}tag_m.png'; tag('Recuerdo').save(f); ovs.append((f, sg[GOLD[0]]['start'] + 0.5, sg[GOLD[-1]]['start'] + sg[GOLD[-1]]['len'] - 0.5))
 for g in segs:
-    for v, a, vd in g['lines']:
-        f = f'ov/sub_{v}.png'; sub(EN[v]).save(f); ovs.append((f, g['start'] + a, g['start'] + a + vd + 0.2))
+    for i, (v, a, vd) in enumerate(g['lines']):
+        e = a + vd + 0.2
+        if i + 1 < len(g['lines']): e = min(e, g['lines'][i + 1][1] - 0.02)
+        f = f'ov/sub_{v}.png'; sub(EN[v]).save(f); ovs.append((f, g['start'] + a, g['start'] + e))
 endcard2().save(f'ov/{P}end.png'); ovs.append((f'ov/{P}end.png', t, TOTAL))
 inp = []; fc = []
 GR = ',colorbalance=rs=0.10:gs=0.03:bs=-0.10:rm=0.06:bm=-0.06,eq=saturation=0.85:brightness=0.03,vignette=PI/4.5'
