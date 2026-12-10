@@ -47,6 +47,11 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
   - Voz: LUCIA - SUAVE, CÁLIDA, PLACENTERA (`pPM4mM2SeUKR5pdrzgwS`), Eleven v4.
 - **La goleta:** ficha en `rutas-secretas/ref/samuel/Barco_goleta_ficha.png`.
 
+## 4b. Personajes de La Mosquitia (Ciudad Blanca)
+- **Dulce:** niña pech de 10 años de Dulce Nombre de Culmí. Ficha `ciudad-blanca/Ficha_Dulce_y_Moski.pdf`, referencia `ciudad-blanca/referencias/Ref_Dulce.jpg`.
+  - Voz: Blue (`xYrwTY3IRh6VBodoZUNN`), tono subido 8 % (rubberband pitch=1.08). Opción 2, aprobada por Nicole.
+- **Moski:** jaguarcito con manchas de piedra tallada que brillan cerca de las ruinas y collar de semillas. Referencia `ciudad-blanca/referencias/Ref_Moski.jpg`. No habla: solo sonidos de cachorro.
+
 ## 5. Otras reglas
 - No tapar caras con texto. Dejar libre de caras el 15 % superior del cuadro, que es donde van los subtítulos.
 - Sin logos de marcas en productos.
