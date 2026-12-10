@@ -8,12 +8,12 @@
 - Por qué ella: según Wikipedia (La Ciudad Blanca), los pech cuentan que sus antepasados venían de la zona de la Ciudad Blanca.
 - Voz: niña hondureña de ~10 años, segura y cálida (voz nueva diseñada).
 
-## Piedrín (jaguarcito guardián)
+## Moski (jaguarcito guardián)
 - Cachorro de jaguar, curioso y travieso; amigo de Dulce, al principio desconfía de Colmillín y terminan siendo inseparables.
 - Manchas de piedra tallada: grabados como los de las esculturas halladas en 2015 (cabeza de jaguar, vasija con zopilote, jarrones con serpientes; National Geographic). Brillan suave, dorado cálido, cerca de las ruinas (toque mágico de la serie, no es un dato).
 - Collar de semillas: hecho por Dulce; los pech hacen collares de semillas (Pueblos Indígenas). Semillas naturales cafés y rojas, sin dientes de animales.
 - Voz: sin palabras; gruñiditos, ronroneos y maullidos de cachorro.
-- Nombre: "Piedrín", por sus manchas de piedra; diminutivo catracho como Colmillín.
+- Nombre: "Moski", por La Mosquitia.
 
 ## No usado (sin respaldo)
 - Nombres o palabras en idioma pech (fuentes no coinciden).
