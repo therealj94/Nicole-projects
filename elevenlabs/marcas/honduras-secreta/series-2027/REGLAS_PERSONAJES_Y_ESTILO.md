@@ -53,6 +53,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - **Dulce:** niña pech de 10 años de Dulce Nombre de Culmí. Ficha `ciudad-blanca/Ficha_Dulce_y_Moski.pdf`, referencia `ciudad-blanca/referencias/Ref_Dulce.jpg`.
   - Voz: Blue (`xYrwTY3IRh6VBodoZUNN`), tono subido 8 % (rubberband pitch=1.08). Opción 2, aprobada por Nicole.
 - **Moski:** jaguarcito con manchas de piedra tallada que brillan cerca de las ruinas y collar de semillas. Referencia `ciudad-blanca/referencias/Ref_Moski.jpg`. No habla: solo sonidos de cachorro.
+- **Don Amapo:** la Isla del Tigre (Amapala) como volcán-abuelo dormilón con cara (ojos de claros en la selva, cejas de árboles, sonrisa de roca oscura, nubecita de vapor; sin lava). Referencia `amapala/referencias/Ref_DonAmapo.jpg` (nodo S05foW2YpFuzg20zEPuF). Voz: «Oslo - Grandpa Storyteller» (`2lj4aExF052KSi14NJCI`) con eleven_v4.
 - **Apawsa:** guacamaya verde mayor (*Ara ambiguus*), narrador del episodio del Río Plátano. Pañuelo de tela de tuno con una guacamaya pintada y la pluma roja de su mamá Pankira en el nudo. Referencia `ciudad-blanca/referencias/Ref_Apawsa.jpg` (nodo zyq6h0XN81UTQLSLZ3rk base; final wa0lC3EoQaN1IwAETJaY). Voz: WOY6pnQ1WCg0mrOZ54lM, pitch 1.06, acelerada un poco (sale lenta). Es primo de Colmillín. Enseña palabras sueltas en misquito (diccionario Matamoros, CIDCA 1996); nunca frases completas.
 
 ## 5. Otras reglas
