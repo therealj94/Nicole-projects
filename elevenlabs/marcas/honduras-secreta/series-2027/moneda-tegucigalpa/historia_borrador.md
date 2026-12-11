@@ -1,0 +1,10 @@
+# La Moneda de Tegucigalpa — historia (9 escenas, ~55 s)
+1. Centro de Tegucigalpa, frente al edificio colonial. Kevin: "¡Estamos en el centro de Tegucigalpa! Este edificio guarda un secreto brillante."
+2. Lucía: "¿Un tesoro?" Camila: "Casi… ¡plata!"
+3. Recuerdo sepia, minas en los cerros. Camila: "Tegucigalpa nació en 1578 como un pueblo minero de plata."
+4. Recuerdo, mulas con plata por el camino. Kevin: "Al principio, la plata se llevaba hasta Guatemala para hacer monedas."
+5. Recuerdo 1780, construyen el edificio. Camila: "Por eso, en 1780 se empezó esta casa para recibir la plata."
+6. Recuerdo, un artesano talla el molde y golpea la moneda. Kevin: "Y después, aquí mismo se hicieron monedas… ¡con moldes tallados a mano!"
+7. Vitrina con monedas viejas. Lucía: "¡Esta salió chueca!" Camila: "Muchas salían disparejas… y con el tiempo llevaron menos plata y más cobre."
+8. Adentro, libros. Kevin: "Hoy este edificio es la Biblioteca Nacional… ¡uno de los más antiguos de la ciudad!"
+9. Colmillín con una moneda brillante. Tarjeta: "¿Tenés una moneda antigua en casa?"
