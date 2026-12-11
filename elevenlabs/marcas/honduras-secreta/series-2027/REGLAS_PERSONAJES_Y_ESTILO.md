@@ -28,6 +28,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - **Paso obligatorio:** la IA casi nunca dibuja bien el logo. En cada cuadro final se pega el logo oficial sobre el parche, ajustado a la perspectiva y a la luz del cuadro, y se revisa con zoom. En video se usa `logo_track.py` (sigue el sombrero desde cuadros clave y pega el logo oficial cuadro por cuadro; se revisa con zoom en varias tomas).
 - **Referencia oficial de Colmillín (desde dic 2026):** `Colmillin_ref_logo_blanco.png`, con el logo oficial ya impreso en el parche (nodo "HS Colmillín ref con logo oficial", 2t2zlmcQcUMqmAofx81O). Se usa en todos los cuadros nuevos en lugar de la referencia vieja. Igual se sigue pegando el logo en el cuadro y reforzándolo en el video con `logo_track2.py`.
 - **Voz:** solo «José latam» (`5rpOswWClIYBLr0xKelj`).
+  - **Modelo obligatorio: eleven_v4** (`--model eleven_v4`). Con eleven_v3 suena más pausado y menos dinámico; Nicole lo rechazó (dic 2026).
   - Acento latinoamericano y hondureño, nunca de España.
   - Sin etiquetas de tono en femenino; frases no demasiado cortas; natural, sin estirar el audio ni usar cambiador de voz.
   - Antes de usar cada frase, comparar el timbre con frases ya aprobadas (correlación espectral ≥ 0,97). Si no llega, se regenera.
