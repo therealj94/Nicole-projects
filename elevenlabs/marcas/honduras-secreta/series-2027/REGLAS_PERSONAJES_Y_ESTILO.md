@@ -30,6 +30,7 @@ Revisar ESTE archivo antes de generar cualquier cuadro, animación o voz. Si alg
 - **Voz:** solo «José latam» (`5rpOswWClIYBLr0xKelj`).
   - **Modelo obligatorio: eleven_v4** (`--model eleven_v4`). Con eleven_v3 suena más pausado y menos dinámico; Nicole lo rechazó (dic 2026).
 
+- **Logo en el sombrero: método aprobado (dic 2026).** Ya no se pega el logo con código. En cada cuadro donde Colmillín sale de frente se redibuja el sombrero con Seedream 5.5 (edición), conectando el cuadro + el logo oficial sobre fondo blanco (nodo `N99Dc63LvmSqfX7E7pCm`): parche crema bordado con costura, curvado con la copa, logo más grande. Prompt base: ver nodo `vpJDZBaE8VmrUKli4pAw`. Costo ~430 créditos por cuadro.
 - **Logo en el sombrero: aprobación previa.** Antes de animar cualquier escena con Colmillín, mandar a Nicole el acercamiento del sombrero con el logo ya pegado en cada cuadro y esperar su aprobación (pedido de Nicole, dic 2026).
   - Acento latinoamericano y hondureño, nunca de España.
   - Sin etiquetas de tono en femenino; frases no demasiado cortas; natural, sin estirar el audio ni usar cambiador de voz.
