@@ -10,7 +10,7 @@ EN = {'e01a': "Today we're going to talk about some of the ethnic groups we can 
  'e04': "In Olancho and Colón live the Pech... and in Olancho, the Nahua.",
  'e05': "In La Mosquitia, among rivers and jungle, the Miskito and the Tawahka.",
  'e06': "And on the coast, the Garifuna!",
- 'e07': "And in the Bay Islands, the English-speaking Black people.",
+ 'e07': "And in the Bay Islands, the English-speaking Afro-descendants.",
  'e08': "And some of these peoples still speak their own language!",
  'e09': "Many peoples... one single Honduras!"}
 import json as _j

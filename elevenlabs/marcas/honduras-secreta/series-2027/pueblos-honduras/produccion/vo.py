@@ -11,7 +11,7 @@ L=[
 ('e04','C','En Olancho y Colón viven los pech… y en Olancho, los nahuas.'),
 ('e05','K','En La Mosquitia, entre ríos y selva, los miskitos y los tawahkas.'),
 ('e06','L','¡Y en la costa, los garífunas!'),
-('e07','C','Y en las Islas de la Bahía, los negros de habla inglesa.'),
+('e07','C','Y en las Islas de la Bahía, los afrodescendientes de habla inglesa.'),
 ('e08','M','¡Y algunos de estos pueblos todavía hablan su propia lengua!'),
 ('e09','M','Muchos pueblos… ¡una sola Honduras!'),
 ]
