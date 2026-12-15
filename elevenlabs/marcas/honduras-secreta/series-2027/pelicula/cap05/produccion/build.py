@@ -2,7 +2,7 @@
 import sys, os, subprocess, json
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0, D)
 from lib_ov import *
-EN = {'c501': "From up here everything is green!", 'c502': "There are no roads here... only rivers.",
+EN = {'c501': "From up here everything is green!", 'c501b': "We landed! And now... by canoe!", 'c506b': "Solid ground! I'm getting off first!", 'c502': "There are no roads here... only rivers.",
  'c503': "Oh! It's a jaguar!", 'c504': "Don't worry, Moski is my best friend. Welcome to La Mosquitia.",
  'c505': "My grandma says this macaw marks the way to the big river.", 'c506': "Boss, that motor is going to give us away.",
  'c507': "My boots! They were imported!", 'c508': "Look! Moski is running to the river.",
@@ -10,14 +10,15 @@ EN = {'c501': "From up here everything is green!", 'c502': "There are no roads h
  'c511': "A green feather!", 'c512': "The next macaw... someone very special knows it."}
 import json as _j
 OFF = _j.load(open('offsets.json')) if os.path.exists('offsets.json') else {}
-SFX = {'t01': ('avioneta', .3), 't02': ('rio', .35), 't03': ('suspenso', .4), 't04': ('selva', .3), 't05': ('selva', .25), 't06': ('motor', .4), 't07': ('lodo', .45), 't08': ('carrera', .4), 't09': ('rugido', .45), 't10': ('selva', .3), 't11': ('hojas', .35), 't12': ('atardecer', .3)}
+SFX = {'t01': ('avioneta', .3), 't02': ('rio', .35), 't03': ('suspenso', .4), 't04': ('selva', .3), 't05': ('selva', .25), 't06': ('motor', .4), 't07': ('lodo', .45), 't08': ('carrera', .4), 't09': ('rugido', .45), 't10': ('selva', .3), 't11': ('hojas', .35), 't12': ('atardecer', .3), 't01b': ('rio', .3), 't03b': ('hojas', .35), 't06b': ('lodo', .45), 't09b': ('hojas', .35)}
 FIX = {k[:-4].split('/')[-1]: round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',k]).decode())-0.15, 2) for k in __import__('glob').glob('clips/*.mp4')}
 VO = {'t01': [('c501', 1.2)], 't02': [('c502', 1.2)], 't03': [('c503', 1.0)], 't04': [('c504', 1.4)], 't05': [('c505', 0.8)],
  't06': [('c506', 1.0)], 't07': [('c507', 0.8)], 't08': [('c508', 1.0)], 't09': [('c509', 1.2)], 't10': [('c510', 1.0)],
- 't11': [('c511', 1.6)], 't12': [('c512', 0.8)]}
-SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in [f't{i:02d}' for i in range(1,13)]]
+ 't11': [('c511', 1.6)], 't12': [('c512', 0.8)], 't01b': [('c501b', 0.8)], 't03b': [], 't06b': [('c506b', 0.8)], 't09b': []}
+ORD = ['t01','t01b','t02','t03','t03b','t04','t05','t06','t06b','t07','t08','t09','t09b','t10','t11','t12']
+SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ORD]
 TITLE = None; MUS = 'au/music.mp3'; OUT = 'out/Pelicula_Cap05.mp4'
-TAGS = [('t02', 'La Mosquitia, Gracias a Dios')]; XF = {f't{i:02d}': 0.5 for i in range(1,12)}; GOLD = ()
+TAGS = [('t02', 'La Mosquitia, Gracias a Dios')]; XF = {k: 0.5 for k in ORD[:-1]}; GOLD = ()
 END_TXT = None
 P = 'c5_'
 def title2():
