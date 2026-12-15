@@ -11,16 +11,22 @@ EN = {'c201': "They call this one the Cave of the Glowing Skulls.",
  'c205': "The second macaw! It points toward the sea!",
  'c206': "Help! My freshly pressed suit!",
  'c207': "Even those who misbehave deserve help.",
- 'c208': "Next stop... the Caribbean!"}
+ 'c208': "Next stop... the Caribbean!",
+ 'c2A': "Boss... it's really dark in here.",
+ 'c2B': "That macaw is mine! Whoa, whoa, whoa!",
+ 'c2C0': "Heeelp!",
+ 'c2C': "Someone needs help!",
+ 'c2D': "This... changes nothing."}
 import json as _j
 OFF = _j.load(open('offsets.json')) if os.path.exists('offsets.json') else {}
-SFX = {'t1': ('rio', .3), 't2': ('cueva', .3), 't3': ('gotas', .25), 't4': ('detector', .3), 't5': ('raspar', .3), 't6': ('chapuzon', .35), 't7': ('aleteo', .35), 't8': ('selva', .3)}
+SFX = {'t1': ('rio', .3), 't2': ('cueva', .3), 't3': ('gotas', .25), 't4': ('detector', .3), 't5': ('raspar', .3), 't6': ('chapuzon', .35), 't7': ('aleteo', .35), 't8': ('selva', .3), 'tA': ('cueva', .3), 'tB': ('gotas', .3), 'tC': ('aleteo', .35), 'tD': ('gotas', .25)}
 FIX = {k[:-4].split('/')[-1]: round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',k]).decode())-0.15, 2) for k in __import__('glob').glob('clips/*.mp4')}
 VO = {'t1': [('c201', OFF.get('c201', 1.0))], 't2': [('c202a', OFF.get('c202a', 0.6)), 'c202b'], 't3': [('c203', OFF.get('c203', 0.7))], 't4': [('c204a', OFF.get('c204a', 0.5)), 'c204b'],
- 't5': [('c205', OFF.get('c205', 1.0))], 't6': [('c206', OFF.get('c206', 0.8))], 't7': [('c207', OFF.get('c207', 1.2))], 't8': [('c208', OFF.get('c208', 1.0))]}
-SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ['t1','t2','t3','t4','t5','t6','t7','t8']]
+ 't5': [('c205', OFF.get('c205', 1.0))], 't6': [('c206', OFF.get('c206', 0.8))], 't7': [('c207', OFF.get('c207', 1.2))], 't8': [('c208', OFF.get('c208', 1.0))],
+ 'tA': [('c2A', 1.4)], 'tB': [('c2B', 0.5)], 'tC': [('c2C0', 0.2), ('c2C', 1.9)], 'tD': [('c2D', 2.0)]}
+SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ['t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD','t8']]
 TITLE = None; MUS = 'au/music.mp3'; OUT = 'out/Pelicula_Cap02.mp4'
-TAGS = [('t1', 'Cuevas de Talgua, Olancho')]; XF = {'t1': 0.5, 't2': 0.5, 't3': 0.5, 't4': 0.5, 't5': 0.5, 't6': 0.5, 't7': 0.5}; GOLD = ()
+TAGS = [('t1', 'Cuevas de Talgua, Olancho')]; XF = {k: 0.5 for k in ['t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD']}; GOLD = ()
 END_TXT = None
 P = 'c2_'
 def title2():
