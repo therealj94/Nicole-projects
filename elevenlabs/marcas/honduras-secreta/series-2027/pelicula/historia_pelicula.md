@@ -38,3 +38,7 @@ música original con tema principal; diseño de sonido; revisión de cada clip a
 
 ## Formato
 Película en horizontal 16:9 (YouTube). Capítulos para redes se recortan a vertical.
+
+## Montaje de los capítulos
+- Sin tarjeta de "Continuará" ni tarjeta final: cada capítulo termina limpio y empieza sin fundido, para unirlos en una sola película.
+- El título de la película solo va al inicio del capítulo 1.

@@ -45,7 +45,7 @@ for sid, vs, sfx, vol, fixed in SEG:
         vd = dur(f'vo/{v}.wav'); lines.append((v, x, vd)); x += vd + GAP
     L = max(2.4, fixed, x - GAP + 0.45)
     segs.append(dict(id=sid, start=t, len=L, lines=lines, sfx=sfx, vol=vol)); t += L
-END = 4.0; TOTAL = t + END
+END = 0.05; TOTAL = t + END
 sg = {g['id']: g for g in segs}; P = 'c1_'
 ovs = []; title2().save(f'ov/{P}title.png'); ovs.append((f'ov/{P}title.png', 0.3, 3.0))
 for i, (sid, txt) in enumerate(TAGS):
@@ -57,7 +57,7 @@ for g in segs:
         e = a + vd + 0.2
         if i + 1 < len(g['lines']): e = min(e, g['lines'][i + 1][1] - 0.02)
         f = f'ov/sub_{v}.png'; sub(EN[v]).save(f); ovs.append((f, g['start'] + a, g['start'] + e))
-endcard2().save(f'ov/{P}end.png'); ovs.append((f'ov/{P}end.png', t, TOTAL))
+
 inp = []; fc = []
 GR = ',colorbalance=rs=0.10:gs=0.03:bs=-0.10:rm=0.06:bm=-0.06,eq=saturation=0.85:brightness=0.03,vignette=PI/4.5'
 ext = {}
@@ -84,7 +84,7 @@ for j, (f, a, b) in enumerate(ovs):
     inp += ['-loop', '1', '-t', f'{TOTAL:.2f}', '-i', f]
     fc.append(f"[{k}:v]format=rgba,fade=in:st={a:.2f}:d=0.2:alpha=1,fade=out:st={max(a, b - 0.2):.2f}:d=0.2:alpha=1[o{j}]")
     fc.append(f"[{cur}][o{j}]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[c{j}]"); cur = f'c{j}'; k += 1
-fc.append(f"[{cur}]fade=in:st=0:d=0.4,fade=out:st={TOTAL - 0.5:.2f}:d=0.5,format=yuv420p[vout]")
+fc.append(f"[{cur}]fade=in:st=0:d=0.4,format=yuv420p[vout]")
 ai = []; af = []; m = 0
 for g in segs:
     for v, a, vd in g['lines']:
@@ -94,7 +94,7 @@ for g in segs:
         ai += ['-i', f"au/{g['sfx']}.mp3"]; ms = int(g['start'] * 1000)
         af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,aloop=loop=3:size=2e6,atrim=0:{g['len'] + 0.3:.2f},afade=in:d=0.15,afade=out:st={max(0.1, g['len'] - 0.3):.2f}:d=0.5,volume={g['vol']},adelay={ms}|{ms}[a{m}]"); m += 1
 ai += ['-i', MUS]
-af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{TOTAL:.2f},volume='if(lt(t,3.6),0.40,if(gt(t,{t:.2f}),0.45,0.17))':eval=frame,afade=in:d=1,afade=out:st={TOTAL - 2.5:.2f}:d=2.5[mus]")
+af.append(f"[{k + m}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{TOTAL:.2f},volume='if(lt(t,3.6),0.40,if(gt(t,{t:.2f}),0.45,0.17))':eval=frame,afade=in:d=1,afade=out:st={TOTAL - 1.2:.2f}:d=1.2[mus]")
 af.append(''.join(f'[a{i}]' for i in range(m)) + f'[mus]amix=inputs={m + 1}:normalize=0:duration=longest,atrim=0:{TOTAL:.2f},alimiter=limit=0.95[aout]')
 cmd = ['ffmpeg', '-v', 'error', '-y'] + inp + ai + ['-filter_complex', ';'.join(fc + af), '-map', '[vout]', '-map', '[aout]',
        '-t', f'{TOTAL:.2f}', '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT]
