@@ -15,3 +15,11 @@ Horizontal 16:9 · 12 escenas · ~70 s · sin título ni "Continuará" (pega con
 12. Cierre al atardecer: Dulce señala el río grande. — DULCE: "La siguiente guacamaya… la conoce alguien muy especial."
 
 Datos: en La Mosquitia casi no hay carreteras; se viaja en avioneta y por río en pipante. Moski no habla (sonidos de cachorro). Dulce es niña pech (ficha aprobada).
+
+## Revisión de fluidez (escenas puente agregadas)
+- 1b [Puente] La avioneta aterriza junto al río y los niños caminan al pipante. — KEVIN: "¡Aterrizamos! Y ahora… ¡en pipante!"
+- 3 (repetida) Los ojos entre los arbustos, ahora de día con neblina (misma luz que el pipante).
+- 3b [Puente] Moski sale del mismo arbusto donde estaban los ojos.
+- 4 (repetida) Dulce sale detrás de Moski en la misma orilla, con el pipante a la izquierda.
+- 6b [Puente] El pipante de los villanos llega a la orilla y Billetón salta al lodo. — BILLETÓN: "¡Tierra firme! ¡Yo bajo primero!"
+- 9b [Puente] Mientras los villanos huyen, Garrobín salta de su pipante y se esconde en los arbustos (por eso luego aparece con la pluma).
