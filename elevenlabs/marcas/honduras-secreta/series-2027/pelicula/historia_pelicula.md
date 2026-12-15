@@ -30,3 +30,11 @@ guacamaya roja como ave nacional) antes de escribir diálogos.
 Guion con estructura de tres actos y suspenso por capítulo; bosquejos de cada capítulo antes de generar;
 hojas de referencia de cada personaje; lista de tomas con planos variados; continuidad de luz y vestuario;
 música original con tema principal; diseño de sonido; revisión de cada clip antes del montaje.
+
+## Voces aprobadas (eleven_v4)
+- Don Billetón: MS8Qo3Hvu9TAfl6zv8lS (Ernesto, pícaro y burlón)
+- Chepe Pala: I1n8B4pOly0qmOu46LFX (Alejandro, joven y amigable)
+- Tencha Dron: zJtOCbdQjTZt7YZtkRDP (Natalia, juvenil y expresiva)
+
+## Formato
+Película en horizontal 16:9 (YouTube). Capítulos para redes se recortan a vertical.
