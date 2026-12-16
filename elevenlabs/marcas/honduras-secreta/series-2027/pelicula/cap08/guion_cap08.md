@@ -50,3 +50,9 @@ Duración estimada: ~85 s. Sin título ni "Continuará"; enlaza con cap. 9 (la t
 - La Campa, Lempira: pueblo lenca conocido por su cerámica de barro rojo.
 - Copán: ciudad maya en el occidente de Honduras.
 - Fuentes: Wikipedia (La Campa, Lenca); La Prensa (La Campa, artesanía lenca).
+
+## Escenas puente añadidas al inicio (enlace con el final del cap. 7)
+0a. [PUENTE] Noche: la lancha llega al muelle de tierra firme; Don Amapo se ve a lo lejos. Lucía bosteza.
+    LUCÍA: "Ya se hizo de noche… ¿y ahora a dónde vamos?" · COLMILLÍN: "Mañana temprano subimos a las montañas de Lempira."
+0b. [PUENTE] Amanecer junto al muelle: los niños suben al pickup.
+    CAMILA: "¡Este pickup nos lleva hasta La Campa!" · KEVIN: "¡Rumbo al occidente!"
