@@ -2,7 +2,9 @@
 import sys, os, subprocess, json
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0, D)
 from lib_ov import *
-EN = {'c801a': "Yesterday it was hot and today it's cold!", 'c801b': "That's because we're in the mountains of Lempira.",
+EN = {'c800a': "It's already night... so where do we go now?", 'c800b': "Early tomorrow we'll climb the mountains of Lempira.",
+ 'c800c': "This pickup will take us all the way to La Campa!", 'c800d': "Off to the west!",
+ 'c801a': "Yesterday it was hot and today it's cold!", 'c801b': "That's because we're in the mountains of Lempira.",
  'c802': "In La Campa, the Lenca people make pots of red clay.", 'c803': "Good morning! May we come in?",
  'c804': "They look like the color of the sunset!", 'c805a': "This macaw is just like the one on the map!",
  'c805b': "And those carved stones... they're from Copán, the city of the Maya!", 'c806': "We're almost there! It's the last macaw!",
@@ -11,13 +13,13 @@ EN = {'c801a': "Yesterday it was hot and today it's cold!", 'c801b': "That's bec
  'c811': "Well done, little iguana.", 'c812': "Let's go to Copán!", 'c813a': "A storm is coming...", 'c813b': "We have to get there before dark."}
 import json as _j
 OFF = {}
-SFX = {'t01': ('camioneta', .35), 't02': ('pueblo', .35), 't03': ('pueblo', .3), 't04': ('taller', .4), 't05': ('magia', .4), 't06': ('magia', .3),
+SFX = {'t00a': ('noche', .35), 't00b': ('amanecer', .35), 't01': ('camioneta', .35), 't02': ('pueblo', .35), 't03': ('pueblo', .3), 't04': ('taller', .4), 't05': ('magia', .4), 't06': ('magia', .3),
  't07': ('dron', .35), 't08': ('dron', .2), 't09': ('dron', .25), 't10': ('splash', .5), 't11': ('pueblo', .2), 't12': ('pueblo', .2), 't13': ('trueno', .45)}
 FIX = {k[:-4].split('/')[-1]: round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',k]).decode())-0.15, 2) for k in __import__('glob').glob('clips/*.mp4')}
-VO = {'t01': [('c801a', 0.8), 'c801b'], 't02': [('c802', 0.8)], 't03': [('c803', 0.8)], 't04': [('c804', 1.0)],
+VO = {'t00a': [('c800a', 0.8), 'c800b'], 't00b': [('c800c', 0.6), 'c800d'], 't01': [('c801a', 0.8), 'c801b'], 't02': [('c802', 0.8)], 't03': [('c803', 0.8)], 't04': [('c804', 1.0)],
  't05': [('c805a', 0.6), 'c805b'], 't06': [('c806', 0.8)], 't07': [('c807', 0.8)], 't08': [('c808', 1.0)], 't09': [('c809', 1.0)],
  't10': [('c810a', 0.8), 'c810b'], 't11': [('c811', 1.2)], 't12': [('c812', 1.0)], 't13': [('c813a', 1.0), 'c813b']}
-ORD = ['t%02d' % i for i in range(1, 14)]
+ORD = ['t00a', 't00b'] + ['t%02d' % i for i in range(1, 14)]
 SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ORD]
 TITLE = None; MUS = 'au/music.mp3'; OUT = 'out/Pelicula_Cap08.mp4'
 TAGS = [('t02', 'La Campa, Lempira')]; XF = {k: 0.5 for k in ORD[:-1]}; GOLD = ()
