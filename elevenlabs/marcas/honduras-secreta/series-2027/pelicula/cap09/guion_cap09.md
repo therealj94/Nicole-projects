@@ -8,6 +8,8 @@ Duración estimada: ~95 s · 14 escenas · horizontal 16:9
 - 13–14: amanecer limpio, luz dorada (enlaza con el amanecer de Copán del cap. 10)
 
 ## Escenas
+0. [PUENTE] Al final de La Campa empieza a llover; los niños corren al pickup.
+   COLMILLÍN: "¡Rápido, todos al pickup!" · LUCÍA: "¡Ay, ya empezó a llover!"
 1. [PUENTE] El pickup en el camino de lodo; un pino caído bloquea el paso.
    KEVIN: "¡Un árbol bloquea el camino!" · COLMILLÍN: "Copán está cerca… ¡sigamos a pie!"
 2. Los niños con impermeables caminan bajo la lluvia, agarrados de la mano.
@@ -38,6 +40,7 @@ Duración estimada: ~95 s · 14 escenas · horizontal 16:9
     KEVIN: "¡Miren! ¡Allá está Copán!"
 
 ## Análisis de fluidez
+- Enlace con el cap. 8: los niños vuelven al pickup bajo la lluvia en La Campa (0).
 - Cómo pasan del pickup a caminar: el árbol caído (1).
 - De dónde salen los villanos: su carro atascado detrás (3), por eso Billetón aparece de los arbustos (4).
 - Por qué no usan el dron: la lluvia (3).
