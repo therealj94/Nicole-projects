@@ -24,3 +24,11 @@ Personajes: Kevin, Camila, Lucía, Colmillín, Dulce, Moski, Garrobín (ya con l
 - La guacamaya verde mayor está en peligro (UNESCO, lista indicativa; BirdLife).
 - Amenazas: tala ilegal y ganadería (UNESCO, Mongabay). En este capítulo se habla de la amenaza del comercio de aves sin violencia ni daño.
 - Pankira ("hermosa" en misquito) tiene una sola fuente: confirmar con un hablante de misquito antes de publicar.
+
+## Revisión de fluidez y diálogo (6 escenas nuevas)
+- 2b. Dulce reconoce a Apawsa (enlace con el final del cap. 5). DULCE: "¡Apawsa! Ella es la amiga especial de la que les hablé."
+- 4b. Kevin explica el peligro. KEVIN: "La guacamaya verde está en peligro… por la tala de la selva y porque las atrapan para venderlas."
+- 8b. [Puente] Los niños bajan del pipante y siguen a Colmillín por la selva. COLMILLÍN: "¡Por aquí! ¡Sigan el grito de Apawsa!"
+- 11b. [Puente] Apawsa baja del nido al hombro de Lucía. APAWSA: "Gracias, panas. Ustedes cuidaron a mis hijos."
+- 12b. Dulce y Moski se quedan. DULCE: "Moski y yo nos quedamos a cuidar el nido. Ustedes sigan el mapa."
+- 14b. [Puente] Los villanos ven despegar la avioneta. BILLETÓN: "¡Van al sur! ¡Ese tesoro sigue siendo mío!"
