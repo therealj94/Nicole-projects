@@ -8,15 +8,15 @@ EN = {'c601': "The Río Plátano Reserve has been a World Heritage Site since 19
  'c607a': "Boss, there's a nest here...", 'c607b': "Those macaws are worth a fortune!", 'c608': "My nest!",
  'c609': "No, boss. Not that.", 'c610a': "Well done, Tencha.", 'c610b': "Traitors! Both of you!",
  'c611': "They're okay!", 'c612a': "The one who knows everything is grandpa volcano, in the Gulf of Fonseca.",
- 'c612b': "It's the island of Amapala!", 'c613': "We'll take care of you, Apawsa!", 'c614': "Let's head south!"}
+ 'c612b': "It's the island of Amapala!", 'c613': "We'll take care of you, Apawsa!", 'c614': "Let's head south!", 'c602b': "Apawsa! She's the special friend I told you about.", 'c604b': "The great green macaw is endangered... because of logging and because they're caught to be sold.", 'c608b': "This way! Follow Apawsa's call!", 'c611b': "Thank you, panas. You took care of my babies.", 'c612c': "Moski and I will stay to protect the nest. You follow the map.", 'c614b': "They're heading south! That treasure is still mine!"}
 import json as _j
 OFF = {}
-SFX = {'t01': ('rio', .35), 't02': ('alas', .4), 't03': ('rio', .25), 't04': ('triste', .3), 't05': ('selva', .25), 't06': ('dron', .4), 't07': ('dron', .35), 't08': ('alas', .4), 't09': ('dron', .2), 't10': ('comico', .35), 't11': ('selva', .3), 't12': ('magia', .35), 't13': ('rugido', .4), 't14': ('noche', .35)}
+SFX = {'t01': ('rio', .35), 't02': ('alas', .4), 't03': ('rio', .25), 't04': ('triste', .3), 't05': ('selva', .25), 't06': ('dron', .4), 't07': ('dron', .35), 't08': ('alas', .4), 't09': ('dron', .2), 't10': ('comico', .35), 't11': ('selva', .3), 't12': ('magia', .35), 't13': ('rugido', .4), 't14': ('noche', .35), 't02b': ('rio', .3), 't04b': ('triste', .25), 't08b': ('selva', .35), 't11b': ('selva', .25), 't12b': ('selva', .2), 't14b': ('noche', .35)}
 FIX = {k[:-4].split('/')[-1]: round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',k]).decode())-0.15, 2) for k in __import__('glob').glob('clips/*.mp4')}
 VO = {'t01': [('c601', 0.8)], 't02': [('c602', 1.2)], 't03': [('c603', 0.6)], 't04': [('c604', 0.6)], 't05': [('c605', 0.8)],
  't06': [('c606', 1.2)], 't07': [('c607a', 0.8), 'c607b'], 't08': [('c608', 1.0)], 't09': [('c609', 1.6)], 't10': [('c610a', 0.8), 'c610b'],
- 't11': [('c611', 1.4)], 't12': [('c612a', 0.6), 'c612b'], 't13': [('c613', 1.2)], 't14': [('c614', 1.6)]}
-ORD = ['t%02d' % i for i in range(1, 15)]
+ 't11': [('c611', 1.4)], 't12': [('c612a', 0.6), 'c612b'], 't13': [('c613', 1.2)], 't14': [('c614', 1.6)], 't02b': [('c602b', 0.8)], 't04b': [('c604b', 0.6)], 't08b': [('c608b', 1.0)], 't11b': [('c611b', 0.8)], 't12b': [('c612c', 0.6)], 't14b': [('c614b', 1.0)]}
+ORD = ['t01','t02','t02b','t03','t04','t04b','t05','t06','t07','t08','t08b','t09','t10','t11','t11b','t12','t12b','t13','t14','t14b']
 SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ORD]
 TITLE = None; MUS = 'au/music.mp3'; OUT = 'out/Pelicula_Cap06.mp4'
 TAGS = [('t02', 'Biosfera del Río Plátano')]; XF = {k: 0.5 for k in ORD[:-1]}; GOLD = ()
