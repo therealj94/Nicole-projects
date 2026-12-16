@@ -2,7 +2,7 @@
 import sys, os, subprocess, json
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D); sys.path.insert(0, D)
 from lib_ov import *
-EN = {'c201': "They call this one the Cave of the Glowing Skulls.",
+EN = {'c20a1': "How much longer until we get to Olancho?", 'c20a2': "The Talgua caves are near Catacamas... almost there!", 'c20a3': "Olancho, here we come!", 'c20b1': "Boss, they're heading to Olancho.", 'c20b2': "Follow them, Chepe! That map will be mine.", 'c201': "They call this one the Cave of the Glowing Skulls.",
  'c202a': "What if there are ghosts?",
  'c202b': "Relax, there's only history here... and bats.",
  'c203': "They belonged to people who lived here about three thousand years ago. We don't touch them: we respect them.",
@@ -19,14 +19,14 @@ EN = {'c201': "They call this one the Cave of the Glowing Skulls.",
  'c2D': "This... changes nothing."}
 import json as _j
 OFF = _j.load(open('offsets.json')) if os.path.exists('offsets.json') else {}
-SFX = {'t1': ('rio', .3), 't2': ('cueva', .3), 't3': ('gotas', .25), 't4': ('detector', .3), 't5': ('raspar', .3), 't6': ('chapuzon', .35), 't7': ('aleteo', .35), 't8': ('selva', .3), 'tA': ('cueva', .3), 'tB': ('gotas', .3), 'tC': ('aleteo', .35), 'tD': ('gotas', .25)}
+SFX = {'t0a': ('bus', .35), 't0b': ('carro', .35), 't1': ('rio', .3), 't2': ('cueva', .3), 't3': ('gotas', .25), 't4': ('detector', .3), 't5': ('raspar', .3), 't6': ('chapuzon', .35), 't7': ('aleteo', .35), 't8': ('selva', .3), 'tA': ('cueva', .3), 'tB': ('gotas', .3), 'tC': ('aleteo', .35), 'tD': ('gotas', .25)}
 FIX = {k[:-4].split('/')[-1]: round(float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',k]).decode())-0.15, 2) for k in __import__('glob').glob('clips/*.mp4')}
-VO = {'t1': [('c201', OFF.get('c201', 1.0))], 't2': [('c202a', OFF.get('c202a', 0.6)), 'c202b'], 't3': [('c203', OFF.get('c203', 0.7))], 't4': [('c204a', OFF.get('c204a', 0.5)), 'c204b'],
+VO = {'t0a': [('c20a1', 0.6), 'c20a2', 'c20a3'], 't0b': [('c20b1', 0.6), 'c20b2'], 't1': [('c201', OFF.get('c201', 1.0))], 't2': [('c202a', OFF.get('c202a', 0.6)), 'c202b'], 't3': [('c203', OFF.get('c203', 0.7))], 't4': [('c204a', OFF.get('c204a', 0.5)), 'c204b'],
  't5': [('c205', OFF.get('c205', 1.0))], 't6': [('c206', OFF.get('c206', 0.8))], 't7': [('c207', OFF.get('c207', 1.2))], 't8': [('c208', OFF.get('c208', 1.0))],
  'tA': [('c2A', 1.4)], 'tB': [('c2B', 0.5)], 'tC': [('c2C0', 0.2), ('c2C', 1.9)], 'tD': [('c2D', 2.0)]}
-SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ['t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD','t8']]
+SEG = [(k, VO[k], SFX[k][0], SFX[k][1], FIX.get(k, 0)) for k in ['t0a','t0b','t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD','t8']]
 TITLE = None; MUS = 'au/music.mp3'; OUT = 'out/Pelicula_Cap02.mp4'
-TAGS = [('t1', 'Cuevas de Talgua, Olancho')]; XF = {k: 0.5 for k in ['t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD']}; GOLD = ()
+TAGS = [('t1', 'Cuevas de Talgua, Olancho')]; XF = {k: 0.5 for k in ['t0a','t0b','t1','t2','t3','tA','t4','t5','tB','tC','t6','t7','tD']}; GOLD = ()
 END_TXT = None
 P = 'c2_'
 def title2():
