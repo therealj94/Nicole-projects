@@ -18,7 +18,7 @@ logo = Image.open(f'{HERE}/../logo/logo_luxury_bella_spa_transparente.png').conv
 TXT = {
  'ES': {'cta': 'RESERVA TU CITA', 'addr': '191 Islip Ave · Islip, NY 11751'},
  'EN': {'cta': 'BOOK YOUR APPOINTMENT', 'addr': '191 Islip Ave · Islip, NY 11751'}}[LANG]
-PHONES = '(631) 365-6004  ·  (631) 569-1648'
+PHONES = '(631) 365-6004'
 
 def font(name, size, wght=None):
     f = ImageFont.truetype(f'{FD}/{name}', size)
