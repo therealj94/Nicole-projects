@@ -1,6 +1,6 @@
 # Wanaragua: la danza de las máscaras · guion
 Formato vertical 9:16 · ~85 s · 12 escenas · subtítulos arriba, sin tapar caras.
-Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Yeyo** (niño garífuna, ~10 años, nuevo) + **abuelo Fermín** (tamborero, nuevo).
+Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Yeyo** (niño garífuna, ~10 años, nuevo) + **abuelo Fermín** (tamborero): es el mismo ancestro de la estatua de madera de Kevin y las estatuas, ep. 3, ahora en persona; misma voz (YExhVa4bZONzeingloMX). Ref: referencias/Ref_Abuelo_Fermin.jpg (nodo He3Y9ziH2sm3tNuTuHh4). Yeyo: referencias/Ref_Yeyo.jpg (nodo qzwbM2O9YzFSw5EtDBsp).
 Luz: atardecer en la playa (1–2) → noche de Navidad con faroles y luces (3–12). Sin saltos de hora.
 
 1. **[Puente] Llegada al pueblo** — Atardecer, los niños caminan por la arena hacia un pueblo garífuna con casas de colores y luces de Navidad.
