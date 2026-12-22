@@ -1,6 +1,6 @@
 # Navidad catracha: 3 maneras de celebrarla · guion
 Vertical 9:16 · ~90 s · 13 escenas (9 nuevas + 4 clips reutilizados de Wanaragua) · subtítulos en inglés arriba, sin tapar caras.
-Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Rosita** (artesana de Trinidad, nueva) + vecinos de la posada (sin nombre).
+Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Rosita** (artesana de Trinidad, nueva, parche con el logo en el bolsillo del overol; ref referencias/Ref_Rosita_logo.jpg, nodo hkAJnCjP7o8KMawtNPbU del flujo upcTAKOCixvw53W3AUzJ) + vecinos de la posada (sin nombre).
 Etiquetas: "Trinidad, Santa Bárbara", "Tegucigalpa", "Costa norte · Pueblo garífuna".
 
 ## Intro
