@@ -20,6 +20,7 @@ Luz: atardecer en la playa (1–2) → noche de Navidad con faroles y luces (3�
    - Colmillín (se tapa con las alas): «¡Ni lo pienses! ¡Estas plumas son mías!»
    - Yeyo (riendo): «¡Ja! Tranquilo, mi corona ya está hecha.»
 7. **[Puente] El abuelo Fermín** — Junto a un farol, el abuelo toca el tambor.
+   - Kevin: «Abuelo… ¡usted se parece a la estatua del museo!» (el abuelo le guiña el ojo)
    - Abuelo: «Este es el primero, el que guía. Y aquel grandote es la segunda.»
    - Camila: «¿Y quién manda, el tambor o el bailarín?»
    - Abuelo: «El bailarín. El tambor sigue sus pies.»
