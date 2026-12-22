@@ -4,7 +4,7 @@
 - Modelo: `bytedance-seedream-5.5` · 9:16 · 2K · 1 generación por nodo
 - Referencias (connect_from): `a34P7VDuhHMrZLXapM5X` (estilo 3D), `2t2zlmcQcUMqmAofx81O` (Colmillín), `N99Dc63LvmSqfX7E7pCm` (logo)
 - La frase NO va en la imagen: se agrega después con código (zona libre: 20 % arriba, 25 % abajo).
-- Estado: nodos creados, **SIN generar**. Costo estimado (estimate_only): **15 300 créditos** (510 por imagen; aprox. USD 1,53). Pendiente de aprobación de Nicole.
+- Estado: **terminado** (22 dic 2026). 30 imágenes generadas; 01, 02, 19 y 26 se repitieron. Las versiones con frase están en `con_frase/` (y en `Navidad_catracha_30_con_frase.zip`), hechas con `frases.py` (cabecera "Cosas de catrachos en Navidad", número, frase y logo).
 
 | # | Frase | Escena | node_id |
 |---|-------|--------|---------|
