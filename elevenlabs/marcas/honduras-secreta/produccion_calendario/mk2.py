@@ -7,11 +7,11 @@ MES={1:'Enero',2:'Febrero',3:'Marzo',4:'Abril',5:'Mayo',6:'Junio',7:'Julio',8:'A
 A=OrderedDict()   # anclas: fecha -> (video, serie, tipo, nota)
 def a(d,v,s,t,n=''): A[d]=(v,s,t,n)
 # Navidad y fin de año
-a(D(2026,12,23),'Navidad catracha: 3 maneras de celebrarla','Especial de Navidad','nav','Estreno de temporada')
+a(D(2026,12,22),'Navidad catracha: 3 maneras de celebrarla','Especial de Navidad','nav','YA PUBLICADO HOY')
 a(D(2026,12,24),'La Encomienda','Especial de Navidad','nav','Nochebuena. Si ya salió el 13 de diciembre, se vuelve a compartir')
 a(D(2026,12,25),'Wanaragua: la danza de las máscaras','Pueblos de Honduras','nav','Navidad. La Wanaragua se baila de Navidad a Año Nuevo')
 a(D(2026,12,28),'Canciones de mi infancia (Parinde, Indio Gualcinse)','Cosas de hondureños','new','Vacaciones: nostalgia en familia')
-a(D(2026,12,30),'El Año Viejo','Especial de fin de año','nav','Un día antes del 31 para que circule')
+a(D(2026,12,31),'El Año Viejo','Especial de fin de año','nav','YA PROGRAMADO')
 a(D(2027,1,1),'¿Qué tan catracho sos? Test #1','Cosas de hondureños','new','Año Nuevo: arranque divertido')
 # Película: domingos
 caps=['El mapa en la biblioteca','Los huesos que brillan (Talgua)','Los secretos del fuerte (Omoa)','El arrecife (Roatán)','La niña de la selva (La Mosquitia)','El río y el lorito (Río Plátano)','Don Amapo (Amapala)','El barro que habla (La Campa)','La tormenta','El secreto de las guacamayas (Copán)']
@@ -66,9 +66,11 @@ a(D(2027,9,27),'El venado y la guacamaya, Parte 1','Símbolos nacionales','pat',
 a(D(2027,9,29),'El venado y la guacamaya, Parte 2','Símbolos nacionales','pat','')
 a(D(2027,10,1),'Morazán y el sueño de Centroamérica, Parte 1','Kevin y las estatuas','pat','Semana del natalicio de Morazán')
 a(D(2027,10,4),'Morazán y el sueño de Centroamérica, Parte 2','Kevin y las estatuas','pat','3 oct: natalicio de Morazán')
+a(D(2027,4,23),'Letras Secretas Ep. 2 (libro por definir)','Letras Secretas','let','23 abr: Día del Idioma Español y del Libro. Por producir')
+for d_ in (D(2027,5,30),D(2027,6,27),D(2027,7,25),D(2027,8,29),D(2027,9,26)):
+    a(d_,'Letras Secretas (libro por definir)','Letras Secretas','let','Un libro al mes, último domingo. Por producir')
 # Cola de relleno (orden pensado para rotar series; los de 2 partes van seguidos)
 Q=[
- [('Kevin y los mayas: Copán, Parte 1','Kevin y las estatuas','cla'),('Kevin y los mayas: Copán, Parte 2','Kevin y las estatuas','cla')],
  [('Las Cuevas de Talgua','Lugares fantásticos','new')],
  [('El secreto del Lago de Yojoa','Rutas secretas','new')],
  [('Tegucigalpa, Parte 1','¿De qué vive mi ciudad?','cla'),('Tegucigalpa, Parte 2','¿De qué vive mi ciudad?','cla')],
@@ -78,6 +80,7 @@ Q=[
  [('Sopa de caracol, Parte 1','Sabores de Honduras','cla'),('Sopa de caracol, Parte 2','Sabores de Honduras','cla')],
  [('Hecho en Honduras Ep. 2: Ópalo de Erandique, Parte 1','Hecho en Honduras','new'),('Hecho en Honduras Ep. 2: Ópalo de Erandique, Parte 2','Hecho en Honduras','new')],
  [('El tren de las bananeras','Cosas de hondureños','new')],
+ [('Prisión verde (Ramón Amaya Amador)','Letras Secretas','let')],
  [('El quetzal, Parte 1','Animales secretos','cla'),('El quetzal, Parte 2','Animales secretos','cla')],
  [('La Moneda de Tegucigalpa','Cosas de hondureños','new')],
  [('Hecho en Honduras Ep. 3: Traje Marimba, Parte 1','Hecho en Honduras','new'),('Hecho en Honduras Ep. 3: Traje Marimba, Parte 2','Hecho en Honduras','new')],
@@ -93,8 +96,8 @@ Q=[
  [('La baleada, Parte 1','Sabores de Honduras','cla'),('La baleada, Parte 2','Sabores de Honduras','cla')],
  [('Choluteca, Parte 1','¿De qué vive mi ciudad?','cla'),('Choluteca, Parte 2','¿De qué vive mi ciudad?','cla')],
 ]
-NOTA_Q={'El Guancasco, un pacto de paz':'','Hecho en Honduras Ep. 1: Traje Guacamaya, Parte 1':'Estreno de la serie'}
-start,end=D(2026,12,23),D(2027,10,4)
+NOTA_Q={'Prisión verde (Ramón Amaya Amador)':'Estreno de la serie. Va justo después del tren de las bananeras: los dos hablan de los campos bananeros','El Guancasco, un pacto de paz':'','Hecho en Honduras Ep. 1: Traje Guacamaya, Parte 1':'Estreno de la serie'}
+start,end=D(2027,1,4),D(2027,10,4)
 slots=[]; d=start
 while d<=end:
     if d.weekday() in (0,2,4) and d not in A: slots.append(d)
