@@ -1,6 +1,6 @@
 # Los isleños: Honduras también habla inglés · guion
 Formato vertical 9:16 · ~85 s · 12 escenas · subtítulos arriba, sin tapar caras.
-Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Miss Ivy** (abuela isleña, nueva) + **Junior** (su nieto, ~11 años, nuevo). Personajes inventados.
+Personajes: Kevin, Camila, Lucía, Colmillín (logo en el sombrero) + **Miss Ivy** (abuela isleña, nueva) + **Junior** (su nieto, ~11 años, nuevo). Personajes inventados. Refs: referencias/Ref_Miss_Ivy.jpg (nodo ZMjBCi13cM991PrrzFTK), referencias/Ref_Junior.jpg (nodo KPwBiNARnBlgqpXTohIj).
 Luz: mañana soleada (1–6) → mediodía (7–10) → tarde dorada (11–12). Sin saltos de hora.
 
 1. **[Puente] Llegada en lancha** — Mañana; la lancha llega a un muelle de madera con casas de colores sobre pilotes.
