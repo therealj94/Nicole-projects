@@ -72,3 +72,9 @@ Omoa y La Esperanza se vieron menos fluidos que Yoro, Marimba y Pulhapanzak. Al 
 - El clip debe durar más que el tramo que se usa en el montaje, para que no se congele el último cuadro.
 - Cuando cambia de golpe el lugar o la dirección en que caminan, usar un fundido suave entre tomas en vez de un corte seco.
 - La duración de cada clip se elige a partir de lo que dura de verdad la voz de esa escena, más un margen.
+
+## 7. Logo en todos los personajes nuevos (pedido de Nicole, 22 dic. 2026)
+- Desde ahora, **todo personaje nuevo que creemos lleva el logo de Honduras Secreta** en su ropa o accesorio (parche bordado, estampado, gorra, etc.), para protegerlo de plagio.
+- Se pone desde la referencia (ficha) y se pide en cada cuadro donde salga el personaje.
+- Primer personaje con la regla: Rosita (artesana de Trinidad), con parche en el bolsillo del overol.
+- Personajes nuevos recientes: Rosita (navidad-3-maneras), Miss Ivy y Junior (pueblos-honduras/afro-islas), Yeyo y abuelo Fermín (wanaragua).
