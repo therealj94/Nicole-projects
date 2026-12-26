@@ -274,6 +274,8 @@ body.lock .fab{display:none}
 .nw b{display:block;line-height:1.2}.nw span{font-size:14px;color:var(--soft);display:block}.nw small{font-size:12px;font-weight:800;color:var(--b)}
 .nw.new{box-shadow:inset 0 0 0 2px var(--m);background:#fff}
 .price{font:800 26px/1 "Baloo 2";color:var(--ink);margin:4px 0 6px}
+.pw{position:relative;display:block}.pw input{padding-right:54px!important}.pw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;border-radius:12px}.pw .eye:focus-visible{outline:3px solid #2a9fd8}
+.gift{background:linear-gradient(90deg,#fff6d6,#ffe9f1);border-radius:16px;padding:10px 14px;font-weight:800;color:var(--ink);margin:8px 0 4px}.gift:empty{display:none}
 .btn.off{opacity:.55;filter:saturate(.6)}
 #rw{scroll-margin-top:150px}
 .empty{padding:30px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px;grid-column:1/-1}
@@ -561,6 +563,7 @@ body.lock .fab{display:none}
  <div id="accForm">
   <h2 id="aT">¡Guarda tus puntos!</h2>
   <p>Crea tu cuenta para no perder tus puntos y cupones.</p>
+  <p class="gift" id="gift"></p>
   <div class="seg" id="seg"><i></i><button type="button" aria-pressed="true" data-m="new">Crear cuenta</button><button type="button" aria-pressed="false" data-m="in">Iniciar sesión</button></div>
   <form id="fAcc" novalidate>
    <div id="newOnly">
@@ -826,6 +829,7 @@ $('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();i
 async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user){await pull();const g=ls.get('data_guest',{});
   const items=Object.entries(g.watch||{}).filter(([,w])=>w.w>0).map(([ep,w])=>({ep,w:Math.round(w.w)}));
+  {const w=await SB.rpc('claim_welcome');if(!w.error&&w.data>0){await pull();setTimeout(()=>{play('coin');confetti();toast(`¡Regalo de bienvenida! +${w.data} puntos`,1)},justIn?2600:900)}}
   await pullStamps();const ps=ls.get('pending_stamp','');if(ps)setTimeout(()=>doStamp(ps),1500);
   if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
  }else{prof=null;loadGuest();myStamps=[];drawPass()}
@@ -1103,6 +1107,10 @@ $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><
 function openS(id){closeAll(true);$(id).classList.add('on');document.body.classList.add('lock');play('whoosh')}
 function closeAll(q){if($('sScan').classList.contains('on'))stopScan();if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
+document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
+ b.onclick=()=>{const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁';b.setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña');i.focus()}});
+$('gift').textContent=Date.now()<Date.parse('2027-01-02T00:00:00-06:00')?'🎁 Hasta el 1 de enero: 30 puntos de regalo al crear tu cuenta o iniciar sesión':'🎁 Crea tu cuenta y recibe 10 puntos de regalo';
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();const g=b.dataset.go;if(location.hash.slice(1)!==g)location.hash=g;else route();
  setTimeout(()=>{const t=g==='puntos'?$('rw'):null;if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else scrollTo({top:0,behavior:'smooth'})},g==='puntos'?450:0)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
