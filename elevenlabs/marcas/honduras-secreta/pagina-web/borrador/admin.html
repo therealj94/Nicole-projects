@@ -97,6 +97,14 @@ dialog::backdrop{background:#0b1230aa;backdrop-filter:blur(4px)}
 .imgrow{display:flex;gap:10px;align-items:center}.imgrow img{width:96px;height:64px;border-radius:12px;object-fit:cover;background:var(--bg)}
 .qrbox{text-align:center;padding:8px}.qrbox canvas{width:min(320px,70vw);height:auto;image-rendering:pixelated}
 @media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+#uDlg{width:min(760px,96vw)}
+.uh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.uh img{width:64px;height:64px;border-radius:50%;object-fit:cover}.uh h2{margin:0;font-size:22px}
+.uk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}.ul li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.ul li span{color:var(--text-secondary)}
+.usec{margin-top:14px}.usec h3{font-size:15px;margin:0 0 6px}
+.danger{border:2px solid #f3c2c2;border-radius:16px;padding:12px;margin-top:16px;background:#fff7f7}
+.give{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.give input{width:110px;min-height:42px;border-radius:12px;border:2px solid var(--grid);padding:0 12px}
 /* ===== vista de teléfono ===== */
 nav.tabs{scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs button{flex:none;scroll-snap-align:start}
@@ -284,6 +292,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 <div class="tip" id="tip"></div>
 <dialog id="dlg"><form method="dialog" id="dForm"><h2 id="dT"></h2><div id="dBody" class="dgrid"></div><div class="err" id="dErr" role="alert"></div>
  <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="dOk" value="ok">Guardar</button></div></form></dialog>
+<dialog id="uDlg" aria-labelledby="uT"><button class="btn" style="float:right" onclick="this.closest('dialog').close()" aria-label="Cerrar">✕</button><div id="uBody"></div></dialog>
 <dialog id="qrDlg"><div id="qrBox" class="qrbox"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="qrDl">⬇ Descargar para imprimir</button><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
 
 <script src="js/supabase.min.js"></script>
@@ -453,6 +462,30 @@ $('fSet').onsubmit=async e=>{e.preventDefault();$('setMsg').textContent='Guardan
  const wa=f.whatsapp.value.replace(/\D/g,'').replace(/^(\d{8})$/,'504$1');f.whatsapp.value=wa;
  try{for(const k of ['whatsapp','instagram','tiktok','facebook','youtube','email']){const {error}=await SB.rpc('admin_set_setting',{k,v:f[k].value});if(error)throw error}$('setMsg').textContent='✓ Guardado. La app ya lo usa.'}catch(x){$('setMsg').textContent='No se pudo guardar: '+x.message}};
 
+
+/* ---------- ficha de usuario ---------- */
+const KIND={min:'Minutos de video',bonus:'Episodio terminado',guest:'Pasados de invitado',extra:'Regalo del admin',stamp:'Sello del pasaporte',welcome:'Regalo de bienvenida'};
+const dth=v=>v?new Date(v).toLocaleString('es-HN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—';
+async function openUser(id){$('uBody').innerHTML='<p class="empty">Cargando…</p>';$('uDlg').showModal();
+ const {data:d,error}=await SB.rpc('admin_user_detail',{uid:id});if(error){$('uBody').innerHTML=`<p class="empty">${esc(error.message)}</p>`;return}
+ const li=(a,f,e)=>a.length?`<ul class="ul">${a.map(f).join('')}</ul>`:`<p class="note">${e}</p>`;
+ const bal=d.earned-d.spent;
+ $('uBody').innerHTML=`<div class="uh"><img src="img/${esc(d.avatar||'hero')}.jpg" alt=""><div><h2 id="uT">${esc(d.name||'—')}</h2><div class="note">${esc(d.email)} · ${flag(d.country)} ${esc(cname(d.country))}${d.is_admin?' · <span class="pill g">Admin</span>':''}</div>
+  <div class="note">Registro: ${dth(d.created_at)} · Última vez: ${dth(d.last_sign_in)} · Visitas: ${fmt(d.visits)}</div></div></div>
+ <div class="uk">${[['Puntos disponibles',bal,'#f4b10e'],['Ganados en total',d.earned,'#41924a'],['Gastados en cupones',d.spent,'#cb194e'],['Ganados hoy (videos y sellos)',d.today,'#2a9fd8']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('')}</div>
+ <div class="usec"><h3>De dónde salieron sus puntos</h3>${li(Object.entries(d.by_kind),([k,v])=>`<li>${esc(KIND[k]||k)}<b>${fmt(v)}</b></li>`,'Todavía no ha ganado puntos.')}</div>
+ <div class="usec"><h3>Videos que ha visto</h3>${li(d.watch,w=>`<li><div>${esc(w.episode)}<br><span>${w.completed?'✓ Terminado':'Sin terminar'} · ${w.minutes} min vistos${w.duration?' de '+Math.round(w.duration/60*10)/10:''}</span></div><b>${fmt(w.credited)} pts</b></li>`,'Todavía no ha visto videos.')}</div>
+ <div class="usec"><h3>Cupones</h3>${li(d.coupons,c=>`<li><div><b>${esc(c.code)}</b> · ${esc(c.reward)}<br><span>${dth(c.at)}</span></div>${c.used?`<span class="pill g">Usado</span>`:`<span class="pill">Sin usar</span>`}</li>`,'No ha canjeado cupones.')}</div>
+ <div class="usec"><h3>Sellos del Pasaporte</h3>${li(d.stamps,s=>`<li>${esc(s.business)}<span>${dth(s.at)}</span></li>`,'Todavía no tiene sellos.')}</div>
+ <div class="usec"><h3>Movimientos de puntos</h3>${li(d.log,l=>`<li><div>${esc(KIND[l.kind]||l.kind)}${l.episode?' · '+esc(l.episode):''}<br><span>${dth(l.at)}</span></div><b>+${fmt(l.amount)}</b></li>`,'Sin movimientos.')}</div>
+ <div class="usec"><h3>Actividad reciente</h3>${li(d.activity,a=>`<li><div>${esc(ACT[a.type]||a.type)}${a.target?' · '+esc(a.target):''}<br><span>${esc(a.device||'')} ${esc(a.os||'')}</span></div><span>${dth(a.at)}</span></li>`,'Sin actividad registrada.')}</div>
+ <div class="usec"><h3>Regalar puntos</h3><div class="give"><input id="gAmt" type="number" min="1" max="500" value="10" aria-label="Puntos a regalar"><button class="btn pri" id="gGo">🎁 Regalar puntos</button><span class="note" id="gMsg" role="status"></span></div></div>
+ ${d.is_admin?'':`<div class="danger"><h3 style="margin:0 0 6px;color:var(--critical)">Borrar usuario</h3><p class="note" style="margin:0 0 8px">Borra la cuenta, sus puntos, minutos, cupones y sellos. No se puede deshacer. Las visitas quedan en las estadísticas sin nombre.</p><button class="btn" id="uDel" style="color:var(--critical);box-shadow:inset 0 0 0 2px #f3c2c2">🗑 Borrar a ${esc(d.name||d.email)}</button></div>`}`;
+ $('gGo').onclick=async()=>{const n=+$('gAmt').value;if(!(n>=1&&n<=500)){$('gMsg').textContent='Escribe entre 1 y 500';return}
+  if(!confirm(`¿Regalar ${n} puntos a ${d.name||d.email}?`))return;$('gGo').disabled=true;const {error}=await SB.rpc('admin_give_points',{uid:id,amt:n});$('gGo').disabled=false;
+  if(error){$('gMsg').textContent=error.message;return}await loadAll();openUser(id)};
+ const del=$('uDel');if(del)del.onclick=async()=>{const t=prompt(`Para borrar a ${d.name||d.email} escribe BORRAR`);if(t!=='BORRAR')return;
+  const {error}=await SB.rpc('admin_delete_user',{uid:id});if(error){alert(error.message);return}$('uDlg').close();await loadAll();alert('Usuario borrado')}}
 /* ---------- videos y minutos ---------- */
 const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
 const ytId=v=>{v=String(v||'').trim();const m=v.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:/^[A-Za-z0-9_-]{11}$/.test(v)?v:''};
@@ -520,10 +553,10 @@ function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th
 const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';
 function drawUsers(){const q=$('uq').value.trim().toLowerCase();
  const rows=U.filter(u=>!q||[u.name,u.email,u.country,cname(u.country)].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const A=a[sortU.k],B=b[sortU.k];return (A>B?1:A<B?-1:0)*sortU.d});
- const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin']];
+ const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin'],['','']];
  $('tUsr').innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[2]||''}" data-k="${h[0]}">${h[1]}${sortU.k===h[0]?(sortU.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
- (rows.map(u=>`<tr><td><img class="av" src="img/${esc(u.avatar||'hero')}.jpg" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.minutes)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td></tr>`).join('')||'<tr><td colspan="11" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
-$('tUsr').onclick=e=>{const th=e.target.closest('th[data-k]');if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
+ (rows.map(u=>`<tr><td><img class="av" src="img/${esc(u.avatar||'hero')}.jpg" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.minutes)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td><td><button class="btn pri" data-ver="${u.id}">Ver ficha</button></td></tr>`).join('')||'<tr><td colspan="12" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
+$('tUsr').onclick=e=>{const v=e.target.closest('[data-ver]');if(v)return openUser(v.dataset.ver);const th=e.target.closest('th[data-k]');if(th&&!th.dataset.k)return;if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
 $('tUsr').onchange=async e=>{const c=e.target.closest('[data-adm]');if(!c)return;
  if(!confirm(c.checked?'¿Dar acceso de administrador a esta cuenta?':'¿Quitar el acceso de administrador?')){c.checked=!c.checked;return}
  const {error}=await SB.rpc('admin_set_admin',{uid:c.dataset.adm,val:c.checked});if(error){alert(error.message);c.checked=!c.checked}else{const u=U.find(x=>x.id===c.dataset.adm);if(u)u.is_admin=c.checked}};
