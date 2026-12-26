@@ -1017,7 +1017,7 @@ $('series').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('featT').textContent=S[0].t;$('featD').textContent=S[0].d;
 function drawReel(){const box=$('reel');box.classList.remove('rise');void box.offsetWidth;box.classList.add('rise');
  box.innerHTML=S.filter(x=>sSel==='Todas'||x.s===sSel).map((x,j)=>{const ok=st.seen.includes(x.id);
-  const tag=!x.yt?'<span class="tag soon">Muy pronto</span>':ok?'<span class="tag ok">Visto ✓</span>':`<span class="tag"><img src="img/coin.png" alt="">+${epPts(x)}</span>`;
+  const tag=!x.yt?'<span class="tag soon">Muy pronto</span>':!x.dur?'<span class="tag">▶ Nuevo</span>':ok?'<span class="tag ok">Visto ✓</span>':`<span class="tag"><img src="img/coin.png" alt="">+${epPts(x)}</span>`;
   return `<button class="ep" style="--k:${KK[j%6]}" data-e="${x.id}"><div class="im"><img src="${epImg(x)}" alt="" loading="lazy">${tag}</div><div class="t"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></button>`}).join('')}
 async function loadEpisodes(){if(!SB)return;try{const {data,error}=await SB.from('episodes').select('id,title,series,descr,img,youtube_id,duration_s,sort').eq('active',true).order('sort');
  if(error||!data||!data.length)return;S.splice(0,S.length,...data.map(e=>({id:e.id,s:e.series,t:e.title,d:e.descr||'',i:e.img||'',yt:e.youtube_id||'',dur:e.duration_s||0})));

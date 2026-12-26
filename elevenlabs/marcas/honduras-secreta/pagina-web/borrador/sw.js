@@ -1,5 +1,5 @@
 // Service worker de la web app Honduras Secreta.
-const V = 'hs-v7';
+const V = 'hs-v8';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
