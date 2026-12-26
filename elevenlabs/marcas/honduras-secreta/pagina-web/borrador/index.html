@@ -274,6 +274,8 @@ body.lock .fab{display:none}
 .nw b{display:block;line-height:1.2}.nw span{font-size:14px;color:var(--soft);display:block}.nw small{font-size:12px;font-weight:800;color:var(--b)}
 .nw.new{box-shadow:inset 0 0 0 2px var(--m);background:#fff}
 .price{font:800 26px/1 "Baloo 2";color:var(--ink);margin:4px 0 6px}
+.btn.off{opacity:.55;filter:saturate(.6)}
+#rw{scroll-margin-top:150px}
 .empty{padding:30px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px;grid-column:1/-1}
 
 /* episodios */
@@ -842,8 +844,8 @@ $('accBtn').onclick=openAcc;
 function drawPts(){const b=bal();countTo($('ptsTop'),b);countTo($('ptsBig'),b);
  const nx=R.find(r=>r.c>b);requestAnimationFrame(()=>$('lvl').style.width=(nx?Math.max(4,Math.min(100,b/nx.c*100)):100)+'%');
  $('next').textContent=nx?`Te faltan ${nx.c-b} puntos para "${nx.t}"`:'¡Puedes canjear cualquier recompensa!';
- $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/coin.png" alt="">${r.c} puntos</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}<button class="btn sun" data-r="${j}" ${b<r.c?'disabled':''}>Canjear</button></div>`}).join('')}
-$('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b||b.disabled)return;const j=+b.dataset.r;
+ $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/coin.png" alt="">${r.c} puntos</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}${b<r.c?`<button class="btn sun off" data-r="${j}" aria-disabled="true">Te faltan ${r.c-b} puntos</button>`:`<button class="btn sun" data-r="${j}">Canjear</button>`}</div>`}).join('')}
+$('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.classList.contains('off')){play('tap');toast(`Te faltan ${b.textContent.match(/\d+/)[0]} puntos. Gana viendo episodios ▶ o escaneando sellos del Pasaporte 📷`);return}const j=+b.dataset.r;
  if(!user){toast('Crea tu cuenta para canjear tus puntos');openAcc();return}
  b.disabled=true;const {data,error}=await SB.rpc('redeem',{rid:j});
  if(error){toast(/suficientes/.test(error.message)?'No tienes puntos suficientes':'No se pudo canjear. Inténtalo otra vez');b.disabled=false;return}
@@ -1101,7 +1103,8 @@ $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><
 function openS(id){closeAll(true);$(id).classList.add('on');document.body.classList.add('lock');play('whoosh')}
 function closeAll(q){if($('sScan').classList.contains('on'))stopScan();if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();location.hash=b.dataset.go});
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();const g=b.dataset.go;if(location.hash.slice(1)!==g)location.hash=g;else route();
+ setTimeout(()=>{const t=g==='puntos'?$('rw'):null;if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else scrollTo({top:0,behavior:'smooth'})},g==='puntos'?450:0)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('bellBtn').onclick=()=>{drawNews();setTimeout(()=>{if(NEWS.length)ls.set('news_seen',Math.max(...NEWS.map(n=>n.id)));$('dot').style.display=st.notif?'none':''},1200);const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
 $('nOn').onclick=async()=>{st.notif={vid:$('nVid').checked,ops:$('nOps').checked,pro:$('nPro').checked};save();$('dot').style.display='none';
@@ -1140,7 +1143,9 @@ $('tapGo').onclick=()=>{intro.classList.add('playing');play('intro');track('intr
 $('skip').onclick=()=>{try{A.intro.pause()}catch(e){}track('intro_skip');finishIntro()};
 $('replay').onclick=()=>{introDone=false;intro.style.display='';intro.className='';intro.querySelectorAll('.burst').forEach(x=>x.remove());vid.hidden=true;scrollTo(0,0)};
 
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host)){let reloaded=false;const had=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
+ navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}
 }
 </script>
 </body>
