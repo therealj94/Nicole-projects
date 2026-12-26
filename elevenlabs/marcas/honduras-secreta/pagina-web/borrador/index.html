@@ -233,6 +233,15 @@ body.lock .fab{display:none}
 .qr button.go{background:var(--m);color:#fff;box-shadow:none}
 .cin{display:flex;gap:8px;padding:10px 12px calc(12px + var(--bot));border-top:1px solid var(--line);flex:none;background:#fff}
 .cin input{flex:1;min-height:50px;border-radius:999px;border:2px solid var(--line);padding:0 18px;font:inherit;color:var(--ink)}
+.cin .btn.mic{background:#fff;box-shadow:inset 0 0 0 2px var(--line);font-size:22px;flex:none}
+.cin .btn.mic.on{background:linear-gradient(135deg,#cb194e,#ec7a0e);box-shadow:0 0 0 0 #cb194e66;animation:micp 1.4s infinite}
+@keyframes micp{70%{box-shadow:0 0 0 14px #cb194e00}100%{box-shadow:0 0 0 0 #cb194e00}}
+.m.b a{color:var(--b);font-weight:800;word-break:break-all}
+.m.b.ai p{margin:0 0 6px}.m.b.ai p:last-child{margin:0}
+.voicebar{display:flex;align-items:center;gap:10px;justify-content:center;padding:6px;font-weight:800;font-size:14px;color:var(--ink)}
+.voicebar .w{display:flex;gap:3px;align-items:center;height:18px}.voicebar .w i{width:4px;border-radius:2px;background:#cb194e;animation:vw 1s infinite ease-in-out}
+.voicebar .w i:nth-child(2){animation-delay:.15s}.voicebar .w i:nth-child(3){animation-delay:.3s}.voicebar .w i:nth-child(4){animation-delay:.45s}
+@keyframes vw{0%,100%{height:5px}50%{height:18px}}
 .cin input:focus{border-color:var(--c);outline:0}
 .cin .btn{width:50px;min-height:50px;padding:0}.cin svg{width:22px;height:22px;fill:#fff}
 .pcs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
@@ -624,10 +633,10 @@ body.lock .fab{display:none}
 <button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="bub">¿A dónde vamos?</span></button>
 
 <div class="sheet" id="sChat" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="box chatbox">
- <div class="chead"><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span><i></i>Tu guía secreto de Honduras</span></div><button class="close" data-close aria-label="Cerrar">×</button></div>
+ <div class="chead"><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span id="cSt"><i></i>Tu guía secreto de Honduras</span></div><button class="close" data-close aria-label="Cerrar">×</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="qr" id="qr"></div>
- <form class="cin" id="cForm"><input id="cIn" autocomplete="off" placeholder="Pregúntame por un lugar o pide un itinerario" aria-label="Escribe tu mensaje" maxlength="200"><button class="btn red" aria-label="Enviar"><svg><use href="#i-send"/></svg></button></form>
+ <form class="cin" id="cForm"><button type="button" class="btn mic" id="cMic" aria-label="Hablar con Colmillín por voz" aria-pressed="false">🎙️</button><input id="cIn" autocomplete="off" placeholder="Escríbeme o toca 🎙️ para hablar" aria-label="Escribe tu mensaje" maxlength="200"><button class="btn red" aria-label="Enviar"><svg><use href="#i-send"/></svg></button></form>
 </div></div>
 
 <div class="sheet" id="sPlace" role="dialog" aria-modal="true" aria-labelledby="plT"><div class="box">
@@ -936,7 +945,7 @@ let cs={step:'',days:0,ints:[],start:'',seen:false};
 const msgs=$('msgs');
 const scrollC=()=>requestAnimationFrame(()=>msgs.scrollTo({top:msgs.scrollHeight,behavior:reduce?'auto':'smooth'}));
 function addM(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);scrollC();return d}
-function chips(list){$('qr').innerHTML=list.map((c,i)=>`<button type="button" data-q="${i}" class="${c.cls||''}">${esc(c.t)}</button>`).join('');$('qr').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=list[+b.dataset.q];play('tap');c.fn?c.fn(b):user_says(c.say||c.t)}}
+function chips(list){$('qr').innerHTML=list.map((c,i)=>`<button type="button" data-q="${i}" class="${c.cls||''}">${esc(c.t)}</button>`).join('');$('qr').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=list[+b.dataset.q];play('tap');c.fn?c.fn(b):user_says(c.say||c.t,true)}}
 let bq=Promise.resolve();
 function bot(html,ch,wide){bq=bq.then(()=>new Promise(r=>{const t=addM('b','<span class="typing"><i></i><i></i><i></i></span>');
  setTimeout(()=>{t.remove();addM('b'+(wide?' wide':''),html);if(ch)chips(ch);r()},reduce?60:Math.min(1100,350+html.replace(/<[^>]+>/g,'').length*9))}));return bq}
@@ -947,7 +956,40 @@ function openChat(){openS('sChat');$('fab').querySelector('.bub').classList.add(
  setTimeout(()=>$('cIn').focus({preventScroll:true}),500)}
 $('fab').onclick=openChat;$('heroChat').onclick=openChat;
 $('cForm').onsubmit=e=>{e.preventDefault();const v=$('cIn').value.trim();if(!v)return;$('cIn').value='';user_says(v)};
-function user_says(t){addM('u',esc(t));$('qr').innerHTML='';track('chat_msg',norm(t).slice(0,60));answer(t)}
+function user_says(t,local){addM('u',esc(t));$('qr').innerHTML='';track('chat_msg',norm(t).slice(0,60));
+ if(local||cs.step==='days'||cs.step==='start'||cs.step==='ints'||!navigator.onLine)return answer(t);aiAsk(t)}
+/* ===== Colmillín con inteligencia artificial y voz (agente de ElevenLabs) ===== */
+const AGENT='agent_3201mataehbyefds6jmhek7pcxnk';
+let aiLib=null,aiText=null,aiVoice=null,aiWait=null,aiFail=0;
+const loadAI=()=>aiLib||(aiLib=new Promise((ok,ko)=>{if(window.ElevenLabsClient)return ok();const t=document.createElement('script');t.src='js/elevenlabs-client.min.js';t.onload=ok;t.onerror=()=>{aiLib=null;ko()};document.head.appendChild(t)}));
+const aiHtml=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<)]+[^\s<).,!?])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').split(/\n{2,}/).map(x=>'<p>'+x.replace(/\n/g,'<br>')+'</p>').join('');
+function aiContext(c){try{const al=OPS.filter(o=>o.active!==false).slice(0,60).map(o=>`${o.name} (${o.type}) en ${(PL.find(p=>p.id===o.place_id)||{}).name||o.place_id}${o.whatsapp?', WhatsApp https://wa.me/'+o.whatsapp:''}`);
+ c.sendContextualUpdate(`Destinos en la app: ${PL.map(p=>p.name+' ('+(p.dept||'')+')').join(', ')}. Empresas aliadas: ${al.length?al.join('; '):'todavía no hay empresas aliadas cargadas'}.${prof&&prof.name?' El usuario se llama '+prof.name+'.':''}`)}catch(e){}}
+function aiTyping(){if(aiWait)return;aiWait=addM('b','<span class="typing"><i></i><i></i><i></i></span>')}
+function aiDone(){if(aiWait){aiWait.remove();aiWait=null}}
+function aiShow(m){const txt=(m.message||'').trim();if(!txt)return;const who=m.role||m.source;
+ if(who==='user'||who==='human'){if(aiVoice)addM('u',esc(txt));return}
+ aiDone();addM('b ai',aiHtml(txt));track('chat_ai',txt.slice(0,60))}
+async function aiStartText(){await loadAI();const {Conversation}=window.ElevenLabsClient;
+ aiText=await Conversation.startSession({agentId:AGENT,textOnly:true,connectionType:'websocket',onMessage:aiShow,
+  onDisconnect:()=>{aiText=null;aiDone()},onError:()=>{aiDone()}});aiContext(aiText);return aiText}
+async function aiAsk(t){aiTyping();try{const c=aiText||await aiStartText();c.sendUserMessage(t);aiFail=0;
+  clearTimeout(aiAsk.to);aiAsk.to=setTimeout(()=>{if(aiWait){aiDone();bot('Se me enredaron las plumas 🪶 ¿Me lo preguntas otra vez?',MAIN())}},30000)}
+ catch(e){aiDone();aiText=null;if(++aiFail<2)answer(t);else answer(t)}}
+function setSt(html){$('cSt').innerHTML=html}
+async function aiVoiceToggle(){const b=$('cMic');
+ if(aiVoice){try{await aiVoice.endSession()}catch(e){}return}
+ b.disabled=true;setSt('<i></i>Conectando…');
+ try{await loadAI();if(aiText){try{await aiText.endSession()}catch(e){}aiText=null}
+  const {Conversation}=window.ElevenLabsClient;
+  aiVoice=await Conversation.startSession({agentId:AGENT,connectionType:'websocket',overrides:{agent:{firstMessage:'¡Aquí estoy! 🦜 Te escucho, ¿qué quieres saber de Honduras?'}},onMessage:aiShow,
+   onModeChange:({mode})=>setSt(mode==='speaking'?'<span class="voicebar"><span class="w"><i></i><i></i><i></i><i></i></span>Colmillín está hablando</span>':'<i></i>🎙️ Te escucho… habla cuando quieras'),
+   onDisconnect:()=>{aiVoice=null;b.classList.remove('on');b.setAttribute('aria-pressed','false');b.textContent='🎙️';setSt('<i></i>Tu guía secreto de Honduras')},
+   onError:m=>{toast('No pude usar el micrófono: '+(m&&m.message||m||'revisa el permiso'))}});
+  aiContext(aiVoice);b.classList.add('on');b.setAttribute('aria-pressed','true');b.textContent='⏹';track('chat_voice');
+ }catch(e){toast(/permission|denied|NotAllowed/i.test(String(e&&e.name||e))?'Necesito permiso del micrófono para escucharte 🎙️':'No pude conectar la voz. Intenta de nuevo.');setSt('<i></i>Tu guía secreto de Honduras');aiVoice=null}
+ b.disabled=false}
+$('cMic').onclick=aiVoiceToggle;
 const pcards=list=>`<div class="pcs">${list.map(d=>`<button class="pc" type="button" data-pl="${esc(d.id)}"><img src="${pImg(d.img)}" alt=""><div><b>${esc(d.name)}</b><span>${esc(d.dept||'')}</span></div></button>`).join('')}</div>`;
 msgs.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){closeAll();setTimeout(()=>openPlace(b.dataset.pl),300)}const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]()});
 const findTags=n=>Object.keys(TAGS).filter(k=>TAGS[k].some(w=>n.includes(w)));
@@ -1106,7 +1148,7 @@ $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><
 
 /* ---------- hojas ---------- */
 function openS(id){closeAll(true);$(id).classList.add('on');document.body.classList.add('lock');play('whoosh')}
-function closeAll(q){if($('sScan').classList.contains('on'))stopScan();if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
+function closeAll(q){if(aiVoice&&$('sChat').classList.contains('on'))aiVoice.endSession().catch(()=>{});if($('sScan').classList.contains('on'))stopScan();if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
 document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
