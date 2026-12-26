@@ -265,12 +265,12 @@ begin
     ),
     'daily', (select coalesce(jsonb_agg(d order by d.day), '[]') from (
         select g::date as day,
-          (select count(*) from ev where type = 'visit' and created_at::date = g::date) as visits,
-          (select count(distinct session_id) from ev where created_at::date = g::date) as visitors,
-          (select count(*) from ev where type not in ('visit') and created_at::date = g::date) as clicks,
-          (select count(*) from public.profiles where created_at::date = g::date) as signups,
-          (select count(*) from public.episode_views where created_at::date = g::date) as completions
-        from generate_series(since::date, now()::date, interval '1 day') g) d),
+          (select count(*) from ev where type = 'visit' and (created_at at time zone 'America/Tegucigalpa')::date = g::date) as visits,
+          (select count(distinct session_id) from ev where (created_at at time zone 'America/Tegucigalpa')::date = g::date) as visitors,
+          (select count(*) from ev where type not in ('visit') and (created_at at time zone 'America/Tegucigalpa')::date = g::date) as clicks,
+          (select count(*) from public.profiles where (created_at at time zone 'America/Tegucigalpa')::date = g::date) as signups,
+          (select count(*) from public.episode_views where (created_at at time zone 'America/Tegucigalpa')::date = g::date) as completions
+        from generate_series((since at time zone 'America/Tegucigalpa')::date, (now() at time zone 'America/Tegucigalpa')::date, interval '1 day') g) d),
     'countries', (select coalesce(jsonb_agg(x order by x.visitors desc), '[]') from (
         select coalesce(nullif(country,''),'??') as country, count(distinct session_id) as visitors, count(*) filter (where type = 'visit') as visits, count(*) filter (where type <> 'visit') as clicks
         from ev group by 1) x),

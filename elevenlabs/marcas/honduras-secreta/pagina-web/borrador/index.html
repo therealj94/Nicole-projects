@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Honduras Secreta</title>
-<meta name="claude:search" content="Prototipo de la web app de Honduras Secreta con intro cinematográfica animada, sonidos, cuentas de usuario para guardar puntos, operadores turísticos por destino, episodios que suman puntos, canje por descuentos en la tienda y notificaciones. Instalable en la pantalla de inicio de iPhone y Android.">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -572,7 +571,7 @@ body.lock .fab{display:none}
     <div class="avs" id="avs" role="group" aria-label="Personaje"></div>
    </div>
    <label class="field">Correo de la persona adulta<input id="aMail" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></label>
-   <label class="field">Contraseña<input id="aPass" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres"></label>
+   <label class="field">Contraseña<input id="aPass" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres"></label>
    <label class="chk" id="adultRow"><input type="checkbox" id="aAdult"><span>Soy una persona adulta y creo esta cuenta para mí o para un niño de mi familia.</span></label>
    <div class="err" id="aErr" role="alert"></div>
    <div class="ok" id="aOk" role="status"></div>
@@ -805,7 +804,7 @@ $('avs').innerHTML=AV.map((a,j)=>`<button type="button" data-a="${a}" aria-press
 $('avs').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;av=b.dataset.a;$('avs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('seg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
  $('seg').classList.toggle('r',mode==='in');$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- $('newOnly').hidden=mode==='in';$('adultRow').hidden=mode==='in';$('forgot').hidden=mode!=='in';$('aGo').textContent=mode==='in'?'Entrar':'Crear mi cuenta';$('aErr').textContent='';$('aOk').textContent=''};
+ $('aPass').autocomplete=mode==='in'?'current-password':'new-password';$('newOnly').hidden=mode==='in';$('adultRow').hidden=mode==='in';$('forgot').hidden=mode!=='in';$('aGo').textContent=mode==='in'?'Entrar':'Crear mi cuenta';$('aErr').textContent='';$('aOk').textContent=''};
 $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value,err=$('aErr');err.textContent='';$('aOk').textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return err.textContent='Escribe un correo válido.';
  if(pass.length<6)return err.textContent='La contraseña necesita al menos 6 caracteres.';
@@ -900,7 +899,7 @@ $('fLead').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';const 
 
 /* ---------- Pasaporte Secreto ---------- */
 let myStamps=[];
-async function pullStamps(){myStamps=[];if(user){const {data}=await SB.from('stamps').select('operator_id');myStamps=(data||[]).map(x=>x.operator_id)}drawPass()}
+async function pullStamps(){myStamps=[];if(user){const {data}=await SB.from('stamps').select('operator_id').eq('user_id',user.id);myStamps=(data||[]).map(x=>x.operator_id)}drawPass()}
 function drawPass(){const g=$('stampg');if(!g)return;
  g.innerHTML=PL.map(d=>{const allies=OPS.filter(o=>o.place_id===d.id&&o.ally).map(o=>o.id);const got=allies.filter(i=>myStamps.includes(i)).length;
   return `<div class="st ${got?'got':''}" title="${esc(d.name)}">${esc(d.name)}${got>1?` ×${got}`:''}</div>`}).join('')}
@@ -1050,12 +1049,14 @@ $('vGo').addEventListener('click',async()=>{if(!cur||!cur.yt)return;$('vGo').hid
  clearInterval(loop);loop=setInterval(()=>{if(!YTP||!YTP.getPlayerState||document.hidden)return;
   if(YTP.getPlayerState()===1){pend++;sess++;try{maxPos=Math.max(maxPos,Math.floor(YTP.getCurrentTime()))}catch(x){}
    if(sess%60===0)track('watch_min',ep.id);if(pend>=30)sendTick()}},1000)});
+let srvToday=0,capShown=false;
 async function sendTick(){if(!cur||!pend||busy)return;const ep=cur,sec=pend;pend=0;const w=wOf(ep.id);busy=true;let got=0;
- try{if(user){const {data,error}=await SB.rpc('watch_tick',{ep:ep.id,sec,pos:maxPos});if(error)throw error;got=data.credited;srvPts=data.points;w.w=data.watched_s;w.c=data.credited_min}
+ try{if(user){const {data,error}=await SB.rpc('watch_tick',{ep:ep.id,sec,pos:maxPos});if(error)throw error;got=data.credited;srvPts=data.points;srvToday=data.today||0;w.w=data.watched_s;w.c=data.credited_min}
   else{const day=hnDay();if(st.day.d!==day)st.day={d:day,n:0};w.w=Math.min(ep.dur,w.w+sec);
    got=Math.max(0,Math.min(Math.floor(w.w/60)-w.c,DAYCAP-st.day.n));w.c+=got;st.day.n+=got;save()}
  }catch(e){pend+=sec}finally{busy=false}
  if(got>0){play('coin');coinsFrom($('vPts'),Math.min(8,got*3));toast(`+${got} ${got>1?'puntos':'punto'} por ver Honduras Secreta`,1);drawPts()}
+ else if(user&&srvToday>=DAYCAP&&!capShown){capShown=true;toast('Llegaste al máximo de 60 puntos de hoy. ¡Vuelve mañana!')}
  else if(!user&&st.day.n>=DAYCAP)toast('Llegaste al máximo de 60 puntos de hoy. ¡Vuelve mañana!');
  drawMeter()}
 async function finish(ep){await sendTick();track('episode_complete',ep.id);const w=wOf(ep.id);let bonus=0;

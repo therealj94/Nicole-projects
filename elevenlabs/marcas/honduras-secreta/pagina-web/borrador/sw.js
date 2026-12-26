@@ -1,5 +1,5 @@
 // Service worker de la web app Honduras Secreta.
-const V = 'hs-v9';
+const V = 'hs-v10';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
@@ -15,8 +15,9 @@ self.addEventListener('fetch', e => {
   if (u.origin !== location.origin && !/^i\.ytimg\.com$/.test(u.hostname)) return;
   // La página: primero la red (para recibir actualizaciones); sin conexión, la copia guardada.
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put('./index.html', c)); return res; })
-      .catch(() => caches.match('./index.html')));
+    const app = /\/(index\.html)?$/.test(u.pathname);
+    e.respondWith(fetch(r).then(res => { if (app && res.ok) { const c = res.clone(); caches.open(V).then(x => x.put('./index.html', c)); } return res; })
+      .catch(() => caches.match(app ? './index.html' : r).then(h => h || caches.match('./index.html'))));
     return;
   }
   // El video de la intro va directo (las peticiones por rangos no se guardan bien).
