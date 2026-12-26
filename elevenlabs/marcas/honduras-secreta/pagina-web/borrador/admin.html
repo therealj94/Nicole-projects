@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel admin · Honduras Secreta</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--bg:#f4f6fc;--text-primary:#14204a;--text-secondary:#5b6583;--grid:#e8ebf3;
+--series-1:#257de0;--series-2:#f47230;--good:#008a17;--critical:#ec4647;
+--rb:linear-gradient(90deg,#41924a,#2a9fd8,#1e589d,#8a3fa8,#cb194e,#ec7a0e,#f4b10e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:20px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec7a0e;outline-offset:2px}
+.stripes{height:6px;background:var(--rb);-webkit-mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:0;font-weight:900;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 2px var(--grid);text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,#2a9fd8,#1e589d);color:#fff;box-shadow:none}
+.btn:disabled{opacity:.5}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{background:#fff;border-radius:26px;padding:28px;width:min(420px,100%);box-shadow:0 20px 50px #14204a1f}
+#login img{width:240px;margin:0 auto 14px;display:block}
+#login label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+#login input{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--grid);padding:0 14px}
+.err{color:var(--critical);font-weight:800;min-height:22px;margin:8px 0}
+/* panel */
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(12px)}
+header .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(3vw,14px)}
+header img{height:46px}
+header h1{font-size:20px;margin-right:auto}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer;color:var(--text-secondary)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--text-primary);box-shadow:0 2px 6px #0001}
+nav.tabs{display:flex;gap:4px;padding:0 max(3vw,14px);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:10px 14px;font-weight:900;color:var(--text-secondary);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--text-primary);border-color:#cb194e}
+main{padding:18px max(3vw,14px) 60px;max-width:1400px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px #14204a0d;border-top:4px solid var(--k,#2a9fd8)}
+.kpi .l{font-size:13px;color:var(--text-secondary);font-weight:800}
+.kpi .v{font:800 30px/1.1 "Baloo 2";font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-secondary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 4px 14px #14204a0d}
+.card.wide{grid-column:1/-1}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--text-secondary);margin:-4px 0 6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:Nunito}
+.tip{position:absolute;pointer-events:none;background:var(--text-primary);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.4;white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s;z-index:3}
+.tip.on{opacity:1}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:14px;position:relative}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+.bar b{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--grid);vertical-align:middle}
+th{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;background:var(--bg)}
+.pill.g{background:#e3f3e5;color:#0b6a1a}.pill.r{background:#fde8e8;color:#b3262a}
+.empty{color:var(--text-secondary);padding:20px;text-align:center}
+.feed li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.feed ul{list-style:none;margin:0;padding:0}
+.feed time{color:var(--text-secondary);font-size:12px;min-width:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row input{min-height:42px;border-radius:999px;border:2px solid var(--grid);padding:0 16px;flex:1 1 220px}
+.note{font-size:12px;color:var(--text-secondary)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="viz-root">
+
+<section id="login">
+ <div class="card">
+  <img src="img/logo.png" alt="Honduras Secreta">
+  <h2 style="text-align:center">Panel de administración</h2>
+  <form id="fLogin">
+   <label for="lm">Correo</label><input id="lm" type="email" autocomplete="email" required>
+   <label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required>
+   <div class="err" id="lErr" role="alert"></div>
+   <button class="btn pri" style="width:100%;justify-content:center" id="lGo">Entrar</button>
+  </form>
+  <p class="note" style="margin-top:12px">Usa la misma cuenta de la app. Solo entran las cuentas marcadas como administrador.</p>
+  <p style="text-align:center;margin:8px 0 0"><a href="./" class="note">← Volver a la app</a></p>
+ </div>
+</section>
+
+<div id="app">
+ <header>
+  <div class="in">
+   <img src="img/logo.png" alt="Honduras Secreta">
+   <h1>Panel de administración</h1>
+   <div class="filters">
+    <div class="seg" id="range" role="group" aria-label="Periodo">
+     <button data-d="1" aria-pressed="false">Hoy</button><button data-d="7" aria-pressed="false">7 días</button><button data-d="30" aria-pressed="true">30 días</button><button data-d="90" aria-pressed="false">90 días</button><button data-d="365" aria-pressed="false">1 año</button>
+    </div>
+    <button class="btn" id="refresh" title="Actualizar">↻ Actualizar</button>
+    <a class="btn" href="./">App</a>
+    <button class="btn" id="out">Salir</button>
+   </div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <button role="tab" data-t="res" aria-selected="true">Resumen</button>
+   <button role="tab" data-t="aud" aria-selected="false">Audiencia</button>
+   <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
+   <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
+   <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
+   <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
+  </nav>
+  <div class="stripes"></div>
+ </header>
+
+ <main>
+  <section class="view on" id="v-res">
+   <div class="kpis" id="kpis"></div>
+   <div class="grid">
+    <div class="card wide"><h2>Visitantes y visitas por día</h2>
+     <div class="legend"><span><i style="background:var(--series-1)"></i>Visitantes únicos</span><span><i style="background:var(--series-2)"></i>Visitas</span></div>
+     <div class="chart" id="cDaily"></div></div>
+    <div class="card"><h2>Registros y episodios terminados por día</h2>
+     <div class="legend"><span><i style="background:var(--series-1)"></i>Cuentas nuevas</span><span><i style="background:var(--series-2)"></i>Episodios terminados</span></div>
+     <div class="chart" id="cDaily2"></div></div>
+    <div class="card"><h2>Países (visitantes)</h2><div class="bars" id="bCountry"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-aud">
+   <div class="grid">
+    <div class="card wide"><h2>Países</h2><div class="tw"><table id="tCountry"></table></div></div>
+    <div class="card"><h2>Dispositivo</h2><div class="bars" id="bDev"></div></div>
+    <div class="card"><h2>Sistema</h2><div class="bars" id="bOs"></div></div>
+    <div class="card"><h2>Navegador</h2><div class="bars" id="bBr"></div></div>
+    <div class="card"><h2>De dónde llegan</h2><div class="bars" id="bRef"></div></div>
+    <div class="card wide"><h2>Hora del día (hora de Honduras)</h2><div class="chart" id="cHours"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-con">
+   <div class="grid">
+    <div class="card wide"><h2>Episodios</h2><div class="tw"><table id="tEp"></table></div></div>
+    <div class="card"><h2>Acciones en la app</h2><div class="bars" id="bAct"></div></div>
+    <div class="card"><h2>Operadores contactados</h2><div class="bars" id="bOpC"></div></div>
+    <div class="card"><h2>Operadores guardados</h2><div class="bars" id="bOpS"></div></div>
+    <div class="card"><h2>Destinos elegidos</h2><div class="bars" id="bDest"></div></div>
+    <div class="card"><h2>Secciones visitadas</h2><div class="bars" id="bTab"></div></div>
+    <div class="card"><h2>Búsquedas</h2><div class="bars" id="bSearch"></div></div>
+    <div class="card"><h2>Productos más pedidos</h2><div class="bars" id="bProd"></div></div>
+    <div class="card"><h2>Recompensas canjeadas</h2><div class="bars" id="bRew"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-usr">
+   <div class="card">
+    <div class="row"><input id="uq" type="search" placeholder="Buscar por nombre, correo o país" aria-label="Buscar usuarios"><button class="btn" id="uCsv">⬇ Exportar CSV</button></div>
+    <div class="tw"><table id="tUsr"></table></div>
+    <p class="note" style="margin-top:10px">Los correos son datos personales: no los compartas fuera del equipo.</p>
+   </div>
+  </section>
+
+  <section class="view" id="v-cup">
+   <div class="card">
+    <div class="row"><input id="cq" type="search" placeholder="Buscar código o usuario" aria-label="Buscar cupones"><button class="btn" id="cCsv">⬇ Exportar CSV</button></div>
+    <div class="tw"><table id="tCup"></table></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-act">
+   <div class="card feed"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Últimos 200 eventos</h2><span class="note" id="liveNote">Se actualiza cada 30 segundos</span></div><ul id="feed"></ul></div>
+  </section>
+ </main>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="js/supabase.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SB=supabase.createClient('https://phfttmezhkoevovgtmnz.supabase.co','sb_publishable_byrCL-xh7mXgMDk2xGBmaA_a55C8e_R');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-HN');
+const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
+const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
+const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
+const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
+const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
+const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
+let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
+
+/* ---------- acceso ---------- */
+async function boot(){const {data:{session}}=await SB.auth.getSession();if(!session){show(false);return}
+ const {data:adm}=await SB.rpc('is_admin');
+ if(!adm){show(false);$('lErr').textContent='Esta cuenta no tiene acceso de administrador.';await SB.auth.signOut();return}
+ show(true);loadAll()}
+function show(ok){$('login').style.display=ok?'none':'grid';$('app').style.display=ok?'block':'none'}
+$('fLogin').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';$('lGo').disabled=true;
+ const {error}=await SB.auth.signInWithPassword({email:$('lm').value.trim(),password:$('lp').value});$('lGo').disabled=false;
+ if(error){$('lErr').textContent=/Invalid/i.test(error.message)?'Correo o contraseña incorrectos.':/confirm/i.test(error.message)?'Primero confirma tu correo.':'No se pudo entrar.';return}boot()};
+$('out').onclick=async()=>{await SB.auth.signOut();location.reload()};
+
+/* ---------- datos ---------- */
+async function loadAll(){$('refresh').disabled=true;
+ const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
+ $('refresh').disabled=false;
+ if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
+ S=s.data;U=u.data||[];C=c.data||[];drawRes();drawAud();drawCon();drawUsers();drawCup();loadFeed()}
+async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
+ $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
+setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
+$('range').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;days=+b.dataset.d;$('range').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadAll()};
+$('refresh').onclick=loadAll;
+document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;
+ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.t));if(b.dataset.t!=='res')requestAnimationFrame(()=>drawHours())};
+
+/* ---------- piezas ---------- */
+function bars(id,rows,label=r=>r.k,val=r=>r.n){const el=$(id);rows=rows.filter(r=>val(r)>0);
+ if(!rows.length){el.innerHTML='<div class="empty">Sin datos en este periodo</div>';return}
+ const m=Math.max(...rows.map(val));el.innerHTML=rows.slice(0,12).map(r=>`<div class="bar"><span class="t" title="${esc(label(r))}">${label(r)}</span><span class="tr"><i style="width:${Math.max(2,val(r)/m*100)}%"></i></span><b>${fmt(val(r))}</b></div>`).join('')}
+const tip=$('tip');
+function lineChart(id,data,keys,lab){const el=$(id),W=Math.max(320,el.clientWidth||700),H=240,P={l:36,r:10,t:10,b:26};
+ if(!data.length){el.innerHTML='<div class="empty">Sin datos</div>';return}
+ const max=Math.max(1,...data.flatMap(d=>keys.map(k=>d[k])));const nice=Math.ceil(max/4)*4||4;
+ const x=i=>P.l+(data.length<2?0:i*(W-P.l-P.r)/(data.length-1)),y=v=>P.t+(H-P.t-P.b)*(1-v/nice);
+ const col=['var(--series-1)','var(--series-2)'];
+ let g='';for(let i=0;i<=4;i++){const v=nice/4*i;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ const step=Math.ceil(data.length/7);data.forEach((d,i)=>{if(i%step===0||i===data.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${new Date(d.day+'T12:00').toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</text>`});
+ const lines=keys.map((k,j)=>`<path d="${data.map((d,i)=>(i?'L':'M')+x(i)+','+y(d[k])).join('')}" fill="none" stroke="${col[j]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica por día">${g}${lines}<line id="${id}x" y1="${P.t}" y2="${H-P.b}" stroke="var(--text-secondary)" stroke-dasharray="3 3" opacity="0"/>${keys.map((k,j)=>`<circle id="${id}d${j}" r="5" fill="${col[j]}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('')}<rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent"/></svg>`;
+ const svg=el.querySelector('svg');
+ const mv=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(data.length-1,Math.round((px-P.l)/((W-P.l-P.r)/Math.max(1,data.length-1)))));const d=data[i];
+  const cx=svg.querySelector('#'+id+'x');cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('opacity',1);
+  keys.forEach((k,j)=>{const c=svg.querySelector('#'+id+'d'+j);c.setAttribute('cx',x(i));c.setAttribute('cy',y(d[k]));c.setAttribute('opacity',1)});
+  tip.innerHTML=`<b>${new Date(d.day+'T12:00').toLocaleDateString('es-HN',{weekday:'short',day:'numeric',month:'short'})}</b><br>`+keys.map((k,j)=>`${lab[j]}: <b>${fmt(d[k])}</b>`).join('<br>');
+  tip.style.left=(r.left+x(i)*r.width/W+scrollX)+'px';tip.style.top=(r.top+y(Math.max(...keys.map(k=>d[k])))*r.height/H+scrollY-8)+'px';tip.classList.add('on')};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',()=>{tip.classList.remove('on');svg.querySelectorAll('circle,#'+id+'x').forEach(c=>c.setAttribute('opacity',0))})}
+function drawHours(){if(!S)return;const el=$('cHours');const W=Math.max(320,el.clientWidth||700),H=200,P={l:30,r:6,t:8,b:24};
+ const h=Array.from({length:24},(_,i)=>(S.hours.find(x=>x.h===i)||{n:0}).n);const m=Math.max(1,...h);const bw=(W-P.l-P.r)/24;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actividad por hora">${[0,.5,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+(H-P.t-P.b)*(1-f)}" y2="${P.t+(H-P.t-P.b)*(1-f)}" stroke="var(--grid)"/><text x="${P.l-5}" y="${P.t+(H-P.t-P.b)*(1-f)+4}" text-anchor="end">${fmt(Math.round(m*f))}</text>`).join('')}${h.map((v,i)=>{const bh=(H-P.t-P.b)*v/m;return `<g><title>${i}:00 · ${fmt(v)} eventos</title><rect x="${P.l+i*bw+1}" y="${H-P.b-bh}" width="${Math.max(2,bw-2)}" height="${Math.max(0,bh)}" rx="3" fill="var(--series-1)"/>${i%3===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}h</text>`:''}</g>`}).join('')}</svg>`}
+
+/* ---------- vistas ---------- */
+function drawRes(){const t=S.totals;const K=[
+ ['Visitantes únicos',t.visitors,'personas distintas','#2a9fd8'],['Visitas',t.visits,`${fmt(t.app_visits)} desde la app instalada`,'#1e589d'],
+ ['Clics y acciones',t.clicks,'toques dentro de la app','#8a3fa8'],['Usuarios',t.users_total,`+${fmt(t.users_new)} en el periodo`,'#cb194e'],
+ ['Episodios terminados',t.completions,'por usuarios con cuenta','#ec7a0e'],['Puntos entregados',t.points_issued,`${fmt(t.points_redeemed)} canjeados`,'#f4b10e'],
+ ['Cupones',t.coupons,'canjeados en el periodo','#41924a'],['Instalaciones',t.installs,'agregada a inicio (Android)','#2a9fd8'],
+ ['Avisos activados',t.notif_optins,'personas que quieren avisos','#8a3fa8'],['Contactos a operadores',t.contacts,'clics en Contactar','#cb194e'],
+ ['Países',t.countries,'con al menos una visita','#41924a']];
+ $('kpis').innerHTML=K.map(k=>`<div class="kpi" style="--k:${k[3]}"><div class="l">${k[0]}</div><div class="v">${fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
+ lineChart('cDaily',S.daily,['visitors','visits'],['Visitantes únicos','Visitas']);
+ lineChart('cDaily2',S.daily,['signups','completions'],['Cuentas nuevas','Episodios terminados']);
+ bars('bCountry',S.countries,r=>`${flag(r.country)} ${esc(cname(r.country))}`,r=>r.visitors)}
+function drawAud(){$('tCountry').innerHTML=`<thead><tr><th>País</th><th class="n">Visitantes</th><th class="n">Visitas</th><th class="n">Clics</th><th class="n">% visitantes</th></tr></thead><tbody>`+
+ (S.countries.length?S.countries.map(r=>{const tot=S.countries.reduce((a,b)=>a+b.visitors,0)||1;return `<tr><td>${flag(r.country)} ${esc(cname(r.country))}</td><td class="n">${fmt(r.visitors)}</td><td class="n">${fmt(r.visits)}</td><td class="n">${fmt(r.clicks)}</td><td class="n">${(r.visitors/tot*100).toFixed(1)}%</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Sin datos</td></tr>')+'</tbody>';
+ const cap=s=>esc(s.charAt(0).toUpperCase()+s.slice(1));
+ bars('bDev',S.devices,r=>cap(r.k));bars('bOs',S.os,r=>esc(r.k));bars('bBr',S.browsers,r=>esc(r.k));bars('bRef',S.referrers,r=>esc(r.k));drawHours()}
+function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th><th class="n">Iniciados</th><th class="n">Terminados (con cuenta)</th></tr></thead><tbody>`+
+ S.episodes.map(e=>`<tr><td><b>${esc(e.title)}</b></td><td>${esc(e.series)}</td><td class="n">${fmt(e.plays)}</td><td class="n">${fmt(e.completions)}</td></tr>`).join('')+'</tbody>';
+ bars('bAct',S.actions,r=>esc(ACT[r.k]||r.k));
+ const T=type=>S.targets.filter(x=>x.type===type);
+ bars('bOpC',T('operator_contact'),r=>esc(r.target));bars('bOpS',T('operator_save'),r=>esc(r.target));bars('bDest',T('dest_select'),r=>esc(r.target));
+ bars('bTab',T('tab'),r=>esc(TAB[r.target]||r.target));bars('bSearch',T('search'),r=>esc(r.target));bars('bProd',T('product_notify'),r=>esc(r.target));
+ bars('bRew',S.rewards,r=>esc(r.title))}
+const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';
+function drawUsers(){const q=$('uq').value.trim().toLowerCase();
+ const rows=U.filter(u=>!q||[u.name,u.email,u.country,cname(u.country)].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const A=a[sortU.k],B=b[sortU.k];return (A>B?1:A<B?-1:0)*sortU.d});
+ const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['episodes','Episodios','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin']];
+ $('tUsr').innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[2]||''}" data-k="${h[0]}">${h[1]}${sortU.k===h[0]?(sortU.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
+ (rows.map(u=>`<tr><td><img class="av" src="img/${esc(u.avatar||'hero')}.jpg" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td></tr>`).join('')||'<tr><td colspan="10" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
+$('tUsr').onclick=e=>{const th=e.target.closest('th[data-k]');if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
+$('tUsr').onchange=async e=>{const c=e.target.closest('[data-adm]');if(!c)return;
+ if(!confirm(c.checked?'¿Dar acceso de administrador a esta cuenta?':'¿Quitar el acceso de administrador?')){c.checked=!c.checked;return}
+ const {error}=await SB.rpc('admin_set_admin',{uid:c.dataset.adm,val:c.checked});if(error){alert(error.message);c.checked=!c.checked}else{const u=U.find(x=>x.id===c.dataset.adm);if(u)u.is_admin=c.checked}};
+$('uq').oninput=drawUsers;
+function drawCup(){const q=$('cq').value.trim().toLowerCase();const rows=C.filter(c=>!q||[c.code,c.user_name,c.email,c.reward].join(' ').toLowerCase().includes(q));
+ $('tCup').innerHTML=`<thead><tr><th>Código</th><th>Recompensa</th><th class="n">Puntos</th><th>Usuario</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>`+
+ (rows.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.reward)}</td><td class="n">${fmt(c.cost)}</td><td>${esc(c.user_name||'—')}<br><span class="note">${esc(c.email)}</span></td><td>${dt(c.created_at)}</td><td>${c.used_at?`<span class="pill g">Usado ${dt(c.used_at)}</span>`:`<button class="btn" data-use="${c.id}">Marcar como usado</button>`}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Todavía no hay cupones</td></tr>')+'</tbody>'}
+$('cq').oninput=drawCup;
+$('tCup').onclick=async e=>{const b=e.target.closest('[data-use]');if(!b||!confirm('¿Marcar este cupón como usado?'))return;
+ const {error}=await SB.rpc('admin_use_coupon',{cid:+b.dataset.use});if(error)return alert(error.message);const c=C.find(x=>x.id==b.dataset.use);if(c)c.used_at=new Date().toISOString();drawCup()};
+function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const blob=new Blob(['\ufeff'+[head.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Puntos','Episodios','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
+$('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Puntos','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S){drawRes();drawHours()}},200)});
+boot();
+}
+</script>
+</body>
+</html>

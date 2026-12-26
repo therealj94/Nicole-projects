@@ -1,5 +1,5 @@
 // Service worker de la web app Honduras Secreta (para la versión publicada en su dominio).
-const CACHE = 'hs-v2';
+const CACHE = 'hs-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png', './img/intro_poster.jpg', './img/banner_turismo.jpg', './img/ic_turismo.png', './img/ic_episodios.png', './img/ic_puntos.png', './img/ic_tienda.png', './img/ic_mas.png', './snd/tap.mp3', './snd/coin.mp3', './snd/whoosh.mp3', './snd/fanfare.mp3'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))));

@@ -277,10 +277,12 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 14px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--m);flex:0 0 auto;margin-top:1px}
 .err{color:var(--m);font-weight:800;font-size:14px;min-height:20px;margin-bottom:6px}
+.ok{color:var(--g);font-weight:800;font-size:14px;margin-bottom:8px}.ok:empty{display:none}
+.link{background:none;border:0;color:var(--b);font-weight:800;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:6px}
 .prof{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .prof img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px var(--y)}
 
-.toast{position:fixed;left:50%;bottom:calc(110px + var(--bot));transform:translate(-50%,30px) scale(.9);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;transition:all .45s var(--ease);z-index:60;max-width:90vw;text-align:center;display:flex;align-items:center;gap:8px}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(110px + var(--bot));transform:translate(-50%,30px) scale(.9);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;transition:all .45s var(--ease);z-index:60;max-width:90vw;text-align:center;display:flex;align-items:center;gap:8px}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 .toast img{width:26px;height:26px}
 .fly{position:fixed;z-index:70;width:44px;height:44px;pointer-events:none}
@@ -397,7 +399,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
   </div>
   <h2 class="ttl">Canjea tus puntos</h2>
   <div class="rw rise" id="rw"></div>
-  <p class="note" style="margin-top:12px">Recompensas y valores de ejemplo. En este prototipo la cuenta y los puntos se guardan en este dispositivo.</p>
+  <p class="note" style="margin-top:12px">Recompensas y valores de ejemplo. Para canjear necesitas una cuenta.</p>
  </section>
 
  <section data-v="tienda">
@@ -417,6 +419,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
   </div>
   <div class="banner" style="margin-top:24px;background:linear-gradient(135deg,var(--c),var(--b))"><img src="img/icon-192.png" alt="" style="border-radius:20px"><div><h3>Instálala en tu celular</h3>Agrégala a la pantalla de inicio de tu iPhone o Android.<div style="margin-top:10px"><button class="btn sun" id="howBtn">Ver cómo</button></div></div></div>
   <p style="margin-top:6px"><button class="btn ghost" id="replay">▶ Ver la intro otra vez</button></p>
+  <p class="note">Privacidad: para mejorar la app guardamos estadísticas sin nombre (país aproximado, tipo de dispositivo y secciones visitadas). Las cuentas las crea una persona adulta.</p>
  </section>
 </main>
 
@@ -438,15 +441,18 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
    <label class="field">Contraseña<input id="aPass" type="password" autocomplete="current-password" minlength="6" placeholder="Mínimo 6 caracteres"></label>
    <label class="chk" id="adultRow"><input type="checkbox" id="aAdult"><span>Soy una persona adulta y creo esta cuenta para mí o para un niño de mi familia.</span></label>
    <div class="err" id="aErr" role="alert"></div>
+   <div class="ok" id="aOk" role="status"></div>
    <button class="btn rainbow" style="width:100%" id="aGo">Crear mi cuenta</button>
   </form>
-  <p class="note" style="margin-top:10px">Prototipo: la cuenta se guarda solo en este dispositivo. En la app publicada se guardará en un servidor seguro.</p>
+  <button type="button" class="link" id="forgot" hidden>¿Olvidaste tu contraseña?</button>
+  <p class="note" style="margin-top:10px">Tus puntos y cupones quedan guardados de forma segura en tu cuenta.</p>
  </div>
  <div id="accIn" hidden>
   <div class="prof"><img id="pAv" alt=""><div><h2 id="pName" style="margin:0"></h2><span class="note" id="pMail"></span></div></div>
   <div class="wallet" style="padding:18px;margin-bottom:14px"><div><div class="lbl">Tus puntos</div><div class="big" id="pPts" style="font-size:54px">0</div></div><img class="coin3d" src="img/coin.png" alt="" style="width:90px"></div>
   <p id="pStats" style="font-weight:800"></p>
   <button class="btn sun" style="width:100%;margin-bottom:10px" data-go="puntos">Canjear puntos</button>
+  <a class="btn blue" style="width:100%;margin-bottom:10px" id="adminLink" href="admin.html" hidden>📊 Panel de administración</a>
   <button class="btn ghost" style="width:100%" id="logout">Cerrar sesión</button>
  </div>
 </div></div>
@@ -481,6 +487,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="js/supabase.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -554,44 +561,83 @@ const C=[
  {n:'Don Amapo',i:'p_amapo',d:'El volcán sabio de Amapala.'},{n:'Don Billetón',i:'p_billeton',d:'El villano cómico de la película.'}];
 const AV=['hero','p_kevin','p_camila','p_lucia','p_dulce','p_apawsa'];
 
-/* ---------- cuentas (prototipo local) ---------- */
-let user=ls.get('session',null);
-const users=()=>ls.get('users',{});
-const key=()=>'data_'+(user||'guest');
-let st;
-const load=()=>{st=Object.assign({seen:[],spent:0,coupons:[],notif:null},ls.get(key(),{}))};
-const save=()=>ls.set(key(),st);
-async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hs:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
-load();
-const bal=()=>st.seen.length*PTS-st.spent;
-function drawUser(){const u=user&&users()[user];
- $('accBtn').innerHTML=u?`<img src="img/${u.av}.jpg" alt="">`:'<span>👤</span>';
- $('wName').textContent=u?`Puntos de ${u.name}`:'Mis puntos';}
+/* ---------- servidor (Supabase) y estadísticas ---------- */
+const SB=window.supabase?supabase.createClient('https://phfttmezhkoevovgtmnz.supabase.co','sb_publishable_byrCL-xh7mXgMDk2xGBmaA_a55C8e_R'):null;
+let user=null,prof=null,justIn=null;
+const sid=(()=>{try{let s=sessionStorage.getItem('hs_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('hs_sid',s)}return s}catch(e){return 'x'+Date.now()}})();
+const UA=navigator.userAgent,iPadOS=/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
+const env={device:/iPad|Tablet/i.test(UA)||iPadOS?'tablet':/Mobi|Android|iPhone/i.test(UA)?'movil':'computadora',
+ os:/iPhone|iPad|iPod/.test(UA)||iPadOS?'iOS':/Android/.test(UA)?'Android':/Windows/.test(UA)?'Windows':/Mac OS/.test(UA)?'macOS':/Linux/.test(UA)?'Linux':'Otro',
+ browser:/Edg\//.test(UA)?'Edge':/SamsungBrowser/.test(UA)?'Samsung':/OPR\//.test(UA)?'Opera':/CriOS|Chrome\//.test(UA)?'Chrome':/FxiOS|Firefox\//.test(UA)?'Firefox':/Safari\//.test(UA)?'Safari':'Otro',
+ lang:(navigator.language||'').slice(0,12),standalone:matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,
+ referrer:(()=>{try{const r=document.referrer&&new URL(document.referrer).hostname;return r&&r!==location.hostname?r.replace(/^www\./,'').slice(0,120):''}catch(e){return ''}})()};
+const TZC={'America/Tegucigalpa':'HN','America/Guatemala':'GT','America/El_Salvador':'SV','America/Managua':'NI','America/Costa_Rica':'CR','America/Panama':'PA','America/Mexico_City':'MX','America/New_York':'US','America/Chicago':'US','America/Denver':'US','America/Los_Angeles':'US','America/Phoenix':'US','America/Toronto':'CA','America/Bogota':'CO','Europe/Madrid':'ES'};
+let country='';
+const countryP=(async()=>{try{const c=sessionStorage.getItem('hs_cc');if(c)return country=c}catch(e){}
+ try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);const j=await (await fetch('https://api.country.is/',{signal:ctl.signal})).json();country=String(j.country||'').slice(0,2).toUpperCase()}catch(e){}
+ if(!country){try{country=TZC[Intl.DateTimeFormat().resolvedOptions().timeZone]||''}catch(e){}}
+ try{sessionStorage.setItem('hs_cc',country)}catch(e){}return country})();
+const evq=[];let evt=null;
+function track(type,target){if(!SB)return;evq.push({type,target:target?String(target).slice(0,120):null});clearTimeout(evt);evt=setTimeout(flush,700)}
+async function flush(){if(!SB||!evq.length)return;await countryP;
+ const rows=evq.splice(0).map(e=>({...e,session_id:sid,user_id:user?user.id:null,country:country||null,device:env.device,os:env.os,browser:env.browser,lang:env.lang,referrer:env.referrer||null,standalone:env.standalone}));
+ try{await SB.from('events').insert(rows)}catch(e){}}
+addEventListener('pagehide',flush);
+addEventListener('appinstalled',()=>track('install'));
+
+/* ---------- cuentas reales ---------- */
+let st,srvPts=0;
+const loadGuest=()=>{st=Object.assign({seen:[],spent:0,coupons:[],notif:null},ls.get('data_guest',{}))};
+const save=()=>{if(!user)ls.set('data_guest',st)};
+loadGuest();
+const bal=()=>user?srvPts:st.seen.length*PTS-st.spent;
+async function pull(){if(!user)return;
+ const [p,v,c,pt]=await Promise.all([SB.from('profiles').select('name,avatar,notif,is_admin').eq('id',user.id).maybeSingle(),
+  SB.from('episode_views').select('episode_id').eq('user_id',user.id),SB.from('coupons').select('reward_id,code').eq('user_id',user.id).order('created_at'),SB.rpc('my_points')]);
+ prof=p.data||{name:'',avatar:'hero'};st={seen:(v.data||[]).map(x=>x.episode_id),spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code})),notif:prof.notif||null};srvPts=pt.data||0}
+function drawUser(){const n=prof&&prof.name;
+ $('accBtn').innerHTML=user?`<img src="img/${esc(prof&&prof.avatar||'hero')}.jpg" alt="">`:'<span>👤</span>';
+ $('wName').textContent=user&&n?`Puntos de ${n}`:'Mis puntos';}
+const trErr=m=>{m=String(m||'');return /Invalid login/i.test(m)?'Correo o contraseña incorrectos.':/already registered|already been registered/i.test(m)?'Ese correo ya tiene cuenta. Inicia sesión.':/not confirmed/i.test(m)?'Primero confirma tu correo: revisa tu bandeja de entrada.':/rate limit|too many|security purposes/i.test(m)?'Demasiados intentos. Espera unos minutos y vuelve a probar.':/password/i.test(m)?'La contraseña no es válida (mínimo 6 caracteres).':'No se pudo completar. Revisa tu conexión e inténtalo otra vez.'};
 
 let mode='new',av=AV[0];
 $('avs').innerHTML=AV.map((a,j)=>`<button type="button" data-a="${a}" aria-pressed="${j===0}" aria-label="Personaje ${j+1}"><img src="img/${a}.jpg" alt=""></button>`).join('');
 $('avs').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;av=b.dataset.a;$('avs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('seg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
  $('seg').classList.toggle('r',mode==='in');$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- $('newOnly').hidden=mode==='in';$('adultRow').hidden=mode==='in';$('aGo').textContent=mode==='in'?'Entrar':'Crear mi cuenta';$('aErr').textContent=''};
-$('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value,err=$('aErr');err.textContent='';
+ $('newOnly').hidden=mode==='in';$('adultRow').hidden=mode==='in';$('forgot').hidden=mode!=='in';$('aGo').textContent=mode==='in'?'Entrar':'Crear mi cuenta';$('aErr').textContent='';$('aOk').textContent=''};
+$('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value,err=$('aErr');err.textContent='';$('aOk').textContent='';
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return err.textContent='Escribe un correo válido.';
  if(pass.length<6)return err.textContent='La contraseña necesita al menos 6 caracteres.';
- const U=users(),h=await hash(pass);
- if(mode==='new'){const name=$('aName').value.trim();
-  if(!name)return err.textContent='Escribe el nombre del explorador.';
-  if(!$('aAdult').checked)return err.textContent='La cuenta debe crearla una persona adulta.';
-  if(U[mail])return err.textContent='Ese correo ya tiene cuenta. Inicia sesión.';
-  const guest=st;U[mail]={name,h,av};ls.set('users',U);user=mail;ls.set('session',user);
-  load();st.seen=[...new Set([...st.seen,...guest.seen])];st.coupons=[...st.coupons,...guest.coupons];st.spent+=guest.spent;save();ls.set('data_guest',{});
-  afterLogin(`¡Bienvenido, ${name}! Tus puntos ya están guardados`);
- }else{if(!U[mail]||U[mail].h!==h)return err.textContent='Correo o contraseña incorrectos.';
-  user=mail;ls.set('session',user);load();afterLogin(`¡Hola de nuevo, ${U[mail].name}!`)}};
-function afterLogin(msg){play('fanfare');confetti();drawUser();drawAll();openAcc();toast(msg)}
-$('logout').onclick=()=>{user=null;ls.set('session',null);load();drawUser();drawAll();openAcc();toast('Sesión cerrada')};
-function openAcc(){const u=user&&users()[user];$('accForm').hidden=!!u;$('accIn').hidden=!u;
- if(u){$('pAv').src=`img/${u.av}.jpg`;$('pName').textContent=u.name;$('pMail').textContent=user;$('pPts').textContent=bal();
-  $('pStats').textContent=`${st.seen.length} episodios vistos · ${st.coupons.length} cupones`}
+ if(!SB)return err.textContent='No hay conexión con el servidor.';
+ const btn=$('aGo');btn.disabled=true;
+ try{if(mode==='new'){const name=$('aName').value.trim();
+   if(!name)return err.textContent='Escribe el nombre del explorador.';
+   if(!$('aAdult').checked)return err.textContent='La cuenta debe crearla una persona adulta.';
+   await countryP;
+   const {data,error}=await SB.auth.signUp({email:mail,password:pass,options:{data:{name,avatar:av,country},emailRedirectTo:location.origin+location.pathname}});
+   if(error)throw error;
+   if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return err.textContent='Ese correo ya tiene cuenta. Inicia sesión.';
+   track('signup');
+   if(!data.session){$('aOk').textContent=`¡Casi listo! Te enviamos un correo a ${mail}. Ábrelo para activar la cuenta y luego inicia sesión aquí.`;play('coin');return}
+   justIn=`¡Bienvenido, ${name}! Tus puntos ya están guardados`;
+  }else{justIn='¡Hola de nuevo!';const {error}=await SB.auth.signInWithPassword({email:mail,password:pass});if(error){justIn=null;throw error}track('login')}
+ }catch(x){err.textContent=trErr(x.message)}finally{btn.disabled=false}};
+$('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return $('aErr').textContent='Escribe tu correo arriba y vuelve a tocar aquí.';
+ const {error}=await SB.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
+ if(error)$('aErr').textContent=trErr(error.message);else $('aOk').textContent='Te enviamos un correo para cambiar tu contraseña.'};
+async function onAuth(ev,session){const was=user;user=session?session.user:null;
+ if(user){await pull();const g=ls.get('data_guest',{});
+  if(g.seen&&g.seen.length){for(const id of g.seen){const r=await SB.rpc('complete_episode',{ep:id});if(!r.error)srvPts=r.data}ls.set('data_guest',{});await pull()}
+ }else{prof=null;loadGuest()}
+ drawUser();drawAll();
+ if(ev==='PASSWORD_RECOVERY'){const np=prompt('Escribe tu nueva contraseña (mínimo 6 caracteres)');if(np&&np.length>=6){const {error}=await SB.auth.updateUser({password:np});toast(error?'No se pudo cambiar la contraseña':'¡Contraseña cambiada!')}}
+ if(user&&!was&&justIn){play('fanfare');confetti();toast(prof&&prof.name&&justIn==='¡Hola de nuevo!'?`¡Hola de nuevo, ${prof.name}!`:justIn);justIn=null;openAcc()}}
+if(SB)SB.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onAuth(ev,s),0));
+$('logout').onclick=async()=>{track('logout');await flush();await SB.auth.signOut();closeAll();toast('Sesión cerrada')};
+function openAcc(){$('accForm').hidden=!!user;$('accIn').hidden=!user;
+ if(user){$('pAv').src=`img/${prof&&prof.avatar||'hero'}.jpg`;$('pName').textContent=prof&&prof.name||'Explorador';$('pMail').textContent=user.email;$('pPts').textContent=bal();
+  $('pStats').textContent=`${st.seen.length} episodios vistos · ${st.coupons.length} cupones`;$('adminLink').hidden=!(prof&&prof.is_admin)}
  openS('sAcc')}
 $('accBtn').onclick=openAcc;
 
@@ -600,20 +646,26 @@ function drawPts(){const b=bal();countTo($('ptsTop'),b);countTo($('ptsBig'),b);
  const nx=R.find(r=>r.c>b);requestAnimationFrame(()=>$('lvl').style.width=(nx?Math.max(4,Math.min(100,b/nx.c*100)):100)+'%');
  $('next').textContent=nx?`Te faltan ${nx.c-b} puntos para "${nx.t}"`:'¡Puedes canjear cualquier recompensa!';
  $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/coin.png" alt="">${r.c} puntos</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}<button class="btn sun" data-r="${j}" ${b<r.c?'disabled':''}>Canjear</button></div>`}).join('')}
-$('rw').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||b.disabled)return;const r=R[+b.dataset.r];
- st.spent+=r.c;st.coupons.push({r:+b.dataset.r,code:'HS-'+Math.random().toString(36).slice(2,7).toUpperCase()});save();drawPts();play('fanfare');confetti();toast('¡Cupón listo! Úsalo en la tienda')});
+$('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b||b.disabled)return;const j=+b.dataset.r;
+ if(!user){toast('Crea tu cuenta para canjear tus puntos');openAcc();return}
+ b.disabled=true;const {data,error}=await SB.rpc('redeem',{rid:j});
+ if(error){toast(/suficientes/.test(error.message)?'No tienes puntos suficientes':'No se pudo canjear. Inténtalo otra vez');b.disabled=false;return}
+ track('redeem',R[j].t);await pull();drawPts();play('fanfare');confetti();toast(`¡Cupón ${data} listo! Úsalo en la tienda`)});
 
 /* ---------- turismo ---------- */
 let dSel='';
 $('dests').innerHTML=D.map((d,j)=>`<button type="button" class="dest" style="--k:${KK[j%6]}" data-d="${esc(d.n)}" aria-pressed="false"><img src="img/${d.i}.jpg" alt=""><b>${esc(d.n)}</b></button>`).join('');
 $('dests').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dSel=dSel===b.dataset.d?'':b.dataset.d;
- $('dests').querySelectorAll('.dest').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dSel));drawOps()});
+ $('dests').querySelectorAll('.dest').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dSel));if(dSel)track('dest_select',dSel);drawOps()});
 function drawOps(){const q=$('q').value.trim().toLowerCase(),t=$('fType').value;
  const r=O.filter(o=>(!dSel||o.d===dSel)&&(!t||o.t===t)&&(!q||(o.n+' '+o.d+' '+o.t).toLowerCase().includes(q))).sort((a,b)=>b.a-a.a);
  const box=$('ops');box.classList.remove('rise');void box.offsetWidth;box.classList.add('rise');
  box.innerHTML=r.length?r.map(o=>{const k=KK[(D.findIndex(d=>d.n===o.d)+1)%6];return `<article class="op" style="--k:${k}"><div class="im"><img src="img/${o.i}.jpg" alt="" loading="lazy"><span>${esc(o.t)}</span></div><div class="b"><h3>${esc(o.n)}${o.a?'<span class="badge">★ Aliado</span>':''}</h3><div class="meta">${esc(o.d)} · ${esc(o.x)}</div><div class="row2"><button class="btn red" data-c>Contactar</button><button class="btn ghost" data-f>Guardar</button></div></div></article>`}).join(''):'<div class="empty">No hay operadores con esa búsqueda todavía.</div>'}
 $('q').addEventListener('input',drawOps);$('fType').addEventListener('change',drawOps);
-$('ops').addEventListener('click',e=>{if(e.target.closest('[data-c]'))toast('En la app real se abre el WhatsApp del operador');const f=e.target.closest('[data-f]');if(f){f.textContent='♥ Guardado';toast('Guardado en tus favoritos')}});
+$('ops').addEventListener('click',e=>{const op=e.target.closest('.op');const nm=op?op.querySelector('h3').firstChild.textContent:'';
+ if(e.target.closest('[data-c]')){track('operator_contact',nm);toast('En la app real se abre el WhatsApp del operador')}
+ const f=e.target.closest('[data-f]');if(f){track('operator_save',nm);f.textContent='♥ Guardado';toast('Guardado en tus favoritos')}});
+let sT=null;$('q').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>{const v=$('q').value.trim();if(v.length>2)track('search',v.toLowerCase())},1500)});
 $('goOps').onclick=e=>{e.preventDefault();play('whoosh');$('dests').scrollIntoView({behavior:'smooth',block:'start'})};
 
 /* ---------- episodios ---------- */
@@ -629,16 +681,20 @@ const openEp=id=>{cur=S.find(x=>x.id===id);$('vT').textContent=cur.t;$('vImg').s
  $('vGo').textContent=st.seen.includes(cur.id)?'▶ Ver de nuevo':'▶ Reproducir episodio';openS('sVid')};
 $('reel').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openEp(b.dataset.e)});
 $('feat').onclick=()=>openEp(S[0].id);
-$('vGo').addEventListener('click',()=>{let w=0;$('vGo').disabled=true;$('vGo').textContent='Reproduciendo…';$('vBox').classList.add('go');clearInterval(timer);
- timer=setInterval(()=>{w+=4;$('vBar').style.width=w+'%';if(w>=100){clearInterval(timer);
-  if(!st.seen.includes(cur.id)){st.seen.push(cur.id);save();play('coin');coinsFrom($('vGo'));toast(`¡Episodio terminado! +${PTS} puntos`,1);
-   if(!user&&st.seen.length===1)setTimeout(()=>{toast('Crea tu cuenta para guardar tus puntos');},3000)}
-  else toast('Este episodio ya sumó sus puntos');
-  $('vGo').textContent='Episodio terminado ✓';drawReel();setTimeout(drawPts,900)}},110)});
+$('vGo').addEventListener('click',()=>{let w=0;$('vGo').disabled=true;$('vGo').textContent='Reproduciendo…';$('vBox').classList.add('go');clearInterval(timer);track('episode_play',cur.id);
+ timer=setInterval(()=>{w+=4;$('vBar').style.width=w+'%';if(w>=100){clearInterval(timer);epDone(cur)}},110)});
+async function epDone(ep){track('episode_complete',ep.id);
+ if(!st.seen.includes(ep.id)){let ok=true;
+  if(user){const r=await SB.rpc('complete_episode',{ep:ep.id});if(r.error)ok=false;else{srvPts=r.data;st.seen.push(ep.id)}}else{st.seen.push(ep.id);save()}
+  if(ok){play('coin');coinsFrom($('vGo'));toast(`¡Episodio terminado! +${PTS} puntos`,1);
+   if(!user&&st.seen.length===1)setTimeout(()=>toast('Crea tu cuenta para guardar tus puntos'),3000)}
+  else toast('No se pudieron sumar los puntos. Revisa tu conexión')}
+ else toast('Este episodio ya sumó sus puntos');
+ $('vGo').textContent='Episodio terminado ✓';drawReel();setTimeout(drawPts,900)}
 
 /* ---------- tienda y más ---------- */
 $('shop').innerHTML=P.map(p=>`<div class="pr" style="--k:${p.k}"><img src="img/${p.i}.jpg" alt="" loading="lazy"><div class="b"><h3>${esc(p.n)}</h3><span class="p">Próximamente</span><button class="btn ghost" data-p>🔔 Avísame</button></div></div>`).join('');
-$('shop').addEventListener('click',e=>{if(e.target.closest('[data-p]'))toast('Te avisaremos cuando esté disponible')});
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){track('product_notify',b.closest('.pr').querySelector('h3').textContent);toast('Te avisaremos cuando esté disponible')}});
 $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><img src="img/${c.i}.jpg" alt="${esc(c.n)}" loading="lazy"><div><h3>${esc(c.n)}</h3>${esc(c.d)}</div></div>`).join('');
 
 /* ---------- hojas ---------- */
@@ -649,6 +705,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();loca
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 $('bellBtn').onclick=()=>{const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
 $('nOn').onclick=async()=>{st.notif={vid:$('nVid').checked,ops:$('nOps').checked,pro:$('nPro').checked};save();$('dot').style.display='none';
+ track('notif_optin',Object.keys(st.notif).filter(k=>st.notif[k]).join(','));if(user)SB.from('profiles').update({notif:st.notif}).eq('id',user.id).then(()=>{});
  try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
  closeAll();toast('¡Listo! Te avisaremos de lo nuevo')};
 $('howBtn').onclick=()=>openS('sHow');
@@ -662,10 +719,10 @@ function route(){const v=views.includes(location.hash.slice(1))?location.hash.sl
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  const tabs=[...document.querySelectorAll('#tabs a')];tabs.forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  const i=views.indexOf(v);$('pill').style.transform=`translateX(${i*100}%)`;$('pill').style.setProperty('--k',tabs[i].style.getPropertyValue('--k'));
- if(!first)play('whoosh');first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
+ if(!first){play('whoosh');track('tab',v)}first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
 function drawAll(){drawOps();drawReel();drawPts();$('dot').style.display=st.notif?'none':''}
-drawUser();drawAll();route();
+drawUser();drawAll();route();track('visit',location.hash||'#turismo');
 
 /* ---------- intro cinematográfica ---------- */
 const intro=$('intro'),vid=$('ivid');
@@ -674,12 +731,12 @@ function finishIntro(){if(introDone)return;introDone=true;vid.pause();intro.clas
  setTimeout(()=>{intro.classList.add('out');setTimeout(()=>{intro.style.display='none';if(!user&&!ls.get('askedAcc',false)){ls.set('askedAcc',true);openAcc()}},700)},2300)}
 function burst(){if(reduce)return;const r=intro.querySelector('.reveal');for(let k=0;k<40;k++){const i=document.createElement('i');i.className='burst';const a=Math.random()*Math.PI*2,d=160+Math.random()*260;
  i.style.cssText=`left:50%;top:45%;background:${HEX[k%7]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*540}deg;animation-delay:${.15+Math.random()*.2}s`;r.appendChild(i)}}
-$('tapGo').onclick=()=>{intro.classList.add('playing');play('intro');
+$('tapGo').onclick=()=>{intro.classList.add('playing');play('intro');track('intro_play');
  vid.hidden=false;vid.currentTime=0;const p=vid.play();
  if(p&&p.catch)p.catch(()=>{vid.hidden=true;setTimeout(finishIntro,5200)});
  vid.onended=finishIntro;vid.onerror=()=>{vid.hidden=true;setTimeout(finishIntro,5200)};
  setTimeout(()=>{if(!introDone&&(vid.hidden||vid.paused))finishIntro()},12000)};
-$('skip').onclick=()=>{try{A.intro.pause()}catch(e){}finishIntro()};
+$('skip').onclick=()=>{try{A.intro.pause()}catch(e){}track('intro_skip');finishIntro()};
 $('replay').onclick=()=>{introDone=false;intro.style.display='';intro.className='';intro.querySelectorAll('.burst').forEach(x=>x.remove());vid.hidden=true;scrollTo(0,0)};
 
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
