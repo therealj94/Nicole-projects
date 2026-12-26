@@ -1,15 +1,31 @@
 {
+  "id": "/",
   "name": "Honduras Secreta",
-  "short_name": "H. Secreta",
-  "description": "Descubre los secretos de Honduras: episodios animados, operadores turísticos, puntos y tienda.",
-  "lang": "es",
-  "start_url": "./#turismo",
+  "short_name": "Honduras Secreta",
+  "description": "Descubre los secretos de Honduras: episodios animados, operadores turísticos, puntos por ver videos y tienda.",
+  "lang": "es-HN",
+  "dir": "ltr",
+  "start_url": "./?app=1#turismo",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
+  "categories": ["education", "travel", "kids", "entertainment"],
   "icons": [
-    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Episodios", "short_name": "Episodios", "url": "./#episodios", "icons": [{"src": "img/sc_episodios.png", "sizes": "96x96", "type": "image/png"}]},
+    {"name": "Mis puntos", "short_name": "Puntos", "url": "./#puntos", "icons": [{"src": "img/sc_puntos.png", "sizes": "96x96", "type": "image/png"}]},
+    {"name": "Operadores turísticos", "short_name": "Turismo", "url": "./#turismo", "icons": [{"src": "img/sc_turismo.png", "sizes": "96x96", "type": "image/png"}]}
+  ],
+  "screenshots": [
+    {"src": "img/shot_turismo.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Operadores turísticos por destino"},
+    {"src": "img/shot_episodios.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Episodios que suman puntos"},
+    {"src": "img/shot_puntos.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Canjea tus puntos por descuentos"}
   ]
 }

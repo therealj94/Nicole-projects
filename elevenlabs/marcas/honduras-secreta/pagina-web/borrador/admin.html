@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Panel admin · Honduras Secreta</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="img/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 .viz-root{color-scheme:light;--surface-1:#ffffff;--bg:#f4f6fc;--text-primary:#14204a;--text-secondary:#5b6583;--grid:#e8ebf3;
 --series-1:#257de0;--series-2:#f47230;--good:#008a17;--critical:#ec4647;
@@ -78,7 +79,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .feed ul{list-style:none;margin:0;padding:0}
 .feed time{color:var(--text-secondary);font-size:12px;min-width:70px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.row input{min-height:42px;border-radius:999px;border:2px solid var(--grid);padding:0 16px;flex:1 1 220px}
+.row input,#tEps input:not([type=checkbox]){min-height:40px;border-radius:999px;border:2px solid var(--grid);padding:0 16px;flex:1 1 220px}
+#tEps input:not([type=checkbox]){padding:0 10px;border-radius:10px;flex:none}
 .note{font-size:12px;color:var(--text-secondary)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -118,6 +120,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
    <button role="tab" data-t="res" aria-selected="true">Resumen</button>
    <button role="tab" data-t="aud" aria-selected="false">Audiencia</button>
    <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
+   <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
@@ -164,6 +167,21 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
    </div>
   </section>
 
+  <section class="view" id="v-vid">
+   <div class="kpis" id="vk"></div>
+   <div class="grid">
+    <div class="card wide"><h2>Minutos vistos por episodio</h2><div class="tw"><table id="tWatch"></table></div>
+     <p class="note">Minutos: tiempo real de reproducción dentro de la app (visitantes y usuarios). Promedio: minutos ÷ personas que lo vieron.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">¿Hasta qué minuto llegan?</h2>
+     <select id="dEp" aria-label="Episodio" style="min-height:42px;border-radius:999px;border:2px solid var(--grid);padding:0 14px"></select></div>
+     <div class="chart" id="cDrop"></div><p class="note">Porcentaje de personas que siguen viendo en cada minuto. Donde la barra baja de golpe es donde más gente deja el video.</p></div>
+    <div class="card wide"><h2>Enlaces de YouTube</h2>
+     <p class="note" style="margin-top:-6px">Pega el enlace del video y su duración (por ejemplo 2:35). Sin enlace, el episodio sale como "Muy pronto" en la app. Activa "Permitir inserción" en YouTube.</p>
+     <div class="tw"><table id="tEps"></table></div>
+     <div class="row" style="margin-top:12px"><button class="btn" id="addEp">+ Agregar episodio nuevo</button><span class="note" id="epMsg" role="status"></span></div></div>
+   </div>
+  </section>
+
   <section class="view" id="v-usr">
    <div class="card">
     <div class="row"><input id="uq" type="search" placeholder="Buscar por nombre, correo o país" aria-label="Buscar usuarios"><button class="btn" id="uCsv">⬇ Exportar CSV</button></div>
@@ -196,7 +214,7 @@ const fmt=n=>Number(n||0).toLocaleString('es-HN');
 const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
 const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
 const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
-const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
+const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
 const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
 const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
 let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
@@ -217,7 +235,7 @@ async function loadAll(){$('refresh').disabled=true;
  const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
  $('refresh').disabled=false;
  if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
- S=s.data;U=u.data||[];C=c.data||[];drawRes();drawAud();drawCon();drawUsers();drawCup();loadFeed()}
+ S=s.data;U=u.data||[];C=c.data||[];drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
 async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
  $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
 setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
@@ -252,6 +270,40 @@ function drawHours(){if(!S)return;const el=$('cHours');const W=Math.max(320,el.c
  const h=Array.from({length:24},(_,i)=>(S.hours.find(x=>x.h===i)||{n:0}).n);const m=Math.max(1,...h);const bw=(W-P.l-P.r)/24;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actividad por hora">${[0,.5,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+(H-P.t-P.b)*(1-f)}" y2="${P.t+(H-P.t-P.b)*(1-f)}" stroke="var(--grid)"/><text x="${P.l-5}" y="${P.t+(H-P.t-P.b)*(1-f)+4}" text-anchor="end">${fmt(Math.round(m*f))}</text>`).join('')}${h.map((v,i)=>{const bh=(H-P.t-P.b)*v/m;return `<g><title>${i}:00 · ${fmt(v)} eventos</title><rect x="${P.l+i*bw+1}" y="${H-P.b-bh}" width="${Math.max(2,bw-2)}" height="${Math.max(0,bh)}" rx="3" fill="var(--series-1)"/>${i%3===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}h</text>`:''}</g>`}).join('')}</svg>`}
 
+/* ---------- videos y minutos ---------- */
+const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
+const ytId=v=>{v=String(v||'').trim();const m=v.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:/^[A-Za-z0-9_-]{11}$/.test(v)?v:''};
+const toSec=v=>{v=String(v||'').trim();if(!v)return null;const p=v.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)};
+function drawWatch(){const W=S.watch_eps||[],t=S.totals;
+ $('vk').innerHTML=[['Minutos vistos',t.watch_minutes,'en el periodo','#ec7a0e'],['Personas que vieron',t.watch_viewers,'al menos un minuto','#2a9fd8'],
+  ['Promedio por persona',t.watch_viewers?(t.watch_minutes/t.watch_viewers).toFixed(1):0,'minutos','#8a3fa8'],['Episodios terminados',t.completions,'con cuenta','#41924a']]
+  .map(k=>`<div class="kpi" style="--k:${k[3]}"><div class="l">${k[0]}</div><div class="v">${typeof k[1]==='string'?k[1]:fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
+ $('tWatch').innerHTML=`<thead><tr><th>Episodio</th><th class="n">Duración</th><th class="n">Minutos vistos</th><th class="n">Personas</th><th class="n">Promedio (min)</th><th class="n">Terminados</th></tr></thead><tbody>`+
+  W.map(e=>`<tr><td><b>${esc(e.title)}</b>${e.has_video?'':' <span class="pill">sin video</span>'}</td><td class="n">${mmss(e.duration_s)||'—'}</td><td class="n">${fmt(e.minutes)}</td><td class="n">${fmt(e.viewers)}</td><td class="n">${e.viewers?(e.minutes/e.viewers).toFixed(1):'—'}</td><td class="n">${fmt(e.completions)}</td></tr>`).join('')+'</tbody>';
+ const sel=$('dEp'),prev=sel.value;sel.innerHTML=W.filter(e=>e.has_video).map(e=>`<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')||'<option value="">Sin videos todavía</option>';
+ if([...sel.options].some(o=>o.value===prev))sel.value=prev;drawDrop()}
+function drawDrop(){const el=$('cDrop'),e=(S.watch_eps||[]).find(x=>x.id===$('dEp').value);
+ const h=e?e.dropoff:[];const tot=h.reduce((a,b)=>a+b.n,0);if(!tot){el.innerHTML='<div class="empty">Todavía nadie ha visto este episodio en la app</div>';return}
+ const last=Math.max(Math.ceil((e.duration_s||60)/60)-1,...h.map(x=>x.m));const ret=[];for(let m=0;m<=last;m++)ret.push(Math.round(h.filter(x=>x.m>=m).reduce((a,b)=>a+b.n,0)/tot*100));
+ const W=Math.max(320,el.clientWidth||700),H=220,P={l:40,r:8,t:10,b:26},bw=(W-P.l-P.r)/ret.length,y=v=>P.t+(H-P.t-P.b)*(1-v/100);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Personas que siguen viendo por minuto">${[0,50,100].map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}${ret.map((v,i)=>`<g><title>Minuto ${i}: ${v}% sigue viendo</title><rect x="${P.l+i*bw+1}" y="${y(v)}" width="${Math.max(2,bw-2)}" height="${H-P.b-y(v)}" rx="3" fill="var(--series-1)"/>${ret.length<=16||i%Math.ceil(ret.length/12)===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}</text>`:''}</g>`).join('')}</svg>`}
+$('dEp').onchange=drawDrop;
+let EPS=[];
+async function loadEps(){const {data,error}=await SB.rpc('admin_episodes');if(error){$('tEps').innerHTML=`<tr><td class="empty">${esc(error.message)}</td></tr>`;return}EPS=data||[];drawEps()}
+function drawEps(){$('tEps').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th><th>Enlace de YouTube</th><th>Duración</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+
+ EPS.map((e,i)=>`<tr data-i="${i}"><td><input data-f="title" value="${esc(e.title)}" aria-label="Título" style="min-width:170px"></td><td><input data-f="series" value="${esc(e.series)}" aria-label="Serie" style="min-width:130px"></td>
+  <td><input data-f="yt" value="${e.youtube_id?'https://youtu.be/'+esc(e.youtube_id):''}" placeholder="https://youtu.be/…" aria-label="Enlace de YouTube" style="min-width:210px"></td>
+  <td><input data-f="dur" value="${mmss(e.duration_s)}" placeholder="2:35" aria-label="Duración" style="width:70px"></td><td class="n"><input data-f="sort" type="number" value="${e.sort}" aria-label="Orden" style="width:60px"></td>
+  <td><input data-f="active" type="checkbox" ${e.active?'checked':''} aria-label="Visible en la app"></td><td><button class="btn" data-save="${i}">Guardar</button></td></tr>`).join('')+'</tbody>'}
+$('tEps').onclick=async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr'),g=f=>tr.querySelector(`[data-f=${f}]`),ep=EPS[+b.dataset.save];
+ const raw=g('yt').value.trim(),yt=ytId(raw),dur=toSec(g('dur').value);
+ if(raw&&!yt)return $('epMsg').textContent='Ese enlace de YouTube no es válido.';
+ if(yt&&!(dur>0))return $('epMsg').textContent='Escribe la duración del video, por ejemplo 2:35.';
+ b.disabled=true;const {data,error}=await SB.rpc('admin_save_episode',{p_id:ep.id||null,p_title:g('title').value,p_series:g('series').value,p_descr:ep.descr||null,p_youtube:yt||null,p_duration:yt?dur:null,p_sort:+g('sort').value||100,p_active:g('active').checked});
+ b.disabled=false;$('epMsg').textContent=error?'No se pudo guardar: '+error.message:'✓ Guardado. La app ya lo muestra.';if(!error){ep.id=data;loadEps()}};
+$('addEp').onclick=()=>{EPS.push({id:'',title:'',series:'Colmillín y sus amigos',descr:null,youtube_id:null,duration_s:null,sort:(EPS.length+1),active:true});drawEps();
+ const r=$('tEps').querySelector('tbody tr:last-child input');r&&r.focus()};
+
 /* ---------- vistas ---------- */
 function drawRes(){const t=S.totals;const K=[
  ['Visitantes únicos',t.visitors,'personas distintas','#2a9fd8'],['Visitas',t.visits,`${fmt(t.app_visits)} desde la app instalada`,'#1e589d'],
@@ -259,7 +311,7 @@ function drawRes(){const t=S.totals;const K=[
  ['Episodios terminados',t.completions,'por usuarios con cuenta','#ec7a0e'],['Puntos entregados',t.points_issued,`${fmt(t.points_redeemed)} canjeados`,'#f4b10e'],
  ['Cupones',t.coupons,'canjeados en el periodo','#41924a'],['Instalaciones',t.installs,'agregada a inicio (Android)','#2a9fd8'],
  ['Avisos activados',t.notif_optins,'personas que quieren avisos','#8a3fa8'],['Contactos a operadores',t.contacts,'clics en Contactar','#cb194e'],
- ['Países',t.countries,'con al menos una visita','#41924a']];
+ ['Países',t.countries,'con al menos una visita','#41924a'],['Minutos vistos',t.watch_minutes,`por ${fmt(t.watch_viewers)} personas`,'#ec7a0e']];
  $('kpis').innerHTML=K.map(k=>`<div class="kpi" style="--k:${k[3]}"><div class="l">${k[0]}</div><div class="v">${fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
  lineChart('cDaily',S.daily,['visitors','visits'],['Visitantes únicos','Visitas']);
  lineChart('cDaily2',S.daily,['signups','completions'],['Cuentas nuevas','Episodios terminados']);
@@ -278,9 +330,9 @@ function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th
 const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';
 function drawUsers(){const q=$('uq').value.trim().toLowerCase();
  const rows=U.filter(u=>!q||[u.name,u.email,u.country,cname(u.country)].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const A=a[sortU.k],B=b[sortU.k];return (A>B?1:A<B?-1:0)*sortU.d});
- const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['episodes','Episodios','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin']];
+ const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin']];
  $('tUsr').innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[2]||''}" data-k="${h[0]}">${h[1]}${sortU.k===h[0]?(sortU.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
- (rows.map(u=>`<tr><td><img class="av" src="img/${esc(u.avatar||'hero')}.jpg" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td></tr>`).join('')||'<tr><td colspan="10" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
+ (rows.map(u=>`<tr><td><img class="av" src="img/${esc(u.avatar||'hero')}.jpg" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.minutes)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td></tr>`).join('')||'<tr><td colspan="11" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
 $('tUsr').onclick=e=>{const th=e.target.closest('th[data-k]');if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
 $('tUsr').onchange=async e=>{const c=e.target.closest('[data-adm]');if(!c)return;
  if(!confirm(c.checked?'¿Dar acceso de administrador a esta cuenta?':'¿Quitar el acceso de administrador?')){c.checked=!c.checked;return}
@@ -295,7 +347,7 @@ $('tCup').onclick=async e=>{const b=e.target.closest('[data-use]');if(!b||!confi
 function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  const blob=new Blob(['\ufeff'+[head.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Puntos','Episodios','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
+$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Puntos','Minutos','Episodios terminados','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.minutes,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
 $('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Puntos','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S){drawRes();drawHours()}},200)});
 boot();

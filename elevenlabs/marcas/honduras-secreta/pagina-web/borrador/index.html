@@ -8,13 +8,32 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="H. Secreta">
+<meta name="apple-mobile-web-app-title" content="Honduras Secreta">
+<meta name="application-name" content="Honduras Secreta">
+<meta name="description" content="Descubre los secretos de Honduras: episodios animados de Colmillín, operadores turísticos por destino, puntos por ver videos y tienda.">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Honduras Secreta">
+<meta property="og:description" content="Descubre los secretos de Honduras con Colmillín y sus amigos.">
+<meta property="og:image" content="https://hondurassecreta.online/img/icon-512.png">
+<meta property="og:url" content="https://hondurassecreta.online/">
+<meta property="og:type" content="website">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="img/splash/s-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/s-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="img/splash/s-750x1334.png">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="icon" href="img/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{color-scheme:light;--ink:#14204a;--soft:#5b6583;--line:#e8ebf3;--tint:#f4f6fc;
 --g:#41924a;--c:#2a9fd8;--b:#1e589d;--p:#8a3fa8;--m:#cb194e;--o:#ec7a0e;--y:#f4b10e;
@@ -122,7 +141,7 @@ header .logo{height:clamp(52px,9vw,72px);width:auto;margin-right:auto;cursor:poi
 .tabs .pill{position:absolute;top:0;bottom:0;width:20%;border-radius:22px;background:color-mix(in srgb,var(--k) 14%,#fff);transition:transform .45s var(--ease),background .3s}
 .tabs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px 6px;text-decoration:none;font-size:12px;font-weight:900;color:var(--soft);transition:color .3s}
 .tabs a img{width:40px;height:40px;transition:transform .45s var(--ease);filter:saturate(.75)}
-.tabs a[aria-current=page]{color:var(--k)}
+.tabs a[aria-current=page]{color:var(--ink)}
 .tabs a[aria-current=page] img{transform:translateY(-8px) scale(1.18);filter:drop-shadow(0 6px 8px #0002)}
 main{padding:12px max(4vw,14px) calc(130px + var(--bot));max-width:1180px;margin:0 auto}
 section[data-v]{display:none}
@@ -160,10 +179,10 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .op:hover{transform:translateY(-6px);box-shadow:0 20px 40px #14204a22}
 .op .im{position:relative;aspect-ratio:16/10;overflow:hidden}
 .op .im img{width:100%;height:100%;object-fit:cover}
-.op .im span{position:absolute;left:12px;top:12px;background:var(--k);color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:4px 12px;box-shadow:0 4px 10px #0003}
+.op .im span{position:absolute;left:12px;top:12px;background:#14204ae0;color:#fff;border-bottom:3px solid var(--k);font-weight:900;font-size:12px;border-radius:999px;padding:4px 12px;box-shadow:0 4px 10px #0003}
 .op .b{padding:14px 16px 16px;border-top:5px solid var(--k)}
 .op h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.badge{font-size:11px;font-weight:900;background:linear-gradient(135deg,#ffd250,var(--y));color:var(--ink);border-radius:999px;padding:2px 9px}
+.badge{font-size:12px;font-weight:900;background:linear-gradient(135deg,#ffd250,var(--y));color:var(--ink);border-radius:999px;padding:2px 9px}
 .meta{color:var(--soft);font-size:14px;margin:4px 0 12px}
 .row2{display:flex;gap:8px}.row2 .btn{flex:1;min-height:44px;font-size:14px;padding:0 12px}
 .empty{padding:30px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px;grid-column:1/-1}
@@ -175,7 +194,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1230e6,transparent 65%)}
 .feat .tx{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px 22px;color:#fff;display:flex;align-items:flex-end;gap:16px}
 .feat .tx h2{color:#fff;margin:4px 0 0}
-.feat .tx small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd54a}
+.feat .tx small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd54a;text-shadow:0 1px 3px #000a}
 .play{flex:0 0 auto;width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 0 #fff8;animation:ring 2s infinite;margin-left:auto}
 .play svg{width:28px;height:28px;fill:var(--m);margin-left:4px}
 @keyframes ring{70%{box-shadow:0 0 0 18px #fff0}}
@@ -191,6 +210,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .ep .tag{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:4px;background:#fff;color:var(--ink);font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px 3px 4px;box-shadow:0 4px 12px #0003}
 .ep .tag img{width:22px;height:22px}
 .ep .tag.ok{background:var(--g);color:#fff;padding:4px 12px}
+.ep .tag.soon{background:#14204ae6;color:#fff;padding:4px 12px}
 .ep .t{padding:12px 14px 14px;border-top:5px solid var(--k)}
 .ep .t b{display:block;font-family:"Baloo 2";font-size:18px;line-height:1.1}
 .ep .t span{font-size:14px;color:var(--soft)}
@@ -215,7 +235,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .rw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .rwd{position:relative;background:#fff;border-radius:24px;padding:18px;box-shadow:var(--soft-sh);overflow:hidden;display:flex;flex-direction:column;gap:6px}
 .rwd::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--k)}
-.rwd .c{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--k)}
+.rwd .c{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--ink)}
 .rwd .c img{width:26px;height:26px}
 .rwd .btn{margin-top:auto}
 .cupon{border:2px dashed var(--k);border-radius:14px;padding:8px 12px;font-weight:900;text-align:center;background:color-mix(in srgb,var(--k) 8%,#fff);animation:pop .6s var(--ease)}
@@ -226,7 +246,8 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .pr:hover{transform:translateY(-6px)}
 .pr img{aspect-ratio:1;object-fit:cover;width:100%}
 .pr .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;border-top:5px solid var(--k);flex:1}
-.pr .p{font-weight:900;color:var(--k)}
+.pr .p{font-weight:900;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.pr .p::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k)}
 .pr .btn{margin-top:auto;min-height:42px;font-size:14px}
 .banner{position:relative;border-radius:26px;overflow:hidden;padding:22px;margin-bottom:20px;color:#fff;background:linear-gradient(135deg,var(--p),var(--m));display:flex;align-items:center;gap:16px;box-shadow:0 16px 40px #8a3fa833}
 .banner img{width:84px;flex:0 0 auto;animation:float 3.5s ease-in-out infinite}
@@ -243,6 +264,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet .box{position:relative;background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:30px 30px 0 0;padding:26px 22px calc(26px + var(--bot));transform:translateY(100%);transition:transform .5s var(--ease)}
 .sheet.on .box{transform:none}
+.sheet .box>h2{padding-right:50px;font-size:clamp(24px,6.4vw,32px);white-space:normal;text-wrap:balance}
 @media(min-width:700px){.sheet{align-items:center}.sheet .box{border-radius:30px;transform:translateY(40px) scale(.94);opacity:0;transition:transform .5s var(--ease),opacity .3s}.sheet.on .box{opacity:1}}
 .close{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--tint);font-size:24px;cursor:pointer;z-index:2}
 .tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
@@ -254,8 +276,21 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .vid{position:relative;border-radius:20px;overflow:hidden;margin:10px 0 14px;aspect-ratio:16/9;background:#000}
 .vid img{width:100%;height:100%;object-fit:cover;transition:transform 2.4s linear}
 .vid.go img{transform:scale(1.12)}
-.vid .bar2{position:absolute;left:12px;right:12px;bottom:12px;height:8px;background:#ffffff55;border-radius:999px;overflow:hidden}
-.vid .bar2 i{display:block;height:100%;width:0;background:var(--rb)}
+.vid #ytHost,.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid #ytHost:empty{display:none}
+.vplay{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#fffffff0;color:var(--m);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px #0006;transition:transform .25s var(--ease)}
+.vplay svg{width:34px;height:34px;margin-left:5px;fill:currentColor}
+.vplay:active{transform:scale(.92)}
+.vid .soon{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#14204ae6;color:#fff;font-weight:900;border-radius:999px;padding:8px 16px;white-space:nowrap;display:none}
+.vid.nov .vplay{display:none}.vid.nov .soon{display:block}.vid.nov img{filter:saturate(.7)}
+.meter{background:var(--tint);border-radius:18px;padding:12px 14px}
+.meter .mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:8px}
+.meter b{display:inline-flex;align-items:center;gap:5px;color:var(--b);font-size:17px;white-space:nowrap;flex:none}
+.meter .mrow span{line-height:1.25}
+.meter.nov b{display:none}
+.meter b img{width:22px;height:22px}
+.meter .bar2{height:10px;background:#fff;border-radius:999px;overflow:hidden}
+.meter .bar2 i{display:block;height:100%;width:0;background:var(--rb);transition:width .6s ease}
 .os{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .os>div{background:var(--tint);border-radius:18px;padding:14px}
 .os ol{margin:6px 0 0;padding-left:18px}
@@ -379,7 +414,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
   <button class="feat" id="feat"><img src="img/m_navidad.jpg" alt=""><div class="tx"><div><small>Nuevo episodio</small><h2 id="featT"></h2><span id="featD"></span></div><span class="play"><svg><use href="#i-play"/></svg></span></div></button>
   <div class="rise">
    <h2 class="ttl">Todos los episodios</h2>
-   <p>Termina un episodio y gana <b>10 puntos</b>. Cada episodio suma una sola vez.</p>
+   <p>Cada <b>minuto</b> que veas suma <b>1 punto</b>, y al terminar el episodio ganas <b>+5 de bono</b>. Máximo 60 puntos al día.</p>
    <div class="chips" id="series" role="group" aria-label="Series"></div>
    <div class="reel" id="reel"></div>
   </div>
@@ -393,8 +428,8 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
    <div id="next"></div>
   </div>
   <div class="steps rise">
-   <div><img src="img/ic_episodios.png" alt="">Mira episodios completos</div>
-   <div><img src="img/coin.png" alt="">Gana 10 puntos por cada uno</div>
+   <div><img src="img/ic_episodios.png" alt="">Mira los episodios en la app</div>
+   <div><img src="img/coin.png" alt="">1 punto por minuto y +5 al terminar</div>
    <div><img src="img/ic_tienda.png" alt="">Canjéalos por descuentos</div>
   </div>
   <h2 class="ttl">Canjea tus puntos</h2>
@@ -480,9 +515,10 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 <div class="sheet" id="sVid" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="box">
  <button class="close" data-close aria-label="Cerrar">×</button>
  <h2 id="vT"></h2>
- <div class="vid" id="vBox"><img id="vImg" alt=""><div class="bar2"><i id="vBar"></i></div></div>
- <button class="btn red" id="vGo" style="width:100%">▶ Reproducir episodio</button>
- <p class="note" style="margin-top:10px">Prototipo: la reproducción se simula. En la app real los puntos se dan al terminar el video.</p>
+ <p class="note" id="vD"></p>
+ <div class="vid" id="vBox"><img id="vImg" alt=""><button class="vplay" id="vGo" aria-label="Reproducir episodio"><svg><use href="#i-play"/></svg></button><div class="soon" id="vSoon">Muy pronto en la app</div><div id="ytHost"></div></div>
+ <div class="meter" id="vMeter"><div class="mrow"><span id="vMin">0 de 0 minutos sumados</span><b id="vPts"><img src="img/coin.png" alt="">+0</b></div><div class="bar2"><i id="vBar"></i></div></div>
+ <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 punto (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 puntos al día.</p>
 </div></div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -545,12 +581,15 @@ const S=[
  {id:'omo',s:'Rutas secretas',t:'Fuerte de Omoa',d:'Secretos de la fortaleza',i:'m_omoa'},
  {id:'cop',s:'Kevin y las estatuas',t:'El reino de Copán',d:'Partes 1 y 2',i:'m_copan'},
  {id:'roa',s:'Rutas secretas',t:'Arrecife de Roatán',d:'Partes 1 y 2',i:'m_roatan'}];
-const PTS=10;
+S.forEach(x=>{x.yt='';x.dur=0});
+const DAYCAP=60,BONUS=5;
+const epPts=x=>x.dur?Math.floor(x.dur/60)+BONUS:0;
+const epImg=x=>x.i?`img/${x.i}.jpg`:`https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg`;
 const R=[
- {c:50,t:'10% de descuento',d:'En cualquier producto de la tienda',k:'var(--g)'},
- {c:100,t:'Stickers gratis',d:'Un paquete de stickers de los personajes',k:'var(--c)'},
- {c:150,t:'20% de descuento',d:'En peluches y libros',k:'var(--m)'},
- {c:250,t:'Peluche a mitad de precio',d:'50% en el peluche de Colmillín',k:'var(--o)'}];
+ {c:30,t:'10% de descuento',d:'En cualquier producto de la tienda',k:'var(--g)'},
+ {c:60,t:'Stickers gratis',d:'Un paquete de stickers de los personajes',k:'var(--c)'},
+ {c:100,t:'20% de descuento',d:'En peluches y libros',k:'var(--m)'},
+ {c:160,t:'Peluche a mitad de precio',d:'50% en el peluche de Colmillín',k:'var(--o)'}];
 const P=[
  {n:'Peluche de Colmillín',i:'hero',k:'var(--m)'},{n:'Libro para colorear',i:'p_kevin',k:'var(--c)'},
  {n:'Stickers de los personajes',i:'p_dulce',k:'var(--g)'},{n:'Camiseta Honduras Secreta',i:'p_camila',k:'var(--y)'}];
@@ -587,14 +626,17 @@ addEventListener('appinstalled',()=>track('install'));
 
 /* ---------- cuentas reales ---------- */
 let st,srvPts=0;
-const loadGuest=()=>{st=Object.assign({seen:[],spent:0,coupons:[],notif:null},ls.get('data_guest',{}))};
+const loadGuest=()=>{st=Object.assign({seen:[],watch:{},day:{d:'',n:0},spent:0,coupons:[],notif:null},ls.get('data_guest',{}));if(!st.watch)st.watch={}};
+const hnDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Tegucigalpa'}).format(new Date());
+const guestPts=()=>Object.values(st.watch).reduce((a,w)=>a+(w.c||0)+(w.b?BONUS:0),0);
 const save=()=>{if(!user)ls.set('data_guest',st)};
 loadGuest();
-const bal=()=>user?srvPts:st.seen.length*PTS-st.spent;
+const bal=()=>user?srvPts:guestPts()-st.spent;
 async function pull(){if(!user)return;
  const [p,v,c,pt]=await Promise.all([SB.from('profiles').select('name,avatar,notif,is_admin').eq('id',user.id).maybeSingle(),
-  SB.from('episode_views').select('episode_id').eq('user_id',user.id),SB.from('coupons').select('reward_id,code').eq('user_id',user.id).order('created_at'),SB.rpc('my_points')]);
- prof=p.data||{name:'',avatar:'hero'};st={seen:(v.data||[]).map(x=>x.episode_id),spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code})),notif:prof.notif||null};srvPts=pt.data||0}
+  SB.from('watch').select('episode_id,watched_s,credited_min,completed_at').eq('user_id',user.id),SB.from('coupons').select('reward_id,code').eq('user_id',user.id).order('created_at'),SB.rpc('my_points')]);
+ prof=p.data||{name:'',avatar:'hero'};const W={};(v.data||[]).forEach(x=>W[x.episode_id]={w:x.watched_s,c:x.credited_min,b:!!x.completed_at});
+ st={seen:(v.data||[]).filter(x=>x.completed_at).map(x=>x.episode_id),watch:W,spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code})),notif:prof.notif||null};srvPts=pt.data||0}
 function drawUser(){const n=prof&&prof.name;
  $('accBtn').innerHTML=user?`<img src="img/${esc(prof&&prof.avatar||'hero')}.jpg" alt="">`:'<span>👤</span>';
  $('wName').textContent=user&&n?`Puntos de ${n}`:'Mis puntos';}
@@ -628,7 +670,8 @@ $('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();i
  if(error)$('aErr').textContent=trErr(error.message);else $('aOk').textContent='Te enviamos un correo para cambiar tu contraseña.'};
 async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user){await pull();const g=ls.get('data_guest',{});
-  if(g.seen&&g.seen.length){for(const id of g.seen){const r=await SB.rpc('complete_episode',{ep:id});if(!r.error)srvPts=r.data}ls.set('data_guest',{});await pull()}
+  const items=Object.entries(g.watch||{}).filter(([,w])=>w.w>0).map(([ep,w])=>({ep,w:Math.round(w.w)}));
+  if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
  }else{prof=null;loadGuest()}
  drawUser();drawAll();
  if(ev==='PASSWORD_RECOVERY'){const np=prompt('Escribe tu nueva contraseña (mínimo 6 caracteres)');if(np&&np.length>=6){const {error}=await SB.auth.updateUser({password:np});toast(error?'No se pudo cambiar la contraseña':'¡Contraseña cambiada!')}}
@@ -637,7 +680,7 @@ if(SB)SB.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onAuth(ev,s),0));
 $('logout').onclick=async()=>{track('logout');await flush();await SB.auth.signOut();closeAll();toast('Sesión cerrada')};
 function openAcc(){$('accForm').hidden=!!user;$('accIn').hidden=!user;
  if(user){$('pAv').src=`img/${prof&&prof.avatar||'hero'}.jpg`;$('pName').textContent=prof&&prof.name||'Explorador';$('pMail').textContent=user.email;$('pPts').textContent=bal();
-  $('pStats').textContent=`${st.seen.length} episodios vistos · ${st.coupons.length} cupones`;$('adminLink').hidden=!(prof&&prof.is_admin)}
+  $('pStats').textContent=`${Math.floor(Object.values(st.watch).reduce((a,w)=>a+(w.w||0),0)/60)} minutos vistos · ${st.seen.length} episodios terminados · ${st.coupons.length} cupones`;$('adminLink').hidden=!(prof&&prof.is_admin)}
  openS('sAcc')}
 $('accBtn').onclick=openAcc;
 
@@ -675,22 +718,56 @@ $('series').innerHTML=ser.map((n,j)=>`<button type="button" style="--k:${KK[(j+4
 $('series').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sSel=b.textContent;$('series').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawReel()});
 $('featT').textContent=S[0].t;$('featD').textContent=S[0].d;
 function drawReel(){const box=$('reel');box.classList.remove('rise');void box.offsetWidth;box.classList.add('rise');
- box.innerHTML=S.filter(x=>sSel==='Todas'||x.s===sSel).map((x,j)=>{const ok=st.seen.includes(x.id);return `<button class="ep" style="--k:${KK[j%6]}" data-e="${x.id}"><div class="im"><img src="img/${x.i}.jpg" alt="" loading="lazy"><span class="tag ${ok?'ok':''}">${ok?'Visto ✓':'<img src="img/coin.png" alt="">+'+PTS}</span></div><div class="t"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></button>`}).join('')}
-let cur=null,timer=null;
-const openEp=id=>{cur=S.find(x=>x.id===id);$('vT').textContent=cur.t;$('vImg').src='img/'+cur.i+'.jpg';$('vBar').style.width='0';$('vBox').classList.remove('go');$('vGo').disabled=false;
- $('vGo').textContent=st.seen.includes(cur.id)?'▶ Ver de nuevo':'▶ Reproducir episodio';openS('sVid')};
+ box.innerHTML=S.filter(x=>sSel==='Todas'||x.s===sSel).map((x,j)=>{const ok=st.seen.includes(x.id);
+  const tag=!x.yt?'<span class="tag soon">Muy pronto</span>':ok?'<span class="tag ok">Visto ✓</span>':`<span class="tag"><img src="img/coin.png" alt="">+${epPts(x)}</span>`;
+  return `<button class="ep" style="--k:${KK[j%6]}" data-e="${x.id}"><div class="im"><img src="${epImg(x)}" alt="" loading="lazy">${tag}</div><div class="t"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></button>`}).join('')}
+async function loadEpisodes(){if(!SB)return;try{const {data,error}=await SB.from('episodes').select('id,title,series,descr,img,youtube_id,duration_s,sort').eq('active',true).order('sort');
+ if(error||!data||!data.length)return;S.splice(0,S.length,...data.map(e=>({id:e.id,s:e.series,t:e.title,d:e.descr||'',i:e.img||'',yt:e.youtube_id||'',dur:e.duration_s||0})));
+ const ser2=['Todas',...new Set(S.map(x=>x.s))];$('series').innerHTML=ser2.map((n,j)=>`<button type="button" style="--k:${KK[(j+4)%6]}" aria-pressed="${n===sSel}">${esc(n)}</button>`).join('');
+ const f=S.find(x=>x.yt)||S[0];$('featT').textContent=f.t;$('featD').textContent=f.d;$('feat').querySelector('img').src=epImg(f);$('feat').dataset.e=f.id;drawReel()}catch(e){}}
+
+/* reproductor de YouTube: solo cuenta el tiempo en que el video se está reproduciendo y la app está en pantalla */
+let cur=null,YTP=null,ytP=null,loop=null,pend=0,sess=0,maxPos=0,busy=false,ended=false;
+const loadYT=()=>ytP||(ytP=new Promise(r=>{window.onYouTubeIframeAPIReady=r;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}));
+const wOf=id=>st.watch[id]||(st.watch[id]={w:0,c:0,b:false});
+function drawMeter(){if(!cur)return;const w=wOf(cur.id),tot=Math.floor(cur.dur/60);
+ $('vMeter').classList.toggle('nov',!cur.dur);
+ $('vMin').textContent=cur.dur?`${Math.min(w.c,tot)} de ${tot} min sumados${w.b?' · bono ✓':''}`:'Este episodio llega muy pronto a la app';
+ $('vPts').innerHTML=`<img src="img/coin.png" alt="">+${w.c+(w.b?BONUS:0)} de ${epPts(cur)}`;
+ $('vBar').style.width=(cur.dur?Math.min(100,w.w/cur.dur*100):0)+'%'}
+const openEp=id=>{cur=S.find(x=>x.id===id);if(!cur)return;ended=false;pend=0;sess=0;maxPos=0;
+ $('vT').textContent=cur.t;$('vD').textContent=cur.s+(cur.d?' · '+cur.d:'');$('vImg').src=epImg(cur);$('ytHost').innerHTML='';
+ $('vBox').classList.toggle('nov',!cur.yt);$('vGo').hidden=!cur.yt;drawMeter();openS('sVid');if(cur.yt)loadYT()};
 $('reel').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)openEp(b.dataset.e)});
-$('feat').onclick=()=>openEp(S[0].id);
-$('vGo').addEventListener('click',()=>{let w=0;$('vGo').disabled=true;$('vGo').textContent='Reproduciendo…';$('vBox').classList.add('go');clearInterval(timer);track('episode_play',cur.id);
- timer=setInterval(()=>{w+=4;$('vBar').style.width=w+'%';if(w>=100){clearInterval(timer);epDone(cur)}},110)});
-async function epDone(ep){track('episode_complete',ep.id);
- if(!st.seen.includes(ep.id)){let ok=true;
-  if(user){const r=await SB.rpc('complete_episode',{ep:ep.id});if(r.error)ok=false;else{srvPts=r.data;st.seen.push(ep.id)}}else{st.seen.push(ep.id);save()}
-  if(ok){play('coin');coinsFrom($('vGo'));toast(`¡Episodio terminado! +${PTS} puntos`,1);
-   if(!user&&st.seen.length===1)setTimeout(()=>toast('Crea tu cuenta para guardar tus puntos'),3000)}
-  else toast('No se pudieron sumar los puntos. Revisa tu conexión')}
- else toast('Este episodio ya sumó sus puntos');
- $('vGo').textContent='Episodio terminado ✓';drawReel();setTimeout(drawPts,900)}
+$('feat').onclick=()=>openEp($('feat').dataset.e||S[0].id);
+$('vGo').addEventListener('click',async()=>{if(!cur||!cur.yt)return;$('vGo').hidden=true;track('episode_play',cur.id);
+ try{await loadYT()}catch(e){toast('No se pudo cargar el video. Revisa tu conexión');$('vGo').hidden=false;return}
+ const ep=cur;$('ytHost').innerHTML='<div id="ytEl"></div>';
+ YTP=new YT.Player('ytEl',{videoId:ep.yt,playerVars:{playsinline:1,rel:0,modestbranding:1,autoplay:1,origin:location.origin},
+  events:{onReady:e=>{try{e.target.playVideo()}catch(x){}},onStateChange:e=>{if(e.data===2)sendTick();if(e.data===0&&!ended){ended=true;finish(ep)}}}});
+ clearInterval(loop);loop=setInterval(()=>{if(!YTP||!YTP.getPlayerState||document.hidden)return;
+  if(YTP.getPlayerState()===1){pend++;sess++;try{maxPos=Math.max(maxPos,Math.floor(YTP.getCurrentTime()))}catch(x){}
+   if(sess%60===0)track('watch_min',ep.id);if(pend>=30)sendTick()}},1000)});
+async function sendTick(){if(!cur||!pend||busy)return;const ep=cur,sec=pend;pend=0;const w=wOf(ep.id);busy=true;let got=0;
+ try{if(user){const {data,error}=await SB.rpc('watch_tick',{ep:ep.id,sec,pos:maxPos});if(error)throw error;got=data.credited;srvPts=data.points;w.w=data.watched_s;w.c=data.credited_min}
+  else{const day=hnDay();if(st.day.d!==day)st.day={d:day,n:0};w.w=Math.min(ep.dur,w.w+sec);
+   got=Math.max(0,Math.min(Math.floor(w.w/60)-w.c,DAYCAP-st.day.n));w.c+=got;st.day.n+=got;save()}
+ }catch(e){pend+=sec}finally{busy=false}
+ if(got>0){play('coin');coinsFrom($('vPts'),Math.min(8,got*3));toast(`+${got} ${got>1?'puntos':'punto'} por ver Honduras Secreta`,1);drawPts()}
+ else if(!user&&st.day.n>=DAYCAP)toast('Llegaste al máximo de 60 puntos de hoy. ¡Vuelve mañana!');
+ drawMeter()}
+async function finish(ep){await sendTick();track('episode_complete',ep.id);const w=wOf(ep.id);let bonus=0;
+ if(user){const {data}=await SB.rpc('watch_complete',{ep:ep.id});if(data){bonus=data.bonus;srvPts=data.points;if(data.ok)w.b=true}}
+ else if(!w.b&&w.w>=ep.dur*.85){const day=hnDay();if(st.day.d!==day)st.day={d:day,n:0};bonus=Math.max(0,Math.min(BONUS,DAYCAP-st.day.n));st.day.n+=bonus;w.b=true;save()}
+ if(w.b&&!st.seen.includes(ep.id)){st.seen.push(ep.id);save()}
+ if(bonus>0){play('fanfare');confetti();toast(`¡Episodio terminado! +${bonus} de bono`,1);if(!user)setTimeout(()=>toast('Crea tu cuenta para guardar tus puntos'),3200)}
+ drawMeter();drawReel();setTimeout(drawPts,900)}
+function stopVideo(){if(!YTP&&!loop)return;clearInterval(loop);loop=null;
+ if(cur&&sess>0)track('watch_stop',`${cur.id}|${Math.floor(maxPos/60)}`);sendTick();
+ try{YTP&&YTP.destroy()}catch(e){}YTP=null;sess=0;$('ytHost').innerHTML='';drawReel();drawPts()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sendTick()});
+addEventListener('pagehide',()=>{if(cur&&sess>0)track('watch_stop',`${cur.id}|${Math.floor(maxPos/60)}`);sendTick()});
+loadEpisodes();
 
 /* ---------- tienda y más ---------- */
 $('shop').innerHTML=P.map(p=>`<div class="pr" style="--k:${p.k}"><img src="img/${p.i}.jpg" alt="" loading="lazy"><div class="b"><h3>${esc(p.n)}</h3><span class="p">Próximamente</span><button class="btn ghost" data-p>🔔 Avísame</button></div></div>`).join('');
@@ -699,7 +776,7 @@ $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><
 
 /* ---------- hojas ---------- */
 function openS(id){closeAll(true);$(id).classList.add('on');document.body.classList.add('lock');play('whoosh')}
-function closeAll(q){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock');clearInterval(timer)}
+function closeAll(q){if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();location.hash=b.dataset.go});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
