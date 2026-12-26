@@ -83,6 +83,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 #tEps input:not([type=checkbox]){padding:0 10px;border-radius:10px;flex:none}
 .note{font-size:12px;color:var(--text-secondary)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{border:0;border-radius:24px;padding:22px;width:min(640px,94vw);box-shadow:0 30px 80px #14204a55;color:var(--text-primary)}
+dialog::backdrop{background:#0b1230aa;backdrop-filter:blur(4px)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.dgrid label{font-weight:800;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dgrid label.full{grid-column:1/-1}
+.dgrid input:not([type=checkbox]),.dgrid select,.dgrid textarea,.sel{min-height:42px;border-radius:12px;border:2px solid var(--grid);padding:6px 12px;font:inherit;background:#fff}
+.dgrid textarea{min-height:76px;resize:vertical}
+.dgrid .chk{flex-direction:row;align-items:center;gap:8px}
+.dgrid .tagsel{display:flex;flex-wrap:wrap;gap:6px}.dgrid .tagsel label{flex-direction:row;gap:4px;font-weight:700;background:var(--bg);border-radius:999px;padding:5px 10px}
+.thumb{width:64px;height:44px;border-radius:10px;object-fit:cover;background:var(--bg)}
+.imgrow{display:flex;gap:10px;align-items:center}.imgrow img{width:96px;height:64px;border-radius:12px;object-fit:cover;background:var(--bg)}
+.qrbox{text-align:center;padding:8px}.qrbox canvas{width:min(320px,70vw);height:auto;image-rendering:pixelated}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="viz-root">
@@ -120,6 +133,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
    <button role="tab" data-t="res" aria-selected="true">Resumen</button>
    <button role="tab" data-t="aud" aria-selected="false">Audiencia</button>
    <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
+   <button role="tab" data-t="lug" aria-selected="false">Lugares y empresas</button>
    <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
@@ -167,6 +181,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
    </div>
   </section>
 
+  <section class="view" id="v-lug">
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Empresas y aliados</h2><div class="row" style="margin:0"><select id="oF" aria-label="Filtrar por lugar" class="sel"></select><button class="btn pri" id="addOp">+ Agregar empresa</button></div></div>
+     <div class="tw"><table id="tOps"></table></div>
+     <p class="note">Aliado = aparece primero y puede dar sellos del Pasaporte Secreto. Imprime su QR y pégalo en el local: el turista lo escanea y gana puntos. Contactos = toques en WhatsApp, Instagram, web o llamar.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Lugares</h2><button class="btn pri" id="addPl">+ Agregar lugar</button></div>
+     <div class="tw"><table id="tPls"></table></div></div>
+    <div class="card wide"><h2>Solicitudes de negocios</h2><div class="tw"><table id="tLeads"></table></div></div>
+    <div class="card wide"><h2>Lo que le preguntan a Colmillín</h2><div class="bars" id="bChat"></div><p class="note">Mensajes escritos en el chat en el periodo elegido. Sirve para saber qué lugares y empresas agregar.</p></div>
+   </div>
+  </section>
+
   <section class="view" id="v-vid">
    <div class="kpis" id="vk"></div>
    <div class="grid">
@@ -203,8 +229,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
  </main>
 </div>
 <div class="tip" id="tip"></div>
+<dialog id="dlg"><form method="dialog" id="dForm"><h2 id="dT"></h2><div id="dBody" class="dgrid"></div><div class="err" id="dErr" role="alert"></div>
+ <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="dOk" value="ok">Guardar</button></div></form></dialog>
+<dialog id="qrDlg"><div id="qrBox" class="qrbox"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="qrDl">⬇ Descargar para imprimir</button><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
 
 <script src="js/supabase.min.js"></script>
+<script src="js/qrcode.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -214,7 +244,7 @@ const fmt=n=>Number(n||0).toLocaleString('es-HN');
 const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
 const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
 const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
-const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
+const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
 const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
 const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
 let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
@@ -235,7 +265,7 @@ async function loadAll(){$('refresh').disabled=true;
  const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
  $('refresh').disabled=false;
  if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
- S=s.data;U=u.data||[];C=c.data||[];drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
+ S=s.data;U=u.data||[];C=c.data||[];await loadLug();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
 async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
  $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
 setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
@@ -269,6 +299,79 @@ function lineChart(id,data,keys,lab){const el=$(id),W=Math.max(320,el.clientWidt
 function drawHours(){if(!S)return;const el=$('cHours');const W=Math.max(320,el.clientWidth||700),H=200,P={l:30,r:6,t:8,b:24};
  const h=Array.from({length:24},(_,i)=>(S.hours.find(x=>x.h===i)||{n:0}).n);const m=Math.max(1,...h);const bw=(W-P.l-P.r)/24;
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actividad por hora">${[0,.5,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+(H-P.t-P.b)*(1-f)}" y2="${P.t+(H-P.t-P.b)*(1-f)}" stroke="var(--grid)"/><text x="${P.l-5}" y="${P.t+(H-P.t-P.b)*(1-f)+4}" text-anchor="end">${fmt(Math.round(m*f))}</text>`).join('')}${h.map((v,i)=>{const bh=(H-P.t-P.b)*v/m;return `<g><title>${i}:00 · ${fmt(v)} eventos</title><rect x="${P.l+i*bw+1}" y="${H-P.b-bh}" width="${Math.max(2,bw-2)}" height="${Math.max(0,bh)}" rx="3" fill="var(--series-1)"/>${i%3===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}h</text>`:''}</g>`}).join('')}</svg>`}
+
+/* ---------- lugares y empresas ---------- */
+const ZONES={occidente:'Occidente',norte:'Norte / Caribe',islas:'Islas de la Bahía',centro:'Centro',sur:'Sur',oriente:'Oriente / Olancho',mosquitia:'La Mosquitia'};
+const TAGS={playa:'Playa',historia:'Historia',naturaleza:'Naturaleza',aventura:'Aventura',cultura:'Cultura',compras:'Compras'};
+const OTYPES=['Hotel','Tour','Restaurante','Transporte','Tienda','Otro'];
+let PLS=[],OPS=[],LEADS=[];
+const imgUrl=x=>!x?'img/hero.jpg':/^https?:/.test(x)?x:`img/${x}.jpg`;
+const plN=id=>(PLS.find(x=>x.id===id)||{}).name||id;
+async function loadLug(){const [a,b,c]=await Promise.all([SB.from('places').select('*').order('sort'),SB.rpc('admin_operators'),SB.rpc('admin_leads')]);
+ PLS=a.data||[];OPS=b.data||[];LEADS=c.data||[];
+ const f=$('oF').value;$('oF').innerHTML='<option value="">Todos los lugares</option>'+PLS.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('oF').value=f;drawLug()}
+function drawLug(){const f=$('oF').value;const ops=OPS.filter(o=>!f||o.place_id===f);
+ $('tOps').innerHTML=`<thead><tr><th></th><th>Empresa</th><th>Lugar</th><th>Tipo</th><th>WhatsApp</th><th>Aliado</th><th class="n">Sellos</th><th class="n">Contactos</th><th>Visible</th><th></th></tr></thead><tbody>`+
+  (ops.map(o=>`<tr><td><img class="thumb" src="${esc(imgUrl(o.img||(PLS.find(p=>p.id===o.place_id)||{}).img))}" alt=""></td><td><b>${esc(o.name)}</b></td><td>${esc(plN(o.place_id))}</td><td>${esc(o.type)}</td><td>${o.whatsapp?'+'+esc(o.whatsapp):'—'}</td>
+   <td>${o.ally?'<span class="pill g">★ Aliado</span>':'—'}</td><td class="n">${fmt(o.stamps)}</td><td class="n">${fmt(o.contacts)}</td><td>${o.active?'Sí':'<span class="pill r">Oculta</span>'}</td>
+   <td style="white-space:nowrap"><button class="btn" data-eo="${o.id}">Editar</button> ${o.ally?`<button class="btn" data-qr="${o.id}">QR</button>`:''}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">Todavía no hay empresas. Toca "+ Agregar empresa".</td></tr>')+'</tbody>';
+ $('tPls').innerHTML=`<thead><tr><th></th><th>Lugar</th><th>Departamento</th><th>Zona</th><th>Temas</th><th class="n">Empresas</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+
+  PLS.map(p=>`<tr><td><img class="thumb" src="${esc(imgUrl(p.img))}" alt=""></td><td><b>${esc(p.name)}</b></td><td>${esc(p.dept||'')}</td><td>${esc(ZONES[p.zone]||p.zone)}</td><td>${(p.tags||[]).map(t=>TAGS[t]||t).join(', ')}</td>
+   <td class="n">${OPS.filter(o=>o.place_id===p.id).length}</td><td class="n">${p.sort}</td><td>${p.active?'Sí':'<span class="pill r">Oculto</span>'}</td><td><button class="btn" data-ep="${esc(p.id)}">Editar</button></td></tr>`).join('')+'</tbody>';
+ const LS={nuevo:'Nuevo',contactado:'Contactado',aliado:'Ya es aliado',descartado:'Descartado'};
+ $('tLeads').innerHTML=`<thead><tr><th>Fecha</th><th>Negocio</th><th>Contacto</th><th>WhatsApp</th><th>Lugar</th><th>Tipo</th><th>Nota</th><th>Estado</th><th></th></tr></thead><tbody>`+
+  (LEADS.map(l=>`<tr><td>${dt(l.created_at)}</td><td><b>${esc(l.business)}</b></td><td>${esc(l.contact)}</td><td>${l.whatsapp?`<a href="https://wa.me/${esc(l.whatsapp.replace(/\D/g,'').replace(/^(\d{8})$/,'504$1'))}" target="_blank" rel="noopener">${esc(l.whatsapp)}</a>`:'—'}</td><td>${esc(l.place||'')}</td><td>${esc(l.type||'')}</td><td>${esc(l.note||'')}</td>
+   <td><select class="sel" data-ls="${l.id}">${Object.keys(LS).map(k=>`<option value="${k}" ${l.status===k?'selected':''}>${LS[k]}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn" data-lc="${l.id}">Crear empresa</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no hay solicitudes. Llegan desde el botón "Quiero ser aliado" de la app.</td></tr>')+'</tbody>';
+ if(S)bars('bChat',S.targets.filter(x=>x.type==='chat_msg'),r=>esc(r.target))}
+$('oF').onchange=drawLug;
+async function upload(file){const big=1600;const bmp=await createImageBitmap(file);const sc=Math.min(1,big/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const path=`subidas/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+ const {error}=await SB.storage.from('media').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;return SB.storage.from('media').getPublicUrl(path).data.publicUrl}
+function form(title,html,onOk){$('dT').textContent=title;$('dBody').innerHTML=html;$('dErr').textContent='';const d=$('dlg');
+ d.querySelectorAll('input[type=file]').forEach(fi=>fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const prev=fi.closest('.imgrow').querySelector('img');prev.style.opacity=.4;$('dErr').textContent='Subiendo foto…';
+  try{const u=await upload(f);fi.closest('.imgrow').querySelector('[name=img]').value=u;prev.src=u;$('dErr').textContent=''}catch(x){$('dErr').textContent='No se pudo subir la foto: '+x.message}prev.style.opacity=1});
+ $('dForm').onsubmit=async e=>{if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();const fd=Object.fromEntries(new FormData($('dForm')));
+  $('dBody').querySelectorAll('input[type=checkbox][name]').forEach(c=>fd[c.name]=c.checked);$('dOk').disabled=true;
+  try{await onOk(fd);d.close();await loadLug()}catch(x){$('dErr').textContent=x.message||'No se pudo guardar'}finally{$('dOk').disabled=false}};
+ d.showModal()}
+const inp=(n,l,v,a='')=>`<label${/full/.test(a)?' class="full"':''}>${l}<input name="${n}" value="${esc(v??'')}" ${a.replace('full','')}></label>`;
+const imgF=v=>`<label class="full">Foto<div class="imgrow"><img src="${esc(imgUrl(v))}" alt=""><input type="file" accept="image/*"><input type="hidden" name="img" value="${esc(v||'')}"></div></label>`;
+function editOp(o){o=o||{place_id:$('oF').value||(PLS[0]||{}).id,type:'Tour',stamp_points:20,sort:100,active:true,ally:false};
+ form(o.id?'Editar empresa':'Nueva empresa',inp('name','Nombre',o.name,'required maxlength=80 full')+
+  `<label>Lugar<select name="place_id">${PLS.map(p=>`<option value="${esc(p.id)}" ${p.id===o.place_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`+
+  `<label>Tipo<select name="type">${OTYPES.map(t=>`<option ${t===o.type?'selected':''}>${t}</option>`).join('')}</select></label>`+
+  `<label class="full">Descripción corta<textarea name="descr" maxlength="300">${esc(o.descr||'')}</textarea></label>`+
+  inp('whatsapp','WhatsApp (con o sin 504)',o.whatsapp,'inputmode=tel')+inp('phone','Teléfono',o.phone)+inp('instagram','Instagram (usuario)',o.instagram)+inp('website','Sitio web',o.website)+
+  `<label>Precio<select name="price"><option value="">—</option>${[1,2,3].map(n=>`<option value="${n}" ${o.price==n?'selected':''}>${'$'.repeat(n)}</option>`).join('')}</select></label>`+inp('sort','Orden',o.sort,'type=number')+
+  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Puntos por sello',o.stamp_points,'type=number min=0 max=100')+
+  `<label class="chk"><input type="checkbox" name="active" ${o.active?'checked':''}> Visible en la app</label>`+(o.id?`<label class="chk"><button type="button" class="btn" id="delO" style="color:var(--critical)">Eliminar empresa</button></label>`:''),
+  async fd=>{const {error}=await SB.rpc('admin_save_operator',{p:{...fd,id:o.id||null}});if(error)throw error});
+ const del=$('delO');if(del)del.onclick=async()=>{if(!confirm(`¿Eliminar "${o.name}"? Se borran también sus sellos.`))return;const {error}=await SB.rpc('admin_delete',{kind:'operator',key:String(o.id)});if(error)return alert(error.message);$('dlg').close();loadLug()}}
+function editPl(p){p=p||{zone:'centro',tags:[],highlights:[],days:1,sort:(PLS.length+1),active:true};
+ form(p.id?'Editar lugar':'Nuevo lugar',inp('name','Nombre',p.name,'required maxlength=60')+inp('dept','Departamento',p.dept)+
+  `<label>Zona<select name="zone">${Object.keys(ZONES).map(z=>`<option value="${z}" ${z===p.zone?'selected':''}>${ZONES[z]}</option>`).join('')}</select></label>`+
+  `<label>Episodio<select name="episode_id"><option value="">—</option>${EPS.map(e=>`<option value="${esc(e.id)}" ${e.id===p.episode_id?'selected':''}>${esc(e.title)}</option>`).join('')}</select></label>`+
+  `<label class="full">Temas (para el chat de Colmillín)<div class="tagsel">${Object.keys(TAGS).map(t=>`<label><input type="checkbox" data-tag="${t}" ${(p.tags||[]).includes(t)?'checked':''}>${TAGS[t]}</label>`).join('')}</div></label>`+
+  `<label class="full">Descripción (solo datos verificados)<textarea name="descr" maxlength="300">${esc(p.descr||'')}</textarea></label>`+
+  `<label class="full">Qué hacer (una actividad por línea)<textarea name="hl">${esc((p.highlights||[]).join('\n'))}</textarea></label>`+
+  inp('days','Días sugeridos',p.days,'type=number min=1 max=5')+inp('sort','Orden',p.sort,'type=number')+imgF(p.img)+
+  `<label class="chk"><input type="checkbox" name="active" ${p.active?'checked':''}> Visible en la app</label>`,
+  async fd=>{const tags=[...$('dBody').querySelectorAll('[data-tag]:checked')].map(c=>c.dataset.tag);const highlights=String(fd.hl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8);delete fd.hl;
+   const {error}=await SB.rpc('admin_save_place',{p:{...fd,id:p.id||null,tags,highlights}});if(error)throw error})}
+$('addOp').onclick=()=>editOp();$('addPl').onclick=()=>editPl();
+$('tOps').onclick=e=>{const b=e.target.closest('[data-eo]');if(b)editOp(OPS.find(o=>o.id==b.dataset.eo));const q=e.target.closest('[data-qr]');if(q)showQR(OPS.find(o=>o.id==q.dataset.qr))};
+$('tPls').onclick=e=>{const b=e.target.closest('[data-ep]');if(b)editPl(PLS.find(p=>p.id===b.dataset.ep))};
+$('tLeads').onchange=async e=>{const s=e.target.closest('[data-ls]');if(!s)return;const {error}=await SB.rpc('admin_lead_status',{lid:+s.dataset.ls,st:s.value});if(error)alert(error.message)};
+$('tLeads').onclick=e=>{const b=e.target.closest('[data-lc]');if(!b)return;const l=LEADS.find(x=>x.id==b.dataset.lc);const pl=PLS.find(p=>p.name===l.place);
+ editOp({name:l.business,place_id:pl?pl.id:(PLS[0]||{}).id,type:OTYPES.includes(l.type)?l.type:'Otro',whatsapp:l.whatsapp,descr:l.note,stamp_points:20,sort:100,active:true,ally:true})};
+function showQR(o){const url=`https://hondurassecreta.online/?sello=${o.stamp_code}`;const q=qrcode(0,'H');q.addData(url);q.make();
+ const n=q.getModuleCount(),cell=12,pad=4*cell,W=n*cell+pad*2,H=W+190;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#14204a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(pad+k*cell,pad+r*cell,cell,cell);
+ x.textAlign='center';x.font='800 34px "Baloo 2",sans-serif';x.fillText('Pasaporte Secreto',W/2,W+40);x.font='700 24px Nunito,sans-serif';x.fillStyle='#5b6583';
+ x.fillText(o.name.slice(0,34),W/2,W+80);x.fillText('Escanéame y gana +'+o.stamp_points+' puntos',W/2,W+116);x.font='800 26px monospace';x.fillStyle='#14204a';x.fillText(o.stamp_code,W/2,W+160);
+ const g=x.createLinearGradient(0,0,W,0);['#41924a','#2a9fd8','#1e589d','#8a3fa8','#cb194e','#ec7a0e','#f4b10e'].forEach((h,i)=>g.addColorStop(i/6,h));x.fillStyle=g;x.fillRect(0,H-14,W,14);
+ const logo=new Image();logo.onload=()=>{const lw=W*.26,lh=logo.height*lw/logo.width;x.fillStyle='#fff';x.fillRect(W/2-lw/2-10,pad+n*cell/2-lh/2-8,lw+20,lh+16);x.drawImage(logo,W/2-lw/2,pad+n*cell/2-lh/2,lw,lh)};logo.src='img/logo.png';
+ $('qrBox').innerHTML='';$('qrBox').appendChild(c);$('qrDl').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`QR-sello-${o.name.replace(/[^\w]+/g,'-')}.png`;a.click()};$('qrDlg').showModal()}
 
 /* ---------- videos y minutos ---------- */
 const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
@@ -324,7 +427,7 @@ function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th
  S.episodes.map(e=>`<tr><td><b>${esc(e.title)}</b></td><td>${esc(e.series)}</td><td class="n">${fmt(e.plays)}</td><td class="n">${fmt(e.completions)}</td></tr>`).join('')+'</tbody>';
  bars('bAct',S.actions,r=>esc(ACT[r.k]||r.k));
  const T=type=>S.targets.filter(x=>x.type===type);
- bars('bOpC',T('operator_contact'),r=>esc(r.target));bars('bOpS',T('operator_save'),r=>esc(r.target));bars('bDest',T('dest_select'),r=>esc(r.target));
+ const oN=r=>{const o=OPS.find(x=>String(x.id)===String(r.target));return esc(o?o.name:r.target)};bars('bOpC',T('operator_contact'),oN);bars('bOpS',T('operator_save'),oN);bars('bDest',T('dest_select'),r=>esc(r.target));
  bars('bTab',T('tab'),r=>esc(TAB[r.target]||r.target));bars('bSearch',T('search'),r=>esc(r.target));bars('bProd',T('product_notify'),r=>esc(r.target));
  bars('bRew',S.rewards,r=>esc(r.title))}
 const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';

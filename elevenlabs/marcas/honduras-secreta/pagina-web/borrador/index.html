@@ -185,6 +185,89 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
 .badge{font-size:12px;font-weight:900;background:linear-gradient(135deg,#ffd250,var(--y));color:var(--ink);border-radius:999px;padding:2px 9px}
 .meta{color:var(--soft);font-size:14px;margin:4px 0 12px}
 .row2{display:flex;gap:8px}.row2 .btn{flex:1;min-height:44px;font-size:14px;padding:0 12px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn.glass{background:#ffffff26;color:#fff;backdrop-filter:blur(8px);box-shadow:inset 0 0 0 2px #ffffff80;padding:0 18px 0 6px}
+.hero .btn.glass img,.btn.glass img{position:static;inset:auto;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;transform:none;animation:none;filter:none;opacity:1}
+.join{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:22px;padding:18px 20px;border-radius:24px;background:linear-gradient(135deg,#fff7e6,#ffe9d6);box-shadow:inset 0 0 0 2px #f6d2ac}
+.join div{flex:1 1 260px}.join h3{margin-bottom:4px}
+.op .links{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.op .links a{font-size:13px;font-weight:800;color:var(--b);background:var(--tint);border-radius:999px;padding:5px 11px;text-decoration:none}
+.op .stamp{font-size:12px;font-weight:900;background:#e6f4ea;color:#0b6a1a;border-radius:999px;padding:2px 9px}
+.op p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.plimg{margin:-26px -22px 16px;aspect-ratio:16/9;overflow:hidden;border-radius:30px 30px 0 0}.plimg img{width:100%;height:100%;object-fit:cover}
+.hl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.hl li{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:14px;padding:10px 12px;font-weight:700}
+.hl li::before{content:"✦";color:var(--o)}
+.field label{display:block;font-weight:800;font-size:14px;margin:10px 0 0}
+.field input,.field select{display:block;width:100%;margin-top:4px}
+.field select{min-height:52px;border-radius:18px;border:2px solid var(--line);padding:0 14px;font:inherit;background:#fff;color:var(--ink)}
+.err{color:#c4262e;font-weight:800;min-height:20px;margin:8px 0 4px}
+/* botón flotante de Colmillín */
+.fab{position:fixed;right:16px;bottom:calc(104px + var(--bot));z-index:30;width:66px;height:66px;border-radius:50%;border:0;padding:3px;background:var(--rb);cursor:pointer;box-shadow:0 12px 28px #14204a40;animation:fabIn .8s var(--ease) both,fabBob 3.2s ease-in-out 1.2s infinite}
+.fab img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff;object-position:50% 20%}
+.fab .bub{position:absolute;right:76px;top:50%;transform:translateY(-50%);background:#fff;color:var(--ink);font-weight:900;font-size:14px;white-space:nowrap;padding:8px 14px;border-radius:16px 16px 4px 16px;box-shadow:var(--soft-sh);animation:bubIn 6s ease 1.5s both}
+.fab .bub.off{display:none}
+@keyframes fabIn{from{transform:scale(0) rotate(-30deg)}}
+@keyframes fabBob{50%{transform:translateY(-6px)}}
+@keyframes bubIn{0%{opacity:0;transform:translate(10px,-50%)}10%,85%{opacity:1;transform:translate(0,-50%)}100%{opacity:0;visibility:hidden}}
+body.lock .fab{display:none}
+/* chat */
+.chatbox{display:flex;flex-direction:column;height:min(92vh,820px);padding:0!important;overflow:hidden!important}
+.chead{display:flex;align-items:center;gap:12px;padding:16px 64px 14px 18px;background:linear-gradient(135deg,var(--c),var(--b));color:#fff}
+.chead img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid #fff}
+.chead h2{color:#fff;font-size:24px;margin:0}
+.chead span{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.chead span i{width:9px;height:9px;border-radius:50%;background:#5ff08a;box-shadow:0 0 0 3px #5ff08a44}
+.chead .close{top:18px;background:#ffffff33;color:#fff}
+.msgs{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(#f4f6fc,#fff)}
+.m{max-width:86%;padding:11px 14px;border-radius:20px;line-height:1.45;font-size:15px;animation:mIn .35s var(--ease) both}
+.m.b{align-self:flex-start;background:#fff;border-bottom-left-radius:6px;box-shadow:0 2px 10px #14204a12}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--c),var(--b));color:#fff;border-bottom-right-radius:6px;font-weight:700}
+.m.wide{max-width:100%;width:100%;padding:0;background:none;box-shadow:none}
+.typing{display:inline-flex;gap:4px;padding:14px 16px}.typing i{width:8px;height:8px;border-radius:50%;background:#9aa3bf;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-5px);background:var(--b)}}
+@keyframes mIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;flex:none}
+.qr::-webkit-scrollbar{display:none}
+.qr button{flex:none;border:0;border-radius:999px;padding:9px 15px;font-weight:900;font-size:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer;color:var(--ink)}
+.qr button.on{background:var(--b);color:#fff;box-shadow:none}
+.qr button.go{background:var(--m);color:#fff;box-shadow:none}
+.cin{display:flex;gap:8px;padding:10px 12px calc(12px + var(--bot));border-top:1px solid var(--line);flex:none;background:#fff}
+.cin input{flex:1;min-height:50px;border-radius:999px;border:2px solid var(--line);padding:0 18px;font:inherit;color:var(--ink)}
+.cin input:focus{border-color:var(--c);outline:0}
+.cin .btn{width:50px;min-height:50px;padding:0}.cin svg{width:22px;height:22px;fill:#fff}
+.pcs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.pcs::-webkit-scrollbar{display:none}
+.pc{flex:0 0 200px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px #14204a14;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.pc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.pc div{padding:9px 11px 11px}.pc b{display:block;font-family:"Baloo 2";font-size:17px;line-height:1.1}.pc span{font-size:13px;color:var(--soft)}
+.itin{background:#fff;border-radius:22px;box-shadow:0 4px 16px #14204a14;padding:16px;font-size:14px}
+.itin h3{font-size:20px;margin-bottom:2px}
+.day{position:relative;padding:12px 0 4px 22px;border-left:3px solid var(--k);margin-left:8px}
+.day::before{content:attr(data-n);position:absolute;left:-15px;top:10px;width:27px;height:27px;border-radius:50%;background:var(--k);color:#fff;font-weight:900;display:grid;place-items:center;font-size:13px}
+.day h4{margin:0 0 6px;font-family:"Baloo 2";font-size:17px}
+.day ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.day li b{color:var(--b)}
+.itin .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.itin .acts .btn{min-height:42px;font-size:14px;padding:0 14px}
+.spin{font-size:34px;text-align:center;padding:10px;animation:spin .9s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{from{transform:rotate(-540deg) scale(.3)}}
+/* pasaporte */
+.pass{margin:22px 0 26px;background:linear-gradient(135deg,#123c7a,#1e589d 55%,#2a9fd8);color:#fff;border-radius:28px;padding:20px;box-shadow:0 16px 40px #1e589d40;position:relative;overflow:hidden}
+.pass::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff08 0 12px,transparent 12px 24px);pointer-events:none}
+.pass .ph{display:flex;gap:12px;align-items:flex-start}.pass .ph img{width:70px;flex:none}
+.pass small{font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#ffd54a}
+.pass h2{color:#fff;margin:2px 0 6px}.pass p{font-size:14px;opacity:.95}
+.stampg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 16px;position:relative;z-index:1}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed #ffffff70;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:800;line-height:1.1;padding:6px;color:#ffffffd0;position:relative;overflow:hidden}
+.st.got{border:3px solid #ffd54a;color:#14204a;background:radial-gradient(circle,#fff8d6,#ffd54a);transform:rotate(-8deg);box-shadow:0 6px 16px #0004}
+.st.got::after{content:"✓";position:absolute;top:2px;right:8px;font-size:14px;color:#0b6a1a}
+.pass .row2{position:relative;z-index:1}
+.pass .btn.ghost{background:#ffffff1f;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.scan{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:1;margin:10px 0}
+.scan video{width:100%;height:100%;object-fit:cover}
+.scan i{position:absolute;inset:18%;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 999px #0007}
+.scan.off{display:none}
 .empty{padding:30px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px;grid-column:1/-1}
 
 /* episodios */
@@ -340,7 +423,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8a2.5 2.5 0 0 0 2.4 2zm7-6V11a7 7 0 0 0-5.5-6.8V3a1.5 1.5 0 0 0-3 0v1.2A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></symbol>
  <symbol id="i-snd" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zm18.6 3-2.6-2.6-1.4 1.4 2.6 2.6-2.6 2.6 1.4 1.4 2.6-2.6 2.6 2.6 1.4-1.4-2.6-2.6 2.6-2.6-1.4-1.4z" transform="translate(-3 0)"/></symbol>
- <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6l-.1 6.5L15 12 3.3 13.9z"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
 </svg>
 
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i>
@@ -393,20 +476,20 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
     <span class="kick">✦ Viaja como en los episodios</span>
     <h1>Descubre los <em>secretos</em> de Honduras</h1>
     <p>Hoteles, tours y restaurantes en los mismos lugares que visitan Colmillín y sus amigos.</p>
-    <a class="btn sun" href="#ops" id="goOps">Explorar destinos</a>
+    <div class="ctas"><a class="btn sun" href="#ops" id="goOps">Explorar destinos</a><button class="btn glass" id="heroChat" type="button"><img src="img/hero.jpg" alt="">Arma tu viaje con Colmillín</button></div>
    </div>
    <div class="stripes"></div>
   </div>
   <div class="rise">
    <h2 class="ttl">¿A dónde vamos?</h2>
    <div class="hscroll" id="dests" role="group" aria-label="Destinos"></div>
-   <h2 class="ttl" style="margin-top:8px">Operadores turísticos</h2>
+   <h2 class="ttl" style="margin-top:8px" id="opsT">Operadores turísticos</h2>
    <div class="search">
     <input id="q" type="search" placeholder="Buscar hotel, tour o restaurante" aria-label="Buscar">
     <select id="fType" aria-label="Tipo"><option value="">Todos los tipos</option><option>Hotel</option><option>Tour</option><option>Restaurante</option><option>Transporte</option></select>
    </div>
    <div class="ops rise" id="ops"></div>
-   <p class="note" style="margin-top:12px">Operadores de ejemplo para mostrar el diseño; se reemplazan por los aliados reales.</p>
+   <div class="join" style="--k:var(--o)"><div><h3>¿Tienes un negocio turístico?</h3>Hotel, tour, restaurante o transporte: súmate como aliado de Honduras Secreta y recibe turistas con el Pasaporte Secreto.</div><button class="btn sun" id="joinBtn" type="button">Quiero ser aliado</button></div>
   </div>
  </section>
 
@@ -432,6 +515,11 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
    <div><img src="img/coin.png" alt="">1 punto por minuto y +5 al terminar</div>
    <div><img src="img/ic_tienda.png" alt="">Canjéalos por descuentos</div>
   </div>
+  <div class="pass rise" id="pass">
+   <div class="ph"><div><small>Nuevo</small><h2>Pasaporte Secreto</h2><p>Visita a los aliados de Honduras Secreta, escanea su código QR y colecciona sellos. Cada sello nuevo te da puntos.</p></div><img src="img/ic_puntos.png" alt=""></div>
+   <div class="stampg" id="stampg"></div>
+   <div class="row2"><button class="btn sun" id="scanBtn" type="button">📷 Escanear sello</button><button class="btn ghost" id="codeBtn" type="button">Tengo un código</button></div>
+  </div>
   <h2 class="ttl">Canjea tus puntos</h2>
   <div class="rw rise" id="rw"></div>
   <p class="note" style="margin-top:12px">Recompensas y valores de ejemplo. Para canjear necesitas una cuenta.</p>
@@ -454,7 +542,7 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
   </div>
   <div class="banner" style="margin-top:24px;background:linear-gradient(135deg,var(--c),var(--b))"><img src="img/icon-192.png" alt="" style="border-radius:20px"><div><h3>Instálala en tu celular</h3>Agrégala a la pantalla de inicio de tu iPhone o Android.<div style="margin-top:10px"><button class="btn sun" id="howBtn">Ver cómo</button></div></div></div>
   <p style="margin-top:6px"><button class="btn ghost" id="replay">▶ Ver la intro otra vez</button></p>
-  <p class="note">Privacidad: para mejorar la app guardamos estadísticas sin nombre (país aproximado, tipo de dispositivo y secciones visitadas). Las cuentas las crea una persona adulta.</p>
+  <p class="note">Privacidad: para mejorar la app guardamos estadísticas sin nombre (país aproximado, tipo de dispositivo, secciones visitadas y las preguntas que le haces a Colmillín). Las cuentas las crea una persona adulta.</p>
  </section>
 </main>
 
@@ -521,6 +609,48 @@ section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
  <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 punto (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 puntos al día.</p>
 </div></div>
 
+<button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="bub">¿A dónde vamos?</span></button>
+
+<div class="sheet" id="sChat" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="box chatbox">
+ <div class="chead"><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span><i></i>Tu guía secreto de Honduras</span></div><button class="close" data-close aria-label="Cerrar">×</button></div>
+ <div class="msgs" id="msgs" aria-live="polite"></div>
+ <div class="qr" id="qr"></div>
+ <form class="cin" id="cForm"><input id="cIn" autocomplete="off" placeholder="Pregúntame por un lugar o pide un itinerario" aria-label="Escribe tu mensaje" maxlength="200"><button class="btn red" aria-label="Enviar"><svg><use href="#i-send"/></svg></button></form>
+</div></div>
+
+<div class="sheet" id="sPlace" role="dialog" aria-modal="true" aria-labelledby="plT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <div class="plimg"><img id="plImg" alt=""></div>
+ <h2 id="plT"></h2><p class="note" id="plD"></p><p id="plTx"></p>
+ <ul class="hl" id="plHl"></ul>
+ <div class="row2" style="margin:12px 0 18px"><button class="btn red" id="plAsk" type="button">🗺️ Planear viaje</button><button class="btn ghost" id="plEp" type="button">▶ Ver episodio</button></div>
+ <h3 style="margin-bottom:10px">Aliados en este lugar</h3><div class="ops" id="plOps"></div>
+</div></div>
+
+<div class="sheet" id="sLead" role="dialog" aria-modal="true" aria-labelledby="lT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <h2 id="lT">Súmate como aliado</h2>
+ <p class="note">Déjanos tus datos y el equipo de Honduras Secreta te contactará por WhatsApp.</p>
+ <form id="fLead" class="field">
+  <label>Nombre del negocio<input id="lBiz" required maxlength="80"></label>
+  <label>Tu nombre<input id="lName" required maxlength="80"></label>
+  <label>WhatsApp<input id="lWa" type="tel" inputmode="tel" required maxlength="20" placeholder="9999-9999"></label>
+  <label>Lugar<select id="lPlace"></select></label>
+  <label>Tipo<select id="lType"><option>Hotel</option><option>Tour</option><option>Restaurante</option><option>Transporte</option><option>Tienda</option><option>Otro</option></select></label>
+  <label>Cuéntanos algo (opcional)<input id="lNote" maxlength="400"></label>
+  <div class="err" id="lErr" role="alert"></div><div class="ok" id="lOk" role="status"></div>
+  <button class="btn red" id="lGo" style="width:100%">Enviar solicitud</button>
+ </form>
+</div></div>
+
+<div class="sheet" id="sScan" role="dialog" aria-modal="true" aria-labelledby="sT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <h2 id="sT">Escanear sello</h2>
+ <div class="scan" id="scanBox"><video id="scanV" playsinline muted></video><i></i></div>
+ <p class="note" id="scanMsg">Apunta al código QR del aliado.</p>
+ <form id="fCode" class="field" style="margin-top:10px"><label>O escribe el código del sello<input id="codeIn" maxlength="12" autocapitalize="characters" placeholder="Ej. 7F3A9C21"></label><button class="btn red" style="width:100%">Validar sello</button></form>
+</div></div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
@@ -560,14 +690,18 @@ function countTo(el,to){const from=+el.textContent||0;if(from===to||reduce){el.t
  const f=t=>{const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 /* ---------- datos ---------- */
-const D=[
- {n:'Copán Ruinas',i:'d_copan'},{n:'Roatán',i:'d_roatan'},{n:'Omoa',i:'d_omoa'},{n:'Lago de Yojoa',i:'d_yojoa'},
- {n:'Cuevas de Talgua',i:'d_talgua'},{n:'Amapala',i:'d_amapala'},{n:'Valle de Ángeles',i:'d_valle'},{n:'Río Plátano',i:'d_platano'}];
-const kinds=['Hotel','Tour','Restaurante'];
-const names={Hotel:['Posada','Hotel','Cabañas','Eco Lodge'],Tour:['Tours','Aventuras','Guías','Expediciones'],Restaurante:['Comedor','Sabores de','Cocina','Fogón']};
-const O=[];
-D.forEach((d,k)=>kinds.forEach((t,j)=>O.push({n:`${names[t][(k+j)%4]} ${d.n.split(' ').slice(-1)[0]}`,t,d:d.n,i:d.i,a:(k+j)%2===0,x:['Desayuno incluido','Salidas diarias','Comida típica'][j]})));
-O.push({n:'Transporte Catracho',t:'Transporte',d:'Copán Ruinas',i:'m_copan',a:true,x:'Traslados en la zona'});
+/* lugares: respaldo local (los mismos del servidor) mientras carga o sin conexión */
+const PL=[
+ {id:'copan-ruinas',name:'Copán Ruinas',dept:'Copán',zone:'occidente',tags:['historia','cultura'],descr:'Pueblo de calles empedradas junto a la gran ciudad maya de Copán, Patrimonio de la Humanidad.',highlights:['Parque Arqueológico de Copán y la Escalinata de los Jeroglíficos','Réplica del templo Rosalila en el Museo de Escultura','Caminar el pueblo colonial y su parque central'],img:'d_copan',episode_id:'cop',days:2},
+ {id:'roatan',name:'Roatán',dept:'Islas de la Bahía',zone:'islas',tags:['playa','naturaleza','aventura','cultura'],descr:'La isla más grande de las Islas de la Bahía, frente al Sistema Arrecifal Mesoamericano.',highlights:['Snorkel o buceo en el arrecife','Playas de arena blanca y aguas turquesa','Conocer la cultura isleña de habla inglesa'],img:'d_roatan',episode_id:'roa',days:3},
+ {id:'omoa',name:'Omoa',dept:'Cortés',zone:'norte',tags:['historia','playa'],descr:'Pueblo costero del Caribe con la Fortaleza de San Fernando, construida en el siglo XVIII.',highlights:['Recorrer la Fortaleza de San Fernando de Omoa','Atardecer en la playa de Omoa','Probar comida de mar del Caribe hondureño'],img:'d_omoa',episode_id:'omo',days:1},
+ {id:'lago-yojoa',name:'Lago de Yojoa',dept:'Cortés, Comayagua y Santa Bárbara',zone:'centro',tags:['naturaleza','historia','aventura'],descr:'El lago natural más grande de Honduras, rodeado de montañas, sitios arqueológicos y cascadas.',highlights:['Paseo en lancha por el lago','Sitio arqueológico Los Naranjos','Cascada de Pulhapanzak, muy cerca del lago'],img:'d_yojoa',episode_id:'yoj',days:2},
+ {id:'cuevas-talgua',name:'Cuevas de Talgua',dept:'Olancho',zone:'oriente',tags:['historia','aventura','naturaleza'],descr:'Cerca de Catacamas, guardan la famosa Cueva de las Calaveras Brillantes.',highlights:['Recorrido guiado por las cuevas','Conocer la historia de las Calaveras Brillantes','Naturaleza de Olancho'],img:'d_talgua',episode_id:'talg',days:1},
+ {id:'amapala',name:'Amapala',dept:'Valle',zone:'sur',tags:['playa','cultura','naturaleza'],descr:'Pueblo histórico en la Isla del Tigre, en el Golfo de Fonseca.',highlights:['Vuelta a la Isla del Tigre','Playas del Golfo de Fonseca','Pueblo y muelle históricos'],img:'d_amapala',episode_id:'amap',days:1},
+ {id:'valle-angeles',name:'Valle de Ángeles',dept:'Francisco Morazán',zone:'centro',tags:['cultura','compras','historia'],descr:'Pueblo colonial de artesanos muy cerca de Tegucigalpa.',highlights:['Calles coloniales y su iglesia','Tiendas de artesanías','Comida típica en el pueblo'],img:'d_valle',episode_id:'val',days:1},
+ {id:'rio-platano',name:'Río Plátano',dept:'Gracias a Dios y Colón',zone:'mosquitia',tags:['naturaleza','aventura','cultura'],descr:'La Reserva de la Biosfera del Río Plátano, Patrimonio de la Humanidad por la UNESCO, en La Mosquitia.',highlights:['Selva tropical y vida silvestre','Viaje por río con guías locales','Cultura de los pueblos de La Mosquitia'],img:'d_platano',episode_id:'plat',days:3}];
+let OPS=[];
+const pImg=x=>!x?'img/hero.jpg':/^https?:/.test(x)?x:`img/${x}.jpg`;
 const S=[
  {id:'nav3',s:'Colmillín y sus amigos',t:'Navidad catracha: 3 maneras',d:'Chimeneas, posadas y Wanaragua',i:'m_navidad'},
  {id:'amap',s:'Colmillín y sus amigos',t:'El secreto de Amapala',d:'Don Amapo cuenta su historia',i:'m_amapala'},
@@ -671,8 +805,9 @@ $('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();i
 async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user){await pull();const g=ls.get('data_guest',{});
   const items=Object.entries(g.watch||{}).filter(([,w])=>w.w>0).map(([ep,w])=>({ep,w:Math.round(w.w)}));
+  await pullStamps();const ps=ls.get('pending_stamp','');if(ps)setTimeout(()=>doStamp(ps),1500);
   if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
- }else{prof=null;loadGuest()}
+ }else{prof=null;loadGuest();myStamps=[];drawPass()}
  drawUser();drawAll();
  if(ev==='PASSWORD_RECOVERY'){const np=prompt('Escribe tu nueva contraseña (mínimo 6 caracteres)');if(np&&np.length>=6){const {error}=await SB.auth.updateUser({password:np});toast(error?'No se pudo cambiar la contraseña':'¡Contraseña cambiada!')}}
  if(user&&!was&&justIn){play('fanfare');confetti();toast(prof&&prof.name&&justIn==='¡Hola de nuevo!'?`¡Hola de nuevo, ${prof.name}!`:justIn);justIn=null;openAcc()}}
@@ -695,21 +830,163 @@ $('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');
  if(error){toast(/suficientes/.test(error.message)?'No tienes puntos suficientes':'No se pudo canjear. Inténtalo otra vez');b.disabled=false;return}
  track('redeem',R[j].t);await pull();drawPts();play('fanfare');confetti();toast(`¡Cupón ${data} listo! Úsalo en la tienda`)});
 
-/* ---------- turismo ---------- */
+/* ---------- turismo: lugares y empresas reales ---------- */
 let dSel='';
-$('dests').innerHTML=D.map((d,j)=>`<button type="button" class="dest" style="--k:${KK[j%6]}" data-d="${esc(d.n)}" aria-pressed="false"><img src="img/${d.i}.jpg" alt=""><b>${esc(d.n)}</b></button>`).join('');
+const plName=id=>(PL.find(x=>x.id===id)||{}).name||'';
+function drawDests(){$('dests').innerHTML=PL.map((d,j)=>`<button type="button" class="dest" style="--k:${KK[j%6]}" data-d="${esc(d.id)}" aria-pressed="${d.id===dSel}"><img src="${pImg(d.img)}" alt=""><b>${esc(d.name)}</b></button>`).join('');
+ $('lPlace').innerHTML=PL.map(d=>`<option>${esc(d.name)}</option>`).join('')+'<option>Otro lugar</option>'}
 $('dests').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;dSel=dSel===b.dataset.d?'':b.dataset.d;
- $('dests').querySelectorAll('.dest').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dSel));if(dSel)track('dest_select',dSel);drawOps()});
+ $('dests').querySelectorAll('.dest').forEach(x=>x.setAttribute('aria-pressed',x.dataset.d===dSel));if(dSel){track('dest_select',plName(dSel));openPlace(dSel)}drawOps()});
+const waLink=(o,msg)=>`https://wa.me/${o.whatsapp}?text=${encodeURIComponent(msg||`¡Hola ${o.name}! Los encontré en la app Honduras Secreta 🇭🇳 y quiero información.`)}`;
+function opCard(o,j){const k=KK[(PL.findIndex(d=>d.id===o.place_id)+1+j)%6];
+ const links=[o.instagram&&`<a href="https://instagram.com/${encodeURIComponent(o.instagram)}" target="_blank" rel="noopener" data-l="${o.id}">Instagram</a>`,o.website&&`<a href="${esc(/^https?:/.test(o.website)?o.website:'https://'+o.website)}" target="_blank" rel="noopener" data-l="${o.id}">Sitio web</a>`,o.phone&&`<a href="tel:${esc(o.phone)}" data-l="${o.id}">Llamar</a>`].filter(Boolean).join('');
+ return `<article class="op" style="--k:${k}" data-o="${o.id}"><div class="im"><img src="${pImg(o.img||(PL.find(d=>d.id===o.place_id)||{}).img)}" alt="" loading="lazy"><span>${esc(o.type)}</span></div><div class="b"><h3>${esc(o.name)}${o.ally?'<span class="badge">★ Aliado</span>':''}</h3><div class="meta">${esc(plName(o.place_id))}${o.price?' · '+'$'.repeat(o.price):''}${o.ally&&o.stamp_points?` · <span class="stamp">Sello +${o.stamp_points}</span>`:''}</div>${o.descr?`<p>${esc(o.descr)}</p>`:''}${links?`<div class="links">${links}</div>`:''}<div class="row2">${o.whatsapp?`<button class="btn red" data-c>WhatsApp</button>`:''}<button class="btn ghost" data-f>${FAV.includes(o.id)?'♥ Guardado':'Guardar'}</button></div></div></article>`}
 function drawOps(){const q=$('q').value.trim().toLowerCase(),t=$('fType').value;
- const r=O.filter(o=>(!dSel||o.d===dSel)&&(!t||o.t===t)&&(!q||(o.n+' '+o.d+' '+o.t).toLowerCase().includes(q))).sort((a,b)=>b.a-a.a);
+ $('opsT').textContent=dSel?`Aliados en ${plName(dSel)}`:'Operadores turísticos';
+ const r=OPS.filter(o=>(!dSel||o.place_id===dSel)&&(!t||o.type===t)&&(!q||(o.name+' '+plName(o.place_id)+' '+o.type+' '+(o.descr||'')).toLowerCase().includes(q))).sort((a,b)=>b.ally-a.ally||a.sort-b.sort);
  const box=$('ops');box.classList.remove('rise');void box.offsetWidth;box.classList.add('rise');
- box.innerHTML=r.length?r.map(o=>{const k=KK[(D.findIndex(d=>d.n===o.d)+1)%6];return `<article class="op" style="--k:${k}"><div class="im"><img src="img/${o.i}.jpg" alt="" loading="lazy"><span>${esc(o.t)}</span></div><div class="b"><h3>${esc(o.n)}${o.a?'<span class="badge">★ Aliado</span>':''}</h3><div class="meta">${esc(o.d)} · ${esc(o.x)}</div><div class="row2"><button class="btn red" data-c>Contactar</button><button class="btn ghost" data-f>Guardar</button></div></div></article>`}).join(''):'<div class="empty">No hay operadores con esa búsqueda todavía.</div>'}
+ box.innerHTML=r.length?r.map(opCard).join(''):`<div class="empty">${OPS.length?'No hay operadores con esa búsqueda.':'Estamos sumando a los primeros aliados'}${dSel?' en '+esc(plName(dSel)):''}. ¿Conoces uno? Invítalo a unirse 👇</div>`}
 $('q').addEventListener('input',drawOps);$('fType').addEventListener('change',drawOps);
-$('ops').addEventListener('click',e=>{const op=e.target.closest('.op');const nm=op?op.querySelector('h3').firstChild.textContent:'';
- if(e.target.closest('[data-c]')){track('operator_contact',nm);toast('En la app real se abre el WhatsApp del operador')}
- const f=e.target.closest('[data-f]');if(f){track('operator_save',nm);f.textContent='♥ Guardado';toast('Guardado en tus favoritos')}});
+function opClick(e){const op=e.target.closest('[data-o]');if(!op)return;const o=OPS.find(x=>String(x.id)===op.dataset.o);if(!o)return;
+ if(e.target.closest('[data-c]')){track('operator_contact',String(o.id));open(waLink(o),'_blank','noopener')}
+ if(e.target.closest('[data-l]'))track('operator_contact',String(o.id));
+ const f=e.target.closest('[data-f]');if(f){const i=FAV.indexOf(o.id);if(i<0){FAV.push(o.id);track('operator_save',String(o.id));f.textContent='♥ Guardado';toast('Guardado en tus favoritos')}else{FAV.splice(i,1);f.textContent='Guardar'}ls.set('favs',FAV)}}
+$('ops').addEventListener('click',opClick);$('plOps').addEventListener('click',opClick);
 let sT=null;$('q').addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>{const v=$('q').value.trim();if(v.length>2)track('search',v.toLowerCase())},1500)});
 $('goOps').onclick=e=>{e.preventDefault();play('whoosh');$('dests').scrollIntoView({behavior:'smooth',block:'start'})};
+let curPl=null;
+function openPlace(id){const d=PL.find(x=>x.id===id);if(!d)return;curPl=d;$('plImg').src=pImg(d.img);$('plT').textContent=d.name;$('plD').textContent=d.dept||'';$('plTx').textContent=d.descr||'';
+ $('plHl').innerHTML=(d.highlights||[]).map(h=>`<li>${esc(h)}</li>`).join('');$('plEp').hidden=!d.episode_id;
+ const r=OPS.filter(o=>o.place_id===id).sort((a,b)=>b.ally-a.ally);$('plOps').innerHTML=r.length?r.map(opCard).join(''):'<div class="empty">Pronto tendremos aliados aquí.</div>';openS('sPlace')}
+$('plAsk').onclick=()=>{const d=curPl;closeAll();openChat();setTimeout(()=>user_says(`Quiero ir a ${d.name}`),350)};
+$('plEp').onclick=()=>{const id=curPl.episode_id;closeAll();location.hash='episodios';setTimeout(()=>openEp(id),400)};
+async function loadPlaces(){if(!SB)return;try{const [a,b]=await Promise.all([SB.from('places').select('id,name,dept,zone,tags,descr,highlights,img,episode_id,days,sort').eq('active',true).order('sort'),
+  SB.from('operators').select('id,place_id,name,type,descr,whatsapp,phone,website,instagram,img,price,ally,stamp_points,sort').eq('active',true).order('sort')]);
+ if(!a.error&&a.data&&a.data.length)PL.splice(0,PL.length,...a.data);if(!b.error&&b.data)OPS=b.data;drawDests();drawOps();drawPass()}catch(e){}}
+const FAV=ls.get('favs',[]);
+
+/* ---------- solicitudes de negocios ---------- */
+$('joinBtn').onclick=()=>{$('lErr').textContent='';$('lOk').textContent='';if(dSel)$('lPlace').value=plName(dSel);openS('sLead');track('lead_open')};
+$('fLead').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';const wa=$('lWa').value.replace(/[^0-9+]/g,'');
+ if(wa.replace(/\D/g,'').length<8)return $('lErr').textContent='Escribe un número de WhatsApp válido.';
+ $('lGo').disabled=true;try{const {error}=await SB.from('leads').insert({business:$('lBiz').value.trim(),contact:$('lName').value.trim(),whatsapp:wa,place:$('lPlace').value,type:$('lType').value,note:$('lNote').value.trim()||null});
+  if(error)throw error;track('lead_sent',$('lType').value);$('fLead').reset();$('lOk').textContent='¡Gracias! Te escribiremos pronto por WhatsApp.';play('fanfare');confetti()}
+ catch(x){$('lErr').textContent='No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'}finally{$('lGo').disabled=false}};
+
+/* ---------- Pasaporte Secreto ---------- */
+let myStamps=[];
+async function pullStamps(){myStamps=[];if(user){const {data}=await SB.from('stamps').select('operator_id');myStamps=(data||[]).map(x=>x.operator_id)}drawPass()}
+function drawPass(){const g=$('stampg');if(!g)return;
+ g.innerHTML=PL.map(d=>{const allies=OPS.filter(o=>o.place_id===d.id&&o.ally).map(o=>o.id);const got=allies.filter(i=>myStamps.includes(i)).length;
+  return `<div class="st ${got?'got':''}" title="${esc(d.name)}">${esc(d.name)}${got>1?` ×${got}`:''}</div>`}).join('')}
+async function doStamp(code){code=String(code||'').trim().toUpperCase();if(!code)return;
+ if(!user){ls.set('pending_stamp',code);toast('Crea tu cuenta o inicia sesión para guardar tu sello');openAcc();return}
+ const {data,error}=await SB.rpc('stamp',{code});ls.set('pending_stamp','');
+ if(error){toast(/válido/.test(error.message)?'Ese código de sello no es válido':'No se pudo validar el sello');return}
+ track('stamp',data.operator);await pull();await pullStamps();drawPts();
+ if(data.new){closeAll();location.hash='puntos';play('fanfare');confetti();toast(`¡Sello de ${data.operator}! +${data.added} puntos`,1)}else toast(`Ya tenías el sello de ${data.operator}`)}
+let scanStream=null,scanT=null;
+$('scanBtn').onclick=async()=>{openS('sScan');$('scanBox').classList.remove('off');
+ if(!('BarcodeDetector' in window)||!navigator.mediaDevices){$('scanBox').classList.add('off');$('scanMsg').textContent='Abre la cámara de tu teléfono y apunta al código QR del aliado: se abrirá la app y se sumará tu sello.';return}
+ try{scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('scanV');v.srcObject=scanStream;await v.play();
+  const det=new BarcodeDetector({formats:['qr_code']});$('scanMsg').textContent='Apunta al código QR del aliado.';
+  scanT=setInterval(async()=>{try{const c=await det.detect(v);if(c.length){const raw=c[0].rawValue;const m=raw.match(/sello=([A-Za-z0-9]+)/);stopScan();doStamp(m?m[1]:raw)}}catch(x){}},400)}
+ catch(x){$('scanBox').classList.add('off');$('scanMsg').textContent='No pudimos abrir la cámara. Escribe el código del sello abajo.'}};
+function stopScan(){clearInterval(scanT);if(scanStream)scanStream.getTracks().forEach(t=>t.stop());scanStream=null}
+$('codeBtn').onclick=()=>{$('scanBox').classList.add('off');$('scanMsg').textContent='Escribe el código que aparece debajo del QR del aliado.';openS('sScan');setTimeout(()=>$('codeIn').focus(),300)};
+$('fCode').onsubmit=e=>{e.preventDefault();stopScan();doStamp($('codeIn').value);$('codeIn').value=''};
+(()=>{const u=new URL(location.href),c=u.searchParams.get('sello');if(c){ls.set('pending_stamp',c);u.searchParams.delete('sello');history.replaceState(null,'',u.pathname+u.search+u.hash)}})();
+
+/* ---------- Colmillín: chat guía de viaje (usa solo datos verificados de los lugares y aliados) ---------- */
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const TAGS={playa:['playa','mar','arena','isla','bucear','buceo','snorkel','arrecife','caribe','nadar','sol','costa'],historia:['historia','maya','mayas','ruina','arqueolog','fortaleza','fuerte','museo','colonial','antigu'],
+ naturaleza:['naturaleza','selva','lago','cascada','rio','montana','animal','aves','pajaro','bosque','reserva','eco'],aventura:['aventura','cueva','extremo','explorar','adrenalina','caminata','senderismo'],
+ cultura:['cultura','pueblo','tradicion','garifuna','lenca','isleno','artesan','gente','comunidad'],compras:['compra','artesania','souvenir','recuerdo','tienda']};
+const TN={playa:'🏖️ Playa',historia:'🏛️ Historia',naturaleza:'🌿 Naturaleza',aventura:'🧭 Aventura',cultura:'🎭 Cultura',compras:'🛍️ Compras'};
+const TYPES={Hotel:['hotel','dormir','hosped','hostal','alojam','cabana','posada'],Restaurante:['comer','comida','restaur','almorzar','cenar','desayun','hambre'],Tour:['tour','guia','excursion','paseo'],Transporte:['transporte','traslado','taxi','bus','lancha','ferry']};
+const PLUR={Hotel:'hoteles',Tour:'tours',Restaurante:'restaurantes',Transporte:'transportes',Tienda:'tiendas',Otro:'negocios'};
+const STARTS={'Tegucigalpa':'centro','San Pedro Sula':'norte','La Ceiba':'norte','Copán':'occidente','Islas de la Bahía':'islas','Choluteca':'sur'};
+const ZD={occidente:{occidente:0,norte:1,centro:2,islas:3,sur:3,oriente:3,mosquitia:4},norte:{occidente:1,norte:0,centro:1,islas:1,sur:2,oriente:2,mosquitia:3},centro:{occidente:2,norte:1,centro:0,islas:2,sur:1,oriente:1,mosquitia:2},
+ islas:{occidente:3,norte:1,centro:2,islas:0,sur:3,oriente:3,mosquitia:3},sur:{occidente:3,norte:2,centro:1,islas:3,sur:0,oriente:2,mosquitia:3},oriente:{occidente:3,norte:2,centro:1,islas:3,sur:2,oriente:0,mosquitia:1},mosquitia:{occidente:4,norte:3,centro:2,islas:3,sur:3,oriente:1,mosquitia:0}};
+let cs={step:'',days:0,ints:[],start:'',seen:false};
+const msgs=$('msgs');
+const scrollC=()=>requestAnimationFrame(()=>msgs.scrollTo({top:msgs.scrollHeight,behavior:reduce?'auto':'smooth'}));
+function addM(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;msgs.appendChild(d);scrollC();return d}
+function chips(list){$('qr').innerHTML=list.map((c,i)=>`<button type="button" data-q="${i}" class="${c.cls||''}">${esc(c.t)}</button>`).join('');$('qr').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=list[+b.dataset.q];play('tap');c.fn?c.fn(b):user_says(c.say||c.t)}}
+let bq=Promise.resolve();
+function bot(html,ch,wide){bq=bq.then(()=>new Promise(r=>{const t=addM('b','<span class="typing"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{t.remove();addM('b'+(wide?' wide':''),html);if(ch)chips(ch);r()},reduce?60:Math.min(1100,350+html.replace(/<[^>]+>/g,'').length*9))}));return bq}
+const MAIN=()=>[{t:'🗺️ Arma mi itinerario',fn:()=>startItin()},{t:'🎲 Sorpréndeme',fn:()=>surprise()},{t:'🏖️ Playa'},{t:'🏛️ Historia maya'},{t:'🌿 Naturaleza'},{t:'🏨 Dónde dormir'},{t:'🏅 Pasaporte Secreto'}].concat(ls.get('trip',null)?[{t:'📌 Mi viaje guardado',fn:()=>showSaved()}]:[]);
+function openChat(){openS('sChat');$('fab').querySelector('.bub').classList.add('off');track('chat_open');
+ if(!cs.seen){cs.seen=true;const n=prof&&prof.name?`, ${esc(prof.name)}`:'';
+  bot(`¡Hola${n}! 🦜 Soy <b>Colmillín</b>, tu guía secreto de Honduras.`);bot('Puedo recomendarte lugares, decirte dónde dormir o comer con nuestros aliados y <b>armarte un itinerario</b> día por día. ¿Qué te gustaría?',MAIN())}
+ setTimeout(()=>$('cIn').focus({preventScroll:true}),500)}
+$('fab').onclick=openChat;$('heroChat').onclick=openChat;
+$('cForm').onsubmit=e=>{e.preventDefault();const v=$('cIn').value.trim();if(!v)return;$('cIn').value='';user_says(v)};
+function user_says(t){addM('u',esc(t));$('qr').innerHTML='';track('chat_msg',norm(t).slice(0,60));answer(t)}
+const pcards=list=>`<div class="pcs">${list.map(d=>`<button class="pc" type="button" data-pl="${esc(d.id)}"><img src="${pImg(d.img)}" alt=""><div><b>${esc(d.name)}</b><span>${esc(d.dept||'')}</span></div></button>`).join('')}</div>`;
+msgs.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){closeAll();setTimeout(()=>openPlace(b.dataset.pl),300)}const a=e.target.closest('[data-act]');if(a)ACT[a.dataset.act]()});
+const findTags=n=>Object.keys(TAGS).filter(k=>TAGS[k].some(w=>n.includes(w)));
+const findType=n=>Object.keys(TYPES).find(k=>TYPES[k].some(w=>n.includes(w)));
+const findPlaces=n=>PL.filter(d=>{const nn=norm(d.name);return n.includes(nn)||nn.split(/\s+/).some(w=>w.length>4&&n.includes(w))});
+function opsLine(list,max=3){return list.slice(0,max).map(o=>`• <b>${esc(o.name)}</b> (${esc(o.type)})${o.whatsapp?` — <a href="${waLink(o)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${o.ally&&o.stamp_points?' 🏅':''}`).join('<br>')}
+function answer(t){const n=norm(t);
+ if(cs.step==='days'){const d=parseInt(n.match(/\d+/)||0);if(d>0){cs.days=Math.min(d,10);return askInts()}if(/fin de semana/.test(n)){cs.days=2;return askInts()}}
+ if(cs.step==='start'){const k=Object.keys(STARTS).find(x=>n.includes(norm(x).split(' ')[0]));cs.start=k||'';return buildItin()}
+ if(/^(hola|buenas|hey|que tal|saludos)/.test(n))return bot('¡Hola! 👋 ¿Buscas playa, historia, naturaleza o quieres que te arme un viaje completo?',MAIN());
+ if(/gracias|genial|excelente|perfecto/.test(n))return bot('¡Con gusto! 🦜 Si visitas a un aliado, no olvides escanear su QR para tu <b>Pasaporte Secreto</b>.',MAIN());
+ if(/itinerari|planea|plan |viaje|ruta|vacacion|dias|semana/.test(n)&&!findPlaces(n).length)return startItin();
+ if(/sorprend|random|cualquier|no se a donde|aleator/.test(n))return surprise();
+ if(/pasaporte|sello|qr/.test(n))return bot('El <b>Pasaporte Secreto</b> funciona así: cuando visitas a un aliado de Honduras Secreta, escaneas el código QR que tiene en su local y ganas un sello y puntos 🏅. Los puntos se canjean por descuentos en la tienda.',[{t:'Ver mi pasaporte',fn:()=>{closeAll();location.hash='puntos'}},...MAIN().slice(0,3)]);
+ if(/punto|cupon|descuento|canje/.test(n))return bot('Ganas puntos viendo los episodios (1 por minuto y +5 al terminar) y con los sellos del Pasaporte Secreto. Luego los canjeas por descuentos en la tienda. 🎁',MAIN());
+ if(/episodio|video|caricatura|serie/.test(n))return bot('¡Los episodios de Colmillín y sus amigos están en la sección <b>Episodios</b>! Cada minuto que veas suma puntos. 📺',[{t:'Ir a episodios',fn:()=>{closeAll();location.hash='episodios'}},...MAIN().slice(0,3)]);
+ const pls=findPlaces(n),ty=findType(n),tg=findTags(n);
+ if(pls.length){const d=pls[0],ops=OPS.filter(o=>o.place_id===d.id&&(!ty||o.type===ty));
+  bot(`<b>${esc(d.name)}</b>${d.dept?` (${esc(d.dept)})`:''}: ${esc(d.descr||'')}`);
+  bot(`Qué hacer ahí:<br>${(d.highlights||[]).map(h=>'✦ '+esc(h)).join('<br>')}`);
+  if(ty)return bot(ops.length?`${ty==='Hotel'?'Dónde dormir':ty==='Restaurante'?'Dónde comer':'Aliados'} en ${esc(d.name)}:<br>${opsLine(ops)}`:`Todavía no tenemos ${PLUR[ty]} aliados en ${esc(d.name)}, ¡pronto! 🙌`,placeChips(d));
+  return bot(ops.length?`Nuestros aliados ahí:<br>${opsLine(ops)}`:'Pronto tendremos aliados en este lugar. 🙌',placeChips(d))}
+ if(ty){const ops=OPS.filter(o=>o.type===ty);if(ops.length)return bot(`Estos son nuestros aliados (${ty.toLowerCase()}):<br>${opsLine(ops,5)}<br>¿En qué lugar lo buscas?`,PL.slice(0,6).map(d=>({t:d.name,say:`${ty==='Hotel'?'Dónde dormir':ty==='Restaurante'?'Dónde comer':ty} en ${d.name}`})));
+  return bot(`Todavía estamos sumando ${PLUR[ty]} aliados. Mientras tanto, ¿te recomiendo un lugar?`,MAIN())}
+ if(tg.length){const r=PL.filter(d=>d.tags.some(x=>tg.includes(x)));if(r.length){bot(`Para ${tg.map(x=>TN[x].split(' ')[1].toLowerCase()).join(' y ')} te recomiendo:`);return bot(pcards(r),[{t:'🗺️ Arma un viaje con esto',fn:()=>{cs.ints=tg;askDays()}},...MAIN().slice(1,4)],true)}}
+ if(/norte|caribe/.test(n))return zoneAns('norte');if(/occidente/.test(n))return zoneAns('occidente');if(/\bsur\b|pacifico|golfo/.test(n))return zoneAns('sur');
+ if(/olancho|oriente/.test(n))return zoneAns('oriente');if(/mosquitia/.test(n))return zoneAns('mosquitia');if(/tegucigalpa|capital|tegus/.test(n))return bot('Cerca de Tegucigalpa:',null).then(()=>bot(pcards(PL.filter(d=>d.zone==='centro')),MAIN(),true));
+ return bot('Mmm… esa todavía no me la sé 🦜. Pregúntame por un lugar (por ejemplo "Roatán"), por playa, historia o naturaleza, o pídeme un itinerario.',MAIN())}
+function zoneAns(z){const r=PL.filter(d=>d.zone===z||(z==='norte'&&d.zone==='islas'));return r.length?bot(pcards(r),MAIN(),true):bot('Pronto agregaremos lugares de esa zona.',MAIN())}
+const placeChips=d=>[{t:'🗺️ Incluirlo en un viaje',fn:()=>{cs.must=d.id;cs.ints=d.tags.slice(0,2);askDays()}},...(d.episode_id?[{t:'▶ Ver su episodio',fn:()=>{closeAll();location.hash='episodios';setTimeout(()=>openEp(d.episode_id),400)}}]:[]),{t:'🏨 Dónde dormir',say:`Dónde dormir en ${d.name}`},{t:'🍽️ Dónde comer',say:`Dónde comer en ${d.name}`},{t:'Otro lugar',fn:()=>bot('¿Qué buscas?',MAIN())}];
+function surprise(){const d=PL[Math.floor(Math.random()*PL.length)];track('chat_surprise',d.name);
+ bot('<div class="spin">🎲</div>').then(()=>{play('coin')});bot(`¡Tu destino secreto es… <b>${esc(d.name)}</b>! ✨<br>${esc(d.descr||'')}`);
+ bot(pcards([d]),[{t:'🎲 Otra vez',fn:()=>surprise()},...placeChips(d).slice(0,3)],true)}
+function startItin(){cs={...cs,step:'days',days:0,ints:[],start:'',must:cs.must||''};bot('¡Vamos a armar tu viaje! 🗺️ ¿Cuántos días tienes?',[1,2,3,4,5,7].map(d=>({t:`${d} ${d>1?'días':'día'}`,fn:()=>{addM('u',`${d} ${d>1?'días':'día'}`);cs.days=d;askInts()}})))}
+function askDays(){cs.step='days';bot('¿Cuántos días tienes para el viaje?',[1,2,3,4,5,7].map(d=>({t:`${d} ${d>1?'días':'día'}`,fn:()=>{addM('u',`${d} ${d>1?'días':'día'}`);cs.days=d;cs.ints.length?askStart():askInts()}})))}
+function askInts(){cs.step='ints';const draw=()=>chips([...Object.keys(TN).map(k=>({t:TN[k],cls:cs.ints.includes(k)?'on':'',fn:()=>{const i=cs.ints.indexOf(k);i<0?cs.ints.push(k):cs.ints.splice(i,1);draw()}})),{t:'Listo ✓',cls:'go',fn:()=>{addM('u',cs.ints.length?cs.ints.map(k=>TN[k]).join(', '):'De todo un poco');askStart()}}]);
+ bot('¿Qué les gusta? Elige todas las que quieras y toca <b>Listo</b>.').then(draw)}
+function askStart(){cs.step='start';bot('¿Desde dónde salen?',[...Object.keys(STARTS).map(k=>({t:k,fn:()=>{addM('u',k);cs.start=k;buildItin()}})),{t:'Aún no sé',fn:()=>{addM('u','Aún no sé');cs.start='';buildItin()}}])}
+function buildItin(){cs.step='';const z0=STARTS[cs.start]||'';const ints=cs.ints.length?cs.ints:Object.keys(TN);
+ const sc=d=>d.tags.filter(t=>ints.includes(t)).length*3+(z0?3-(ZD[z0][d.zone]??3):0)+(d.id===cs.must?99:0)+(OPS.some(o=>o.place_id===d.id&&o.ally)?1:0);
+ let pool=PL.filter(d=>d.id===cs.must||d.tags.some(t=>ints.includes(t))).sort((a,b)=>sc(b)-sc(a));if(!pool.length)pool=[...PL].sort((a,b)=>sc(b)-sc(a));
+ let left=cs.days,pick=[];
+ for(const d of pool){if(left<=0)break;if(pick.length&&ZD[pick[0].zone][d.zone]>2&&cs.days<6&&d.id!==cs.must)continue;const n=Math.min(d.days||1,left);pick.push({...d,n});left-=n}
+ if(left>0&&pick.length){let i=0;while(left>0){pick[i%pick.length].n++;left--;i++}}
+ let ordered=[],zone=z0||(pick[0]&&pick[0].zone);while(pick.length){pick.sort((a,b)=>(ZD[zone][a.zone]??3)-(ZD[zone][b.zone]??3));const d=pick.shift();ordered.push(d);zone=d.zone}
+ let day=0;const plan=[];ordered.forEach((d,j)=>{const ops=OPS.filter(o=>o.place_id===d.id);const g=t=>ops.find(o=>o.type===t);
+  for(let k=0;k<d.n;k++){day++;const h=d.highlights||[];const items=[];
+   items.push(`<b>Mañana:</b> ${esc(h[(k*2)%Math.max(1,h.length)]||'Explorar '+d.name)}${g('Tour')&&k===0?` con ${esc(g('Tour').name)}`:''}`);
+   items.push(`<b>Tarde:</b> ${esc(h[(k*2+1)%Math.max(1,h.length)]||'Recorrer el lugar con calma')}`);
+   if(g('Restaurante'))items.push(`<b>Comer:</b> ${esc(g('Restaurante').name)}`);
+   items.push(g('Hotel')?`<b>Dormir:</b> ${esc(g('Hotel').name)}`:k===d.n-1&&j<ordered.length-1?`<b>Noche:</b> preparar el viaje a ${esc(ordered[j+1].name)}`:'<b>Noche:</b> descansar en '+esc(d.name));
+   plan.push({day,place:d.name,id:d.id,items,k:KK[j%6]})}});
+ const trip={days:cs.days,start:cs.start,ints,plan,at:Date.now()};cs.last=trip;cs.must='';track('itinerary',`${cs.days}d ${ordered.map(d=>d.id).join(',')}`.slice(0,120));
+ bot(`¡Listo! Aquí está tu viaje de <b>${cs.days} ${cs.days>1?'días':'día'}</b>${cs.start?` saliendo de ${esc(cs.start)}`:''} 🎒`);
+ bot(itinHtml(trip,true),[{t:'💾 Guardar mi viaje',fn:()=>ACT.save()},{t:'📲 Compartir por WhatsApp',fn:()=>ACT.share()},{t:'🔁 Armar otro',fn:()=>startItin()},{t:'🏨 Ver aliados',fn:()=>{closeAll();location.hash='turismo';setTimeout(()=>$('ops').scrollIntoView({behavior:'smooth'}),400)}}],true);
+ bot('Consejo: los tiempos de viaje entre lugares dependen de la ruta y el transporte; confírmalos con un operador local antes de salir. 🚌')}
+function itinHtml(t,acts){return `<div class="itin"><h3>Mi viaje secreto</h3><span class="note">${t.ints.map(k=>TN[k]).join(' · ')}</span>${t.plan.map(p=>`<div class="day" data-n="${p.day}" style="--k:${p.k}"><h4>Día ${p.day} · <a href="#" data-pl="${esc(p.id)}">${esc(p.place)}</a></h4><ul>${p.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('')}</div>`}
+const tripText=t=>`🦜 Mi viaje secreto por Honduras (${t.days} ${t.days>1?'días':'día'})\n\n`+t.plan.map(p=>`Día ${p.day} · ${p.place}\n`+p.items.map(i=>'  - '+i.replace(/<[^>]+>/g,'')).join('\n')).join('\n\n')+'\n\nArmado con Colmillín en https://hondurassecreta.online';
+const ACT={save:()=>{if(!cs.last)return;ls.set('trip',cs.last);track('itinerary_save');toast('¡Viaje guardado! Lo encuentras aquí en el chat');play('coin')},
+ share:()=>{const t=cs.last||ls.get('trip',null);if(!t)return;track('itinerary_share');const txt=tripText(t);if(navigator.share)navigator.share({title:'Mi viaje secreto',text:txt}).catch(()=>{});else open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener')}};
+function showSaved(){const t=ls.get('trip',null);if(!t)return;cs.last=t;bot('Este es tu viaje guardado 📌');bot(itinHtml(t),[{t:'📲 Compartir',fn:()=>ACT.share()},{t:'🔁 Armar otro',fn:()=>startItin()},...MAIN().slice(1,3)],true)}
+drawDests();loadPlaces();
+setTimeout(()=>{if(!ls.get('chat_hint',0)){ls.set('chat_hint',1)}else $('fab').querySelector('.bub').classList.add('off')},100);
 
 /* ---------- episodios ---------- */
 let sSel='Todas';
@@ -776,7 +1053,7 @@ $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><
 
 /* ---------- hojas ---------- */
 function openS(id){closeAll(true);$(id).classList.add('on');document.body.classList.add('lock');play('whoosh')}
-function closeAll(q){if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
+function closeAll(q){if($('sScan').classList.contains('on'))stopScan();if($('sVid').classList.contains('on'))stopVideo();document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));document.body.classList.remove('lock')}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();location.hash=b.dataset.go});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
@@ -799,7 +1076,8 @@ function route(){const v=views.includes(location.hash.slice(1))?location.hash.sl
  if(!first){play('whoosh');track('tab',v)}first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
 function drawAll(){drawOps();drawReel();drawPts();$('dot').style.display=st.notif?'none':''}
-drawUser();drawAll();route();track('visit',location.hash||'#turismo');
+drawUser();drawAll();route();
+setTimeout(()=>{const ps=ls.get('pending_stamp','');if(ps&&!user){toast('¡Encontraste un sello! Crea tu cuenta para guardarlo');setTimeout(openAcc,1200)}},4500);track('visit',location.hash||'#turismo');
 
 /* ---------- intro cinematográfica ---------- */
 const intro=$('intro'),vid=$('ivid');
