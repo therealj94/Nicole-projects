@@ -135,6 +135,7 @@ dialog::backdrop{background:#0b1230aa;backdrop-filter:blur(4px)}
    <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
    <button role="tab" data-t="lug" aria-selected="false">Lugares y empresas</button>
    <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
+   <button role="tab" data-t="shp" aria-selected="false">Tienda y novedades</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
@@ -193,6 +194,22 @@ dialog::backdrop{background:#0b1230aa;backdrop-filter:blur(4px)}
    </div>
   </section>
 
+  <section class="view" id="v-shp">
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Novedades (campanita de la app)</h2><button class="btn pri" id="addNw">+ Publicar novedad</button></div>
+     <div class="tw"><table id="tNews"></table></div>
+     <p class="note">Cada novedad aparece en la campanita con un punto rojo. Si la persona activó los avisos y abre la app, también le sale una notificación en el teléfono.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Productos de la tienda</h2><button class="btn pri" id="addPr">+ Agregar producto</button></div>
+     <div class="tw"><table id="tProd"></table></div>
+     <p class="note">"En venta" muestra el precio y el botón "Lo quiero", que abre un pedido por WhatsApp con el cupón elegido. "Próximamente" muestra "Avísame".</p></div>
+    <div class="card wide"><h2>Datos de contacto</h2><form id="fSet" class="dgrid" style="margin-top:0">
+     <label>WhatsApp para pedidos<input name="whatsapp" inputmode="tel" placeholder="504 9999-9999"></label>
+     <label>Instagram (usuario)<input name="instagram"></label><label>TikTok (usuario)<input name="tiktok"></label>
+     <label>Facebook (enlace)<input name="facebook"></label><label>YouTube (enlace)<input name="youtube"></label><label>Correo<input name="email" type="email"></label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Guardar datos</button><span class="note" id="setMsg" role="status"></span></div></form></div>
+   </div>
+  </section>
+
   <section class="view" id="v-vid">
    <div class="kpis" id="vk"></div>
    <div class="grid">
@@ -244,7 +261,7 @@ const fmt=n=>Number(n||0).toLocaleString('es-HN');
 const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
 const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
 const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
-const ACT={visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
+const ACT={product_order:'Pedido por WhatsApp',product_view:'Vio un producto',news_open:'Abrió una novedad',visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
 const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
 const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
 let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
@@ -265,7 +282,7 @@ async function loadAll(){$('refresh').disabled=true;
  const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
  $('refresh').disabled=false;
  if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
- S=s.data;U=u.data||[];C=c.data||[];await loadLug();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
+ S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadShp();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
 async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
  $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
 setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
@@ -372,6 +389,33 @@ function showQR(o){const url=`https://hondurassecreta.online/?sello=${o.stamp_co
  const g=x.createLinearGradient(0,0,W,0);['#41924a','#2a9fd8','#1e589d','#8a3fa8','#cb194e','#ec7a0e','#f4b10e'].forEach((h,i)=>g.addColorStop(i/6,h));x.fillStyle=g;x.fillRect(0,H-14,W,14);
  const logo=new Image();logo.onload=()=>{const lw=W*.26,lh=logo.height*lw/logo.width;x.fillStyle='#fff';x.fillRect(W/2-lw/2-10,pad+n*cell/2-lh/2-8,lw+20,lh+16);x.drawImage(logo,W/2-lw/2,pad+n*cell/2-lh/2,lw,lh)};logo.src='img/logo.png';
  $('qrBox').innerHTML='';$('qrBox').appendChild(c);$('qrDl').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`QR-sello-${o.name.replace(/[^\w]+/g,'-')}.png`;a.click()};$('qrDlg').showModal()}
+
+/* ---------- tienda, novedades y ajustes ---------- */
+let PRD=[],NWS=[];const PST={venta:'En venta',pronto:'Próximamente',agotado:'Agotado'},NKD={video:'Episodio nuevo',aliado:'Nuevo aliado',producto:'Tienda',aviso:'Aviso'};
+async function loadShp(){const [a,b,c]=await Promise.all([SB.rpc('admin_products'),SB.rpc('admin_news'),SB.from('settings').select('key,value')]);PRD=a.data||[];NWS=b.data||[];
+ (c.data||[]).forEach(x=>{const i=$('fSet').elements[x.key];if(i)i.value=x.value||''});drawShp()}
+function drawShp(){
+ $('tNews').innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Texto</th><th>Abre</th><th>Visible</th><th></th></tr></thead><tbody>`+(NWS.map(n=>`<tr><td>${dt(n.created_at)}</td><td>${NKD[n.kind]}</td><td><b>${esc(n.title)}</b></td><td>${esc(n.body||'')}</td><td>${esc(n.url||'—')}</td><td>${n.active?'Sí':'<span class="pill r">Oculta</span>'}</td><td><button class="btn" data-en="${n.id}">Editar</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Aún no hay novedades.</td></tr>')+'</tbody>';
+ $('tProd').innerHTML=`<thead><tr><th></th><th>Producto</th><th class="n">Precio</th><th>Estado</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+(PRD.map(p=>`<tr><td><img class="thumb" src="${esc(imgUrl(p.img))}" alt=""></td><td><b>${esc(p.name)}</b></td><td class="n">${p.price!=null?'L. '+fmt(p.price):'—'}</td><td>${PST[p.status]}</td><td class="n">${p.sort}</td><td>${p.active?'Sí':'<span class="pill r">Oculto</span>'}</td><td><button class="btn" data-pr="${p.id}">Editar</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Aún no hay productos.</td></tr>')+'</tbody>'}
+const delBtn=(id,t)=>id?`<label class="chk"><button type="button" class="btn" id="delX" style="color:var(--critical)">Eliminar ${t}</button></label>`:'';
+function bindDel(kind,id,name){const b=$('delX');if(b)b.onclick=async()=>{if(!confirm(`¿Eliminar "${name}"?`))return;const {error}=await SB.rpc('admin_delete2',{kind,key:id});if(error)return alert(error.message);$('dlg').close();loadShp()}}
+function editPr(p){p=p||{status:'venta',sort:PRD.length+1,active:true};
+ form(p.id?'Editar producto':'Nuevo producto',inp('name','Nombre',p.name,'required maxlength=80 full')+`<label class="full">Descripción<textarea name="descr" maxlength="300">${esc(p.descr||'')}</textarea></label>`+
+  inp('price','Precio en lempiras',p.price,'type=number min=0 step=0.01')+`<label>Estado<select name="status">${Object.keys(PST).map(k=>`<option value="${k}" ${k===p.status?'selected':''}>${PST[k]}</option>`).join('')}</select></label>`+
+  inp('sort','Orden',p.sort,'type=number')+imgF(p.img)+`<label class="chk"><input type="checkbox" name="active" ${p.active?'checked':''}> Visible en la app</label>`+delBtn(p.id,'producto'),
+  async fd=>{const {error}=await SB.rpc('admin_save_product',{p:{...fd,id:p.id||null}});if(error)throw error;await loadShp()});bindDel('product',p.id,p.name)}
+function editNw(n){n=n||{kind:'video',active:true,url:'#episodios'};
+ form(n.id?'Editar novedad':'Nueva novedad',`<label>Tipo<select name="kind">${Object.keys(NKD).map(k=>`<option value="${k}" ${k===n.kind?'selected':''}>${NKD[k]}</option>`).join('')}</select></label>`+
+  `<label>Al tocarla abre<select name="url">${[['#episodios','Episodios'],['#turismo','Turismo'],['#tienda','Tienda'],['#puntos','Puntos'],['','Nada']].map(([v,t])=>`<option value="${v}" ${v===(n.url||'')?'selected':''}>${t}</option>`).join('')}${n.url&&!/^#/.test(n.url)?`<option value="${esc(n.url)}" selected>${esc(n.url)}</option>`:''}</select></label>`+
+  inp('title','Título',n.title,'required maxlength=90 full')+`<label class="full">Texto corto<textarea name="body" maxlength="300">${esc(n.body||'')}</textarea></label>`+imgF(n.img)+
+  `<label class="chk"><input type="checkbox" name="active" ${n.active?'checked':''}> Visible en la app</label>`+delBtn(n.id,'novedad'),
+  async fd=>{const {error}=await SB.rpc('admin_save_news',{p:{...fd,id:n.id||null}});if(error)throw error;await loadShp()});bindDel('news',n.id,n.title)}
+$('addPr').onclick=()=>editPr();$('addNw').onclick=()=>editNw();
+$('tProd').onclick=e=>{const b=e.target.closest('[data-pr]');if(b)editPr(PRD.find(x=>x.id==b.dataset.pr))};
+$('tNews').onclick=e=>{const b=e.target.closest('[data-en]');if(b)editNw(NWS.find(x=>x.id==b.dataset.en))};
+$('fSet').onsubmit=async e=>{e.preventDefault();$('setMsg').textContent='Guardando…';const f=$('fSet').elements;
+ const wa=f.whatsapp.value.replace(/\D/g,'').replace(/^(\d{8})$/,'504$1');f.whatsapp.value=wa;
+ try{for(const k of ['whatsapp','instagram','tiktok','facebook','youtube','email']){const {error}=await SB.rpc('admin_set_setting',{k,v:f[k].value});if(error)throw error}$('setMsg').textContent='✓ Guardado. La app ya lo usa.'}catch(x){$('setMsg').textContent='No se pudo guardar: '+x.message}};
 
 /* ---------- videos y minutos ---------- */
 const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';

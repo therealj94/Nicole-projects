@@ -268,6 +268,12 @@ body.lock .fab{display:none}
 .scan video{width:100%;height:100%;object-fit:cover}
 .scan i{position:absolute;inset:18%;border:4px solid #fff;border-radius:22px;box-shadow:0 0 0 999px #0007}
 .scan.off{display:none}
+.news{display:grid;gap:10px;margin-top:8px}
+.nw{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:18px;padding:10px;border:0;text-align:left;width:100%;cursor:pointer;color:var(--ink);font:inherit}
+.nw img{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none}
+.nw b{display:block;line-height:1.2}.nw span{font-size:14px;color:var(--soft);display:block}.nw small{font-size:12px;font-weight:800;color:var(--b)}
+.nw.new{box-shadow:inset 0 0 0 2px var(--m);background:#fff}
+.price{font:800 26px/1 "Baloo 2";color:var(--ink);margin:4px 0 6px}
 .empty{padding:30px;text-align:center;color:var(--soft);background:var(--tint);border-radius:20px;grid-column:1/-1}
 
 /* episodios */
@@ -528,7 +534,7 @@ body.lock .fab{display:none}
  <section data-v="tienda">
   <div class="banner"><img src="img/ic_tienda.png" alt=""><div><h3>Tienda Honduras Secreta</h3>Usa tus cupones de puntos y llévate a los personajes a casa.</div></div>
   <div class="shop rise" id="shop"></div>
-  <p class="note" style="margin-top:12px">Productos propuestos; precios y existencias por definir.</p>
+  <p class="note" style="margin-top:12px">Los pedidos se hacen por WhatsApp con el equipo de Honduras Secreta. Si tienes un cupón de puntos, elígelo al pedir.</p>
  </section>
 
  <section data-v="mas">
@@ -582,8 +588,10 @@ body.lock .fab{display:none}
 
 <div class="sheet" id="sNotif" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="box">
  <button class="close" data-close aria-label="Cerrar">×</button>
- <h2 id="nT">Notificaciones</h2>
- <p>Elige de qué quieres enterarte.</p>
+ <h2 id="nT">Novedades</h2>
+ <div class="news" id="news"></div>
+ <h3 style="margin:18px 0 4px">Avisos</h3>
+ <p class="note">Elige de qué quieres enterarte.</p>
  <label class="tg"><div><b>Episodios nuevos</b><small>Cuando sale una nueva aventura</small></div><input class="sw" type="checkbox" id="nVid" checked></label>
  <label class="tg"><div><b>Operadores turísticos</b><small>Nuevos hoteles, tours y promociones</small></div><input class="sw" type="checkbox" id="nOps" checked></label>
  <label class="tg"><div><b>Productos</b><small>Nuevos productos y descuentos de la tienda</small></div><input class="sw" type="checkbox" id="nPro" checked></label>
@@ -625,6 +633,17 @@ body.lock .fab{display:none}
  <ul class="hl" id="plHl"></ul>
  <div class="row2" style="margin:12px 0 18px"><button class="btn red" id="plAsk" type="button">🗺️ Planear viaje</button><button class="btn ghost" id="plEp" type="button">▶ Ver episodio</button></div>
  <h3 style="margin-bottom:10px">Aliados en este lugar</h3><div class="ops" id="plOps"></div>
+</div></div>
+
+<div class="sheet" id="sBuy" role="dialog" aria-modal="true" aria-labelledby="bT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <div class="plimg"><img id="bImg" alt=""></div>
+ <h2 id="bT"></h2><p class="note" id="bD"></p><p class="price" id="bP"></p>
+ <form id="fBuy" class="field">
+  <label>Cantidad<select id="bQ"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Cupón de puntos<select id="bC"></select></label>
+  <button class="btn red" style="width:100%;margin-top:14px">Pedir por WhatsApp</button>
+ </form>
 </div></div>
 
 <div class="sheet" id="sLead" role="dialog" aria-modal="true" aria-labelledby="lT"><div class="box">
@@ -768,9 +787,9 @@ loadGuest();
 const bal=()=>user?srvPts:guestPts()-st.spent;
 async function pull(){if(!user)return;
  const [p,v,c,pt]=await Promise.all([SB.from('profiles').select('name,avatar,notif,is_admin').eq('id',user.id).maybeSingle(),
-  SB.from('watch').select('episode_id,watched_s,credited_min,completed_at').eq('user_id',user.id),SB.from('coupons').select('reward_id,code').eq('user_id',user.id).order('created_at'),SB.rpc('my_points')]);
+  SB.from('watch').select('episode_id,watched_s,credited_min,completed_at').eq('user_id',user.id),SB.from('coupons').select('reward_id,code,used_at').eq('user_id',user.id).order('created_at'),SB.rpc('my_points')]);
  prof=p.data||{name:'',avatar:'hero'};const W={};(v.data||[]).forEach(x=>W[x.episode_id]={w:x.watched_s,c:x.credited_min,b:!!x.completed_at});
- st={seen:(v.data||[]).filter(x=>x.completed_at).map(x=>x.episode_id),watch:W,spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code})),notif:prof.notif||null};srvPts=pt.data||0}
+ st={seen:(v.data||[]).filter(x=>x.completed_at).map(x=>x.episode_id),watch:W,spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code,used:!!x.used_at})),notif:prof.notif||null};srvPts=pt.data||0}
 function drawUser(){const n=prof&&prof.name;
  $('accBtn').innerHTML=user?`<img src="img/${esc(prof&&prof.avatar||'hero')}.jpg" alt="">`:'<span>👤</span>';
  $('wName').textContent=user&&n?`Puntos de ${n}`:'Mis puntos';}
@@ -1047,8 +1066,35 @@ addEventListener('pagehide',()=>{if(cur&&sess>0)track('watch_stop',`${cur.id}|${
 loadEpisodes();
 
 /* ---------- tienda y más ---------- */
-$('shop').innerHTML=P.map(p=>`<div class="pr" style="--k:${p.k}"><img src="img/${p.i}.jpg" alt="" loading="lazy"><div class="b"><h3>${esc(p.n)}</h3><span class="p">Próximamente</span><button class="btn ghost" data-p>🔔 Avísame</button></div></div>`).join('');
-$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){track('product_notify',b.closest('.pr').querySelector('h3').textContent);toast('Te avisaremos cuando esté disponible')}});
+/* tienda: productos desde el panel, pedido por WhatsApp con cupón */
+let PROD=P.map((p,j)=>({id:-j-1,name:p.n,descr:'',price:null,img:p.i,status:'pronto',k:p.k})),SET={};
+const money=n=>n==null?'':'L. '+Number(n).toLocaleString('es-HN',{minimumFractionDigits:Number(n)%1?2:0});
+const RS={venta:'',pronto:'Próximamente',agotado:'Agotado'};
+function drawShop(){$('shop').innerHTML=PROD.map((p,j)=>`<div class="pr" style="--k:${p.k||KK[j%6]}"><img src="${pImg(p.img)}" alt="" loading="lazy"><div class="b"><h3>${esc(p.name)}</h3>${p.descr?`<span class="note">${esc(p.descr)}</span>`:''}<span class="p">${p.status==='venta'&&p.price!=null?money(p.price):RS[p.status]||'Próximamente'}</span>
+ ${p.status==='venta'?`<button class="btn red" data-buy="${p.id}">Lo quiero</button>`:`<button class="btn ghost" data-p="${p.id}">🔔 Avísame</button>`}</div></div>`).join('')}
+let curP=null;
+$('shop').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){const p=PROD.find(x=>String(x.id)===b.dataset.p);track('product_notify',p.name);toast('Te avisaremos en Novedades cuando esté disponible')}
+ const c=e.target.closest('[data-buy]');if(c){curP=PROD.find(x=>String(x.id)===c.dataset.buy);track('product_view',curP.name);$('bImg').src=pImg(curP.img);$('bT').textContent=curP.name;$('bD').textContent=curP.descr||'';$('bP').textContent=money(curP.price);
+  const free=st.coupons.filter(x=>!x.used);$('bC').innerHTML='<option value="">Sin cupón</option>'+free.map(x=>`<option value="${esc(x.code)}">${esc(x.code)} · ${esc((R[x.r]||{}).t||'')}</option>`).join('');openS('sBuy')}});
+$('fBuy').onsubmit=e=>{e.preventDefault();const wa=(SET.whatsapp||'').replace(/\D/g,'');if(!wa){toast('Muy pronto podrás pedir desde aquí');return}
+ const q=+$('bQ').value,c=$('bC').value;track('product_order',curP.name);
+ const msg=`¡Hola Honduras Secreta! 🦜 Quiero pedir:\n• ${q} × ${curP.name} (${money(curP.price)})`+(c?`\nTengo el cupón ${c}`:'')+(user&&prof&&prof.name?`\nA nombre de: ${prof.name}`:'');
+ open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,'_blank','noopener')};
+/* novedades (campanita) */
+let NEWS=[];const NK={video:'Episodio nuevo',aliado:'Nuevo aliado',producto:'Tienda',aviso:'Aviso'};
+const lastSeen=()=>ls.get('news_seen',0);
+function drawNews(){const ls0=lastSeen();$('news').innerHTML=NEWS.length?NEWS.map(n=>`<button class="nw ${n.id>ls0?'new':''}" type="button" data-n="${n.id}"><img src="${pImg(n.img||(n.kind==='video'?'m_navidad':n.kind==='producto'?'hero':'banner_turismo'))}" alt=""><div><small>${NK[n.kind]||'Aviso'} · ${new Date(n.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</small><b>${esc(n.title)}</b>${n.body?`<span>${esc(n.body)}</span>`:''}</div></button>`).join(''):'<div class="empty">Aquí verás los episodios nuevos, aliados y productos.</div>';
+ const unread=NEWS.some(n=>n.id>ls0);$('dot').style.display=unread||!st.notif?'':'none'}
+$('news').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=NEWS.find(x=>String(x.id)===b.dataset.n);track('news_open',n.title);if(!n.url)return;closeAll();
+ if(/^#/.test(n.url))location.hash=n.url.slice(1);else open(n.url,'_blank','noopener')});
+async function loadShop(){if(!SB)return;try{const [a,b,c]=await Promise.all([SB.from('products').select('id,name,descr,price,img,status,sort').eq('active',true).order('sort'),
+  SB.from('news').select('id,kind,title,body,url,img,created_at').eq('active',true).order('created_at',{ascending:false}).limit(20),SB.from('settings').select('key,value')]);
+ if(!a.error&&a.data)PROD=a.data;if(!b.error&&b.data)NEWS=b.data;if(!c.error&&c.data)c.data.forEach(x=>SET[x.key]=x.value);drawShop();drawNews();
+ const ls0=lastSeen(),fresh=NEWS.filter(n=>n.id>ls0);
+ if(fresh.length&&ls0&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker&&navigator.serviceWorker.controller){const n=fresh[0];
+  navigator.serviceWorker.ready.then(r=>r.showNotification(n.title,{body:n.body||NK[n.kind],icon:'img/icon-192.png',badge:'img/badge-96.png',tag:'hs-news-'+n.id,data:{url:n.url||'./'}})).catch(()=>{})}
+ if(!ls0&&NEWS.length)ls.set('news_seen',NEWS[NEWS.length-1].id-1)}catch(e){}}
+drawShop();loadShop();
 $('chars').innerHTML=C.map((c,j)=>`<div class="chr" style="--k:${KK[(j+2)%6]}"><img src="img/${c.i}.jpg" alt="${esc(c.n)}" loading="lazy"><div><h3>${esc(c.n)}</h3>${esc(c.d)}</div></div>`).join('');
 
 /* ---------- hojas ---------- */
@@ -1057,7 +1103,7 @@ function closeAll(q){if($('sScan').classList.contains('on'))stopScan();if($('sVi
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeAll()}));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();location.hash=b.dataset.go});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('bellBtn').onclick=()=>{const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
+$('bellBtn').onclick=()=>{drawNews();setTimeout(()=>{if(NEWS.length)ls.set('news_seen',Math.max(...NEWS.map(n=>n.id)));$('dot').style.display=st.notif?'none':''},1200);const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
 $('nOn').onclick=async()=>{st.notif={vid:$('nVid').checked,ops:$('nOps').checked,pro:$('nPro').checked};save();$('dot').style.display='none';
  track('notif_optin',Object.keys(st.notif).filter(k=>st.notif[k]).join(','));if(user)SB.from('profiles').update({notif:st.notif}).eq('id',user.id).then(()=>{});
  try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
@@ -1075,7 +1121,7 @@ function route(){const v=views.includes(location.hash.slice(1))?location.hash.sl
  const i=views.indexOf(v);$('pill').style.transform=`translateX(${i*100}%)`;$('pill').style.setProperty('--k',tabs[i].style.getPropertyValue('--k'));
  if(!first){play('whoosh');track('tab',v)}first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
-function drawAll(){drawOps();drawReel();drawPts();$('dot').style.display=st.notif?'none':''}
+function drawAll(){drawOps();drawReel();drawPts();if(typeof drawNews==='function'&&NEWS)drawNews();else $('dot').style.display=st.notif?'none':''}
 drawUser();drawAll();route();
 setTimeout(()=>{const ps=ls.get('pending_stamp','');if(ps&&!user){toast('¡Encontraste un sello! Crea tu cuenta para guardarlo');setTimeout(openAcc,1200)}},4500);track('visit',location.hash||'#turismo');
 

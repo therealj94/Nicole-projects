@@ -286,7 +286,7 @@ begin
         from public.episodes e) x),
     'actions', (select coalesce(jsonb_agg(x order by x.n desc), '[]') from (select type as k, count(*) as n from ev group by 1) x),
     'targets', (select coalesce(jsonb_agg(x order by x.n desc), '[]') from (
-        select type, target, count(*) as n from ev where type in ('operator_contact','operator_save','dest_select','product_notify','tab','search','chat_msg','itinerary') and coalesce(target,'') <> ''
+        select type, target, count(*) as n from ev where type in ('operator_contact','operator_save','dest_select','product_notify','tab','search','chat_msg','itinerary','product_order','news_open') and coalesce(target,'') <> ''
         group by 1,2 order by 3 desc limit 150) x),
     'rewards', (select coalesce(jsonb_agg(x order by x.n desc), '[]') from (
         select r.title, count(c.id) as n from public.rewards r left join public.coupons c on c.reward_id = r.id and c.created_at >= since group by r.title) x),
