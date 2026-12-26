@@ -562,7 +562,7 @@ const C=[
 const AV=['hero','p_kevin','p_camila','p_lucia','p_dulce','p_apawsa'];
 
 /* ---------- servidor (Supabase) y estadísticas ---------- */
-const SB=window.supabase?supabase.createClient('https://phfttmezhkoevovgtmnz.supabase.co','sb_publishable_byrCL-xh7mXgMDk2xGBmaA_a55C8e_R'):null;
+const SB=window.supabase?supabase.createClient('https://aicwdhnqlcopllqkcmzk.supabase.co','sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'):null;
 let user=null,prof=null,justIn=null;
 const sid=(()=>{try{let s=sessionStorage.getItem('hs_sid');if(!s){s=(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36));sessionStorage.setItem('hs_sid',s)}return s}catch(e){return 'x'+Date.now()}})();
 const UA=navigator.userAgent,iPadOS=/Macintosh/.test(UA)&&navigator.maxTouchPoints>1;
