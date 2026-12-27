@@ -2,6 +2,8 @@
 #pet{position:fixed;inset:0;z-index:50;height:100vh;height:100dvh;overflow:hidden;overflow:clip;background:#2b1a10;color:#fff;font-family:Nunito,system-ui,sans-serif;
  opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .45s,transform .6s var(--ease);touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #pet.on{opacity:1;pointer-events:auto;transform:none}
+/* cerrado: no se pinta ni anima nada del cuarto (espera a que termine el fundido) */
+#pet:not(.on){visibility:hidden;transition:opacity .45s,transform .6s var(--ease),visibility 0s .6s}
 body.petOn{overflow:hidden}body.petOn .fab,body.petOn .pfab{display:none!important}
 body.petOn .sheet{z-index:56}body.petOn .toast{z-index:70;bottom:calc(150px + var(--bot))}
 #pet img{-webkit-user-drag:none;user-select:none}
@@ -164,7 +166,7 @@ body.petOn .sheet{z-index:56}body.petOn .toast{z-index:70;bottom:calc(150px + va
 
 /* modo baño */
 #pet.bathing .pw-pet{cursor:none}
-.pw-sponge{position:fixed;z-index:80;font-size:46px;pointer-events:none;margin:-28px 0 0 -24px;filter:drop-shadow(0 6px 6px #0005);display:none}
+.pw-sponge{position:fixed;left:0;top:0;transform:translate3d(-120px,-120px,0);will-change:transform;z-index:80;font-size:46px;pointer-events:none;margin:-28px 0 0 -24px;filter:drop-shadow(0 6px 6px #0005);display:none}
 #pet.bathing .pw-sponge{display:block}
 .pw-shower{position:absolute;left:50%;top:0;width:min(70vw,340px);height:100%;transform:translateX(-50%);pointer-events:none;z-index:4;opacity:0;
  background:repeating-linear-gradient(100deg,#bfe9ff00 0 14px,#bfe9ffaa 15px 17px,#bfe9ff00 18px 30px);background-size:200% 200%;animation:pwRain .35s linear infinite;mask:linear-gradient(#0000,#000 20%,#000 80%,#0000)}
@@ -361,3 +363,22 @@ body.petOn .confetti{z-index:85}
 .pw-ref .pw-bbtn{justify-content:center;margin:6px 0 10px}
 .pw-refin{display:flex;gap:8px;margin:0 0 14px}
 .pw-refin input{flex:1;min-width:0;border:2px solid #dfe5f2;border-radius:14px;padding:10px 12px;font:900 16px Nunito,sans-serif;text-transform:uppercase;letter-spacing:3px}
+
+/* ---------- fluidez (sobre todo iPhone) ---------- */
+#pet input,#pet textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#pet button,#pet .pw-pet{touch-action:manipulation}#pet .pw-pet,#pet .pw-food{touch-action:none}
+/* nada se anima por detrás cuando el cuarto está cerrado, de noche apagada o mientras se juega en la sala de juegos */
+#pet:not(.on) *,#pet:not(.on) *::before,#pet:not(.on) *::after,body.gmOn #pet *,#pet:not(.dark) .pw-stars i{animation-play-state:paused!important}
+#pet .pw-panel:not(.on) *{animation-play-state:paused}
+#pet.dark .pw-dust{display:none}
+/* la barra baja parpadea con opacidad (compositor), no repintando la sombra en cada cuadro */
+.pw-bar.low{animation:none}
+.pw-bar.low::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px #ff5470cc,0 0 16px #ff547088;opacity:0;animation:pwLowO 1.1s ease-in-out infinite}
+@keyframes pwLowO{50%{opacity:1}}
+/* teléfonos: sin desenfoque de fondo, sin sombra filtrada sobre la animación (se recalculaba 12 veces por segundo) ni mezcla de luz animada */
+.pwLite .pw-bar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#00000080}
+.pwLite .pw-pet .pw-cv{filter:none}
+.pwLite .pw-floor{background:radial-gradient(#000b,#0000 70%)}
+.pwLite .pw-glow{mix-blend-mode:normal;animation:none;opacity:.75}
+.pwLite .pw-ride{animation:none}
+.pwLite .pw-pet.drag-over{filter:brightness(1.08)}
