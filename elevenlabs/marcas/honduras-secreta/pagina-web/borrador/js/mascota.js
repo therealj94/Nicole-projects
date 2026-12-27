@@ -69,8 +69,8 @@ const PH={
  parrot:['¡Habla y yo te repito!']
 };
 const lastPh={};
-const PHX={};
-function pick(k){pkK=k;pkT=now();const a=EN()?(PH[k]||[k]):(PH[k]||[]).concat(PHX[k]||[]);if(!a.length)a.push(k);if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
+const PHX={},PHXE={};
+function pick(k){pkK=k;pkT=now();const a=EN()?(PH[k]||[]).concat(PHXE[k]||[]):(PH[k]||[]).concat(PHX[k]||[]);if(!a.length)a.push(k);if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
 
 /* ---------- sonidos ---------- */
 const SND={};['s_giggle','s_squawk','s_grumpy','s_munch','s_bubbles','s_chest','s_yawn','s_sparkle'].forEach(n=>SND[n]=null);
@@ -80,7 +80,7 @@ fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)re
  const add=(k,x,lg)=>{if(!x)return;if(typeof x==='string')x={file:x};const f=x.file||x.src||x.path||x.f;if(!f)return;const en=lg?lg==='en':/_en\.(mp3|ogg|m4a|wav)$/i.test(f)||x.lang==='en';
   const K=String(k).toLowerCase();(o[K]=o[K]||{es:[],en:[]})[en?'en':'es'].push({f:/^(https?:|\/|snd\/)/.test(f)?f:'snd/pet/voz/'+f,t:x.text||x.t||x.texto||'',v:x.vol||x.volume||1})};
  for(const k in root){if(k[0]==='_')continue;const e=root[k];if(Array.isArray(e))e.forEach(x=>{if(x&&typeof x==='object'&&(x.es||x.en)&&!x.file){if(x.es)add(k,{file:x.es,text:x.es_txt||''},'es');if(x.en)add(k,{file:x.en,text:x.en_txt||''},'en')}else add(k,x)});else if(e&&typeof e==='object'){if(e.es||e.en){(e.es||[]).forEach(x=>add(k,x,'es'));(e.en||[]).forEach(x=>add(k,x,'en'))}else if(e.files)(e.files||[]).forEach((x,i)=>add(k,typeof x==='string'?{file:x,text:(e.texts||[])[i]}:x));else add(k,e)}}
- VZ=o;/* las frases grabadas nuevas también salen en texto (sin sonido) */for(const k in root){if(k[0]==='_'||!Array.isArray(root[k]))continue;const have=new Set(PH[k]||[]);root[k].forEach(x=>{const t=x&&x.es_txt;if(t&&!have.has(t)){have.add(t);(PHX[k]=PHX[k]||[]).push(t)}})}}).catch(()=>{});
+ VZ=o;/* las frases grabadas nuevas también salen en texto (sin sonido) */for(const k in root){if(k[0]==='_'||!Array.isArray(root[k]))continue;const have=new Set(PH[k]||[]);root[k].forEach(x=>{const t=x&&x.es_txt,te=x&&x.en_txt;if(t&&!have.has(t)){have.add(t);(PHX[k]=PHX[k]||[]).push(t);if(te)(PHXE[k]=PHXE[k]||[]).push(te)}})}}).catch(()=>{});
 function vzBusy(){return !!(vzA&&!vzA.paused&&!vzA.ended)}
 function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
 /* devuelve el texto que se va a decir (o null si no hay voz para ese evento) */
@@ -637,7 +637,7 @@ async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(E
  rv.innerHTML=card(q.answered?q:null);rv.classList.add('on');$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
  rv.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{rv.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);const ch=+b.dataset.k;
   try{const d=await rpc('trivia_answer',{choice:ch});rv.innerHTML=card(Object.assign({pick:ch},d));$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
-   if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick(EN()?'hug':'tvOk'),2800)}else{snd('s_grumpy',.4);if(!EN())setTimeout(()=>say(pick('tvNo'),2800),350)}H.track('trivia',d.correct?'ok':'no')}
+   if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick('tvOk'),2800)}else{snd('s_grumpy',.4);setTimeout(()=>say(pick('tvNo'),2800),350)}H.track('trivia',d.correct?'ok':'no')}
   catch(e){H.toast(ERR(e));rv.classList.remove('on')}})}
 /* invitar amigos */
 async function drawRef(){let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;

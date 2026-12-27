@@ -64,14 +64,17 @@ function gsay(k,w){try{if(!GV||!GV[k])return;const wt=jxUntil-performance.now();
  jxUntil=Math.max(jxUntil,performance.now()+BUF[f].duration*1000+200);
  const n=mCur;if(n){mRamp(n,MUSV*.35,.15);setTimeout(()=>{if(mCur===n)mRamp(n,MUSV,.6)},BUF[f].duration*1000+150)}}catch(e){}}
 /* ---------- frases chistosas de Colmillín (snd/juegos/voz/x): al azar sin repetir la anterior, se cargan bajo demanda (solo la próxima de cada tipo),
-   nunca encima de otra voz y con pausa mínima entre frases. En inglés no hay grabación: se omite. ---------- */
+   nunca encima de otra voz y con pausa mínima entre frases. Cada frase trae español (f/t) e inglés (fe/te): suena la del idioma actual;
+   si al cambiar de idioma había una cargada, se elige otra en el idioma nuevo. Si a una frase le faltara el inglés, en inglés no se usa. ---------- */
 let JX=null,jxUntil=0,jxLast=0;const JXN={},JXL={};fetch('snd/juegos/voz/x/manifest.json').then(r=>r.ok?r.json():null).then(m=>{JX=m}).catch(()=>{});
-function jxNext(k){const L=JX&&JX[k];if(!L||!L.length)return null;const c=L.length>1?L.filter(x=>x.f!==JXL[k]):L;const x=c[Math.floor(Math.random()*c.length)];JXN[k]=x;if(sndOk())loadBuf(x.f);return x}
-function jxWarm(ks){if(!JX||EN()||!acx())return;ks.forEach(k=>{if(!JXN[k])jxNext(k)})}
+const LG=()=>EN()?'en':'es';
+function jxNext(k){const en=EN(),L=(JX&&JX[k]||[]).filter(x=>en?x.fe:x.f);if(!L.length){delete JXN[k];return null}const c=L.length>1?L.filter(x=>x.f!==JXL[k]):L;const y=c[Math.floor(Math.random()*c.length)],x={id:y.f,f:en?y.fe:y.f,t:(en?y.te:y.t)||'',lg:LG()};JXN[k]=x;if(sndOk())loadBuf(x.f);return x}
+const jxCur=k=>JXN[k]&&JXN[k].lg===LG()?JXN[k]:null;
+function jxWarm(ks){if(!JX||!acx())return;ks.forEach(k=>{if(!jxCur(k))jxNext(k)})}
 const jxBusy=()=>performance.now()<jxUntil||!!(voice&&!voice.paused&&!voice.ended);
-function jx(k,o){o=o||{};try{if(!JX||!JX[k]||EN())return false;const t=performance.now();if(jxBusy()||t-jxLast<(o.gap==null?2500:o.gap))return false;if(o.p!=null&&Math.random()>o.p)return false;
- const x=JXN[k]||jxNext(k);if(!x)return false;
- const done=()=>{JXL[k]=x.f;jxLast=t;jxNext(k)};
+function jx(k,o){o=o||{};try{if(!JX||!JX[k])return false;const t=performance.now();if(jxBusy()||t-jxLast<(o.gap==null?2500:o.gap))return false;if(o.p!=null&&Math.random()>o.p)return false;
+ const x=jxCur(k)||jxNext(k);if(!x)return false;
+ const done=()=>{JXL[k]=x.id;jxLast=t;jxNext(k)};
  if(!sndOk()){bubble(x.t);done();return true}
  const C=ACX;if(!(C&&C.state==='running'&&BUF[x.f])){loadBuf(x.f);return false}
  const b=BUF[x.f],src=C.createBufferSource(),g=C.createGain();src.buffer=b;g.gain.value=1;src.connect(g);g.connect(C.destination);src.start();
@@ -97,8 +100,8 @@ function pickLevel(p,g,descr,onGo){const max=LVMAX[g],top=Math.min(max,myLvl(g)+
  p.appendChild(w);w.onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.disabled)return;e.stopPropagation();pop();w.classList.add('off');setTimeout(()=>w.remove(),250);onGo(+b.dataset.l)};
  setTimeout(()=>{const b=w.querySelector('.nx');b&&b.focus({preventScroll:true})},60);return w}
 
-let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const l=VZ[k][Math.floor(Math.random()*VZ[k].length)];
- const txt=EN()?l.en_txt:l.es_txt;bubble(txt);if(!sndOk()||jxBusy())return;if(voice)voice.pause();voice=new Audio(EN()&&l.en?l.en:l.es);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
+let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const en=EN(),L=VZ[k].filter(x=>en?x.en_txt:x.es_txt);if(!L.length)return;const l=L[Math.floor(Math.random()*L.length)],f=en?l.en:l.es;
+ bubble(en?l.en_txt:l.es_txt);if(!f||!sndOk()||jxBusy())return;if(voice)voice.pause();voice=new Audio(f);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
 function bubble(txt){const b=root&&root.querySelector('.gm-say');if(!b)return;b.textContent=txt;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),3200)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const pop=()=>sx('ui_pop',.6);
@@ -242,7 +245,7 @@ function result(G,res,again,extra,againTxt){const p=$('gmPlay');let o=p.querySel
  o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelector('[data-rk]').onclick=()=>ranking(G.id,'week');o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
  setTimeout(()=>{const b=o.querySelector('[data-again]');b&&b.focus({preventScroll:true})},60);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
- const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=!EN()&&JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(!EN()&&performance.now()-jxLast<4000))say0(k)};
+ const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(performance.now()-jxLast<4000))say0(k)};
  if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd')}
  if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los premios de verdad! 🎟️')),900)}
 function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();

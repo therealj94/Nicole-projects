@@ -3,340 +3,526 @@
   {
    "f": "snd/juegos/voz/x/tvok_1.mp3",
    "t": "¡Cheque! Esa estaba facilita",
-   "d": 2.01
+   "d": 2.01,
+   "fe": "snd/juegos/voz/x/tvok_1_en.mp3",
+   "te": "Easy peasy! That one was a piece of cake",
+   "de": 2.82
   },
   {
    "f": "snd/juegos/voz/x/tvok_2.mp3",
    "t": "¡Correcto! ¡Eres un cerebrito catracho!",
-   "d": 2.77
+   "d": 2.77,
+   "fe": "snd/juegos/voz/x/tvok_2_en.mp3",
+   "te": "Correct! You're a Honduran brainiac!",
+   "de": 2.22
   },
   {
    "f": "snd/juegos/voz/x/tvok_3.mp3",
    "t": "¡Púchica, qué inteligente!",
-   "d": 1.96
+   "d": 1.96,
+   "fe": "snd/juegos/voz/x/tvok_3_en.mp3",
+   "te": "Wow, you're so smart!",
+   "de": 1.46
   },
   {
    "f": "snd/juegos/voz/x/tvok_4.mp3",
    "t": "¡Bien hecho! Hasta se me pararon las plumas",
-   "d": 2.82
+   "d": 2.82,
+   "fe": "snd/juegos/voz/x/tvok_4_en.mp3",
+   "te": "Well done! My feathers are standing up!",
+   "de": 3.03
   },
   {
    "f": "snd/juegos/voz/x/tvok_5.mp3",
    "t": "¡Eso! ¡Le diste al clavo!",
-   "d": 1.99
+   "d": 1.99,
+   "fe": "snd/juegos/voz/x/tvok_5_en.mp3",
+   "te": "Yes! You nailed it!",
+   "de": 1.59
   },
   {
    "f": "snd/juegos/voz/x/tvok_6.mp3",
    "t": "¡Qué macizo! Sabes un montón",
-   "d": 1.8
+   "d": 1.8,
+   "fe": "snd/juegos/voz/x/tvok_6_en.mp3",
+   "te": "Awesome! You know so much",
+   "de": 1.62
   },
   {
    "f": "snd/juegos/voz/x/tvok_7.mp3",
    "t": "¡Correctísimo! Te aplaudo con las alas",
-   "d": 2.59
+   "d": 2.59,
+   "fe": "snd/juegos/voz/x/tvok_7_en.mp3",
+   "te": "Super correct! I'm clapping with my wings",
+   "de": 2.74
   },
   {
    "f": "snd/juegos/voz/x/tvok_8.mp3",
    "t": "¡Así se hace, campeón!",
-   "d": 1.75
+   "d": 1.75,
+   "fe": "snd/juegos/voz/x/tvok_8_en.mp3",
+   "te": "That's how it's done, champ!",
+   "de": 1.49
   },
   {
    "f": "snd/juegos/voz/x/tvok_9.mp3",
    "t": "¡Bingo! Esa te la sabías",
-   "d": 1.91
+   "d": 1.91,
+   "fe": "snd/juegos/voz/x/tvok_9_en.mp3",
+   "te": "Bingo! You knew that one",
+   "de": 1.78
   }
  ],
  "tvNo": [
   {
    "f": "snd/juegos/voz/x/tvno_1.mp3",
    "t": "¡Uy, casi! Pero ahora ya lo sabes",
-   "d": 2.22
+   "d": 2.22,
+   "fe": "snd/juegos/voz/x/tvno_1_en.mp3",
+   "te": "Ooh, so close! But now you know",
+   "de": 2.51
   },
   {
    "f": "snd/juegos/voz/x/tvno_2.mp3",
    "t": "¡Púchica, esa me la ganó a mí también!",
-   "d": 2.27
+   "d": 2.27,
+   "fe": "snd/juegos/voz/x/tvno_2_en.mp3",
+   "te": "Yikes, that one tricked me too!",
+   "de": 1.93
   },
   {
    "f": "snd/juegos/voz/x/tvno_3.mp3",
    "t": "¡No pasa nada! Yo me equivoco cuando tengo hambre",
-   "d": 2.98
+   "d": 2.98,
+   "fe": "snd/juegos/voz/x/tvno_3_en.mp3",
+   "te": "No worries! I get things wrong when I'm hungry",
+   "de": 2.8
   },
   {
    "f": "snd/juegos/voz/x/tvno_4.mp3",
    "t": "¡Ups! Esa estaba tramposa",
-   "d": 1.62
+   "d": 1.62,
+   "fe": "snd/juegos/voz/x/tvno_4_en.mp3",
+   "te": "Oops! That one was sneaky",
+   "de": 1.78
   },
   {
    "f": "snd/juegos/voz/x/tvno_5.mp3",
    "t": "¡Casi, casi! La próxima es tuya",
-   "d": 2.17
+   "d": 2.17,
+   "fe": "snd/juegos/voz/x/tvno_5_en.mp3",
+   "te": "So close! The next one is yours",
+   "de": 2.43
   },
   {
    "f": "snd/juegos/voz/x/tvno_6.mp3",
    "t": "Tranquilo, de los errores se aprende, dice mi abuela",
-   "d": 2.69
+   "d": 2.69,
+   "fe": "snd/juegos/voz/x/tvno_6_en.mp3",
+   "te": "It's okay, we learn from mistakes, says my grandma",
+   "de": 2.85
   },
   {
    "f": "snd/juegos/voz/x/tvno_7.mp3",
    "t": "¡Ay! Yo también dudé con esa",
-   "d": 1.96
+   "d": 1.96,
+   "fe": "snd/juegos/voz/x/tvno_7_en.mp3",
+   "te": "Oh! I wasn't sure about that one either",
+   "de": 2.87
   },
   {
    "f": "snd/juegos/voz/x/tvno_8.mp3",
    "t": "¡Fallaste, pero aprendiste algo nuevo! Eso vale oro",
-   "d": 3.27
+   "d": 3.27,
+   "fe": "snd/juegos/voz/x/tvno_8_en.mp3",
+   "te": "You missed it, but you learned something new! That's worth gold",
+   "de": 3.24
   }
  ],
  "tvTime": [
   {
    "f": "snd/juegos/voz/x/tvtime_1.mp3",
    "t": "¡Se acabó el tiempo! Yo también me quedé pensando",
-   "d": 3.16
+   "d": 3.16,
+   "fe": "snd/juegos/voz/x/tvtime_1_en.mp3",
+   "te": "Time's up! I was still thinking too",
+   "de": 2.22
   },
   {
    "f": "snd/juegos/voz/x/tvtime_2.mp3",
    "t": "¡Uy, el reloj voló más rápido que una guara!",
-   "d": 2.69
+   "d": 2.69,
+   "fe": "snd/juegos/voz/x/tvtime_2_en.mp3",
+   "te": "Whoa, the clock flew faster than a macaw!",
+   "de": 2.56
   }
  ],
  "tvStreak": [
   {
    "f": "snd/juegos/voz/x/tvstreak_1.mp3",
    "t": "¡Tres seguidas! ¡Estás que ardes!",
-   "d": 2.72
+   "d": 2.72,
+   "fe": "snd/juegos/voz/x/tvstreak_1_en.mp3",
+   "te": "Three in a row! You're on fire!",
+   "de": 2.35
   },
   {
    "f": "snd/juegos/voz/x/tvstreak_2.mp3",
    "t": "¡Racha de campeón! ¡No te para nadie!",
-   "d": 2.85
+   "d": 2.85,
+   "fe": "snd/juegos/voz/x/tvstreak_2_en.mp3",
+   "te": "Champion streak! Nobody can stop you!",
+   "de": 3.34
   },
   {
    "f": "snd/juegos/voz/x/tvstreak_3.mp3",
    "t": "¡Otra más! ¡Eres una enciclopedia con plumas!",
-   "d": 2.87
+   "d": 2.87,
+   "fe": "snd/juegos/voz/x/tvstreak_3_en.mp3",
+   "te": "Another one! You're an encyclopedia with feathers!",
+   "de": 2.95
   },
   {
    "f": "snd/juegos/voz/x/tvstreak_4.mp3",
    "t": "¡Imparable! Ni el viento de La Ceiba te alcanza",
-   "d": 2.98
+   "d": 2.98,
+   "fe": "snd/juegos/voz/x/tvstreak_4_en.mp3",
+   "te": "Unstoppable! Not even the wind in La Ceiba can catch you",
+   "de": 4.02
   }
  ],
  "tvHard": [
   {
    "f": "snd/juegos/voz/x/tvhard_1.mp3",
    "t": "¡Uy, esta está peluda! Piénsala bien",
-   "d": 2.9
+   "d": 2.9,
+   "fe": "snd/juegos/voz/x/tvhard_1_en.mp3",
+   "te": "Ooh, this one's a toughie! Think carefully",
+   "de": 2.77
   },
   {
    "f": "snd/juegos/voz/x/tvhard_2.mp3",
    "t": "Mmm, esta es difícil… ¡tú puedes!",
-   "d": 2.74
+   "d": 2.74,
+   "fe": "snd/juegos/voz/x/tvhard_2_en.mp3",
+   "te": "Hmm, this one is hard… but you can do it!",
+   "de": 2.51
   },
   {
    "f": "snd/juegos/voz/x/tvhard_3.mp3",
    "t": "¡Ojo! Esta pregunta es tramposa",
-   "d": 1.96
+   "d": 1.96,
+   "fe": "snd/juegos/voz/x/tvhard_3_en.mp3",
+   "te": "Watch out! This question is sneaky",
+   "de": 2.35
   }
  ],
  "tvLose": [
   {
    "f": "snd/juegos/voz/x/tvlose_1.mp3",
    "t": "¡Va pues, otra vez! Esta vez lo pasamos",
-   "d": 2.93
+   "d": 2.93,
+   "fe": "snd/juegos/voz/x/tvlose_1_en.mp3",
+   "te": "Okay, let's try again! This time we'll beat it",
+   "de": 3.32
   },
   {
    "f": "snd/juegos/voz/x/tvlose_2.mp3",
    "t": "No se pudo, pero casi. ¡Intentémoslo de nuevo!",
-   "d": 3.21
+   "d": 3.21,
+   "fe": "snd/juegos/voz/x/tvlose_2_en.mp3",
+   "te": "Didn't make it, but so close. Let's try again!",
+   "de": 2.48
   },
   {
    "f": "snd/juegos/voz/x/tvlose_3.mp3",
    "t": "¡Púchica! Ese nivel estaba bravo. ¿Otra?",
-   "d": 2.93
+   "d": 2.93,
+   "fe": "snd/juegos/voz/x/tvlose_3_en.mp3",
+   "te": "Yikes! That level was tough. One more?",
+   "de": 2.61
   }
  ],
  "tvWin": [
   {
    "f": "snd/juegos/voz/x/tvwin_1.mp3",
    "t": "¡Terminaste todos los niveles! ¡Eres un genio catracho!",
-   "d": 3.66
+   "d": 3.66,
+   "fe": "snd/juegos/voz/x/tvwin_1_en.mp3",
+   "te": "You beat every single level! You're a Honduran genius!",
+   "de": 4.02
   },
   {
    "f": "snd/juegos/voz/x/tvwin_2.mp3",
    "t": "¡Lo lograste todo! Me quito el sombrero",
-   "d": 2.27
+   "d": 2.27,
+   "fe": "snd/juegos/voz/x/tvwin_2_en.mp3",
+   "te": "You did it all! I tip my hat to you",
+   "de": 2.25
   }
  ],
  "gStart": [
   {
    "f": "snd/juegos/voz/x/gstart_1.mp3",
    "t": "¡Agárrate las plumas, que nos vamos!",
-   "d": 2.59
+   "d": 2.59,
+   "fe": "snd/juegos/voz/x/gstart_1_en.mp3",
+   "te": "Hold on to your feathers, here we go!",
+   "de": 2.43
   },
   {
    "f": "snd/juegos/voz/x/gstart_2.mp3",
    "t": "¡Va pues, a jugar!",
-   "d": 1.52
+   "d": 1.52,
+   "fe": "snd/juegos/voz/x/gstart_2_en.mp3",
+   "te": "Alright, let's play!",
+   "de": 1.41
   },
   {
    "f": "snd/juegos/voz/x/gstart_3.mp3",
    "t": "¡A darle, que hoy sí rompemos el récord!",
-   "d": 2.35
+   "d": 2.35,
+   "fe": "snd/juegos/voz/x/gstart_3_en.mp3",
+   "te": "Let's go! Today we break the record!",
+   "de": 3.0
   },
   {
    "f": "snd/juegos/voz/x/gstart_4.mp3",
    "t": "¡Concéntrate, que yo te echo porras!",
-   "d": 2.53
+   "d": 2.53,
+   "fe": "snd/juegos/voz/x/gstart_4_en.mp3",
+   "te": "Focus! I'm cheering for you!",
+   "de": 1.88
   },
   {
    "f": "snd/juegos/voz/x/gstart_5.mp3",
    "t": "¡Aquí vamos! ¡Bwak!",
-   "d": 1.62
+   "d": 1.62,
+   "fe": "snd/juegos/voz/x/gstart_5_en.mp3",
+   "te": "Here we go! Wheee!",
+   "de": 2.4
   }
  ],
  "gRec": [
   {
    "f": "snd/juegos/voz/x/grec_1.mp3",
    "t": "¡Récord nuevo! ¡Qué macizo!",
-   "d": 2.38
+   "d": 2.38,
+   "fe": "snd/juegos/voz/x/grec_1_en.mp3",
+   "te": "New record! Awesome!",
+   "de": 1.75
   },
   {
    "f": "snd/juegos/voz/x/grec_2.mp3",
    "t": "¡Púchica! ¡Rompiste tu récord!",
-   "d": 2.01
+   "d": 2.01,
+   "fe": "snd/juegos/voz/x/grec_2_en.mp3",
+   "te": "Wowza! You broke your record!",
+   "de": 2.12
   },
   {
    "f": "snd/juegos/voz/x/grec_3.mp3",
    "t": "¡Eres una leyenda catracha!",
-   "d": 2.19
+   "d": 2.19,
+   "fe": "snd/juegos/voz/x/grec_3_en.mp3",
+   "te": "You're a Honduran legend!",
+   "de": 1.72
   },
   {
    "f": "snd/juegos/voz/x/grec_4.mp3",
    "t": "¡Nuevo récord! Esto hay que contárselo a la abuela",
-   "d": 2.95
+   "d": 2.95,
+   "fe": "snd/juegos/voz/x/grec_4_en.mp3",
+   "te": "New record! We have to tell grandma about this",
+   "de": 2.77
   },
   {
    "f": "snd/juegos/voz/x/grec_5.mp3",
    "t": "¡Wepa! ¡El mejor puntaje de tu vida!",
-   "d": 2.56
+   "d": 2.56,
+   "fe": "snd/juegos/voz/x/grec_5_en.mp3",
+   "te": "Woohoo! The best score of your life!",
+   "de": 3.29
   }
  ],
  "gCrash": [
   {
    "f": "snd/juegos/voz/x/gcrash_1.mp3",
    "t": "¡Púchica, ese tronco salió de la nada!",
-   "d": 2.06
+   "d": 2.06,
+   "fe": "snd/juegos/voz/x/gcrash_1_en.mp3",
+   "te": "Yikes, that log came out of nowhere!",
+   "de": 2.35
   },
   {
    "f": "snd/juegos/voz/x/gcrash_2.mp3",
    "t": "¡Ay, mi piquito!",
-   "d": 1.41
+   "d": 1.41,
+   "fe": "snd/juegos/voz/x/gcrash_2_en.mp3",
+   "te": "Ouch, my little beak!",
+   "de": 1.46
   },
   {
    "f": "snd/juegos/voz/x/gcrash_3.mp3",
    "t": "¡Bwak! Choqué… ¡pero con estilo!",
-   "d": 2.82
+   "d": 2.82,
+   "fe": "snd/juegos/voz/x/gcrash_3_en.mp3",
+   "te": "Bwak! I crashed… but with style!",
+   "de": 2.95
   },
   {
    "f": "snd/juegos/voz/x/gcrash_4.mp3",
    "t": "¡Uy! Ese palo estaba atravesado",
-   "d": 2.4
+   "d": 2.4,
+   "fe": "snd/juegos/voz/x/gcrash_4_en.mp3",
+   "te": "Whoa! That branch was in the way",
+   "de": 1.91
   },
   {
    "f": "snd/juegos/voz/x/gcrash_5.mp3",
    "t": "¡Me di un trompón! Jajaja",
-   "d": 2.04
+   "d": 2.04,
+   "fe": "snd/juegos/voz/x/gcrash_5_en.mp3",
+   "te": "I went bonk! Hahaha",
+   "de": 2.38
   }
  ],
  "gAlmost": [
   {
    "f": "snd/juegos/voz/x/galmost_1.mp3",
    "t": "¡Casi, casi! Te faltó un pelito",
-   "d": 3.16
+   "d": 3.16,
+   "fe": "snd/juegos/voz/x/galmost_1_en.mp3",
+   "te": "So close! Just a teeny bit more",
+   "de": 2.35
   },
   {
    "f": "snd/juegos/voz/x/galmost_2.mp3",
    "t": "¡Uy, quedaste ahí nomás del récord!",
-   "d": 1.93
+   "d": 1.93,
+   "fe": "snd/juegos/voz/x/galmost_2_en.mp3",
+   "te": "Ooh, you were right next to the record!",
+   "de": 2.17
   },
   {
    "f": "snd/juegos/voz/x/galmost_3.mp3",
    "t": "¡Por poquito! La próxima sí",
-   "d": 1.88
+   "d": 1.88,
+   "fe": "snd/juegos/voz/x/galmost_3_en.mp3",
+   "te": "Almost! Next time for sure",
+   "de": 1.93
   },
   {
    "f": "snd/juegos/voz/x/galmost_4.mp3",
    "t": "¡Estuvo cerquita! ¡Dale otra vez!",
-   "d": 2.09
+   "d": 2.09,
+   "fe": "snd/juegos/voz/x/galmost_4_en.mp3",
+   "te": "That was so close! Go again!",
+   "de": 2.48
   }
  ],
  "gEnd": [
   {
    "f": "snd/juegos/voz/x/gend_1.mp3",
    "t": "¡Buen juego! ¿Otra partidita?",
-   "d": 2.09
+   "d": 2.09,
+   "fe": "snd/juegos/voz/x/gend_1_en.mp3",
+   "te": "Good game! One more round?",
+   "de": 1.65
   },
   {
    "f": "snd/juegos/voz/x/gend_2.mp3",
    "t": "¡Qué divertido! Mis alas quieren más",
-   "d": 2.25
+   "d": 2.25,
+   "fe": "snd/juegos/voz/x/gend_2_en.mp3",
+   "te": "That was fun! My wings want more",
+   "de": 2.48
   },
   {
    "f": "snd/juegos/voz/x/gend_3.mp3",
    "t": "¡Eso estuvo macizo! ¿Jugamos otra?",
-   "d": 2.27
+   "d": 2.27,
+   "fe": "snd/juegos/voz/x/gend_3_en.mp3",
+   "te": "That was awesome! Shall we play again?",
+   "de": 2.72
   },
   {
    "f": "snd/juegos/voz/x/gend_4.mp3",
    "t": "¡Bien jugado! Me encantó",
-   "d": 2.19
+   "d": 2.19,
+   "fe": "snd/juegos/voz/x/gend_4_en.mp3",
+   "te": "Well played! I loved it",
+   "de": 1.78
   }
  ],
  "gLvUp": [
   {
    "f": "snd/juegos/voz/x/glvup_1.mp3",
    "t": "¡Subimos de nivel! ¡Qué macizo!",
-   "d": 2.85
+   "d": 2.85,
+   "fe": "snd/juegos/voz/x/glvup_1_en.mp3",
+   "te": "Level up! Awesome!",
+   "de": 1.59
   },
   {
    "f": "snd/juegos/voz/x/glvup_2.mp3",
    "t": "¡Nivel nuevo! Ahora sí se pone bueno",
-   "d": 2.38
+   "d": 2.38,
+   "fe": "snd/juegos/voz/x/glvup_2_en.mp3",
+   "te": "New level! Now it gets good",
+   "de": 1.83
   },
   {
    "f": "snd/juegos/voz/x/glvup_3.mp3",
    "t": "¡Cheque! Vamos por el siguiente",
-   "d": 1.57
+   "d": 1.57,
+   "fe": "snd/juegos/voz/x/glvup_3_en.mp3",
+   "te": "Sweet! On to the next one",
+   "de": 1.52
   }
  ],
  "gLose": [
   {
    "f": "snd/juegos/voz/x/glose_1.mp3",
    "t": "¡No pasa nada! Lo intentamos otra vez",
-   "d": 2.46
+   "d": 2.46,
+   "fe": "snd/juegos/voz/x/glose_1_en.mp3",
+   "te": "No worries! Let's try again",
+   "de": 1.54
   },
   {
    "f": "snd/juegos/voz/x/glose_2.mp3",
    "t": "¡Ay, se nos escapó! Pero ya casi",
-   "d": 2.46
+   "d": 2.46,
+   "fe": "snd/juegos/voz/x/glose_2_en.mp3",
+   "te": "Aw, it got away! But we're so close",
+   "de": 3.11
   },
   {
    "f": "snd/juegos/voz/x/glose_3.mp3",
    "t": "Respira, guara… ¡la otra sí la pasamos!",
-   "d": 3.08
+   "d": 3.08,
+   "fe": "snd/juegos/voz/x/glose_3_en.mp3",
+   "te": "Deep breath, macaw… we'll beat the next one!",
+   "de": 2.66
   }
  ],
  "gOuch": [
   {
    "f": "snd/juegos/voz/x/gouch_1.mp3",
    "t": "¡Ay! ¡Eso no se come!",
-   "d": 2.04
+   "d": 2.04,
+   "fe": "snd/juegos/voz/x/gouch_1_en.mp3",
+   "te": "Ouch! That's not food!",
+   "de": 2.14
   },
   {
    "f": "snd/juegos/voz/x/gouch_2.mp3",
    "t": "¡Una piedra! ¡Mi pico no es de hierro!",
-   "d": 2.22
+   "d": 2.22,
+   "fe": "snd/juegos/voz/x/gouch_2_en.mp3",
+   "te": "A rock! My beak isn't made of iron!",
+   "de": 3.0
   }
  ]
 }
