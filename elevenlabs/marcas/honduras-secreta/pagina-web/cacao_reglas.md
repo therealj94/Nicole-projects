@@ -1,37 +1,53 @@
-# Fichas y cacao: cómo funciona, fórmulas y reglas oficiales
+# Tokens y cacao: cómo funciona, fórmulas y reglas oficiales
 
-Este documento cubre "¡Cruzá, Colmillín!", el Modo Reto, las fichas y el cacao de la web app de Honduras Secreta.
-El código está en `supabase/15_cacao.sql`, `supabase/16_referidos.sql` (aplicar siempre **después** del 15), `borrador/js/cacao.js` y `borrador/css/cacao.css`.
+Este documento cubre "¡Cruzá, Colmillín!", el Modo Reto, los tokens y el cacao de la web app de Honduras Secreta.
+El código está en `supabase/15_cacao.sql`, `16_referidos.sql`, `17_referidos_boletos.sql` y `18_tokens_cacao.sql` (aplicar en ese orden), `borrador/js/cacao.js` y `borrador/css/cacao.css`.
 
 ## 1. La idea en simple
 
-Funciona como las máquinas de tickets: **juegas, ganas cacao y lo cambias por premios**.
+Solo hay **dos saldos**. Funciona como las máquinas de tickets: **juegas, ganas y lo cambias por premios**.
 
-- **Fichas**: sirven para jugar. Se usan en ¡Cruzá, Colmillín! y en el Modo Reto. Cada partida usa como mínimo 2 fichas. Si ganas, recuperas tus fichas multiplicadas; si pierdes, pierdes las fichas de esa partida. También compran premios dentro de la app (títulos, marcos, ropa y cuartos legendarios de Colmillín, trofeo "Cacao de Oro").
-- **Cacao**: son los "tickets". Sirve para pedir premios físicos de bajo valor que regala Honduras Secreta. **El cacao nunca se usa para jugar y nunca se pierde jugando.** No se convierte en fichas, monedas, dinero ni descuentos.
-- Nada se compra con dinero real. No hay manera de pasar fichas a cacao directamente: el cacao solo se gana jugando bien, participando y con metas.
-- Las monedas de siempre se pueden cambiar por fichas (2 monedas = 1 ficha, máximo 50 monedas al día). Es en una sola dirección.
+> **Tokens para jugar y para tu Colmillín. Cacao para premios de verdad. Juntas tokens, los cambias por cacao y con 1500 cacao sacas un boleto para Roatán.**
+
+- **Tokens**: para todo lo de la app. Se usan en ¡Cruzá, Colmillín! y en el Modo Reto (cada partida usa como mínimo 2 tokens; si ganas recuperas tus tokens multiplicados, si pierdes pierdes los de esa partida), para cuidar a Colmillín, en su tienda y vestidor, la caja, la ruleta y los premios de la app (títulos, marcos, ropa y cuartos legendarios, trofeo "Cacao de Oro").
+- **Cacao**: son los "tickets". Sirve para premios físicos de bajo valor que regala Honduras Secreta y para los descuentos de la tienda. **El cacao nunca se usa para jugar y nunca se pierde jugando.** No vuelve a ser tokens ni dinero.
+- **Cambio de tokens por cacao**: en la billetera y en Premios. Una sola dirección. Por defecto **10 tokens = 1 cacao**, hasta **150 cacao por semana** por persona (la semana empieza el lunes, hora de Honduras). Se cambia de 10 en 10.
+- Nada se compra con dinero real.
+
+### Unión de monedas y fichas (diciembre 2026)
+
+Antes había monedas, fichas y cacao. Ahora monedas y fichas son lo mismo: **1 moneda = 1 token y 1 ficha = 1 token**. Nadie pierde nada: el saldo de tokens es la suma de lo que cada persona tenía. No se movieron datos; las funciones viejas (`my_points`, `points_of`, `fichas_of`) devuelven el saldo de tokens, así que todo lo que daba monedas ahora da tokens. Se quitó el cambio de monedas por fichas.
+
+Precios que cambiaron una sola vez al unir (porque 1 ficha valía 2 monedas):
+
+- Premios de la app que costaban fichas: precio × 2 (por ejemplo, trofeo "Cacao de Oro" 2500 → 5000 tokens).
+- Descuentos de la tienda: ahora se pagan con cacao: 10 % = 150 cacao, stickers gratis = 300, 20 % = 500, 30 % = 800 (antes 30 / 60 / 100 / 160 monedas; × 5). Los cupones ya canjeados siguen valiendo.
+- Lo de Colmillín (comida, ropa, caja, ruleta) mantiene su precio en tokens.
+
+### Cambio de tokens por cacao: cómo se eligió la tasa
+
+Con 10 tokens = 1 cacao y tope de 150 cacao por semana, el cambio suma como mucho unos 21 cacao al día: ayuda a quien juega mucho, pero el cacao sigue saliendo sobre todo de jugar y participar. Con tasas más bajas (5 = 1) o sin tope, un jugador muy bueno sacaba el peluche en menos de 2 semanas, demasiado rápido. Funciones: `tokens_to_cacao(tokens, req)` (atómica, con bloqueo por persona, solo enteros positivos múltiplos de la tasa, solo tokens que la persona tiene, protegida contra doble envío con `req` y con el tope semanal) y `tc_info`. La tasa, el tope y el interruptor se editan en admin.html, pestaña "Tokens y cacao" (`tc_admin_save`, tasa de 1 a 1000; tope de 0 a 100 000). **Tope 0 = sin límite**: no se recomienda, porque un jugador muy bueno podría pedir muchos premios físicos.
 
 Todo el azar, los saldos, los topes y la validación de puntajes los calcula el servidor (funciones RPC `security definer`). El navegador solo dibuja.
 
 ## 2. ¡Cruzá, Colmillín!
 
-Colmillín cruza Honduras casilla por casilla: bulevar de Tegucigalpa (rapiditos y mototaxis), Río Plátano (troncos y cocodrilos), Roatán (botes), Copán (pelotas de piedra) y carnaval de La Ceiba (carrozas). El jugador elige nivel y fichas, salta casilla por casilla y puede **Guardar** en cualquier momento. Si lo atropellan, pierde las fichas de esa partida y no gana cacao.
+Colmillín cruza Honduras casilla por casilla: bulevar de Tegucigalpa (rapiditos y mototaxis), Río Plátano (troncos y cocodrilos), Roatán (botes), Copán (pelotas de piedra) y carnaval de La Ceiba (carrozas). El jugador elige nivel y tokens, salta casilla por casilla y puede **Guardar** en cualquier momento. Si lo atropellan, pierde los tokens de esa partida y no gana cacao.
 
 ### Algoritmo
 
-1. `cruza_start(nivel, fichas)`: el servidor descuenta las fichas y sortea con `gen_random_bytes` un número seguro `u` en (0,1]. La casilla donde falla es `crash = min(n, floor(ln u / ln p))`. Así, la probabilidad de **pasar** la casilla k es exactamente `p^k`. El crash queda guardado en `fichas_runs` y ningún cliente lo puede leer.
+1. `cruza_start(nivel, tokens)`: el servidor descuenta los tokens y sortea con `gen_random_bytes` un número seguro `u` en (0,1]. La casilla donde falla es `crash = min(n, floor(ln u / ln p))`. Así, la probabilidad de **pasar** la casilla k es exactamente `p^k`. El crash queda guardado en `fichas_runs` y ningún cliente lo puede leer.
 2. `cruza_step(partida, k)`: solo acepta la casilla siguiente (no se puede repetir ni saltar), con un mínimo de 350 ms entre pasos. Si `k > crash`, la partida termina perdida.
 3. `cruza_cash(partida)`: paga una sola vez. Las partidas abiertas más de 30 minutos se guardan solas en la casilla alcanzada.
-4. Límites: 20 partidas por minuto y 200 al día por persona, una partida abierta a la vez, máximo 100 fichas por partida.
+4. Límites: 20 partidas por minuto y 200 al día por persona, una partida abierta a la vez, máximo 100 tokens por partida.
 
 ### Multiplicador y retorno
 
 `M_k = floor( (1 − 0.04) / p^k × 100 ) / 100`
 
-El retorno esperado de fichas en cualquier casilla es `p^k × M_k ≈ 96 %` (ventaja de la casa 4 %, para que las fichas no crezcan sin fin). Como el pago se redondea hacia abajo a fichas enteras, con pocas fichas el retorno real es algo menor (ver simulación).
+El retorno esperado de tokens en cualquier casilla es `p^k × M_k ≈ 96 %` (ventaja de la casa 4 %, para que los tokens no crezcan sin fin). Como el pago se redondea hacia abajo a tokens enteras, con pocas tokens el retorno real es algo menor (ver simulación).
 
-| Nivel | p (pasar cada casilla) | Casillas | Mínimo de fichas | Premio máximo |
+| Nivel | p (pasar cada casilla) | Casillas | Mínimo de tokens | Premio máximo |
 |---|---|---|---|---|
 | Fácil | 90 % | 16 | 2 | ×5.18 |
 | Medio | 78 % | 12 | 4 | ×18.92 |
@@ -62,7 +78,7 @@ Probabilidad de llegar a cada casilla (se muestra también en la app, botón "Pr
 
 Al **Guardar** en la casilla k se ganan granos de cacao (10 granos = 1 cacao; los granos sobrantes se acumulan):
 
-`granos = min( cap × 10 × k , floor( fichas × t × k ) )`
+`granos = min( cap × 10 × k , floor( tokens × t × k ) )`
 
 | Nivel | t | cap (cacao máximo por casilla) |
 |---|---|---|
@@ -70,25 +86,25 @@ Al **Guardar** en la casilla k se ganan granos de cacao (10 granos = 1 cacao; lo
 | Medio | 0.16 | 2 |
 | Hardcore | 0.36 | 4 |
 
-El máximo por partida es proporcional a lo que se avanzó. No hay tope diario de cacao en ¡Cruzá! (lo limitan las 200 partidas diarias y la pérdida de fichas). Si atropellan a Colmillín: 0 cacao.
+El máximo por partida es proporcional a lo que se avanzó. No hay tope diario de cacao en ¡Cruzá! (lo limitan las 200 partidas diarias y la pérdida de tokens). Si atropellan a Colmillín: 0 cacao.
 
 ### Simulación (100 000 partidas por nivel)
 
-Script `sim.py` con la misma fórmula del servidor; cada partida elige al azar fichas entre el mínimo y 20 y una casilla objetivo para guardar.
+Script `sim.py` con la misma fórmula del servidor; cada partida elige al azar tokens entre el mínimo y 20 y una casilla objetivo para guardar.
 
-| Nivel | Retorno real de fichas | Partidas ganadas | Cacao por partida | Cacao por ficha perdida |
+| Nivel | Retorno real de tokens | Partidas ganadas | Cacao por partida | Cacao por token perdida |
 |---|---|---|---|---|
 | Fácil | 93.47 % | 45.7 % | 0.199 | 0.28 |
 | Medio | 94.93 % | 28.0 % | 0.196 | 0.32 |
 | Hardcore | 93.61 % | 18.4 % | 0.193 | 0.23 |
 
-El retorno real queda bajo el 96 % teórico por el redondeo a fichas enteras con apuestas pequeñas.
+El retorno real queda bajo el 96 % teórico por el redondeo a tokens enteras con apuestas pequeñas.
 
 ## 3. Modo Reto (habilidad, sin azar)
 
-En Vuelo, Trivia, Memoria y Atrapa se elige Fácil, Medio o Hardcore y las fichas. El servidor fija la meta, entrega las preguntas de Trivia (`reto_trivia_q`, `reto_answer`) y revisa en `reto_end` que el puntaje sea posible en el tiempo jugado. Si cumple la meta gana `ceil(fichas × m)` fichas y un bono de cacao `min(cap, floor(fichas × c), cacao de retos que queda hoy)`; si no, pierde las fichas del reto. Salir a medio reto cuenta como no cumplido.
+En Vuelo, Trivia, Memoria y Atrapa se elige Fácil, Medio o Hardcore y los tokens. El servidor fija la meta, entrega las preguntas de Trivia (`reto_trivia_q`, `reto_answer`) y revisa en `reto_end` que el puntaje sea posible en el tiempo jugado. Si cumple la meta gana `ceil(tokens × m)` tokens y un bono de cacao `min(cap, floor(tokens × c), cacao de retos que queda hoy)`; si no, pierde los tokens del reto. Salir a medio reto cuenta como no cumplido.
 
-| Nivel | m | Fichas | c | Bono máx. de cacao |
+| Nivel | m | Tokens | c | Bono máx. de cacao |
 |---|---|---|---|---|
 | Fácil | ×1.4 | 2–10 | 0.5 | 4 |
 | Medio | ×2 | 4–15 | 0.8 | 8 |
@@ -103,9 +119,9 @@ Topes: 10 retos al día y 30 cacao de retos al día.
 | Memoria | nivel 2 (6 parejas, 60 s) | nivel 5 (12 parejas, 120 s) | nivel 8 (12 parejas, 85 s, 24 movimientos) |
 | Trivia | 3 de 5, 16 s | 4 de 5, 12 s | 5 de 5, 9 s (un error y pierdes) |
 
-## 4. De dónde salen las fichas
+## 4. De dónde salen los tokens
 
-Premio del día (10 fichas, +2 por día de racha, hasta 20), bienvenida (30), episodio completo (3, hasta 3 al día), misiones (2, hasta 6 al día), cuidar a Colmillín (2), seguir cada red social una vez con captura (15), metas del día de ¡Cruzá! (5 cada una), logros (5 a 100), invitar amigos (20) y cambio de monedas (2 monedas = 1 ficha, hasta 50 monedas al día).
+Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios, misiones, cuidar a Colmillín, sellos del Pasaporte, juegos, metas del día de ¡Cruzá!, logros, niveles, seguir las redes sociales e invitar amigos. Los topes diarios de antes siguen igual.
 
 ## 5. De dónde sale el cacao
 
@@ -125,13 +141,13 @@ Premio del día (10 fichas, +2 por día de racha, hasta 20), bienvenida (30), ep
 
 ### Invita amigos
 
-- Al registrarse con el código: 20 fichas para cada uno.
+- Al registrarse con el código: 20 tokens para cada uno.
 - Cuando el amigo juega 3 días distintos o llega al nivel 3: cacao para los dos.
 - Cuando llega al nivel 10: más cacao para los dos.
 - Metas de quien invita: 3 amigos activos dan el título "Embajador catracho"; 5 dan un sombrero exclusivo; 10 dan un marco y 50 cacao.
 - Protección: no se puede usar el código propio; solo hay premios cuando el amigo es activo de verdad; máximo 2 amigos premiados por semana (los demás esperan a la semana siguiente). Cada teléfono tiene un identificador local al azar, del que el servidor solo guarda la huella (sha256). Si el amigo se registra desde un teléfono que ya usó quien invita, o si un teléfono tiene más de 2 cuentas, el referido queda marcado y no da premios.
-- Topes del sistema anterior que siguen vigentes (solo para las monedas por invitar): 5 referidos al mes y 20 en total.
-- **Boletos del Giveaway por referidos** (`17_referidos_boletos.sql`): cada 10 amigos válidos (entró con tu código, no comparte teléfono contigo y terminó al menos 1 partida validada por el servidor) dan 1 boleto que entra directo al sorteo de Roatán, hasta 6, aparte del máximo de 20 (total 26). El tope semanal de 2 amigos aplica solo a fichas y cacao, no a este conteo. Se entrega automático, una sola vez por tramo, hasta el 29 de enero a las 11:59 p. m. hora de Honduras, con aviso push y en la app.
+- Topes del sistema anterior que siguen vigentes (solo para los tokens por invitar): 5 referidos al mes y 20 en total.
+- **Boletos del Giveaway por referidos** (`17_referidos_boletos.sql`): cada 10 amigos válidos (entró con tu código, no comparte teléfono contigo y terminó al menos 1 partida validada por el servidor) dan 1 boleto que entra directo al sorteo de Roatán, hasta 6, aparte del máximo de 20 (total 26). El tope semanal de 2 amigos aplica solo a tokens y cacao, no a este conteo. Se entrega automático, una sola vez por tramo, hasta el 29 de enero a las 11:59 p. m. hora de Honduras, con aviso push y en la app.
 - **Recordatorio:** quien invita puede mandar un aviso push a un amigo que todavía no juega: 1 vez cada 24 h por amigo, máximo 10 al día, solo si el amigo tiene avisos activados.
 
 ## 6. En qué se gasta
@@ -145,17 +161,23 @@ Premio del día (10 fichas, +2 por día de racha, hasta 20), bienvenida (30), ep
 | Boleto extra para el Giveaway de Roatán | 1500 | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos: 26 en total), hasta el cierre del Giveaway |
 | Peluche de Colmillín | 3000 | 20 | 1 |
 
-**Premios de la app (fichas):** títulos (60 a 400), marcos (120 a 450), corona, sombrero, traje, capa, mirador y casa grande de Colmillín (500 a 1500) y trofeo "Cacao de Oro" (2500).
+**Descuentos de la tienda (cacao):** 10 % = 150 · stickers gratis = 300 · 20 % = 500 · 30 % = 800.
 
-### Tiempo para cada premio (simulación de 120 días, mediana)
+**Premios de la app (tokens):** títulos (120 a 800), marcos (240 a 900), corona, sombrero, traje, capa, mirador y casa grande de Colmillín (1000 a 3000) y trofeo "Cacao de Oro" (5000).
 
-| Perfil | Cacao por día | Días para stickers | Días para peluche |
+### Tiempo para cada premio (simulación de 150 días, mediana, con el cambio a 10 = 1 y tope de 150 por semana)
+
+Supone que la persona cambia todos los tokens que le sobran. Es un límite superior: no cuenta lo que gasta en Colmillín.
+
+| Perfil | Días para stickers (300) | Días para el boleto (1500) | Días para el peluche (3000) |
 |---|---|---|---|
-| Juega a diario, de forma normal (objetivo) | 53 | 7 | 56 |
-| Típico (85 % de los días) | 37 | 10 | 82 |
-| A diario y muy activo | 84 | 5 | 35 |
-| Muy bueno (máximo razonable) | ~165 | 3 | 21 |
-| Casual | ~12 | 26 | más de 120 |
+| Juega a diario, de forma normal (objetivo) | 6 | 26 | 51 |
+| Típico (85 % de los días) | 8 | 38 | 75 |
+| A diario y muy activo | 4 | 16 | 32 |
+| Muy bueno (máximo razonable) | 2 | 8 | 16 |
+| Casual | 25 | ~120 | más de 150 |
+
+Sin el cambio, el jugador diario normal tardaba 6 / 29 / 57 días: el tope semanal hace que el cambio acelere poco.
 
 Los referidos suman como máximo (20 + 40) × 2 = 120 cacao por semana para quien invita.
 
@@ -163,7 +185,8 @@ Los referidos suman como máximo (20 + 40) × 2 = 120 cacao por semana para quie
 
 Se rechaza todo lo siguiente:
 
-- jugar con más fichas de las que tienes o con menos del mínimo del nivel
+- jugar con más tokens de los que tienes o con menos del mínimo del nivel
+- cambiar tokens que no tienes, cantidades negativas, en cero, con decimales o que no son múltiplo de la tasa, pasarse del tope semanal o cobrar dos veces el mismo cambio (doble toque)
 - abrir una segunda partida
 - pedir otra vez la misma casilla o saltarse una casilla
 - guardar en la casilla 0 o guardar dos veces
@@ -178,10 +201,10 @@ Para pedir premios de verdad se exige un inicio de sesión hecho en los últimos
 
 ## 8. Reglas oficiales (borrador para revisión legal)
 
-1. **Sin compra.** Las fichas y el cacao no se venden ni se compran con dinero real. Se reciben gratis usando la app. No se necesita comprar nada para participar ni para ganar.
-2. **Naturaleza.** Las fichas sirven para jugar dentro de la app y comprar premios digitales de la app. El cacao sirve para pedir premios físicos de bajo valor que Honduras Secreta regala. Ninguno tiene valor en dinero, no se reembolsa y no se puede transferir ni vender.
-3. **Cómo se gana el cacao.** Guardando en ¡Cruzá, Colmillín! (según las casillas avanzadas y con máximo por partida), cumpliendo retos de habilidad (con máximo por reto y por día), viendo episodios, con misiones, racha diaria, niveles, logros, metas semanales e invitando amigos activos. Las cantidades vigentes se muestran en la app y en este documento.
-4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona y la fecha de cierre del Giveaway. El viaje del Giveaway (sorteo de viaje a Roatán: ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto) también se puede ganar sin cacao, llegando al nivel 15 con Colmillín o invitando amigos.
+1. **Sin compra.** Los tokens y el cacao no se venden ni se compran con dinero real. Se reciben gratis usando la app. No se necesita comprar nada para participar ni para ganar.
+2. **Naturaleza.** Los tokens sirven para jugar dentro de la app, cuidar a Colmillín y comprar premios digitales de la app. El cacao sirve para pedir premios físicos de bajo valor que Honduras Secreta regala y descuentos en la tienda. Ninguno tiene valor en dinero, no se reembolsa y no se puede transferir ni vender.
+3. **Cómo se gana el cacao.** Guardando en ¡Cruzá, Colmillín! (según las casillas avanzadas y con máximo por partida), cumpliendo retos de habilidad, viendo episodios, con misiones, racha diaria, niveles, logros, metas semanales, invitando amigos activos y **cambiando tokens por cacao** (en una sola dirección, con la tasa y el máximo semanal que muestra la app; hoy 10 tokens = 1 cacao, hasta 150 cacao por semana). En resumen: juntas tokens, los cambias por cacao y con 1500 cacao sacas un boleto para el viaje a Roatán. Las cantidades vigentes se muestran en la app y en este documento.
+4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona (contando los que tienes guardados y los que ya metiste al sorteo; los hasta 6 por referidos van aparte) y la fecha de cierre del Giveaway (29 de enero de 2027, 11:59 p. m. hora de Honduras). El viaje del Giveaway (sorteo de viaje a Roatán: ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto) también se puede ganar sin cacao, llegando al nivel 15 con Colmillín o invitando amigos.
 5. **Boletos por referidos.** Cada 10 amigos que se registran con tu código, no usan un teléfono tuyo y terminan al menos 1 partida validada por el servidor dan 1 boleto que entra automáticamente al sorteo de Roatán. Máximo 6 boletos por referidos, aparte del máximo de 20; en total, máximo 26 boletos por persona. Solo cuentan los amigos hasta el cierre (29 de enero de 2027, 11:59 p. m. hora de Honduras). Las cuentas repetidas, falsas o desde el mismo teléfono no cuentan y pueden anularse.
 6. **Números de boleto y sorteo.** Cada boleto tiene un número único al azar (por ejemplo HS-482193) generado por el servidor; nadie lo elige y no se repite. Cada persona ve sus números en "Mis boletos". El sorteo lo hace la administración en el servidor, con aleatoriedad segura, después del cierre: 1 ganador y 2 suplentes (personas distintas) entre todos los boletos del Giveaway, cada boleto con la misma oportunidad. El resultado (fecha, total de boletos y números ganadores) se guarda una sola vez; si hubiera que repetirlo, queda registrado con el motivo.
 7. **Edad y permiso de un adulto.** Los menores juegan con permiso de su madre, padre o tutor. Cada canje de un premio físico lo confirma un adulto con la contraseña de la cuenta, su nombre, teléfono y la dirección de entrega. El adulto declara ser mayor de edad y responsable de la cuenta. Estos datos solo los ve el equipo de Honduras Secreta para entregar el premio.
@@ -193,6 +216,8 @@ Para pedir premios de verdad se exige un inicio de sesión hecho en los últimos
 > Pendiente de revisar con un abogado: requisitos locales sobre promociones con premios para menores, protección de datos del adulto y bases del Giveaway.
 
 ## 9. Pendiente conocido
+
+Comprar en la tienda de Colmillín y empezar una partida de ¡Cruzá! al mismo tiempo, desde dos pestañas, usan bloqueos distintos; en un caso muy raro el saldo de tokens podría quedar un poco por debajo de cero. No afecta al cacao ni a los premios físicos.
 
 La misión existente `sg_comenta` (de `10_misiones.sql`) premia comentar en redes. Se había recomendado desactivarla (las reglas de Facebook e Instagram no permiten premiar comentarios), pero **la usuaria decidió dejarla activa**.
 
