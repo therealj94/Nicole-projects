@@ -86,7 +86,7 @@ function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
 function vz(k,t){if(!VZ||!H.sndOn()||aiV||(talking&&!vzBusy()))return null;const e=VZ[String(k).toLowerCase()];if(!e)return null;let L=EN()?e.en:e.es;if(!L.length)L=EN()?[]:e.es;if(!L.length)return null;
  let c=L.length>1?L.filter(x=>x.f!==VZL[k]):L;const x=rnd(c);VZL[k]=x.f;vzStop();
  try{const a=new Audio(x.f);a.volume=clamp(.95*x.v,0,1);vzA=a;
-  try{const C=ac();if(C){const src=C.createMediaElementSource(a);vzAn=C.createAnalyser();vzAn.fftSize=256;vzBuf=new Uint8Array(vzAn.fftSize);src.connect(vzAn);vzAn.connect(C.destination)}}catch(err){vzAn=null}
+  try{const C=ac();if(C&&C.state!=='running'){try{C.resume()}catch(x){}}if(C&&C.state==='running'){const src=C.createMediaElementSource(a);vzAn=C.createAnalyser();vzAn.fftSize=256;vzBuf=new Uint8Array(vzAn.fftSize);src.connect(vzAn);vzAn.connect(C.destination)}else vzAn=null}catch(err){vzAn=null}
   a.onplaying=()=>{if(vzA!==a)return;ambVol();if(!busyAnim&&(!AN.cur||ALOOP[AN.cur.n]||AN.cur.n==='idle'))mouth(Math.round((a.duration||2)*1000)+150)};
   a.onended=a.onerror=()=>{if(vzA===a){vzA=null;vzAn=null;ambVol()}};
   a.play().catch(()=>{if(vzA===a)vzA=null})}catch(err){return null}
@@ -109,6 +109,7 @@ function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()?0:(SM.ambien
 function ambOff(){if(!amb)return;ambVol();const s=amb.src;amb.src=null;if(s)setTimeout(()=>{try{s.stop()}catch(e){}},1500)}
 function snd(n,vol=.8){if(OLD[n]&&sx(OLD[n],vol/.8))return;if(!H.sndOn())return;try{if(!SND[n]){SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto'}const a=SND[n].cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+addEventListener('pointerdown',()=>{try{const C=ac();if(C.state!=='running')C.resume()}catch(e){}},{passive:true,capture:true});
 function beep(f=880,d=.08,type='sine',v=.08,slide=0){if(!H.sndOn())return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,c.currentTime+d);
  g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+d+.02)}catch(e){}}
 const pop=()=>{if(!sx('ui_pop'))beep(600+Math.random()*500,.09,'triangle',.07,1.8)};
