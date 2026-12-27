@@ -73,11 +73,26 @@ function pick(k){const a=PH[k]||[k];if(a.length<2)return a[0];let t;do{t=rnd(a)}
 
 /* ---------- sonidos ---------- */
 const SND={};['s_giggle','s_squawk','s_grumpy','s_munch','s_bubbles','s_chest','s_yawn','s_sparkle'].forEach(n=>SND[n]=null);
-function snd(n,vol=.8){if(!H.sndOn())return;try{if(!SND[n]){SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto'}const a=SND[n].cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
+/* efectos nuevos (snd/pet/manifest.json): variante al azar sin repetir; más bajos mientras alguien habla */
+let SM=null,SML={};fetch('snd/pet/manifest.json').then(r=>r.ok?r.json():null).then(m=>{SM=m}).catch(()=>{});
+const OLD={s_giggle:'giggle',s_munch:'munch',s_grumpy:'grumpy',s_yawn:'yawn',s_sparkle:'sparkle',s_bubbles:'bubbles',s_chest:'box_open',s_squawk:'tail_ouch'};
+const SA={};let lastBub=0;
+function sx(ev,mul=1){if(!H.sndOn()||!SM||!SM[ev])return false;const e=SM[ev];if(ev==='bubbles'){if(now()-lastBub<250)return true;lastBub=now()}
+ let fs=e.files;if(fs.length>1)fs=fs.filter(f=>f!==SML[ev]);const f=rnd(fs);SML[ev]=f;
+ try{if(!SA[f]){SA[f]=new Audio(f);SA[f].preload='auto'}const a=SA[f].cloneNode();a.volume=clamp(e.vol*mul*(talking||aiV?.45:1),0,1);a.play().catch(()=>{})}catch(x){}return true}
+/* ambiente en loop sin hueco (WebAudio) */
+let amb=null;
+async function ambOn(){if(!H.sndOn()||!SM||!SM.ambient_room||!opened)return;try{const c=ac();if(c.state==='suspended')c.resume().catch(()=>{});
+ if(!amb){const g=c.createGain();g.gain.value=0;g.connect(c.destination);amb={g,src:null,buf:null}}
+ if(!amb.buf){const r=await fetch(SM.ambient_room.files[0]);amb.buf=await c.decodeAudioData(await r.arrayBuffer())}
+ if(!amb.src){const s=c.createBufferSource();s.buffer=amb.buf;s.loop=true;s.connect(amb.g);s.start();amb.src=s}ambVol()}catch(e){}}
+function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()?0:(SM.ambient_room.vol||.35)*(P&&P.asleep?.35:1)*(talking||aiV?.3:1);amb.g.gain.setTargetAtTime(v,c.currentTime,.4)}
+function ambOff(){if(!amb)return;ambVol();const s=amb.src;amb.src=null;if(s)setTimeout(()=>{try{s.stop()}catch(e){}},1500)}
+function snd(n,vol=.8){if(OLD[n]&&sx(OLD[n],vol/.8))return;if(!H.sndOn())return;try{if(!SND[n]){SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto'}const a=SND[n].cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
 function beep(f=880,d=.08,type='sine',v=.08,slide=0){if(!H.sndOn())return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,c.currentTime+d);
  g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+d+.02)}catch(e){}}
-const pop=()=>beep(600+Math.random()*500,.09,'triangle',.07,1.8);
+const pop=()=>{if(!sx('ui_pop'))beep(600+Math.random()*500,.09,'triangle',.07,1.8)};
 const buzz=(ms=15)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 
 /* ---------- estado ---------- */
@@ -164,7 +179,47 @@ function idlePose(){const m=mood();return m==='dormido'?'sleep':m==='enojado'?(b
 /* poses: imágenes ya cargadas para cambiar sin parpadeo */
 const LOADED={};
 function preload(list){list.forEach(n=>{if(LOADED[n])return;const i=new Image();i.decoding='async';i.src=`${IMG}c_${n}.webp`;LOADED[n]=i})}
-function pose(n,ms){const sp=$('pwSp');if(!sp)return;curPose=n;sp.src=`${IMG}c_${n}.webp`;petEl().classList.toggle('noacc',!!NOACC[n]);{const hw=elRoot.querySelector('.hatw');hw.style.transform=HATPOSE[n]||''}petEl().classList.toggle('sleeping',n==='sleep'&&!!(P&&P.asleep));
+/* ---------- animaciones (hojas WebP con alfa, 12 cuadros/s). Si algo no carga, siguen las poses fijas ---------- */
+const AN={meta:null,img:{},cur:null,raf:0,lru:[],loading:null,fi:-1};
+const CLIP={base:'idle',talk:'talk',happy:'tickle',wave:'wave',angry:'angry',dizzy:'dizzy',yawn:'yawn',scratch:'scratch',point:'point',fallen:'laughfall'};
+const AKEEP={idle:1,talk:1,sleep:1,doze:1},ALOOP={idle:1,talk:1,sleep:1},AACC={idle:1,talk:1,sleep:1,doze:1};
+function anLoad(){if(reduce)return Promise.resolve(null);if(AN.loading)return AN.loading;
+ AN.loading=fetch(IMG+'anim/anim.json').then(r=>r.ok?r.json():null).then(m=>{AN.meta=m;if(m){['idle','talk','wave','tickle'].forEach(anSheet);
+  let k=0;const rest=Object.keys(m).filter(x=>!AN.img[x]);const nx=()=>{if(!opened||k>=rest.length)return;anSheet(rest[k++]);setTimeout(nx,1500)};setTimeout(nx,2500)}return m}).catch(()=>null);return AN.loading}
+function anSheet(n){const m=AN.meta&&AN.meta[n];if(!m)return null;let i=AN.img[n];
+ if(!i){i=new Image();i.decoding='async';i.onload=()=>{i.ready=1;if(AKEEP[n]&&i.decode)i.decode().catch(()=>{})};i.src=IMG+'anim/'+m.src;AN.img[n]=i}
+ AN.lru=AN.lru.filter(x=>x!==n);AN.lru.push(n);
+ while(AN.lru.length>9){const o=AN.lru.find(x=>!AKEEP[x]&&x!==n&&!(AN.cur&&AN.cur.n===x));if(!o)break;AN.lru=AN.lru.filter(x=>x!==o);AN.img[o].src='';delete AN.img[o]}
+ return i}
+function anOk(n){const i=AN.img[n];if(!i){anSheet(n);return false}return !!(i.ready&&i.naturalWidth)}
+function anDur(n,rate=1){const m=AN.meta&&AN.meta[n];return m?m.n/m.fps/rate*1000:0}
+function anCv(){let c=$('pwCv');if(!c){c=document.createElement('canvas');c.id='pwCv';c.className='pw-cv';$('pwSp').after(c)}return c}
+/* o: {loop, rate, next:{n,o}, group} */
+function anPlay(n,o={}){if(!AN.meta||!anOk(n))return false;const m=AN.meta[n],c=anCv();
+ if(c.width!==m.fw){c.width=m.fw;c.height=m.fh}AN.cx=AN.cx||c.getContext('2d');
+ AN.cur={n,m,img:AN.img[n],loop:!!o.loop,rate:o.rate||1,next:o.next,group:o.group||n,t0:performance.now()};AN.fi=-1;
+ const pe=petEl();pe.classList.add('anim');pe.classList.toggle('anx',!AACC[n]);sfxClip(n);
+ if(!AN.raf)AN.raf=requestAnimationFrame(anTick);return true}
+function anStop(){if(!AN.cur)return;AN.cur=null;cancelAnimationFrame(AN.raf);AN.raf=0;const pe=petEl();pe.classList.remove('anim','anx');
+ elRoot.querySelector('.hatw').style.transform=HATPOSE[curPose]||'';const ey=elRoot.querySelector('img[data-s=eyes]');if(ey)ey.style.transform=''}
+function anTick(t){AN.raf=0;const a=AN.cur;if(!a)return;AN.raf=requestAnimationFrame(anTick);if(!opened||document.hidden)return;
+ const m=a.m;if(a.n==='talk'&&aiV&&aiV.getOutputVolume){let v=0;try{v=aiV.getOutputVolume()}catch(e){}if(v<.015&&a.lt){a.t0+=t-a.lt}}a.lt=t;let f=Math.floor((t-a.t0)/1000*m.fps*a.rate);
+ if(f>=m.n){if(a.loop)f%=m.n;else if(a.next){const nx=a.next;anPlay(nx.n,nx.o);return}else f=m.n-1}
+ if(f===AN.fi)return;AN.fi=f;const cx=AN.cx;cx.clearRect(0,0,m.fw,m.fh);
+ try{cx.drawImage(a.img,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,0,0,m.fw,m.fh)}catch(e){anStop();return}
+ const h=m.hat[f];if(h){const tr=`translate(${h[0]}%,${h[1]}%) rotate(${h[2]}deg)`;elRoot.querySelector('.hatw').style.transform=tr;const ey=elRoot.querySelector('img[data-s=eyes]');if(ey&&!ey.hidden)ey.style.transform=tr}}
+/* elige la animación de cada pose; devuelve cuánto dura (o 0 si se queda la pose fija) */
+function anPose(n,ms,clip,rate){if(!AN.meta)return 0;
+ if(n==='sleep'&&P&&P.asleep){if(AN.cur&&AN.cur.group==='sleep')return -1;
+  if(anOk('doze')&&anOk('sleep')){anPlay('doze',{group:'sleep',next:{n:'sleep',o:{loop:1,group:'sleep'}}});return -1}
+  if(anOk('sleep')){anPlay('sleep',{loop:1,group:'sleep'});return -1}anStop();return 0}
+ const c=clip||CLIP[n];if(!c){anStop();return 0}
+ if(ALOOP[c]){if(AN.cur&&AN.cur.n===c)return -1;return anPlay(c,{loop:1})?-1:(anStop(),0)}
+ const d=anDur(c);const r=rate||(ms?clamp(d/(ms*1.5),1,1.7):1);
+ if(!anPlay(c,{rate:r,next:ms?null:{n:'idle',o:{loop:1}}})){anStop();return 0}return d/r}
+function sfxClip(n){const E={bath:'feather_shake',wave:'wing',reconcile:'kiss',laughfall:'belly_fall',scratch:'scratch',dizzy:'dizzy',point:'hungry'};if(E[n])sx(E[n])}
+function pose(n,ms,clip,rate){const sp=$('pwSp');if(!sp)return;curPose=n;sp.src=`${IMG}c_${n}.webp`;petEl().classList.toggle('noacc',!!NOACC[n]);{const hw=elRoot.querySelector('.hatw');hw.style.transform=HATPOSE[n]||''}petEl().classList.toggle('sleeping',n==='sleep'&&!!(P&&P.asleep));
+ {const ad=anPose(n,ms,clip,rate);if(ad>0&&ms)ms=Math.max(ms,ad)}
  clearTimeout(poseT);if(ms){busyAnim=true;poseT=setTimeout(()=>{busyAnim=false;pose(idlePose())},ms)}else busyAnim=false}
 function anim(c,ms=700){const e=petEl();e.classList.remove('hop','squash','wiggle','shake','dizzy','hug');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)}
 let sayT=0,aiT0=0;
@@ -178,7 +233,7 @@ function fx(x,y,ch,o={}){if(reduce&&!o.force)return;const f=$('pwFx'),e=document
 function petPt(px,py){const r=petEl().getBoundingClientRect(),s=$('pwFx').getBoundingClientRect();return [r.left-s.left+r.width*px,r.top-s.top+r.height*py]}
 function burstAt(px,py,chs,n=6,o){const [x,y]=petPt(px,py);for(let k=0;k<n;k++)setTimeout(()=>fx(x+(Math.random()-.5)*40,y+(Math.random()-.5)*30,rnd(chs),o),k*60)}
 function hearts(n=5){burstAt(.5,.25,['💖','💕','💗','❤️'],n)}
-function zzz(){if(!P||!P.asleep||!opened)return;const [x,y]=petPt(.62,.12);const f=$('pwFx'),e=document.createElement('span');e.className='z';e.textContent='Z';e.style.fontSize=(18+Math.random()*16)+'px';f.appendChild(e);
+function zzz(){if(!P||!P.asleep||!opened)return;if(Math.random()<.33)sx('snore');const [x,y]=petPt(.62,.12);const f=$('pwFx'),e=document.createElement('span');e.className='z';e.textContent='Z';e.style.fontSize=(18+Math.random()*16)+'px';f.appendChild(e);
  e.animate([{transform:`translate(${x}px,${y}px) scale(.5)`,opacity:0},{opacity:1,offset:.3},{transform:`translate(${x+40+Math.random()*30}px,${y-110}px) scale(1.3) rotate(15deg)`,opacity:0}],{duration:2600,easing:'ease-out'}).onfinish=()=>e.remove();
  setTimeout(zzz,900+Math.random()*700)}
 function smoke(){const [x,y]=petPt(.5,.0);for(let k=0;k<5;k++)setTimeout(()=>{const f=$('pwFx'),e=document.createElement('span');e.className='smoke';f.appendChild(e);
@@ -195,7 +250,7 @@ function gotPoints(d,label){const n=(d&&(d.added||0)+(d.bonus||0))||0;if(n>0){co
 
 /* ---------- vida en reposo: respira, parpadea, mira, habla solo ---------- */
 let lifeT=0,blinkT=0,lastTouch=now();
-function life(){clearTimeout(blinkT);blinkT=setTimeout(function b(){if(opened&&!busyAnim&&!talking&&curPose==='base'){const sp=$('pwSp');sp.src=`${IMG}c_sleep.webp`;setTimeout(()=>{if(curPose==='base')sp.src=`${IMG}c_base.webp`},140)}
+function life(){clearTimeout(blinkT);blinkT=setTimeout(function b(){if(opened&&!busyAnim&&!talking&&curPose==='base'&&!AN.cur){const sp=$('pwSp');sp.src=`${IMG}c_sleep.webp`;setTimeout(()=>{if(curPose==='base')sp.src=`${IMG}c_base.webp`},140)}
   blinkT=setTimeout(b,2600+Math.random()*3800)},2200);
  clearInterval(lifeT);lifeT=setInterval(()=>{if(!opened)return;drawBars();if(busyAnim||talking||P.asleep||game||$('pwAi').classList.contains('on')||aiV)return;
   if(now()-lastTouch>9000&&Math.random()<.35){const m=mood(),s=cur();lastTouch=now();
@@ -237,13 +292,13 @@ function tap(z){buzz(10);const t=now();taps=taps.filter(x=>t-x<1700);taps.push(t
  else if(z==='tail'){pose('surprised',1200);anim('hop');snd('s_squawk',.8);burstAt(.75,.85,['💥','✨'],3);say(pick('tail'),1600)}
  else if(z==='hat'){const pe=petEl();if(pe.classList.contains('hatoff'))return;pe.classList.add('hatoff');pose('surprised',1100);snd('s_squawk',.6);say(pick('hat'),2200);
   setTimeout(()=>{pose('happy',1200)},1300);setTimeout(()=>pe.classList.remove('hatoff'),2450)}}
-function getAngry(){annoy=0;const t=now();angryUntil=t+9000;backUntil=t+6500;pose('angry',2400);anim('shake',500);petEl().classList.add('huff','blushing');snd('s_grumpy',.8);smoke();say(pick('angry'),2400);buzz([20,40,20]);drawBars();
- setTimeout(()=>{if(isAngry()){pose('back',3800);say(pick('back'),2400)}},2400);
+function getAngry(){annoy=0;sx('angry');const t=now();const ad=anOk('angry')?Math.round(anDur('angry',1.25)):2400;angryUntil=t+9000+ad-2400;backUntil=t+6500+ad-2400;pose('angry',ad,null,1.25);anim('shake',500);petEl().classList.add('huff','blushing');snd('s_grumpy',.8);smoke();say(pick('angry'),2400);buzz([20,40,20]);drawBars();
+ setTimeout(()=>{if(isAngry()){pose('back',3800);say(pick('back'),2400)}},ad);
  setTimeout(()=>{petEl().classList.remove('huff','blushing')},2200);
- setTimeout(()=>{if(angryUntil&&now()>=angryUntil-50)calm()},9050);
+ setTimeout(()=>{if(angryUntil&&now()>=angryUntil-50)calm()},9050+ad-2400);
  aiCtx()}
-function calm(){angryUntil=0;backUntil=0;annoy=0;setTimeout(drawBars,50);pose('happy',1600);anim('hop');hearts(4);say(pick('calm'));aiCtx()}
-function hug(){buzz([10,30,10]);anim('hug',1200);pose('happy',1800);blush(2000);hearts(8);snd('s_sparkle',.6);if(isAngry()){calm();return}say(pick('hug'));care('pet')}
+function calm(){const wb=curPose==='back';angryUntil=0;backUntil=0;annoy=0;setTimeout(drawBars,50);pose('happy',1600,wb?'reconcile':null,wb?1.2:0);anim('hop');hearts(4);say(pick('calm'));aiCtx()}
+function hug(){buzz([10,30,10]);sx(Math.random()<.5?'kiss':'hug');anim('hug',1200);pose('happy',1800);blush(2000);hearts(8);snd('s_sparkle',.6);if(isAngry()){calm();return}say(pick('hug'));care('pet')}
 function stroked(){if(isAngry()){pose('back',1800);say(pick('back'),1600);return}pose('happy',1500);blush();hearts(4);snd('s_sparkle',.4);say(pick('stroke'));care('pet')}
 /* sacudir el teléfono */
 let motionAsked=false,lastShake=0;
@@ -293,9 +348,9 @@ function foodDrag(b){const id=b.dataset.f;let g=null,sx=0,sy=0,moved=false;
  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
 async function eat(id){if(P.asleep){say(pick('asleepTap'));return}if(isAngry()){calmFood();}
  if(cur().hunger>=97){pose('base');anim('shake',500);say(pick('full'));return}
- busyAnim=true;let k=0;const chew=setInterval(()=>{$('pwSp').src=`${IMG}c_${k++%2?'base':'talk'}.webp`;if(k>7){clearInterval(chew)}},150);snd('s_munch',.8);
+ const ed=anOk('eat')?Math.round(anDur('eat',1.3)):0;if(ed)pose('happy',ed,'eat',1.3);else{busyAnim=true;let k=0;const chew=setInterval(()=>{$('pwSp').src=`${IMG}c_${k++%2?'base':'talk'}.webp`;if(k>7){clearInterval(chew)}},150)}snd('s_munch',.8);
  burstAt(.5,.4,['✨','🟡','🟤'],5,{size:12,dy:60,dx:0});
- const d=await care('feed',id);setTimeout(()=>{if(d){pose('happy',1700);anim('hop');hearts(3);say(pick('eat'))}else pose(idlePose())},1250);
+ const d=await care('feed',id);setTimeout(()=>{if(d){if(!ed)pose('happy',1700);anim('hop');hearts(3);say(pick('eat'))}else if(!ed)pose(idlePose())},ed?Math.max(400,ed*.6):1250);
  setTimeout(()=>{if($('pwTray').classList.contains('on'))tray(true)},400)}
 function calmFood(){angryUntil=0;backUntil=0;annoy=0;setTimeout(()=>say(pick('calm')),1400)}
 /* bañarlo: frotar con la esponja hace espuma */
@@ -325,11 +380,11 @@ async function bathEnd(done){bathing=false;elRoot.classList.remove('bathing');el
  foams.forEach((f,k)=>setTimeout(()=>f.animate([{opacity:1},{opacity:0,transform:'translateY(40px)'}],{duration:500,fill:'forwards'}).onfinish=()=>f.remove(),k*12));
  for(let k=0;k<14;k++)setTimeout(()=>{const r=petEl().getBoundingClientRect();bubble(r.left+Math.random()*r.width,r.top+r.height*(.2+Math.random()*.6))},k*90);
  const d=await care('bath');
- setTimeout(()=>{sh.remove();pose('happy',1800);anim('hop');burstAt(.5,.3,['✨','🌟','🫧'],10);snd('s_sparkle',.7);say(pick('bathDone'))},1500);return d}
+ setTimeout(()=>{sh.remove();pose('happy',1800,'bath',1.2);anim('hop');burstAt(.5,.3,['✨','🌟','🫧'],10);snd('s_sparkle',.7);say(pick('bathDone'))},1500);return d}
 /* dormir / despertar */
-async function light(){if(!P)return;if(P.asleep){pose('yawn',1700);snd('s_yawn',.6);const d=await care('wake');setTimeout(()=>{pose('wave',1500);say(pick('wake'))},1700);return d}
+async function light(){if(!P)return;sx('light_switch');setTimeout(ambVol,1200);if(P.asleep){pose('yawn',1700);snd('s_yawn',.6);const d=await care('wake');setTimeout(()=>{pose('wave',1500);say(pick('wake'))},1700);return d}
  tray(false);pose('yawn');snd('s_yawn',.6);say(pick('sleep'),2200);beep(220,.25,'sine',.05,.5);
- const d=await care('sleep');setTimeout(()=>{pose('sleep');zzz()},1100);return d}
+ const d=await care('sleep');setTimeout(()=>{pose('sleep');zzz();ambVol()},1100);return d}
 /* jugar: mantén la pelota en el aire */
 let game=null;
 function play(){if(P.asleep){tip('Está dormido. Enciende la luz 💡');return}if(cur().energy<8){pose('yawn',1800);say(pick('tired'));return}if(game)return;
@@ -355,10 +410,10 @@ function aiCtx(c){c=c||aiV||aiT;if(!c)return;try{const s=cur(),o=(P&&P.outfit)||
  c.sendContextualUpdate((EN()?'IMPORTANT: answer in English. ':'')+`MODO MASCOTA "Mi Colmillín": ahora eres Colmillín como mascota virtual del usuario dentro de la app de Honduras Secreta. Habla en primera persona, con respuestas cortas (1 o 2 frases), tierno, gracioso y un poquito coqueto, siempre apto para niños (nada de romance de adultos ni temas delicados). Puedes preguntar cosas al usuario y recordar lo que te cuente en esta conversación. Tu ánimo ahora: ${m}${m==='enojado'?' (un enojo gracioso porque te tocaron demasiado; se te pasa con un abrazo o comida)':''}. Tu panza está llena al ${Math.round(s.hunger)}%, limpieza ${Math.round(s.clean)}%, felicidad ${Math.round(s.fun)}%, energía ${Math.round(s.energy)}%. ${s.hunger<35?'Tienes hambre: pide con gracia que te den de comer (baleada, mango, tajadas, semita). ':''}${s.clean<35?'Estás sucio: pide un baño con burbujas. ':''}${s.energy<25?'Tienes sueño. ':''}${wear.length?'Llevas puesto: '+wear.join(', ')+'. ':''}Siempre llevas tu sombrero con el logo de Honduras Secreta. Si preguntan cómo ganar monedas: viendo episodios en la app, cumpliendo misiones y escaneando sellos del Pasaporte Secreto; cuidarte da poquitas.${H.prof&&H.prof.name?' El usuario se llama '+H.prof.name+'.':''}`)}catch(e){}}
 function aiMsg(m){const txt=(m.message||'').trim();if(!txt)return;const who=m.role||m.source;if(who==='user'||who==='human')return;
  say(txt.replace(/\*\*/g,''),aiV?0:Math.min(9000,2500+txt.length*55),true);if(!aiV){mouth(Math.min(4000,600+txt.length*40))}H.track('pet_ai',txt.slice(0,60))}
-function mouth(ms){talking=true;petEl().classList.add('talking');clearInterval(mouthT);let k=0;const t0=now();
+function mouth(ms){talking=true;setTimeout(ambVol,0);petEl().classList.add('talking');if(!(AN.cur&&AN.cur.n==='talk'))anPlay('talk',{loop:1});clearInterval(mouthT);let k=0;const t0=now();
  mouthT=setInterval(()=>{let open;if(aiV&&aiV.getOutputVolume){try{vol=aiV.getOutputVolume()}catch(e){vol=0}open=vol>.04}else open=k++%2===0;
-  $('pwSp').src=`${IMG}c_${open?'talk':'base'}.webp`;if(ms&&now()-t0>ms)stopMouth()},120)}
-function stopMouth(){clearInterval(mouthT);talking=false;petEl().classList.remove('talking');if(!busyAnim)pose(idlePose())}
+  if(!(AN.cur&&AN.cur.n==='talk'))$('pwSp').src=`${IMG}c_${open?'talk':'base'}.webp`;if(ms&&now()-t0>ms)stopMouth()},120)}
+function stopMouth(){clearInterval(mouthT);talking=false;setTimeout(ambVol,0);petEl().classList.remove('talking');if(AN.cur&&AN.cur.n==='talk')anPlay('idle',{loop:1});if(!busyAnim)pose(idlePose())}
 async function aiAsk(t){say('…',0,true);try{await H.loadAI();const {Conversation}=window.ElevenLabsClient;
   if(!aiT){aiT=await Conversation.startSession({agentId:H.AGENT,textOnly:true,connectionType:'websocket',overrides:EN()?{agent:{language:'en'}}:undefined,onMessage:aiMsg,onDisconnect:()=>{aiT=null},onError:()=>{}});aiCtx(aiT)}
   aiCtx(aiT);aiT.sendUserMessage(t);H.track('pet_chat',t.slice(0,60))}
@@ -372,7 +427,7 @@ async function voiceToggle(){const b=$('pwMic');if(aiV){try{await aiV.endSession
    onDisconnect:()=>{aiV=null;stopMouth();b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on')},
    onError:()=>{}});
   aiCtx(aiV);b.classList.add('on');b.textContent='⏹';H.track('pet_voice');lvLoop()}
- catch(e){H.toast(/permission|denied|NotAllowed/i.test(String(e&&e.name||e))?'Necesito permiso del micrófono para escucharte 🎙️':'No pude conectar la voz. Intenta de nuevo.');aiV=null}
+ catch(e){const den=/permission|denied|NotAllowed/i.test(String(e&&e.name||e));H.toast(den?'No tengo permiso del micrófono 🎙️ ¡Pero puedes escribirme aquí abajo!':'No pude conectar la voz. Escríbeme mientras tanto 💬');aiV=null;talkUI(true)}
  b.disabled=false}
 function lvLoop(){if(!aiV)return;let v=0;try{v=aiV.getInputVolume()}catch(e){}$('pwLv').querySelectorAll('i').forEach((i,k)=>i.style.height=Math.max(15,Math.min(100,v*300*(0.6+((k*37)%5)/6)))+'%');requestAnimationFrame(lvLoop)}
 function endAI(){try{aiV&&aiV.endSession()}catch(e){}try{aiT&&aiT.endSession()}catch(e){}aiV=null;aiT=null;stopMouth()}
@@ -395,8 +450,8 @@ async function playParrot(){const r=rec;rec=null;if(!recChunks.length){pose(idle
   const trem=c.createGain();trem.gain.value=.85;const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=11;lg.gain.value=.18;lfo.connect(lg).connect(trem.gain);
   const an=c.createAnalyser();an.fftSize=256;const out=c.createGain();out.gain.value=H.sndOn()?1.4:0;
   src.connect(hp).connect(pk).connect(trem).connect(an).connect(out).connect(c.destination);lfo.start();src.start();snd('s_squawk',.4);
-  const data=new Uint8Array(an.frequencyBinCount);talking=true;petEl().classList.add('talking');
-  const loop=()=>{if(!talking)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));$('pwSp').src=`${IMG}c_${m>14?'talk':'base'}.webp`;requestAnimationFrame(loop)};loop();
+  const data=new Uint8Array(an.frequencyBinCount);talking=true;petEl().classList.add('talking');anPlay('talk',{loop:1});
+  const loop=()=>{if(!talking)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));if(!AN.cur)$('pwSp').src=`${IMG}c_${m>14?'talk':'base'}.webp`;requestAnimationFrame(loop)};loop();
   src.onended=()=>{lfo.stop();talking=false;petEl().classList.remove('talking');pose('happy',1400);anim('hop');H.track('pet_parrot')}}
  catch(e){pose(idlePose());H.toast('No pude repetir eso. Intenta otra vez')}}
 
@@ -491,17 +546,28 @@ function drawBox(){tabs([],'',()=>{});const o=odds(),c=boxCost(),b=H.bal(),left=
  const go=async free=>{if(guest)return needAcc();if(!free&&b<c){H.toast(`Te faltan ${c-b} monedas. Gánalas viendo episodios ▶ y con misiones 📋`);return}openBox(free)};
  $('pwOpen').onclick=()=>go(false);if($('pwFree'))$('pwFree').onclick=()=>go(true)}
 async function openBox(free){const bx=$('pwBox');bx.classList.remove('idle');bx.classList.add('shaking');$('pwBody').querySelectorAll('button').forEach(b=>b.disabled=true);
- let k=0;const roll=setInterval(()=>{beep(300+k*25,.05,'square',.035);buzz(6);k++},110);const t0=now();let d=null,err=null;
+ const dr=sx('box_drumroll');let k=0;const roll=setInterval(()=>{if(!dr)beep(300+k*25,.05,'square',.035);buzz(6);k++},110);const t0=now();let d=null,err=null;
  try{d=await rpc('pet_box',{free:!!free})}catch(e){err=e}
  await new Promise(r=>setTimeout(r,Math.max(0,1700-(now()-t0))));clearInterval(roll);
  if(err){bx.classList.remove('shaking');bx.classList.add('idle');H.toast(ERR(err));drawBox();return}
+ H.track('pet_box',d.prize&&d.prize.id);if(!reduce&&await boxVideo(d,bx))return;
  bx.classList.remove('shaking');bx.classList.add('boom');snd('s_chest',.9);buzz([30,40,60]);
- setTimeout(()=>{apply(d);reveal(d)},420);H.track('pet_box',d.prize&&d.prize.id)}
+ setTimeout(()=>{apply(d);reveal(d)},420)}
+/* video de apertura según la rareza; la tapa se abre a los 3 s y el premio sale a los 3,5 s. Si falla, queda la animación CSS */
+function boxVideo(d,bx){return new Promise(ok=>{const r=(d.prize&&d.prize.rarity)||'comun',w=document.createElement('div');w.className='pw-boxv';
+ w.innerHTML=`<video muted playsinline webkit-playsinline preload="auto" poster="${IMG}extra/box_open_poster.webp" src="${IMG}extra/box_open_${r}.mp4"></video>`;
+ const v=w.querySelector('video');let lid=false,done=false,started=false;
+ const fin=()=>{if(done)return;done=true;bx.classList.remove('shaking');apply(d);reveal(d);buzz([30,40,60]);setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),700)},900)};
+ const fail=()=>{if(started)return fin();w.remove();ok(false)};
+ v.addEventListener('timeupdate',()=>{if(!lid&&v.currentTime>=3){lid=true;sx('box_open')||snd('s_chest',.9);buzz(30)}if(v.currentTime>=3.5)fin()});
+ v.addEventListener('ended',fin);v.addEventListener('error',fail);
+ setTimeout(()=>{if(!started)fail()},2500);setTimeout(()=>{if(!done)fin()},7000);
+ elRoot.appendChild(w);v.play().then(()=>{started=true;w.classList.add('on');ok(true)}).catch(fail)})}
 function reveal(d){const p=d.prize,i=IT(p.id)||p,rv=$('pwRev'),wearable=SLOTS.includes(p.kind);
  rv.innerHTML=`<div class="pw-card r-${p.rarity}"><span class="rays"></span><span class="rk">${RAR[p.rarity]}</span><div class="im">${itImg(Object.assign({},i,{img:p.img,kind:p.kind}))}</div><h3>${esc(EN()&&p.name_en?p.name_en:p.name)}</h3>
   <p>${d.dup?`¡Repetido! Se convirtió en +${d.coins} monedas`:p.kind==='food'?'¡A la despensa de Colmillín!':'¡Nuevo para Colmillín!'}</p>
   <div class="pw-bbtn">${wearable&&!d.dup?`<button class="pw-big g" id="pwPut" type="button">Ponérselo</button>`:''}<button class="pw-big b" id="pwOk" type="button">¡Genial!</button></div></div>`;
- rv.classList.add('on');H.confetti();if(p.rarity==='legendario'||p.rarity==='epico'){H.play('fanfare');setTimeout(H.confetti,700)}if(d.dup)coinFly(d.coins);
+ rv.classList.add('on');H.confetti();sx(d.dup?'coins_burst':'reveal_'+(p.rarity||'comun'));if(p.rarity==='legendario'||p.rarity==='epico'){H.play('fanfare');setTimeout(H.confetti,700)}if(d.dup)coinFly(d.coins);
  $('pwOk').onclick=()=>{rv.classList.remove('on');drawBox()};if($('pwPut'))$('pwPut').onclick=()=>{rv.classList.remove('on');closePanel();wear(p.kind,p.id)}}
 
 /* calendario de 7 días */
@@ -539,10 +605,10 @@ let pushed=false;
 async function open(){if(opened)return;if(!elRoot){await cssReady;build()}
  guest=!H.user;if(guest&&(!P||!P._g))loadGuest();
  if(!guest&&(!P||P._g)){const c=H.ls.get('pet_cache',null);loadGuest();P._g=null;P.streak=0;P.outfit={hat:'explorer',room:'arbol'};if(c){P.stats=c.s;P.t0=c.t;P.asleep=c.a}}
- preload(['base','talk','happy','sleep']);setTimeout(()=>preload(SPR),1200);
+ preload(['base','talk','happy','sleep']);setTimeout(()=>preload(SPR),1200);anLoad().then(()=>{if(opened&&!busyAnim&&!talking)pose(idlePose())});
  drawAll();elRoot.classList.add('on');document.body.classList.add('petOn');opened=true;H.closeAll();
  if(!history.state||!history.state.pet){history.pushState({pet:1},'');pushed=true}
- H.track('pet_open');life();ITEMSload();
+ H.track('pet_open');life();ITEMSload();sx('room_open');setTimeout(ambOn,600);setTimeout(()=>{if(opened&&Math.random()<.5)sx('flirty_whistle')},2600);
  setTimeout(()=>{if(!opened)return;pose('wave',1800);anim('hop');snd('s_squawk',.5);say(pick('hola'),2600)},450);
  if(P.asleep)setTimeout(zzz,800);
  if(!guest){try{const d=await rpc('pet_open');apply(d);if(d.login_reward>0){setTimeout(()=>{panel('cal');drawCal(d.login_reward);coinFly(d.login_reward)},1600)}}catch(e){}}
@@ -550,10 +616,10 @@ async function open(){if(opened)return;if(!elRoot){await cssReady;build()}
 function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&history.state.pet){history.back();return}
  pushed=false;opened=false;endAI();if(rec)stopRec();if(game){game.alive=false;game.b.remove();game.sc.remove();game=null}if(bathing)bathEnd(false);
  tray(false);talkUI(false);closePanel();$('pwRev').classList.remove('on');saveGuest();cache();
- elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);clearTimeout(blinkT);H.drawPts();badge();
+ elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);anStop();ambOff();clearTimeout(blinkT);H.drawPts();badge();
  if(location.hash==='#colmillin')history.replaceState(history.state,'','#turismo')}
 addEventListener('popstate',()=>{if(opened)close(true)});
-const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=2';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
+const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=3';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
 let itemsLoaded=false;
 async function ITEMSload(){if(itemsLoaded||!H.SB)return;try{const {data}=await H.SB.from('pet_items').select('id,kind,name,name_en,img,cost,rarity,in_shop,in_box,effect,sort,active').order('sort');if(data&&data.length){ITEMS=data;itemsLoaded=true;if(opened)drawAll()}}catch(e){}}
 /* aviso en el botón de la app cuando le falta algo */

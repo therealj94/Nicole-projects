@@ -65,6 +65,12 @@ body.petOn .sheet{z-index:56}body.petOn .toast{z-index:70;bottom:calc(150px + va
 .pw-pet.noacc .acc{opacity:0}
 .pw-pet .hatw{translate:0 -3.6%;position:absolute;inset:0;pointer-events:none;transform-origin:50% 8%;transition:transform .25s var(--ease)}
 .pw-pet.noacc .hatw{opacity:1}
+.pw-pet .pw-cv{position:absolute;left:-6.25%;top:-9.67%;width:112.5%;height:114.51%;pointer-events:none;opacity:0;transition:opacity .12s;filter:drop-shadow(0 12px 14px #0005)}
+.pw-pet img.sp{transition:opacity .12s}
+.pw-pet.anim .pw-cv{opacity:1}.pw-pet.anim img.sp{opacity:0}
+.pw-pet.anim .hatw,.pw-pet.anim img[data-s=eyes]{transition:transform .06s linear}
+.pw-pet.anim img[data-s=eyes]{transform-origin:50% 8%}
+.pw-pet.anx .acc:not(.hatw){opacity:0}
 .pw-pet.hatoff .hatw{animation:pwHatOff 2.4s var(--ease) both}
 @keyframes pwHatOff{0%{transform:none}18%{transform:translate(28%,-18%) rotate(30deg)}38%{transform:translate(42%,62%) rotate(80deg)}52%{transform:translate(40%,58%) rotate(70deg)}70%{transform:translate(10%,-8%) rotate(-8deg)}100%{transform:none}}
 .pw-pet .blush{position:absolute;top:27%;width:14%;height:6%;border-radius:50%;background:#ff6b9a;filter:blur(6px);opacity:0;transition:opacity .4s;pointer-events:none}
@@ -317,3 +323,7 @@ body.petOn .sheet{z-index:56}body.petOn .toast{z-index:70;bottom:calc(150px + va
 body.lock .pfab{display:none}
 body.petOn .confetti{z-index:85}
 .chead .cpet{margin-left:auto;width:42px;height:42px;flex:none;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 8px #0003;display:grid;place-items:center}
+
+.pw-boxv{position:absolute;inset:0;z-index:29;display:grid;place-items:center;background:radial-gradient(#1d1446,#08061a);opacity:0;transition:opacity .35s}
+.pw-boxv.on{opacity:1}.pw-boxv.out{opacity:0}
+.pw-boxv video{width:min(86vw,460px);aspect-ratio:1;border-radius:24px;display:block}
