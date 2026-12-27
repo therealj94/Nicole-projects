@@ -137,8 +137,21 @@ header .logo{height:clamp(52px,9vw,72px);width:auto;margin-right:auto;cursor:poi
 
 /* pestañas */
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + var(--bot));z-index:20;width:min(560px,calc(100% - 20px));background:#ffffffeb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:28px;box-shadow:0 14px 40px #14204a26,inset 0 0 0 1px #fff;padding:6px}
-.tabs .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.tabs .pill{position:absolute;top:0;bottom:0;width:20%;border-radius:22px;background:color-mix(in srgb,var(--k) 14%,#fff);transition:transform .45s var(--ease),background .3s}
+.tabs .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.tabs .ctab{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:inherit;font-size:12px;font-weight:900;color:var(--ink);padding-bottom:6px;-webkit-tap-highlight-color:transparent}
+.tabs .ctab .cring{position:absolute;left:50%;top:-34px;width:74px;height:74px;margin-left:-37px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#e63b2e,#f7a823,#ffd23f,#3fb96b,#1fa3d6,#7b4dd6,#e6408f,#e63b2e);box-shadow:0 10px 24px #e63b2e55,0 0 0 5px #fff;animation:ctSpin 6s linear infinite}
+.tabs .ctab .cdisc{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff6d6,#ffc94d 70%,#f39a1e);overflow:hidden;position:relative;animation:ctSpin 6s linear infinite reverse}
+.tabs .ctab .cdisc img{position:absolute;left:50%;bottom:-6px;width:84%;transform:translateX(-50%);filter:drop-shadow(0 3px 3px #0003);animation:ctBob 2.4s ease-in-out infinite}
+.tabs .ctab .clbl{position:relative;margin-top:44px;background:linear-gradient(90deg,#e63b2e,#f7a823);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tabs .ctab .hrt{display:grid;place-items:center;font-size:12px;position:absolute;top:-34px;right:calc(50% - 40px);width:22px;height:22px;border-radius:50%;background:var(--m);border:2px solid #fff;box-shadow:0 2px 6px #0004;animation:pwPing 1.3s ease-in-out infinite}
+.tabs .ctab .hrt[hidden]{display:none}
+.tabs .ctab:active .cring{transform:scale(.92)}
+.tabs .ctab::before{content:"";position:absolute;left:50%;top:-30px;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(circle,#ffd23f66,transparent 65%);animation:ctGlow 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes ctSpin{to{transform:rotate(360deg)}}
+@keyframes ctBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+@keyframes ctGlow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.tabs .ctab *,.tabs .ctab::before{animation:none!important}}
+.tabs .pill{position:absolute;top:0;bottom:0;width:16.6667%;border-radius:22px;background:color-mix(in srgb,var(--k) 14%,#fff);transition:transform .45s var(--ease),background .3s}
 .tabs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px 6px;text-decoration:none;font-size:12px;font-weight:900;color:var(--soft);transition:color .3s}
 .tabs a img{width:40px;height:40px;transition:transform .45s var(--ease);filter:saturate(.75)}
 .tabs a[aria-current=page]{color:var(--ink)}
@@ -512,6 +525,7 @@ main{padding-bottom:calc(200px + var(--bot))}
  <span class="pill" id="pill"></span>
  <a href="#turismo" style="--k:var(--g)"><img src="img/ic_turismo.png" alt="">Turismo</a>
  <a href="#episodios" style="--k:var(--m)"><img src="img/ic_episodios.png" alt="">Episodios</a>
+ <button class="ctab" type="button" data-pet aria-label="Mi Colmillín"><span class="cring"><span class="cdisc"><img src="img/pet/avatar.webp" alt=""></span></span><span class="clbl">Colmillín</span><span class="hrt" data-pet-need hidden></span></button>
  <a href="#puntos" style="--k:var(--o)"><img src="img/ic_puntos.png" alt="">Puntos</a>
  <a href="#tienda" style="--k:var(--p)"><img src="img/ic_tienda.png" alt="">Tienda</a>
  <a href="#mas" style="--k:var(--b)"><img src="img/ic_mas.png" alt="">Más</a>
@@ -665,7 +679,7 @@ main{padding-bottom:calc(200px + var(--bot))}
  <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 punto (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 puntos al día.</p>
 </div></div>
 
-<button class="pfab" id="pfab" type="button" data-pet aria-label="Abrir Mi Colmillín"><img src="img/pet/avatar.webp" alt=""><span class="hrt" data-pet-need hidden></span></button>
+<button class="pfab" id="pfab" type="button" data-pet aria-label="Abrir Mi Colmillín" hidden style="display:none"><img src="img/pet/avatar.webp" alt=""><span class="hrt" data-pet-need hidden></span></button>
 <button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="fq"><b>Colmillín</b><span>Pregúntale a Colmillín…</span></span><span class="fmic" aria-hidden="true">🎙️</span><span class="bub" hidden></span></button>
 
 <div class="sheet" id="sChat" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="box chatbox">
@@ -1218,7 +1232,7 @@ let first=true;
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'turismo';
  document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));
  const tabs=[...document.querySelectorAll('#tabs a')];tabs.forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- const i=views.indexOf(v);$('pill').style.transform=`translateX(${i*100}%)`;$('pill').style.setProperty('--k',tabs[i].style.getPropertyValue('--k'));
+ const i=views.indexOf(v);$('pill').style.transform=`translateX(${(i>1?i+1:i)*100}%)`;$('pill').style.setProperty('--k',tabs[i].style.getPropertyValue('--k'));
  if(!first){play('whoosh');track('tab',v)}first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
 function drawAll(){drawOps();drawReel();drawPts();if(typeof drawNews==='function'&&NEWS)drawNews();else $('dot').style.display=st.notif?'none':''}

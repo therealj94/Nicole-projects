@@ -63,7 +63,7 @@ body.petOn .sheet{z-index:56}body.petOn .toast{z-index:70;bottom:calc(150px + va
 .pw-pet img.sp{inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px #0006)}
 .pw-pet .acc{position:absolute;inset:0;pointer-events:none;transition:opacity .25s}
 .pw-pet.noacc .acc{opacity:0}
-.pw-pet .hatw{translate:0 -7%;position:absolute;inset:0;pointer-events:none;transform-origin:50% 8%;transition:transform .25s var(--ease)}
+.pw-pet .hatw{translate:0 -3.6%;position:absolute;inset:0;pointer-events:none;transform-origin:50% 8%;transition:transform .25s var(--ease)}
 .pw-pet.noacc .hatw{opacity:1}
 .pw-pet.hatoff .hatw{animation:pwHatOff 2.4s var(--ease) both}
 @keyframes pwHatOff{0%{transform:none}18%{transform:translate(28%,-18%) rotate(30deg)}38%{transform:translate(42%,62%) rotate(80deg)}52%{transform:translate(40%,58%) rotate(70deg)}70%{transform:translate(10%,-8%) rotate(-8deg)}100%{transform:none}}

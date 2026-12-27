@@ -30,7 +30,7 @@ const POS={explorer:[64,50,-11],navidad:[60,52,-12.5],pescador:[62,50,-10],paja:
 const SPR=['base','talk','happy','sleep','sad','wave','dizzy','surprised','angry','back','yawn','fallen','scratch','point'];
 const NOACC={back:1,fallen:1};
 /* el sombrero nunca se quita: en poses distintas se mueve con la cabeza */
-const HATPOSE={back:'translate(4%,1%) rotate(9deg)',fallen:'translate(-48%,29%) rotate(-84deg) scale(.88)',angry:'translate(0,2%)',dizzy:'rotate(-4deg)'};
+const HATPOSE={wave:'translate(3.4%,0.4%) rotate(3deg)',back:'translate(6.6%,0) rotate(6deg)',angry:'translate(2.6%,0) rotate(4deg)',point:'translate(2.2%,1%) rotate(3deg)',surprised:'translate(0,-1.6%)',scratch:'translate(.3%,0) rotate(-2deg)',dizzy:'rotate(-4deg)',fallen:'translate(30%,52%) rotate(14deg) scale(.9)'};
 
 /* ---------- frases (cortas, tiernas y graciosas; nunca agresivas) ---------- */
 const PH={
