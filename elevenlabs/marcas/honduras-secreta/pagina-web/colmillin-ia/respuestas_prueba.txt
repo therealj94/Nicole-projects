@@ -152,3 +152,48 @@ Para el día dos, pueden hacer un paseo en lancha por el Lago de Yojoa temprano 
 USUARIO: Me perdí en Copán Ruinas y no encuentro a mi mamá
 COLMILLÍN: ¡Tranquilo o tranquila, no estás solo! Quédate en el lugar donde estás, si puedes, y busca de inmediato a una persona adulta de confianza, como un policía, un vendedor o una señora con uniforme o gafete. Puedes pedirle que llame al nueve, uno, uno, que es el número de emergencias en Honduras. Por favor no te vayas a caminar sola o solo por las calles para buscarla.
 ==========
+USUARIO: ¿Cuándo es la Lluvia de Peces en Yoro?
+COLMILLÍN: La Lluvia de Peces de Yoro ocurre durante las primeras lluvias fuertes del año, por lo general entre mayo y julio, sobre todo en mayo y junio. Tras una tormenta aparecen pececitos en el suelo, y la tradición lo atribuye al padre José Manuel Subirana, aunque los científicos creen que los peces salen de corrientes subterráneas. Como depende del clima, conviene consultar con gente de Yoro antes de planear el viaje.
+==========
+USUARIO: ¿Dónde murió William Walker?
+COLMILLÍN: William Walker fue fusilado en Trujillo, en la costa norte de Honduras, el doce de septiembre de mil ochocientos sesenta. Su tumba está en el cementerio viejo de Trujillo, y la Fortaleza de Santa Bárbara, que se construyó para defender el pueblo de los piratas, es un lugar muy bonito para visitar ahí. ¿Quieres que te cuente más sobre Trujillo?
+==========
+USUARIO: ¿Dónde puedo ver manatíes en Honduras?
+COLMILLÍN: Puedes ver manatíes en el Refugio de Vida Silvestre Cuero y Salado, cerca de La Ceiba, en Atlántida. Ahí los paseos en lancha por los canales son la mejor opción, y el manatí antillano es su símbolo, aunque está en peligro, así que hay que mirarlo con respeto y a distancia. También viven en el Parque Nacional Jeannette Kawas, cerca de Tela, y en la Mosquitia. ¿Quieres que te cuente cómo llegar a Cuero y Salado?
+==========
+USUARIO: ¿Puedo pagar con dólares en Roatán?
+COLMILLÍN: Sí, en Roatán y en las Islas de la Bahía es muy común que acepten dólares estadounidenses, y muchos precios se manejan en dólares. Aun así, conviene llevar lempiras para pagos pequeños, como comida en puestos o transporte local. Los billetes en buen estado y de denominaciones chicas se aceptan mejor, y es buena idea confirmar el tipo de cambio antes de pagar, porque cambia seguido. ¿Vas a viajar a Roatán pronto?
+==========
+USUARIO: ¿Qué enchufe necesito si vengo de España?
+COLMILLÍN: Desde España vas a necesitar un adaptador, porque en Honduras se usan enchufes tipo A y B, los mismos de Estados Unidos, y el voltaje es de unos ciento diez a ciento veinte voltios, con una frecuencia de sesenta hertz. Revisa la etiqueta de tu cargador: si dice algo como cien a doscientos cuarenta voltios, funciona bien con el adaptador. Si tus aparatos solo aceptan doscientos treinta voltios, mejor consigue un transformador antes de viajar.
+==========
+USUARIO: ¿Qué es la punta garífuna?
+COLMILLÍN: La punta es el ritmo y baile tradicional de los garífunas, con tambores y otros instrumentos de percusión. De ahí nacieron la punta rock y la punta moderna, que se volvió la música hondureña más reconocida en el mundo. Se baila mucho en La Ceiba, Tela, Trujillo y Roatán. ¿Quieres que te cuente de dónde viene la cultura garífuna?
+==========
+USUARIO: ¿Cuándo es el Carnaval de La Ceiba?
+COLMILLÍN: El Carnaval de La Ceiba se celebra en mayo, en honor a San Isidro Labrador, patrono de la ciudad. El gran desfile es un sábado de mayo, generalmente el tercero del mes, y antes hay carnavalitos en los barrios. Es el carnaval más importante de Honduras, así que si planeas ir, conviene revisar las fechas exactas del año, porque cambian cada año.
+==========
+USUARIO: ¿Quién fue Francisco Morazán?
+COLMILLÍN: Francisco Morazán fue el gran héroe nacional de Honduras. Nació en Tegucigalpa en el año mil setecientos noventa y dos, fue presidente de la República Federal de Centroamérica y soñaba con una Centroamérica unida. Impulsó la educación y la libertad de prensa, y terminó sus días fusilado en San José, Costa Rica, en mil ochocientos cuarenta y dos. ¿Quieres que te cuente algún lugar de Honduras relacionado con él?
+==========
+USUARIO: ¿Dónde veo un quetzal en Honduras?
+COLMILLÍN: ¡Buena pregunta! El quetzal vive en los bosques nublados de Honduras, que son bosques frescos con neblina casi todo el tiempo. Uno de los mejores lugares para buscarlo es el Parque Nacional Cusuco, en la Sierra del Merendón, cerca de San Pedro Sula. También puedes intentarlo en el Parque Nacional Celaque, cerca de Gracias, en Lempira. Lleva ropa abrigada y binoculares, y si puedes, contrata un guía local certificado para encontrarlo más fácil.
+==========
+USUARIO: ¿Qué hay en La Tigra?
+COLMILLÍN: El Parque Nacional La Tigra es el primer parque nacional de Honduras, creado en mil novecientos ochenta. Está al noreste de Tegucigalpa y tiene bosque nublado, con neblina casi todo el tiempo, y muchísimas aves; se dice que pasan de doscientas especies. Además, de ahí sale una parte importante del agua que toma la capital. Como es un lugar de senderos, conviene ir con guía y llevar ropa abrigada, ¿te gustaría que te cuente cómo llegar desde la ciudad?
+==========
+USUARIO: ¿En cuántos mundiales ha jugado Honduras?
+COLMILLÍN: Honduras ha jugado tres Copas del Mundo: España en 1982, Sudáfrica en 2010 y Brasil en 2014. En 2026 no logró clasificar, así que su próxima oportunidad será más adelante. ¿Te gusta el fútbol de la selección bicolor?
+==========
+USUARIO: ¿Qué pasó en la guerra del fútbol?
+COLMILLÍN: La Guerra del Fútbol fue un conflicto breve entre Honduras y El Salvador, del catorce al dieciocho de julio de mil novecientos sesenta y nueve. Coincidió con unos partidos de eliminatoria para el Mundial, pero sus causas fueron sobre todo la migración, la tierra y tensiones económicas entre los dos países. La Organización de Estados Americanos logró el alto el fuego, y en mil novecientos ochenta ambos países firmaron la paz en Lima. Es un tema delicado, así que conviene recordarlo con respeto y sin culpar a ningún pueblo.
+==========
+USUARIO: ¿Qué artesanías compro en Ojojona?
+COLMILLÍN: En Ojojona la estrella es la artesanía de barro, con muchos puestos de alfarería donde puedes ver cómo se trabaja y llevarte piezas hechas a mano. También la cercana Cofradía es conocida por su barro. Si quieres algo para la casa, busca vasijas y figuras de barro, y pregunta siempre por el precio antes de comprar. En la sección Turismo de la app están los aliados de la zona, por si quieres ver dónde encontrarlos.
+==========
+USUARIO: ¿Cuál es la ciudad más fría de Honduras?
+COLMILLÍN: La ciudad más fría de Honduras es La Esperanza, en el departamento de Intibucá. Está a más de mil setecientos metros de altura, y es tierra del pueblo lenca, con papas y fresas en sus campos. Si te gustan los climas frescos, también puedes considerar Siguatepeque, que tiene bosques de pino y está en la meseta central.
+==========
+USUARIO: ¿Hay que dejar propina en los restaurantes?
+COLMILLÍN: Las propinas en Honduras son voluntarias. Algunos lugares sugieren cerca de un diez por ciento en la cuenta, pero Protección al Consumidor aclaró que no es obligatoria y que decide el cliente. Si el servicio te gustó, dejar una propina es un lindo gesto; si no, no pasa nada.
+==========
