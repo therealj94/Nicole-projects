@@ -149,11 +149,12 @@ function build(){
  const r=document.createElement('div');r.id='pet';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.setAttribute('aria-label','Mi Colmillín');
  r.innerHTML=`<div class="pw-bg" id="pwBg"></div><div class="pw-glow"></div><div class="pw-dust" id="pwDust"></div><div class="pw-night"></div><div class="pw-stars" id="pwStars"></div><div class="pw-vig"></div>
  <div class="pw-top"><button class="pw-x" id="pwX" type="button" aria-label="Salir">‹</button><div class="pw-ttl"><b>Mi Colmillín</b><span class="pw-mood" id="pwMood"></span></div>
-  <button class="pw-streak" id="pwStreak" type="button" aria-label="Racha de días">🔥 <span id="pwStreakN">0</span></button><button class="pw-coins" id="pwCoins" type="button" aria-label="Mis monedas"><img src="img/coin.png" alt=""><span id="pwCoinN">0</span></button></div>
+  <button class="pw-streak pw-bell" data-p="push" type="button" aria-label="Avisos de Colmillín">🔔</button><button class="pw-streak" id="pwStreak" type="button" aria-label="Racha de días">🔥 <span id="pwStreakN">0</span></button><button class="pw-coins" id="pwCoins" type="button" aria-label="Mis monedas"><img src="img/coin.png" alt=""><span id="pwCoinN">0</span></button></div>
  <div class="pw-bars" id="pwBars">${[['hunger','🍗','Comida','var(--o)'],['clean','🫧','Baño','var(--c)'],['fun','💛','Ánimo','var(--y)'],['energy','⚡','Energía','var(--g)']].map(([k,i,l,c])=>`<div class="pw-bar" data-k="${k}" style="--k:${c}" title="${l}"><span class="ic">${i}</span><span class="lb">${l}</span><span class="tr"><i></i></span></div>`).join('')}</div>
- <div class="pw-left"><button class="pw-btn" style="--k:var(--p)" data-p="cal" type="button"><span class="ic">📅</span><span>Premios</span></button><button class="pw-btn" style="--k:var(--b)" data-p="push" type="button"><span class="ic">🔔</span><span>Avisos</span></button></div>
- <div class="pw-side"><button class="pw-btn" style="--k:var(--m)" data-p="shop" type="button"><span class="ic">🛍️</span><span>Tienda</span></button><button class="pw-btn" style="--k:var(--p)" data-p="ward" type="button"><span class="ic">👕</span><span>Vestidor</span></button>
+ <!-- izquierda: lo que te da premios · derecha: jugar y vestir -->
+ <div class="pw-left"><button class="pw-btn" style="--k:var(--p)" data-p="cal" type="button"><span class="ic">📅</span><span>Regalo</span></button>
   <button class="pw-btn" style="--k:var(--g)" data-p="miss" type="button"><span class="ic">📋</span><span>Misiones</span><b class="dot" id="pwMDot" hidden></b></button><button class="pw-btn" style="--k:var(--o)" data-p="box" type="button"><span class="ic">🎁</span><span>Caja</span><b class="dot" id="pwBDot" hidden></b></button></div>
+ <div class="pw-side"><button class="pw-btn" style="--k:var(--m)" data-p="shop" type="button"><span class="ic">🛍️</span><span>Tienda</span></button><button class="pw-btn" style="--k:var(--p)" data-p="ward" type="button"><span class="ic">👕</span><span>Vestidor</span></button></div>
  <div class="pw-stage" id="pwStage"><div class="pw-floor"></div><img class="pw-ride" id="pwRide" alt="" hidden>
   <div class="pw-pet" id="pwPet" aria-label="Colmillín: hazle cosquillas o mantén presionado para abrazarlo" role="img">
    <div class="pw-say" id="pwSay"></div>
@@ -180,7 +181,7 @@ function build(){
  const stars=$('pwStars');for(let k=0;k<(LITE?24:40);k++){const i=document.createElement('i');i.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*2.4}s`;stars.appendChild(i)}
  const dirt=$('pwDirt');[[38,52,16],[60,62,13],[45,74,12],[30,40,9],[64,44,10]].forEach(([x,y,s])=>{const i=document.createElement('i');i.style.cssText=`left:${x}%;top:${y}%;width:${s}%;height:${s*.8}%`;dirt.appendChild(i)});
  $('pwX').onclick=()=>close();
- $('pwCoins').onclick=()=>panel('box');$('pwStreak').onclick=()=>{H.toast(P&&P.streak?`¡${P.streak} ${P.streak>1?'días':'día'} seguidos cuidándome!`:'Cuídame cada día para hacer una racha 🔥')};
+ $('pwCoins').onclick=()=>panel('shop');$('pwStreak').onclick=()=>{H.toast(P&&P.streak?`¡${P.streak} ${P.streak>1?'días':'día'} seguidos cuidándome!`:'Cuídame cada día para hacer una racha 🔥')};
  r.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pop();panel(b.dataset.p)});
  r.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>action(b.dataset.a,b));
  $('pwPX').onclick=closePanel;
@@ -207,7 +208,7 @@ function drawBars(){const s=cur();elRoot.querySelectorAll('.pw-bar').forEach(b=>
  if(s.clean>=25)elRoot.querySelectorAll('.pw-fly').forEach(x=>x.remove());
  $('pwStreakN').textContent=P?P.streak||0:0;$('pwCoinN').textContent=H.bal();$('pwPC').textContent=H.bal();
  $('pwLight').textContent=P&&P.asleep?'💡':'🌙';$('pwLightL').textContent=P&&P.asleep?'Despertar':'Dormir';elRoot.classList.toggle('dark',!!(P&&P.asleep));
- $('pwBDot').hidden=!(P&&P.free_box);$('pwBDot').textContent='';}
+ $('pwBDot').hidden=guest||!(P&&P.free_box);$('pwBDot').textContent='';}
 function drawAll(){if(!elRoot)return;drawOutfit();drawBars();if(!busyAnim)pose(idlePose())}
 function idlePose(){const m=mood();return m==='dormido'?'sleep':m==='enojado'?(backUntil>now()?'back':'angry'):m==='triste'?'sad':'base'}
 
@@ -528,7 +529,7 @@ async function playParrot(){const r=rec;rec=null;if(!recChunks.length){pose(idle
 
 /* ---------- paneles: tienda, vestidor, misiones, caja, premios, avisos ---------- */
 let pnl='',pTab='';
-function panel(k,tab){if(game)return;tray(false);talkUI(false);if(bathing)bathEnd(false);pnl=k;pTab=tab||pTab;const T={shop:'Tienda de Colmillín',ward:'Vestidor',miss:'Misiones',box:'Caja misteriosa',cal:'Premio diario',push:'Avisos de Colmillín'};
+function panel(k,tab){if(game)return;tray(false);talkUI(false);if(bathing)bathEnd(false);pnl=k;pTab=tab||pTab;const T={shop:'Tienda de Colmillín',ward:'Vestidor',miss:'Misiones',box:'Caja misteriosa',cal:'Regalo del día',push:'Avisos de Colmillín'};
  $('pwPT').textContent=T[k];$('pwPC').textContent=H.bal();$('pwTabs').innerHTML='';$('pwBody').innerHTML='<p class="pw-note">Cargando…</p>';$('pwPanel').classList.add('on');H.track('pet_panel',k);
  ({shop:drawShop,ward:drawWard,miss:drawMiss,box:drawBox,cal:drawCal,push:drawPush})[k]()}
 function closePanel(){$('pwPanel').classList.remove('on');pnl=''}
@@ -757,7 +758,7 @@ function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&hi
  elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);anStop();ambOff();clearTimeout(blinkT);H.drawPts();badge();
  if(location.hash==='#colmillin')history.replaceState(history.state,'','#turismo')}
 addEventListener('popstate',()=>{if(opened)close(true)});
-const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=7';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
+const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=8';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
 let itemsLoaded=false;
 async function ITEMSload(){if(itemsLoaded||!H.SB)return;try{const {data}=await H.SB.from('pet_items').select('id,kind,name,name_en,img,cost,rarity,in_shop,in_box,effect,sort,active').order('sort');if(data&&data.length){ITEMS=data;itemsLoaded=true;if(opened)drawAll()}}catch(e){}}
 /* aviso en el botón de la app cuando le falta algo */
@@ -765,6 +766,6 @@ function badge(){const c=H.ls.get('pet_cache',null);let need='';if(c){const h=(n
   if(s.hunger-4*h<35&&!c.a)need='🍽️';else if(s.clean-2.5*h<30)need='🛁';else if(s.fun-3*h<30&&!c.a)need='💛'}
  document.querySelectorAll('[data-pet-need]').forEach(e=>{e.textContent=need?(e.dataset.petNeed==='txt'?(need==='🍽️'?'¡Tiene hambre!':need==='🛁'?'¡Necesita un baño!':'¡Te extraña!'):need):'';e.hidden=!need})}
 badge();setInterval(badge,60000);
-window.HSPet={open,close,badge,_pose:(n)=>pose(n),_an:()=>({cur:AN.cur&&AN.cur.n,set:AN.set,lite:LITE,live:Object.keys(AN.img).filter(k=>AN.img[k].ready),mb:Math.round(Object.keys(AN.img).filter(k=>AN.img[k].ready).reduce((t,k)=>{const i=AN.img[k].src;return t+(i.width||i.naturalWidth)*(i.height||i.naturalHeight)*4},0)/1e6)}),_play:n=>{anSheet(n);return anPlay(n,{next:{n:'idle',o:{loop:1}}})},onAuth(){const g=!H.user;if(g!==guest){P=null;guest=g}if(opened){if(guest)loadGuest();else{if(!P){loadGuest();P._g=null}refresh();mDotRefresh()}drawAll()}if(!g)refAuto()}};
+window.HSPet={open,close,badge,panel:(k,t)=>panel(k,t),_pose:(n)=>pose(n),_an:()=>({cur:AN.cur&&AN.cur.n,set:AN.set,lite:LITE,live:Object.keys(AN.img).filter(k=>AN.img[k].ready),mb:Math.round(Object.keys(AN.img).filter(k=>AN.img[k].ready).reduce((t,k)=>{const i=AN.img[k].src;return t+(i.width||i.naturalWidth)*(i.height||i.naturalHeight)*4},0)/1e6)}),_play:n=>{anSheet(n);return anPlay(n,{next:{n:'idle',o:{loop:1}}})},onAuth(){const g=!H.user;if(g!==guest){P=null;guest=g}if(opened){if(guest)loadGuest();else{if(!P){loadGuest();P._g=null}refresh();mDotRefresh()}drawAll()}if(!g)refAuto()}};
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin')open()});
 })();

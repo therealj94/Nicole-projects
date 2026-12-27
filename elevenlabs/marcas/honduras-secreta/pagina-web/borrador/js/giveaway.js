@@ -43,7 +43,7 @@ function build(){
  <div class="cd"></div></div></div><span class="fine">${en?'Free, no purchase. Rules apply.':'Gratis, sin compra. Aplican bases.'}</span>`;
  a.onclick=a.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;try{window.HS&&HS.play&&HS.play('tap')}catch(x){}
   if(window.HSLvl)HSLvl.open('prizes');else location.hash='#premios'};
- sec.insertBefore(a,sec.firstElementChild);render(a);setInterval(()=>render(a),30000);
+ const box=document.getElementById('homePrize');if(box)box.appendChild(a);else sec.insertBefore(a,sec.firstElementChild);render(a);setInterval(()=>render(a),30000);
 }
 function rebuild(){const o=document.getElementById('gvw');if(o)o.remove();build()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();

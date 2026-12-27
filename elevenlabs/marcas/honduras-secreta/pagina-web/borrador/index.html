@@ -9,7 +9,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Honduras Secreta">
 <meta name="application-name" content="Honduras Secreta">
-<meta name="description" content="Descubre los secretos de Honduras: episodios animados de Colmillín, operadores turísticos por destino, puntos por ver videos y tienda.">
+<meta name="description" content="Descubre los secretos de Honduras: episodios animados de Colmillín, operadores turísticos por destino, monedas por ver videos, juegos y tienda.">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="Honduras Secreta">
 <meta property="og:description" content="Descubre los secretos de Honduras con Colmillín y sus amigos.">
@@ -33,7 +33,7 @@
 <link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/mascota.css?v=7">
+<link rel="stylesheet" href="css/mascota.css?v=8">
 <link rel="stylesheet" href="css/tour.css?v=3">
 <style>
 :root{color-scheme:light;--ink:#14204a;--soft:#5b6583;--line:#e8ebf3;--tint:#f4f6fc;
@@ -497,6 +497,72 @@ main{padding-bottom:calc(190px + var(--bot))}
 .leadsum{background:#f3f7ff;border-radius:16px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.5;color:var(--ink);text-align:left}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* === Orden 27: billetera, inicio por secciones, premios en un lugar, ajustes === */
+header .in{gap:8px}
+.chip.wal{padding:4px 12px 4px 6px;gap:0;min-height:44px}
+.chip.wal .wi{display:flex;align-items:center;gap:3px;font-size:15px;line-height:1}
+.chip.wal .wi+.wi{margin-left:8px}
+.chip.wal img{width:26px;height:26px;object-fit:contain}
+.chip.wal b{font-weight:900}
+@media(max-width:420px){header .in{gap:6px;padding:6px 10px}header .logo{height:44px}.chip.wal{padding:3px 9px 3px 4px;min-height:42px}.chip.wal .wi{font-size:14px}.chip.wal .wi+.wi{margin-left:5px}.chip.wal img{width:22px;height:22px}}
+.hs-t{margin:26px 0 12px;font-size:clamp(24px,6vw,32px)}
+.hs-t:first-child{margin-top:4px}
+.pcard.hmain{min-height:118px;margin-bottom:6px}
+.pcard.hmain .pim{width:104px;height:118px}
+.pcard.hmain b{font-size:26px}
+.hplay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hplay .pcard{flex-direction:column;align-items:flex-start;gap:2px;margin:0;padding:10px 14px 16px;min-height:178px}
+.hplay .pcard .pim{width:70px;height:78px;margin:0 0 2px}
+.hplay .pcard b{font-size:19px!important;line-height:1.1}
+.hplay .pcard span{font-size:13px}
+.hplay .pcard .go{position:absolute;right:10px;top:10px;width:34px;height:34px;font-size:19px}
+.hplay .cc-home .pim{display:grid;place-items:center}
+.hplay .cc-home .cc-hico img{width:58px;height:58px}
+.hplay .gm-rec{display:inline-block;margin-top:6px;background:#0003;border-radius:999px;padding:3px 9px}.hplay .gm-rec[hidden]{display:none}.hplay .gm-rec .gm-htt{display:inline;font-size:12px!important;font-weight:900;margin:0}
+.pcard .dot[hidden],.dot[hidden]{display:none!important}
+.hlink{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;padding:12px 18px;border-radius:999px;background:#fff;box-shadow:var(--soft-sh);font-weight:900;color:var(--b);text-decoration:none;width:max-content;max-width:100%}
+#homePrize .gvw{margin:0}
+.hs-sub{margin:-6px 0 12px;font-weight:700;color:var(--soft)}
+section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
+/* billetera grande (Premios) */
+.wal3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:28px;background:linear-gradient(135deg,#1e589d,#8a3fa8 55%,#cb194e);box-shadow:0 18px 40px #8a3fa844}
+.w3{position:relative;border:0;border-radius:20px;background:#ffffff1f;box-shadow:inset 0 0 0 2px #ffffff40;color:#fff;font:inherit;cursor:pointer;padding:10px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .25s var(--ease)}
+.w3:active{transform:scale(.94)}
+.w3 img{width:54px;height:54px;object-fit:contain;animation:float 3.5s ease-in-out infinite}
+.w3:nth-child(2) img{animation-delay:-1.1s}.w3:nth-child(3) img{animation-delay:-2.2s}
+.w3 b{font:800 30px/1 "Baloo 2",sans-serif;text-shadow:0 3px 12px #0004}
+.w3 span{font-weight:900;font-size:13px;opacity:.95}
+.wal-n{text-align:center;margin:8px 0 0}
+.pz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pzc{position:relative;border:0;border-radius:24px;background:#fff;box-shadow:var(--soft-sh);font:inherit;text-align:left;cursor:pointer;padding:12px 12px 14px;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:transform .25s var(--ease)}
+.pzc::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--k)}
+.pzc:active{transform:scale(.96)}
+.pzc .pi{width:64px;height:64px;border-radius:18px;background:color-mix(in srgb,var(--k) 16%,#fff);display:grid;place-items:center;font-size:36px;margin:4px 0 4px}
+.pzc .pi img{width:52px;height:52px;object-fit:contain}
+.pzc b{font-size:17px;line-height:1.15;color:var(--ink)}
+.pzc span{font-size:13px;font-weight:700;color:var(--soft);line-height:1.3}
+.gl{display:flex;flex-direction:column;gap:10px}
+.glr{display:flex;align-items:center;gap:12px;border:0;border-radius:20px;background:#fff;box-shadow:var(--soft-sh);font:inherit;text-align:left;cursor:pointer;padding:10px 14px 10px 10px;transition:transform .25s var(--ease)}
+.glr:active{transform:scale(.97)}
+.glr .gi{flex:none;width:48px;height:48px;border-radius:16px;background:var(--k);display:grid;place-items:center;font-size:26px;box-shadow:0 4px 0 #0002}
+.glr b{display:block;font-size:16px;color:var(--ink)}
+.glr small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.glr .go{margin-left:auto;font-size:22px;font-weight:900;color:var(--k)}
+.desc-bar{background:#fff;border-radius:20px;padding:12px 14px;box-shadow:var(--soft-sh);margin-bottom:14px;font-weight:800;font-size:14px}
+.desc-bar .bar{height:12px;border-radius:999px;background:#eef1f8;overflow:hidden;margin-bottom:8px}
+.desc-bar .bar i{display:block;height:100%;width:4%;border-radius:999px;background:linear-gradient(90deg,var(--y),var(--o));transition:width 1s var(--ease)}
+/* hoja de la billetera */
+.wrow{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:20px;background:color-mix(in srgb,var(--k) 12%,#fff);margin-top:10px}
+.wrow img{width:52px;height:52px;object-fit:contain;flex:none}
+.wrow b{display:block;font-size:18px}.wrow b span{color:var(--k);filter:brightness(.8)}
+.wrow p{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--soft);line-height:1.35}
+/* ajustes (Más) */
+.set{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.set .glr .gi{font-size:24px}
+#sndBtn{width:auto;height:auto;border-radius:20px;display:flex;place-items:initial}
+#sndBtn svg{width:26px;height:26px;fill:#fff}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -532,9 +598,8 @@ main{padding-bottom:calc(190px + var(--bot))}
 <header>
  <div class="in">
   <img class="logo" id="logoBtn" src="img/logo.png" alt="Honduras Secreta, más de lo que imaginas">
-  <button class="chip" id="ptsBtn" aria-label="Mis puntos"><img src="img/coin.png" alt=""><span id="ptsTop">0</span></button>
+  <button class="chip wal" id="ptsBtn" type="button" aria-label="Mi billetera: monedas, fichas y cacao"><span class="wi"><img src="img/coin.png" alt=""><span id="ptsTop">0</span></span><span class="wi"><img src="img/cacao/ficha.webp" alt=""><b data-ccf>0</b></span><span class="wi"><img src="img/cacao/cacao.webp" alt=""><b data-ccc>0</b></span></button>
   <button class="ib lang" id="langBtn" type="button" aria-label="Idioma">EN</button>
-  <button class="ib" id="sndBtn" aria-label="Sonido"><svg><use href="#i-snd"/></svg></button>
   <button class="ib" id="bellBtn" aria-label="Notificaciones"><svg><use href="#i-bell"/></svg><b id="dot"></b></button>
   <button class="ib av" id="accBtn" aria-label="Mi cuenta"><span>?</span></button>
  </div>
@@ -543,16 +608,24 @@ main{padding-bottom:calc(190px + var(--bot))}
 
 <nav class="tabs" aria-label="Secciones"><div class="row" id="tabs">
  <span class="pill" id="pill"></span>
- <a href="#turismo" style="--k:var(--g)"><img src="img/ic_turismo.png" alt=""><span class="tl">Turismo</span></a>
+ <a href="#turismo" style="--k:var(--g)"><img src="img/ic_turismo.png" alt=""><span class="tl">Inicio</span></a>
  <a href="#episodios" style="--k:var(--m)"><img src="img/ic_episodios.png" alt=""><span class="tl">Episodios</span></a>
  <button class="ctab" type="button" data-pet aria-label="Mi Colmillín"><span class="cring"><span class="cdisc"><img src="img/pet/avatar.webp" alt=""></span></span><span class="clbl">Colmillín</span><span class="hrt" data-pet-need hidden></span></button>
- <a href="#puntos" style="--k:var(--o)"><img src="img/ic_puntos.png" alt=""><span class="tl">Puntos</span></a>
+ <a href="#puntos" style="--k:var(--o)"><img src="img/ic_puntos.png" alt=""><span class="tl">Premios</span></a>
  <a href="#tienda" style="--k:var(--p)"><img src="img/ic_tienda.png" alt=""><span class="tl">Tienda</span></a>
  <a href="#mas" style="--k:var(--b)"><img src="img/ic_mas.png" alt=""><span class="tl">Más</span></a>
 </div></nav>
 
 <main>
  <section data-v="turismo">
+  <button class="pcard hmain" type="button" data-pet><span class="pim"><img src="img/pet/avatar.webp" alt=""></span><span><b>Mi Colmillín</b><span>Cuídalo, vístelo y háblale</span></span><span class="need" data-pet-need="txt" hidden></span><span class="go">›</span></button>
+  <h2 class="ttl hs-t">🎮 Juega</h2>
+  <div class="hplay" id="homePlay"></div>
+  <h2 class="ttl hs-t">🎁 Premios</h2>
+  <div id="homePrize"></div>
+  <a class="hlink" href="#puntos">Todos los premios y cómo ganar más ›</a>
+  <h2 class="ttl hs-t">🗺️ Turismo</h2>
+  <p class="hs-sub">Explora Honduras como en los episodios</p>
   <div class="inst" id="inst" hidden><img src="img/icon-192.png" alt=""><div><b>Instala la app</b><span>Agrégala a tu pantalla de inicio</span></div><button class="btn sun" id="instGo" type="button">Instalar</button><button class="x" id="instX" type="button" aria-label="Cerrar">×</button></div>
   <div class="hero">
    <img src="img/banner_turismo.jpg" alt="Honduras: Copán, montañas, pueblos coloniales y el Caribe">
@@ -565,7 +638,6 @@ main{padding-bottom:calc(190px + var(--bot))}
    <div class="stripes"></div>
   </div>
   <div class="rise">
-   <button class="pcard" type="button" data-pet><span class="pim"><img src="img/pet/avatar.webp" alt=""></span><span><b>Mi Colmillín</b><span>Cuídalo, juega, háblale y gana premios cada día</span></span><span class="need" data-pet-need="txt" hidden></span><span class="go">›</span></button>
    <h2 class="ttl">¿A dónde vamos?</h2>
    <div class="hscroll" id="dests" role="group" aria-label="Destinos"></div>
    <h2 class="ttl" style="margin-top:8px" id="opsT">Operadores turísticos</h2>
@@ -582,7 +654,7 @@ main{padding-bottom:calc(190px + var(--bot))}
   <button class="feat" id="feat"><img src="img/m_navidad.jpg" alt=""><div class="tx"><div><small>Nuevo episodio</small><h2 id="featT"></h2><span id="featD"></span></div><span class="play"><svg><use href="#i-play"/></svg></span></div></button>
   <div class="rise">
    <h2 class="ttl">Todos los episodios</h2>
-   <p>Cada <b>minuto</b> que veas suma <b>1 punto</b>, y al terminar el episodio ganas <b>+5 de bono</b>. Máximo 60 puntos al día.</p>
+   <p>Cada <b>minuto</b> que veas suma <b>1 moneda</b>, y al terminar el episodio ganas <b>+5 de bono</b>. Máximo 60 monedas al día.</p>
    <div class="chips" id="series" role="group" aria-label="Series"></div>
    <div class="reel" id="reel"></div>
    <div id="soonW" hidden><h2 class="ttl" style="margin-top:30px">Próximamente</h2><p class="note" style="margin:-4px 0 10px">Episodios que llegarán pronto a la app.</p><div class="hscroll soonr" id="soonR"></div></div>
@@ -590,36 +662,53 @@ main{padding-bottom:calc(190px + var(--bot))}
  </section>
 
  <section data-v="puntos">
-  <button class="pcard" type="button" data-pet><span class="pim"><img src="img/pet/avatar.webp" alt=""></span><span><b>Mi Colmillín</b><span>Misiones, caja misteriosa y premios diarios</span></span><span class="need" data-pet-need="txt" hidden></span><span class="go">›</span></button>
-  <div class="wallet">
-   <div><div class="lbl" id="wName">Mis puntos</div><div class="big" id="ptsBig">0</div></div>
-   <img class="coin3d" src="img/coin.png" alt="">
-   <div class="bar"><i id="lvl"></i></div>
-   <div id="next"></div>
+  <div class="wal3" id="wal3" role="group" aria-label="Mi billetera">
+   <button type="button" class="w3" data-wal><img src="img/coin.png" alt=""><b id="ptsBig">0</b><span>Monedas</span></button>
+   <button type="button" class="w3" data-wal><img src="img/cacao/ficha.webp" alt=""><b data-ccf>0</b><span>Fichas</span></button>
+   <button type="button" class="w3" data-wal><img src="img/cacao/cacao.webp" alt=""><b data-ccc>0</b><span>Cacao</span></button>
   </div>
-  <div class="steps rise">
-   <div><img src="img/ic_episodios.png" alt="">Mira los episodios en la app</div>
-   <div><img src="img/coin.png" alt="">1 punto por minuto y +5 al terminar</div>
-   <div><img src="img/ic_tienda.png" alt="">Canjéalos por descuentos</div>
+  <p class="note wal-n">Toca una para ver para qué sirve. Todo es gratis.</p>
+  <h2 class="ttl hs-t">🎁 Premios</h2>
+  <div class="pz">
+   <button type="button" class="pzc" data-pz="cacao" style="--k:var(--o)"><span class="pi"><img src="img/cacao/r_peluche.webp" alt=""></span><b>Premios de cacao</b><span>Peluche, llavero y stickers de verdad</span></button>
+   <button type="button" class="pzc" data-pz="sorteo" style="--k:var(--c)"><span class="pi">🏝️</span><b>Sorteo Roatán</b><span>Mis boletos y sorteos</span></button>
+   <button type="button" class="pzc" data-pz="fichas" style="--k:var(--p)"><span class="pi"><img src="img/cacao/ficha_big.webp" alt=""></span><b>Premios con fichas</b><span>Cosas para tu app</span></button>
+   <button type="button" class="pzc" data-pz="desc" style="--k:var(--y)"><span class="pi"><img src="img/coin.png" alt=""></span><b>Descuentos</b><span>Con tus monedas, en la tienda</span></button>
+  </div>
+  <h2 class="ttl hs-t">⭐ Gana más</h2>
+  <div class="gl">
+   <button type="button" class="glr" data-gn="daily" style="--k:var(--m)"><span class="gi">🎁</span><span><b>Regalo del día</b><small>Fichas gratis cada día</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" data-gn="miss" style="--k:var(--g)"><span class="gi">📋</span><span><b>Misiones</b><small>Retos de hoy y de la semana</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" data-gn="inv" style="--k:var(--p)"><span class="gi">🤝</span><span><b>Invita amigos</b><small>Fichas, cacao y boletos para Roatán</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" data-gn="ep" style="--k:var(--b)"><span class="gi">▶️</span><span><b>Mira episodios</b><small>1 moneda por cada minuto</small></span><span class="go">›</span></button>
   </div>
   <div class="pass rise" id="pass">
-   <div class="ph"><div><small>Nuevo</small><h2>Pasaporte Secreto</h2><p>Visita a los aliados de Honduras Secreta, escanea su código QR y colecciona sellos. Cada sello nuevo te da puntos.</p></div><img src="img/ic_puntos.png" alt=""></div>
+   <div class="ph"><div><small>Nuevo</small><h2>Pasaporte Secreto</h2><p>Visita a los aliados de Honduras Secreta, escanea su código QR y colecciona sellos. Cada sello nuevo te da monedas.</p></div><img src="img/ic_puntos.png" alt=""></div>
    <div class="stampg" id="stampg"></div>
    <div class="row2"><button class="btn sun" id="scanBtn" type="button">📷 Escanear sello</button><button class="btn ghost" id="codeBtn" type="button">Tengo un código</button></div>
   </div>
-  <h2 class="ttl">Canjea tus puntos</h2>
+  <h2 class="ttl hs-t" id="descT">🏷️ Descuentos con monedas</h2>
+  <div class="desc-bar"><div class="bar"><i id="lvl"></i></div><div id="next"></div></div>
   <div class="rw rise" id="rw"></div>
-  <p class="note" style="margin-top:12px">Para canjear tus puntos necesitas una cuenta. Los cupones se usan al pedir en la tienda.</p>
+  <p class="note" style="margin-top:12px">Para canjear tus monedas necesitas una cuenta. Los cupones se usan al pedir en la tienda.</p>
  </section>
 
  <section data-v="tienda">
-  <div class="banner"><img src="img/ic_tienda.png" alt=""><div><h3>Tienda Honduras Secreta</h3>Usa tus cupones de puntos y llévate a los personajes a casa.</div></div>
+  <div class="banner"><img src="img/ic_tienda.png" alt=""><div><h3>Tienda Honduras Secreta</h3>Usa tus cupones de monedas y llévate a los personajes a casa.</div></div>
   <div class="shop rise" id="shop"></div>
-  <p class="note" style="margin-top:12px">Los pedidos se hacen por WhatsApp con el equipo de Honduras Secreta. Si tienes un cupón de puntos, elígelo al pedir.</p>
+  <p class="note" style="margin-top:12px">Los pedidos se hacen por WhatsApp con el equipo de Honduras Secreta. Si tienes un cupón de monedas, elígelo al pedir.</p>
  </section>
 
  <section data-v="mas">
-  <h2 class="ttl">Personajes</h2>
+  <h2 class="ttl hs-t">⚙️ Ayuda y ajustes</h2>
+  <div class="set">
+   <button type="button" class="glr" id="tourBtn" style="--k:var(--y)"><span class="gi">❓</span><span><b>¿Cómo funciona?</b><small>Colmillín te enseña la app</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" id="sndBtn" style="--k:var(--b)" aria-label="Sonido"><span class="gi" id="sndIc"></span><span><b>Sonido</b><small id="sndTx">Encendido</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" id="langRow" style="--k:var(--g)"><span class="gi">🌐</span><span><b>Idioma</b><small>Español · English</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" id="howBtn" style="--k:var(--c)"><span class="gi">📲</span><span><b>Instalar la app</b><small>En tu iPhone o Android</small></span><span class="go">›</span></button>
+   <button type="button" class="glr" id="replay" style="--k:var(--m)"><span class="gi">🎬</span><span><b>Ver la intro otra vez</b><small>La película de bienvenida</small></span><span class="go">›</span></button>
+  </div>
+  <h2 class="ttl hs-t">Personajes</h2>
   <div class="cards rise" id="chars"></div>
   <h2 class="ttl" style="margin-top:30px">Para empresas</h2>
   <div class="cards rise">
@@ -627,8 +716,6 @@ main{padding-bottom:calc(190px + var(--bot))}
    <div class="pk" style="--k:var(--m)"><h3>Patrocinio de episodio</h3><ul><li>"Este episodio es posible gracias a…"</li><li>Logo al cierre del video</li><li>Publicaciones en redes</li></ul></div>
    <div class="pk" style="--k:var(--b)"><h3>Serie o temporada</h3><ul><li>Presencia en toda una serie</li><li>Producto o lugar en la historia</li><li>Licencia de personajes</li></ul></div>
   </div>
-  <div class="banner" style="margin-top:24px;background:linear-gradient(135deg,var(--c),var(--b))"><img src="img/icon-192.png" alt="" style="border-radius:20px"><div><h3>Instálala en tu celular</h3>Agrégala a la pantalla de inicio de tu iPhone o Android.<div style="margin-top:10px"><button class="btn sun" id="howBtn">📲 Instalar</button></div></div></div>
-  <p style="margin-top:6px"><button class="btn sun" id="tourBtn" type="button">❓ ¿Cómo funciona?</button> <button class="btn ghost" id="replay">▶ Ver la intro otra vez</button></p>
   <p class="note">Privacidad: para mejorar la app guardamos estadísticas sin nombre (país aproximado, tipo de dispositivo, secciones visitadas y las preguntas que le haces a Colmillín). Las cuentas las crea una persona adulta.</p>
  </section>
 </main>
@@ -638,8 +725,8 @@ main{padding-bottom:calc(190px + var(--bot))}
  <button class="close" data-close aria-label="Cerrar">×</button>
  <div class="acc-top"><img src="img/cuenta.jpg" alt=""></div>
  <div id="accForm">
-  <h2 id="aT">¡Guarda tus puntos!</h2>
-  <p>Crea tu cuenta para no perder tus puntos y cupones.</p>
+  <h2 id="aT">¡Guarda tus monedas!</h2>
+  <p>Crea tu cuenta para no perder tus monedas, fichas, cacao y cupones.</p>
   <p class="gift" id="gift"></p>
   <div class="seg" id="seg"><i></i><button type="button" aria-pressed="true" data-m="new">Crear cuenta</button><button type="button" aria-pressed="false" data-m="in">Iniciar sesión</button></div>
   <form id="fAcc" novalidate>
@@ -657,16 +744,26 @@ main{padding-bottom:calc(190px + var(--bot))}
    <button class="btn rainbow" style="width:100%" id="aGo">Crear mi cuenta</button>
   </form>
   <button type="button" class="link" id="forgot" hidden>¿Olvidaste tu contraseña?</button>
-  <p class="note" style="margin-top:10px">Tus puntos y cupones quedan guardados de forma segura en tu cuenta.</p>
+  <p class="note" style="margin-top:10px">Tus monedas y cupones quedan guardados de forma segura en tu cuenta.</p>
  </div>
  <div id="accIn" hidden>
   <div class="prof"><img id="pAv" alt=""><div><h2 id="pName" style="margin:0"></h2><span class="note" id="pMail"></span></div></div>
-  <div class="wallet" style="padding:18px;margin-bottom:14px"><div><div class="lbl">Tus puntos</div><div class="big" id="pPts" style="font-size:54px">0</div></div><img class="coin3d" src="img/coin.png" alt="" style="width:90px"></div>
+  <div class="wallet" style="padding:18px;margin-bottom:14px"><div><div class="lbl">Tus monedas</div><div class="big" id="pPts" style="font-size:54px">0</div></div><img class="coin3d" src="img/coin.png" alt="" style="width:90px"></div>
   <p id="pStats" style="font-weight:800"></p>
-  <button class="btn sun" style="width:100%;margin-bottom:10px" data-go="puntos">Canjear puntos</button>
+  <button class="btn sun" style="width:100%;margin-bottom:10px" data-go="puntos">🎁 Ver mis premios</button>
   <a class="btn blue" style="width:100%;margin-bottom:10px" id="adminLink" href="admin.html" hidden>📊 Panel de administración</a>
   <button class="btn ghost" style="width:100%" id="logout">Cerrar sesión</button>
  </div>
+</div></div>
+
+<div class="sheet" id="sWal" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <h2 id="wT">Mi billetera</h2>
+ <p class="note">Todo se gana gratis usando la app. Nada se compra con dinero.</p>
+ <div class="wrow" style="--k:#c98a00"><img src="img/coin.png" alt=""><div><b>Monedas <span id="wM">0</span></b><p>Las ganas viendo episodios, cuidando a Colmillín y jugando. Úsalas en la tienda de Colmillín y en descuentos.</p></div></div>
+ <div class="wrow" style="--k:#8a3fa8"><img src="img/cacao/ficha.webp" alt=""><div><b>Fichas <span data-ccf>0</span></b><p>Sirven para jugar ¡Cruzá, Colmillín! y el Modo Reto. Te regalamos fichas cada día.</p></div></div>
+ <div class="wrow" style="--k:#a0521d"><img src="img/cacao/cacao.webp" alt=""><div><b>Cacao <span data-ccc>0</span></b><p>Lo ganas jugando y lo cambias por premios de verdad. El cacao nunca se pierde.</p></div></div>
+ <div class="row2" style="margin-top:16px"><button class="btn sun" type="button" data-go="puntos">🎁 Ver premios</button><button class="btn ghost" type="button" id="wPlay">🎮 Ir a jugar</button></div>
 </div></div>
 
 <div class="sheet" id="sNotif" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="box">
@@ -697,7 +794,7 @@ main{padding-bottom:calc(190px + var(--bot))}
  <p class="note" id="vD"></p>
  <div class="vid" id="vBox"><img id="vImg" alt=""><button class="vplay" id="vGo" aria-label="Reproducir episodio"><svg><use href="#i-play"/></svg></button><div class="soon" id="vSoon">Muy pronto en la app</div><div id="ytHost"></div></div>
  <div class="meter" id="vMeter"><div class="mrow"><span id="vMin">0 de 0 minutos sumados</span><b id="vPts"><img src="img/coin.png" alt="">+0</b></div><div class="bar2"><i id="vBar"></i></div></div>
- <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 punto (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 puntos al día.</p>
+ <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 moneda (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 monedas al día.</p>
 </div></div>
 
 <button class="pfab" id="pfab" type="button" data-pet aria-label="Abrir Mi Colmillín" hidden style="display:none"><img src="img/pet/avatar.webp" alt=""><span class="hrt" data-pet-need hidden></span></button>
@@ -725,7 +822,7 @@ main{padding-bottom:calc(190px + var(--bot))}
  <h2 id="bT"></h2><p class="note" id="bD"></p><p class="price" id="bP"></p>
  <form id="fBuy" class="field">
   <label>Cantidad<select id="bQ"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-  <label>Cupón de puntos<select id="bC"></select></label>
+  <label>Cupón de monedas<select id="bC"></select></label>
   <button class="btn red" style="width:100%;margin-top:14px">Pedir por WhatsApp</button>
  </form>
 </div></div>
@@ -757,7 +854,7 @@ main{padding-bottom:calc(190px + var(--bot))}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/i18n-en.js?v=4"></script>
+<script src="js/i18n-en.js?v=5"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -772,7 +869,7 @@ let sndOn=ls.get('snd',true);
 const A={};['tap','coin','fanfare','whoosh','intro'].forEach(n=>{A[n]=new Audio('snd/'+n+'.mp3');A[n].preload='auto'});
 A.tap.volume=.5;A.whoosh.volume=.45;A.coin.volume=.7;A.fanfare.volume=.7;A.intro.volume=.9;
 const play=n=>{if(!sndOn)return;try{const a=n==='intro'?A[n]:A[n].cloneNode();a.volume=A[n].volume;a.currentTime=0;a.play().catch(()=>{})}catch(e){}};
-const drawSnd=()=>{$('sndBtn').innerHTML=`<svg><use href="#i-${sndOn?'snd':'mute'}"/></svg>`;$('sndBtn').setAttribute('aria-pressed',sndOn)};
+const drawSnd=()=>{$('sndIc').innerHTML=`<svg><use href="#i-${sndOn?'snd':'mute'}"/></svg>`;$('sndTx').textContent=sndOn?'Encendido':'Apagado';$('sndBtn').setAttribute('aria-pressed',sndOn)};
 $('sndBtn').onclick=()=>{sndOn=!sndOn;ls.set('snd',sndOn);drawSnd();play('tap')};drawSnd();
 
 /* efecto de onda en botones */
@@ -880,7 +977,7 @@ async function pull(){if(!user)return;
  st={seen:(v.data||[]).filter(x=>x.completed_at).map(x=>x.episode_id),watch:W,spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code,used:!!x.used_at})),notif:prof.notif||null};srvPts=pt.data||0}
 function drawUser(){const n=prof&&prof.name;
  $('accBtn').innerHTML=user?`<img src="${avImg(prof&&prof.avatar)}" alt="">`:'<span>👤</span>';
- $('wName').textContent=user&&n?`Puntos de ${n}`:'Mis puntos';}
+ }
 const trErr=m=>{m=String(m||'');return /Invalid login/i.test(m)?'Correo o contraseña incorrectos.':/already registered|already been registered/i.test(m)?'Ese correo ya tiene cuenta. Inicia sesión.':/not confirmed/i.test(m)?'Primero confirma tu correo: revisa tu bandeja de entrada.':/rate limit|too many|security purposes/i.test(m)?'Demasiados intentos. Espera unos minutos y vuelve a probar.':/password/i.test(m)?'La contraseña no es válida (mínimo 6 caracteres).':'No se pudo completar. Revisa tu conexión e inténtalo otra vez.'};
 
 let mode='new',av=AV[0];
@@ -906,7 +1003,7 @@ $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim
    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return err.textContent='Ese correo ya tiene cuenta. Inicia sesión.';
    track('signup');
    if(!data.session){$('aOk').textContent=`¡Casi listo! Te enviamos un correo a ${mail}. Ábrelo para activar la cuenta y luego inicia sesión aquí.`;play('coin');return}
-   justIn=`¡Bienvenido, ${name}! Tus puntos ya están guardados`;
+   justIn=`¡Bienvenido, ${name}! Tus monedas ya están guardadas`;
   }else{justIn='¡Hola de nuevo!';const {error}=await SB.auth.signInWithPassword({email:mail,password:pass});if(error){justIn=null;throw error}track('login')}
  }catch(x){err.textContent=trErr(x.message)}finally{btn.disabled=false}};
 $('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return $('aErr').textContent='Escribe tu correo arriba y vuelve a tocar aquí.';
@@ -915,10 +1012,10 @@ $('forgot').onclick=async()=>{const mail=$('aMail').value.trim().toLowerCase();i
 async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user){await pull();const g=ls.get('data_guest',{});
   const items=Object.entries(g.watch||{}).filter(([,w])=>w.w>0).map(([ep,w])=>({ep,w:Math.round(w.w)}));
-  {const w=await SB.rpc('claim_welcome');if(!w.error&&w.data>0){await pull();setTimeout(()=>{play('coin');confetti();toast(`¡Regalo de bienvenida! +${w.data} puntos`,1)},justIn?2600:900)}}
+  {const w=await SB.rpc('claim_welcome');if(!w.error&&w.data>0){await pull();setTimeout(()=>{play('coin');confetti();toast(`¡Regalo de bienvenida! +${w.data} monedas`,1)},justIn?2600:900)}}
   {const pn=ls.get('pending_nick','');if(pn){const r=await SB.rpc('game_set_nick',{n:pn});ls.set('pending_nick','');if(r.error)setTimeout(()=>toast('Ese apodo no se pudo usar. Elige otro en la Sala de juegos.'),3500)}}
   await pullStamps();const ps=ls.get('pending_stamp','');if(ps)setTimeout(()=>doStamp(ps),1500);
-  if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
+  if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} monedas a tu cuenta`,1),2600)}}
  }else{prof=null;loadGuest();myStamps=[];drawPass()}
  drawUser();drawAll();if(window.HSPet)HSPet.onAuth();
  if(ev==='PASSWORD_RECOVERY'){const np=prompt('Escribe tu nueva contraseña (mínimo 6 caracteres)');if(np&&np.length>=6){const {error}=await SB.auth.updateUser({password:np});toast(error?'No se pudo cambiar la contraseña':'¡Contraseña cambiada!')}}
@@ -934,12 +1031,12 @@ $('accBtn').onclick=openAcc;
 /* ---------- puntos ---------- */
 function drawPts(){const b=bal();countTo($('ptsTop'),b);countTo($('ptsBig'),b);
  const nx=R.find(r=>r.c>b);requestAnimationFrame(()=>$('lvl').style.width=(nx?Math.max(4,Math.min(100,b/nx.c*100)):100)+'%');
- $('next').textContent=nx?`Te faltan ${nx.c-b} puntos para "${nx.t}"`:'¡Puedes canjear cualquier recompensa!';
- $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/coin.png" alt="">${r.c} puntos</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}${b<r.c?`<button class="btn sun off" data-r="${j}" aria-disabled="true">Te faltan ${r.c-b} puntos</button>`:`<button class="btn sun" data-r="${j}">Canjear</button>`}</div>`}).join('')}
-$('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.classList.contains('off')){play('tap');toast(`Te faltan ${b.textContent.match(/\d+/)[0]} puntos. Gana viendo episodios ▶ o escaneando sellos del Pasaporte 📷`);return}const j=+b.dataset.r;
- if(!user){toast('Crea tu cuenta para canjear tus puntos');openAcc();return}
+ $('next').textContent=nx?`Te faltan ${nx.c-b} monedas para "${nx.t}"`:'¡Puedes canjear cualquier recompensa!';if($('wM'))$('wM').textContent=b;
+ $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/coin.png" alt="">${r.c} monedas</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}${b<r.c?`<button class="btn sun off" data-r="${j}" aria-disabled="true">Te faltan ${r.c-b} monedas</button>`:`<button class="btn sun" data-r="${j}">Canjear</button>`}</div>`}).join('')}
+$('rw').addEventListener('click',async e=>{const b=e.target.closest('[data-r]');if(!b)return;if(b.classList.contains('off')){play('tap');toast(`Te faltan ${b.textContent.match(/\d+/)[0]} monedas. Gana viendo episodios ▶ o escaneando sellos del Pasaporte 📷`);return}const j=+b.dataset.r;
+ if(!user){toast('Crea tu cuenta para canjear tus monedas');openAcc();return}
  b.disabled=true;const {data,error}=await SB.rpc('redeem',{rid:j});
- if(error){toast(/suficientes/.test(error.message)?'No tienes puntos suficientes':'No se pudo canjear. Inténtalo otra vez');b.disabled=false;return}
+ if(error){toast(/suficientes/.test(error.message)?'No tienes monedas suficientes':'No se pudo canjear. Inténtalo otra vez');b.disabled=false;return}
  track('redeem',R[j].t);await pull();drawPts();play('fanfare');confetti();toast(`¡Cupón ${data} listo! Úsalo en la tienda`)});
 
 /* ---------- turismo: lugares y empresas reales ---------- */
@@ -1000,7 +1097,7 @@ async function doStamp(code){code=String(code||'').trim().toUpperCase();if(!code
  const {data,error}=await SB.rpc('stamp',{code});ls.set('pending_stamp','');
  if(error){toast(/válido/.test(error.message)?'Ese código de sello no es válido':'No se pudo validar el sello');return}
  track('stamp',data.operator);await pull();await pullStamps();drawPts();
- if(data.new){closeAll();location.hash='puntos';play('fanfare');confetti();toast(`¡Sello de ${data.operator}! +${data.added} puntos`,1)}else toast(`Ya tenías el sello de ${data.operator}`)}
+ if(data.new){closeAll();location.hash='puntos';play('fanfare');confetti();toast(`¡Sello de ${data.operator}! +${data.added} monedas`,1)}else toast(`Ya tenías el sello de ${data.operator}`)}
 let scanStream=null,scanT=null;
 $('scanBtn').onclick=async()=>{openS('sScan');$('scanBox').classList.remove('off');
  if(!('BarcodeDetector' in window)||!navigator.mediaDevices){$('scanBox').classList.add('off');$('scanMsg').textContent='Abre la cámara de tu teléfono y apunta al código QR del aliado: se abrirá la app y se sumará tu sello.';return}
@@ -1089,9 +1186,9 @@ function answer(t){const n=norm(t);
  if(/gracias|genial|excelente|perfecto/.test(n))return bot('¡Con gusto! 🦜 Si visitas a un aliado, no olvides escanear su QR para tu <b>Pasaporte Secreto</b>.',MAIN());
  if(/itinerari|planea|plan |viaje|ruta|vacacion|dias|semana/.test(n)&&!findPlaces(n).length)return startItin();
  if(/sorprend|random|cualquier|no se a donde|aleator/.test(n))return surprise();
- if(/pasaporte|sello|qr/.test(n))return bot('El <b>Pasaporte Secreto</b> funciona así: cuando visitas a un aliado de Honduras Secreta, escaneas el código QR que tiene en su local y ganas un sello y puntos 🏅. Los puntos se canjean por descuentos en la tienda.',[{t:'Ver mi pasaporte',fn:()=>{closeAll();location.hash='puntos'}},...MAIN().slice(0,3)]);
- if(/punto|cupon|descuento|canje/.test(n))return bot('Ganas puntos viendo los episodios (1 por minuto y +5 al terminar) y con los sellos del Pasaporte Secreto. Luego los canjeas por descuentos en la tienda. 🎁',MAIN());
- if(/episodio|video|caricatura|serie/.test(n))return bot('¡Los episodios de Colmillín y sus amigos están en la sección <b>Episodios</b>! Cada minuto que veas suma puntos. 📺',[{t:'Ir a episodios',fn:()=>{closeAll();location.hash='episodios'}},...MAIN().slice(0,3)]);
+ if(/pasaporte|sello|qr/.test(n))return bot('El <b>Pasaporte Secreto</b> funciona así: cuando visitas a un aliado de Honduras Secreta, escaneas el código QR que tiene en su local y ganas un sello y monedas 🏅. Las monedas se canjean por descuentos en la tienda.',[{t:'Ver mi pasaporte',fn:()=>{closeAll();location.hash='puntos'}},...MAIN().slice(0,3)]);
+ if(/punto|moneda|cupon|descuento|canje/.test(n))return bot('Ganas monedas viendo los episodios (1 por minuto y +5 al terminar) y con los sellos del Pasaporte Secreto. Luego las canjeas por descuentos en la tienda. 🎁',MAIN());
+ if(/episodio|video|caricatura|serie/.test(n))return bot('¡Los episodios de Colmillín y sus amigos están en la sección <b>Episodios</b>! Cada minuto que veas suma monedas. 📺',[{t:'Ir a episodios',fn:()=>{closeAll();location.hash='episodios'}},...MAIN().slice(0,3)]);
  const pls=findPlaces(n),ty=findType(n),tg=findTags(n);
  if(pls.length){const d=pls[0],ops=OPS.filter(o=>o.place_id===d.id&&(!ty||o.type===ty));
   bot(`<b>${esc(d.name)}</b>${d.dept?` (${esc(d.dept)})`:''}: ${esc(d.descr||'')}`);
@@ -1185,15 +1282,15 @@ async function sendTick(){if(!cur||!pend||busy)return;const ep=cur,sec=pend;pend
   else{const day=hnDay();if(st.day.d!==day)st.day={d:day,n:0};w.w=Math.min(ep.dur,w.w+sec);
    got=Math.max(0,Math.min(Math.floor(w.w/60)-w.c,DAYCAP-st.day.n));w.c+=got;st.day.n+=got;save()}
  }catch(e){pend+=sec}finally{busy=false}
- if(got>0){play('coin');coinsFrom($('vPts'),Math.min(8,got*3));toast(`+${got} ${got>1?'puntos':'punto'} por ver Honduras Secreta`,1);drawPts()}
- else if(user&&srvToday>=DAYCAP&&!capShown){capShown=true;toast('Llegaste al máximo de 60 puntos de hoy. ¡Vuelve mañana!')}
- else if(!user&&st.day.n>=DAYCAP)toast('Llegaste al máximo de 60 puntos de hoy. ¡Vuelve mañana!');
+ if(got>0){play('coin');coinsFrom($('vPts'),Math.min(8,got*3));toast(`+${got} ${got>1?'monedas':'moneda'} por ver Honduras Secreta`,1);drawPts()}
+ else if(user&&srvToday>=DAYCAP&&!capShown){capShown=true;toast('Llegaste al máximo de 60 monedas de hoy. ¡Vuelve mañana!')}
+ else if(!user&&st.day.n>=DAYCAP)toast('Llegaste al máximo de 60 monedas de hoy. ¡Vuelve mañana!');
  drawMeter()}
 async function finish(ep){await sendTick();track('episode_complete',ep.id);const w=wOf(ep.id);let bonus=0;
  if(user){const {data}=await SB.rpc('watch_complete',{ep:ep.id});if(data){bonus=data.bonus;srvPts=data.points;if(data.ok)w.b=true}}
  else if(!w.b&&w.w>=ep.dur*.85){const day=hnDay();if(st.day.d!==day)st.day={d:day,n:0};bonus=Math.max(0,Math.min(BONUS,DAYCAP-st.day.n));st.day.n+=bonus;w.b=true;save()}
  if(w.b&&!st.seen.includes(ep.id)){st.seen.push(ep.id);save()}
- if(bonus>0){play('fanfare');confetti();toast(`¡Episodio terminado! +${bonus} de bono`,1);if(!user)setTimeout(()=>toast('Crea tu cuenta para guardar tus puntos'),3200)}
+ if(bonus>0){play('fanfare');confetti();toast(`¡Episodio terminado! +${bonus} de bono`,1);if(!user)setTimeout(()=>toast('Crea tu cuenta para guardar tus monedas'),3200)}
  drawMeter();drawReel();setTimeout(drawPts,900)}
 function stopVideo(){if(!YTP&&!loop)return;clearInterval(loop);loop=null;
  if(cur&&sess>0)track('watch_stop',`${cur.id}|${Math.floor(maxPos/60)}`);sendTick();
@@ -1221,7 +1318,7 @@ $('fBuy').onsubmit=e=>{e.preventDefault();const wa=(SET.whatsapp||'').replace(/\
 let NEWS=[];const NK={video:'Episodio nuevo',aliado:'Nuevo aliado',producto:'Tienda',aviso:'Aviso'};
 const lastSeen=()=>ls.get('news_seen',0);
 function drawNews(){const ls0=lastSeen();$('news').innerHTML=NEWS.length?NEWS.map(n=>`<button class="nw ${n.id>ls0?'new':''}" type="button" data-n="${n.id}"><img src="${pImg(n.img||(n.kind==='video'?'m_navidad':n.kind==='producto'?'hero':'banner_turismo'))}" alt=""><div><small>${NK[n.kind]||'Aviso'} · ${new Date(n.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</small><b>${esc(n.title)}</b>${n.body?`<span>${esc(n.body)}</span>`:''}</div></button>`).join(''):'<div class="empty">Aquí verás los episodios nuevos, aliados y productos.</div>';
- const unread=NEWS.some(n=>n.id>ls0);$('dot').style.display=unread||!st.notif?'':'none'}
+ const unread=NEWS.some(n=>n.id>ls0);$('dot').style.display=unread?'':'none'}
 $('news').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=NEWS.find(x=>String(x.id)===b.dataset.n);track('news_open',n.title);if(!n.url)return;closeAll();
  if(/^#/.test(n.url))location.hash=n.url.slice(1);else open(n.url,'_blank','noopener')});
 async function loadShop(){if(!SB)return;try{const [a,b,c]=await Promise.all([SB.from('products').select('id,name,descr,price,img,status,sort').eq('active',true).order('sort'),
@@ -1241,17 +1338,38 @@ document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if
 document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
  b.onclick=()=>{const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁';b.setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña');i.focus()}});
-$('gift').textContent=Date.now()<Date.parse('2027-01-02T00:00:00-06:00')?'🎁 Hasta el 1 de enero: 30 puntos de regalo al crear tu cuenta o iniciar sesión':'🎁 Crea tu cuenta y recibe 10 puntos de regalo';
+$('gift').textContent=Date.now()<Date.parse('2027-01-02T00:00:00-06:00')?'🎁 Hasta el 1 de enero: 30 monedas de regalo al crear tu cuenta o iniciar sesión':'🎁 Crea tu cuenta y recibe 10 monedas de regalo';
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();const g=b.dataset.go;if(location.hash.slice(1)!==g)location.hash=g;else route();
- setTimeout(()=>{const t=g==='puntos'?$('rw'):null;if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else scrollTo({top:0,behavior:'smooth'})},g==='puntos'?450:0)});
+ setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),0)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
-$('bellBtn').onclick=()=>{drawNews();setTimeout(()=>{if(NEWS.length)ls.set('news_seen',Math.max(...NEWS.map(n=>n.id)));$('dot').style.display=st.notif?'none':''},1200);const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
+$('bellBtn').onclick=()=>{drawNews();setTimeout(()=>{if(NEWS.length)ls.set('news_seen',Math.max(...NEWS.map(n=>n.id)));$('dot').style.display='none'},1200);const n=st.notif||{vid:true,ops:true,pro:true};$('nVid').checked=n.vid;$('nOps').checked=n.ops;$('nPro').checked=n.pro;openS('sNotif')};
 $('nOn').onclick=async()=>{st.notif={vid:$('nVid').checked,ops:$('nOps').checked,pro:$('nPro').checked};save();$('dot').style.display='none';
  track('notif_optin',Object.keys(st.notif).filter(k=>st.notif[k]).join(','));if(user)SB.from('profiles').update({notif:st.notif}).eq('id',user.id).then(()=>{});
  try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
  closeAll();toast('¡Listo! Te avisaremos de lo nuevo')};
 
-$('ptsBtn').onclick=()=>{location.hash='puntos'};
+/* billetera: una sola, con explicación corta */
+const openWal=()=>{drawPts();try{window.HSCacao&&user&&HSCacao.load()}catch(e){}openS('sWal')};
+$('ptsBtn').onclick=openWal;document.querySelectorAll('[data-wal]').forEach(b=>b.onclick=()=>{play('tap');openWal()});
+const goPlay=()=>{closeAll();if(window.HSGames)HSGames.open();else toast('Cargando…')};
+$('wPlay').onclick=goPlay;
+$('langRow').onclick=()=>$('langBtn').click();
+/* Premios y "Gana más": todo en un lugar (abre lo que ya existe en cacao.js, niveles.js y mascota.js) */
+const needUser=t=>{if(user)return false;toast(t);openAcc();return true};
+const cc=(fn,...a)=>{if(!window.HSCacao||!HSCacao[fn]){toast('Cargando…');return}HSCacao[fn](...a)};
+const petPanel=(k,t)=>{const p=openPet();Promise.resolve(p).then(()=>setTimeout(()=>{try{HSPet.panel&&HSPet.panel(k,t)}catch(e){}},700))};
+const goTo=id=>{const t=$(id);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})};
+document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{play('tap');const k=b.dataset.pz;track('premios',k);
+ if(k==='sorteo'){if(window.HSLvl)HSLvl.open('prizes');return}
+ if(k==='desc')return goTo('descT');
+ if(needUser('Crea tu cuenta para ganar fichas y cacao'))return;
+ cc('shop',k==='cacao'?'real':'app')});
+document.querySelectorAll('[data-gn]').forEach(b=>b.onclick=()=>{play('tap');const k=b.dataset.gn;track('gana',k);
+ if(k==='ep'){location.hash='episodios';return}
+ if(k==='pass')return goTo('pass');
+ if(k==='miss')return petPanel('miss');
+ if(needUser('Crea tu cuenta para ganar fichas y cacao'))return;
+ cc(k==='daily'?'daily':'inviteSheet')});
 $('logoBtn').onclick=()=>{location.hash='turismo'};
 
 /* ---------- navegación ---------- */
@@ -1263,7 +1381,7 @@ function route(){const v=views.includes(location.hash.slice(1))?location.hash.sl
  const i=views.indexOf(v);$('pill').style.transform=`translateX(${(i>1?i+1:i)*100}%)`;$('pill').style.setProperty('--k',tabs[i].style.getPropertyValue('--k'));
  if(!first){play('whoosh');track('tab',v)}first=false;if(v==='puntos')drawPts();scrollTo({top:0,behavior:'instant'})}
 addEventListener('hashchange',route);
-function drawAll(){drawOps();drawReel();drawPts();if(typeof drawNews==='function'&&NEWS)drawNews();else $('dot').style.display=st.notif?'none':''}
+function drawAll(){drawOps();drawReel();drawPts();if(typeof drawNews==='function'&&NEWS)drawNews();else $('dot').style.display='none'}
 drawUser();drawAll();route();
 setTimeout(()=>{const ps=ls.get('pending_stamp','');if(ps&&!user){toast('¡Encontraste un sello! Crea tu cuenta para guardarlo');setTimeout(openAcc,1200)}},4500);track('visit',location.hash||'#turismo');
 
@@ -1321,18 +1439,18 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
-let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=15';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
- petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=16';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+ return petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
 if(location.hash==='#colmillin')setTimeout(openPet,300);
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
-setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=15';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=16';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
-<script src="js/tour.js?v=5" defer></script>
-<script src="js/giveaway.js?v=2" defer></script>
-<link rel="stylesheet" href="css/niveles.css?v=3"><script src="js/niveles.js?v=2" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=7" defer></script>
-<link rel="stylesheet" href="css/cacao.css?v=2"><script src="js/cacao.js?v=2" defer></script>
+<script src="js/tour.js?v=6" defer></script>
+<script src="js/giveaway.js?v=3" defer></script>
+<link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=3" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=8" defer></script>
+<link rel="stylesheet" href="css/cacao.css?v=3"><script src="js/cacao.js?v=3" defer></script>
 </body>
 </html>

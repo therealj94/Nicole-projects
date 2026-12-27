@@ -431,3 +431,8 @@ body.petOn .confetti{z-index:85}
 }
 #pet .pw-body>.pw-big{width:100%;margin-top:4px}
 #pet .pw-big{transition:transform .15s var(--ease),box-shadow .15s}
+/* orden 27: avisos de Colmillín como botón chico arriba (antes ocupaba un botón grande al costado) */
+#pet .pw-bell{padding:0 9px;font-size:17px;flex:none}
+@media(max-width:380px){#pet .pw-ttl b{font-size:20px}#pet .pw-bell{padding:0 7px}}
+/* orden 27: los puntos rojos respetaban mal el atributo hidden (display:grid lo pisaba) y salían siempre */
+.dot[hidden],.pw-btn .dot[hidden],#pet .pw-btn .dot[hidden]{display:none!important}

@@ -35,9 +35,7 @@ function inject(){const pet=$('pet');if(!pet)return;
  if(ttl&&!$('lvChip')){const b=document.createElement('button');b.type='button';b.id='lvChip';b.className='lv-chip';b.setAttribute('aria-label','Mi nivel: ver el camino de niveles');
   b.innerHTML='<span class="lv-badge" id="lvChipN">1</span><span class="lv-meta"><span class="lv-nm" id="lvChipNm">Pichón</span><span class="lv-bar"><i id="lvChipBar"></i></span></span>';
   b.onclick=()=>{pop();open('road')};pet.appendChild(b)}
- const left=pet.querySelector('.pw-left');
- if(left&&!$('lvBtn')){const b=document.createElement('button');b.type='button';b.id='lvBtn';b.className='pw-btn';b.style.setProperty('--k','#f4b10e');
-  b.innerHTML='<span class="ic">🏆</span><span>Niveles</span><b class="dot" id="lvDot" hidden></b>';b.onclick=()=>{pop();open('road')};left.prepend(b)}
+ /* el nivel se abre tocando el chip de arriba (antes había además un botón "Niveles" repetido al costado) */
  const coin=$('pwCoinN');if(coin&&!coin.dataset.lv){coin.dataset.lv=1;new MutationObserver(()=>{const v=coin.textContent;if(v!==lastCoins){lastCoins=v;sched()}}).observe(coin,{childList:true,characterData:true,subtree:true})}
  const body=$('pwBody');if(body&&!body.dataset.lv){body.dataset.lv=1;new MutationObserver(lockShop).observe(body,{childList:true});
   body.addEventListener('click',e=>{const it=e.target.closest('.pw-it.lv-lock');if(!it)return;e.stopPropagation();e.preventDefault();const n=+it.dataset.lvn;buzz(20);
@@ -45,7 +43,7 @@ function inject(){const pet=$('pet');if(!pet)return;
  drawChip()}
 function drawChip(){if(!$('lvChip'))return;const n=lvl(),l=LV.find(x=>x.lvl===n);$('lvChipN').textContent=n;$('lvChipNm').textContent=H()&&H().user?nm(l)||'Pichón':T('Crea tu cuenta','Create your account');
  $('lvChip').className='lv-chip t-'+tier(n);requestAnimationFrame(()=>{$('lvChipBar').style.width=pct()+'%'});
- const dot=$('lvDot');if(dot)dot.hidden=!(ST&&(ST.gift_boxes>0||(ST.wins||[]).some(w=>w.status==='ganador'&&!w.claimed)))}
+ $('lvChip').classList.toggle('lv-dot',!!(H()&&H().user&&ST&&(ST.gift_boxes>0||(ST.wins||[]).some(w=>w.status==='ganador'&&!w.claimed))))}
 function lockShop(){const body=$('pwBody');if(!body)return;const n=lvl();
  body.querySelectorAll('.pw-it[data-b]').forEach(el=>{const it=ITEMS.find(i=>i.id===el.dataset.b);const need=it?it.min_level||1:1;
   const lock=need>n&&!el.classList.contains('on');el.classList.toggle('lv-lock',lock);el.dataset.lvn=need;
@@ -57,9 +55,9 @@ async function refresh(){if(busy)return;busy=true;try{const prev=ST&&ST.level;aw
   else if(prev&&ST&&ST.xp>0&&root&&root.classList.contains('on'))draw()}finally{busy=false}}
 
 /* ---------- pantalla principal ---------- */
-function build(){root=document.createElement('div');root.id='lvRoot';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Niveles y premios');
- root.innerHTML=`<div class="lv-top"><button class="lv-x" id="lvX" type="button" aria-label="Volver">‹</button><b class="lv-ttl">Niveles y premios</b><span class="lv-tk" id="lvTk" title="Mis boletos">🎟️ <span id="lvTkN">0</span></span></div>
- <nav class="lv-tabs" id="lvTabs"><button type="button" data-t="road">🗺️ <span>Camino</span></button><button type="button" data-t="prizes">🏆 <span>Premios de verdad</span></button><button type="button" data-t="tickets">🎟️ <span>Mis boletos</span></button></nav>
+function build(){root=document.createElement('div');root.id='lvRoot';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label','Niveles y sorteos');
+ root.innerHTML=`<div class="lv-top"><button class="lv-x" id="lvX" type="button" aria-label="Volver">‹</button><b class="lv-ttl">Niveles y sorteos</b><span class="lv-tk" id="lvTk" title="Mis boletos">🎟️ <span id="lvTkN">0</span></span></div>
+ <nav class="lv-tabs" id="lvTabs"><button type="button" data-t="road">🗺️ <span>Camino</span></button><button type="button" data-t="prizes">🏆 <span>Sorteos</span></button><button type="button" data-t="tickets">🎟️ <span>Mis boletos</span></button></nav>
  <div class="lv-body" id="lvBody"></div><div class="lv-modal" id="lvModal"></div>`;
  document.body.appendChild(root);
  $('lvX').onclick=close;$('lvTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;pop();tab=b.dataset.t;draw()};
@@ -95,7 +93,7 @@ function drawRoad(b){const n=lvl();
    ${un.length?`<div class="lv-un">${un.map(i=>`<span class="u" title="${esc(EN()&&i.name_en?i.name_en:i.name)}"><img src="img/pet/${esc(i.img)}.webp" alt="" loading="lazy"></span>`).join('')}<span class="ul">Se desbloquea</span></div>`:''}
    ${l.perk?`<p class="lv-pk">${esc(EN()&&l.perk_en?l.perk_en:l.perk)}</p>`:''}
    ${pz.map(p=>`<button type="button" class="lv-pz" data-pz="${p.id}">🏆 <span>${esc(EN()&&p.title_en?p.title_en:p.title)}</span></button>`).join('')}</div></div>`}).join('');
- b.innerHTML=hero()+`<div class="lv-how"><b class="lv-h3">Cómo gana experiencia</b><div class="lv-chips">${HOW.map(([i,t])=>`<span>${i} <span>${t}</span></span>`).join('')}</div><p class="lv-note">Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas monedas, cajas de regalo, boletos para los premios de verdad y desbloqueas cosas nuevas en la tienda.</p></div>
+ b.innerHTML=hero()+`<div class="lv-how"><b class="lv-h3">Cómo gana experiencia</b><div class="lv-chips">${HOW.map(([i,t])=>`<span>${i} <span>${t}</span></span>`).join('')}</div><p class="lv-note">Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas monedas, cajas de regalo, boletos para los sorteos y desbloqueas cosas nuevas en la tienda.</p></div>
   <div class="lv-road"><svg class="lv-path" aria-hidden="true"></svg>${rows}<div class="lv-end">👑 <span>¡Leyenda de Honduras!</span></div></div>`;
  wire(b);requestAnimationFrame(()=>{roadPath(b);const c=b.querySelector('.lv-node.cur');if(c&&n>2)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})}
 function roadPath(b){const road=b.querySelector('.lv-road'),svg=road&&road.querySelector('svg');if(!svg)return;const R=road.getBoundingClientRect();
@@ -117,7 +115,7 @@ function drawPrizes(b){const n=lvl();
    <dl><div><dt>Nivel</dt><dd>${ok?'✅':'🔒'} ${p.min_level}</dd></div><div><dt>Disponibles</dt><dd>${p.stock}</dd></div><div><dt>Aliado</dt><dd>${p.partner_url?`<a href="${esc(p.partner_url)}" target="_blank" rel="noopener">${esc(p.partner||'')}</a>`:esc(p.partner||'—')}</dd></div><div><dt>Fecha límite</dt><dd>${p.ends_at?new Date(p.ends_at+'T12:00').toLocaleDateString(EN()?'en-US':'es-HN',{day:'numeric',month:'short',year:'numeric'}):'<span>Por anunciar</span>'}</dd></div></dl>
    <div class="lv-pf"><span class="lv-mine">🎟️ <b>${p.mine}</b> <span>tuyos</span>${p.ref?` <small class="notr">(${p.ref} ${T('por amigos','from friends')})</small>`:''} · ${p.people} <span>participan</span></span>
    ${open?(H().user?(ok?`<button class="lv-in" type="button" data-enter="${p.id}" ${ST&&ST.tickets>0?'':'disabled'}>Meter boleto</button>`:`<span class="lv-need">🔒 <span>Llega al nivel</span> ${p.min_level}</span>`):'<button class="lv-in" type="button" data-acc="1">Crear mi cuenta</button>'):''}</div></div></article>`}).join('');
- b.innerHTML=`<section class="lv-ph"><b>🏆 <span>Premios de verdad</span></b><p>Vuelos, tours, hoteles y experiencias en Honduras con nuestros aliados. Gana boletos subiendo de nivel y con misiones especiales, y mételos en el premio que más te guste.</p>
+ b.innerHTML=`<section class="lv-ph"><b>🏆 <span>Sorteos</span></b><p>Vuelos, tours, hoteles y experiencias en Honduras con nuestros aliados. Gana boletos subiendo de nivel y con misiones especiales, y mételos en el premio que más te guste.</p>
   <div class="lv-chips"><span>🎟️ <span>Tienes</span> <b>${ST?ST.tickets:0}</b></span><span>💸 <span>Nada se compra con dinero</span></span><span>👨‍👩‍👧 <span>Lo reclama un adulto</span></span></div></section>
   ${winBanner()}<div class="lv-prizes">${cards||'<p class="lv-note">Muy pronto anunciaremos los primeros premios.</p>'}</div>
   <p class="lv-note">Si quien gana es menor de edad, el premio lo reclama su madre, padre o un adulto responsable. Los premios marcados como EJEMPLO todavía no existen: muestran cómo se verán.</p>
@@ -128,7 +126,7 @@ function drawTickets(b){const n=lvl();const next=LV.filter(l=>l.tickets>0&&l.lvl
   <b class="lv-h3">Cómo ganar boletos</b><ul class="lv-list">${next.map(l=>`<li><span class="ico">${esc(l.icon)}</span><span><b><span>Nivel</span> ${l.lvl}</b> · ${esc(nm(l))}</span><span class="rw t">+${l.tickets} 🎟️</span></li>`).join('')}
   <li><span class="ico">📋</span><span><b>Misiones especiales</b> · <span>las semanales marcadas con 🎟️</span></span><span class="rw t">+1 🎟️</span></li>
   <li class="notr"><span class="ico">🤝</span><span><b>${T('Invita amigos','Invite friends')}</b> · ${T('cada 10 amigos que juegan, directo al sorteo de Roatán (hasta 6)','every 10 friends who play, straight into the Roatán draw (up to 6)')}</span><span class="rw t">+1 🎟️</span></li>
-  <li class="notr"><span class="ico">🍫</span><span><b>${T('Canje de cacao','Cacao exchange')}</b> · ${T('en Premios de verdad','in Real prizes')}</span><span class="rw t">+1 🎟️</span></li></ul>
+  <li class="notr"><span class="ico">🍫</span><span><b>${T('Canje de cacao','Cacao exchange')}</b> · ${T('en Premios de cacao','in Cacao prizes')}</span><span class="rw t">+1 🎟️</span></li></ul>
   <b class="lv-h3 notr">${T('Mis números de boleto','My ticket numbers')}</b><ul class="lv-list lv-nums notr" id="lvNums"><li><span class="lv-note">${T('Cargando…','Loading…')}</span></li></ul>
   <b class="lv-h3">Historial</b><ul class="lv-list" id="lvHist"><li><span class="lv-note">Cargando…</span></li></ul>
   ${(ST&&ST.wins||[]).length?`<b class="lv-h3">Mis premios</b><ul class="lv-list">${ST.wins.map(w=>`<li><span class="ico">🏆</span><span><b>${esc(EN()&&w.title_en?w.title_en:w.title)}</b><br><span class="lv-note">${{ganador:'Por reclamar',reclamado:'Reclamado, te contactaremos',entregado:'Entregado'}[w.status]||''}</span></span>${w.status==='ganador'&&!w.claimed?`<button class="lv-in" type="button" data-claim="${w.id}">Reclamar</button>`:''}</li>`).join('')}</ul>`:''}

@@ -306,3 +306,47 @@ window.HS_EN_RX.push(
 /* "A · B · C": traduce cada parte que esté en el diccionario (series · descripción, récord, etc.) */
 [/^(.+?) · (.+)$/,m=>{const ps=m.split(' · ');const tr=ps.map(x=>window.HS_EN[x]||null);return tr.some(Boolean)?ps.map((x,i)=>tr[i]||x).join(' · '):null}]
 );
+/* orden 27: inicio por secciones, billetera única, Premios en un lugar, "monedas" en toda la app */
+Object.assign(window.HS_EN,{
+"Inicio":"Home","Cuídalo, vístelo y háblale":"Take care of him, dress him up and talk to him","🎮 Juega":"🎮 Play","🎁 Premios":"🎁 Prizes",
+"Todos los premios y cómo ganar más ›":"All the prizes and how to earn more ›","🗺️ Turismo":"🗺️ Travel","Explora Honduras como en los episodios":"Explore Honduras like in the episodes",
+"Mi billetera: monedas, fichas y cacao":"My wallet: coins, tokens and cacao","Mi billetera":"My wallet","Monedas":"Coins","Fichas":"Tokens","Cacao":"Cacao",
+"Toca una para ver para qué sirve. Todo es gratis.":"Tap one to see what it's for. Everything is free.",
+"Premios de cacao":"Cacao prizes","Peluche, llavero y stickers de verdad":"A real plush, keychain and stickers","Sorteo Roatán":"Roatán draw","Mis boletos y sorteos":"My tickets and draws",
+"Premios con fichas":"Token prizes","Cosas para tu app":"Things for your app","Descuentos":"Discounts","Con tus monedas, en la tienda":"With your coins, in the shop",
+"⭐ Gana más":"⭐ Earn more","Regalo del día":"Daily gift","Fichas gratis cada día":"Free tokens every day","Retos de hoy y de la semana":"Today's and this week's challenges",
+"Invita amigos":"Invite friends","Fichas, cacao y boletos para Roatán":"Tokens, cacao and Roatán tickets","Mira episodios":"Watch episodes","1 moneda por cada minuto":"1 coin for every minute",
+"🏷️ Descuentos con monedas":"🏷️ Discounts with coins","Para canjear tus monedas necesitas una cuenta. Los cupones se usan al pedir en la tienda.":"You need an account to redeem coins. Coupons are used when ordering in the shop.",
+"Visita a los aliados de Honduras Secreta, escanea su código QR y colecciona sellos. Cada sello nuevo te da monedas.":"Visit Honduras Secreta partners, scan their QR code and collect stamps. Every new stamp gives you coins.",
+"1 moneda":"1 coin",". Máximo 60 monedas al día.":". Up to 60 coins a day.",
+"Cada minuto que veas suma 1 moneda (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 monedas al día.":"Every minute you watch earns 1 coin (each minute counts once) and finishing earns a +5 bonus. Up to 60 coins a day.",
+"Usa tus cupones de monedas y llévate a los personajes a casa.":"Use your coin coupons and take the characters home.",
+"Los pedidos se hacen por WhatsApp con el equipo de Honduras Secreta. Si tienes un cupón de monedas, elígelo al pedir.":"Orders are placed by WhatsApp with the Honduras Secreta team. If you have a coin coupon, choose it when ordering.",
+"¡Guarda tus monedas!":"Save your coins!","Crea tu cuenta para no perder tus monedas, fichas, cacao y cupones.":"Create your account so you don't lose your coins, tokens, cacao and coupons.",
+"Tus monedas y cupones quedan guardados de forma segura en tu cuenta.":"Your coins and coupons are safely stored in your account.","Tus monedas":"Your coins","🎁 Ver mis premios":"🎁 See my prizes",
+"🎁 Hasta el 1 de enero: 30 monedas de regalo al crear tu cuenta o iniciar sesión":"🎁 Until January 1: 30 gift coins when you create your account or sign in","🎁 Crea tu cuenta y recibe 10 monedas de regalo":"🎁 Create your account and get 10 gift coins",
+"Cupón de monedas":"Coin coupon","No tienes monedas suficientes":"You don't have enough coins","Llegaste al máximo de 60 monedas de hoy. ¡Vuelve mañana!":"You reached today's 60-coin max. Come back tomorrow!",
+"Crea tu cuenta para guardar tus monedas":"Create your account to save your coins","Crea tu cuenta para canjear tus monedas":"Create your account to redeem your coins","Crea tu cuenta para ganar fichas y cacao":"Create your account to earn tokens and cacao",
+"⚙️ Ayuda y ajustes":"⚙️ Help & settings","¿Cómo funciona?":"How does it work?","Colmillín te enseña la app":"Colmillín shows you the app","Encendido":"On","Apagado":"Off","Español · English":"Español · English",
+"Instalar la app":"Install the app","En tu iPhone o Android":"On your iPhone or Android","Ver la intro otra vez":"Watch the intro again","La película de bienvenida":"The welcome movie",
+"Todo se gana gratis usando la app. Nada se compra con dinero.":"Everything is earned for free by using the app. Nothing is bought with money.",
+"Las ganas viendo episodios, cuidando a Colmillín y jugando. Úsalas en la tienda de Colmillín y en descuentos.":"You earn them by watching episodes, taking care of Colmillín and playing. Use them in Colmillín's shop and for discounts.",
+"Sirven para jugar ¡Cruzá, Colmillín! y el Modo Reto. Te regalamos fichas cada día.":"They're for playing Colmillín Crossing and Challenge Mode. We give you free tokens every day.",
+"Lo ganas jugando y lo cambias por premios de verdad. El cacao nunca se pierde.":"You earn it by playing and trade it for real prizes. You never lose cacao.",
+"🎁 Ver premios":"🎁 See prizes","🎮 Ir a jugar":"🎮 Go play","Regalo":"Gift","Vuelo, Trivia, Memoria, Atrapa y ruleta":"Flight, Trivia, Memory, Catch and the wheel",
+"Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).":"Coins have a daily cap so everyone moves forward evenly. First gold medal in a game or first place of the week: 1 ticket for the prize draws (up to 2 per week).",
+"¡Ganaste 1 boleto para los sorteos! 🎟️":"You won 1 ticket for the prize draws! 🎟️",
+"Niveles y sorteos":"Levels & draws","Sorteos":"Draws",
+"Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas monedas, cajas de regalo, boletos para los sorteos y desbloqueas cosas nuevas en la tienda.":"There is a daily XP cap so everyone moves forward evenly. Leveling up gives you coins, gift boxes, tickets for the prize draws and unlocks new things in the shop."
+});
+window.HS_EN_RX.unshift(
+[/^Te faltan (\d+) monedas para "(.+)"$/,(m,a,b)=>`${a} more coins for "${(HS_EN[b]||b)}"`],
+[/^Te faltan (\d+) monedas$/,(m,a)=>`${a} more coins needed`],
+[/^(\d+) monedas$/,(m,a)=>`${a} coins`],
+[/^¡Regalo de bienvenida! \+(\d+) monedas$/,(m,a)=>`Welcome gift! +${a} coins`],
+[/^Te faltan (\d+) monedas\. Gana viendo episodios ▶ o escaneando sellos del Pasaporte 📷$/,(m,a)=>`You need ${a} more coins. Earn them by watching episodes ▶ or scanning Passport stamps 📷`],
+[/^¡Bienvenido, (.+)! Tus monedas ya están guardadas$/,(m,a)=>`Welcome, ${a}! Your coins are saved`],
+[/^¡Sello de (.+)! \+(\d+) monedas$/,(m,a,b)=>`${a} stamp! +${b} coins`],
+[/^\+(\d+) (monedas?) por ver Honduras Secreta$/,(m,a,b)=>`+${a} ${b==='moneda'?'coin':'coins'} for watching Honduras Secreta`],
+[/^Pasamos (\d+) monedas a tu cuenta$/,(m,a)=>`We moved ${a} coins to your account`]
+);

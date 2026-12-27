@@ -131,23 +131,20 @@ async function endRun(g,score,lvl){const best0=myBest(g);
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
 
 /* ---------- entrada: botón en el cuarto, tarjeta en la pantalla principal ---------- */
-function injectRoom(){const pet=$('pet');if(!pet)return;const side=pet.querySelector('.pw-left')||pet.querySelector('.pw-side');
+function injectRoom(){const pet=$('pet');if(!pet)return;const side=pet.querySelector('.pw-side')||pet.querySelector('.pw-left');
  if(side&&!$('gmBtn')){const b=document.createElement('button');b.type='button';b.id='gmBtn';b.className='pw-btn gm-pbtn';b.style.setProperty('--k','#2f9a4a');
-  b.innerHTML='<span class="ic">🎮</span><span>Juegos</span><b class="dot" id="gmDot" hidden></b>';b.onclick=e=>{e.stopPropagation();pop();open()};side.appendChild(b)}
- if(!$('gmRoomRec')){const r=document.createElement('button');r.type='button';r.id='gmRoomRec';r.className='gm-roomrec';r.hidden=true;r.onclick=()=>{pop();open('vuelo')};pet.appendChild(r)}
+  b.innerHTML='<span class="ic">🎮</span><span>Juegos</span><b class="dot" id="gmDot" hidden></b>';b.onclick=e=>{e.stopPropagation();pop();open()};side.prepend(b)}
+ /* el récord ya se ve en la Sala y en el inicio: el cuarto queda más limpio */
  drawRecCards()}
-function injectHome(){const first=document.querySelector('.pcard[data-pet]');if(!first||$('gmHome'))return;
- const b=document.createElement('button');b.type='button';b.id='gmHome';b.className='pcard gm-home';
- b.innerHTML=`<span class="pim gm-hico">🏆</span><span><b class="gm-htt">Récord de Honduras Secreta</b><span class="gm-hsub">Vuelo de Colmillín · ¿Lo superas?</span></span><span class="go">›</span>`;
- b.onclick=()=>{try{H().play&&H().play('tap')}catch(e){}open('vuelo')};first.after(b);
+function injectHome(){const box=$('homePlay'),first=document.querySelector('.pcard[data-pet]');if((!box&&!first)||$('gmHome2'))return;
+ /* una sola tarjeta: Sala de juegos con el récord adentro (antes eran dos tarjetas) */
  const g=document.createElement('button');g.type='button';g.id='gmHome2';g.className='pcard gm-home g2';
- g.innerHTML=`<span class="pim gm-hico">🎮</span><span><b>Sala de juegos</b><span>Vuelo, memoria, trivia y ruleta diaria: gana monedas y boletos</span></span><span class="go">›</span>`;
- g.onclick=()=>{try{H().play&&H().play('tap')}catch(e){}open()};b.after(g);drawRecCards()}
+ g.innerHTML=`<span class="pim gm-hico">🎮</span><span><b>Sala de juegos</b><span>Vuelo, Trivia, Memoria, Atrapa y ruleta</span><span class="gm-rec" id="gmHome" hidden><span class="gm-htt">🏆</span></span></span><span class="go">›</span>`;
+ g.onclick=()=>{try{H().play&&H().play('tap')}catch(e){}open()};if(box)box.prepend(g);else first.after(g);drawRecCards()}
 function drawRecCards(){const has=REC&&REC.best>0;
- const h=$('gmHome');if(h){h.querySelector('.gm-htt').textContent=has?T(`Récord de Honduras Secreta: ${REC.best}`,`Honduras Secreta record: ${REC.best}`):t('Récord de Honduras Secreta');
-  h.querySelector('.gm-hsub').textContent=has?T(`${REC.nick} · Vuelo de Colmillín · ¿Lo superas?`,`${REC.nick} · Colmillín Flight · Can you beat it?`):T('Vuelo de Colmillín · ¡Sé el primero!','Colmillín Flight · Be the first!')}
+ const h=$('gmHome');if(h){h.hidden=!has;if(has)h.querySelector('.gm-htt').textContent=T(`🏆 Récord: ${REC.best} · ${REC.nick}`,`🏆 Record: ${REC.best} · ${REC.nick}`)}
  const r=$('gmRoomRec');if(r){r.hidden=!has;if(has)r.innerHTML=`🏆 <b>${REC.best}</b> <span>${esc(REC.nick)}</span>`}
- const d=$('gmDot');if(d)d.hidden=!(ST&&(ST.spin_ready||!ST.challenge.done))}
+ const d=$('gmDot');if(d)d.hidden=!(logged()&&ST&&(ST.spin_ready||(ST.challenge&&!ST.challenge.done)))}
 
 /* ---------- sala ---------- */
 function build(){root=document.createElement('div');root.id='gmRoot';root.className='notr';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',t('Sala de juegos'));
@@ -178,7 +175,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
-  <p class="gm-note c">${t('Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).')}</p>`;
+  <p class="gm-note c">${t('Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
@@ -251,7 +248,7 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
  const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(performance.now()-jxLast<4000))say0(k)};
  if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd')}
- if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los premios de verdad! 🎟️')),900)}
+ if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los sorteos! 🎟️')),900)}
 function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();
  for(let i=0;i<Math.min(10,n*2);i++){const c=document.createElement('img');c.src='img/coin.png';c.className='gm-fly';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+'px';document.body.appendChild(c);
   c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${to.left-r.left-r.width/2}px,${to.top-r.top}px) scale(.5)`,opacity:.9}],{duration:700+i*60,delay:i*50,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).onfinish=()=>c.remove()}
