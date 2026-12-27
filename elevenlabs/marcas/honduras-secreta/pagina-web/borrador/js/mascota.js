@@ -127,7 +127,7 @@ function saveGuest(){if(!guest||!P)return;const s=cur();const g=P._g||gDef();Obj
 function cache(){if(P)H.ls.set('pet_cache',{s:cur(),t:now(),a:P.asleep})}
 function apply(d){if(!d)return;const keep=P&&P._g;P=Object.assign({},d,{t0:now()});if(keep)P._g=keep;if(d.points!=null)H.setPts(d.points);cache();drawAll()}
 async function rpc(fn,args){const {data,error}=await H.SB.rpc(fn,args||{});if(error)throw error;return data}
-const ERR=m=>{m=String(m&&m.message||m||'');return /suficientes/.test(m)?'No tienes monedas suficientes':/Ya lo tienes/.test(m)?'Ya lo tienes':/lleno/.test(m)?'Ya está lleno':/dormido/.test(m)?'Está dormido. Enciende la luz primero':/cansado/.test(m)?'Está muy cansado para jugar':/todas las cajas/.test(m)?'Ya abriste todas las cajas de hoy. ¡Vuelve mañana!':/caja gratis/.test(m)?'La caja gratis todavía no está lista':/No tienes esa comida/.test(m)?'No te queda de esa comida':/despacio/.test(m)?'¡Más despacio!':/Ya enviaste/.test(m)?'Ya enviaste esta misión':/3 fotos/.test(m)?'Máximo 3 fotos por día':/no está activa/.test(m)?'Esa misión ya no está activa hoy':/Ya la cobraste/.test(m)?'Ya la cobraste':/no la completas/.test(m)?'Todavía no la completas':/Todavía no lo tienes/.test(m)?'Todavía no lo tienes':/sesión/.test(m)?'Inicia sesión para guardar tu progreso':'No se pudo completar. Revisa tu conexión'};
+const ERR=m=>{m=String(m&&m.message||m||'');return /suficientes/.test(m)?'No tienes monedas suficientes':/Ya lo tienes/.test(m)?'Ya lo tienes':/lleno/.test(m)?'Ya está lleno':/dormido/.test(m)?'Está dormido. Enciende la luz primero':/cansado/.test(m)?'Está muy cansado para jugar':/todas las cajas/.test(m)?'Ya abriste todas las cajas de hoy. ¡Vuelve mañana!':/caja gratis/.test(m)?'La caja gratis todavía no está lista':/No tienes esa comida/.test(m)?'No te queda de esa comida':/despacio/.test(m)?'¡Más despacio!':/Ya enviaste/.test(m)?'Ya enviaste esta misión':/fotos por día/.test(m)?'Ya enviaste el máximo de fotos de hoy':/no está activa/.test(m)?'Esa misión ya no está activa hoy':/Ya la cobraste/.test(m)?'Ya la cobraste':/no la completas/.test(m)?'Todavía no la completas':/Todavía no lo tienes/.test(m)?'Todavía no lo tienes':/sesión/.test(m)?'Inicia sesión para guardar tu progreso':'No se pudo completar. Revisa tu conexión'};
 function mood(){if(!P)return 'contento';if(P.asleep)return 'dormido';if(angryUntil>now())return 'enojado';const s=cur();
  if(s.hunger<22||s.clean<18||s.fun<18)return 'triste';if(s.fun<45||s.energy<22||s.hunger<40)return 'aburrido';return (s.hunger+s.clean+s.fun+s.energy)/4>70?'feliz':'contento'}
 const MOODS={feliz:['😊','Feliz'],contento:['🙂','Contento'],aburrido:['😐','Aburrido'],triste:['🥺','Triste'],enojado:['😤','Enojado'],dormido:['😴','Dormido']};
@@ -534,28 +534,89 @@ function drawWard(t){t=WT.some(x=>x[0]===t)?t:WT.some(x=>x[0]===pTab)?pTab:'hat'
  $('pwBody').querySelectorAll('[data-w]').forEach(el=>el.onclick=()=>{pop();wear(t,el.dataset.w)});
  $('pwBody').querySelectorAll('[data-l]').forEach(el=>el.onclick=()=>{pop();panel('shop',['hat','eyes','neck','body','back'].includes(t)?'wear':t)})}
 
-/* misiones */
-let MS=[];
-async function drawMiss(){tabs([],'',()=>{});
- const warn=`<div class="pw-warn"><b>📵</b><span>No subas fotos de personas ni de tu cara: solo del lugar o de la comida. Las fotos solo las ven tú y el equipo de Honduras Secreta.</span></div>`;
+/* misiones: diarias, semanales, especiales e invitar amigos */
+let MS=[],mTab='daily';
+const MTABS=[['daily','☀️ Hoy'],['weekly','📆 Semana'],['once','⭐ Especiales'],['ref','🤝 Invitar']];
+const HNOFF=6*3600e3;
+function resetIn(per){const n=now(),hn=n-HNOFF,day=Math.floor(hn/864e5);let next=(day+1)*864e5;if(per==='weekly'){const dow=new Date(day*864e5).getUTCDay();next=(day+((8-dow)%7||7))*864e5}
+ const ms=next-hn,h=Math.floor(ms/3600e3),m=Math.floor(ms%3600e3/60e3);return h>=24?`${Math.floor(h/24)} d ${h%24} h`:`${h} h ${m} min`}
+const xpOf=n=>{let r=2;try{r=+JSON.parse(H.SET.xp_rates||'{}').mission||2}catch(e){}return n*r};
+const claimable=m=>!m.status&&!['photo','social','trivia','ref'].includes(m.kind)&&(m.kind==='install'?standalone():m.progress>=m.target)||(m.kind==='trivia'&&!m.status);
+function mDot(){const n=MS.filter(claimable).length,d=$('pwMDot');if(d){d.hidden=!n;d.textContent=n||''}}
+async function mDotRefresh(){if(guest||!H.user)return;try{MS=await rpc('missions_today');mDot()}catch(e){}}
+function xpFly(n,from){if(!n)return;const r=(from||petEl()).getBoundingClientRect(),e=document.createElement('span');e.className='pw-xpf';e.textContent=`+${n} XP`;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+function gotMission(d,el){const n=d&&d.added||0;H.setPts(d.points);$('pwPC').textContent=H.bal();if(n>0){coinFly(n,el);xpFly(xpOf(n),el);H.play('fanfare');H.confetti();setTimeout(()=>H.toast(`+${n} monedas · +${xpOf(n)} XP${d.tickets?` · +${d.tickets} 🎟️`:''}`,1),350)}}
+async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,drawMiss);
+ const warn=`<div class="pw-warn"><b>📵</b><span>No subas fotos de personas ni de tu cara: solo del lugar, la comida o tu dibujo. Las fotos solo las ven tú y el equipo de Honduras Secreta.</span></div>`;
  if(guest){$('pwBody').innerHTML=warn+'<p class="pw-note">Crea tu cuenta para cumplir misiones y ganar monedas.</p><button class="pw-big b" type="button" id="pwAcc">Crear mi cuenta</button>';$('pwAcc').onclick=needAcc;return}
+ if(t==='ref')return drawRef();
  try{MS=await rpc('missions_today')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudieron cargar las misiones. Revisa tu conexión.</p>';return}
- const row=m=>{const t=EN()&&m.title_en?m.title_en:m.title,d=EN()&&m.descr_en?m.descr_en:m.descr,photo=m.kind==='photo',pct=photo?0:Math.round(m.progress/m.target*100);let btn='';
-  if(m.status==='done'||m.status==='approved')btn=`<span class="pw-st ok">✓ Cobrada</span>`;
+ mDot();if(pnl!=='miss'||mTab!==t)return;
+ const L=MS.filter(m=>m.period===t),hasSoc=L.some(m=>m.kind==='social'),hasPh=L.some(m=>m.kind==='photo'),hasUp=hasPh||hasSoc;
+ const row=m=>{const ti=EN()&&m.title_en?m.title_en:m.title,d=EN()&&m.descr_en?m.descr_en:m.descr,up=m.kind==='photo'||m.kind==='social',pct=Math.min(100,Math.round(m.progress/m.target*100));let btn='';
+  if(m.kind==='trivia'&&m.status)btn=`<span class="pw-st ok">${(m.note||'').startsWith('ok')?'✓ ¡Correcta!':'✓ Respondida'}</span>`;
+  else if(m.status==='done'||m.status==='approved')btn=`<span class="pw-st ok">✓ Cobrada</span>`;
   else if(m.status==='pending')btn=`<span class="pw-st pending">⏳ En revisión</span>`;
-  else if(photo)btn=`<button class="pw-mbtn" data-ph="${m.id}" type="button">${m.status==='rejected'?'📸 Otra foto':'📸 Subir foto'}</button>`;
-  else if(m.progress>=m.target)btn=`<button class="pw-mbtn go" data-cl="${m.id}" type="button">¡Cobrar!</button>`;
+  else if(up)btn=`${m.kind==='social'?`<button class="pw-mbtn ghost" data-open="${m.id}" type="button">Abrir</button>`:''}<button class="pw-mbtn" data-ph="${m.id}" type="button">${m.status==='rejected'?'📸 Otra foto':m.kind==='social'?'📸 Captura':'📸 Subir foto'}</button>`;
+  else if(m.kind==='trivia')btn=`<button class="pw-mbtn go" data-tv="1" type="button">Responder</button>`;
+  else if(m.kind==='ref')btn=`<button class="pw-mbtn go" data-rf="1" type="button">Invitar</button>`;
+  else if(claimable(m))btn=`<button class="pw-mbtn go" data-cl="${m.id}" type="button">${m.kind==='chest'?'¡Abrir cofre!':'¡Cobrar!'}</button>`;
   else btn=`<button class="pw-mbtn ghost" data-go="${m.kind}" type="button">Ir</button>`;
-  return `<div class="pw-m"><span class="mi">${esc(m.icon||'⭐')}</span><div class="mt"><b class="notr">${esc(t)}</b><span class="notr">${esc(d||'')}</span>${m.status==='rejected'?`<span class="pw-st no" style="display:inline-block;margin-top:4px">Rechazada${m.note?': <span class="notr">'+esc(m.note)+'</span>':''}</span>`:''}${!photo&&m.target>1&&!m.status?`<div class="pb"><i style="width:${pct}%"></i></div><span>${m.progress} / ${m.target}</span>`:''}</div>
-   <div class="mb"><span class="rew"><img src="img/coin.png" alt="">+${m.points}</span>${btn}</div></div>`};
- const D=MS.filter(m=>m.period==='daily'),W=MS.filter(m=>m.period==='weekly');
- $('pwBody').innerHTML=warn+`<div class="pw-sec">☀️ Misiones de hoy <small>cambian cada día</small></div><div class="pw-ms">${D.map(row).join('')}</div>
-  <div class="pw-sec">📆 Misiones de la semana <small>cambian cada lunes</small></div><div class="pw-ms">${W.map(row).join('')}</div>
-  <p class="pw-note" style="margin-top:12px">Las fotos las revisa el equipo y, si cumplen, se suman tus monedas. Máximo 3 fotos al día.</p><input type="file" id="pwFile" accept="image/*" hidden>`;
+  const bar=!up&&m.kind!=='trivia'&&m.kind!=='ref'&&m.target>1&&!m.status;
+  return `<div class="pw-m${m.kind==='chest'?' chest':''}${claimable(m)?' ready':''}"><span class="mi">${esc(m.icon||'⭐')}</span><div class="mt"><b class="notr">${esc(ti)}</b><span class="notr">${esc(d||'')}</span>${m.status==='rejected'?`<span class="pw-st no" style="display:inline-block;margin-top:4px">Rechazada${m.note?': <span class="notr">'+esc(m.note)+'</span>':''}</span>`:''}${bar?`<div class="pb"><i style="width:${pct}%"></i></div><span>${m.progress} / ${m.target}</span>`:''}${m.kind==='ref'&&m.progress?`<span>${m.progress} 🤝</span>`:''}</div>
+   <div class="mb"><span class="rew"><img src="img/coin.png" alt="">+${m.points}</span>${m.tickets?`<span class="rew tk">🎟️ +${m.tickets}</span>`:''}${btn}</div></div>`};
+ const done=L.filter(m=>m.status&&m.status!=='rejected').length;
+ const head=t==='daily'?'☀️ Misiones de hoy':t==='weekly'?'📆 Misiones de la semana':'⭐ Misiones especiales';
+ $('pwBody').innerHTML=(hasSoc?`<div class="pw-warn kid"><b>👨‍👩‍👧</b><span>Pide permiso a un adulto; las redes sociales son para mayores de 13 años. En la captura no deben verse caras ni datos personales.</span></div>`:'')+(hasPh?warn:'')+
+  `<div class="pw-sec">${head} <small>${t==='once'?'una vez por cuenta':'se renueva en '+resetIn(t)}</small></div>
+  <div class="pw-mprog"><div class="pb"><i style="width:${L.length?Math.round(done/L.length*100):0}%"></i></div><span>${done} / ${L.length}</span></div>
+  <div class="pw-ms">${L.map(row).join('')||'<p class="pw-note">No hay misiones aquí por ahora.</p>'}</div>
+  ${hasUp?`<p class="pw-note" style="margin-top:12px">Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas. Máximo ${H.SET.mission_photo_day||5} al día.</p>`:''}<input type="file" id="pwFile" accept="image/*" hidden>`;
  const B=$('pwBody');
- B.querySelectorAll('[data-cl]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const d=await rpc('mission_claim',{mid:b.dataset.cl});H.setPts(d.points);coinFly(d.added,b);H.play('fanfare');H.confetti();H.track('mission_claim',b.dataset.cl);drawMiss()}catch(e){H.toast(ERR(e));b.disabled=false}});
- B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;if(k==='episode'||k==='minutes'){close();setTimeout(()=>{location.hash='episodios'},350)}else if(k==='stamp'){close();setTimeout(()=>{location.hash='puntos';setTimeout(()=>$('pass')&&$('pass').scrollIntoView({behavior:'smooth'}),400)},350)}else if(k==='box')panel('box');else{closePanel();tip('¡Cuida a Colmillín con los botones de abajo!')}});
+ B.querySelectorAll('[data-cl]').forEach(b=>b.onclick=async()=>{b.disabled=true;const m=MS.find(x=>x.id===b.dataset.cl)||{};
+  try{const d=await rpc('mission_claim',{mid:b.dataset.cl,ctx:m.kind==='install'&&standalone()?'standalone':null});if(m.kind==='chest'){b.closest('.pw-m').classList.add('open');snd('s_sparkle',.8)}gotMission(d,b);H.track('mission_claim',b.dataset.cl);setTimeout(()=>drawMiss(mTab),m.kind==='chest'?900:0)}catch(e){H.toast(ERR(e));b.disabled=false}});
+ B.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;
+  if(k==='episode'||k==='minutes'){close();setTimeout(()=>{location.hash='episodios'},350)}
+  else if(k==='stamp'){close();setTimeout(()=>{location.hash='puntos';setTimeout(()=>$('pass')&&$('pass').scrollIntoView({behavior:'smooth'}),400)},350)}
+  else if(k==='box')panel('box');else if(k==='push')panel('push');
+  else if(k==='profile'){close();setTimeout(()=>H.openAcc(),450)}
+  else if(k==='install')H.toast(isIOS?'En Safari toca Compartir → "Agregar a inicio" y abre la app desde ahí':'Abre el menú del navegador → "Instalar app" o "Agregar a pantalla de inicio" y ábrela desde ahí',6000);
+  else if(k==='chest')H.toast('Completa las otras misiones de hoy para abrir el cofre 🧰');
+  else{closePanel();tip('¡Cuida a Colmillín con los botones de abajo!')}});
+ B.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const m=MS.find(x=>x.id===b.dataset.open)||{};const u=m.url||H.SET.youtube||H.SET.instagram||H.SET.tiktok||H.SET.facebook;if(!u)return;window.open(u,'_blank','noopener');H.track('mission_open',m.id)});
+ B.querySelectorAll('[data-tv]').forEach(b=>b.onclick=trivia);
+ B.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>drawMiss('ref'));
  B.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const f=$('pwFile');f.value='';f.onchange=()=>f.files[0]&&photo(b.dataset.ph,f.files[0]);f.click()})}
+/* pregunta del día */
+async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(ERR(e));return}if(!q)return;const rv=$('pwRev'),o=(EN()&&q.opts_en)||q.opts;
+ const card=res=>`<div class="pw-card pw-tv" style="--r:var(--b)"><span class="rk">❓ Pregunta del día</span><h3 class="notr" style="font-size:19px">${esc(EN()&&q.q_en?q.q_en:q.q)}</h3>
+  <div class="pw-tvo">${o.map((x,k)=>`<button type="button" class="notr ${res?(k===res.ans?'ok':k===res.pick?'no':''):''}" data-k="${k}" ${res?'disabled':''}>${esc(x)}</button>`).join('')}</div>
+  ${res?`<p class="pw-tvr">${res.correct?'¡Correcto! 🎉':'¡Casi! La respuesta era otra.'}</p><p class="pw-note notr">${esc((EN()&&res.fact_en)||res.fact||'')}</p>`:'<p class="pw-note">Tienes un solo intento. ¡Piénsalo bien!</p>'}
+  <div class="pw-bbtn"><button class="pw-big b" id="pwNo" type="button">${res?'Listo':'Cancelar'}</button></div></div>`;
+ rv.innerHTML=card(q.answered?q:null);rv.classList.add('on');$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
+ rv.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{rv.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);const ch=+b.dataset.k;
+  try{const d=await rpc('trivia_answer',{choice:ch});rv.innerHTML=card(Object.assign({pick:ch},d));$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
+   if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick('hug')||'¡Bien!')}else{snd('s_grumpy',.4)}H.track('trivia',d.correct?'ok':'no')}
+  catch(e){H.toast(ERR(e));rv.classList.remove('on')}})}
+/* invitar amigos */
+async function drawRef(){let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;
+ const link=`https://hondurassecreta.online/?ref=${r.code}`;
+ $('pwBody').innerHTML=`<div class="pw-ref"><span class="rk">Tu código de amigo</span><b class="notr" id="pwRefC">${esc(r.code)}</b>
+  <p class="pw-note notr">${EN()?`When your friend creates an account with your code, you get ${r.coins} coins and your friend gets ${r.coins_friend}.`:`Cuando tu amigo crea su cuenta con tu código, tú ganas ${r.coins} monedas y tu amigo ${r.coins_friend}.`}</p>
+  <div class="pw-bbtn"><button class="pw-big g" id="pwRefS" type="button">📤 Compartir</button><button class="pw-big b" id="pwRefK" type="button">📋 Copiar enlace</button></div>
+  <p class="pw-note notr">${EN()?`Friends invited: ${r.count} · this month ${r.month} of ${r.max_month}`:`Amigos invitados: ${r.count} · este mes ${r.month} de ${r.max_month}`}</p></div>
+  ${r.can_use?`<div class="pw-sec">¿Te invitó alguien? <small>solo en cuentas nuevas</small></div><form class="pw-refin" id="pwRefF"><input id="pwRefI" maxlength="6" autocomplete="off" placeholder="Código" aria-label="Código de tu amigo"><button class="pw-mbtn go">Usar</button></form>`:''}
+  <div class="pw-warn"><b>👨‍👩‍👧</b><span class="notr">${EN()?`Only invite people you know, with an adult's permission. Up to ${r.max_total} friends.`:`Invita solo a personas que conoces, con permiso de un adulto. Máximo ${r.max_total} amigos.`}</span></div>`;
+ const share=EN()?`Play with Colmillín in the Honduras Secreta app! Use my code ${r.code}: ${link}`:`¡Juega con Colmillín en la app de Honduras Secreta! Usa mi código ${r.code}: ${link}`;
+ $('pwRefS').onclick=async()=>{H.track('ref_share');if(navigator.share){try{await navigator.share({text:share})}catch(e){}}else{try{await navigator.clipboard.writeText(share);H.toast('¡Enlace copiado!')}catch(e){}}};
+ $('pwRefK').onclick=async()=>{try{await navigator.clipboard.writeText(link);H.toast('¡Enlace copiado!')}catch(e){H.toast(link,5000)}};
+ if($('pwRefF'))$('pwRefF').onsubmit=async e=>{e.preventDefault();const c=$('pwRefI').value.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c)){H.toast('El código tiene 6 letras o números');return}await refUse(c,true);drawRef()}}
+const REFERR=m=>{m=String(m&&m.message||m||'');return /no existe/.test(m)?'Ese código no existe':/propio/.test(m)?'No puedes usar tu propio código':/Ya usaste/.test(m)?'Ya usaste un código de amigo':/cuentas nuevas/.test(m)?'El código es solo para cuentas nuevas':/confirma tu correo/.test(m)?'Primero confirma tu correo':/no es válido|ya entró/.test(m)?'Ese código no es válido para tu cuenta':'No se pudo usar el código'};
+async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} monedas`,1)}return true}
+ catch(e){const m=String(e&&e.message||e);if(!/confirma tu correo|sesión/.test(m))H.ls.set('ref_code',null);if(loud)H.toast(REFERR(e));return false}}
+try{const rc=new URLSearchParams(location.search).get('ref');if(rc&&/^[A-Za-z2-9]{6}$/.test(rc))H.ls.set('ref_code',rc.toUpperCase())}catch(e){}
+function refAuto(){const c=H.ls.get('ref_code',null);if(c&&H.user)refUse(c,false)}
+setTimeout(refAuto,1500);
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
  const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  for(const q of [.82,.7,.55]){const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',q));if(b&&b.size<1.9e6)return {b,u:c.toDataURL('image/jpeg',.5)}}throw new Error('grande')}finally{URL.revokeObjectURL(url)}}
@@ -563,11 +624,11 @@ async function photo(mid,file){if(!/^image\//.test(file.type)){H.toast('Elige un
  let r;try{r=await shrink(file)}catch(e){H.toast('No pude leer esa foto. Prueba con otra');return}
  const m=MS.find(x=>x.id===mid)||{};const rv=$('pwRev');
  rv.innerHTML=`<div class="pw-card" style="--r:var(--c)"><span class="rk">Revisa tu foto</span><div class="im" style="height:auto"><img src="${r.u}" alt="" style="max-height:190px;border-radius:14px"></div><h3 class="notr" style="font-size:19px">${esc(EN()&&m.title_en?m.title_en:m.title||'')}</h3>
-  <div class="pw-warn" style="text-align:left"><b>📵</b><span>¿Seguro que no salen personas ni caras? Solo el lugar o la comida.</span></div><div class="pw-bbtn"><button class="pw-big b" id="pwNo" type="button">Cancelar</button><button class="pw-big g" id="pwYes" type="button">Enviar</button></div></div>`;
+  <div class="pw-warn" style="text-align:left"><b>📵</b><span>${m.kind==='social'?'¿Seguro que en la captura no salen caras ni datos personales (teléfono, correo, dirección)?':'¿Seguro que no salen personas ni caras? Solo el lugar, la comida o tu dibujo.'}</span></div><div class="pw-bbtn"><button class="pw-big b" id="pwNo" type="button">Cancelar</button><button class="pw-big g" id="pwYes" type="button">Enviar</button></div></div>`;
  rv.classList.add('on');$('pwNo').onclick=()=>rv.classList.remove('on');
  $('pwYes').onclick=async()=>{$('pwYes').disabled=true;const path=`${H.user.id}/${hnDay()}_${mid}.jpg`;
   try{const {error}=await H.SB.storage.from('misiones').upload(path,r.b,{contentType:'image/jpeg',upsert:true});if(error)throw error;
-   await rpc('mission_submit',{mid,path});rv.classList.remove('on');H.play('coin');H.toast('¡Foto enviada! El equipo la revisará pronto');H.track('mission_photo',mid);drawMiss()}
+   await rpc('mission_submit',{mid,path});rv.classList.remove('on');H.play('coin');H.toast('¡Enviada! El equipo la revisará pronto');H.track('mission_photo',mid);drawMiss(mTab)}
   catch(e){$('pwYes').disabled=false;H.toast(ERR(e))}}}
 
 /* caja misteriosa */
@@ -647,7 +708,7 @@ async function open(){if(opened)return;if(!elRoot){await cssReady;build()}
  H.track('pet_open');life();ITEMSload();sx('room_open');setTimeout(ambOn,600);setTimeout(()=>{if(opened&&Math.random()<.5)sx('flirty_whistle')},2600);
  setTimeout(()=>{if(!opened)return;pose('wave',1800);anim('hop');snd('s_squawk',.5);say(pick('hola'),2600)},450);
  if(P.asleep)setTimeout(zzz,800);
- if(!guest){try{const d=await rpc('pet_open');apply(d);if(d.login_reward>0){setTimeout(()=>{panel('cal');drawCal(d.login_reward);coinFly(d.login_reward)},1600)}}catch(e){}}
+ if(!guest){setTimeout(mDotRefresh,900);try{const d=await rpc('pet_open');apply(d);if(d.login_reward>0){setTimeout(()=>{panel('cal');drawCal(d.login_reward);coinFly(d.login_reward)},1600)}}catch(e){}}
  else if(!H.ls.get('pet_gwelcome',0)){H.ls.set('pet_gwelcome',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar monedas y premios diarios'),3200)}}
 function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&history.state.pet){history.back();return}
  pushed=false;opened=false;endAI();if(rec)stopRec();if(game){game.alive=false;game.b.remove();game.sc.remove();game=null}if(bathing)bathEnd(false);
@@ -655,7 +716,7 @@ function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&hi
  elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);anStop();ambOff();clearTimeout(blinkT);H.drawPts();badge();
  if(location.hash==='#colmillin')history.replaceState(history.state,'','#turismo')}
 addEventListener('popstate',()=>{if(opened)close(true)});
-const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=4';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
+const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=5';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
 let itemsLoaded=false;
 async function ITEMSload(){if(itemsLoaded||!H.SB)return;try{const {data}=await H.SB.from('pet_items').select('id,kind,name,name_en,img,cost,rarity,in_shop,in_box,effect,sort,active').order('sort');if(data&&data.length){ITEMS=data;itemsLoaded=true;if(opened)drawAll()}}catch(e){}}
 /* aviso en el botón de la app cuando le falta algo */
@@ -663,6 +724,6 @@ function badge(){const c=H.ls.get('pet_cache',null);let need='';if(c){const h=(n
   if(s.hunger-4*h<35&&!c.a)need='🍽️';else if(s.clean-2.5*h<30)need='🛁';else if(s.fun-3*h<30&&!c.a)need='💛'}
  document.querySelectorAll('[data-pet-need]').forEach(e=>{e.textContent=need?(e.dataset.petNeed==='txt'?(need==='🍽️'?'¡Tiene hambre!':need==='🛁'?'¡Necesita un baño!':'¡Te extraña!'):need):'';e.hidden=!need})}
 badge();setInterval(badge,60000);
-window.HSPet={open,close,badge,_pose:(n)=>pose(n),onAuth(){const g=!H.user;if(g!==guest){P=null;guest=g}if(opened){if(guest)loadGuest();else{if(!P){loadGuest();P._g=null}refresh()}drawAll()}}};
+window.HSPet={open,close,badge,_pose:(n)=>pose(n),onAuth(){const g=!H.user;if(g!==guest){P=null;guest=g}if(opened){if(guest)loadGuest();else{if(!P){loadGuest();P._g=null}refresh();mDotRefresh()}drawAll()}if(!g)refAuto()}};
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin')open()});
 })();

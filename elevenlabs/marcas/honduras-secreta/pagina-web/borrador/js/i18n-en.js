@@ -191,3 +191,26 @@ window.HS_EN_RX.push(
 [/^Premio (\d+)$/,(m,a)=>`Prize ${a}`],
 [/^Misión (.+)$/,(m,a)=>`Mission ${a}`]
 );
+/* Mi Colmillín · misiones nuevas (redes, fotos, pregunta del día, cofre, invitar) */
+Object.assign(window.HS_EN,{
+"☀️ Hoy":"☀️ Today","📆 Semana":"📆 Week","⭐ Especiales":"⭐ Specials","🤝 Invitar":"🤝 Invite","⭐ Misiones especiales":"⭐ Special missions","una vez por cuenta":"once per account",
+"✓ ¡Correcta!":"✓ Correct!","✓ Respondida":"✓ Answered","Abrir":"Open","📸 Subir captura":"📸 Upload screenshot","📸 Captura":"📸 Screenshot","Responder":"Answer","Invitar":"Invite","¡Abrir cofre!":"Open chest!",
+"Pide permiso a un adulto; las redes sociales son para mayores de 13 años. En la captura no deben verse caras ni datos personales.":"Ask an adult for permission; social media is for ages 13 and up. Your screenshot must not show faces or personal information.",
+"No subas fotos de personas ni de tu cara: solo del lugar, la comida o tu dibujo. Las fotos solo las ven tú y el equipo de Honduras Secreta.":"Don't upload photos of people or your face: only the place, the food or your drawing. Only you and the Honduras Secreta team can see the photos.",
+"No hay misiones aquí por ahora.":"No missions here for now.","Completa las otras misiones de hoy para abrir el cofre 🧰":"Complete today's other missions to open the chest 🧰",
+"En Safari toca Compartir → \"Agregar a inicio\" y abre la app desde ahí":"In Safari tap Share → \"Add to Home Screen\" and open the app from there",
+"Abre el menú del navegador → \"Instalar app\" o \"Agregar a pantalla de inicio\" y ábrela desde ahí":"Open the browser menu → \"Install app\" or \"Add to Home screen\" and open it from there",
+"❓ Pregunta del día":"❓ Question of the day","¡Correcto! 🎉":"Correct! 🎉","¡Casi! La respuesta era otra.":"So close! The answer was another one.","Tienes un solo intento. ¡Piénsalo bien!":"You only get one try. Think carefully!","Listo":"Done",
+"Tu código de amigo":"Your friend code","📤 Compartir":"📤 Share","📋 Copiar enlace":"📋 Copy link","¿Te invitó alguien?":"Did someone invite you?","solo en cuentas nuevas":"new accounts only","Usar":"Use","Código":"Code","Código de tu amigo":"Your friend's code",
+"¡Enlace copiado!":"Link copied!","El código tiene 6 letras o números":"The code has 6 letters or numbers","Ese código no existe":"That code doesn't exist","No puedes usar tu propio código":"You can't use your own code","Ya usaste un código de amigo":"You already used a friend code",
+"El código es solo para cuentas nuevas":"The code is only for new accounts","Primero confirma tu correo":"Confirm your email first","Ese código no es válido para tu cuenta":"That code isn't valid for your account","No se pudo usar el código":"The code couldn't be used",
+"No se pudo cargar tu código. Revisa tu conexión.":"Couldn't load your code. Check your connection.","¡Enviada! El equipo la revisará pronto":"Sent! The team will review it soon","Ya enviaste el máximo de fotos de hoy":"You already sent the most photos allowed today",
+"¿Seguro que en la captura no salen caras ni datos personales (teléfono, correo, dirección)?":"Are you sure the screenshot shows no faces or personal info (phone, email, address)?",
+"¿Seguro que no salen personas ni caras? Solo el lugar, la comida o tu dibujo.":"Are you sure there are no people or faces? Only the place, the food or your drawing."
+});
+window.HS_EN_RX.push(
+[/^se renueva en (.+)$/,(m,a)=>`renews in ${a}`],
+[/^\+(\d+) monedas · \+(\d+) XP(.*)$/,(m,a,b,c)=>`+${a} coins · +${b} XP${c}`],
+[/^¡Bienvenida de tu amigo! \+(\d+) monedas$/,(m,a)=>`Welcome gift from your friend! +${a} coins`],
+[/^Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas\. Máximo (\d+) al día\.$/,(m,a)=>`The team reviews photos and screenshots and, if they qualify, adds your coins. Up to ${a} per day.`]
+);
