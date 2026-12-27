@@ -4,10 +4,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 W, H, FPS = 1080, 1920, 30
 # ---- bloque GIVEAWAY (editar aquí para cambiar nivel/fecha) ----
-GA = dict(t0=61.2, t1=69.4, level=15, date_txt='30 de enero', day=30, month='ENERO', days=3, place='Roatán',
+GA = dict(t0=67.2, t1=75.95, level=15, date_txt='30 de enero', day=30, month='ENERO', days=3, place='Roatán',
           legal='Aplican bases. Gratis, sin compra.')
 END = GA['t1']                      # inicio de la tarjeta final
-TOTAL = float(os.environ.get('TOTAL', END + 7.0))
+TOTAL = float(os.environ.get('TOTAL', END + 6.85))
 ONLY = os.environ.get('ONLY')  # "t0,t1" para renderizar un tramo
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'out/video.mp4'
 FB = 'fonts/baloo2800.ttf'; FN = 'fonts/nunito900.ttf'
@@ -241,9 +241,11 @@ MC = [(0.0, 1.6, 'vid', C + 'menu.mp4', 0.5, 1.0), (1.6, 4.2, 'vid', C + 'feed.m
 phone(32.6, 45.4, V + 'vA.mp4', MC, bgstart=2.4, tint=COL['m'])
 phone(45.4, 50.2, V + 'vB.mp4', [(0, 9, 'vid', C + 'lv.mp4', 0.0, 1.0)], bgstart=0.0, tint=COL['b'])
 clip(50.2, 54.4, V + 'vB.mp4', 1.6, 1.0, z0=1.12, z1=1.0, tin='flash')
-clip(54.4, 57.6, V + 'v08.mp4', 0.2, 1.0, z0=1.08, z1=1.0)
-phone(57.6, GA['t0'], V + 'v08.mp4', [(0, 9, 'img', 'shots/s_aliado.png')], bgstart=3.4, tint=COL['g'])
-clip(GA['t0'], END, V + 'v05.mp4', 0.6, 0.8, z0=1.18, z1=1.04, cy=.55, tin='wipe')
+GM = [(0.0, 1.3, 'vid', C + 'sala.mp4', 0.3, 1.0), (1.3, 4.5, 'vid', C + 'vuelo.mp4', 0.85, 1.6), (4.5, 9, 'vid', C + 'vuelo.mp4', 8.1, 1.0)]
+phone(54.4, 60.4, V + 'vB.mp4', GM, bgstart=0.0, tint=COL['g'])
+clip(60.4, 63.6, V + 'v08.mp4', 0.2, 1.0, z0=1.08, z1=1.0)
+phone(63.6, GA['t0'], V + 'v08.mp4', [(0, 9, 'img', 'shots/s_aliado.png')], bgstart=3.4, tint=COL['g'])
+clip(GA['t0'], END, V + 'v05.mp4', 0.6, 0.62, z0=1.18, z1=1.04, cy=.55, tin='wipe')
 clip(END, TOTAL, V + 'v09.mp4', 0.0, 0.82, z0=1.0, z1=1.06, tin='flash')
 
 TITLES = [  # (t0,t1,texto,color,sub)
@@ -263,8 +265,9 @@ TITLES = [  # (t0,t1,texto,color,sub)
     (43.25, 45.35, '¡HABLA CONTIGO!', COL['p'], 'Con su propia voz'),
     (45.65, 50.15, 'NIVELES DEL 1 AL 30', COL['b'], 'Gana boletos cuidándolo'),
     (50.45, 54.35, 'PREMIOS DE VERDAD', COL['o'], 'Vuelos · Tours · Hoteles'),
-    (54.65, 57.55, '¿TIENES UN NEGOCIO?', COL['g'], None),
-    (57.85, GA['t0'] - .05, 'SÚMATE COMO ALIADO', COL['m'], 'Hoteles · Tours · Restaurantes'),
+    (54.6, 60.35, 'SALA DE JUEGOS', COL['g'], '¡Supera el récord mundial!'),
+    (60.65, 63.55, '¿TIENES UN NEGOCIO?', COL['g'], None),
+    (63.85, GA['t0'] - .05, 'SÚMATE COMO ALIADO', COL['m'], 'Hoteles · Tours · Restaurantes'),
 ]
 # subtítulos: (inicio_vo, archivo, texto)
 VO = json.load(open('vo_plan.json'))
@@ -289,8 +292,28 @@ SPARKS = [Sparks(1, 46, 2.62, 540, 560, 900, 1.8, [(255, 236, 160), (255, 255, 2
 
 logo_im = Image.open(LOGO).convert('RGBA')
 def logo_rgba(width):
+    """logo.png original, más saturado y con más contraste; contorno blanco fino + sombra oscura suave (sin placa blanca)"""
     key = ('logo', width)
     if key in _cache: return _cache[key]
+    from PIL import ImageEnhance
+    lw = width; lh = int(logo_im.height * lw / logo_im.width)
+    lg = logo_im.resize((lw, lh), Image.LANCZOS)
+    r, g, b, al = lg.split()
+    rgb = Image.merge('RGB', (r, g, b))
+    rgb = ImageEnhance.Color(rgb).enhance(1.45); rgb = ImageEnhance.Contrast(rgb).enhance(1.18)
+    al = al.point(lambda v: min(255, int(v * 2.2)))           # bordes semitransparentes -> sólidos (no se lava con el fondo)
+    lg = Image.merge('RGBA', (*rgb.split(), al))
+    pad = 90; im = Image.new('RGBA', (lw + pad * 2, lh + pad * 2), (0, 0, 0, 0))
+    m = Image.new('L', im.size, 0); m.paste(al.point(lambda v: 255 if v > 40 else 0), (pad, pad))
+    shadow = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * .75))
+    sh = Image.new('RGBA', im.size, (25, 10, 45, 0)); sh.putalpha(shadow)
+    im.alpha_composite(sh, (0, 10))
+    outline = m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(1.2))
+    ol = Image.new('RGBA', im.size, (255, 255, 255, 0)); ol.putalpha(outline)
+    im.alpha_composite(ol); im.alpha_composite(lg, (pad, pad))
+    arr = np.array(im); _cache[key] = arr; return arr
+
+def logo_old(width):
     lw = width; lh = int(logo_im.height * lw / logo_im.width)
     lg = logo_im.resize((lw, lh), Image.LANCZOS)
     pad = 120; im = Image.new('RGBA', (lw + pad * 2, lh + pad * 2), (0, 0, 0, 0))
@@ -298,7 +321,13 @@ def logo_rgba(width):
     a = a.filter(ImageFilter.MaxFilter(31)).filter(ImageFilter.GaussianBlur(26))
     glow = Image.new('RGBA', im.size, (255, 255, 255, 0)); glow.putalpha(a.point(lambda v: int(v * .92)))
     im.alpha_composite(glow); im.alpha_composite(lg, (pad, pad))
-    arr = np.array(im); _cache[key] = arr; return arr
+    return np.array(im)
+
+def sky_dark(f, cy, strength):
+    """oscurece suavemente el cielo justo detrás del logo"""
+    yy_ = (np.arange(H)[:, None] - cy) / 260.; xx_ = (np.arange(W)[None, :] - W / 2) / 620.
+    m = (np.exp(-(xx_ ** 2 + yy_ ** 2) * 1.6) * strength)[..., None]
+    f[:] = (f.astype(np.float32) * (1 - m)).astype(np.uint8)
 
 EMO = 'https://dummy'
 def emoji(ch, size):
@@ -337,6 +366,20 @@ def calendar(day, month, label):
     fl = font(FN, 40); tw = fl.getlength(label); d.text((20 + (w - tw) / 2, h - 44), label, font=fl, fill=COL['m'])
     arr = np.array(im); _cache[key] = arr; return arr
 
+def sponsor_chip():
+    key = ('sponsor',)
+    if key in _cache: return _cache[key]
+    lg = Image.fromarray(logo_rgba(270)); lg = lg.crop(lg.getbbox())
+    ft = font(FN, 42); txt = 'Patrocina:'; tw = int(ft.getlength(txt))
+    w = 40 + tw + 20 + lg.width + 30; h = max(lg.height, 60) + 26
+    im = Image.new('RGBA', (w + 30, h + 40), (0, 0, 0, 0))
+    sh = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rounded_rectangle((18, 24, w + 18, h + 24), h // 2, fill=(0, 0, 0, 120))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9))); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((12, 12, w + 12, h + 12), h // 2, fill=(255, 255, 255, 250), outline=COL['y'] + (255,), width=5)
+    d.text((12 + 40, 12 + (h - 42) // 2 - 8), txt, font=ft, fill=(60, 30, 90))
+    im.alpha_composite(lg, (12 + 40 + tw + 20, 12 + (h - lg.height) // 2))
+    arr = np.array(im); _cache[key] = arr; return arr
+
 GA_SPARK = Sparks(9, 50, GA['t0'] + 3.6, 540, 1470, 900, 1.8, [(255, 215, 90), (255, 255, 255), (255, 120, 160)])
 def giveaway(f, t):
     a, b = GA['t0'], GA['t1']; u = t - a
@@ -346,18 +389,19 @@ def giveaway(f, t):
     top = with_icon(pill('GIVEAWAY', 96, COL['m']), emoji('🎁', 120))
     place_anim(f, top, W / 2, 230, t, a + .2, b - .05, ang=-3)
     place_anim(f, pill(f"{GA['days']} DÍAS EN {GA['place'].upper()}", 84, COL['c'], sub='¡Para ti y tu familia!' if False else None), W / 2, 400, t, a + .9, b - .05, ang=2)
-    place_anim(f, pill(f"Lleva a Colmillín al NIVEL {GA['level']}", 62, COL['o'], padx=40, pady=16), W / 2, 1215, t, a + 1.7, b - .05, ang=-2)
+    place_anim(f, pill(f"Lleva a Colmillín al NIVEL {GA['level']}", 62, COL['o'], padx=40, pady=16), W / 2, 1180, t, a + 1.7, b - .05, ang=-2)
     # calendario: los días corren hasta el día del sorteo
     if u > 2.6:
         k = clamp((u - 2.6) / 1.0); day = max(1, int(round(1 + (GA['day'] - 1) * (1 - (1 - k) ** 2))))
         cal = calendar(day, GA['month'], 'SORTEO')
         bump = 1 + .12 * math.exp(-((u - 3.65) / .12) ** 2) if u > 3.5 else 1
-        place_anim(f, cal, 330, 1480, t, a + 2.6, b - .05, ang=-4)
+        place_anim(f, cal, 330, 1440, t, a + 2.6, b - .05, ang=-4)
         if bump > 1.001:
-            img, x, y = transform_rgba(cal, bump, -4, 330, 1480); over(f, img, x, y)
-    place_anim(f, plain_text('Sorteo:', 54, stroke=5), 760, 1420, t, a + 3.7, b - .05, ang=0)
-    place_anim(f, plain_text(GA['date_txt'], 64, fg=(255, 226, 120), fontp=FB, stroke=6), 760, 1505, t, a + 3.9, b - .05, ang=0)
-    place_anim(f, plain_text(GA['legal'], 32, fg=(235, 235, 245), stroke=3), W / 2, 1880, t, a + 4.4, b - .05, ang=0)
+            img, x, y = transform_rgba(cal, bump, -4, 330, 1440); over(f, img, x, y)
+    place_anim(f, plain_text('Sorteo:', 54, stroke=5), 760, 1385, t, a + 3.7, b - .05, ang=0)
+    place_anim(f, plain_text(GA['date_txt'], 64, fg=(255, 226, 120), fontp=FB, stroke=6), 760, 1470, t, a + 3.9, b - .05, ang=0)
+    place_anim(f, plain_text(GA['legal'], 32, fg=(235, 235, 245), stroke=3), W / 2, 1895, t, a + 4.4, b - .05, ang=0)
+    place_anim(f, sponsor_chip(), W / 2, 1702, t, a + 1.2, b - .05, ang=0)
     GA_SPARK.draw(f, t)
 
 # ---------- render por segmento ----------
@@ -463,7 +507,7 @@ def render(t):
 def overlays(f, t):
     # logo de la app (2.6-5.4)
     if 2.6 <= t < 5.45:
-        u = t - 2.6; lg = logo_rgba(860)
+        u = t - 2.6; lg = logo_rgba(860); sky_dark(f, 600, .38 * clamp(u * 4) * clamp((5.45 - t) / .25))
         s = 0.25 + 0.75 * eback(u / .55, 1.9); a = clamp(u * 6) * clamp((5.45 - t) / .25)
         img, x, y = transform_rgba(lg, s * (1 + .03 * u), 0, W / 2, 600)
         over(f, img, x, y, a)
@@ -482,7 +526,7 @@ def overlays(f, t):
         u = t - END
         dark = clamp(u / .8) * .35; m = (np.linspace(0, 1, H) ** 1.6)[:, None, None] * dark + 0.0
         f[:] = (f.astype(np.float32) * (1 - m)).astype(np.uint8)
-        lg = logo_rgba(820); s = 0.3 + 0.7 * eback((u - .2) / .55, 1.8); a = clamp((u - .2) * 6)
+        sky_dark(f, 470, .38 * clamp((u - .1) * 4)); lg = logo_rgba(820); s = 0.3 + 0.7 * eback((u - .2) / .55, 1.8); a = clamp((u - .2) * 6)
         img, x, y = transform_rgba(lg, s, 0, W / 2, 470)
         if u > .2: over(f, img, x, y, a)
         place_anim(f, pill('hondurassecreta.online', 76, (255, 255, 255), fg=COL['m']), W / 2, 1050, t, END + .9, TOTAL + 1, ang=0)
@@ -493,13 +537,15 @@ def overlays(f, t):
     for (a, b, txt, col, sub) in TITLES:
         if a - .1 <= t <= b + .1:
             ry = 250 if '\n' not in txt else 280
-            place_anim(f, pill(txt, 88 if len(txt) < 20 else 78, col, sub=sub), W / 2, ry, t, a, b)
+            im_ = pill(txt, 88 if len(txt) < 20 else 78, col, sub=sub)
+            if txt == 'SALA DE JUEGOS': im_ = with_icon(im_, emoji('🎮', 110))
+            place_anim(f, im_, W / 2, ry, t, a, b)
     for sp in SPARKS: sp.draw(f, t)
     # subtítulos
     for (a, b, txt) in SUBS:
         if a <= t < b:
             im = subtitle_img(txt); al = clamp((t - a) / .08) * clamp((b - t) / .08 + .4)
-            yb = 1730 if t < END else 1640
+            yb = (1815 if GA['t0'] <= t < END else 1730) if t < END else 1640
             over(f, im, (W - im.shape[1]) // 2, yb - im.shape[0] // 2, min(1, al)); break
     return f
 

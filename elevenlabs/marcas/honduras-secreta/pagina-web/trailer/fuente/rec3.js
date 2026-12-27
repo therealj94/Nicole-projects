@@ -1,0 +1,31 @@
+const {chromium,devices}=require('playwright');const fs=require('fs');const O='cap2';
+(async()=>{const b=await chromium.launch();
+const c=await b.newContext({...devices['iPhone 13'],locale:'es-HN',deviceScaleFactor:3});const p=await c.newPage();
+const LOC='/home/user/Nicole-projects/elevenlabs/marcas/honduras-secreta/pagina-web/borrador';const path=require('path');let miss=[];
+await p.route(u=>u.hostname==='hondurassecreta.online',async r=>{const url=new URL(r.request().url());let resp;try{resp=await r.fetch()}catch(e){return r.abort()}
+  const lp=path.join(LOC,decodeURIComponent(url.pathname));
+  if(resp.status()===404&&fs.existsSync(lp)&&fs.statSync(lp).isFile()){miss.push(url.pathname);let body=fs.readFileSync(lp);
+    if(url.pathname.endsWith('juegos.js'))body=Buffer.from(body.toString().replace('function reset(){','window.__gv=()=>({S,cv,state});function reset(){'));
+    const ct={'.js':'application/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg','.json':'application/json'}[path.extname(lp)]||'application/octet-stream';
+    return r.fulfill({status:200,body,headers:{'content-type':ct}})}
+  return r.fulfill({response:resp})});
+await p.addInitScript(()=>{for(const k of ['hs_introSeen','hs_tourDone','hs_tourRoom','hs_instX'])localStorage.setItem(k,'1');localStorage.setItem('hs_lang','"es"');localStorage.setItem('hsg_best_vuelo','4')});
+await p.goto('https://hondurassecreta.online/?notour');await p.waitForTimeout(6000);
+console.log('local',miss.join(' '));console.log('games?',await p.evaluate(()=>!!window.HSGames));
+const cdp=await c.newCDPSession(p);let dir=null,n=0;
+const adv=ms=>new Promise(r=>{cdp.once('Emulation.virtualTimeBudgetExpired',r);cdp.send('Emulation.setVirtualTimePolicy',{policy:'advance',budget:ms})});
+const shot=async()=>{const r=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:90,clip:{x:0,y:0,width:390,height:664,scale:3}});fs.writeFileSync(`${dir}/${String(n++).padStart(4,'0')}.jpg`,Buffer.from(r.data,'base64'))};
+const F=async(k,ms=33.333,each)=>{for(let i=0;i<k;i++){if(each)await each(i);await adv(ms);await shot()}};
+const start=name=>{dir=`${O}/${name}`;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});n=0;console.log('rec',name)};
+await p.evaluate(()=>HSGames.open());await p.waitForTimeout(3000);
+console.log('rec',await p.evaluate(()=>JSON.stringify(HSGames.rec)));
+await cdp.send('Emulation.setVirtualTimePolicy',{policy:'pause'});
+start('sala');await F(45);
+const pilot=async()=>{await p.evaluate(()=>{const g=window.__gv&&window.__gv();if(!g)return;const {S}=g;const u=S.u;
+  const o=S.obs.find(o=>o.x+o.w>S.bx-14*u);const tgt=o?o.gy+o.g*0.12:g.cv.H*.45;
+  if(S.y>tgt&&S.vy>-120*u||g.state==='ready'){const pl=document.getElementById('gmPlay');pl.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true,clientX:200,clientY:400,pointerType:'touch'}))}})};
+start('vuelo');await p.evaluate(()=>HSGames.play('vuelo'));await F(20);
+await F(330,33.333,pilot);
+console.log('score',await p.evaluate(()=>{const g=window.__gv();return g.S.score+' '+g.state}));
+start('rank');await p.evaluate(()=>{HSGames.stopGame&&0;HSGames.lobby();HSGames.ranking()});await F(50);
+await b.close()})();
