@@ -140,7 +140,7 @@ const introGone=()=>{const i=document.getElementById('intro');return !i||getComp
 const sheetOpen=()=>!!document.querySelector('.sheet.on');
 function maybeMain(){if(ls.get(K_MAIN,0)||list)return;let calm=0;
  const t=setInterval(()=>{if(list||ls.get(K_MAIN,0))return clearInterval(t);
-  if(introGone()&&!sheetOpen()&&!document.body.classList.contains('petOn')&&!document.hidden){if(++calm>=2){clearInterval(t);start('main')}}else calm=0},700)}
+  if(introGone()&&Date.now()>(window.HS_introEnd||0)&&!sheetOpen()&&!document.body.classList.contains('petOn')&&!document.hidden){if(++calm>=2){clearInterval(t);start('main')}}else calm=0},700)}
 function maybeRoom(){if(list||ls.get(K_ROOM,0)||!document.body.classList.contains('petOn'))return;
  setTimeout(()=>{if(!list&&document.body.classList.contains('petOn')&&!ls.get(K_ROOM,0)&&document.getElementById('pwDock'))start('room')},1100)}
 new MutationObserver(()=>{if(document.body.classList.contains('petOn'))maybeRoom()}).observe(document.body,{attributes:true,attributeFilter:['class']});
