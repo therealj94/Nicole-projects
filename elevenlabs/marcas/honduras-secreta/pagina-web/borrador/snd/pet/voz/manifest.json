@@ -1,0 +1,1602 @@
+{
+ "hola": [
+  {
+   "es": "snd/pet/voz/hola_1.mp3",
+   "es_txt": "¡Hola, hola! ¿Me extrañaste?",
+   "en": "snd/pet/voz/hola_1_en.mp3",
+   "en_txt": "Hello, hello! Did you miss me?",
+   "dur": 1.96,
+   "dur_en": 2.35
+  },
+  {
+   "es": "snd/pet/voz/hola_2.mp3",
+   "es_txt": "¡Llegaste! Me estaba peinando las plumas para ti",
+   "en": "snd/pet/voz/hola_2_en.mp3",
+   "en_txt": "You're here! I was combing my feathers for you",
+   "dur": 3.24,
+   "dur_en": 3.19
+  },
+  {
+   "es": "snd/pet/voz/hola_3.mp3",
+   "es_txt": "¡Qué alegría verte! Hoy amanecí muy guapo",
+   "en": "snd/pet/voz/hola_3_en.mp3",
+   "en_txt": "So happy to see you! I woke up looking so handsome today",
+   "dur": 3.0,
+   "dur_en": 4.02
+  },
+  {
+   "es": "snd/pet/voz/hola_4.mp3",
+   "es_txt": "¡Ya volviste! Te estaba esperando en mi ramita",
+   "en": "snd/pet/voz/hola_4_en.mp3",
+   "en_txt": "You're back! I was waiting for you on my little branch",
+   "dur": 2.77,
+   "dur_en": 4.05
+  },
+  {
+   "es": "snd/pet/voz/hola_5.mp3",
+   "es_txt": "¿Me extrañaste? Porque yo a ti un montón",
+   "en": "snd/pet/voz/hola_5_en.mp3",
+   "en_txt": "Did you miss me? Because I missed you a whole lot",
+   "dur": 2.64,
+   "dur_en": 3.32
+  },
+  {
+   "es": "snd/pet/voz/hola_6.mp3",
+   "es_txt": "¡Mírame! Hoy amanecí guapísimo",
+   "en": "snd/pet/voz/hola_6_en.mp3",
+   "en_txt": "Look at me! I woke up super handsome today",
+   "dur": 2.66,
+   "dur_en": 3.4
+  }
+ ],
+ "head": [
+  {
+   "es": "snd/pet/voz/head_1.mp3",
+   "es_txt": "¡Jiji, me haces sonrojar!",
+   "en": "snd/pet/voz/head_1_en.mp3",
+   "en_txt": "Hehe, you're making me blush!",
+   "dur": 2.87,
+   "dur_en": 2.17
+  },
+  {
+   "es": "snd/pet/voz/head_2.mp3",
+   "es_txt": "Ay, qué cariñito más rico",
+   "en": "snd/pet/voz/head_2_en.mp3",
+   "en_txt": "Aww, what a lovely cuddle",
+   "dur": 2.3,
+   "dur_en": 2.32
+  },
+  {
+   "es": "snd/pet/voz/head_3.mp3",
+   "es_txt": "¡Mis plumas están felices!",
+   "en": "snd/pet/voz/head_3_en.mp3",
+   "en_txt": "My feathers are happy!",
+   "dur": 2.77,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/head_4.mp3",
+   "es_txt": "Jiji, sigue, sigue, que me encanta",
+   "en": "snd/pet/voz/head_4_en.mp3",
+   "en_txt": "Hehe, keep going, I love it",
+   "dur": 3.34,
+   "dur_en": 1.8
+  },
+  {
+   "es": "snd/pet/voz/head_5.mp3",
+   "es_txt": "Ay, me vas a derretir de cariño",
+   "en": "snd/pet/voz/head_5_en.mp3",
+   "en_txt": "Aww, you're going to melt me with love",
+   "dur": 2.85,
+   "dur_en": 2.95
+  },
+  {
+   "es": "snd/pet/voz/head_6.mp3",
+   "es_txt": "¡Ese es mi lugar favorito!",
+   "en": "snd/pet/voz/head_6_en.mp3",
+   "en_txt": "That's my favorite spot!",
+   "dur": 2.09,
+   "dur_en": 1.96
+  }
+ ],
+ "belly": [
+  {
+   "es": "snd/pet/voz/belly_1.mp3",
+   "es_txt": "¡Jajaja, cosquillas no!",
+   "en": "snd/pet/voz/belly_1_en.mp3",
+   "en_txt": "Hahaha, no tickles!",
+   "dur": 2.38,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/belly_2.mp3",
+   "es_txt": "¡Jijiji, ahí no, ahí no!",
+   "en": "snd/pet/voz/belly_2_en.mp3",
+   "en_txt": "Hehehe, not there, not there!",
+   "dur": 3.06,
+   "dur_en": 2.59
+  },
+  {
+   "es": "snd/pet/voz/belly_3.mp3",
+   "es_txt": "¡Me haces reír mucho!",
+   "en": "snd/pet/voz/belly_3_en.mp3",
+   "en_txt": "You make me laugh so much!",
+   "dur": 2.74,
+   "dur_en": 2.69
+  },
+  {
+   "es": "snd/pet/voz/belly_4.mp3",
+   "es_txt": "¡Jajaja, para, para, que me rindo!",
+   "en": "snd/pet/voz/belly_4_en.mp3",
+   "en_txt": "Hahaha, stop, stop, I give up!",
+   "dur": 2.85,
+   "dur_en": 2.8
+  },
+  {
+   "es": "snd/pet/voz/belly_5.mp3",
+   "es_txt": "¡Ay, mi pancita es cosquillosa!",
+   "en": "snd/pet/voz/belly_5_en.mp3",
+   "en_txt": "Oh, my tummy is so ticklish!",
+   "dur": 2.87,
+   "dur_en": 3.03
+  },
+  {
+   "es": "snd/pet/voz/belly_6.mp3",
+   "es_txt": "¡Jijiji, eres muy travieso!",
+   "en": "snd/pet/voz/belly_6_en.mp3",
+   "en_txt": "Hehehe, you're so naughty!",
+   "dur": 3.06,
+   "dur_en": 2.04
+  }
+ ],
+ "fall": [
+  {
+   "es": "snd/pet/voz/fall_1.mp3",
+   "es_txt": "¡Jajaja! ¡Me caí de la risa!",
+   "en": "snd/pet/voz/fall_1_en.mp3",
+   "en_txt": "Hahaha! I fell over laughing!",
+   "dur": 3.29,
+   "dur_en": 3.19
+  },
+  {
+   "es": "snd/pet/voz/fall_2.mp3",
+   "es_txt": "¡No puedo más, jajaja!",
+   "en": "snd/pet/voz/fall_2_en.mp3",
+   "en_txt": "I can't take it, hahaha!",
+   "dur": 3.97,
+   "dur_en": 2.98
+  },
+  {
+   "es": "snd/pet/voz/fall_3.mp3",
+   "es_txt": "¡Jajaja! ¡Me tumbaste de la risa!",
+   "en": "snd/pet/voz/fall_3_en.mp3",
+   "en_txt": "Hahaha! You knocked me over laughing!",
+   "dur": 2.56,
+   "dur_en": 3.32
+  },
+  {
+   "es": "snd/pet/voz/fall_4.mp3",
+   "es_txt": "¡Ay, ay, me duele la pancita de tanto reír!",
+   "en": "snd/pet/voz/fall_4_en.mp3",
+   "en_txt": "Oh my, my tummy hurts from laughing so much!",
+   "dur": 4.05,
+   "dur_en": 3.89
+  }
+ ],
+ "wing": [
+  {
+   "es": "snd/pet/voz/wing_1.mp3",
+   "es_txt": "¡Hola, hola!",
+   "en": "snd/pet/voz/wing_1_en.mp3",
+   "en_txt": "Hello, hello!",
+   "dur": 1.02,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/wing_2.mp3",
+   "es_txt": "¡Choca esas plumas!",
+   "en": "snd/pet/voz/wing_2_en.mp3",
+   "en_txt": "Feather five!",
+   "dur": 1.31,
+   "dur_en": 1.12
+  },
+  {
+   "es": "snd/pet/voz/wing_3.mp3",
+   "es_txt": "¿Vamos de aventura?",
+   "en": "snd/pet/voz/wing_3_en.mp3",
+   "en_txt": "Shall we go on an adventure?",
+   "dur": 1.18,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/wing_4.mp3",
+   "es_txt": "¡Mira qué alas tan bonitas tengo!",
+   "en": "snd/pet/voz/wing_4_en.mp3",
+   "en_txt": "Look how pretty my wings are!",
+   "dur": 1.83,
+   "dur_en": 2.32
+  },
+  {
+   "es": "snd/pet/voz/wing_5.mp3",
+   "es_txt": "¡Dame esos cinco, digo, esas plumas!",
+   "en": "snd/pet/voz/wing_5_en.mp3",
+   "en_txt": "Give me five, I mean, give me feathers!",
+   "dur": 2.87,
+   "dur_en": 3.16
+  }
+ ],
+ "tail": [
+  {
+   "es": "snd/pet/voz/tail_1.mp3",
+   "es_txt": "¡Uy! ¡Mi colita!",
+   "en": "snd/pet/voz/tail_1_en.mp3",
+   "en_txt": "Oops! My little tail!",
+   "dur": 1.59,
+   "dur_en": 1.88
+  },
+  {
+   "es": "snd/pet/voz/tail_2.mp3",
+   "es_txt": "¡Bwak! ¡Esa es mi cola!",
+   "en": "snd/pet/voz/tail_2_en.mp3",
+   "en_txt": "Bwak! That's my tail!",
+   "dur": 1.78,
+   "dur_en": 1.49
+  },
+  {
+   "es": "snd/pet/voz/tail_3.mp3",
+   "es_txt": "¡Oye, eso da cosquillas!",
+   "en": "snd/pet/voz/tail_3_en.mp3",
+   "en_txt": "Hey, that tickles!",
+   "dur": 1.83,
+   "dur_en": 1.57
+  },
+  {
+   "es": "snd/pet/voz/tail_4.mp3",
+   "es_txt": "¡Oye! La colita no se toca",
+   "en": "snd/pet/voz/tail_4_en.mp3",
+   "en_txt": "Hey! No touching the little tail",
+   "dur": 1.96,
+   "dur_en": 2.04
+  },
+  {
+   "es": "snd/pet/voz/tail_5.mp3",
+   "es_txt": "¡Uy! Casi me haces volar",
+   "en": "snd/pet/voz/tail_5_en.mp3",
+   "en_txt": "Whoa! You almost made me fly",
+   "dur": 1.8,
+   "dur_en": 1.96
+  }
+ ],
+ "hat": [
+  {
+   "es": "snd/pet/voz/hat_1.mp3",
+   "es_txt": "¡Mi sombrero!",
+   "en": "snd/pet/voz/hat_1_en.mp3",
+   "en_txt": "My hat!",
+   "dur": 1.36,
+   "dur_en": 1.07
+  },
+  {
+   "es": "snd/pet/voz/hat_2.mp3",
+   "es_txt": "¡Ups! Ya lo recojo",
+   "en": "snd/pet/voz/hat_2_en.mp3",
+   "en_txt": "Oops! I'll pick it up",
+   "dur": 1.49,
+   "dur_en": 1.36
+  },
+  {
+   "es": "snd/pet/voz/hat_3.mp3",
+   "es_txt": "¡Sin mi sombrero no soy explorador!",
+   "en": "snd/pet/voz/hat_3_en.mp3",
+   "en_txt": "Without my hat I'm no explorer!",
+   "dur": 2.32,
+   "dur_en": 2.53
+  },
+  {
+   "es": "snd/pet/voz/hat_4.mp3",
+   "es_txt": "¡Ey, mi sombrero de explorador!",
+   "en": "snd/pet/voz/hat_4_en.mp3",
+   "en_txt": "Hey, my explorer hat!",
+   "dur": 2.04,
+   "dur_en": 1.7
+  },
+  {
+   "es": "snd/pet/voz/hat_5.mp3",
+   "es_txt": "¿Me lo pones otra vez? Porfa",
+   "en": "snd/pet/voz/hat_5_en.mp3",
+   "en_txt": "Will you put it back on me? Please",
+   "dur": 1.91,
+   "dur_en": 2.01
+  }
+ ],
+ "stroke": [
+  {
+   "es": "snd/pet/voz/stroke_1.mp3",
+   "es_txt": "Mmm… qué rico",
+   "en": "snd/pet/voz/stroke_1_en.mp3",
+   "en_txt": "Mmm… that's nice",
+   "dur": 1.44,
+   "dur_en": 1.12
+  },
+  {
+   "es": "snd/pet/voz/stroke_2.mp3",
+   "es_txt": "Me encantan tus mimos",
+   "en": "snd/pet/voz/stroke_2_en.mp3",
+   "en_txt": "I love your cuddles",
+   "dur": 1.57,
+   "dur_en": 1.59
+  },
+  {
+   "es": "snd/pet/voz/stroke_3.mp3",
+   "es_txt": "Eres mi persona favorita",
+   "en": "snd/pet/voz/stroke_3_en.mp3",
+   "en_txt": "You're my favorite person",
+   "dur": 1.49,
+   "dur_en": 1.78
+  },
+  {
+   "es": "snd/pet/voz/stroke_4.mp3",
+   "es_txt": "Mmm… así, despacito, qué rico",
+   "en": "snd/pet/voz/stroke_4_en.mp3",
+   "en_txt": "Mmm… just like that, so nice",
+   "dur": 2.35,
+   "dur_en": 2.51
+  },
+  {
+   "es": "snd/pet/voz/stroke_5.mp3",
+   "es_txt": "Contigo me siento muy tranquilo",
+   "en": "snd/pet/voz/stroke_5_en.mp3",
+   "en_txt": "I feel so calm with you",
+   "dur": 2.35,
+   "dur_en": 1.93
+  },
+  {
+   "es": "snd/pet/voz/stroke_6.mp3",
+   "es_txt": "Tus mimos son mis favoritos",
+   "en": "snd/pet/voz/stroke_6_en.mp3",
+   "en_txt": "Your cuddles are my favorite",
+   "dur": 1.85,
+   "dur_en": 1.8
+  }
+ ],
+ "hug": [
+  {
+   "es": "snd/pet/voz/hug_1.mp3",
+   "es_txt": "¡Abrazo de guacamaya!",
+   "en": "snd/pet/voz/hug_1_en.mp3",
+   "en_txt": "Macaw hug!",
+   "dur": 1.88,
+   "dur_en": 1.1
+  },
+  {
+   "es": "snd/pet/voz/hug_2.mp3",
+   "es_txt": "¡Te quiero muuucho!",
+   "en": "snd/pet/voz/hug_2_en.mp3",
+   "en_txt": "I love you sooo much!",
+   "dur": 1.72,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/hug_3.mp3",
+   "es_txt": "¡Qué abrazo tan calientito!",
+   "en": "snd/pet/voz/hug_3_en.mp3",
+   "en_txt": "What a cozy hug!",
+   "dur": 2.12,
+   "dur_en": 1.31
+  },
+  {
+   "es": "snd/pet/voz/hug_4.mp3",
+   "es_txt": "¡Apapacho hondureño!",
+   "en": "snd/pet/voz/hug_4_en.mp3",
+   "en_txt": "Big Honduran hug!",
+   "dur": 1.91,
+   "dur_en": 1.44
+  },
+  {
+   "es": "snd/pet/voz/hug_5.mp3",
+   "es_txt": "¡No me sueltes todavía!",
+   "en": "snd/pet/voz/hug_5_en.mp3",
+   "en_txt": "Don't let go yet!",
+   "dur": 1.78,
+   "dur_en": 1.46
+  },
+  {
+   "es": "snd/pet/voz/hug_6.mp3",
+   "es_txt": "Tus abrazos son los mejores del mundo",
+   "en": "snd/pet/voz/hug_6_en.mp3",
+   "en_txt": "Your hugs are the best in the world",
+   "dur": 2.04,
+   "dur_en": 1.99
+  }
+ ],
+ "dizzy": [
+  {
+   "es": "snd/pet/voz/dizzy_1.mp3",
+   "es_txt": "Todo me da vueltas…",
+   "en": "snd/pet/voz/dizzy_1_en.mp3",
+   "en_txt": "Everything's spinning…",
+   "dur": 2.19,
+   "dur_en": 2.38
+  },
+  {
+   "es": "snd/pet/voz/dizzy_2.mp3",
+   "es_txt": "¿Por qué hay tres de ti?",
+   "en": "snd/pet/voz/dizzy_2_en.mp3",
+   "en_txt": "Why are there three of you?",
+   "dur": 1.41,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/dizzy_3.mp3",
+   "es_txt": "Uy, uy, uy… mareado",
+   "en": "snd/pet/voz/dizzy_3_en.mp3",
+   "en_txt": "Whoa, whoa… I'm so dizzy",
+   "dur": 1.93,
+   "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/dizzy_4.mp3",
+   "es_txt": "¿Dónde quedó el piso?",
+   "en": "snd/pet/voz/dizzy_4_en.mp3",
+   "en_txt": "Where did the floor go?",
+   "dur": 1.36,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/dizzy_5.mp3",
+   "es_txt": "Veo estrellitas de colores…",
+   "en": "snd/pet/voz/dizzy_5_en.mp3",
+   "en_txt": "I'm seeing little colorful stars…",
+   "dur": 3.37,
+   "dur_en": 3.19
+  }
+ ],
+ "annoy": [
+  {
+   "es": "snd/pet/voz/annoy_1.mp3",
+   "es_txt": "¡Ey, ya, ya!",
+   "en": "snd/pet/voz/annoy_1_en.mp3",
+   "en_txt": "Hey, okay, okay!",
+   "dur": 1.46,
+   "dur_en": 1.31
+  },
+  {
+   "es": "snd/pet/voz/annoy_2.mp3",
+   "es_txt": "Oye, despacito por favor",
+   "en": "snd/pet/voz/annoy_2_en.mp3",
+   "en_txt": "Hey, gently please",
+   "dur": 1.83,
+   "dur_en": 1.52
+  },
+  {
+   "es": "snd/pet/voz/annoy_3.mp3",
+   "es_txt": "¡Mis plumas, mis plumas!",
+   "en": "snd/pet/voz/annoy_3_en.mp3",
+   "en_txt": "My feathers, my feathers!",
+   "dur": 2.04,
+   "dur_en": 2.25
+  },
+  {
+   "es": "snd/pet/voz/annoy_4.mp3",
+   "es_txt": "¡Ya, ya, que me despeinas!",
+   "en": "snd/pet/voz/annoy_4_en.mp3",
+   "en_txt": "Okay, okay, you're messing up my feathers!",
+   "dur": 1.99,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/annoy_5.mp3",
+   "es_txt": "Oye, con cariño, ¿sí?",
+   "en": "snd/pet/voz/annoy_5_en.mp3",
+   "en_txt": "Hey, gently, okay?",
+   "dur": 1.67,
+   "dur_en": 1.38
+  },
+  {
+   "es": "snd/pet/voz/annoy_6.mp3",
+   "es_txt": "Uno más y me enojo, ¿eh?",
+   "en": "snd/pet/voz/annoy_6_en.mp3",
+   "en_txt": "One more and I'll get grumpy, okay?",
+   "dur": 1.49,
+   "dur_en": 2.22
+  }
+ ],
+ "angry": [
+  {
+   "es": "snd/pet/voz/angry_1.mp3",
+   "es_txt": "¡Hmph! Ya no te hablo",
+   "en": "snd/pet/voz/angry_1_en.mp3",
+   "en_txt": "Hmph! I'm not talking to you",
+   "dur": 1.44,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/angry_2.mp3",
+   "es_txt": "¡Estoy enojado! Bueno… un poquito",
+   "en": "snd/pet/voz/angry_2_en.mp3",
+   "en_txt": "I'm grumpy! Well… a little",
+   "dur": 3.5,
+   "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/angry_3.mp3",
+   "es_txt": "Necesito mi espacio… cinco segunditos",
+   "en": "snd/pet/voz/angry_3_en.mp3",
+   "en_txt": "I need my space… five little seconds",
+   "dur": 3.21,
+   "dur_en": 3.11
+  },
+  {
+   "es": "snd/pet/voz/angry_4.mp3",
+   "es_txt": "¡Hmph! Me voy a mi ramita",
+   "en": "snd/pet/voz/angry_4_en.mp3",
+   "en_txt": "Hmph! I'm going to my branch",
+   "dur": 1.72,
+   "dur_en": 2.22
+  },
+  {
+   "es": "snd/pet/voz/angry_5.mp3",
+   "es_txt": "¡Estoy enojadísimo! Bueno, más o menos",
+   "en": "snd/pet/voz/angry_5_en.mp3",
+   "en_txt": "I'm super grumpy! Well, kind of",
+   "dur": 3.37,
+   "dur_en": 2.69
+  }
+ ],
+ "back": [
+  {
+   "es": "snd/pet/voz/back_1.mp3",
+   "es_txt": "Sigo enojado… creo",
+   "en": "snd/pet/voz/back_1_en.mp3",
+   "en_txt": "Still grumpy… I think",
+   "dur": 1.93,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/back_2.mp3",
+   "es_txt": "No te veo, no te escucho",
+   "en": "snd/pet/voz/back_2_en.mp3",
+   "en_txt": "I can't see you, I can't hear you",
+   "dur": 1.7,
+   "dur_en": 2.38
+  },
+  {
+   "es": "snd/pet/voz/back_3.mp3",
+   "es_txt": "Mmm… ¿me das un abrazo?",
+   "en": "snd/pet/voz/back_3_en.mp3",
+   "en_txt": "Hmm… will you give me a hug?",
+   "dur": 1.85,
+   "dur_en": 2.51
+  },
+  {
+   "es": "snd/pet/voz/back_4.mp3",
+   "es_txt": "No te miro… bueno, solo un poquito",
+   "en": "snd/pet/voz/back_4_en.mp3",
+   "en_txt": "I'm not looking at you… well, just a little",
+   "dur": 2.4,
+   "dur_en": 3.19
+  },
+  {
+   "es": "snd/pet/voz/back_5.mp3",
+   "es_txt": "Si me das un abrazo, a lo mejor te perdono",
+   "en": "snd/pet/voz/back_5_en.mp3",
+   "en_txt": "If you give me a hug, maybe I'll forgive you",
+   "dur": 2.87,
+   "dur_en": 2.43
+  }
+ ],
+ "calm": [
+  {
+   "es": "snd/pet/voz/calm_1.mp3",
+   "es_txt": "Bueno, ya se me pasó",
+   "en": "snd/pet/voz/calm_1_en.mp3",
+   "en_txt": "Okay, I'm over it",
+   "dur": 0.97,
+   "dur_en": 1.33
+  },
+  {
+   "es": "snd/pet/voz/calm_2.mp3",
+   "es_txt": "¡Amigos otra vez!",
+   "en": "snd/pet/voz/calm_2_en.mp3",
+   "en_txt": "Friends again!",
+   "dur": 1.46,
+   "dur_en": 1.36
+  },
+  {
+   "es": "snd/pet/voz/calm_3.mp3",
+   "es_txt": "Está bien, te perdono",
+   "en": "snd/pet/voz/calm_3_en.mp3",
+   "en_txt": "Alright, I forgive you",
+   "dur": 1.46,
+   "dur_en": 1.36
+  },
+  {
+   "es": "snd/pet/voz/calm_4.mp3",
+   "es_txt": "Ya, ya, se me pasó el enojo",
+   "en": "snd/pet/voz/calm_4_en.mp3",
+   "en_txt": "Okay, okay, I'm not grumpy anymore",
+   "dur": 2.04,
+   "dur_en": 2.87
+  },
+  {
+   "es": "snd/pet/voz/calm_5.mp3",
+   "es_txt": "¡Te perdono porque te quiero mucho!",
+   "en": "snd/pet/voz/calm_5_en.mp3",
+   "en_txt": "I forgive you because I love you so much!",
+   "dur": 2.25,
+   "dur_en": 3.53
+  },
+  {
+   "es": "snd/pet/voz/calm_6.mp3",
+   "es_txt": "¿Amigos para siempre?",
+   "en": "snd/pet/voz/calm_6_en.mp3",
+   "en_txt": "Best friends forever?",
+   "dur": 1.44,
+   "dur_en": 1.36
+  }
+ ],
+ "sleepy": [
+  {
+   "es": "snd/pet/voz/sleepy_1.mp3",
+   "es_txt": "Tengo sueñito…",
+   "en": "snd/pet/voz/sleepy_1_en.mp3",
+   "en_txt": "I'm sleepy…",
+   "dur": 2.01,
+   "dur_en": 1.75
+  },
+  {
+   "es": "snd/pet/voz/sleepy_2.mp3",
+   "es_txt": "¿Apagamos la luz?",
+   "en": "snd/pet/voz/sleepy_2_en.mp3",
+   "en_txt": "Shall we turn off the light?",
+   "dur": 1.23,
+   "dur_en": 1.78
+  },
+  {
+   "es": "snd/pet/voz/sleepy_3.mp3",
+   "es_txt": "Cinco minutitos más…",
+   "en": "snd/pet/voz/sleepy_3_en.mp3",
+   "en_txt": "Five more minutes…",
+   "dur": 1.93,
+   "dur_en": 1.8
+  },
+  {
+   "es": "snd/pet/voz/sleepy_4.mp3",
+   "es_txt": "Se me cierran los ojitos…",
+   "en": "snd/pet/voz/sleepy_4_en.mp3",
+   "en_txt": "My little eyes are closing…",
+   "dur": 3.13,
+   "dur_en": 2.3
+  },
+  {
+   "es": "snd/pet/voz/sleepy_5.mp3",
+   "es_txt": "Ay, qué sueño tan grande…",
+   "en": "snd/pet/voz/sleepy_5_en.mp3",
+   "en_txt": "Oh, I'm so, so sleepy…",
+   "dur": 2.27,
+   "dur_en": 2.77
+  }
+ ],
+ "hungry": [
+  {
+   "es": "snd/pet/voz/hungry_1.mp3",
+   "es_txt": "¡Tengo hambre! Mi plato está vacío",
+   "en": "snd/pet/voz/hungry_1_en.mp3",
+   "en_txt": "I'm hungry! My plate is empty",
+   "dur": 2.53,
+   "dur_en": 2.38
+  },
+  {
+   "es": "snd/pet/voz/hungry_2.mp3",
+   "es_txt": "¿Me das una baleada?",
+   "en": "snd/pet/voz/hungry_2_en.mp3",
+   "en_txt": "Can I have a baleada?",
+   "dur": 1.28,
+   "dur_en": 2.17
+  },
+  {
+   "es": "snd/pet/voz/hungry_3.mp3",
+   "es_txt": "Mi pancita hace ruidos",
+   "en": "snd/pet/voz/hungry_3_en.mp3",
+   "en_txt": "My tummy is rumbling",
+   "dur": 1.75,
+   "dur_en": 1.78
+  },
+  {
+   "es": "snd/pet/voz/hungry_4.mp3",
+   "es_txt": "¡Me ruge la pancita! ¿Me das de comer?",
+   "en": "snd/pet/voz/hungry_4_en.mp3",
+   "en_txt": "My tummy is growling! Will you feed me?",
+   "dur": 3.0,
+   "dur_en": 3.0
+  },
+  {
+   "es": "snd/pet/voz/hungry_5.mp3",
+   "es_txt": "¿Y si comemos un mango bien rico?",
+   "en": "snd/pet/voz/hungry_5_en.mp3",
+   "en_txt": "How about a yummy mango?",
+   "dur": 2.8,
+   "dur_en": 1.88
+  },
+  {
+   "es": "snd/pet/voz/hungry_6.mp3",
+   "es_txt": "Tengo un hambre de guacamaya",
+   "en": "snd/pet/voz/hungry_6_en.mp3",
+   "en_txt": "I'm as hungry as a macaw",
+   "dur": 1.78,
+   "dur_en": 1.83
+  }
+ ],
+ "dirty": [
+  {
+   "es": "snd/pet/voz/dirty_1.mp3",
+   "es_txt": "Me pica todo… ¿un baño?",
+   "en": "snd/pet/voz/dirty_1_en.mp3",
+   "en_txt": "I'm all itchy… a bath?",
+   "dur": 2.09,
+   "dur_en": 2.04
+  },
+  {
+   "es": "snd/pet/voz/dirty_2.mp3",
+   "es_txt": "Tengo las plumas despeinadas",
+   "en": "snd/pet/voz/dirty_2_en.mp3",
+   "en_txt": "My feathers are a mess",
+   "dur": 2.35,
+   "dur_en": 1.41
+  },
+  {
+   "es": "snd/pet/voz/dirty_3.mp3",
+   "es_txt": "¡Necesito burbujas!",
+   "en": "snd/pet/voz/dirty_3_en.mp3",
+   "en_txt": "I need bubbles!",
+   "dur": 1.91,
+   "dur_en": 1.46
+  },
+  {
+   "es": "snd/pet/voz/dirty_4.mp3",
+   "es_txt": "Creo que huelo a plumas mojadas",
+   "en": "snd/pet/voz/dirty_4_en.mp3",
+   "en_txt": "I think I smell like wet feathers",
+   "dur": 2.25,
+   "dur_en": 2.61
+  },
+  {
+   "es": "snd/pet/voz/dirty_5.mp3",
+   "es_txt": "¿Me bañas? Prometo no salpicar mucho",
+   "en": "snd/pet/voz/dirty_5_en.mp3",
+   "en_txt": "Will you give me a bath? I promise not to splash much",
+   "dur": 2.38,
+   "dur_en": 3.0
+  }
+ ],
+ "eat": [
+  {
+   "es": "snd/pet/voz/eat_1.mp3",
+   "es_txt": "¡Ñam ñam! ¡Qué rico!",
+   "en": "snd/pet/voz/eat_1_en.mp3",
+   "en_txt": "Yum yum! Delicious!",
+   "dur": 1.65,
+   "dur_en": 2.09
+  },
+  {
+   "es": "snd/pet/voz/eat_2.mp3",
+   "es_txt": "¡Delicioso! Gracias",
+   "en": "snd/pet/voz/eat_2_en.mp3",
+   "en_txt": "Delicious! Thank you",
+   "dur": 2.27,
+   "dur_en": 1.7
+  },
+  {
+   "es": "snd/pet/voz/eat_3.mp3",
+   "es_txt": "¡Mmm! Esto es lo mejor de Honduras",
+   "en": "snd/pet/voz/eat_3_en.mp3",
+   "en_txt": "Mmm! This is the best of Honduras",
+   "dur": 2.95,
+   "dur_en": 3.45
+  },
+  {
+   "es": "snd/pet/voz/eat_4.mp3",
+   "es_txt": "¡Ñam! ¡Esto sabe a Honduras!",
+   "en": "snd/pet/voz/eat_4_en.mp3",
+   "en_txt": "Yum! This tastes like Honduras!",
+   "dur": 2.59,
+   "dur_en": 2.3
+  },
+  {
+   "es": "snd/pet/voz/eat_5.mp3",
+   "es_txt": "¡Qué banquete! Eres el mejor",
+   "en": "snd/pet/voz/eat_5_en.mp3",
+   "en_txt": "What a feast! You're the best",
+   "dur": 2.61,
+   "dur_en": 2.3
+  },
+  {
+   "es": "snd/pet/voz/eat_6.mp3",
+   "es_txt": "¡Mmm, me chupo las plumas!",
+   "en": "snd/pet/voz/eat_6_en.mp3",
+   "en_txt": "Mmm, finger-licking good!",
+   "dur": 2.12,
+   "dur_en": 1.96
+  }
+ ],
+ "full": [
+  {
+   "es": "snd/pet/voz/full_1.mp3",
+   "es_txt": "Ya estoy llenito, gracias",
+   "en": "snd/pet/voz/full_1_en.mp3",
+   "en_txt": "I'm all full, thanks",
+   "dur": 1.54,
+   "dur_en": 1.57
+  },
+  {
+   "es": "snd/pet/voz/full_2.mp3",
+   "es_txt": "No me cabe ni un mango más",
+   "en": "snd/pet/voz/full_2_en.mp3",
+   "en_txt": "I can't fit another mango",
+   "dur": 1.93,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/full_3.mp3",
+   "es_txt": "Uf, quedé redondito",
+   "en": "snd/pet/voz/full_3_en.mp3",
+   "en_txt": "Phew, I'm all round now",
+   "dur": 1.83,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/full_4.mp3",
+   "es_txt": "Gracias, pero ya no puedo más",
+   "en": "snd/pet/voz/full_4_en.mp3",
+   "en_txt": "Thanks, but I can't eat any more",
+   "dur": 1.96,
+   "dur_en": 2.06
+  }
+ ],
+ "bath": [
+  {
+   "es": "snd/pet/voz/bath_1.mp3",
+   "es_txt": "Frota, frota… ¡más burbujas!",
+   "en": "snd/pet/voz/bath_1_en.mp3",
+   "en_txt": "Scrub, scrub… more bubbles!",
+   "dur": 1.93,
+   "dur_en": 2.43
+  },
+  {
+   "es": "snd/pet/voz/bath_2.mp3",
+   "es_txt": "¡Jiji, el agua está tibiecita!",
+   "en": "snd/pet/voz/bath_2_en.mp3",
+   "en_txt": "Hehe, the water is nice and warm!",
+   "dur": 2.4,
+   "dur_en": 2.25
+  },
+  {
+   "es": "snd/pet/voz/bath_3.mp3",
+   "es_txt": "¡Burbujas, burbujas por todos lados!",
+   "en": "snd/pet/voz/bath_3_en.mp3",
+   "en_txt": "Bubbles, bubbles everywhere!",
+   "dur": 2.35,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/bath_4.mp3",
+   "es_txt": "¡Ay, cosquillas con la esponja!",
+   "en": "snd/pet/voz/bath_4_en.mp3",
+   "en_txt": "Oh, the sponge tickles!",
+   "dur": 2.04,
+   "dur_en": 1.7
+  }
+ ],
+ "bathDone": [
+  {
+   "es": "snd/pet/voz/bathdone_1.mp3",
+   "es_txt": "¡Quedé brillante!",
+   "en": "snd/pet/voz/bathdone_1_en.mp3",
+   "en_txt": "I'm all shiny!",
+   "dur": 1.28,
+   "dur_en": 1.46
+  },
+  {
+   "es": "snd/pet/voz/bathdone_2.mp3",
+   "es_txt": "¡Huelo a flores!",
+   "en": "snd/pet/voz/bathdone_2_en.mp3",
+   "en_txt": "I smell like flowers!",
+   "dur": 1.38,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/bathdone_3.mp3",
+   "es_txt": "¡Mira qué plumas tan bonitas!",
+   "en": "snd/pet/voz/bathdone_3_en.mp3",
+   "en_txt": "Look how pretty my feathers are!",
+   "dur": 1.83,
+   "dur_en": 2.17
+  },
+  {
+   "es": "snd/pet/voz/bathdone_4.mp3",
+   "es_txt": "¡Quedé limpiecito y guapísimo!",
+   "en": "snd/pet/voz/bathdone_4_en.mp3",
+   "en_txt": "I'm all clean and super handsome!",
+   "dur": 2.53,
+   "dur_en": 2.56
+  },
+  {
+   "es": "snd/pet/voz/bathdone_5.mp3",
+   "es_txt": "¡Ahora sí, listo para una foto!",
+   "en": "snd/pet/voz/bathdone_5_en.mp3",
+   "en_txt": "Now I'm ready for a photo!",
+   "dur": 1.96,
+   "dur_en": 1.57
+  }
+ ],
+ "wake": [
+  {
+   "es": "snd/pet/voz/wake_1.mp3",
+   "es_txt": "¡Buenos días! ¿Qué hacemos hoy?",
+   "en": "snd/pet/voz/wake_1_en.mp3",
+   "en_txt": "Good morning! What shall we do today?",
+   "dur": 1.99,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/wake_2.mp3",
+   "es_txt": "Soñé que volaba sobre Roatán",
+   "en": "snd/pet/voz/wake_2_en.mp3",
+   "en_txt": "I dreamed I was flying over Roatán",
+   "dur": 2.04,
+   "dur_en": 2.61
+  },
+  {
+   "es": "snd/pet/voz/wake_3.mp3",
+   "es_txt": "¡Ya desperté! Hoy va a ser un gran día",
+   "en": "snd/pet/voz/wake_3_en.mp3",
+   "en_txt": "I'm awake! Today is going to be a great day",
+   "dur": 2.35,
+   "dur_en": 2.48
+  },
+  {
+   "es": "snd/pet/voz/wake_4.mp3",
+   "es_txt": "¡Ay, qué rico dormí!",
+   "en": "snd/pet/voz/wake_4_en.mp3",
+   "en_txt": "Oh, I slept so well!",
+   "dur": 1.91,
+   "dur_en": 1.96
+  }
+ ],
+ "sleep": [
+  {
+   "es": "snd/pet/voz/sleep_1.mp3",
+   "es_txt": "Buenas noches…",
+   "en": "snd/pet/voz/sleep_1_en.mp3",
+   "en_txt": "Good night…",
+   "dur": 1.72,
+   "dur_en": 1.25
+  },
+  {
+   "es": "snd/pet/voz/sleep_2.mp3",
+   "es_txt": "Gracias por cuidarme",
+   "en": "snd/pet/voz/sleep_2_en.mp3",
+   "en_txt": "Thanks for taking care of me",
+   "dur": 1.8,
+   "dur_en": 1.78
+  },
+  {
+   "es": "snd/pet/voz/sleep_3.mp3",
+   "es_txt": "Que sueñes bonito, yo también",
+   "en": "snd/pet/voz/sleep_3_en.mp3",
+   "en_txt": "Sweet dreams, me too",
+   "dur": 2.56,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/sleep_4.mp3",
+   "es_txt": "Buenas noches, te quiero mucho",
+   "en": "snd/pet/voz/sleep_4_en.mp3",
+   "en_txt": "Good night, I love you so much",
+   "dur": 2.32,
+   "dur_en": 2.14
+  }
+ ],
+ "asleepTap": [
+  {
+   "es": "snd/pet/voz/asleeptap_1.mp3",
+   "es_txt": "Zzz… cinco minutitos más…",
+   "en": "snd/pet/voz/asleeptap_1_en.mp3",
+   "en_txt": "Zzz… five more minutes…",
+   "dur": 1.99,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/asleeptap_2.mp3",
+   "es_txt": "Mmm… estoy soñando…",
+   "en": "snd/pet/voz/asleeptap_2_en.mp3",
+   "en_txt": "Mmm… I'm dreaming…",
+   "dur": 2.48,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/asleeptap_3.mp3",
+   "es_txt": "Mmm… cinco minutitos más…",
+   "en": "snd/pet/voz/asleeptap_3_en.mp3",
+   "en_txt": "Mmm… five more minutes…",
+   "dur": 2.51,
+   "dur_en": 2.3
+  },
+  {
+   "es": "snd/pet/voz/asleeptap_4.mp3",
+   "es_txt": "Zzz… mango… baleada…",
+   "en": "snd/pet/voz/asleeptap_4_en.mp3",
+   "en_txt": "Zzz… mango… baleada…",
+   "dur": 2.77,
+   "dur_en": 2.66
+  }
+ ],
+ "play": [
+  {
+   "es": "snd/pet/voz/play_1.mp3",
+   "es_txt": "¡A jugar! Toca la pelota",
+   "en": "snd/pet/voz/play_1_en.mp3",
+   "en_txt": "Let's play! Tap the ball",
+   "dur": 2.38,
+   "dur_en": 2.17
+  },
+  {
+   "es": "snd/pet/voz/play_2.mp3",
+   "es_txt": "¡Pásamela!",
+   "en": "snd/pet/voz/play_2_en.mp3",
+   "en_txt": "Pass it to me!",
+   "dur": 1.15,
+   "dur_en": 0.97
+  },
+  {
+   "es": "snd/pet/voz/play_3.mp3",
+   "es_txt": "¡Vamos, a ver quién gana!",
+   "en": "snd/pet/voz/play_3_en.mp3",
+   "en_txt": "Come on, let's see who wins!",
+   "dur": 1.8,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/play_4.mp3",
+   "es_txt": "¡Yo soy el campeón de la pelota!",
+   "en": "snd/pet/voz/play_4_en.mp3",
+   "en_txt": "I'm the ball champion!",
+   "dur": 2.4,
+   "dur_en": 1.96
+  }
+ ],
+ "playEnd": [
+  {
+   "es": "snd/pet/voz/playend_1.mp3",
+   "es_txt": "¡Qué divertido!",
+   "en": "snd/pet/voz/playend_1_en.mp3",
+   "en_txt": "That was fun!",
+   "dur": 1.36,
+   "dur_en": 1.28
+  },
+  {
+   "es": "snd/pet/voz/playend_2.mp3",
+   "es_txt": "¡Otra vez, otra vez!",
+   "en": "snd/pet/voz/playend_2_en.mp3",
+   "en_txt": "Again, again!",
+   "dur": 1.75,
+   "dur_en": 1.07
+  },
+  {
+   "es": "snd/pet/voz/playend_3.mp3",
+   "es_txt": "¡Ganamos! ¡Somos un gran equipo!",
+   "en": "snd/pet/voz/playend_3_en.mp3",
+   "en_txt": "We won! We're a great team!",
+   "dur": 2.51,
+   "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/playend_4.mp3",
+   "es_txt": "¡Jugar contigo es lo máximo!",
+   "en": "snd/pet/voz/playend_4_en.mp3",
+   "en_txt": "Playing with you is the best!",
+   "dur": 2.69,
+   "dur_en": 2.06
+  }
+ ],
+ "tired": [
+  {
+   "es": "snd/pet/voz/tired_1.mp3",
+   "es_txt": "Estoy muy cansado para jugar",
+   "en": "snd/pet/voz/tired_1_en.mp3",
+   "en_txt": "I'm too tired to play",
+   "dur": 2.74,
+   "dur_en": 1.52
+  },
+  {
+   "es": "snd/pet/voz/tired_2.mp3",
+   "es_txt": "Mejor una siesta primero",
+   "en": "snd/pet/voz/tired_2_en.mp3",
+   "en_txt": "A nap first, maybe",
+   "dur": 1.75,
+   "dur_en": 1.75
+  },
+  {
+   "es": "snd/pet/voz/tired_3.mp3",
+   "es_txt": "Mis alitas necesitan descansar",
+   "en": "snd/pet/voz/tired_3_en.mp3",
+   "en_txt": "My little wings need to rest",
+   "dur": 1.99,
+   "dur_en": 2.43
+  },
+  {
+   "es": "snd/pet/voz/tired_4.mp3",
+   "es_txt": "Hoy jugamos mucho, ¿una siestita?",
+   "en": "snd/pet/voz/tired_4_en.mp3",
+   "en_txt": "We played a lot today, a little nap?",
+   "dur": 2.43,
+   "dur_en": 2.17
+  }
+ ],
+ "shake": [
+  {
+   "es": "snd/pet/voz/shake_1.mp3",
+   "es_txt": "¡Aaaah, terremoto!",
+   "en": "snd/pet/voz/shake_1_en.mp3",
+   "en_txt": "Aaaah, earthquake!",
+   "dur": 1.91,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/shake_2.mp3",
+   "es_txt": "¡Me mareas!",
+   "en": "snd/pet/voz/shake_2_en.mp3",
+   "en_txt": "You're making me dizzy!",
+   "dur": 1.28,
+   "dur_en": 1.49
+  },
+  {
+   "es": "snd/pet/voz/shake_3.mp3",
+   "es_txt": "¡Ay, ay, ay, que me caigo!",
+   "en": "snd/pet/voz/shake_3_en.mp3",
+   "en_txt": "Oh, oh, oh, I'm going to fall!",
+   "dur": 1.75,
+   "dur_en": 1.85
+  },
+  {
+   "es": "snd/pet/voz/shake_4.mp3",
+   "es_txt": "¡Oye, que no soy maraca!",
+   "en": "snd/pet/voz/shake_4_en.mp3",
+   "en_txt": "Hey, I'm not a maraca!",
+   "dur": 1.57,
+   "dur_en": 1.72
+  }
+ ],
+ "idle": [
+  {
+   "es": "snd/pet/voz/idle_1.mp3",
+   "es_txt": "¿Sabías que la guacamaya roja es el ave nacional de Honduras?",
+   "en": "snd/pet/voz/idle_1_en.mp3",
+   "en_txt": "Did you know the scarlet macaw is the national bird of Honduras?",
+   "dur": 3.53,
+   "dur_en": 3.97
+  },
+  {
+   "es": "snd/pet/voz/idle_2.mp3",
+   "es_txt": "¿Jugamos?",
+   "en": "snd/pet/voz/idle_2_en.mp3",
+   "en_txt": "Wanna play?",
+   "dur": 0.78,
+   "dur_en": 0.78
+  },
+  {
+   "es": "snd/pet/voz/idle_3.mp3",
+   "es_txt": "Me gusta tu sonrisa",
+   "en": "snd/pet/voz/idle_3_en.mp3",
+   "en_txt": "I like your smile",
+   "dur": 1.57,
+   "dur_en": 1.49
+  },
+  {
+   "es": "snd/pet/voz/idle_4.mp3",
+   "es_txt": "¿Vamos a ver un episodio?",
+   "en": "snd/pet/voz/idle_4_en.mp3",
+   "en_txt": "Shall we watch an episode?",
+   "dur": 1.49,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/idle_5.mp3",
+   "es_txt": "¡Hoy me siento coqueto!",
+   "en": "snd/pet/voz/idle_5_en.mp3",
+   "en_txt": "I'm feeling charming today!",
+   "dur": 1.54,
+   "dur_en": 2.06
+  },
+  {
+   "es": "snd/pet/voz/idle_6.mp3",
+   "es_txt": "Si cumples misiones ganamos monedas",
+   "en": "snd/pet/voz/idle_6_en.mp3",
+   "en_txt": "If you complete missions we earn coins",
+   "dur": 2.4,
+   "dur_en": 2.74
+  },
+  {
+   "es": "snd/pet/voz/idle_7.mp3",
+   "es_txt": "¿Sabías que en Copán hay pirámides mayas?",
+   "en": "snd/pet/voz/idle_7_en.mp3",
+   "en_txt": "Did you know there are Mayan pyramids in Copán?",
+   "dur": 2.51,
+   "dur_en": 2.93
+  },
+  {
+   "es": "snd/pet/voz/idle_8.mp3",
+   "es_txt": "Si ves un video, ganamos más monedas",
+   "en": "snd/pet/voz/idle_8_en.mp3",
+   "en_txt": "If you watch a video, we earn more coins",
+   "dur": 2.51,
+   "dur_en": 2.74
+  },
+  {
+   "es": "snd/pet/voz/idle_9.mp3",
+   "es_txt": "¿Abrimos una caja misteriosa?",
+   "en": "snd/pet/voz/idle_9_en.mp3",
+   "en_txt": "Shall we open a mystery box?",
+   "dur": 1.83,
+   "dur_en": 2.69
+  }
+ ],
+ "bored": [
+  {
+   "es": "snd/pet/voz/bored_1.mp3",
+   "es_txt": "Estoy aburrido… ¿jugamos?",
+   "en": "snd/pet/voz/bored_1_en.mp3",
+   "en_txt": "I'm bored… wanna play?",
+   "dur": 2.35,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/bored_2.mp3",
+   "es_txt": "¿Me haces cosquillas?",
+   "en": "snd/pet/voz/bored_2_en.mp3",
+   "en_txt": "Will you tickle me?",
+   "dur": 1.59,
+   "dur_en": 1.31
+  },
+  {
+   "es": "snd/pet/voz/bored_3.mp3",
+   "es_txt": "Ay, no pasa nada… ¿hacemos algo?",
+   "en": "snd/pet/voz/bored_3_en.mp3",
+   "en_txt": "Nothing's happening… shall we do something?",
+   "dur": 2.38,
+   "dur_en": 2.69
+  },
+  {
+   "es": "snd/pet/voz/bored_4.mp3",
+   "es_txt": "¿Y si jugamos a la pelota?",
+   "en": "snd/pet/voz/bored_4_en.mp3",
+   "en_txt": "How about we play ball?",
+   "dur": 2.06,
+   "dur_en": 1.54
+  },
+  {
+   "es": "snd/pet/voz/bored_5.mp3",
+   "es_txt": "Estoy aburridito, ¿me haces caso?",
+   "en": "snd/pet/voz/bored_5_en.mp3",
+   "en_txt": "I'm a little bored, will you pay attention to me?",
+   "dur": 1.91,
+   "dur_en": 2.38
+  }
+ ],
+ "sad": [
+  {
+   "es": "snd/pet/voz/sad_1.mp3",
+   "es_txt": "Me siento solito…",
+   "en": "snd/pet/voz/sad_1_en.mp3",
+   "en_txt": "I feel lonely…",
+   "dur": 1.54,
+   "dur_en": 1.46
+  },
+  {
+   "es": "snd/pet/voz/sad_2.mp3",
+   "es_txt": "¿Me cuidas un ratito?",
+   "en": "snd/pet/voz/sad_2_en.mp3",
+   "en_txt": "Will you take care of me for a bit?",
+   "dur": 1.38,
+   "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/sad_3.mp3",
+   "es_txt": "Te extrañé mucho, ¿dónde estabas?",
+   "en": "snd/pet/voz/sad_3_en.mp3",
+   "en_txt": "I missed you so much, where were you?",
+   "dur": 2.09,
+   "dur_en": 2.56
+  },
+  {
+   "es": "snd/pet/voz/sad_4.mp3",
+   "es_txt": "Un abrazo me pondría feliz",
+   "en": "snd/pet/voz/sad_4_en.mp3",
+   "en_txt": "A hug would make me happy",
+   "dur": 1.99,
+   "dur_en": 1.91
+  }
+ ],
+ "dress": [
+  {
+   "es": "snd/pet/voz/dress_1.mp3",
+   "es_txt": "¡Qué elegante me veo!",
+   "en": "snd/pet/voz/dress_1_en.mp3",
+   "en_txt": "Don't I look fancy!",
+   "dur": 1.54,
+   "dur_en": 2.04
+  },
+  {
+   "es": "snd/pet/voz/dress_2.mp3",
+   "es_txt": "¿Verdad que me queda bonito?",
+   "en": "snd/pet/voz/dress_2_en.mp3",
+   "en_txt": "Doesn't it look great on me?",
+   "dur": 1.44,
+   "dur_en": 1.49
+  },
+  {
+   "es": "snd/pet/voz/dress_3.mp3",
+   "es_txt": "¡Ahora sí estoy guapísimo!",
+   "en": "snd/pet/voz/dress_3_en.mp3",
+   "en_txt": "Now I'm super handsome!",
+   "dur": 2.09,
+   "dur_en": 1.88
+  },
+  {
+   "es": "snd/pet/voz/dress_4.mp3",
+   "es_txt": "¿Me tomas una foto?",
+   "en": "snd/pet/voz/dress_4_en.mp3",
+   "en_txt": "Will you take my picture?",
+   "dur": 1.25,
+   "dur_en": 1.62
+  }
+ ],
+ "parrot": [
+  {
+   "es": "snd/pet/voz/parrot_1.mp3",
+   "es_txt": "¡Habla y yo te repito!",
+   "en": "snd/pet/voz/parrot_1_en.mp3",
+   "en_txt": "Talk and I'll repeat you!",
+   "dur": 1.54,
+   "dur_en": 1.38
+  },
+  {
+   "es": "snd/pet/voz/parrot_2.mp3",
+   "es_txt": "¡Dime algo y lo repito!",
+   "en": "snd/pet/voz/parrot_2_en.mp3",
+   "en_txt": "Say something and I'll repeat it!",
+   "dur": 1.75,
+   "dur_en": 1.91
+  }
+ ],
+ "tap": [
+  {
+   "es": "snd/pet/voz/tap_1.mp3",
+   "es_txt": "¡Hola!",
+   "en": "snd/pet/voz/tap_1_en.mp3",
+   "en_txt": "Hi!",
+   "dur": 0.6,
+   "dur_en": 1.15
+  },
+  {
+   "es": "snd/pet/voz/tap_2.mp3",
+   "es_txt": "¿Sí? ¿Qué pasó?",
+   "en": "snd/pet/voz/tap_2_en.mp3",
+   "en_txt": "Yes? What's up?",
+   "dur": 0.94,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/tap_3.mp3",
+   "es_txt": "¡Bwak! ¡Hola, hola!",
+   "en": "snd/pet/voz/tap_3_en.mp3",
+   "en_txt": "Bwak! Hi there!",
+   "dur": 1.67,
+   "dur_en": 1.38
+  },
+  {
+   "es": "snd/pet/voz/tap_4.mp3",
+   "es_txt": "¡Aquí estoy!",
+   "en": "snd/pet/voz/tap_4_en.mp3",
+   "en_txt": "Here I am!",
+   "dur": 1.33,
+   "dur_en": 0.99
+  },
+  {
+   "es": "snd/pet/voz/tap_5.mp3",
+   "es_txt": "Jiji, ¿me llamaste?",
+   "en": "snd/pet/voz/tap_5_en.mp3",
+   "en_txt": "Hehe, did you call me?",
+   "dur": 1.2,
+   "dur_en": 1.85
+  }
+ ],
+ "greetMorning": [
+  {
+   "es": "snd/pet/voz/greetmorning_1.mp3",
+   "es_txt": "¡Buenos días! ¿Desayunamos juntos?",
+   "en": "snd/pet/voz/greetmorning_1_en.mp3",
+   "en_txt": "Good morning! Shall we have breakfast together?",
+   "dur": 2.48,
+   "dur_en": 2.35
+  },
+  {
+   "es": "snd/pet/voz/greetmorning_2.mp3",
+   "es_txt": "¡Buenos días, buenos días! Hoy amanecí guapísimo",
+   "en": "snd/pet/voz/greetmorning_2_en.mp3",
+   "en_txt": "Good morning, good morning! I woke up super handsome today",
+   "dur": 3.76,
+   "dur_en": 3.79
+  },
+  {
+   "es": "snd/pet/voz/greetmorning_3.mp3",
+   "es_txt": "¡Buen día! El sol salió solo para ti",
+   "en": "snd/pet/voz/greetmorning_3_en.mp3",
+   "en_txt": "Good morning! The sun came out just for you",
+   "dur": 3.32,
+   "dur_en": 3.06
+  }
+ ],
+ "greetAfternoon": [
+  {
+   "es": "snd/pet/voz/greetafternoon_1.mp3",
+   "es_txt": "¡Buenas tardes! ¿Cómo va tu día?",
+   "en": "snd/pet/voz/greetafternoon_1_en.mp3",
+   "en_txt": "Good afternoon! How's your day going?",
+   "dur": 2.25,
+   "dur_en": 2.51
+  },
+  {
+   "es": "snd/pet/voz/greetafternoon_2.mp3",
+   "es_txt": "¡Buenas tardes! Ya tenía ganas de verte",
+   "en": "snd/pet/voz/greetafternoon_2_en.mp3",
+   "en_txt": "Good afternoon! I was dying to see you",
+   "dur": 3.0,
+   "dur_en": 3.27
+  },
+  {
+   "es": "snd/pet/voz/greetafternoon_3.mp3",
+   "es_txt": "¡Buenas tardes! ¿Jugamos un ratito?",
+   "en": "snd/pet/voz/greetafternoon_3_en.mp3",
+   "en_txt": "Good afternoon! Shall we play for a bit?",
+   "dur": 2.25,
+   "dur_en": 2.01
+  }
+ ],
+ "greetNight": [
+  {
+   "es": "snd/pet/voz/greetnight_1.mp3",
+   "es_txt": "¡Buenas noches! ¿Me vienes a dar las buenas noches?",
+   "en": "snd/pet/voz/greetnight_1_en.mp3",
+   "en_txt": "Good evening! Did you come to say good night?",
+   "dur": 3.71,
+   "dur_en": 2.53
+  },
+  {
+   "es": "snd/pet/voz/greetnight_2.mp3",
+   "es_txt": "¡Buenas noches! Las estrellas brillan bonito hoy",
+   "en": "snd/pet/voz/greetnight_2_en.mp3",
+   "en_txt": "Good evening! The stars are shining pretty tonight",
+   "dur": 3.29,
+   "dur_en": 2.98
+  },
+  {
+   "es": "snd/pet/voz/greetnight_3.mp3",
+   "es_txt": "¡Buenas noches! Ya casi es hora de dormir",
+   "en": "snd/pet/voz/greetnight_3_en.mp3",
+   "en_txt": "Good evening! It's almost bedtime",
+   "dur": 3.24,
+   "dur_en": 2.77
+  }
+ ],
+ "levelUp": [
+  {
+   "es": "snd/pet/voz/levelup_1.mp3",
+   "es_txt": "¡Subí de nivel! ¡Soy más grande y más guapo!",
+   "en": "snd/pet/voz/levelup_1_en.mp3",
+   "en_txt": "I leveled up! I'm bigger and more handsome!",
+   "dur": 3.13,
+   "dur_en": 2.66
+  },
+  {
+   "es": "snd/pet/voz/levelup_2.mp3",
+   "es_txt": "¡Nuevo nivel! ¡Desbloqueamos sorpresas!",
+   "en": "snd/pet/voz/levelup_2_en.mp3",
+   "en_txt": "New level! We unlocked surprises!",
+   "dur": 3.0,
+   "dur_en": 2.72
+  },
+  {
+   "es": "snd/pet/voz/levelup_3.mp3",
+   "es_txt": "¡Lo logramos! ¡Gracias por cuidarme tanto!",
+   "en": "snd/pet/voz/levelup_3_en.mp3",
+   "en_txt": "We did it! Thanks for taking such good care of me!",
+   "dur": 2.9,
+   "dur_en": 3.32
+  }
+ ],
+ "asleepGrumpy": [
+  {
+   "es": "snd/pet/voz/asleepgrumpy_1.mp3",
+   "es_txt": "¡Ey! Estoy durmiendo…",
+   "en": "snd/pet/voz/asleepgrumpy_1_en.mp3",
+   "en_txt": "Hey! I'm sleeping…",
+   "dur": 1.85,
+   "dur_en": 1.62
+  }
+ ],
+ "ballDrop": [
+  {
+   "es": "snd/pet/voz/balldrop_1.mp3",
+   "es_txt": "¡Uy! Se cayó. ¿Otra vez?",
+   "en": "snd/pet/voz/balldrop_1_en.mp3",
+   "en_txt": "Oops! It fell. Again?",
+   "dur": 1.91,
+   "dur_en": 2.4
+  }
+ ],
+ "aiError": [
+  {
+   "es": "snd/pet/voz/aierror_1.mp3",
+   "es_txt": "Se me enredaron las plumas… ¿me lo dices otra vez?",
+   "en": "snd/pet/voz/aierror_1_en.mp3",
+   "en_txt": "My feathers got tangled… can you say that again?",
+   "dur": 2.85,
+   "dur_en": 2.82
+  }
+ ],
+ "mysteryBox": [
+  {
+   "es": "snd/pet/voz/mysterybox_1.mp3",
+   "es_txt": "¡Una caja misteriosa! ¿Qué habrá adentro?",
+   "en": "snd/pet/voz/mysterybox_1_en.mp3",
+   "en_txt": "A mystery box! What could be inside?",
+   "dur": 2.4,
+   "dur_en": 2.59
+  },
+  {
+   "es": "snd/pet/voz/mysterybox_2.mp3",
+   "es_txt": "¡Ábrela, ábrela, que me muero de la emoción!",
+   "en": "snd/pet/voz/mysterybox_2_en.mp3",
+   "en_txt": "Open it, open it, I'm so excited!",
+   "dur": 2.32,
+   "dur_en": 2.06
+  }
+ ],
+ "prize": [
+  {
+   "es": "snd/pet/voz/prize_1.mp3",
+   "es_txt": "¡Wow! ¡Qué premio tan bonito!",
+   "en": "snd/pet/voz/prize_1_en.mp3",
+   "en_txt": "Wow! What a beautiful prize!",
+   "dur": 2.06,
+   "dur_en": 2.56
+  },
+  {
+   "es": "snd/pet/voz/prize_2.mp3",
+   "es_txt": "¡Increíble! ¡Esto es de lujo!",
+   "en": "snd/pet/voz/prize_2_en.mp3",
+   "en_txt": "Amazing! This is fancy!",
+   "dur": 2.25,
+   "dur_en": 1.85
+  }
+ ],
+ "coins": [
+  {
+   "es": "snd/pet/voz/coins_1.mp3",
+   "es_txt": "¡Monedas! ¡Somos ricos!",
+   "en": "snd/pet/voz/coins_1_en.mp3",
+   "en_txt": "Coins! We're rich!",
+   "dur": 2.43,
+   "dur_en": 1.57
+  },
+  {
+   "es": "snd/pet/voz/coins_2.mp3",
+   "es_txt": "¡Qué bien! Más monedas para la tienda",
+   "en": "snd/pet/voz/coins_2_en.mp3",
+   "en_txt": "Great! More coins for the shop",
+   "dur": 2.4,
+   "dur_en": 2.22
+  }
+ ]
+}

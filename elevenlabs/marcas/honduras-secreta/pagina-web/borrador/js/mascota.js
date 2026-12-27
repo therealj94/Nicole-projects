@@ -78,7 +78,7 @@ let VZ=null,VZL={},vzA=null,vzAn=null,vzBuf=null,pkK='',pkT=0;
 fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)return;const o={};const root=m.events||m;
  const add=(k,x,lg)=>{if(!x)return;if(typeof x==='string')x={file:x};const f=x.file||x.src||x.path||x.f;if(!f)return;const en=lg?lg==='en':/_en\.(mp3|ogg|m4a|wav)$/i.test(f)||x.lang==='en';
   const K=String(k).toLowerCase();(o[K]=o[K]||{es:[],en:[]})[en?'en':'es'].push({f:/^(https?:|\/|snd\/)/.test(f)?f:'snd/pet/voz/'+f,t:x.text||x.t||x.texto||'',v:x.vol||x.volume||1})};
- for(const k in root){if(k[0]==='_')continue;const e=root[k];if(Array.isArray(e))e.forEach(x=>add(k,x));else if(e&&typeof e==='object'){if(e.es||e.en){(e.es||[]).forEach(x=>add(k,x,'es'));(e.en||[]).forEach(x=>add(k,x,'en'))}else if(e.files)(e.files||[]).forEach((x,i)=>add(k,typeof x==='string'?{file:x,text:(e.texts||[])[i]}:x));else add(k,e)}}
+ for(const k in root){if(k[0]==='_')continue;const e=root[k];if(Array.isArray(e))e.forEach(x=>{if(x&&typeof x==='object'&&(x.es||x.en)&&!x.file){if(x.es)add(k,{file:x.es,text:x.es_txt||''},'es');if(x.en)add(k,{file:x.en,text:x.en_txt||''},'en')}else add(k,x)});else if(e&&typeof e==='object'){if(e.es||e.en){(e.es||[]).forEach(x=>add(k,x,'es'));(e.en||[]).forEach(x=>add(k,x,'en'))}else if(e.files)(e.files||[]).forEach((x,i)=>add(k,typeof x==='string'?{file:x,text:(e.texts||[])[i]}:x));else add(k,e)}}
  VZ=o}).catch(()=>{});
 function vzBusy(){return !!(vzA&&!vzA.paused&&!vzA.ended)}
 function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
