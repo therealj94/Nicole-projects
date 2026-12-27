@@ -421,10 +421,15 @@ body.lock .fab{display:none}
 .seg.r i{transform:translateX(100%)}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;font-weight:800;font-size:14px}
 .field input{flex:none}
-.avs{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
-.avs button{flex:0 0 auto;width:58px;height:58px;border-radius:50%;border:0;padding:0;overflow:hidden;cursor:pointer;box-shadow:0 0 0 3px var(--line);transition:transform .3s var(--ease),box-shadow .3s}
-.avs button img{width:100%;height:100%;object-fit:cover}
-.avs button[aria-pressed=true]{box-shadow:0 0 0 4px var(--m);transform:scale(1.1)}
+.avs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;padding:10px 2px 16px}
+.avs button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.avs .avc{position:relative;width:min(84px,24vw);aspect-ratio:1;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px var(--line),0 6px 14px #0002;transition:transform .25s var(--ease),box-shadow .25s}
+.avs .avc img{width:100%;height:100%;object-fit:cover;display:block}
+.avs b{font-size:13px;font-weight:800;color:var(--ink,#1d2440);opacity:.75;transition:opacity .2s,color .2s}
+.avs button:active .avc{transform:scale(.94)}
+.avs button[aria-pressed=true] .avc{box-shadow:0 0 0 4px var(--m),0 10px 22px #0003;transform:scale(1.08)}
+.avs button[aria-pressed=true] .avc::after{content:"✓";position:absolute;right:2px;bottom:2px;width:24px;height:24px;border-radius:50%;background:var(--m);color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.avs button[aria-pressed=true] b{opacity:1;color:var(--m)}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:4px 0 14px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--m);flex:0 0 auto;margin-top:1px}
 .err{color:var(--m);font-weight:800;font-size:14px;min-height:20px;margin-bottom:6px}
@@ -817,6 +822,9 @@ const C=[
  {n:'Dulce y Moski',i:'p_dulce',d:'Niña de La Mosquitia y su jaguar de jade.'},{n:'Apawsa',i:'p_apawsa',d:'Guacamaya verde que enseña misquito.'},
  {n:'Don Amapo',i:'p_amapo',d:'El volcán sabio de Amapala.'},{n:'Don Billetón',i:'p_billeton',d:'El villano cómico de la película.'}];
 const AV=['hero','p_kevin','p_camila','p_lucia','p_dulce','p_apawsa'];
+/* retratos cuadrados en buena calidad para el personaje del usuario (la clave guardada no cambia) */
+const AVM={hero:['colmillin','Colmillín'],p_kevin:['kevin','Kevin'],p_camila:['camila','Camila'],p_lucia:['lucia','Lucía'],p_dulce:['dulce','Dulce'],p_apawsa:['apawsa','Apawsa']};
+window.avImg=k=>'img/av_'+((AVM[k]||AVM.hero)[0])+'.webp';
 
 /* ---------- servidor (Supabase) y estadísticas ---------- */
 const SB=window.supabase?supabase.createClient('https://aicwdhnqlcopllqkcmzk.supabase.co','sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'):null;
@@ -856,12 +864,12 @@ async function pull(){if(!user)return;
  prof=p.data||{name:'',avatar:'hero'};const W={};(v.data||[]).forEach(x=>W[x.episode_id]={w:x.watched_s,c:x.credited_min,b:!!x.completed_at});
  st={seen:(v.data||[]).filter(x=>x.completed_at).map(x=>x.episode_id),watch:W,spent:0,coupons:(c.data||[]).map(x=>({r:x.reward_id,code:x.code,used:!!x.used_at})),notif:prof.notif||null};srvPts=pt.data||0}
 function drawUser(){const n=prof&&prof.name;
- $('accBtn').innerHTML=user?`<img src="img/${esc(prof&&prof.avatar||'hero')}.jpg" alt="">`:'<span>👤</span>';
+ $('accBtn').innerHTML=user?`<img src="${avImg(prof&&prof.avatar)}" alt="">`:'<span>👤</span>';
  $('wName').textContent=user&&n?`Puntos de ${n}`:'Mis puntos';}
 const trErr=m=>{m=String(m||'');return /Invalid login/i.test(m)?'Correo o contraseña incorrectos.':/already registered|already been registered/i.test(m)?'Ese correo ya tiene cuenta. Inicia sesión.':/not confirmed/i.test(m)?'Primero confirma tu correo: revisa tu bandeja de entrada.':/rate limit|too many|security purposes/i.test(m)?'Demasiados intentos. Espera unos minutos y vuelve a probar.':/password/i.test(m)?'La contraseña no es válida (mínimo 6 caracteres).':'No se pudo completar. Revisa tu conexión e inténtalo otra vez.'};
 
 let mode='new',av=AV[0];
-$('avs').innerHTML=AV.map((a,j)=>`<button type="button" data-a="${a}" aria-pressed="${j===0}" aria-label="Personaje ${j+1}"><img src="img/${a}.jpg" alt=""></button>`).join('');
+$('avs').innerHTML=AV.map((a,j)=>`<button type="button" data-a="${a}" aria-pressed="${j===0}" aria-label="${AVM[a][1]}"><span class="avc"><img src="${avImg(a)}" alt="" width="256" height="256" decoding="async"></span><b>${AVM[a][1]}</b></button>`).join('');
 $('avs').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;av=b.dataset.a;$('avs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('seg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
  $('seg').classList.toggle('r',mode==='in');$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
@@ -899,7 +907,7 @@ async function onAuth(ev,session){const was=user;user=session?session.user:null;
 if(SB)SB.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onAuth(ev,s),0));
 $('logout').onclick=async()=>{track('logout');await flush();await SB.auth.signOut();closeAll();toast('Sesión cerrada')};
 function openAcc(){$('accForm').hidden=!!user;$('accIn').hidden=!user;
- if(user){$('pAv').src=`img/${prof&&prof.avatar||'hero'}.jpg`;$('pName').textContent=prof&&prof.name||'Explorador';$('pMail').textContent=user.email;$('pPts').textContent=bal();
+ if(user){$('pAv').src=avImg(prof&&prof.avatar);$('pName').textContent=prof&&prof.name||'Explorador';$('pMail').textContent=user.email;$('pPts').textContent=bal();
   $('pStats').textContent=`${Math.floor(Object.values(st.watch).reduce((a,w)=>a+(w.w||0),0)/60)} minutos vistos · ${st.seen.length} episodios terminados · ${st.coupons.length} cupones`;$('adminLink').hidden=!(prof&&prof.is_admin)}
  openS('sAcc')}
 $('accBtn').onclick=openAcc;
@@ -1305,6 +1313,6 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 <script src="js/tour.js?v=1" defer></script>
 <script src="js/giveaway.js?v=1" defer></script>
 <link rel="stylesheet" href="css/niveles.css?v=1"><script src="js/niveles.js?v=1" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=3"><script src="js/juegos.js?v=3" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=3"><script src="js/juegos.js?v=4" defer></script>
 </body>
 </html>
