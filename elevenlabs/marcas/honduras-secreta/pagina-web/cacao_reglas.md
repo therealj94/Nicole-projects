@@ -130,7 +130,9 @@ Premio del día (10 fichas, +2 por día de racha, hasta 20), bienvenida (30), ep
 - Cuando llega al nivel 10: más cacao para los dos.
 - Metas de quien invita: 3 amigos activos dan el título "Embajador catracho"; 5 dan un sombrero exclusivo; 10 dan un marco y 50 cacao.
 - Protección: no se puede usar el código propio; solo hay premios cuando el amigo es activo de verdad; máximo 2 amigos premiados por semana (los demás esperan a la semana siguiente). Cada teléfono tiene un identificador local al azar, del que el servidor solo guarda la huella (sha256). Si el amigo se registra desde un teléfono que ya usó quien invita, o si un teléfono tiene más de 2 cuentas, el referido queda marcado y no da premios.
-- Topes del sistema anterior que siguen vigentes: 5 referidos al mes y 20 en total.
+- Topes del sistema anterior que siguen vigentes (solo para las monedas por invitar): 5 referidos al mes y 20 en total.
+- **Boletos del Giveaway por referidos** (`17_referidos_boletos.sql`): cada 10 amigos válidos (entró con tu código, no comparte teléfono contigo y terminó al menos 1 partida validada por el servidor) dan 1 boleto que entra directo al sorteo de Roatán, hasta 6, aparte del máximo de 20 (total 26). El tope semanal de 2 amigos aplica solo a fichas y cacao, no a este conteo. Se entrega automático, una sola vez por tramo, hasta el 29 de enero a las 11:59 p. m. hora de Honduras, con aviso push y en la app.
+- **Recordatorio:** quien invita puede mandar un aviso push a un amigo que todavía no juega: 1 vez cada 24 h por amigo, máximo 10 al día, solo si el amigo tiene avisos activados.
 
 ## 6. En qué se gasta
 
@@ -140,7 +142,7 @@ Premio del día (10 fichas, +2 por día de racha, hasta 20), bienvenida (30), ep
 |---|---|---|---|
 | Stickers de Colmillín | 300 | 100 | 5 |
 | Llavero o pin | 800 | 50 | 2 |
-| Boleto extra para el Giveaway de Roatán | 1500 | sin límite | hasta 20 boletos en total por persona, hasta el cierre del Giveaway |
+| Boleto extra para el Giveaway de Roatán | 1500 | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos: 26 en total), hasta el cierre del Giveaway |
 | Peluche de Colmillín | 3000 | 20 | 1 |
 
 **Premios de la app (fichas):** títulos (60 a 400), marcos (120 a 450), corona, sombrero, traje, capa, mirador y casa grande de Colmillín (500 a 1500) y trofeo "Cacao de Oro" (2500).
@@ -179,15 +181,19 @@ Para pedir premios de verdad se exige un inicio de sesión hecho en los últimos
 1. **Sin compra.** Las fichas y el cacao no se venden ni se compran con dinero real. Se reciben gratis usando la app. No se necesita comprar nada para participar ni para ganar.
 2. **Naturaleza.** Las fichas sirven para jugar dentro de la app y comprar premios digitales de la app. El cacao sirve para pedir premios físicos de bajo valor que Honduras Secreta regala. Ninguno tiene valor en dinero, no se reembolsa y no se puede transferir ni vender.
 3. **Cómo se gana el cacao.** Guardando en ¡Cruzá, Colmillín! (según las casillas avanzadas y con máximo por partida), cumpliendo retos de habilidad (con máximo por reto y por día), viendo episodios, con misiones, racha diaria, niveles, logros, metas semanales e invitando amigos activos. Las cantidades vigentes se muestran en la app y en este documento.
-4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona y la fecha de cierre del Giveaway. El viaje del Giveaway también se puede ganar sin cacao, llegando al nivel 15 con Colmillín.
-5. **Edad y permiso de un adulto.** Los menores juegan con permiso de su madre, padre o tutor. Cada canje de un premio físico lo confirma un adulto con la contraseña de la cuenta, su nombre, teléfono y la dirección de entrega. El adulto declara ser mayor de edad y responsable de la cuenta. Estos datos solo los ve el equipo de Honduras Secreta para entregar el premio.
-6. **Verificación.** El equipo revisa cada pedido antes de enviarlo. Las partidas que el servidor no puede validar no cuentan. Ante trampas, cuentas repetidas o abuso, Honduras Secreta puede anular saldos y pedidos.
-7. **Entrega.** Los premios se entregan en Honduras, en la dirección indicada, en un plazo razonable. Si un premio se agota, se devuelve el cacao.
-8. **Cambios y fin.** Honduras Secreta puede cambiar o terminar esta dinámica avisando en la app. El cacao ya canjeado se respeta o se devuelve.
-9. **Contacto.** Dudas y reclamos por los canales oficiales de Honduras Secreta.
+4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona y la fecha de cierre del Giveaway. El viaje del Giveaway (sorteo de viaje a Roatán: ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto) también se puede ganar sin cacao, llegando al nivel 15 con Colmillín o invitando amigos.
+5. **Boletos por referidos.** Cada 10 amigos que se registran con tu código, no usan un teléfono tuyo y terminan al menos 1 partida validada por el servidor dan 1 boleto que entra automáticamente al sorteo de Roatán. Máximo 6 boletos por referidos, aparte del máximo de 20; en total, máximo 26 boletos por persona. Solo cuentan los amigos hasta el cierre (29 de enero de 2027, 11:59 p. m. hora de Honduras). Las cuentas repetidas, falsas o desde el mismo teléfono no cuentan y pueden anularse.
+6. **Números de boleto y sorteo.** Cada boleto tiene un número único al azar (por ejemplo HS-482193) generado por el servidor; nadie lo elige y no se repite. Cada persona ve sus números en "Mis boletos". El sorteo lo hace la administración en el servidor, con aleatoriedad segura, después del cierre: 1 ganador y 2 suplentes (personas distintas) entre todos los boletos del Giveaway, cada boleto con la misma oportunidad. El resultado (fecha, total de boletos y números ganadores) se guarda una sola vez; si hubiera que repetirlo, queda registrado con el motivo.
+7. **Edad y permiso de un adulto.** Los menores juegan con permiso de su madre, padre o tutor. Cada canje de un premio físico lo confirma un adulto con la contraseña de la cuenta, su nombre, teléfono y la dirección de entrega. El adulto declara ser mayor de edad y responsable de la cuenta. Estos datos solo los ve el equipo de Honduras Secreta para entregar el premio.
+8. **Verificación.** El equipo revisa cada pedido antes de enviarlo. Las partidas que el servidor no puede validar no cuentan. Ante trampas, cuentas repetidas o abuso, Honduras Secreta puede anular saldos y pedidos.
+9. **Entrega.** Los premios se entregan en Honduras, en la dirección indicada, en un plazo razonable. Si un premio se agota, se devuelve el cacao.
+10. **Cambios y fin.** Honduras Secreta puede cambiar o terminar esta dinámica avisando en la app. El cacao ya canjeado se respeta o se devuelve.
+11. **Contacto.** Dudas y reclamos por los canales oficiales de Honduras Secreta.
 
 > Pendiente de revisar con un abogado: requisitos locales sobre promociones con premios para menores, protección de datos del adulto y bases del Giveaway.
 
 ## 9. Pendiente conocido
 
-La misión existente `sg_comenta` (de `10_misiones.sql`) premia comentar en redes. Eso va contra las reglas de Facebook e Instagram y contra el criterio de este sistema (no premiar comentarios ni "me gusta"). Se recomienda desactivarla.
+La misión existente `sg_comenta` (de `10_misiones.sql`) premia comentar en redes. Se había recomendado desactivarla (las reglas de Facebook e Instagram no permiten premiar comentarios), pero **la usuaria decidió dejarla activa**.
+
+Para que los avisos de referidos (boleto ganado y "Recordarle") salgan como notificación push hay que **volver a desplegar la función `push-send`** (`supabase/functions/push-send/index.ts`, modo `queue`). Mientras tanto quedan en la tabla `push_queue` y el aviso dentro de la app sí funciona.

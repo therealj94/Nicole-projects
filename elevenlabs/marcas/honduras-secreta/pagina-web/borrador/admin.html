@@ -148,6 +148,24 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 .btn.ok{background:#e3f3e5;color:#0b6a1a;box-shadow:none}.btn.no{background:#fde8e8;color:#b3262a;box-shadow:none}
 .pi-in{width:86px;min-height:36px;border-radius:10px;border:2px solid var(--grid);padding:0 8px}
 #phZoom{padding:0;border:0;background:#000;max-width:96vw;max-height:92vh}#phZoom img{display:block;max-width:96vw;max-height:92vh}
+
+/* tómbola del Giveaway */
+#gvT{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:20px;
+ background:radial-gradient(circle at 50% 35%,#18b6a2 0%,#0a5f7a 55%,#06283a 100%)}
+#gvT.on{display:flex}
+#gvT h3{margin:0;font-size:clamp(20px,4vw,34px);letter-spacing:.04em}
+#gvT .drum{position:relative;width:min(560px,92vw);height:clamp(110px,22vw,170px);border-radius:28px;background:#0008;box-shadow:inset 0 0 0 6px #f7a823,0 20px 60px #0008;display:grid;place-items:center;overflow:hidden}
+#gvT .drum::before,#gvT .drum::after{content:"";position:absolute;left:0;right:0;height:30%;z-index:1;pointer-events:none}
+#gvT .drum::before{top:0;background:linear-gradient(#000a,transparent)}#gvT .drum::after{bottom:0;background:linear-gradient(transparent,#000a)}
+#gvT .num{font:900 clamp(34px,9vw,84px)/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;text-shadow:0 4px 18px #000a}
+#gvT .num.win{color:#ffd35a;animation:gvPop .6s ease-out}
+#gvT .who{min-height:2.6em;font-size:clamp(16px,3vw,24px);font-weight:900}
+#gvT .subs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#gvT .subs div{background:#fff2;border-radius:16px;padding:10px 16px;font-weight:800}
+#gvT .subs b{display:block;font:900 22px ui-monospace,Menlo,monospace;color:#bff3ea}
+#gvT .tot{opacity:.85;font-weight:800}
+#gvT .x{position:absolute;top:14px;right:14px;color:#14204a}
+@keyframes gvPop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 </style>
 </head>
 <body class="viz-root">
@@ -334,6 +352,9 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 
   <section class="view" id="v-lvl">
    <div class="kpis" id="lvK"></div>
+   <div class="card wide" id="gvCard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🏝️ Sorteo del Giveaway de Roatán</h2><button class="btn" id="gvLoad" type="button">↻ Actualizar</button></div>
+    <div id="gvBox"><div class="empty">Abre esta pestaña para cargar los boletos.</div></div>
+    <p class="note">Cada boleto tiene un número único al azar (HS-123456). Solo participan los boletos metidos en el Giveaway (nivel, misiones, juegos y cacao) y los de referidos, que entran solos. El servidor elige con aleatoriedad segura 1 ganador y 2 suplentes (personas distintas); cada boleto vale lo mismo. Solo se puede sortear después del cierre (29 de enero, 11:59 p. m. hora de Honduras). El resultado queda guardado una vez; repetirlo pide un motivo y queda registrado.</p></div>
    <div class="grid">
     <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Premios de verdad</h2><button class="btn pri" id="addPz">+ Nuevo premio</button></div>
      <div class="tw"><table id="tPz"></table></div>
@@ -384,7 +405,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
     <div class="card"><h2>Últimas partidas</h2><div id="ccRuns" style="max-height:420px;overflow:auto"></div></div>
    </div>
    <div class="grid">
-    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div></div>
+    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div><p class="note">Válido = entró con el código, no está marcado 🚩 y terminó al menos 1 partida validada. Cada 10 válidos = 1 boleto directo al Giveaway (máximo 6, aparte de los 20). El tope de 2 amigos por semana solo aplica a fichas y cacao.</p></div>
     <div class="card"><h2>Referidos recientes</h2><div id="ccRefL" style="max-height:420px;overflow:auto"></div><p class="note">🚩 = marcado (mismo teléfono o sospechoso): no recibe premios.</p></div>
    </div>
   </section>
@@ -407,6 +428,9 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 <dialog id="phZoom" onclick="this.close()"><img alt="Foto de misión"></dialog>
 <dialog id="qrDlg"><div id="qrBox" class="qrbox"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="qrDl">⬇ Descargar para imprimir</button><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
 
+<div id="gvT" role="dialog" aria-modal="true" aria-label="Tómbola del sorteo"><button class="btn x" type="button" id="gvTX">Cerrar</button>
+ <h3>🏝️ Sorteo de viaje a Roatán · Honduras Secreta</h3><div class="tot" id="gvTT"></div><div class="drum"><div class="num" id="gvTN">HS-000000</div></div>
+ <div class="who" id="gvTW"></div><div class="subs" id="gvTS"></div></div>
 <script src="js/supabase.min.js"></script>
 <script src="js/qrcode.min.js"></script>
 <script>
@@ -755,7 +779,7 @@ async function loadLvl(){const {data,error}=await SB.rpc('admin_lvl_overview');i
    <td>${PZS[p.status]||p.status}</td><td class="n">${fmt(p.people)} · ${fmt(p.total)} 🎟️</td>
    <td>${p.winners.map(w=>`<div style="margin-bottom:6px"><b>${esc(w.user||'—')}</b> · ${WST[w.status]}${w.adult?`<br><span class="note">Adulto: ${esc(w.adult)} · ${esc(w.phone||'')}</span>`:''}<br><span class="note" title="Semilla ${esc(w.seed)} · boleto ${w.pick} de ${w.total}">boleto #${w.pick+1} de ${w.total}</span><br>
     <select class="sel" data-wm="${w.id}" aria-label="Estado del ganador">${Object.entries(WST).map(([k,v])=>`<option value="${k}" ${k===w.status?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'—'}</td>
-   <td style="white-space:nowrap"><button class="btn" data-pe="${p.id}">Editar</button> <button class="btn" data-pp="${p.id}">Participantes</button> ${['abierto','cerrado','sorteado'].includes(p.status)&&!p.is_example?`<button class="btn pri" data-pd="${p.id}">🎲 Sortear</button>`:''} ${!p.people?`<button class="btn" data-px="${p.id}">Borrar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">Sin premios todavía.</td></tr>')+'</tbody>';
+   <td style="white-space:nowrap"><button class="btn" data-pe="${p.id}">Editar</button> <button class="btn" data-pp="${p.id}">Participantes</button> ${['abierto','cerrado','sorteado'].includes(p.status)&&!p.is_example&&p.id!==GVP?`<button class="btn pri" data-pd="${p.id}">🎲 Sortear</button>`:''} ${!p.people?`<button class="btn" data-px="${p.id}">Borrar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">Sin premios todavía.</td></tr>')+'</tbody>';
  $('tPz').querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>editPz(LVO.prizes.find(x=>x.id==b.dataset.pe)));
  $('tPz').querySelectorAll('[data-pp]').forEach(b=>b.onclick=async()=>{const {data,error}=await SB.rpc('admin_prize_entries',{pid:+b.dataset.pp});if(error)return alert(error.message);
   form('Participantes',`<div class="full tw"><table><thead><tr><th>Nombre</th><th>Correo</th><th class="n">Nivel</th><th class="n">Boletos</th><th>Fecha</th></tr></thead><tbody>${(data||[]).map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.email||'')}</td><td class="n">${e.level||1}</td><td class="n">${e.tickets}</td><td>${dt(e.at)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nadie participa todavía.</td></tr>'}</tbody></table></div>`,async()=>{})});
@@ -803,8 +827,35 @@ async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(erro
  $('fGm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);let bad='';for(const [k,v] of fd){const {error}=await SB.rpc('admin_set_setting',{k,v:String(v)});if(error)bad=error.message}$('gmMsg').textContent=bad||'✓ Guardado';loadGames()}}
 $('gmReset').onclick=async()=>{if(!confirm('¿Cerrar la semana? El primer lugar de cada juego recibe 1 boleto y el ranking semanal vuelve a cero.'))return;const {data,error}=await SB.rpc('game_admin_reset_week');if(error)return alert(error.message);alert(`✓ Semana cerrada. Boletos entregados: ${data.winners}`);loadGames()};
 document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadGames()});
+/* ---------- Sorteo del Giveaway (supabase/17_referidos_boletos.sql: giveaway_admin, giveaway_draw) ---------- */
+const GVP=1;let GVD=null;
+const gvF=d=>d?new Date(d).toLocaleString('es-HN',{timeZone:'America/Tegucigalpa',dateStyle:'medium',timeStyle:'short'}):'';
+async function loadGv(){const box=$('gvBox');const {data,error}=await SB.rpc('giveaway_admin',{pid:GVP});if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
+ const d=GVD=data,cur=(d.draws||[]).find(x=>x.status==='vigente'),src=d.by_src||{};
+ const SRCN={nivel:'nivel',misiones:'misiones',juegos:'juegos',cacao:'cacao',referidos:'referidos',otro:'otros'};
+ box.innerHTML=`<div class="kpis" style="margin:10px 0"><div class="kpi" style="--k:#0a8fb0"><div class="l">Boletos en el sorteo</div><div class="v">${fmt(d.total)}</div><div class="s">${Object.entries(src).map(([k,v])=>`${SRCN[k]||k} ${v}`).join(' · ')||'—'}</div></div>
+  <div class="kpi" style="--k:#18b6a2"><div class="l">Personas</div><div class="v">${fmt(d.people)}</div></div><div class="kpi" style="--k:#f7a823"><div class="l">Cierre</div><div class="v" style="font-size:16px">${gvF(d.ends)}</div><div class="s">${d.can_draw?'✅ Ya cerró: se puede sortear':'⏳ Todavía no se puede sortear'}</div></div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" id="gvGo" type="button" ${d.can_draw&&d.total?'':'disabled'}>🎲 ${cur?'Repetir sorteo (con motivo)':'Hacer sorteo'}</button>${cur?'<button class="btn" id="gvRe" type="button">▶ Ver la tómbola otra vez (para grabar)</button>':''}</div>
+  ${(d.draws||[]).map(x=>`<div class="card" style="margin-top:10px;${x.status==='repetido'?'opacity:.6':''}"><b>${x.status==='vigente'?'✅ Resultado oficial':'↩️ Repetido'}</b> · ${gvF(x.at)} · ${fmt(x.total)} boletos de ${fmt(x.people)} personas${x.reason?`<br><span class="note">Motivo de repetir: ${esc(x.reason)}</span>`:''}
+   <div class="tw"><table><thead><tr><th>Puesto</th><th>Boleto</th><th>Apodo</th><th>Nombre</th><th>Correo</th><th>Adulto que reclama</th></tr></thead><tbody>${(x.picks||[]).map(k=>`<tr><td>${k.rank===1?'🏆 Ganador':'Suplente '+(k.rank-1)}</td><td><b>${esc(k.num)}</b></td><td>${esc(k.nick||'')}</td><td>${esc(k.name||'')}</td><td>${esc(k.email||'')}</td><td>${k.adult?esc(k.adult)+' · '+esc(k.phone||''):'—'}</td></tr>`).join('')}</tbody></table></div>
+   <p class="note">Huella de los boletos (md5): <code>${esc(x.hash)}</code> · azar: <code>${esc((x.rnd||'').slice(0,48))}</code></p></div>`).join('')}`;
+ const g=$('gvGo');if(g)g.onclick=async()=>{let why=null;
+  if(cur){why=prompt('El sorteo ya se hizo. ¿Por qué hay que repetirlo? (queda registrado)');if(!why||why.trim().length<5)return alert('Escribe el motivo (mínimo 5 letras).')}
+  else if(!confirm(`¿Hacer el sorteo ahora? Participan ${d.total} boletos de ${d.people} personas. Se elige 1 ganador y 2 suplentes. Esto se hace una sola vez.`))return;
+  g.disabled=true;const {data:r,error:e}=await SB.rpc('giveaway_draw',{pid:GVP,why});g.disabled=false;if(e)return alert(e.message);GVD=r;const nw=(r.draws||[]).find(x=>x.status==='vigente');await loadGv();if(nw)tombola(nw)};
+ const re=$('gvRe');if(re)re.onclick=()=>tombola(cur)}
+function tombola(x){const T=$('gvT'),N=$('gvTN'),W=$('gvTW'),S=$('gvTS');T.classList.add('on');N.classList.remove('win');W.textContent='';S.innerHTML='';$('gvTT').textContent=`${fmt(x.total)} boletos · ${fmt(x.people)} participantes`;
+ const pool=(GVD&&GVD.sample&&GVD.sample.length?GVD.sample:['HS-000000']);const P=x.picks||[];let step=0;
+ const spin=(target,ms,done)=>{const t0=performance.now();let last=0;const f=now=>{const k=Math.min(1,(now-t0)/ms),gap=30+520*k*k*k;
+   if(now-last>gap){last=now;N.textContent=k>=1?target:pool[Math.floor(Math.random()*pool.length)]}
+   if(k<1)requestAnimationFrame(f);else{N.textContent=target;N.classList.add('win');done()}};requestAnimationFrame(f)};
+ const next=()=>{const k=P[step];if(!k)return;N.classList.remove('win');
+  spin(k.num,step===0?7000:4000,()=>{if(step===0){W.textContent=`🏆 ¡Ganador! ${k.nick||''}`}else{S.insertAdjacentHTML('beforeend',`<div>Suplente ${step}<b>${esc(k.num)}</b>${esc(k.nick||'')}</div>`)}step++;if(P[step])setTimeout(next,2600)})};
+ W.textContent='🎲 Girando…';setTimeout(next,600)}
+$('gvTX').onclick=()=>$('gvT').classList.remove('on');
+$('gvLoad').onclick=loadGv;
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=lvl]'))loadGv()});
 boot();
-}
 
 document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
@@ -831,8 +882,8 @@ async function loadCacao(){const [a,o,r]=await Promise.all([SB.rpc('fichas_admin
  $('ccWk').innerHTML=ccT(d.weeks||[],[['Semana',x=>x.week],['Cacao emitido',x=>fmt(x.emitted)],['Canjeado',x=>fmt(x.redeemed)],['Usuarios',x=>x.users],['Por fuente',x=>Object.entries(x.by_src||{}).map(([k,v])=>`${k} ${v}`).join(' · ')],['Costo premios (L)',x=>fmt((d.week_cost||[]).filter(c=>c.week===x.week).reduce((a,c)=>a+(+c.lps||0),0))]]);
  CCU=d.top||[];$('ccTop').innerHTML=ccT(CCU,[['Apodo',x=>esc(x.nick)],['Nombre',x=>esc(x.name||'')],['Fichas',x=>fmt(x.fichas)],['Cacao',x=>fmt(x.cacao)]]);
  $('ccRuns').innerHTML=ccT(d.runs||[],[['Hora',x=>ccD(x.started_at)],['Apodo',x=>esc(x.nick)],['Juego',x=>x.kind==='cruza'?'¡Cruzá! '+x.lvl:'Reto '+x.game+' '+x.lvl],['Fichas',x=>x.bet+' → '+(x.payout||0)],['Paso/crash',x=>x.step+' / '+(x.crash??'·')],['Estado',x=>x.status+(x.why?' ('+esc(x.why)+')':'')],['Cacao',x=>x.cacao||0]]);
- const R=r.data||{};$('ccRefTop').innerHTML=ccT(R.top||[],[['Apodo',x=>esc(x.nick)],['Invitados',x=>x.total],['Activos',x=>x.active],['Nivel 10',x=>x.l10],['🚩',x=>x.flagged],['Cacao',x=>x.cacao||0]]);
- $('ccRefL').innerHTML=ccT(R.list||[],[['Fecha',x=>ccD(x.at)],['Invita',x=>esc(x.inviter_nick)],['Amigo',x=>esc(x.friend_nick)+' (nv '+x.friend_lvl+')'],['Etapa',x=>x.flagged?'🚩 '+esc(x.flagged):(x.l10_at?'nivel 10':x.active_at?'activo':'registro')],['Cacao inv/amigo',x=>(x.cacao_inviter||0)+' / '+(x.cacao_friend||0)]])}
+ const R=r.data||{};$('ccRefTop').innerHTML=ccT(R.top||[],[['Apodo',x=>esc(x.nick)],['Invitados',x=>x.total],['✅ Válidos (jugaron)',x=>x.valid||0],['⏳ Pendientes',x=>x.pending||0],['🎟️ Boletos',x=>(x.tk||0)+'/6'],['Activos',x=>x.active],['Nivel 10',x=>x.l10],['🚩',x=>x.flagged],['Cacao',x=>x.cacao||0]]);
+ $('ccRefL').innerHTML=ccT(R.list||[],[['Fecha',x=>ccD(x.at)],['Invita',x=>esc(x.inviter_nick)],['Amigo',x=>esc(x.friend_nick)+' (nv '+x.friend_lvl+')'],['Etapa',x=>x.flagged?'🚩 '+esc(x.flagged):(x.l10_at?'nivel 10':x.active_at?'activo':'registro')],['Jugó',x=>x.played_at?'✅ '+ccD(x.played_at):'⏳'],['Cacao inv/amigo',x=>(x.cacao_inviter||0)+' / '+(x.cacao_friend||0)]])}
 $('ccOSt').onchange=loadCacao;
 $('ccOrd').onchange=async e=>{const s=e.target.closest('[data-ord]');if(!s)return;let why=null;if(s.value==='cancelado'){why=prompt('Motivo de la cancelación (se devuelve el cacao):');if(why===null){loadCacao();return}}
  const {error}=await SB.rpc('cacao_admin_order_set',{oid:+s.dataset.ord,st:s.value,why});if(error)alert(error.message);loadCacao()};
@@ -849,6 +900,8 @@ $('ccGive').onsubmit=async e=>{e.preventDefault();const f=e.target,u=CCU.find(x=
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b)loadCacao()});
 new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+}
 </script>
+
 </body>
 </html>

@@ -216,3 +216,5 @@ body.lvOn{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#lvRoot *,.lv-up *{animation:none!important}}
 .lv-up{overflow-y:auto;-webkit-overflow-scrolling:touch}.lv-up .lv-rays{position:fixed}.lv-uc{margin:auto 0}
 @media(max-height:900px){.lv-medal.big{width:96px;height:96px;margin:14px 0 8px}.lv-medal.big .lv-ico{font-size:44px}.lv-up-pet img{width:96px}.lv-un.big .u{width:64px}.lv-un.big .u img{width:38px;height:38px}.lv-uc .lv-h3{margin:8px 0 4px}.lv-in.big{padding:12px}}
+.lv-num{font:900 16px "Baloo 2",Nunito,monospace;letter-spacing:1.5px;color:#ffd35a}
+.lv-nums{max-height:340px;overflow:auto}

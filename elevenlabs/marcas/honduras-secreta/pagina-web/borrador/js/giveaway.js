@@ -14,7 +14,8 @@ background:linear-gradient(120deg,#0a8fb0 0%,#18b6a2 45%,#f7a823 100%);box-shado
 .gvw .tx{flex:1;min-width:0}
 .gvw .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;background:#e6408f;padding:3px 9px;border-radius:999px;margin-bottom:5px}
 .gvw b{display:block;font-size:19px;line-height:1.15;font-weight:900;text-shadow:0 2px 6px #0004}
-.gvw .sub{display:block;font-size:13px;font-weight:700;opacity:.95;margin-top:3px}
+.gvw .sub{display:block;font-size:13px;font-weight:700;opacity:.95;margin-top:3px;line-height:1.3}
+.gvw .sub.how{font-weight:900;font-size:12.5px}
 .gvw .cd{display:flex;gap:6px;margin-top:9px}
 .gvw .cd span{min-width:46px;text-align:center;background:#0006;border-radius:12px;padding:5px 4px;font-size:17px;font-weight:900;line-height:1}
 .gvw .cd small{display:block;font-size:9px;font-weight:800;opacity:.85;margin-top:2px;letter-spacing:.04em}
@@ -36,8 +37,9 @@ function build(){
  const en=EN();
  const a=document.createElement('div');a.className='gvw';a.id='gvw';a.setAttribute('role','button');a.tabIndex=0;
  a.innerHTML=`<div class="in"><div class="ic">🏝️</div><div class="tx"><span class="tag">🎁 GIVEAWAY</span>
- <b>${en?'3 days in Roatán':'3 días en Roatán'}</b>
- <span class="sub">${en?'Take Colmillín to level 15 · Draw on January 30':'Lleva a Colmillín al nivel 15 · Sorteo 30 de enero'}</span>
+ <b>${en?'Trip to Roatán':'Viaje a Roatán'}</b>
+ <span class="sub">${en?'Round-trip ferry, 3 days and 2 nights at a hotel with breakfast, and round-trip airport transfer':'Ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto'}</span>
+ <span class="sub how">${en?'Level 15 or invite friends · Draw on January 30':'Nivel 15 o invita amigos · Sorteo 30 de enero'}</span>
  <div class="cd"></div></div></div><span class="fine">${en?'Free, no purchase. Rules apply.':'Gratis, sin compra. Aplican bases.'}</span>`;
  a.onclick=a.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;try{window.HS&&HS.play&&HS.play('tap')}catch(x){}
   if(window.HSLvl)HSLvl.open('prizes');else location.hash='#premios'};

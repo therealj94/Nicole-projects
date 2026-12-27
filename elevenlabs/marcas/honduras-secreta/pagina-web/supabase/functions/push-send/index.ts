@@ -1,5 +1,7 @@
 // Honduras Secreta · envía los avisos push de "Mi Colmillín".
 // - mode "auto": lo llama el horario (pg_cron) con la cabecera x-cron-key. Solo avisa a quien de verdad le falta algo.
+// - mode "queue": lo llama la base de datos (push_flush) al momento, con la misma cabecera x-cron-key. Manda los avisos
+//   guardados en push_queue (boleto ganado por referidos, recordatorio de un amigo). El modo "auto" también vacía la cola.
 // - mode "manual": lo llama el panel con la sesión de una administradora; manda un aviso a todos los suscritos.
 // Las claves VAPID y la llave del horario se leen de Supabase Vault con la llave de servicio (nunca están en el código).
 import webpush from "npm:web-push@3.6.7";
@@ -43,14 +45,41 @@ async function send(sub: { id: number; endpoint: string; p256dh: string; auth: s
   }
 }
 
+// Avisos en cola (push_queue): cada fila va a todas las suscripciones activas de esa persona, en su idioma
+async function flushQueue() {
+  const { data: q } = await db.from("push_queue").select("id,user_id,kind,t_es,b_es,t_en,b_en,url")
+    .is("sent_at", null).gte("created_at", new Date(Date.now() - 2 * 864e5).toISOString()).order("created_at").limit(200);
+  let ok = 0;
+  for (const m of q || []) {
+    // se marca primero para que dos llamadas seguidas no manden el mismo aviso dos veces
+    const { data: mine } = await db.from("push_queue").update({ sent_at: new Date().toISOString() }).eq("id", m.id).is("sent_at", null).select("id");
+    if (!mine || !mine.length) continue;
+    const { data: subs } = await db.from("push_subs").select("id,endpoint,p256dh,auth,lang").eq("user_id", m.user_id).eq("enabled", true).limit(10);
+    let sent = false;
+    for (const s of subs || []) {
+      const en = s.lang === "en";
+      if (await send(s, { title: en ? m.t_en : m.t_es, body: (en ? m.b_en : m.b_es) || "", url: /^(\.\/|#)/.test(m.url || "") ? m.url : "./#juegos", tag: "hs-" + m.kind + "-" + m.id })) sent = true;
+    }
+    await db.from("push_queue").update({ ok: sent }).eq("id", m.id);
+    await db.from("push_log").insert({ user_id: m.user_id, kind: m.kind, title: m.t_es, ok: sent });
+    if (sent) ok++;
+  }
+  return ok;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return out({ ok: true });
   if (req.method !== "POST") return out({ error: "POST" }, 405);
   try {
     await keys();
     const body = await req.json().catch(() => ({}));
+    if (body.mode === "queue") {
+      if (!cronKey || req.headers.get("x-cron-key") !== cronKey) return out({ error: "no autorizado" }, 401);
+      return out({ ok: true, queued: await flushQueue() });
+    }
     if (body.mode === "auto") {
       if (!cronKey || req.headers.get("x-cron-key") !== cronKey) return out({ error: "no autorizado" }, 401);
+      const queued = await flushQueue().catch(() => 0);
       const { data: list, error } = await db.rpc("push_candidates");
       if (error) throw error;
       const done = new Set<string>(); let ok = 0;
@@ -62,7 +91,7 @@ Deno.serve(async (req) => {
         if (sent) ok++;
         if (!done.has(c.user_id)) { done.add(c.user_id); await db.from("push_log").insert({ user_id: c.user_id, kind: c.kind, title, ok: sent }); }
       }
-      return out({ ok: true, sent: ok, users: done.size });
+      return out({ ok: true, sent: ok, users: done.size, queued });
     }
     if (body.mode === "manual") {
       const auth = req.headers.get("authorization") || "";
