@@ -1,6 +1,6 @@
 # Gran Giveaway Roatán con Colmillín · sorteo 30 de enero de 2027
 
-**Premio:** 3 días y 2 noches en Roatán. Lo que incluye exactamente (hotel, traslado o vuelo, comidas, número de acompañantes) se confirma con el aliado o patrocinador antes de publicar las bases.
+**Premio:** 3 días y 2 noches en Roatán, patrocinado por **Honduras Secreta**. Lo que incluye exactamente (hotel, traslado o vuelo, comidas, número de acompañantes) se confirma con el aliado o patrocinador antes de publicar las bases.
 
 ## Cómo se participa
 1. Crea tu cuenta en hondurassecreta.online y adopta a Colmillín.
@@ -44,6 +44,6 @@
 - Plazo para reclamar el premio, por ejemplo 7 días; si no, se sortea de nuevo.
 
 ## Antes de publicar (pendiente de la usuaria)
-- Confirmar el patrocinador y qué incluye el premio.
+- Confirmar qué incluye el premio (patrocina Honduras Secreta).
 - Permiso de rifas y sorteos promocionales ante Gobernación (Lotería y Rifas), notificar a Protección al Consumidor, y que un abogado revise las bases (menores, impuestos, datos personales).
 - Cargar el premio en el panel en estado Abierto, con nivel mínimo 15 y fecha límite del 29 de enero.
