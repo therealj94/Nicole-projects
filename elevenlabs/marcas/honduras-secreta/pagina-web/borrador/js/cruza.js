@@ -123,7 +123,8 @@ function Game(root){
   return c}
  function fit(){dpr=Math.min(2,devicePixelRatio||1);W=stage.clientWidth;SH=stage.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(SH*dpr);cv.style.width=W+'px';cv.style.height=SH+'px';
   LW=Math.round(Math.max(84,Math.min(150,Math.min(W/3.3,SH*.3))));PD=LW*.8;PY=SH*.58;BH=LW*1.08;COL={};layout();if(bird)bird.x=cxk(bird.k);cam=camT=camFor()}
- const camFor=()=>{const bx=bird?(bird.t<1?cxk(bird.from)+(cxk(bird.to)-cxk(bird.from))*ease(bird.t):cxk(bird.k)):cxk(0);return Math.max(-SW-6,Math.min(world+SW-W+6,bx-W*.3))};
+ let rvl=0,rvT=0;/* revelado al guardar: casillas seguras hasta el peligro */
+ const camFor=()=>{if(rvl&&crashAt){const k=Math.min(crashAt,N());const tgt=cxk(k)-W*.62;const base=cxk(bird.k)-W*.3;return Math.max(-SW-6,Math.min(world+SW-W+6,rvl>=2?Math.max(base,tgt):base))}const bx=bird?(bird.t<1?cxk(bird.from)+(cxk(bird.to)-cxk(bird.from))*ease(bird.t):cxk(bird.k)):cxk(0);return Math.max(-SW-6,Math.min(world+SW-W+6,bx-W*.3))};
  const ease=p=>p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
  /* ---------------- dibujo ---------------- */
  function drawWorld(){const n=N(),x0=cam,x1=cam+W;
@@ -144,16 +145,20 @@ function Game(root){
   x.font=`800 ${Math.round(LW*.26)}px "Baloo 2",Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='rgba(60,20,40,.85)';x.fillStyle='#ffd54a';
   const t=T('¡META!','FINISH!');x.strokeText(t,L+SW*.55,PY-PD*1.05);x.fillText(t,L+SW*.55,PY-PD*1.05)}
  function drawPads(){const m=mults(),n=N();for(let k=1;k<=n;k++){const cx=lx[k]+LW/2-cam;if(cx<-PD||cx>W+PD)continue;const z=ZN[zOf(k)];
-   const passed=k<=step&&!(crashAt===k),cur=mode==='play'&&k===step+1,boom=crashAt===k,im=img(boom?'p_warn':'p_'+z.id);
+   const passed=k<=step&&!(crashAt===k),cur=mode==='play'&&k===step+1,boom=crashAt===k,safeR=rvl&&mode==='won'&&k>step&&k<crashAt&&(tt-rvT)>(k-step)*.28,boomR=boom&&(!rvl||(tt-rvT)>(crashAt-step)*.28),im=img(boom&&boomR?'p_warn':'p_'+z.id);
    if(passed||cur){const gs=cur?PD*(1.55+Math.sin(tt*5)*.08):PD*1.35;x.globalAlpha=cur?.9:.55;x.drawImage(GLOW,cx-gs/2,PY-gs/2,gs,gs);x.globalAlpha=1}
    const sc=cur?1+Math.sin(tt*5)*.03:1,d=PD*sc;
    if(ok(im))x.drawImage(im,cx-d/2,PY-d/2,d,d);else{x.fillStyle='#555';x.beginPath();x.arc(cx,PY,d/2,0,7);x.fill()}
    if(passed){x.globalAlpha=.28;x.fillStyle='#ffc21a';x.beginPath();x.arc(cx,PY,d*.36,0,7);x.fill();x.globalAlpha=1}
+   if(safeR){x.globalAlpha=.42;x.fillStyle='#29c46a';x.beginPath();x.arc(cx,PY,d*.5,0,7);x.fill();x.globalAlpha=1}
+   if(boomR&&mode==='won'){const pu=1+Math.sin(tt*8)*.06;x.globalAlpha=.55;x.fillStyle='#e0262f';x.beginPath();x.arc(cx,PY,d*.56*pu,0,7);x.fill();x.globalAlpha=1;x.lineWidth=6;x.strokeStyle='#ff4d4d';x.beginPath();x.arc(cx,PY,d*.56*pu,0,7);x.stroke()}
    const t=m2(m[k-1]);let fs=Math.round(PD*.25);x.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`;const tw=x.measureText(t).width,mx=d*.66;if(tw>mx){fs=Math.floor(fs*mx/tw);x.font=`800 ${fs}px "Baloo 2",Nunito,sans-serif`}
    x.textAlign='center';x.textBaseline='middle';const ty=PY+fs*.06;
    x.fillStyle='rgba(0,0,0,.55)';x.fillText(t,cx,ty+2);           // grabado: sombra
    x.lineWidth=Math.max(3,fs*.16);x.strokeStyle='rgba(25,18,12,.85)';x.strokeText(t,cx,ty);
-   x.fillStyle=passed?'#ffd54a':boom?'#fff':'#ffffff';x.fillText(t,cx,ty)}}
+   x.fillStyle=passed?'#ffd54a':boom?'#fff':'#ffffff';x.fillText(t,cx,ty);
+   if(safeR||(boomR&&mode==='won')){const lb=safeR?T('✔ seguro','✔ safe'):T('💥 ¡AQUÍ!','💥 HERE!');const f2=Math.round(PD*.2);x.font=`800 ${f2}px "Baloo 2",Nunito,sans-serif`;const w2=x.measureText(lb).width+f2;const y2=PY+d*.62;
+    x.fillStyle=safeR?'#1f9d55':'#d4202a';x.beginPath();x.roundRect?x.roundRect(cx-w2/2,y2,w2,f2*1.5,f2*.75):x.rect(cx-w2/2,y2,w2,f2*1.5);x.fill();x.fillStyle='#fff';x.fillText(lb,cx,y2+f2*.78)}}}
  function drawBars(dt){const bi=img('barrier');for(const k in bars){const b=bars[k];b.t=Math.min(1,b.t+dt*3.2);const L=lx[k]-cam;if(L>W||L+LW<0)continue;
    const p=b.t,e=p<1?1-Math.pow(1-p,3)*Math.cos(p*9)*1:1,w=LW*.96*Math.max(0,Math.min(1.08,e)),h=w*.16,y=PY-PD*.78;
    if(ok(bi)&&w>2)x.drawImage(bi,L+LW*.02,y-h/2,w,h)}}
@@ -239,10 +244,10 @@ function Game(root){
    if(b.id==='czMain'){if(mode==='play')return jump();if((ST().fichas||0)<bet){pop();if(demo()&&X().needAcc)return X().needAcc();return getTokens()}return start()}};
   if(mode==='setup')prize(false)}
  /* nuevo tablero (cambio de nivel o partida nueva) */
- function newRound(){R=null;step=0;crashAt=0;result=null;mode='setup';resetBird();layout();mkLanes();cam=camFor();$('czRes').hidden=true;bird.yay=0;ui()}
+ function newRound(){rvl=0;R=null;step=0;crashAt=0;result=null;mode='setup';resetBird();layout();mkLanes();cam=camFor();$('czRes').hidden=true;bird.yay=0;ui()}
  /* ---------------- servidor ---------------- */
  async function start(){if(busy)return;busy=true;const b=$('czMain');if(b)b.disabled=true;
-  if(result||step){R=null;step=0;crashAt=0;result=null;resetBird();$('czRes').hidden=true}
+  rvl=0;if(result||step){R=null;step=0;crashAt=0;result=null;resetBird();$('czRes').hidden=true}
   try{R=await rpc('cruza_start',{lvl,bet});const s=ST();s.fichas=R.fichas;pills();mode='play';step=0;crashAt=0;layout();mkLanes();resetBird();zoneShown=-1;prizeShown=0;
    say('start',{force:1});sx('streak_up',.5);buzz(15);prize(true,0,1);ui()}catch(e){toast(errTxt(e));if(b)b.disabled=false}busy=false}
  async function jump(){if(busy||mode!=='play'||bird.t<1)return;const now=performance.now();if(now-lastStep<380)return;busy=true;lastStep=now;const k=step+1;
@@ -271,8 +276,8 @@ function Game(root){
   const ca=r.cacao_won?`+${r.cacao_won} ${CA}`:'',gr=r.granos?`+${r.granos} ${r.granos===1?T('grano','grain'):T('granos','grains')} ${CA}`:'';
   res(`<b class="h">${full?T('¡Cruzaste Honduras!','You crossed Honduras!'):r.record?T('¡Nuevo récord!','New record!'):T('¡Guardado!','Saved!')}</b>
    <div class="big">+${fmt(r.payout)} ${TK}</div><div class="sub">${m2(r.mult)}${ca?' · '+ca:gr?' · '+gr:''}${(r.streak||0)>1?' · 🔥 '+r.streak:''}</div>
-   ${!full&&r.crash<r.n?`<small>${T(`El peligro estaba en la casilla ${r.crash+1}`,`Danger was on tile ${r.crash+1}`)}</small>`:''}`,'yes');
-  if(!full&&r.crash<r.n){crashAt=r.crash+1}
+   ${!full&&r.crash<r.n?`<small>${r.crash+1===step+1?T('😱 ¡La siguiente era la roja! Guardaste justo a tiempo','😱 The next one was red! You saved just in time'):T(`😮 ¡Podías saltar ${r.crash-step} casilla${r.crash-step>1?'s':''} más! El peligro estaba en la ${r.crash+1}`,`😮 You could have jumped ${r.crash-step} more tile${r.crash-step>1?'s':''}! Danger was on tile ${r.crash+1}`)}</small>`:''}`,'yes');
+  if(!full&&r.crash<r.n){crashAt=r.crash+1;rvT=tt;rvl=1;setTimeout(()=>{if(mode==='won')rvl=2},700);sx&&setTimeout(()=>{try{if(mode==='won')sx('game_over',.35)}catch(e){}},700+(crashAt-step)*280)}
   ui();C()&&C().load()}
  function lostUI(){if(!alive)return;const m=mults(),went=step?m[step-1]:0;say('poquito',{force:1});sx('game_over',.7);result='lost';mode='lost';
   prize(false);
