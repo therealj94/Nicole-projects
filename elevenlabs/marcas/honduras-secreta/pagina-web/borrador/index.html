@@ -939,7 +939,7 @@ $('fLead').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';const 
   if(error)throw error;track('lead_sent',$('lType').value);
   const d={b:$('lBiz').value.trim(),n:$('lName').value.trim(),w:wa,p:$('lPlace').selectedOptions[0]?$('lPlace').selectedOptions[0].textContent:$('lPlace').value,t:$('lType').value,o:$('lNote').value.trim()};
   const txt=`Hola Honduras Secreta 👋 Quiero ser aliado.\n• Negocio: ${d.b}\n• Nombre: ${d.n}\n• WhatsApp: ${d.w}\n• Lugar: ${d.p}\n• Tipo: ${d.t}`+(d.o?`\n• Nota: ${d.o}`:'');
-  const hs=(SET.whatsapp||'50333467760').replace(/\D/g,'');
+  const hs=(SET.whatsapp||'50433467760').replace(/\D/g,'');
   $('fLead').reset();$('lOk').innerHTML=`<b>${LANG==='en'?'Thank you! We received your request.':'¡Gracias! Recibimos tu solicitud.'}</b><div class="leadsum">${esc(txt).replace(/\n/g,'<br>')}</div><a class="btn sun" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${hs}?text=${encodeURIComponent(txt)}">💬 ${LANG==='en'?'Also send it on WhatsApp':'Enviar también por WhatsApp'}</a>`;$('lOk').scrollIntoView({behavior:'smooth',block:'center'});play('fanfare');confetti()}
  catch(x){$('lErr').textContent='No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'}finally{$('lGo').disabled=false}};
 
