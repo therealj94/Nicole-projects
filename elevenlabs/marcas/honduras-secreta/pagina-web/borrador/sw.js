@@ -1,10 +1,10 @@
 // Service worker de la web app Honduras Secreta.
-const V = 'hs-v14';
+const V = 'hs-v15';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
   './img/intro_poster.jpg', './img/banner_turismo.jpg', './img/ic_turismo.png', './img/ic_episodios.png', './img/ic_puntos.png',
-  './img/ic_tienda.png', './img/ic_mas.png', './snd/tap.mp3', './snd/coin.mp3', './snd/whoosh.mp3', './snd/fanfare.mp3'];
+  './img/ic_tienda.png', './img/ic_mas.png', './snd/tap.mp3', './snd/coin.mp3', './snd/whoosh.mp3', './snd/fanfare.mp3', './img/pet/avatar.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
   .then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
@@ -28,11 +28,11 @@ self.addEventListener('fetch', e => {
     return hit || net;
   })));
 });
-// Notificaciones push: el servidor envía {title, body, url}
+// Notificaciones push: el servidor envía {title, body, url, tag} (avisos de Colmillín y novedades)
 self.addEventListener('push', e => {
   const d = e.data ? e.data.json() : {};
   e.waitUntil(self.registration.showNotification(d.title || 'Honduras Secreta', {
-    body: d.body || '', icon: 'img/icon-192.png', badge: 'img/badge-96.png', data: { url: d.url || './' }
+    body: d.body || '', icon: 'img/icon-192.png', badge: 'img/badge-96.png', data: { url: d.url || './' }, tag: d.tag || undefined, renotify: !!d.tag
   }));
 });
 self.addEventListener('notificationclick', e => {

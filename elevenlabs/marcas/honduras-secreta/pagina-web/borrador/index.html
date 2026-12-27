@@ -33,6 +33,7 @@
 <link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/mascota.css?v=2">
 <style>
 :root{color-scheme:light;--ink:#14204a;--soft:#5b6583;--line:#e8ebf3;--tint:#f4f6fc;
 --g:#41924a;--c:#2a9fd8;--b:#1e589d;--p:#8a3fa8;--m:#cb194e;--o:#ec7a0e;--y:#f4b10e;
@@ -530,6 +531,7 @@ main{padding-bottom:calc(200px + var(--bot))}
    <div class="stripes"></div>
   </div>
   <div class="rise">
+   <button class="pcard" type="button" data-pet><span class="pim"><img src="img/pet/avatar.webp" alt=""></span><span><b>Mi Colmillín</b><span>Cuídalo, juega, háblale y gana premios cada día</span></span><span class="need" data-pet-need="txt" hidden></span><span class="go">›</span></button>
    <h2 class="ttl">¿A dónde vamos?</h2>
    <div class="hscroll" id="dests" role="group" aria-label="Destinos"></div>
    <h2 class="ttl" style="margin-top:8px" id="opsT">Operadores turísticos</h2>
@@ -554,6 +556,7 @@ main{padding-bottom:calc(200px + var(--bot))}
  </section>
 
  <section data-v="puntos">
+  <button class="pcard" type="button" data-pet><span class="pim"><img src="img/pet/avatar.webp" alt=""></span><span><b>Mi Colmillín</b><span>Misiones, caja misteriosa y premios diarios</span></span><span class="need" data-pet-need="txt" hidden></span><span class="go">›</span></button>
   <div class="wallet">
    <div><div class="lbl" id="wName">Mis puntos</div><div class="big" id="ptsBig">0</div></div>
    <img class="coin3d" src="img/coin.png" alt="">
@@ -662,10 +665,11 @@ main{padding-bottom:calc(200px + var(--bot))}
  <p class="note" style="margin-top:10px">Cada minuto que veas suma 1 punto (cada minuto cuenta una sola vez) y al terminar ganas +5 de bono. Máximo 60 puntos al día.</p>
 </div></div>
 
+<button class="pfab" id="pfab" type="button" data-pet aria-label="Abrir Mi Colmillín"><img src="img/pet/avatar.webp" alt=""><span class="hrt" data-pet-need hidden></span></button>
 <button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="fq"><b>Colmillín</b><span>Pregúntale a Colmillín…</span></span><span class="fmic" aria-hidden="true">🎙️</span><span class="bub" hidden></span></button>
 
 <div class="sheet" id="sChat" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="box chatbox">
- <div class="chead"><button class="cback" type="button" data-close aria-label="Volver">‹</button><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span id="cSt"><i></i>Tu guía secreto de Honduras</span></div><button class="close" data-close aria-label="Cerrar">×</button></div>
+ <div class="chead"><button class="cback" type="button" data-close aria-label="Volver">‹</button><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span id="cSt"><i></i>Tu guía secreto de Honduras</span></div><button class="cpet" type="button" data-pet aria-label="Abrir Mi Colmillín">🦜</button><button class="close" data-close aria-label="Cerrar">×</button></div>
  <div class="msgs" id="msgs" aria-live="polite"></div>
  <div class="qr" id="qr"></div>
  <form class="cin" id="cForm"><button type="button" class="btn mic" id="cMic" aria-label="Hablar con Colmillín por voz" aria-pressed="false">🎙️</button><input id="cIn" autocomplete="off" placeholder="Escríbeme o toca 🎙️ para hablar" aria-label="Escribe tu mensaje" maxlength="200"><button class="btn red" aria-label="Enviar"><svg><use href="#i-send"/></svg></button></form>
@@ -874,7 +878,7 @@ async function onAuth(ev,session){const was=user;user=session?session.user:null;
   await pullStamps();const ps=ls.get('pending_stamp','');if(ps)setTimeout(()=>doStamp(ps),1500);
   if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
  }else{prof=null;loadGuest();myStamps=[];drawPass()}
- drawUser();drawAll();
+ drawUser();drawAll();if(window.HSPet)HSPet.onAuth();
  if(ev==='PASSWORD_RECOVERY'){const np=prompt('Escribe tu nueva contraseña (mínimo 6 caracteres)');if(np&&np.length>=6){const {error}=await SB.auth.updateUser({password:np});toast(error?'No se pudo cambiar la contraseña':'¡Contraseña cambiada!')}}
  if(user&&!was&&justIn){play('fanfare');confetti();toast(prof&&prof.name&&justIn==='¡Hola de nuevo!'?`¡Hola de nuevo, ${prof.name}!`:justIn);justIn=null;openAcc()}}
 if(SB)SB.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onAuth(ev,s),0));
@@ -1242,7 +1246,7 @@ $('replay').onclick=()=>{introDone=false;intro.style.display='';intro.className=
 var LANG=ls.get('lang',null)||((navigator.language||'').toLowerCase().startsWith('en')?'en':'es');
 const ORIG=new WeakMap(),WROTE=new WeakMap(),ATTRS=['placeholder','aria-label','title'];
 const enOf=t=>{const D=window.HS_EN||{};if(D[t])return D[t];for(const [rx,f] of (window.HS_EN_RX||[])){const m=t.match(rx);if(m)return f(...m)}return null};
-function trText(n){if(n.parentElement&&n.parentElement.closest('script,style,#msgs,.leadsum'))return;
+function trText(n){if(n.parentElement&&n.parentElement.closest('script,style,#msgs,.leadsum,.notr'))return;
  let o=ORIG.get(n);if(o===undefined||(WROTE.get(n)!==n.nodeValue&&n.nodeValue!==o)){o=n.nodeValue;ORIG.set(n,o)}
  let v=o;if(LANG==='en'){const t=o.trim();const e=t&&enOf(t);if(e)v=o.replace(t,e)}
  if(n.nodeValue!==v){WROTE.set(n,v);n.nodeValue=v}else WROTE.set(n,v)}
@@ -1269,6 +1273,18 @@ if(!isStandalone()&&!ls.get('instX',0)&&/iphone|ipad|ipod|android/i.test(navigat
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host)){let reloaded=false;const had=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
  navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}
+
+/* ---------- puente para Mi Colmillín (js/mascota.js) ---------- */
+window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI89ye3Kkf8bfd1fjfYx_L4V_myusse1NWH4',
+ get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
+ esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
+ setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=2';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+ petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
+document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
+if(location.hash==='#colmillin')setTimeout(openPet,300);
+addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=2';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
 </body>

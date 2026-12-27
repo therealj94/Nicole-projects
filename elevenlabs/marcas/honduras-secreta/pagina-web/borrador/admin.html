@@ -140,6 +140,14 @@ nav.tabs button{flex:none;scroll-snap-align:start}
  .imgrow{flex-wrap:wrap}
 }
 
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.ph{border:1px solid var(--grid);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph .im{aspect-ratio:4/3;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--text-secondary);font-size:13px;cursor:zoom-in}
+.ph .tx{padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:2px}.ph .tx span{color:var(--text-secondary);font-size:12.5px}
+.ph .ac{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}.ph .ac .btn{flex:1;min-height:38px;padding:0 10px;font-size:14px;justify-content:center}
+.btn.ok{background:#e3f3e5;color:#0b6a1a;box-shadow:none}.btn.no{background:#fde8e8;color:#b3262a;box-shadow:none}
+.pi-in{width:86px;min-height:36px;border-radius:10px;border:2px solid var(--grid);padding:0 8px}
+#phZoom{padding:0;border:0;background:#000;max-width:96vw;max-height:92vh}#phZoom img{display:block;max-width:96vw;max-height:92vh}
 </style>
 </head>
 <body class="viz-root">
@@ -181,6 +189,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
    <button role="tab" data-t="shp" aria-selected="false">Tienda y novedades</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
+   <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -277,6 +286,40 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    </div>
   </section>
 
+  <section class="view" id="v-pet">
+   <div class="kpis" id="petK"></div>
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Fotos de misiones por revisar</h2>
+     <select id="phSt" class="sel" aria-label="Estado"><option value="pending">En revisión</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="all">Todas</option></select></div>
+     <div class="phg" id="phList"></div>
+     <p class="note">Las fotos son privadas: solo las ven su dueño y las administradoras. Al aprobar se suman las monedas de la misión. Rechaza cualquier foto con personas o caras. Puedes borrar la foto después de revisarla.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Misiones</h2><button class="btn pri" id="addMs">+ Nueva misión</button></div>
+     <div class="tw"><table id="tMs"></table></div>
+     <p class="note">Cada día la app muestra las misiones "siempre", 3 diarias y 2 semanales que van rotando. Tipos: foto (la revisas tú), episode (terminar episodios), minutes (minutos vistos), stamp (sellos del pasaporte), care (cuidados distintos), feed (darle de comer), box (abrir cajas).</p></div>
+    <div class="card wide"><h2>Tienda de Colmillín (precios y caja)</h2><div class="tw"><table id="tPi"></table></div>
+     <p class="note">"Tienda" lo muestra a la venta; "Caja" permite que salga en la caja misteriosa según su rareza. Los cambios se guardan al salir de cada casilla.</p></div>
+    <div class="card"><h2>Monedas, caja y avisos</h2><form id="fPet" class="dgrid" style="margin-top:0">
+     <label>Monedas por cuidado<input name="pet_care_pts" type="number" min="0" max="10"></label>
+     <label>Tope diario por cuidados<input name="pet_care_cap" type="number" min="0" max="50"></label>
+     <label>Bono máximo de racha<input name="pet_streak_bonus_max" type="number" min="0" max="10"></label>
+     <label>Premios del calendario (7 días)<input name="login_rewards" placeholder="1,1,2,2,3,3,8"></label>
+     <label>Precio de la caja<input name="box_cost" type="number" min="1" max="1000"></label>
+     <label>Cajas máximas por día<input name="box_daily_max" type="number" min="0" max="20"></label>
+     <label>Racha para caja gratis (días)<input name="box_free_streak" type="number" min="1" max="60"></label>
+     <label>Avisos máximos por día<input name="push_max_day" type="number" min="0" max="3"></label>
+     <label class="full">Probabilidades de la caja (%)<input name="box_odds" placeholder='{"comun":70,"raro":22,"epico":7,"legendario":1}'></label>
+     <label class="full">Monedas por repetido<input name="box_dup" placeholder='{"comun":3,"raro":8,"epico":20,"legendario":60}'></label>
+     <label class="chk full"><input type="checkbox" name="push_on"> Avisos automáticos encendidos</label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Guardar</button><span class="note" id="petMsg" role="status"></span></div></form></div>
+    <div class="card"><h2>Enviar un aviso a todos</h2><form id="fPush" class="dgrid" style="margin-top:0">
+     <label class="full">Título<input name="title" maxlength="80" required placeholder="¡Colmillín estrenó sombrero! 🎩"></label>
+     <label class="full">Mensaje<input name="body" maxlength="160" placeholder="Entra a verlo y gana una caja"></label>
+     <label class="full">Abre<select name="url"><option value="./#colmillin">Mi Colmillín</option><option value="./#episodios">Episodios</option><option value="./#puntos">Puntos</option><option value="./#tienda">Tienda</option><option value="./">Inicio</option></select></label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Enviar aviso</button><span class="note" id="pushMsg" role="status"></span></div>
+     <p class="note full" style="grid-column:1/-1">Llega solo a quienes activaron los avisos de Colmillín. Úsalo con medida (máximo uno al día).</p></form></div>
+   </div>
+  </section>
+
   <section class="view" id="v-cup">
    <div class="card">
     <div class="row"><input id="cq" type="search" placeholder="Buscar código o usuario" aria-label="Buscar cupones"><button class="btn" id="cCsv">⬇ Exportar CSV</button></div>
@@ -293,6 +336,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 <dialog id="dlg"><form method="dialog" id="dForm"><h2 id="dT"></h2><div id="dBody" class="dgrid"></div><div class="err" id="dErr" role="alert"></div>
  <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="dOk" value="ok">Guardar</button></div></form></dialog>
 <dialog id="uDlg" aria-labelledby="uT"><button class="btn" style="float:right" onclick="this.closest('dialog').close()" aria-label="Cerrar">✕</button><div id="uBody"></div></dialog>
+<dialog id="phZoom" onclick="this.close()"><img alt="Foto de misión"></dialog>
 <dialog id="qrDlg"><div id="qrBox" class="qrbox"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="qrDl">⬇ Descargar para imprimir</button><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
 
 <script src="js/supabase.min.js"></script>
@@ -306,7 +350,7 @@ const fmt=n=>Number(n||0).toLocaleString('es-HN');
 const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
 const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
 const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
-const ACT={product_order:'Pedido por WhatsApp',product_view:'Vio un producto',news_open:'Abrió una novedad',visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro'};
+const ACT={product_order:'Pedido por WhatsApp',product_view:'Vio un producto',news_open:'Abrió una novedad',visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro',pet_open:'Abrió Mi Colmillín',pet_feed:'Colmillín: comer',pet_bath:'Colmillín: baño',pet_sleep:'Colmillín: dormir',pet_wake:'Colmillín: despertar',pet_play:'Colmillín: jugar',pet_pet:'Colmillín: mimos',pet_buy:'Colmillín: compra',pet_box:'Caja misteriosa',pet_chat:'Colmillín: mensaje',pet_voice:'Colmillín: voz',pet_ai:'Colmillín respondió',pet_parrot:'Modo loro',pet_panel:'Colmillín: panel',mission_claim:'Misión cobrada',mission_photo:'Foto de misión',push_on:'Activó avisos de Colmillín',push_off:'Apagó avisos de Colmillín'};
 const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
 const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
 let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
@@ -327,7 +371,7 @@ async function loadAll(){$('refresh').disabled=true;
  const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
  $('refresh').disabled=false;
  if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
- S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadShp();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
+ S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadShp();loadPet();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
 async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
  $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
 setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
@@ -572,6 +616,60 @@ function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n;]/.test(v
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Puntos','Minutos','Episodios terminados','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.minutes,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
 $('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Puntos','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
+/* ---------- Mi Colmillín: fotos, misiones, tienda, ajustes y avisos ---------- */
+let MSS=[],PIS=[];const RRZ={comun:'Común',raro:'Raro',epico:'Épico',legendario:'Legendario'};
+async function loadPet(){const [k,m,i,st]=await Promise.all([SB.rpc('admin_pet_stats'),SB.rpc('admin_missions'),SB.rpc('admin_pet_items'),SB.from('settings').select('key,value')]);
+ const K=k.data||{};$('petK').innerHTML=[['Mascotas creadas',K.pets,'#cb194e'],['Cuidaron hoy',K.active_today,'#41924a'],['Fotos por revisar',K.pending_photos,'#ec7a0e'],['Cajas abiertas hoy',K.boxes_today,'#8a3fa8'],['Monedas gastadas (total)',K.spent_total,'#f4b10e'],['Avisos activos',K.push_subs,'#2a9fd8'],['Avisos enviados hoy',K.push_sent_today,'#1e589d']]
+  .map(([l,v,c])=>`<div class="kpi" style="--k:${c}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('petBadge').hidden=!K.pending_photos;$('petBadge').textContent=K.pending_photos||'';
+ MSS=m.data||[];PIS=i.data||[];
+ const F=$('fPet').elements;(st.data||[]).forEach(x=>{const e=F[x.key];if(!e)return;if(e.type==='checkbox')e.checked=x.value==='true';else e.value=x.value||''});
+ drawMs();drawPi();loadPh()}
+async function loadPh(){const el=$('phList');el.innerHTML='<p class="note">Cargando…</p>';const {data,error}=await SB.rpc('admin_mission_queue',{st:$('phSt').value});
+ if(error){el.innerHTML=`<p class="note">${esc(error.message)}</p>`;return}const L=data||[];
+ if(!L.length){el.innerHTML='<p class="empty">No hay fotos aquí. 🎉</p>';return}
+ const paths=L.map(x=>x.path).filter(Boolean);let urls={};
+ if(paths.length){const {data:sg}=await SB.storage.from('misiones').createSignedUrls(paths,3600);(sg||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ el.innerHTML=L.map(x=>`<div class="ph"><div class="im" data-z="${esc(urls[x.path]||'')}" style="${urls[x.path]?`background-image:url('${esc(urls[x.path])}')`:''}">${urls[x.path]?'':'Foto borrada'}</div>
+  <div class="tx"><b>${esc(x.mission)} · +${x.points}</b><span>${esc(x.user||'Sin nombre')} · ${dt(x.at)}</span>${x.status!=='pending'?`<span>${x.status==='approved'?'<span class="pill g">Aprobada</span>':'<span class="pill r">Rechazada</span>'} ${esc(x.note||'')}</span>`:''}</div>
+  <div class="ac">${x.status==='pending'?`<button class="btn ok" data-ok="${x.id}">✓ Aprobar</button><button class="btn no" data-no="${x.id}">✕ Rechazar</button>`:''}${urls[x.path]&&x.status!=='pending'?`<button class="btn" data-del="${esc(x.path)}">🗑 Borrar foto</button>`:''}</div></div>`).join('');
+ el.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{if(!d.dataset.z)return;$('phZoom').querySelector('img').src=d.dataset.z;$('phZoom').showModal()});
+ el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.ok,id=+(b.dataset.ok||b.dataset.no);let why=null;
+  if(!ok){why=prompt('Motivo del rechazo (lo verá la persona):','La foto debe mostrar solo el lugar o la comida, sin personas.');if(why===null)return}
+  b.disabled=true;const {error}=await SB.rpc('admin_mission_decide',{cid:id,ok,why});if(error){alert(error.message);b.disabled=false;return}loadPet()});
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar esta foto para siempre?'))return;const {error}=await SB.storage.from('misiones').remove([b.dataset.del]);if(error)return alert(error.message);loadPh()})}
+$('phSt').onchange=loadPh;
+const PER={daily:'Diaria',weekly:'Semanal'};
+function drawMs(){$('tMs').innerHTML=`<thead><tr><th></th><th>Misión</th><th>Tipo</th><th>Período</th><th class="n">Meta</th><th class="n">Monedas</th><th>Visible</th><th></th></tr></thead><tbody>`+
+ (MSS.map(m=>`<tr><td>${esc(m.icon||'⭐')}</td><td><b>${esc(m.title)}</b>${m.always?' <span class="pill">siempre</span>':''}<br><span class="note">${esc(m.descr||'')}</span></td><td>${esc(m.kind)}</td><td>${PER[m.period]||m.period}</td><td class="n">${m.target}</td><td class="n">${m.points}</td><td>${m.active?'Sí':'<span class="pill r">Oculta</span>'}</td><td><button class="btn" data-em="${esc(m.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin misiones.</td></tr>')+'</tbody>';
+ $('tMs').querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>editMs(MSS.find(x=>x.id===b.dataset.em)))}
+function editMs(m){m=m||{kind:'photo',period:'daily',target:1,points:8,sort:100,active:true,icon:'📸'};
+ form(m.id?'Editar misión':'Nueva misión',inp('title','Título',m.title,'required maxlength=80 full')+inp('title_en','Título en inglés',m.title_en,'maxlength=80 full')+inp('descr','Descripción',m.descr,'maxlength=200 full')+inp('descr_en','Descripción en inglés',m.descr_en,'maxlength=200 full')+
+  `<label>Tipo<select name="kind">${['photo','episode','minutes','stamp','care','feed','box'].map(k=>`<option ${k===m.kind?'selected':''}>${k}</option>`).join('')}</select></label>`+
+  `<label>Período<select name="period"><option value="daily" ${m.period==='daily'?'selected':''}>Diaria</option><option value="weekly" ${m.period==='weekly'?'selected':''}>Semanal</option></select></label>`+
+  inp('icon','Ícono (emoji)',m.icon,'maxlength=8')+inp('target','Meta (cantidad)',m.target,'type=number min=1 max=600')+inp('points','Monedas',m.points,'type=number min=0 max=200')+inp('sort','Orden',m.sort,'type=number')+
+  `<label class="chk"><input type="checkbox" name="always" ${m.always?'checked':''}> Mostrar siempre</label><label class="chk"><input type="checkbox" name="active" ${m.active!==false?'checked':''}> Visible</label>`,
+  async fd=>{const {error}=await SB.rpc('admin_save_mission',{p:{...fd,id:m.id||''}});if(error)throw error;loadPet()})}
+$('addMs').onclick=()=>editMs();
+const PKIND={food:'Comida',hat:'Sombrero',eyes:'Lentes',neck:'Cuello',body:'Ropa',back:'Capa',room:'Cuarto',ride:'Vehículo'};
+function drawPi(){$('tPi').innerHTML=`<thead><tr><th></th><th>Artículo</th><th>Tipo</th><th class="n">Precio</th><th>Rareza</th><th>Tienda</th><th>Caja</th><th>Visible</th><th class="n">Lo tienen</th></tr></thead><tbody>`+
+ PIS.map(i=>`<tr data-pi="${esc(i.id)}"><td><img class="thumb" src="img/pet/${esc(i.img)}.webp" alt="" style="object-fit:contain;background:var(--bg)"></td><td><b>${esc(i.name)}</b></td><td>${PKIND[i.kind]||i.kind}</td>
+  <td class="n"><input class="pi-in" type="number" min="0" max="100000" name="cost" value="${i.cost}" aria-label="Precio"></td>
+  <td><select class="pi-in" name="rarity" style="width:auto">${Object.entries(RRZ).map(([k,v])=>`<option value="${k}" ${k===i.rarity?'selected':''}>${v}</option>`).join('')}</select></td>
+  <td><input type="checkbox" name="in_shop" ${i.in_shop?'checked':''} aria-label="En tienda"></td><td><input type="checkbox" name="in_box" ${i.in_box?'checked':''} aria-label="En caja"></td><td><input type="checkbox" name="active" ${i.active?'checked':''} aria-label="Visible"></td><td class="n">${fmt(i.owners)}</td></tr>`).join('')+'</tbody>';
+ $('tPi').querySelectorAll('tr[data-pi]').forEach(r=>r.querySelectorAll('input,select').forEach(e=>e.onchange=async()=>{const p={id:r.dataset.pi};r.querySelectorAll('input,select').forEach(x=>p[x.name]=x.type==='checkbox'?x.checked:x.value);
+  e.style.outline='2px solid #f4b10e';const {error}=await SB.rpc('admin_save_pet_item',{p});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)}))}
+$('fPet').onsubmit=async e=>{e.preventDefault();const F=$('fPet').elements;$('petMsg').textContent='Guardando…';
+ try{for(const k of ['box_odds','box_dup']){const v=F[k].value.trim();if(v){const o=JSON.parse(v);if(!['comun','raro','epico','legendario'].every(r=>Number.isFinite(+o[r])&&+o[r]>=0))throw new Error('Revisa las rarezas en '+k)}}
+  if(!/^\d+(,\d+){6}$/.test(F.login_rewards.value.replace(/\s/g,'')))throw new Error('El calendario necesita 7 números separados por coma');
+  for(const k of ['pet_care_pts','pet_care_cap','pet_streak_bonus_max','login_rewards','box_cost','box_daily_max','box_free_streak','push_max_day','box_odds','box_dup','push_on']){
+   const v=F[k].type==='checkbox'?String(F[k].checked):F[k].value.replace(k==='login_rewards'?/\s/g:/^$/,'');const {error}=await SB.rpc('admin_set_setting',{k,v});if(error)throw error}
+  $('petMsg').textContent='✓ Guardado. La app ya lo usa.'}catch(x){$('petMsg').textContent='No se pudo guardar: '+x.message}};
+$('fPush').onsubmit=async e=>{e.preventDefault();const F=Object.fromEntries(new FormData($('fPush')));if(!confirm(`¿Enviar "${F.title}" a todas las personas con avisos activos?`))return;
+ $('pushMsg').textContent='Enviando…';try{const {data:{session}}=await SB.auth.getSession();
+  const r=await fetch('https://aicwdhnqlcopllqkcmzk.supabase.co/functions/v1/push-send',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'},body:JSON.stringify({mode:'manual',...F})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));$('pushMsg').textContent=`✓ Enviado a ${j.sent} teléfonos (${j.users} personas).`;loadPet()}
+ catch(x){$('pushMsg').textContent=/Failed to fetch|404|NOT_FOUND/i.test(x.message)?'El servicio de avisos aún no está publicado en Supabase.':'No se pudo enviar: '+x.message}};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S){drawRes();drawHours()}},200)});
 boot();
 }
@@ -579,6 +677,7 @@ boot();
 document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
  b.onclick=()=>{const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁';b.setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña');i.focus()}});
+
 
 /* etiquetas para ver las tablas como tarjetas en el teléfono */
 function labelTables(root){(root||document).querySelectorAll('.tw table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
