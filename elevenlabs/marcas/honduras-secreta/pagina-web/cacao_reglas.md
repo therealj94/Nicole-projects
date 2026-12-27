@@ -11,7 +11,7 @@ Solo hay **dos saldos**. Funciona como las máquinas de tickets: **juegas, ganas
 
 - **Tokens**: para todo lo de la app. Se usan en ¡Cruzá, Colmillín! y en el Modo Reto (cada partida usa como mínimo 2 tokens; si ganas recuperas tus tokens multiplicados, si pierdes pierdes los de esa partida), para cuidar a Colmillín, en su tienda y vestidor, la caja, la ruleta y los premios de la app (títulos, marcos, ropa y cuartos legendarios, trofeo "Cacao de Oro").
 - **Cacao**: son los "tickets". Sirve para premios físicos de bajo valor que regala Honduras Secreta y para los descuentos de la tienda. **El cacao nunca se usa para jugar y nunca se pierde jugando.** No vuelve a ser tokens ni dinero.
-- **Cambio de tokens por cacao**: en la billetera y en Premios. Una sola dirección. Por defecto **10 tokens = 1 cacao**, hasta **150 cacao por semana** por persona (la semana empieza el lunes, hora de Honduras). Se cambia de 10 en 10.
+- **Cambio de tokens por cacao**: en la billetera y en Premios. Una sola dirección. Por defecto **10 tokens = 1 cacao**, **sin tope semanal** (decisión de la usuaria; se puede volver a poner desde el panel) (la semana empieza el lunes, hora de Honduras). Se cambia de 10 en 10.
 - Nada se compra con dinero real.
 
 ### Unión de monedas y fichas (diciembre 2026)
