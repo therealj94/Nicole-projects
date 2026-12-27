@@ -67,9 +67,12 @@ body.gmOn{overflow:hidden}
 .gm-score{position:absolute;top:10px;left:0;right:0;text-align:center;font:900 54px 'Baloo 2',Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #0007,0 0 14px #0006;line-height:1}
 .gm-score.pop{animation:gmPop .25s}
 @keyframes gmPop{40%{transform:scale(1.25)}}
-.gm-zone{position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#0007;border-radius:99px;padding:6px 14px;font-weight:900;font-size:14px;opacity:0;white-space:nowrap}
-.gm-zone.on{animation:gmZone 2.6s}
-@keyframes gmZone{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.gm-zone{position:absolute;top:76px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(92%,520px);background:linear-gradient(180deg,#000a,#0007);border:2px solid #fff5;border-radius:20px;padding:8px 16px 9px;text-align:center;opacity:0;backdrop-filter:blur(3px)}
+.gm-zone b{display:block;font:900 26px/1.05 'Baloo 2',Nunito,sans-serif;text-shadow:0 2px 0 #0008}
+.gm-zone small{display:block;font-weight:800;font-size:13.5px;opacity:.95;margin-top:2px}
+.gm-zone.on{animation:gmZone 3.6s var(--gm-ease)}
+.gm-zlv{position:absolute;top:14px;left:calc(12px + var(--gm-l));background:#0006;border-radius:99px;padding:4px 10px;font-weight:900;font-size:12.5px}
+@keyframes gmZone{0%{opacity:0;transform:translate(-50%,-12px) scale(.9)}10%{opacity:1;transform:translate(-50%,0) scale(1.04)}16%,82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px)}}
 .gm-tap{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(320px,86%);text-align:center;background:#0008;border-radius:22px;padding:14px;backdrop-filter:blur(4px);transition:opacity .2s,transform .2s;pointer-events:auto}
 .gm-tap.off{opacity:0;transform:translate(-50%,-40%);pointer-events:none}
 .gm-tap img{width:70px;animation:gmBob 1.4s infinite}
@@ -179,3 +182,49 @@ body.gmOn{overflow:hidden}
 body.gmOn #pet,body.gmOn #pet *{animation-play-state:paused!important}
 body.gmOn.gmPlay #pet,body.gmOn.gmPlay main,body.gmOn.gmPlay .tabs{visibility:hidden}
 .gm-tap.off{visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+/* ===== v3: música, niveles, voz, transiciones ===== */
+.gm-mus{width:38px;height:38px;font-size:18px;flex:none}
+.gm-tz{display:block;margin-top:6px;font-size:12px!important;font-weight:800;background:#fff2;border-radius:10px;padding:4px 8px}
+.gm-goal{position:absolute;top:88px;left:16px;background:#0006;border-radius:99px;padding:4px 10px;font-weight:900;font-size:13px}
+.gm-lvinfo{margin:6px 0 2px;font-weight:800;font-size:14px;line-height:1.3;color:#1b6b34}
+.gm-lvinfo.ko{color:#cb194e}
+.gm-lvup{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:7;pointer-events:none;text-align:center;background:linear-gradient(180deg,#fff7c9,#ffd75a);color:#4a2a00;border-radius:24px;padding:14px 22px;box-shadow:0 14px 40px #0007;animation:gmLv 2.6s var(--gm-ease) forwards;width:max-content;max-width:88%}
+.gm-lvup b{display:block;font:900 34px/1 'Baloo 2',Nunito,sans-serif;color:#cb194e}
+.gm-lvup span{display:block;font-weight:800;font-size:14px;margin-top:4px}
+@keyframes gmLv{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}22%,82%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-60%) scale(.96)}}
+.gm-lvp{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#0008;padding:14px calc(14px + var(--gm-r)) calc(14px + var(--gm-bot)) calc(14px + var(--gm-l));transition:opacity .25s;animation:gmIn .3s var(--gm-ease)}
+.gm-lvp.off{opacity:0;pointer-events:none}
+.gm-lvc{width:min(420px,100%);max-height:100%;overflow:auto;background:linear-gradient(180deg,#fff,#fff6dd);color:#2a2a2a;border-radius:26px;padding:14px 16px 16px;text-align:center;box-shadow:0 18px 40px #0008;box-sizing:border-box}
+.gm-lvc>img{width:74px;height:74px;object-fit:contain;margin-top:-4px}
+.gm-lvc>b{display:block;font:900 24px 'Baloo 2',Nunito,sans-serif;color:#cb194e;line-height:1.05}
+.gm-lvc>span{display:block;font-size:13px;opacity:.8;margin:2px 0 10px}
+.gm-lvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.gm-lvg button{border:0;border-radius:16px;padding:8px 4px;background:#e9eef0;color:#7a8590;font:900 22px 'Baloo 2',Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #0002;display:flex;flex-direction:column;align-items:center;line-height:1}
+.gm-lvg button small{font:800 10.5px Nunito,system-ui,sans-serif;margin-top:3px;opacity:.85}
+.gm-lvg button.ok{background:#d6f0d5;color:#1b6b34}
+.gm-lvg button.nx{background:linear-gradient(180deg,#ffd75a,#f4b10e);color:#4a2a00;box-shadow:0 4px 0 #b07800;animation:gmPulse 1.4s infinite}
+.gm-lvg button:disabled{cursor:default;opacity:.7}
+.gm-lvg button:active:not(:disabled){transform:translateY(2px)}
+/* memoria por niveles */
+.gm-mem{grid-template-columns:repeat(var(--cols,4),1fr);gap:7px}
+.gm-mc{animation:gmDeal .35s var(--gm-ease) both}
+@keyframes gmDeal{from{opacity:0;transform:translateY(14px) scale(.85)}}
+.gm-mem.lose{animation:gmShake .35s 2}
+.gm-mstat{gap:6px;font-size:14px}
+.gm-mstat span{padding:5px 9px}
+.gm-mstat span.warn{background:#cb194e;animation:gmPulse .8s infinite}
+.gm-mstat i{font-style:normal;opacity:.75}
+/* trivia */
+.gm-tvload{display:grid;place-items:center;text-align:center;margin-top:16vh;animation:gmIn .3s}
+.gm-tvload img{width:90px;animation:gmBob 1.4s infinite}
+.gm-tvload b{font:900 32px 'Baloo 2',Nunito,sans-serif}
+.gm-tvload span{font-weight:800;opacity:.9}
+.gm-tvh{align-items:center;gap:6px}
+.gm-tvok{letter-spacing:2px;color:#ffd75a;font-size:18px}
+.gm-q p small{display:block;font:800 12px Nunito,system-ui,sans-serif;color:#2f7fd1;margin-bottom:2px}
+/* transiciones suaves entre pantallas */
+@keyframes gmIn{from{opacity:0;transform:translateY(10px)}}
+.gm-body.in>*{animation:gmIn .35s var(--gm-ease) both}
+.gm-body.in>*:nth-child(2){animation-delay:.04s}.gm-body.in>*:nth-child(3){animation-delay:.08s}.gm-body.in>*:nth-child(4){animation-delay:.12s}
+.gm-play.in{animation:gmIn .3s var(--gm-ease)}
+@media (prefers-reduced-motion:reduce){.gm-body.in>*,.gm-play.in,.gm-mc,.gm-lvg button.nx,.gm-lvup{animation:none!important}.gm-lvup{opacity:1}}

@@ -1,5 +1,6 @@
 /* Honduras Secreta · Sala de juegos de Mi Colmillín.
    Vuelo de Colmillín (juego estrella), Atrapa la baleada, Memoria catracha, Trivia Honduras y Ruleta diaria.
+   Todos tienen niveles (el siguiente se desbloquea al superar el anterior) y música ambiente con Web Audio.
    Las monedas, medallas, boletos y rankings los decide el servidor (game_*). Este archivo solo dibuja y juega. */
 (()=>{
 if(window.HSGames)return;
@@ -12,10 +13,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P='img/pet/';
 const GAMES=[
- {id:'vuelo',ic:'🦜',name:'Vuelo de Colmillín',sub:'Toca para aletear y esquiva los troncos',col:'#2f9a4a',img:'img/d_copan.jpg',star:1},
+ {id:'vuelo',ic:'🦜',name:'Vuelo de Colmillín',sub:'Vuela por los lugares de Honduras',col:'#2f9a4a',img:'img/d_copan.jpg',star:1},
  {id:'atrapa',ic:'🫓',name:'Atrapa la baleada',sub:'Atrapa comida catracha, esquiva las piedras',col:'#ff8a00',img:'img/pet/f_baleada.webp'},
  {id:'memoria',ic:'🃏',name:'Memoria catracha',sub:'Encuentra las parejas y aprende datos',col:'#2f7fd1',img:'img/d_roatan.jpg'},
- {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'8 preguntas con datos verificados',col:'#cb194e',img:'img/d_yojoa.jpg'}];
+ {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 const gById=id=>GAMES.find(g=>g.id===id);
 let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
 
@@ -28,7 +29,7 @@ const sndOk=()=>H()&&(!H().sndOn||H().sndOn());
 let ACX=null;const BUF={},LOADING={};
 function acx(){if(!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ACX=null}}if(ACX&&ACX.state!=='running'){try{ACX.resume()}catch(e){}}return ACX}
 function loadBuf(f){if(BUF[f]||LOADING[f]||!acx())return;LOADING[f]=1;fetch(f).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>ACX.decodeAudioData(b,ok,ko))).then(d=>{BUF[f]=d}).catch(()=>{delete LOADING[f]})}
-function warmSnd(){if(!SM||!acx())return;['wing','coin','ball_hit','tail_ouch','sparkle','streak_up','reveal_epico','pop'].forEach(k=>SM[k]&&SM[k].files.forEach(loadBuf))}
+function warmSnd(){if(GV&&acx()){vWarm(LVWARM);vWarm(Object.keys(GV).filter(k=>k[0]==='z'))}if(!SM||!acx())return;['wing','coin','ball_hit','tail_ouch','sparkle','streak_up','reveal_epico','pop'].forEach(k=>SM[k]&&SM[k].files.forEach(loadBuf))}
 addEventListener('pointerdown',()=>{if(root&&root.classList.contains('on'))warmSnd()},{passive:true,capture:true});
 function sx(k,v){try{if(!sndOk()||!SM||!SM[k])return;const fs=SM[k].files,f=fs[Math.floor(Math.random()*fs.length)],C=ACX;
  if(C&&C.state==='running'&&BUF[f]){const src=C.createBufferSource(),g=C.createGain();src.buffer=BUF[f];g.gain.value=Math.min(1,(SM[k].vol||.8)*(v||1));src.connect(g);g.connect(C.destination);src.start();return}
@@ -36,6 +37,47 @@ function sx(k,v){try{if(!sndOk()||!SM||!SM[k])return;const fs=SM[k].files,f=fs[M
  let a;const p=POOL[k];
  if(p){a=p[Math.floor(Math.random()*p.length)];if(!a.paused){a=a.cloneNode()}a.currentTime=0}else{const f=SM[k].files;a=new Audio(f[Math.floor(Math.random()*f.length)])}
  a.volume=Math.min(1,(SM[k].vol||.8)*(v||1));a.play().catch(()=>{})}catch(e){}}
+/* ---------- música ambiente: pistas cortas en bucle (Web Audio), fundido cruzado, volumen bajo los efectos ---------- */
+const MUSV=.26;let MON=localStorage.getItem('hsg_music')!=='0',mWant=null,mCur=null,mNext=null;const MBUF={},MLOAD={};
+const musOk=()=>MON&&sndOk()&&!document.hidden;
+function mTrim(){const keep=new Set([mWant,mNext,mCur&&mCur.k]);const ks=Object.keys(MBUF);if(ks.length<=3)return;ks.forEach(k=>{if(!keep.has(k)){delete MBUF[k];delete MLOAD[k]}})}
+function mLoad(k){if(MBUF[k])return Promise.resolve(MBUF[k]);if(MLOAD[k])return MLOAD[k];if(!acx())return Promise.resolve(null);
+ return MLOAD[k]=fetch('snd/juegos/m_'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(b=>new Promise((ok,ko)=>ACX.decodeAudioData(b,ok,ko))).then(d=>{MBUF[k]=d;mTrim();return d}).catch(()=>{delete MLOAD[k];return null})}
+function mRamp(n,to,s){const C=ACX,g=n.g.gain,t0=C.currentTime;g.cancelScheduledValues(t0);g.setValueAtTime(g.value,t0);g.linearRampToValueAtTime(to,t0+s)}
+function mOff(s){const n=mCur;mCur=null;if(!n||!ACX)return;s=s||.5;try{mRamp(n,0,s);n.src.stop(ACX.currentTime+s+.05)}catch(e){}}
+function music(k){mWant=k;if(!k||!musOk()){mOff();return}if(mCur&&mCur.k===k)return;
+ mLoad(k).then(buf=>{if(!buf||mWant!==k||!musOk()||(mCur&&mCur.k===k))return;const C=ACX,src=C.createBufferSource(),g=C.createGain();
+  src.buffer=buf;src.loop=true;g.gain.value=0;src.connect(g);g.connect(C.destination);src.start();mOff(1.4);mCur={k,src,g};mRamp(mCur,MUSV,1.4)})}
+function mPre(k){mNext=k||null;if(k&&MON&&sndOk())mLoad(k)}
+function drawMus(){const b=$('gmMus');if(!b)return;const on=MON&&sndOk();b.textContent=on?'🔊':'🔇';b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?T('Silenciar música','Mute music'):T('Activar música','Turn music on'))}
+function musToggle(){if(!sndOk()){H().toast&&H().toast(T('El sonido de la app está apagado','App sound is off'));drawMus();return}MON=!MON;localStorage.setItem('hsg_music',MON?'1':'0');drawMus();if(MON)music(mWant);else mOff(.3)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mOff(.15);else if(root&&root.classList.contains('on'))music(mWant)});
+
+/* ---------- voz corta de Colmillín en el juego (lugares y niveles): búfer precargado, baja la música mientras habla ---------- */
+let GV=null;fetch('snd/juegos/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{GV=m}).catch(()=>{});
+const vFile=k=>GV&&GV[k]?GV[k][EN()?'en':'es']:null;
+function vWarm(keys){if(!acx())return;keys.forEach(k=>{const f=vFile(k);f&&loadBuf(f)})}
+const lvKey=n=>n>=2&&n<=10?'l'+n:'lv';
+function gsay(k){try{if(!GV||!GV[k])return;const l=GV[k],f=vFile(k);bubble(EN()?l.en_txt:l.es_txt);if(!sndOk())return;const C=ACX;
+ if(!(C&&C.state==='running'&&BUF[f])){loadBuf(f);return}
+ const src=C.createBufferSource(),g=C.createGain();src.buffer=BUF[f];g.gain.value=1;src.connect(g);g.connect(C.destination);src.start();
+ const n=mCur;if(n){mRamp(n,MUSV*.35,.15);setTimeout(()=>{if(mCur===n)mRamp(n,MUSV,.6)},BUF[f].duration*1000+150)}}catch(e){}}
+const LVWARM=['l2','l3','l4','l5','l6','l7','l8','l9','l10','lv'];
+
+/* ---------- niveles ---------- */
+const LVMAX={vuelo:10,atrapa:10,memoria:8,trivia:30};
+const localLvl=g=>+(localStorage.getItem('hsg_lvl_'+g)||0);
+const myLvl=g=>Math.max(localLvl(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].lvl||0:0);
+function lvlUp(big,small,vk){const p=$('gmPlay');if(!p)return;const o=document.createElement('div');o.className='gm-lvup';o.innerHTML=`<b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;p.appendChild(o);
+ confetti();sx('streak_up',.8);buzz([30,40,30]);if(vk)setTimeout(()=>gsay(vk),350);setTimeout(()=>o.remove(),2600)}
+/* selector de nivel: los bloqueados muestran candado */
+function pickLevel(p,g,descr,onGo){const max=LVMAX[g],top=Math.min(max,myLvl(g)+1),show=Math.min(max,Math.max(g==='trivia'?10:max,top+3));
+ const w=document.createElement('div');w.className='gm-lvp';
+ w.innerHTML=`<div class="gm-lvc"><img src="${P}c_wave_h.webp" alt=""><b>${T('Elige tu nivel','Choose your level')}</b><span>${T('Supera un nivel para desbloquear el siguiente','Beat a level to unlock the next one')}</span>
+  <div class="gm-lvg">${Array.from({length:show},(_,i)=>i+1).map(l=>`<button type="button" data-l="${l}"${l>top?' disabled':''} class="${l===top?'nx':l<top?'ok':''}"><b>${l>top?'🔒':l}</b><small>${l<=top?esc(descr(l)):''}</small></button>`).join('')}</div></div>`;
+ p.appendChild(w);w.onclick=e=>{const b=e.target.closest('[data-l]');if(!b||b.disabled)return;e.stopPropagation();pop();w.classList.add('off');setTimeout(()=>w.remove(),250);onGo(+b.dataset.l)};
+ setTimeout(()=>{const b=w.querySelector('.nx');b&&b.focus({preventScroll:true})},60);return w}
+
 let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const l=VZ[k][Math.floor(Math.random()*VZ[k].length)];
  const txt=EN()?l.en_txt:l.es_txt;bubble(txt);if(!sndOk())return;if(voice)voice.pause();voice=new Audio(EN()&&l.en?l.en:l.es);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
 function bubble(txt){const b=root&&root.querySelector('.gm-say');if(!b)return;b.textContent=txt;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),3200)}
@@ -57,10 +99,10 @@ const localBest=g=>+(localStorage.getItem('hsg_best_'+g)||0);
 const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best:0);
 function startRun(g){run=null;if(!logged()){runP=Promise.resolve(null);return}
  runP=rpc('game_start',{g}).then(r=>{run=r;return r}).catch(e=>{console.warn(e);return null})}
-async function endRun(g,score){const best0=myBest(g);if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);
+async function endRun(g,score,lvl){const best0=myBest(g);lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
  if(!logged())return {ok:true,guest:true,score,coins:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
- try{const x=await rpc('game_end',{run:r.run,score});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
+ try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
 
 /* ---------- entrada: botón en el cuarto, tarjeta en la pantalla principal ---------- */
@@ -84,19 +126,19 @@ function drawRecCards(){const has=REC&&REC.best>0;
 
 /* ---------- sala ---------- */
 function build(){root=document.createElement('div');root.id='gmRoot';root.className='notr';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',t('Sala de juegos'));
- root.innerHTML=`<div class="gm-top"><button class="gm-x" id="gmX" type="button" aria-label="${t('Volver')}">‹</button><b class="gm-ttl" id="gmTtl"></b><span class="gm-coins"><img src="img/coin.png" alt=""><span id="gmPts">0</span></span></div>
+ root.innerHTML=`<div class="gm-top"><button class="gm-x" id="gmX" type="button" aria-label="${t('Volver')}">‹</button><b class="gm-ttl" id="gmTtl"></b><button class="gm-x gm-mus" id="gmMus" type="button" aria-pressed="true">🔊</button><span class="gm-coins"><img src="img/coin.png" alt=""><span id="gmPts">0</span></span></div>
  <div class="gm-body" id="gmBody"></div><div class="gm-play" id="gmPlay"></div><div class="gm-sheet" id="gmSheet"></div><div class="gm-say"></div>`;
- document.body.appendChild(root);$('gmX').onclick=back;
+ document.body.appendChild(root);$('gmX').onclick=back;$('gmMus').onclick=e=>{e.stopPropagation();musToggle()};drawMus();
  addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back()}if(cur&&cur.key)cur.key(e)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.pause)cur.pause()})}
 async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');
  try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
- lobby();await Promise.all([loadState(),loadRec()]);if(!cur)lobby();if(g&&!cur)play(g)}
-function close(){if(!root)return;stopGame();root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ warmSnd();lobby();await Promise.all([loadState(),loadRec()]);if(!cur)lobby();if(g&&!cur)play(g)}
+function close(){if(!root)return;stopGame();music(null);root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function back(){if($('gmSheet').classList.contains('on')){sheet(false);return}if(cur){stopGame();lobby();return}close()}
-function setTop(ttl){$('gmTtl').textContent=ttl;$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
+function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
 const MED=['','🥉','🥈','🥇'];
-function lobby(){stopGame();setTop(t('Sala de juegos'));const b=$('gmBody');b.hidden=false;$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
+function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
  const cc=lg&&s.coins_cap?Math.min(100,(s.coins_today||0)/s.coins_cap*100):0;
  b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
@@ -107,7 +149,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));const b=$('gmBody');b.hi
   ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
   <div class="gm-list">${GAMES.map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id);return `<button class="gm-card${g.star?' star':''}" type="button" data-g="${g.id}" style="--k:${g.col}">
    <span class="gm-ci" style="background-image:url('${g.img}')"><span>${g.ic}</span></span><span class="gm-cb"><b>${esc(t(g.name))}</b><span>${esc(t(g.sub))}</span>
-   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b></span></span></span>
+   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b> · ${T('Nivel','Level')} <b>${myLvl(g.id)}</b>/${LVMAX[g.id]}</span></span></span>
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
@@ -159,29 +201,29 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
 
 /* ---------- jugar ---------- */
 function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
-function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.add('on');document.body.classList.add('gmPlay');
+function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
 
 /* pantalla de resultado común (monedas animadas, medalla, récord, botón Otra vez) */
-function result(G,res,again){const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
+function result(G,res,again,extra,againTxt){const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
  const best0=res.best0||0,sc=res.score,rec=res.new_record||(sc>best0&&best0>0),wr=G.id==='vuelo'&&REC&&res.ok&&sc>0&&sc>REC.best&&!res.guest;
  const miss=best0>0&&sc<best0?best0-sc:0;
  const head=wr?T('¡NUEVO RÉCORD MUNDIAL!','NEW WORLD RECORD!'):rec?T('¡Nuevo récord!','New record!'):miss&&miss<=5?T(`¡Casi! Te faltaron ${miss} para tu récord`,`So close! ${miss} short of your record`):sc===0?T('¡Uy! Otra vez','Oops! Try again'):T('¡Buen vuelo!','Nice run!');
  const st=res.ok===false&&!res.offline?(res.error?T('Esta partida no se pudo validar: no cuenta para premios.','This game could not be validated: it does not count for prizes.'):''):'';
  o.innerHTML=`<div class="gm-rc${rec||wr?' rec':''}"><img class="gm-rpet" src="${P}${rec||wr?'c_happy_h':sc>=best0*.7?'c_wave_h':'c_dizzy_h'}.webp" alt="">
-  <span class="gm-rk1">${head}</span><div class="gm-big">${sc}</div><div class="gm-rbest">${t('Tu récord')}: <b>${Math.max(best0,sc)}</b>${G.id==='vuelo'&&REC&&REC.best?` · 🏆 ${T('Mundial','World')}: <b>${Math.max(REC.best,wr?sc:0)}</b>`:''}</div>
+  <span class="gm-rk1">${head}</span><div class="gm-big">${sc}</div>${extra||''}<div class="gm-rbest">${t('Tu récord')}: <b>${Math.max(best0,sc)}</b>${G.id==='vuelo'&&REC&&REC.best?` · 🏆 ${T('Mundial','World')}: <b>${Math.max(REC.best,wr?sc:0)}</b>`:''}</div>
   <div class="gm-rw">${res.coins?`<span class="gm-coinf"><img src="img/coin.png" alt="">+<b id="gmCn">0</b></span>`:''}${res.bonus?`<span class="gm-coinf b">🎯 +${res.bonus}</span>`:''}${res.ticket?'<span class="gm-coinf t">🎟️ +1</span>':''}${res.medal_now?`<span class="gm-coinf m">${MED[res.medal_now]}</span>`:''}</div>
   ${res.ok&&!res.guest&&!res.coins&&res.prize===false?`<p class="gm-note c">${t('Ya usaste las partidas con monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
   ${res.ok&&!res.guest&&!res.coins&&res.prize!==false&&res.coins_today>=res.coins_cap?`<p class="gm-note c">${t('Llegaste al tope de monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
   ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar monedas.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
   ${res.rank&&res.ok?`<p class="gm-note c">${T(`Vas #${res.rank} esta semana`,`You are #${res.rank} this week`)}</p>`:''}
-  <button class="gm-cta big" type="button" data-again>↻ ${t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>📊 ${t('Rankings')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
+  <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>📊 ${t('Rankings')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
  o.classList.add('on');
  o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelector('[data-rk]').onclick=()=>ranking(G.id,'week');o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
  setTimeout(()=>{const b=o.querySelector('[data-again]');b&&b.focus({preventScroll:true})},60);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
- if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say('ballDrop');else say('playEnd');
+ if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd');
  if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los premios de verdad! 🎟️')),900)}
 function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();
  for(let i=0;i<Math.min(10,n*2);i++){const c=document.createElement('img');c.src='img/coin.png';c.className='gm-fly';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+'px';document.body.appendChild(c);
@@ -200,8 +242,19 @@ function cover(x,im,W,H,off){if(!ok(im))return false;const s=Math.max(W/im.natur
  const ox=-((off%(w-W))+(w-W))%(w-W);x.drawImage(im,ox,(H-h)/2,w,h);return true}
 
 /* ===================== 1. VUELO DE COLMILLÍN ===================== */
-const ZONES=[{at:0,name:'Selva hondureña',bg:'img/juegos/bg_selva.webp',tint:'rgba(0,0,0,0)',ob:'ceiba'},{at:10,name:'Copán Ruinas',bg:'img/juegos/bg_copan.webp',tint:'rgba(0,0,0,0)',ob:'estela'},
- {at:25,name:'Roatán',bg:'img/juegos/bg_roatan.webp',tint:'rgba(0,0,0,0)',ob:'palma'},{at:40,name:'La Mosquitia',bg:'img/juegos/bg_selva.webp',tint:'rgba(5,45,30,.38)',ob:'ceiba'}];
+/* Lugares de Honduras: nombre + dato corto verificado (colmillin-ia: datos_generales.md y mas_destinos_fiestas_historia.md). La dificultad sube en cada zona. */
+const ZONES=[
+ {at:0,es:'Selva de Pico Bonito',en:'Pico Bonito rainforest',fes:'Parque nacional junto a La Ceiba, creado en 1987',fen:'National park next to La Ceiba, created in 1987',bg:'img/juegos/bg_selva.webp',ob:'ceiba',mus:'selva'},
+ {at:6,es:'Lago de Yojoa',en:'Lake Yojoa',fes:'El lago natural más grande de Honduras',fen:'The largest natural lake in Honduras',bg:'img/juegos/bg_yojoa.webp',ob:'ceiba',mus:'lago'},
+ {at:12,es:'Cataratas de Pulhapanzak',en:'Pulhapanzak Falls',fes:'Cataratas cerca del Lago de Yojoa',fen:'Waterfalls near Lake Yojoa',bg:'img/juegos/bg_pulhapanzak.webp',ob:'ceiba',mus:'montana'},
+ {at:18,es:'Copán Ruinas',en:'Copán Ruins',fes:'Ciudad maya, Patrimonio de la Humanidad desde 1980',fen:'Maya city, World Heritage Site since 1980',bg:'img/juegos/bg_copan.webp',ob:'estela',mus:'ruinas'},
+ {at:25,es:'Gracias, Lempira',en:'Gracias, Lempira',fes:'Ciudad colonial fundada en 1536, puerta de Celaque',fen:'Colonial town founded in 1536, gateway to Celaque',bg:'img/juegos/bg_gracias.webp',ob:'estela',mus:'colonial'},
+ {at:32,es:'Tela',en:'Tela',fes:'Playas y el Jardín Botánico Lancetilla',fen:'Beaches and the Lancetilla Botanical Garden',bg:'img/juegos/bg_tela.webp',ob:'palma',mus:'caribe'},
+ {at:40,es:'Roatán',en:'Roatán',fes:'Parte del segundo arrecife de barrera más grande del mundo',fen:'Part of the second largest barrier reef in the world',bg:'img/juegos/bg_roatan.webp',ob:'palma',mus:'caribe'},
+ {at:48,es:'Utila',en:'Utila',fes:'Famosa por el buceo y el tiburón ballena',fen:'Famous for diving and the whale shark',bg:'img/juegos/bg_roatan.webp',tint:'rgba(20,90,160,.2)',ob:'palma',mus:'caribe'},
+ {at:56,es:'Amapala, isla del Tigre',en:'Amapala, Tigre Island',fes:'La isla entera es un volcán extinto',fen:'The whole island is an extinct volcano',bg:'img/juegos/bg_amapala.webp',ob:'palma',mus:'lago'},
+ {at:65,es:'La Mosquitia · Río Plátano',en:'La Mosquitia · Río Plátano',fes:'Reserva Patrimonio de la Humanidad desde 1982',fen:'Reserve, World Heritage Site since 1982',bg:'img/juegos/bg_mosquitia.webp',ob:'ceiba',mus:'selva'}];
+const zTint=z=>z.tint||'rgba(0,0,0,0)';
 /* fondo pre-dibujado a la altura del lienzo (imagen + su espejo = mosaico sin costuras); por cuadro solo 2 drawImage sin escalar */
 const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])return BGC[k];const im=img(src);if(!ok(im))return null;
  const dpr=Math.min(1.5,devicePixelRatio||1),h=Math.round(H*dpr),w=Math.round(im.naturalWidth*h/im.naturalHeight),c=document.createElement('canvas');c.width=w*2;c.height=h;const g=c.getContext('2d');
@@ -209,23 +262,27 @@ const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])retu
  return BGC[k]={c,w:c.width/dpr,h:H}}
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
-function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
- const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span></div>`);
- const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),tap=h.querySelector('#gvT');
+function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
+ const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span></div>`);
+ const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
  function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(0,true)}
- function zone(i,silent){S.prevZ=silent?null:S.zone;S.zf=silent?1:0;S.zone=i;if(!silent){zEl.textContent='📍 '+t(ZONES[i].name);zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');sx('sparkle',.7)}}
- const gap=()=>Math.max(150,205-S.score*1.6)*S.u, spd=()=>(185+Math.min(95,S.score*2.6))*S.u, spacing=()=>Math.max(225,270-S.score)*S.u;
+ function zone(i,silent){S.prevZ=silent?null:S.zone;S.zf=silent?1:0;S.zone=i;const z=ZONES[i];music(z.mus);mPre(ZONES[i+1]&&ZONES[i+1].mus);
+  lEl.textContent=T(`Zona ${i+1}/${ZONES.length}`,`Zone ${i+1}/${ZONES.length}`);if(!silent)banner(i)}
+ function banner(i){const z=ZONES[i];zEl.querySelector('b').textContent='📍 '+(EN()?z.en:z.es);zEl.querySelector('small').textContent=EN()?z.fen:z.fes;zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');
+  if(i>0)sx('streak_up',.6);else sx('sparkle',.7);gsay('z'+i)}
+ const zin=()=>Math.max(0,S.score-ZONES[S.zone].at);
+ const gap=()=>Math.max(146,212-S.zone*6.5-Math.min(8,zin()))*S.u, spd=()=>(182+S.zone*15+Math.min(18,zin()*2))*S.u, spacing=()=>Math.max(212,272-S.zone*6)*S.u;
  function spawn(){const u=S.u,g=gap(),top=cv.H*.12,bot=cv.H*.86;const mid=top+g/2+Math.random()*(bot-top-g);
   const z=ZONES[S.zone],w=(z.ob==='estela'?78:64)*u;
-  const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.score>=18&&Math.random()<.35?Math.random()*6.28:null};
+  const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.zone>=3&&Math.random()<Math.min(.5,.1+S.zone*.045)?Math.random()*6.28:null};
   ob.idx=S.cnt=(S.cnt||0)+1;S.obs.push(ob);
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
- function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo')}
+ function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(0)}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
  async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);
-  const sc=S.score;const res=await endRun('vuelo',sc);if(!cur||cur.id!==id)return;
-  setTimeout(()=>{if(!cur||cur.id!==id)return;result(G,res,again)},Math.max(0,550-(performance.now()-dead)))}
+  const sc=S.score,zr=S.zone+1;const res=await endRun('vuelo',sc,zr);if(!cur||cur.id!==id)return;
+  setTimeout(()=>{if(!cur||cur.id!==id)return;const z=ZONES[zr-1];result(G,res,again,`<div class="gm-lvinfo">📍 ${esc(EN()?z.en:z.es)} · ${T(`zona ${zr} de ${ZONES.length}`,`zone ${zr} of ${ZONES.length}`)}</div>`)},Math.max(0,550-(performance.now()-dead)))}
  function again(){reset();state='ready';tap.classList.remove('off');flap()}
  function hit(ob){const r=13*S.u,bx=S.bx,by=S.y;if(bx+r<ob.x||bx-r>ob.x+ob.w)return false;
   let y1=ob.gy-ob.g/2,y2=ob.gy+ob.g/2;if(ob.bob!=null){const o=Math.sin(S.t*2+ob.bob)*ob.g*.18;y1+=o;y2+=o}return by-r<y1||by+r>y2}
@@ -266,9 +323,9 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();const cv=canvasIn(p),x
  function draw(){const W=cv.W,Hh=cv.H,u=S.u;x.save();if(S.shake)x.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
   const z=ZONES[S.zone],off=Math.round(S.dist*.25);if(S.zf<1)S.zf=Math.min(1,(S.zf||0)+1/45);
   const pz=S.prevZ!=null&&S.zf<1?ZONES[S.prevZ]:null;
-  if(pz){bgDraw(x,pz.bg,W,Hh,off);x.fillStyle=pz.tint;x.fillRect(0,0,W,Hh)}
+  if(pz){bgDraw(x,pz.bg,W,Hh,off);x.fillStyle=zTint(pz);x.fillRect(0,0,W,Hh)}
   if(!bgDraw(x,z.bg,W,Hh,off,pz?S.zf:1)&&!pz){const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#8fd3ff');g.addColorStop(1,'#5fb86a');x.fillStyle=g;x.fillRect(0,0,W,Hh)}
-  x.globalAlpha=pz?S.zf:1;x.fillStyle=z.tint;x.fillRect(0,0,W,Hh);x.globalAlpha=1;
+  x.globalAlpha=pz?S.zf:1;x.fillStyle=zTint(z);x.fillRect(0,0,W,Hh);x.globalAlpha=1;
   // colinas en primer plano (paralaje)
   x.fillStyle='rgba(30,90,40,.55)';x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W+40;i+=40){x.lineTo(i,Hh*.86+Math.sin((i+S.dist*.5)/90)*14*u)}x.lineTo(W,Hh);x.fill();
   for(const o of S.obs)drawOb(o);
@@ -286,27 +343,37 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();const cv=canvasIn(p),x
  p.addEventListener('pointerdown',down);
  const id=Math.random();reset();raf=requestAnimationFrame(loop);
  return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
-  _state:()=>({state,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
+  _state:()=>({state,zone:S.zone,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
 
-/* ===================== 2. ATRAPA LA BALEADA ===================== */
+/* ===================== 2. ATRAPA LA BALEADA (10 niveles) ===================== */
 const FOOD=[['f_baleada',3,.24],['f_mango',1,.2],['f_tajadas',1,.16],['f_semita',1,.14],['f_coco',1,.12],['f_tipico',5,.04]];
-function Atrapa(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={};const DUR=45;
- const h=hud(p,`<div class="gm-score" id="gaS">0</div><div class="gm-timer"><i id="gaT"></i></div><div class="gm-lives" id="gaL">❤️❤️❤️</div><div class="gm-tap" id="gaP"><img src="${P}c_happy_h.webp" alt=""><b>${t('Desliza para moverte')}</b><span>${t('Atrapa baleadas (+3), mangos y semitas. ¡Cuidado con las piedras!')}</span><button class="gm-cta" type="button" id="gaGo">▶ ${t('Jugar')}</button></div>`);
- const sEl=h.querySelector('#gaS'),tEl=h.querySelector('#gaT'),lEl=h.querySelector('#gaL'),pr=h.querySelector('#gaP');
- function reset(){const u=Math.min(cv.W/420,cv.H/700);S={u,px:cv.W/2,tx:cv.W/2,score:0,lives:3,time:DUR,items:[],next:.5,t:0,fx:[],hurt:0};sEl.textContent=0;lEl.textContent='❤️❤️❤️';tEl.style.width='100%'}
- function go(){reset();S.end=performance.now()+DUR*1000;state='play';pr.classList.add('off');startRun('atrapa');say('play')}
+/* nivel: más velocidad, más piedras y botas, y una meta más alta para pasar */
+const ATL=l=>({goal:18+l*7,spd:1+(l-1)*.13,bad:Math.min(.5,.16+(l-1)*.035),every:Math.max(.3,.8-(l-1)*.04)});
+function Atrapa(p,G){music('atrapa');vWarm(LVWARM);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},L=1;const DUR=40;
+ const h=hud(p,`<div class="gm-score" id="gaS">0</div><div class="gm-timer"><i id="gaT"></i></div><div class="gm-lives" id="gaL">❤️❤️❤️</div><div class="gm-goal" id="gaG"></div>
+  <div class="gm-tap" id="gaP"><img src="${P}c_happy_h.webp" alt=""><b>${t('Desliza para moverte')}</b><span>${t('Atrapa baleadas (+3), mangos y semitas. ¡Cuidado con las piedras!')}</span><span class="gm-tz" id="gaI"></span><button class="gm-cta" type="button" id="gaGo">▶ ${t('Jugar')}</button></div>`);
+ const sEl=h.querySelector('#gaS'),tEl=h.querySelector('#gaT'),lEl=h.querySelector('#gaL'),gEl=h.querySelector('#gaG'),pr=h.querySelector('#gaP');
+ function reset(){const u=Math.min(cv.W/420,cv.H/700);S={u,px:cv.W/2,tx:cv.W/2,score:0,lives:3,time:DUR,items:[],next:.5,t:0,fx:[],hurt:0,cf:ATL(L)};sEl.textContent=0;lEl.textContent='❤️❤️❤️';tEl.style.width='100%';
+  gEl.textContent=T(`Nivel ${L} · meta ${S.cf.goal}`,`Level ${L} · goal ${S.cf.goal}`);h.querySelector('#gaI').textContent=T(`Nivel ${L}: junta ${S.cf.goal} puntos en ${DUR} s`,`Level ${L}: get ${S.cf.goal} points in ${DUR} s`)}
+ function ready(l){L=l;reset();state='ready';pr.classList.remove('off')}
+ function go(){reset();S.end=performance.now()+DUR*1000;state='play';pr.classList.add('off');startRun('atrapa')}
  h.querySelector('#gaGo').onclick=e=>{e.stopPropagation();pop();go()};
- function spawn(){const u=S.u,bad=Math.random()<Math.min(.38,.18+S.t*.005);let k,v;
+ function spawn(){const u=S.u,bad=Math.random()<Math.min(.55,S.cf.bad+S.t*.003);let k,v;
   if(bad){k=Math.random()<.5?'🪨':'🥾';v=0}else{let r=Math.random(),a=0;for(const f of FOOD){a+=f[2];if(r<a*1.11){k=f[0];v=f[1];break}}if(!k){k='f_mango';v=1}}
-  S.items.push({x:30*u+Math.random()*(cv.W-60*u),y:-40*u,vy:(170+S.t*4.5+Math.random()*60)*u,k,v,bad,r:(k==='f_tipico'?30:24)*u,rot:Math.random()*6,vr:(Math.random()-.5)*3})}
- async function end(){if(state!=='play')return;state='end';sx('game_over',.8);const res=await endRun('atrapa',S.score);if(cur&&cur.id===id)result(G,res,go)}
+  S.items.push({x:30*u+Math.random()*(cv.W-60*u),y:-40*u,vy:(170+S.t*4+Math.random()*60)*S.cf.spd*u,k,v,bad,r:(k==='f_tipico'?30:24)*u,rot:Math.random()*6,vr:(Math.random()-.5)*3})}
+ async function end(){if(state!=='play')return;state='end';const pass=S.lives>0&&S.score>=S.cf.goal,lv=pass?L:0;sx(pass?'streak_up':'game_over',.8);
+  const res=await endRun('atrapa',S.score,lv);if(!(cur&&cur.id===id))return;
+  if(pass&&L>=myLvl('atrapa')&&L<LVMAX.atrapa)lvlUp(T(`¡Nivel ${L+1} desbloqueado!`,`Level ${L+1} unlocked!`),T('Más rápido y con más piedras','Faster and with more rocks'),lvKey(L+1));
+  const nx=pass?Math.min(LVMAX.atrapa,L+1):L;
+  result(G,res,()=>ready(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):T(`❌ Necesitabas ${S.cf.goal} puntos${S.lives<=0?' y te quedaste sin vidas':''}: repite el nivel ${L}`,`❌ You needed ${S.cf.goal} points${S.lives<=0?' and ran out of lives':''}: replay level ${L}`)}</div>`,
+   pass&&L<LVMAX.atrapa?T(`Nivel ${nx}`,`Level ${nx}`):T(`Repetir nivel ${L}`,`Replay level ${L}`))}
  function step(dt){if(state!=='play')return;S.t+=dt;S.time=(S.end-performance.now())/1000;tEl.style.width=Math.max(0,S.time/DUR*100)+'%';if(S.time<=0)return end();if(S.hurt>0)S.hurt-=dt;
-  S.px+=(S.tx-S.px)*Math.min(1,dt*14);S.next-=dt;if(S.next<=0){spawn();S.next=Math.max(.32,.85-S.t*.012)}
+  S.px+=(S.tx-S.px)*Math.min(1,dt*14);S.next-=dt;if(S.next<=0){spawn();S.next=Math.max(S.cf.every*.55,S.cf.every-S.t*.008)}
   const py=cv.H*.84,u=S.u;
   for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
    if(!it.got&&Math.abs(it.x-S.px)<46*u&&Math.abs(it.y-py)<36*u){it.got=true;
     if(it.bad){S.lives--;S.hurt=.5;lEl.textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(3-Math.max(0,S.lives));sx('tail_ouch',.8);buzz([40,30,40]);if(S.lives<=0)return end()}
-    else{S.score+=it.v;sEl.textContent=S.score;sx(it.v>=3?'yum':'munch',.6);buzz(8);S.fx.push({x:it.x,y:py-40*u,txt:'+'+it.v,l:.8})}}}
+    else{S.score+=it.v;sEl.textContent=S.score;sx(it.v>=3?'yum':'munch',.6);buzz(8);S.fx.push({x:it.x,y:py-40*u,txt:'+'+it.v,l:.8});if(S.score>=S.cf.goal&&S.score-it.v<S.cf.goal){bubble(T('¡Meta lograda! Sigue sumando','Goal reached! Keep going'));sx('sparkle',.7)}}}}
   S.items=S.items.filter(i=>!i.got&&i.y<cv.H+50);for(const f of S.fx){f.y-=50*dt;f.l-=dt}S.fx=S.fx.filter(f=>f.l>0)}
  function draw(){const W=cv.W,Hh=cv.H,u=S.u;if(!cover(x,img('img/pet/bg_roatan.webp'),W,Hh,0)){x.fillStyle='#8fd3f4';x.fillRect(0,0,W,Hh)}x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,W,Hh);
   x.fillStyle='#e9d49a';x.fillRect(0,Hh*.9,W,Hh*.1);
@@ -316,12 +383,13 @@ function Atrapa(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',
  function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
  const mv=e=>{if(state!=='play')return;const r=cv.c.getBoundingClientRect();S.tx=Math.max(30,Math.min(cv.W-30,e.clientX-r.left))};
  p.addEventListener('pointermove',mv);p.addEventListener('pointerdown',mv);
- const id=Math.random();reset();raf=requestAnimationFrame(loop);
+ const id=Math.random();reset();pr.classList.add('off');raf=requestAnimationFrame(loop);
+ pickLevel(p,'atrapa',l=>T(`meta ${ATL(l).goal}`,`goal ${ATL(l).goal}`),l=>ready(l));
  return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},
-  key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'){e.preventDefault();go()}},
-  _state:()=>({state,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go}}
+  key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'&&!p.querySelector('.gm-lvp')){e.preventDefault();go()}},
+  _state:()=>({state,L,goal:S.cf.goal,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go,_ready:ready}}
 
-/* ===================== 3. MEMORIA CATRACHA ===================== */
+/* ===================== 3. MEMORIA CATRACHA (8 niveles: 4→6→8→10→12 parejas, menos tiempo y movimientos) ===================== */
 const CARDS=[
  {id:'copan',img:'img/d_copan.jpg',es:'Copán Ruinas',en:'Copán Ruins',fes:'Sitio maya, Patrimonio de la Humanidad de la UNESCO desde 1980.',fen:'Maya site, UNESCO World Heritage Site since 1980.'},
  {id:'roatan',img:'img/d_roatan.jpg',es:'Roatán',en:'Roatán',fes:'Las Islas de la Bahía son parte del Sistema Arrecifal Mesoamericano, el segundo arrecife de barrera más grande del mundo.',fen:'The Bay Islands are part of the Mesoamerican Reef, the second largest barrier reef in the world.'},
@@ -330,22 +398,39 @@ const CARDS=[
  {id:'amapala',img:'img/d_amapala.jpg',es:'Amapala',en:'Amapala',fes:'Está en la isla del Tigre, en el Golfo de Fonseca. La isla entera es un volcán extinto.',fen:'It is on Tigre Island in the Gulf of Fonseca. The whole island is an extinct volcano.'},
  {id:'guara',img:P+'c_happy_h.webp',es:'Guara roja',en:'Scarlet macaw',fes:'La guara roja es el ave nacional de Honduras.',fen:'The scarlet macaw is the national bird of Honduras.'},
  {id:'baleada',img:P+'f_baleada.webp',es:'Baleada',en:'Baleada',fes:'Tortilla de harina con frijoles fritos, queso o mantequilla rala.',fen:'A flour tortilla with refried beans, cheese or Honduran cream.'},
- {id:'talgua',img:'img/d_talgua.jpg',es:'Cuevas de Talgua',en:'Talgua Caves',fes:'Destino de Olancho visitado en los episodios de Honduras Secreta.',fen:'An Olancho destination visited in the Honduras Secreta episodes.'}];
-function Memoria(p,G){let t0=0,iv=0,open=[],lock=false,found=0,miss=0,state='ready';const id=Math.random();
+ {id:'talgua',img:'img/d_talgua.jpg',es:'Cuevas de Talgua',en:'Talgua Caves',fes:'En Catacamas, Olancho. Les dicen "Cueva de las Calaveras Brillantes" por la calcita.',fen:'In Catacamas, Olancho. Called the "Cave of the Glowing Skulls" because of calcite.'},
+ {id:'omoa',img:'img/d_omoa.jpg',es:'Fortaleza de Omoa',en:'Omoa Fortress',fes:'Los españoles la construyeron en el siglo XVIII, en la costa caribe de Cortés.',fen:'The Spanish built it in the 18th century, on the Caribbean coast of Cortés.'},
+ {id:'valle',img:'img/d_valle.jpg',es:'Valle de Ángeles',en:'Valle de Ángeles',fes:'Pueblo colonial de origen minero cerca de Tegucigalpa.',fen:'Colonial former mining town near Tegucigalpa.'},
+ {id:'lencas',img:'img/m_lencas.jpg',es:'Pueblo lenca',en:'Lenca people',fes:'Es el pueblo indígena más numeroso de Honduras.',fen:'It is the most numerous Indigenous people of Honduras.'},
+ {id:'navidad',img:'img/m_navidad.jpg',es:'Nacatamales',en:'Nacatamales',fes:'Tamales y nacatamales son comida típica de Navidad.',fen:'Tamales and nacatamales are typical Christmas food.'}];
+const MEML=[null,[4,45,12],[6,60,16],[8,80,20],[10,100,24],[12,120,28],[12,105,26],[12,95,25],[12,85,24]]; /* parejas, segundos, movimientos */
+function Memoria(p,G){music('memoria');vWarm(LVWARM);let t0=0,iv=0,open=[],lock=false,found=0,miss=0,moves=0,state='ready',L=1,NP=4,TL=45,MM=12;const id=Math.random();
  const w=document.createElement('div');w.className='gm-mem';p.appendChild(w);
- const h=hud(p,`<div class="gm-mstat"><span>⏱️ <b id="gmT">0</b>s</span><span>✅ <b id="gmF">0</b>/8</span><span>❌ <b id="gmM">0</b></span></div><div class="gm-fact" id="gmFact"></div>`);
- function deal(){const d=[...CARDS,...CARDS].map(c=>({c,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.c);found=0;miss=0;open=[];lock=false;state='play';
-  w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
-  h.querySelector('#gmF').textContent=0;h.querySelector('#gmM').textContent=0;t0=performance.now();clearInterval(iv);iv=setInterval(()=>{h.querySelector('#gmT').textContent=Math.floor((performance.now()-t0)/1000)},250);startRun('memoria');say('play')}
+ const h=hud(p,`<div class="gm-mstat"><span>🏅 <b id="gmL">1</b></span><span>⏱️ <b id="gmT">0</b>s</span><span>✅ <b id="gmF">0</b>/<i id="gmN">4</i></span><span>👆 <b id="gmM">0</b>/<i id="gmMM">12</i></span></div><div class="gm-fact" id="gmFact"></div>`);
+ const q=s=>h.querySelector(s);
+ function deal(l){if(l)L=l;[NP,TL,MM]=MEML[L];const pick=CARDS.map(c=>({c,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,NP).map(o=>o.c);
+  const d=[...pick,...pick].map(c=>({c,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.c);found=0;miss=0;moves=0;open=[];lock=false;state='play';
+  const cols=NP<=8?4:NP<=10?5:6;w.style.setProperty('--cols',cols);w.style.maxWidth=cols*104+'px';
+  w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}" style="animation-delay:${i*18}ms"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
+  q('#gmL').textContent=L;q('#gmN').textContent=NP;q('#gmMM').textContent=MM;q('#gmF').textContent=0;q('#gmM').textContent=0;q('#gmT').textContent=TL;q('#gmFact').classList.remove('on');
+  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria')}
  w.onclick=e=>{const b=e.target.closest('.gm-mc');if(!b||lock||b.classList.contains('up')||state!=='play')return;b.classList.add('up');sx('wing',.4);open.push(b);
-  if(open.length<2)return;const [a,c]=open;open=[];
-  if(a.dataset.c===c.dataset.c){found++;a.classList.add('ok');c.classList.add('ok');sx('coin',.8);buzz(10);h.querySelector('#gmF').textContent=found;
-   const k=CARDS.find(x=>x.id===a.dataset.c),f=h.querySelector('#gmFact');f.innerHTML=`<b>${esc(EN()?k.en:k.es)}</b> ${esc(EN()?k.fen:k.fes)}<small>${t('Fuente')}: ${t('Base de datos verificada de Colmillín')}</small>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
-   if(found===8)finish()}
-  else{miss++;h.querySelector('#gmM').textContent=miss;lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');lock=false},750)}};
- async function finish(){state='end';clearInterval(iv);const s=(performance.now()-t0)/1000;const score=Math.max(0,Math.round(80+Math.max(0,50-s)-Math.max(0,miss-4)*2));
-  setTimeout(async()=>{const res=await endRun('memoria',score);if(cur&&cur.id===id)result(G,res,deal)},700)}
- deal();return {id,stop(){clearInterval(iv)},_state:()=>({state,found,miss})}}
+  if(open.length<2)return;const [a,c]=open;open=[];moves++;q('#gmM').textContent=moves;
+  if(a.dataset.c===c.dataset.c){found++;a.classList.add('ok');c.classList.add('ok');sx('coin',.8);buzz(10);q('#gmF').textContent=found;
+   const k=CARDS.find(x=>x.id===a.dataset.c),f=q('#gmFact');f.innerHTML=`<b>${esc(EN()?k.en:k.es)}</b> ${esc(EN()?k.fen:k.fes)}<small>${t('Fuente')}: ${t('Base de datos verificada de Colmillín')}</small>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+   if(found===NP)finish(true)}
+  else{miss++;lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');lock=false},700)}
+  if(state==='play'&&moves>=MM&&found<NP)finish(false,'moves')};
+ function finish(pass,why){if(state!=='play')return;state='end';clearInterval(iv);const s=(performance.now()-t0)/1000;
+  const score=pass?Math.max(0,NP*8+Math.min(30,Math.floor(Math.max(0,TL-s)/3))+Math.max(0,MM-moves)):found*4;const lv=pass?L:0;
+  if(!pass){sx('game_over',.7);w.classList.add('lose')}
+  setTimeout(async()=>{w.classList.remove('lose');const res=await endRun('memoria',score,lv);if(!(cur&&cur.id===id))return;
+   if(pass&&L>=myLvl('memoria')&&L<LVMAX.memoria)lvlUp(T(`¡Nivel ${L+1} desbloqueado!`,`Level ${L+1} unlocked!`),T(`${MEML[L+1][0]} parejas · ${MEML[L+1][1]} s`,`${MEML[L+1][0]} pairs · ${MEML[L+1][1]} s`),lvKey(L+1));
+   const nx=pass?Math.min(LVMAX.memoria,L+1):L;
+   result(G,res,()=>deal(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):why==='time'?T(`⏱️ Se acabó el tiempo: repite el nivel ${L}`,`⏱️ Time is up: replay level ${L}`):T(`👆 Sin movimientos: repite el nivel ${L}`,`👆 Out of moves: replay level ${L}`)}</div>`,
+    pass&&L<LVMAX.memoria?T(`Nivel ${nx}`,`Level ${nx}`):T(`Repetir nivel ${L}`,`Replay level ${L}`))},pass?700:900)}
+ pickLevel(p,'memoria',l=>T(`${MEML[l][0]} parejas`,`${MEML[l][0]} pairs`),l=>deal(l));
+ return {id,stop(){clearInterval(iv)},_state:()=>({state,L,NP,TL,MM,found,miss,moves}),_deal:deal}}
 
 /* ===================== 4. TRIVIA HONDURAS ===================== */
 // Datos tomados solo de pagina-web/colmillin-ia/*.md (datos_generales y mas_destinos_fiestas_historia).
@@ -375,22 +460,53 @@ const QS=[
  ['¿Cuál es el símbolo de Cuero y Salado?','What is the symbol of Cuero y Salado?',['El manatí antillano','La guara roja','El tiburón ballena','El tucán'],['The Antillean manatee','The scarlet macaw','The whale shark','The toucan'],'Su símbolo es el manatí antillano, en peligro de extinción.','Its symbol is the Antillean manatee, an endangered species.',SRC2],
  ['¿Qué pez gigante e inofensivo se ve en Utila?','Which giant, harmless fish can be seen in Utila?',['El tiburón ballena','El pez espada','La barracuda','El pez león'],['The whale shark','The swordfish','The barracuda','The lionfish'],'El tiburón ballena: el pez más grande del mundo, pero inofensivo.','The whale shark: the biggest fish in the world, but harmless.',SRC2],
  ['¿Qué río de La Ceiba es famoso por el rafting?','Which La Ceiba river is famous for rafting?',['Río Cangrejal','Río Choluteca','Río Ulúa','Río Plátano'],['Cangrejal River','Choluteca River','Ulúa River','Plátano River'],'El río Cangrejal es de los más conocidos para hacer rafting.','The Cangrejal River is one of the best known for rafting.',SRC2]];
-function Trivia(p,G){let qs=[],i=0,score=0,tq=0,tim=0,state='play',ok=0;const id=Math.random();const N=8,TL=15;
+/* Trivia por niveles. El banco (234 preguntas con fuente) vive en Supabase: trivia_next entrega preguntas no vistas
+   sin decir cuál es la correcta y trivia_check la revisa. Las vistas se guardan en el servidor (cuentas) y en el teléfono (invitados).
+   Si falla el nivel, no avanza: repite el nivel con otras preguntas. Sin conexión usa las 24 de arriba (QS). */
+const TVN=5,tvNeed=l=>l<=2?3:4,tvTL=l=>Math.max(10,18-l);
+const TVK='hsg_tv_seen',tvSeen=()=>{try{return JSON.parse(localStorage.getItem(TVK)||'[]')}catch(e){return []}};
+function tvMark(ids){const s=new Set(tvSeen());ids.forEach(i=>s.add(i));localStorage.setItem(TVK,JSON.stringify([...s].slice(-600)))}
+const tvLk=q=>'L'+q[0].length+q[0].slice(0,12);
+async function tvFetch(l){try{const r=await SB().rpc('trivia_next',{lv:l,n:TVN,seen:tvSeen().filter(x=>typeof x==='number')});if(r.error)throw r.error;const d=r.data;
+  if(d.reset)localStorage.setItem(TVK,'[]');if(!d.qs||d.qs.length<TVN)throw 0;tvMark(d.qs.map(q=>q.id));return d.qs.map(q=>({id:q.id,cat:q.cat,q:[q.q_es,q.q_en],o:[q.o_es,q.o_en]}))}
+ catch(e){const seen=new Set(tvSeen());let pool=QS.filter(q=>!seen.has(tvLk(q)));if(pool.length<TVN){pool=QS.slice();localStorage.setItem(TVK,'[]')}
+  const pick=pool.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,TVN).map(o=>o.q);tvMark(pick.map(tvLk));
+  return pick.map(q=>{const perm=[0,1,2,3].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.k);return {local:q,q:[q[0],q[1]],o:[perm.map(k=>q[2][k]),perm.map(k=>q[3][k])]}})}}
+async function tvCheck(q,txt){if(q.local){const k=q.local;return {ok:txt===k[2][0]||txt===k[3][0],right_es:k[2][0],right_en:k[3][0],exp_es:k[4],exp_en:k[5],src:'colmillin-ia/'+k[6]}}
+ const r=await SB().rpc('trivia_check',{q:q.id,a:txt});if(r.error)throw r.error;return r.data}
+const CATN={geo:['🗺️ Geografía','🗺️ Geography'],his:['🏛️ Historia','🏛️ History'],cul:['🎭 Cultura','🎭 Culture'],nat:['🌿 Naturaleza','🌿 Nature'],com:['🫓 Comida','🫓 Food'],pue:['🤝 Pueblos','🤝 Peoples']};
+function Trivia(p,G){music('trivia');vWarm(LVWARM);let qs=[],i=0,score=0,tq=0,tim=0,state='ready',okN=0,L=1,L0=1,passed=0;const seenRun=[];const id=Math.random();
  const w=document.createElement('div');w.className='gm-tv';p.appendChild(w);
- function deal(){qs=QS.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,N).map(o=>o.q);i=0;score=0;ok=0;state='play';startRun('trivia');say('play');ask()}
- function ask(){const q=qs[i],e=EN();const opts=[0,1,2,3].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r);
-  w.innerHTML=`<div class="gm-tvh"><span>${i+1} / ${N}</span><span class="gm-tvs">⭐ <b>${score}</b></span></div><div class="gm-timer"><i id="gtT"></i></div>
-  <div class="gm-q"><img src="${P}c_point_h.webp" alt=""><p>${esc(e?q[1]:q[0])}</p></div>
-  <div class="gm-opts">${opts.map(o=>`<button type="button" class="gm-op" data-k="${o.k}">${esc((e?q[3]:q[2])[o.k])}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div>`;
-  tq=performance.now();clearInterval(tim);tim=setInterval(()=>{const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
+ async function level(l,fresh){L=l;i=0;okN=0;state='load';w.innerHTML=`<div class="gm-tvload"><img src="${P}c_point_h.webp" alt=""><b>${T(`Nivel ${L}`,`Level ${L}`)}</b><span>${T(`Acierta ${tvNeed(L)} de ${TVN} para pasar`,`Get ${tvNeed(L)} of ${TVN} right to pass`)}</span></div>`;
+  if(fresh){score=0;passed=0;L0=l;startRun('trivia')}
+  const got=await tvFetch(L);if(!(cur&&cur.id===id))return;qs=got;seenRun.push(...qs.map(q=>q.id||q.q[0]));state='play';ask()}
+ function ask(){const q=qs[i],e=EN()?1:0;
+  w.innerHTML=`<div class="gm-tvh"><span>🏅 ${T('Nivel','Level')} ${L} · ${i+1}/${TVN}</span><span class="gm-tvok">${'●'.repeat(okN)}${'○'.repeat(Math.max(0,tvNeed(L)-okN))}</span><span class="gm-tvs">⭐ <b>${score}</b></span></div><div class="gm-timer"><i id="gtT"></i></div>
+  <div class="gm-q"><img src="${P}c_point_h.webp" alt=""><p>${q.cat&&CATN[q.cat]?`<small>${CATN[q.cat][e]}</small>`:''}${esc(q.q[e])}</p></div>
+  <div class="gm-opts">${q.o[e].map((o,k)=>`<button type="button" class="gm-op" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div>`;
+  const TL=tvTL(L);tq=performance.now();clearInterval(tim);tim=setInterval(()=>{const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
   w.querySelectorAll('.gm-op').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
- function pick(k){if(w.querySelector('.gm-op[disabled]'))return;clearInterval(tim);const q=qs[i],left=Math.max(0,TL-(performance.now()-tq)/1000),right=k===0;
-  w.querySelectorAll('.gm-op').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('ok');else if(+b.dataset.k===k)b.classList.add('bad')});
-  if(right){ok++;score+=10+Math.min(5,Math.ceil(left/3));sx('coin',.8);buzz(10)}else{sx('tail_ouch',.6);buzz([30,20,30])}
-  const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(EN()?q[5]:q[4])}<small>${t('Fuente')}: colmillin-ia/${q[6]}</small><button class="gm-cta" type="button" id="gtN">${i+1<N?t('Siguiente'):t('Ver resultado')} ›</button>`;a.classList.add('on');
-  w.querySelector('.gm-tvs b').textContent=score;$('gtN').onclick=()=>{pop();i++;if(i<N)ask();else finish()}}
- async function finish(){state='end';const res=await endRun('trivia',score);if(cur&&cur.id===id)result(G,res,deal)}
- deal();return {id,stop(){clearInterval(tim)},key(e){if(/^[1-4]$/.test(e.key)){const b=w.querySelectorAll('.gm-op')[+e.key-1];b&&b.click()}if(e.key==='Enter'){const n=$('gtN');n&&n.click()}},_state:()=>({state,i,score})}}
+ async function pick(k){if(state!=='play'||w.querySelector('.gm-op[disabled]'))return;clearInterval(tim);const q=qs[i],e=EN()?1:0,left=Math.max(0,tvTL(L)-(performance.now()-tq)/1000);
+  w.querySelectorAll('.gm-op').forEach(b=>b.disabled=true);const txt=k>=0?q.o[e][k]:'';let r;
+  try{r=await tvCheck(q,txt)}catch(x){r={ok:false,right_es:'',right_en:'',exp_es:'No se pudo revisar la respuesta. Revisa tu conexión.',exp_en:'Could not check the answer. Check your connection.',src:''}}
+  if(!(cur&&cur.id===id))return;const right=!!r.ok,rt=e?r.right_en:r.right_es;
+  w.querySelectorAll('.gm-op').forEach(b=>{const o=q.o[e][+b.dataset.k];if(o===rt)b.classList.add('ok');else if(+b.dataset.k===k)b.classList.add('bad')});
+  if(right){okN++;score+=10+Math.min(5,Math.ceil(left/3));sx('coin',.8);buzz(10)}else{sx('tail_ouch',.6);buzz([30,20,30])}
+  const last=i+1>=TVN,fail=TVN-(i+1)<tvNeed(L)-okN;
+  const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(e?r.exp_en:r.exp_es)}${r.src?`<small>${t('Fuente')}: ${esc(r.src)}</small>`:''}<button class="gm-cta" type="button" id="gtN">${fail||(last&&L>=LVMAX.trivia)?t('Ver resultado'):last?T('Siguiente nivel','Next level'):t('Siguiente')} ›</button>`;a.classList.add('on');
+  w.querySelector('.gm-tvs b').textContent=score;w.querySelector('.gm-tvok').textContent='●'.repeat(okN)+'○'.repeat(Math.max(0,tvNeed(L)-okN));
+  $('gtN').onclick=()=>{pop();if(fail)return endLevel(false);i++;if(i<TVN)ask();else endLevel(true)}}
+ function endLevel(pass){if(pass){passed=L;const nx=Math.min(LVMAX.trivia,L+1);const up=L>=myLvl('trivia');
+   if(L>localLvl('trivia'))localStorage.setItem('hsg_lvl_trivia',L);
+   if(L<LVMAX.trivia){state='lvup';lvlUp(T(`¡Nivel ${nx}!`,`Level ${nx}!`),up?T('Nivel nuevo desbloqueado · preguntas más difíciles','New level unlocked · harder questions'):T('Preguntas más difíciles','Harder questions'),lvKey(nx));
+    return setTimeout(()=>{if(cur&&cur.id===id)level(nx,false)},1700)}}
+  finish(pass)}
+ async function finish(pass){state='end';clearInterval(tim);const res=await endRun('trivia',score,passed);if(!(cur&&cur.id===id))return;
+  result(G,res,()=>level(L,true),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T('🏆 ¡Terminaste todos los niveles!','🏆 You finished every level!'):T(`❌ Te faltaron respuestas para pasar el nivel ${L}. Vuelve a intentarlo con otras preguntas.`,`❌ Not enough right answers to pass level ${L}. Try again with other questions.`)}${passed?`<br>${T(`Niveles superados en esta partida: ${L0} a ${passed}`,`Levels beaten this game: ${L0} to ${passed}`)}`:''}</div>`,
+   T(`Repetir nivel ${L}`,`Replay level ${L}`))}
+ pickLevel(p,'trivia',l=>`${tvNeed(l)}/${TVN}`,l=>level(l,true));
+ return {id,stop(){clearInterval(tim)},key(e){if(/^[1-4]$/.test(e.key)){const b=w.querySelectorAll('.gm-op')[+e.key-1];b&&b.click()}if(e.key==='Enter'){const n=$('gtN');n&&n.click()}},
+  _state:()=>({state,i,L,score,okN,passed,ids:seenRun.slice()}),_qs:()=>qs}}
 
 /* ---------- arranque ---------- */
 function boot(){if(!H()){setTimeout(boot,300);return}

@@ -223,7 +223,7 @@ Object.assign(window.HS_EN,{
 "Rankings":"Rankings","Mi apodo":"My nickname","Récord de Honduras Secreta":"Honduras Secreta record",
 "Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).":"Coins have a daily cap so everyone moves forward evenly. First gold medal in a game or first place of the week: 1 ticket for the real prizes (up to 2 per week).",
 "Vuelo de Colmillín":"Colmillín Flight","Toca para aletear y esquiva los troncos":"Tap to flap and dodge the trunks","Atrapa la baleada":"Catch the baleada","Atrapa comida catracha, esquiva las piedras":"Catch Honduran food, dodge the rocks",
-"Memoria catracha":"Honduran memory","Encuentra las parejas y aprende datos":"Find the pairs and learn facts","Trivia Honduras":"Honduras trivia","8 preguntas con datos verificados":"8 questions with verified facts",
+"Memoria catracha":"Honduran memory","Encuentra las parejas y aprende datos":"Find the pairs and learn facts","Trivia Honduras":"Honduras trivia","8 preguntas con datos verificados":"8 questions with verified facts","Preguntas verificadas por niveles, sin repetir":"Verified questions by level, no repeats","Vuela por los lugares de Honduras":"Fly across the places of Honduras",
 "Cerrar":"Close","Volver":"Back","Histórico":"All time","Semana":"Week","Hoy":"Today","Cargando…":"Loading…","tú":"you","Jugar":"Play",
 "Crea tu cuenta para salir en el ranking.":"Create your account to appear in the ranking.","Nadie ha jugado todavía. ¡Sé el primero!":"Nobody has played yet. Be the first!",
 "Solo se muestran apodos, nunca correos ni nombres completos.":"Only nicknames are shown, never emails or full names.",
