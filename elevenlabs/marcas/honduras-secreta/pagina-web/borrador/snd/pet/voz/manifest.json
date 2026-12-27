@@ -47,6 +47,54 @@
    "en_txt": "Look at me! I woke up super handsome today",
    "dur": 2.66,
    "dur_en": 3.4
+  },
+  {
+   "es": "snd/pet/voz/hola_7.mp3",
+   "es_txt": "¡Hola, explorador! ¿Qué aventura hacemos hoy?",
+   "en": "snd/pet/voz/hola_7_en.mp3",
+   "en_txt": "Hi, explorer! What adventure shall we have today?",
+   "dur": 2.22,
+   "dur_en": 2.53
+  },
+  {
+   "es": "snd/pet/voz/hola_8.mp3",
+   "es_txt": "¡Volviste! Mis plumas se pusieron felices",
+   "en": "snd/pet/voz/hola_8_en.mp3",
+   "en_txt": "You're back! My feathers got all happy",
+   "dur": 2.93,
+   "dur_en": 2.82
+  },
+  {
+   "es": "snd/pet/voz/hola_9.mp3",
+   "es_txt": "¡Hola, hola! Te guardé un dato curioso",
+   "en": "snd/pet/voz/hola_9_en.mp3",
+   "en_txt": "Hello, hello! I saved you a fun fact",
+   "dur": 2.48,
+   "dur_en": 2.74
+  },
+  {
+   "es": "snd/pet/voz/hola_10.mp3",
+   "es_txt": "¡Qué bueno verte! Ya te extrañaba",
+   "en": "snd/pet/voz/hola_10_en.mp3",
+   "en_txt": "So good to see you! I missed you",
+   "dur": 2.17,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/hola_11.mp3",
+   "es_txt": "¡Hola! Hoy me siento con ganas de jugar",
+   "en": "snd/pet/voz/hola_11_en.mp3",
+   "en_txt": "Hi! Today I feel like playing",
+   "dur": 2.87,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/hola_12.mp3",
+   "es_txt": "¡Bienvenido a mi árbol! Pasa adelante",
+   "en": "snd/pet/voz/hola_12_en.mp3",
+   "en_txt": "Welcome to my tree! Come on in",
+   "dur": 2.59,
+   "dur_en": 1.96
   }
  ],
  "head": [
@@ -121,6 +169,38 @@
    "en": "snd/pet/voz/head_9_en.mp3",
    "en_txt": "So awesome! Just a little more, please",
    "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/head_10.mp3",
+   "es_txt": "¡Ay, me despeinas el copete!",
+   "en": "snd/pet/voz/head_10_en.mp3",
+   "en_txt": "Hey, you're messing up my crest!",
+   "dur": 1.91,
+   "dur_en": 1.85
+  },
+  {
+   "es": "snd/pet/voz/head_11.mp3",
+   "es_txt": "¡Ahí mero, ahí mero! Qué rico",
+   "en": "snd/pet/voz/head_11_en.mp3",
+   "en_txt": "Right there, right there! So nice",
+   "dur": 1.8,
+   "dur_en": 2.32
+  },
+  {
+   "es": "snd/pet/voz/head_12.mp3",
+   "es_txt": "¡Cuidado con mi sombrero!",
+   "en": "snd/pet/voz/head_12_en.mp3",
+   "en_txt": "Careful with my hat!",
+   "dur": 1.25,
+   "dur_en": 1.44
+  },
+  {
+   "es": "snd/pet/voz/head_13.mp3",
+   "es_txt": "Me encanta que me acaricies la cabecita",
+   "en": "snd/pet/voz/head_13_en.mp3",
+   "en_txt": "I love it when you pat my little head",
+   "dur": 1.96,
+   "dur_en": 2.43
   }
  ],
  "belly": [
@@ -203,6 +283,38 @@
    "en": "snd/pet/voz/belly_10_en.mp3",
    "en_txt": "Hahaha, not even the wind tickles me this much!",
    "dur_en": 3.4
+  },
+  {
+   "es": "snd/pet/voz/belly_11.mp3",
+   "es_txt": "¡En la pancita no! ¡Me da risa!",
+   "en": "snd/pet/voz/belly_11_en.mp3",
+   "en_txt": "Not the tummy! It makes me giggle!",
+   "dur": 2.9,
+   "dur_en": 2.43
+  },
+  {
+   "es": "snd/pet/voz/belly_12.mp3",
+   "es_txt": "¡Cosquillas, cosquillas! ¡Me rindo!",
+   "en": "snd/pet/voz/belly_12_en.mp3",
+   "en_txt": "Tickle, tickle! Okay, I give up!",
+   "dur": 2.72,
+   "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/belly_13.mp3",
+   "es_txt": "¡Ay, que me haces reír!",
+   "en": "snd/pet/voz/belly_13_en.mp3",
+   "en_txt": "Oh, you're making me laugh!",
+   "dur": 1.31,
+   "dur_en": 1.46
+  },
+  {
+   "es": "snd/pet/voz/belly_14.mp3",
+   "es_txt": "Mi panza es de goma, ¡boing!",
+   "en": "snd/pet/voz/belly_14_en.mp3",
+   "en_txt": "My tummy is bouncy, boing!",
+   "dur": 2.61,
+   "dur_en": 2.43
   }
  ],
  "fall": [
@@ -413,6 +525,30 @@
    "en_txt": "Your cuddles are my favorite",
    "dur": 1.85,
    "dur_en": 1.8
+  },
+  {
+   "es": "snd/pet/voz/stroke_7.mp3",
+   "es_txt": "Mmm… qué cariñito tan rico",
+   "en": "snd/pet/voz/stroke_7_en.mp3",
+   "en_txt": "Mmm… what a nice cuddle",
+   "dur": 2.04,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/stroke_8.mp3",
+   "es_txt": "Así, suavecito, me encanta",
+   "en": "snd/pet/voz/stroke_8_en.mp3",
+   "en_txt": "Like that, nice and soft, I love it",
+   "dur": 1.57,
+   "dur_en": 2.06
+  },
+  {
+   "es": "snd/pet/voz/stroke_9.mp3",
+   "es_txt": "Ronroneo como gatito… ¡pero soy guara!",
+   "en": "snd/pet/voz/stroke_9_en.mp3",
+   "en_txt": "I'm purring like a kitten… but I'm a macaw!",
+   "dur": 2.77,
+   "dur_en": 3.0
   }
  ],
  "hug": [
@@ -463,6 +599,30 @@
    "en_txt": "Your hugs are the best in the world",
    "dur": 2.04,
    "dur_en": 1.99
+  },
+  {
+   "es": "snd/pet/voz/hug_7.mp3",
+   "es_txt": "¡Abrazo de oso… digo, de guara!",
+   "en": "snd/pet/voz/hug_7_en.mp3",
+   "en_txt": "Bear hug… I mean, macaw hug!",
+   "dur": 2.12,
+   "dur_en": 2.66
+  },
+  {
+   "es": "snd/pet/voz/hug_8.mp3",
+   "es_txt": "¡Qué abrazo tan calientito!",
+   "en": "snd/pet/voz/hug_8_en.mp3",
+   "en_txt": "What a warm, cozy hug!",
+   "dur": 1.88,
+   "dur_en": 1.72
+  },
+  {
+   "es": "snd/pet/voz/hug_9.mp3",
+   "es_txt": "¡Te quiero un montón, amigo!",
+   "en": "snd/pet/voz/hug_9_en.mp3",
+   "en_txt": "I like you so much, friend!",
+   "dur": 1.59,
+   "dur_en": 1.83
   }
  ],
  "dizzy": [
@@ -787,6 +947,30 @@
    "en_txt": "Oh, I'm so, so sleepy…",
    "dur": 2.27,
    "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/sleepy_6.mp3",
+   "es_txt": "Ay, se me cierran los ojitos",
+   "en": "snd/pet/voz/sleepy_6_en.mp3",
+   "en_txt": "Oh, my eyes are closing",
+   "dur": 1.7,
+   "dur_en": 1.85
+  },
+  {
+   "es": "snd/pet/voz/sleepy_7.mp3",
+   "es_txt": "Creo que necesito una siestita",
+   "en": "snd/pet/voz/sleepy_7_en.mp3",
+   "en_txt": "I think I need a little nap",
+   "dur": 1.7,
+   "dur_en": 1.59
+  },
+  {
+   "es": "snd/pet/voz/sleepy_8.mp3",
+   "es_txt": "Tengo un sueño de oso",
+   "en": "snd/pet/voz/sleepy_8_en.mp3",
+   "en_txt": "I'm as sleepy as a bear",
+   "dur": 1.72,
+   "dur_en": 1.99
   }
  ],
  "hungry": [
@@ -869,6 +1053,54 @@
    "en": "snd/pet/voz/hungry_10_en.mp3",
    "en_txt": "If I don't eat, I'll faint… well, maybe not",
    "dur_en": 3.47
+  },
+  {
+   "es": "snd/pet/voz/hungry_11.mp3",
+   "es_txt": "¡Tengo hambre! ¿Hay tajaditas?",
+   "en": "snd/pet/voz/hungry_11_en.mp3",
+   "en_txt": "I'm hungry! Are there plantain chips?",
+   "dur": 2.09,
+   "dur_en": 2.51
+  },
+  {
+   "es": "snd/pet/voz/hungry_12.mp3",
+   "es_txt": "Mi pancita dice: ¡baleada, baleada!",
+   "en": "snd/pet/voz/hungry_12_en.mp3",
+   "en_txt": "My tummy says: baleada, baleada!",
+   "dur": 2.56,
+   "dur_en": 2.43
+  },
+  {
+   "es": "snd/pet/voz/hungry_13.mp3",
+   "es_txt": "¿Me das algo de comer, porfa?",
+   "en": "snd/pet/voz/hungry_13_en.mp3",
+   "en_txt": "Can I have something to eat, please?",
+   "dur": 1.59,
+   "dur_en": 1.85
+  },
+  {
+   "es": "snd/pet/voz/hungry_14.mp3",
+   "es_txt": "¡Se me antoja un mango maduro!",
+   "en": "snd/pet/voz/hungry_14_en.mp3",
+   "en_txt": "I'm craving a ripe mango!",
+   "dur": 1.83,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/hungry_15.mp3",
+   "es_txt": "Tengo hambre de explorador",
+   "en": "snd/pet/voz/hungry_15_en.mp3",
+   "en_txt": "I've got an explorer's appetite",
+   "dur": 1.36,
+   "dur_en": 2.14
+  },
+  {
+   "es": "snd/pet/voz/hungry_16.mp3",
+   "es_txt": "¡Mi plato está más vacío que una piñata rota!",
+   "en": "snd/pet/voz/hungry_16_en.mp3",
+   "en_txt": "My plate is emptier than a broken piñata!",
+   "dur": 2.59,
+   "dur_en": 3.32
   }
  ],
  "dirty": [
@@ -1001,6 +1233,38 @@
    "en": "snd/pet/voz/eat_11_en.mp3",
    "en_txt": "Mmm! This is feather-licking good!",
    "dur_en": 3.08
+  },
+  {
+   "es": "snd/pet/voz/eat_12.mp3",
+   "es_txt": "¡Mmm, qué sabroso!",
+   "en": "snd/pet/voz/eat_12_en.mp3",
+   "en_txt": "Mmm, so tasty!",
+   "dur": 1.41,
+   "dur_en": 2.04
+  },
+  {
+   "es": "snd/pet/voz/eat_13.mp3",
+   "es_txt": "¡Gracias! Me encantó",
+   "en": "snd/pet/voz/eat_13_en.mp3",
+   "en_txt": "Thanks! I loved it",
+   "dur": 1.59,
+   "dur_en": 0.89
+  },
+  {
+   "es": "snd/pet/voz/eat_14.mp3",
+   "es_txt": "¡Ñam ñam ñam! ¡Más, más!",
+   "en": "snd/pet/voz/eat_14_en.mp3",
+   "en_txt": "Yum yum yum! More, more!",
+   "dur": 2.12,
+   "dur_en": 2.43
+  },
+  {
+   "es": "snd/pet/voz/eat_15.mp3",
+   "es_txt": "¡Esto sabe a fiesta catracha!",
+   "en": "snd/pet/voz/eat_15_en.mp3",
+   "en_txt": "This tastes like a Honduran party!",
+   "dur": 2.09,
+   "dur_en": 2.3
   }
  ],
  "full": [
@@ -1093,6 +1357,46 @@
    "en": "snd/pet/voz/bath_7_en.mp3",
    "en_txt": "Glub, glub! Look at me, I am a Honduran duck!",
    "dur_en": 3.08
+  },
+  {
+   "es": "snd/pet/voz/bath_8.mp3",
+   "es_txt": "¡Burbujas! ¡Me encantan las burbujas!",
+   "en": "snd/pet/voz/bath_8_en.mp3",
+   "en_txt": "Bubbles! I love bubbles!",
+   "dur": 2.32,
+   "dur_en": 2.19
+  },
+  {
+   "es": "snd/pet/voz/bath_9.mp3",
+   "es_txt": "Frótame las alas, porfa",
+   "en": "snd/pet/voz/bath_9_en.mp3",
+   "en_txt": "Scrub my wings, please",
+   "dur": 1.31,
+   "dur_en": 1.65
+  },
+  {
+   "es": "snd/pet/voz/bath_10.mp3",
+   "es_txt": "¡Chapuzón! ¡Qué rico el agua!",
+   "en": "snd/pet/voz/bath_10_en.mp3",
+   "en_txt": "Splish, splash! The water is lovely!",
+   "dur": 2.43,
+   "dur_en": 2.66
+  },
+  {
+   "es": "snd/pet/voz/bath_11.mp3",
+   "es_txt": "¡Ay, me entró espuma en el pico!",
+   "en": "snd/pet/voz/bath_11_en.mp3",
+   "en_txt": "Oops, I got foam in my beak!",
+   "dur": 1.96,
+   "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/bath_12.mp3",
+   "es_txt": "Cántame algo mientras me bañas",
+   "en": "snd/pet/voz/bath_12_en.mp3",
+   "en_txt": "Sing me something while you bathe me",
+   "dur": 1.7,
+   "dur_en": 2.43
   }
  ],
  "bathDone": [
@@ -1151,6 +1455,30 @@
    "en": "snd/pet/voz/bathdone_7_en.mp3",
    "en_txt": "I smell like soap and pine trees!",
    "dur_en": 2.72
+  },
+  {
+   "es": "snd/pet/voz/bathdone_8.mp3",
+   "es_txt": "¡Quedé reluciente como estrella!",
+   "en": "snd/pet/voz/bathdone_8_en.mp3",
+   "en_txt": "I'm all sparkly, like a star!",
+   "dur": 1.91,
+   "dur_en": 1.91
+  },
+  {
+   "es": "snd/pet/voz/bathdone_9.mp3",
+   "es_txt": "¡Ahora sí, guapo y limpiecito!",
+   "en": "snd/pet/voz/bathdone_9_en.mp3",
+   "en_txt": "Now I'm handsome and squeaky clean!",
+   "dur": 2.14,
+   "dur_en": 2.4
+  },
+  {
+   "es": "snd/pet/voz/bathdone_10.mp3",
+   "es_txt": "¡Gracias por el baño! Huelo riquísimo",
+   "en": "snd/pet/voz/bathdone_10_en.mp3",
+   "en_txt": "Thanks for the bath! I smell amazing",
+   "dur": 2.61,
+   "dur_en": 2.3
   }
  ],
  "wake": [
@@ -1209,6 +1537,38 @@
    "en": "snd/pet/voz/wake_7_en.mp3",
    "en_txt": "Is it morning already? I was dreaming about mangoes",
    "dur_en": 3.24
+  },
+  {
+   "es": "snd/pet/voz/wake_8.mp3",
+   "es_txt": "¡Buenos días! Ya tengo energía",
+   "en": "snd/pet/voz/wake_8_en.mp3",
+   "en_txt": "Good morning! I'm full of energy",
+   "dur": 2.12,
+   "dur_en": 2.22
+  },
+  {
+   "es": "snd/pet/voz/wake_9.mp3",
+   "es_txt": "¡Desperté con ganas de aventura!",
+   "en": "snd/pet/voz/wake_9_en.mp3",
+   "en_txt": "I woke up ready for adventure!",
+   "dur": 1.96,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/wake_10.mp3",
+   "es_txt": "¡Ay, qué buena siesta!",
+   "en": "snd/pet/voz/wake_10_en.mp3",
+   "en_txt": "What a great nap! I feel brand new",
+   "dur": 1.57,
+   "dur_en": 2.27
+  },
+  {
+   "es": "snd/pet/voz/wake_11.mp3",
+   "es_txt": "¡Ya amaneció! ¿Desayunamos?",
+   "en": "snd/pet/voz/wake_11_en.mp3",
+   "en_txt": "The sun is up! Breakfast?",
+   "dur": 1.88,
+   "dur_en": 2.25
   }
  ],
  "sleep": [
@@ -1267,6 +1627,38 @@
    "en": "snd/pet/voz/sleep_7_en.mp3",
    "en_txt": "Good night, my favorite little buddy",
    "dur_en": 2.17
+  },
+  {
+   "es": "snd/pet/voz/sleep_8.mp3",
+   "es_txt": "Buenas noches, que descanses",
+   "en": "snd/pet/voz/sleep_8_en.mp3",
+   "en_txt": "Good night, sleep well",
+   "dur": 1.78,
+   "dur_en": 1.23
+  },
+  {
+   "es": "snd/pet/voz/sleep_9.mp3",
+   "es_txt": "A soñar con playas de Roatán…",
+   "en": "snd/pet/voz/sleep_9_en.mp3",
+   "en_txt": "Time to dream of Roatán beaches…",
+   "dur": 1.85,
+   "dur_en": 2.3
+  },
+  {
+   "es": "snd/pet/voz/sleep_10.mp3",
+   "es_txt": "Hasta mañana, amigo",
+   "en": "snd/pet/voz/sleep_10_en.mp3",
+   "en_txt": "See you tomorrow, friend",
+   "dur": 1.02,
+   "dur_en": 1.15
+  },
+  {
+   "es": "snd/pet/voz/sleep_11.mp3",
+   "es_txt": "Shhh… la guara se va a dormir",
+   "en": "snd/pet/voz/sleep_11_en.mp3",
+   "en_txt": "Shhh… the macaw is going to sleep",
+   "dur": 1.91,
+   "dur_en": 2.4
   }
  ],
  "asleepTap": [
@@ -1335,6 +1727,38 @@
    "en_txt": "I'm the ball champion!",
    "dur": 2.4,
    "dur_en": 1.96
+  },
+  {
+   "es": "snd/pet/voz/play_5.mp3",
+   "es_txt": "¡A jugar! ¡Tírame la pelota!",
+   "en": "snd/pet/voz/play_5_en.mp3",
+   "en_txt": "Let's play! Throw me the ball!",
+   "dur": 2.06,
+   "dur_en": 2.12
+  },
+  {
+   "es": "snd/pet/voz/play_6.mp3",
+   "es_txt": "¡Mira cómo la paro con el pico!",
+   "en": "snd/pet/voz/play_6_en.mp3",
+   "en_txt": "Watch me stop it with my beak!",
+   "dur": 2.19,
+   "dur_en": 1.88
+  },
+  {
+   "es": "snd/pet/voz/play_7.mp3",
+   "es_txt": "¡Gol de la H! ¡Golazo!",
+   "en": "snd/pet/voz/play_7_en.mp3",
+   "en_txt": "Goal for Honduras! What a goal!",
+   "dur": 2.32,
+   "dur_en": 3.55
+  },
+  {
+   "es": "snd/pet/voz/play_8.mp3",
+   "es_txt": "¡Esta vez te gano, ya verás!",
+   "en": "snd/pet/voz/play_8_en.mp3",
+   "en_txt": "This time I'll win, you'll see!",
+   "dur": 1.7,
+   "dur_en": 2.43
   }
  ],
  "playEnd": [
@@ -1369,6 +1793,30 @@
    "en_txt": "Playing with you is the best!",
    "dur": 2.69,
    "dur_en": 2.06
+  },
+  {
+   "es": "snd/pet/voz/playend_5.mp3",
+   "es_txt": "¡Qué partidazo! Me cansé feliz",
+   "en": "snd/pet/voz/playend_5_en.mp3",
+   "en_txt": "What a game! I'm happily tired",
+   "dur": 2.72,
+   "dur_en": 2.25
+  },
+  {
+   "es": "snd/pet/voz/playend_6.mp3",
+   "es_txt": "¡Eres muy bueno jugando!",
+   "en": "snd/pet/voz/playend_6_en.mp3",
+   "en_txt": "You're really good at playing!",
+   "dur": 1.59,
+   "dur_en": 1.49
+  },
+  {
+   "es": "snd/pet/voz/playend_7.mp3",
+   "es_txt": "¡Gracias por jugar conmigo!",
+   "en": "snd/pet/voz/playend_7_en.mp3",
+   "en_txt": "Thanks for playing with me!",
+   "dur": 1.52,
+   "dur_en": 1.44
   }
  ],
  "tired": [

@@ -301,6 +301,30 @@
    "fe": "snd/juegos/voz/x/gstart_5_en.mp3",
    "te": "Here we go! Wheee!",
    "de": 2.4
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_6.mp3",
+   "t": "¡Listos, plumas arriba!",
+   "d": 1.91,
+   "fe": "snd/juegos/voz/x/gstart_6_en.mp3",
+   "te": "Ready, feathers up!",
+   "de": 1.49
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_7.mp3",
+   "t": "¡Respira hondo y a darle!",
+   "d": 2.04,
+   "fe": "snd/juegos/voz/x/gstart_7_en.mp3",
+   "te": "Take a deep breath and go!",
+   "de": 2.25
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_8.mp3",
+   "t": "¡Tú puedes, campeón!",
+   "d": 1.18,
+   "fe": "snd/juegos/voz/x/gstart_8_en.mp3",
+   "te": "You've got this, champ!",
+   "de": 1.07
   }
  ],
  "gRec": [
@@ -419,6 +443,22 @@
    "fe": "snd/juegos/voz/x/galmost_4_en.mp3",
    "te": "That was so close! Go again!",
    "de": 2.48
+  },
+  {
+   "f": "snd/juegos/voz/x/galmost_5.mp3",
+   "t": "¡Uf, casi lo logras!",
+   "d": 1.65,
+   "fe": "snd/juegos/voz/x/galmost_5_en.mp3",
+   "te": "Phew, you almost made it!",
+   "de": 1.72
+  },
+  {
+   "f": "snd/juegos/voz/x/galmost_6.mp3",
+   "t": "¡Estuviste cerquísima! Otra vez",
+   "d": 2.48,
+   "fe": "snd/juegos/voz/x/galmost_6_en.mp3",
+   "te": "You were so close! Again",
+   "de": 2.35
   }
  ],
  "gEnd": [
@@ -453,6 +493,30 @@
    "fe": "snd/juegos/voz/x/gend_4_en.mp3",
    "te": "Well played! I loved it",
    "de": 1.78
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_5.mp3",
+   "t": "¡Bien hecho! Cada partida te hace mejor",
+   "d": 2.56,
+   "fe": "snd/juegos/voz/x/gend_5_en.mp3",
+   "te": "Well done! Every game makes you better",
+   "de": 2.27
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_6.mp3",
+   "t": "¡Qué buena partida! ¿Otra?",
+   "d": 1.59,
+   "fe": "snd/juegos/voz/x/gend_6_en.mp3",
+   "te": "What a great game! Another one?",
+   "de": 2.35
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_7.mp3",
+   "t": "¡Me encantó verte jugar!",
+   "d": 1.46,
+   "fe": "snd/juegos/voz/x/gend_7_en.mp3",
+   "te": "I loved watching you play!",
+   "de": 1.93
   }
  ],
  "gLvUp": [
@@ -505,6 +569,30 @@
    "fe": "snd/juegos/voz/x/glose_3_en.mp3",
    "te": "Deep breath, macaw… we'll beat the next one!",
    "de": 2.66
+  },
+  {
+   "f": "snd/juegos/voz/x/glose_4.mp3",
+   "t": "¡Ánimo! Los campeones también fallan",
+   "d": 2.4,
+   "fe": "snd/juegos/voz/x/glose_4_en.mp3",
+   "te": "Cheer up! Champions miss too",
+   "de": 1.91
+  },
+  {
+   "f": "snd/juegos/voz/x/glose_5.mp3",
+   "t": "Tranquilo, la próxima sale mejor",
+   "d": 1.7,
+   "fe": "snd/juegos/voz/x/glose_5_en.mp3",
+   "te": "Don't worry, the next one will go better",
+   "de": 2.38
+  },
+  {
+   "f": "snd/juegos/voz/x/glose_6.mp3",
+   "t": "¡No te rindas! Yo creo en ti",
+   "d": 2.25,
+   "fe": "snd/juegos/voz/x/glose_6_en.mp3",
+   "te": "Don't give up! I believe in you",
+   "de": 2.01
   }
  ],
  "gOuch": [

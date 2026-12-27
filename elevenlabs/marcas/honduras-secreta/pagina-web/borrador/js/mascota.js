@@ -162,7 +162,7 @@ function build(){
     <div class="dirt" id="pwDirt"></div><span class="blush l"></span><span class="blush r"></span>
     <div class="acc"><img class="L" data-s="body" alt=""><img class="L" data-s="neck" alt=""><img class="L" data-s="eyes" alt=""></div><div class="acc hatw"><img class="L" data-s="hat" alt=""></div></div>
   </div></div>
- <div class="pw-ai notr" id="pwAi" aria-live="polite"></div><div class="pw-fx" id="pwFx"></div><div class="pw-ring" id="pwRing"></div><div class="pw-tip" id="pwTip"></div><div class="pw-parrot" id="pwParrot"></div><div class="pw-lv" id="pwLv"><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="pw-ai notr" id="pwAi" aria-live="polite"></div><div class="pw-fx" id="pwFx"></div><div class="pw-ring" id="pwRing"></div><div class="pw-tip" id="pwTip"></div><div class="pw-parrot" id="pwParrot"></div><div class="pw-lv" id="pwLv"><i></i><i></i><i></i><i></i><i></i></div><div class="pw-vs" id="pwVs" aria-live="polite"><i class="dot"></i><span></span><button type="button" class="t" hidden>✍️</button><button type="button" class="e">⏹</button></div>
  <div class="pw-tray" id="pwTray"></div>
  <form class="pw-talk" id="pwTalk"><button class="pw-mic" id="pwMic" type="button" aria-label="Hablar con Colmillín por voz">🎙️</button><input id="pwIn" maxlength="200" autocomplete="off" placeholder="Escríbele a Colmillín…" aria-label="Escríbele a Colmillín"><button class="pw-send" aria-label="Enviar">➤</button></form>
  <div class="pw-dock" id="pwDock">
@@ -186,7 +186,7 @@ function build(){
  r.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>action(b.dataset.a,b));
  $('pwPX').onclick=closePanel;
  $('pwTalk').onsubmit=e=>{e.preventDefault();const v=$('pwIn').value.trim();if(!v)return;$('pwIn').value='';aiAsk(v)};
- $('pwMic').onclick=voiceToggle;
+ $('pwMic').onclick=voiceToggle;$('pwVs').querySelector('.e').onclick=()=>{vS&&vS.end()};$('pwVs').querySelector('.t').onclick=()=>{vS&&vS.end();talkUI(true);setTimeout(()=>$('pwIn').focus(),80)};
  touchSetup();
  ['gesturestart','gesturechange'].forEach(t=>r.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  r.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
@@ -383,7 +383,7 @@ function action(a,b){pop();buzz(8);lastTouch=now();if(a!=='feed')tray(false);if(
  if(a==='bath')return bathing?bathEnd(false):bathStart();
  if(a==='light')return light();
  if(a==='play')return play();
- if(a==='talk')return talkUI(!$('pwTalk').classList.contains('on'));
+ if(a==='talk'){if(vS){vS.end();return talkUI(false)}return voiceToggle()}
  if(a==='parrot')return parrot(b)}
 /* comer: arrastrar la comida a su pico */
 function tray(on){const t=$('pwTray');t.classList.toggle('on',on);elRoot.querySelector('[data-a=feed]').classList.toggle('on',on);if(!on)return;
@@ -477,32 +477,40 @@ function mouth(ms){talking=true;setTimeout(ambVol,0);petEl().classList.add('talk
  mouthT=setInterval(()=>{let open;if(aiV&&aiV.getOutputVolume){try{vol=aiV.getOutputVolume()}catch(e){vol=0}open=vol>.04}else if(vzBusy()&&vzAn){vol=vzLevel();open=vol>.06}else open=k++%2===0;
   if(!(AN.cur&&AN.cur.n==='talk'))spr(open?'talk':'base');if(ms&&now()-t0>ms)stopMouth()},120)}
 function stopMouth(){clearInterval(mouthT);talking=false;setTimeout(ambVol,0);petEl().classList.remove('talking');if(AN.cur&&AN.cur.n==='talk')anPlay('idle',{loop:1});if(!busyAnim)pose(idlePose())}
-async function aiAsk(t){say('…',0,true);try{await H.loadAI();const {Conversation}=window.ElevenLabsClient;
+const offAns=t=>{const R=window.HSResp,L=EN()?'en':'es';return R?(R.find(t,L)||R.dunno(L)).replace(/<[^>]+>/g,''):(EN()?'My feathers got tangled… can you say that again?':'Se me enredaron las plumas… ¿me lo dices otra vez?')};
+async function aiAsk(t){if(!navigator.onLine){const r=offAns(t);say(r,Math.min(9000,2500+r.length*55),true);mouth(Math.min(4000,600+r.length*40));return}
+ say('…',0,true);clearTimeout(aiAsk.to);aiAsk.to=setTimeout(()=>{if($('pwAi').textContent==='…'){const r=offAns(t);say(r,Math.min(9000,2500+r.length*55),true)}},12000);
+ if(aiV){try{aiV.sendUserMessage(t);return}catch(e){}}
+ try{await H.loadAI();const {Conversation}=window.ElevenLabsClient;
   if(!aiT){aiT=await Conversation.startSession({agentId:H.AGENT,textOnly:true,connectionType:'websocket',overrides:EN()?{agent:{language:'en'}}:undefined,onMessage:aiMsg,onDisconnect:()=>{aiT=null},onError:()=>{}});aiCtx(aiT)}
   aiCtx(aiT);aiT.sendUserMessage(t);H.track('pet_chat',t.slice(0,60))}
- catch(e){aiT=null;say('Se me enredaron las plumas… ¿me lo dices otra vez?',3000)}}
-async function voiceToggle(){const b=$('pwMic');if(aiV){try{await aiV.endSession()}catch(e){}return}
- vzStop();b.disabled=true;tip('Conectando…',2000);
- /* el micrófono se pide en el mismo toque (Android/iOS) y se despiertan los contextos de audio */
- let pre=null;const preP=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}):Promise.reject(new Error('NotAllowedError'));
+ catch(e){aiT=null;const r=offAns(t);say(r,Math.min(9000,2500+r.length*55),true)}}
+/* voz: "Hablar" o 🎙️ = micrófono pedido en el mismo toque y conversación enseguida (js/voz.js) */
+let vS=null;const VST={connecting:['Conectando…','Connecting…'],listening:['🎙️ Te escucho…','🎙️ I\'m listening…'],thinking:['💭 Pensando…','💭 Thinking…'],speaking:['🦜 Colmillín está hablando…','🦜 Colmillín is talking…'],
+ noaudio:['No me llega tu voz 🎙️','I can\'t hear you 🎙️'],reconnecting:['Reconectando…','Reconnecting…']};
+function vsUI(k){const b=$('pwMic'),v=$('pwVs'),x=VST[k];
+ if(x){v.className='pw-vs on '+k;v.querySelector('span').textContent=x[EN()?1:0];v.querySelector('.t').hidden=k!=='noaudio';b.classList.add('on');b.textContent='⏹';
+  $('pwLv').classList.toggle('on',k==='listening'||k==='noaudio');if(k==='speaking')mouth(0);else if(aiV&&talking&&!vzBusy())stopMouth()}
+ else{v.className='pw-vs';b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on');if(talking&&!vzBusy())stopMouth()}}
+function vHelp(html){let h=$('pwVh');if(!h){h=document.createElement('div');h.id='pwVh';h.className='pw-vhelp';elRoot.appendChild(h)}
+ h.innerHTML=html;h.hidden=false;h.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{h.hidden=true;if(x.dataset.x==='w'){talkUI(true);setTimeout(()=>$('pwIn').focus(),80)}if(x.dataset.x==='r')voiceToggle()})}
+function voiceToggle(){if(vS){vS.end();return}
+ if(!window.HSVoz){H.toast(EN()?'One second, voice is loading…':'Un segundito, la voz está cargando…');return}
+ vzStop();const h=$('pwVh');if(h)h.hidden=true;
+ if(aiT){try{aiT.endSession()}catch(e){}aiT=null}
  try{ac().resume().catch(()=>{})}catch(e){}
- try{pre=await preP;await H.loadAI();if(aiT){try{await aiT.endSession()}catch(e){}aiT=null}const {Conversation}=window.ElevenLabsClient;
-  const first=EN()?"Hi! It's me, Colmillín! What shall we do today?":`¡Hola${H.prof&&H.prof.name?', '+H.prof.name:''}! Soy Colmillín, ¿qué hacemos hoy?`;
-  const opts={agentId:H.AGENT,overrides:{agent:EN()?{language:'en',firstMessage:first}:{firstMessage:first}},onMessage:m=>{if(m&&(m.source==='user'||m.role==='user'))tip(EN()?'💭 Thinking…':'💭 Pensando…',4000);aiMsg(m)},
-   onModeChange:({mode})=>{if(mode==='speaking'){mouth(0);$('pwLv').classList.remove('on');tip(EN()?'🦜 Colmillín is talking…':'🦜 Colmillín está hablando…',1600)}else{stopMouth();$('pwLv').classList.add('on');tip('🎙️ Te escucho… habla cuando quieras',2500)}},
-   onDisconnect:()=>{aiV=null;stopMouth();b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on')},
-   onError:()=>{}};
-  /* WebRTC primero (mejor eco y micrófono en teléfonos); si no conecta, websocket */
-  try{aiV=await Conversation.startSession({...opts,connectionType:'webrtc'})}catch(e1){aiV=await Conversation.startSession({...opts,connectionType:'websocket'})}
-  try{pre&&pre.getTracks().forEach(t=>t.stop())}catch(e){}pre=null;micWatch();
-  aiCtx(aiV);b.classList.add('on');b.textContent='⏹';H.track('pet_voice');lvLoop()}
- catch(e){try{pre&&pre.getTracks().forEach(t=>t.stop())}catch(x){}const den=/permission|denied|NotAllowed/i.test(String(e&&e.name||e));H.toast(den?'No tengo permiso del micrófono 🎙️ ¡Pero puedes escribirme aquí abajo!':'No pude conectar la voz. Escríbeme mientras tanto 💬');aiV=null;talkUI(true)}
- b.disabled=false}
-/* si el micrófono no capta nada en unos segundos, lo dice y ofrece escribir */
-let micT=0;function micWatch(){clearInterval(micT);let quiet=0,heard=false;micT=setInterval(()=>{if(!aiV){clearInterval(micT);return}let v=0;try{v=aiV.getInputVolume()}catch(e){}
- if(v>.02)heard=true;if(talking)return;quiet=v<.004?quiet+1:0;if(!heard&&quiet===16){tip('No te escucho 🎙️ Revisa el permiso del micrófono o escríbeme aquí abajo',4500);talkUI(true)}},500)}
-function lvLoop(){if(!aiV)return;let v=0;try{v=aiV.getInputVolume()}catch(e){}$('pwLv').querySelectorAll('i').forEach((i,k)=>i.style.height=Math.max(15,Math.min(100,v*300*(0.6+((k*37)%5)/6)))+'%');requestAnimationFrame(lvLoop)}
-function endAI(){try{aiV&&aiV.endSession()}catch(e){}try{aiT&&aiT.endSession()}catch(e){}aiV=null;aiT=null;stopMouth()}
+ const first=EN()?`Hi${H.prof&&H.prof.name?', '+H.prof.name.split(' ')[0]:''}! It's me, Colmillín! What shall we do today?`:`¡Hola${H.prof&&H.prof.name?', '+H.prof.name.split(' ')[0]:''}! Soy Colmillín, ¿qué hacemos hoy?`;
+ talkUI(true);
+ vS=HSVoz.start({firstMessage:first,onMessage:aiMsg,context:c=>{aiV=c;aiCtx(c)},
+  onLevel:(vi,vo,mode)=>{$('pwLv').querySelectorAll('i').forEach((i,k)=>i.style.height=Math.max(15,Math.min(100,vi*300*(0.6+((k*37)%5)/6)))+'%')},
+  onState:(k,i)=>{if(VST[k]){if(k==='listening'&&!aiV)return vsUI('connecting');return vsUI(k)}
+   vS=null;aiV=null;vsUI(null);
+   if(k==='denied')vHelp(`<h3>${EN()?'🎙️ I need the microphone':'🎙️ Necesito el micrófono'}</h3>${EN()?'Your phone blocked it. To turn it on:':'Tu teléfono lo tiene bloqueado. Para activarlo:'}${i.help||''}<div class="row"><button type="button" data-x="w">✍️ ${EN()?'Type instead':'Mejor escribo'}</button><button type="button" class="s" data-x="r">🎙️ ${EN()?'Try again':'Probar otra vez'}</button></div>`);
+   else if(k==='nomic'){H.toast(EN()?'No microphone found. Type to me here below 💬':'No encontré micrófono. Escríbeme aquí abajo 💬');talkUI(true)}
+   else if(k==='error'){say(EN()?'My feathers got tangled… try again?':'Se me enredaron las plumas… ¿probamos otra vez?',3500);talkUI(true)}
+   else if(k==='ended'&&i.why==='agent')say(EN()?'We talked a lot! Tap Talk to keep going':'¡Platicamos un montón! Toca Hablar para seguir',3500)}});
+ if(vS)H.track('pet_voice')}
+function endAI(){try{vS&&vS.end()}catch(e){}vS=null;try{aiV&&aiV.endSession()}catch(e){}try{aiT&&aiT.endSession()}catch(e){}aiV=null;aiT=null;stopMouth()}
 
 /* ---------- modo loro: graba tu voz y la repite aguda, sin internet ---------- */
 let rec=null,recStream=null,recChunks=[],recT=0;
