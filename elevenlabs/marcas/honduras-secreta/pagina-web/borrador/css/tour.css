@@ -34,7 +34,7 @@ body.tourOn .fab .bub{display:none!important}
  box-shadow:0 14px 40px #0008,0 0 0 3px #ffd23f inset;margin-bottom:8px}
 .tr-bub::before{content:"";position:absolute;left:-7px;bottom:24px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-left:3px solid #ffd23f;border-bottom:3px solid #ffd23f;border-radius:0 0 0 4px}
 .tr-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
-.tr-n{flex:1;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#e63b2e}
+.tr-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#e63b2e}
 .tr-mute,.tr-skip{border:0;background:#eef1fb;color:#3b4270;font:inherit;font-weight:800;font-size:12px;border-radius:999px;padding:6px 10px;cursor:pointer;min-height:30px}
 .tr-mute{width:34px;padding:0;font-size:15px}
 .tr-skip[hidden]{display:none}
@@ -51,6 +51,7 @@ body.tourOn .fab .bub{display:none!important}
 
 @media(min-width:900px){.tr-card{width:470px}.tr-txt{font-size:16.5px}.tr-col,.tr-spr{width:120px;height:136px}}
 @media(max-width:360px){.tr-col,.tr-spr{width:84px;height:96px}.tr-txt{font-size:14.5px}}
+@media(max-width:400px){.tr-n{letter-spacing:.3px}.tr-skip{padding:6px 9px}}
 
 @keyframes trIn{from{opacity:0}to{opacity:1}}
 @keyframes trOut{to{opacity:0}}

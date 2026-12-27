@@ -83,29 +83,30 @@ function rectOf(st){if(!st.sel)return null;let r=null;
   r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}}
  if(!r)return null;const p=st.pad==null?8:st.pad,W=innerWidth,Hh=innerHeight;
  r={l:Math.max(4,r.l-p),t:Math.max(4,r.t-p),r:Math.min(W-4,r.r+p),b:Math.min(Hh-4,r.b+p)};if(r.r-r.l<8||r.b-r.t<8)return null;return r}
-function place(){const st=list[idx],r=rectOf(st),W=innerWidth,Hh=innerHeight;
- if(r){const w=r.r-r.l,h=r.b-r.t;Object.assign(hole.style,{left:r.l+'px',top:r.t+'px',width:w+'px',height:h+'px',borderRadius:Math.min(24,Math.min(w,h)/2)+'px'});hole.classList.remove('none')}
- else{Object.assign(hole.style,{left:W/2+'px',top:Hh*.42+'px',width:'0px',height:'0px',borderRadius:'50%'});hole.classList.add('none')}
+function place(){const st=list[idx],W=innerWidth,Hh=innerHeight;let r=rectOf(st);
  // tarjeta: arriba o abajo del foco según el espacio libre (respetando la zona segura del iPhone)
  const sf=getComputedStyle(root.querySelector('.tr-safe')),sT=parseFloat(sf.paddingTop)||0,sB=parseFloat(sf.paddingBottom)||0;
  const ch=card.offsetHeight||180,lo=sT+10,hi=Math.max(lo,Hh-sB-ch-10);let pos='mid',y;
  if(r){const up=r.t-lo,dn=hi+ch-r.b;pos=dn>=ch+14||dn>up?'bot':'top';y=pos==='bot'?r.b+14:r.t-ch-14}
  else y=(Hh-ch)/2;
- card.style.top=Math.round(Math.min(hi,Math.max(lo,y)))+'px';
- card.dataset.pos=pos}
+ y=Math.round(Math.min(hi,Math.max(lo,y)));card.style.top=y+'px';card.dataset.pos=pos;
+ // si el foco es tan alto que la burbuja no cabe ni arriba ni abajo, el recuadro se recorta a la parte que queda a la vista
+ if(r){const h0=r.b-r.t;if(pos==='top'&&y+ch+8>r.t&&r.b-(y+ch+8)>=h0*.5)r={...r,t:y+ch+8};else if(pos==='bot'&&y-8<r.b&&(y-8)-r.t>=h0*.5)r={...r,b:y-8}}
+ if(r){const w=r.r-r.l,h=r.b-r.t;Object.assign(hole.style,{left:r.l+'px',top:r.t+'px',width:w+'px',height:h+'px',borderRadius:Math.min(24,Math.min(w,h)/2)+'px'});hole.classList.remove('none')}
+ else{Object.assign(hole.style,{left:W/2+'px',top:Hh*.42+'px',width:'0px',height:'0px',borderRadius:'50%'});hole.classList.add('none')}}
 async function show(i,dir){const st=list[i];idx=i;dir=dir||1;
  card.classList.add('swap');stopVoice();
  if(st.v&&location.hash.slice(1)!==st.v){location.hash=st.v;await sleep(380)}
  if(st.sel){const el=st.sel.map(q=>document.querySelector(q)).find(Boolean);if(el&&getComputedStyle(el).position!=='fixed'&&!el.closest('#pet,.tabs,header,.fab')){
   // el elemento y la burbuja se centran juntos bajo el encabezado, así la burbuja cabe debajo sin taparlo
-  const bs=st.sel.map(q=>document.querySelector(q)).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width||r.height),b={top:Math.min(...bs.map(r=>r.top)),height:Math.max(...bs.map(r=>r.bottom))-Math.min(...bs.map(r=>r.top))},hd=document.querySelector('header'),top=(hd?hd.getBoundingClientRect().bottom:0)+14,ch=card.offsetHeight||220;
+  const bs=st.sel.map(q=>document.querySelector(q)).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width||r.height),b={top:Math.min(...bs.map(r=>r.top)),height:Math.max(...bs.map(r=>r.bottom))-Math.min(...bs.map(r=>r.top))},hd=document.querySelector('header'),tb=document.querySelector('.tabs'),tbr=tb&&tb.getBoundingClientRect(),top=Math.max(hd?hd.getBoundingClientRect().bottom:0,tbr&&tbr.height&&tbr.top<innerHeight/2?tbr.bottom:0)+14,ch=card.offsetHeight||220;
   const dy=b.top-(top+Math.max(0,(innerHeight-top-b.height-ch-28)/2));
   if(bs.length&&Math.abs(dy)>4){scrollBy({top:dy,behavior:reduce()?'auto':'smooth'});await sleep(reduce()?60:450)}}}
  // si el elemento no existe o está oculto (p. ej. el giveaway ya terminó), el paso se salta solo
  if(st.sel&&!st.opt&&!rectOf(st)&&list.length>1){list.splice(i,1);return show(dir<0?Math.max(0,i-1):Math.min(i,list.length-1),dir)}
  const u=UI[L()];txt.textContent=TX[st.k][L()==='en'?1:0];
  spr.src=IMG+'c_'+st.pose+'_h.webp';
- stepN.textContent=mode==='room'?`${u.room} · ${i+1} ${u.of} ${list.length}`:`${i+1} ${u.of} ${list.length}`;
+ stepN.textContent=mode==='room'?`${u.room} · ${i+1}/${list.length}`:`${i+1} ${u.of} ${list.length}`;
  bNext.textContent=st.end?(mode==='room'?u.ok:u.done):u.next;bSkip.textContent=u.skip;bSkip.hidden=!!st.end;drawMute();
  dots.innerHTML=list.map((_,k)=>`<i class="${k===i?'on':k<i?'past':''}"></i>`).join('');
  root.classList.toggle('noFocus',!st.sel);
