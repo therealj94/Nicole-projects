@@ -33,7 +33,7 @@
 <link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/mascota.css?v=8">
+<link rel="stylesheet" href="css/mascota.css?v=9">
 <link rel="stylesheet" href="css/voz.css?v=1">
 <link rel="stylesheet" href="css/tour.css?v=3">
 <style>
@@ -1486,15 +1486,15 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
-let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=18';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=20';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
  return petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
 if(location.hash==='#colmillin')setTimeout(openPet,300);
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
-setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=18';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=20';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
-<script src="js/voz.js?v=1" defer></script>
+<script src="js/voz.js?v=2" defer></script>
 <script src="js/respuestas.js?v=1" defer></script>
 <script src="js/tour.js?v=10" defer></script>
 <script src="js/giveaway.js?v=3" defer></script>

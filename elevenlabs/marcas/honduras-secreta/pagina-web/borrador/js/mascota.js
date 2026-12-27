@@ -75,6 +75,8 @@ function pick(k){pkK=k;pkT=now();const a=EN()?(PH[k]||[]).concat(PHXE[k]||[]):(P
 /* ---------- sonidos ---------- */
 const SND={};['s_giggle','s_squawk','s_grumpy','s_munch','s_bubbles','s_chest','s_yawn','s_sparkle'].forEach(n=>SND[n]=null);
 /* voces grabadas (snd/pet/voz/manifest.json): la frase suena con el pico moviéndose; nunca encima de la IA; sin repetir */
+/* VZON: hay conversación de voz con el agente; el cuarto calla (ni ambiente, ni efectos, ni frases grabadas) para que el micrófono no recoja nada que corte a Colmillín */
+let VZON=false;
 let VZ=null,VZL={},vzA=null,vzAn=null,vzBuf=null,pkK='',pkT=0;
 fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)return;const o={};const root=m.events||m;
  const add=(k,x,lg)=>{if(!x)return;if(typeof x==='string')x={file:x};const f=x.file||x.src||x.path||x.f;if(!f)return;const en=lg?lg==='en':/_en\.(mp3|ogg|m4a|wav)$/i.test(f)||x.lang==='en';
@@ -84,7 +86,7 @@ fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)re
 function vzBusy(){return !!(vzA&&!vzA.paused&&!vzA.ended)}
 function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
 /* devuelve el texto que se va a decir (o null si no hay voz para ese evento) */
-function vz(k,t){if(!VZ||!H.sndOn()||aiV||(talking&&!vzBusy()))return null;const e=VZ[String(k).toLowerCase()];if(!e)return null;let L=EN()?e.en:e.es;if(!L.length)L=EN()?[]:e.es;if(!L.length)return null;
+function vz(k,t){if(VZON||!VZ||!H.sndOn()||aiV||(talking&&!vzBusy()))return null;const e=VZ[String(k).toLowerCase()];if(!e)return null;let L=EN()?e.en:e.es;if(!L.length)L=EN()?[]:e.es;if(!L.length)return null;
  let c=L.length>1?L.filter(x=>x.f!==VZL[k]):L;const x=rnd(c);VZL[k]=x.f;vzStop();
  try{const a=new Audio(x.f);a.volume=clamp(.95*x.v,0,1);vzA=a;
   try{const C=ac();if(C&&C.state!=='running'){try{C.resume()}catch(x){}}if(C&&C.state==='running'){const src=C.createMediaElementSource(a);vzAn=C.createAnalyser();vzAn.fftSize=256;vzBuf=new Uint8Array(vzAn.fftSize);src.connect(vzAn);vzAn.connect(C.destination)}else vzAn=null}catch(err){vzAn=null}
@@ -100,7 +102,7 @@ const OLD={s_giggle:'giggle',s_munch:'munch',s_grumpy:'grumpy',s_yawn:'yawn',s_s
 const ABUF={},ALOAD={};let lastBub=0,sfxG=null;
 function abuf(f){if(ABUF[f])return ABUF[f];if(ALOAD[f])return null;let C;try{C=ac()}catch(e){return null}
  ALOAD[f]=fetch(f).then(r=>r.ok?r.arrayBuffer():Promise.reject(r.status)).then(b=>new Promise((ok,ko)=>C.decodeAudioData(b,ok,ko))).then(d=>{ABUF[f]=d;return d}).catch(()=>{delete ALOAD[f];return null});return null}
-function aplay(f,v){let C;try{C=ac()}catch(e){return}if(C.state!=='running'){try{C.resume()}catch(e){}}
+function aplay(f,v){if(VZON)return;let C;try{C=ac()}catch(e){return}if(C.state!=='running'){try{C.resume()}catch(e){}}
  const go=b=>{if(!b)return;try{if(!sfxG){sfxG=C.createGain();sfxG.connect(C.destination)}const s=C.createBufferSource(),g=C.createGain();g.gain.value=clamp(v,0,1);s.buffer=b;s.connect(g);g.connect(sfxG);s.onended=()=>{try{s.disconnect();g.disconnect()}catch(e){}};s.start()}catch(e){}};
  const b=abuf(f);if(b)return go(b);const t=performance.now();if(ALOAD[f])ALOAD[f].then(d=>{if(performance.now()-t<450)go(d)})}
 /* precarga en ratos libres los efectos que más se usan en el cuarto */
@@ -117,12 +119,12 @@ async function ambOn(){if(!H.sndOn()||!SM||!SM.ambient_room||!opened)return;try{
  if(!amb){const g=c.createGain();g.gain.value=0;g.connect(c.destination);amb={g,src:null,buf:null}}
  if(!amb.buf){const r=await fetch(SM.ambient_room.files[0]);amb.buf=await c.decodeAudioData(await r.arrayBuffer())}
  if(!amb.src){const s=c.createBufferSource();s.buffer=amb.buf;s.loop=true;s.connect(amb.g);s.start();amb.src=s}ambVol()}catch(e){}}
-function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()?0:(SM.ambient_room.vol||.35)*(P&&P.asleep?.35:1)*(talking||aiV||vzBusy()?.3:1);amb.g.gain.setTargetAtTime(v,c.currentTime,.4)}
+function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()||VZON?0:(SM.ambient_room.vol||.35)*(P&&P.asleep?.35:1)*(talking||aiV||vzBusy()?.3:1);amb.g.gain.setTargetAtTime(v,c.currentTime,.4)}
 function ambOff(){if(!amb)return;ambVol();const s=amb.src;amb.src=null;if(s)setTimeout(()=>{try{s.stop()}catch(e){}},1500)}
 function snd(n,vol=.8){if(OLD[n]&&sx(OLD[n],vol/.8))return;if(!H.sndOn())return;aplay('snd/'+n+'.mp3',vol)}
 let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
 addEventListener('pointerdown',()=>{try{const C=ac();if(C.state!=='running')C.resume()}catch(e){}},{passive:true,capture:true});
-function beep(f=880,d=.08,type='sine',v=.08,slide=0){if(!H.sndOn())return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,c.currentTime+d);
+function beep(f=880,d=.08,type='sine',v=.08,slide=0){if(!H.sndOn()||VZON)return;try{const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,c.currentTime+d);
  g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+d+.02)}catch(e){}}
 const pop=()=>{if(!sx('ui_pop'))beep(600+Math.random()*500,.09,'triangle',.07,1.8)};
 const buzz=(ms=15)=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
@@ -162,7 +164,7 @@ function build(){
     <div class="dirt" id="pwDirt"></div><span class="blush l"></span><span class="blush r"></span>
     <div class="acc"><img class="L" data-s="body" alt=""><img class="L" data-s="neck" alt=""><img class="L" data-s="eyes" alt=""></div><div class="acc hatw"><img class="L" data-s="hat" alt=""></div></div>
   </div></div>
- <div class="pw-ai notr" id="pwAi" aria-live="polite"></div><div class="pw-fx" id="pwFx"></div><div class="pw-ring" id="pwRing"></div><div class="pw-tip" id="pwTip"></div><div class="pw-parrot" id="pwParrot"></div><div class="pw-lv" id="pwLv"><i></i><i></i><i></i><i></i><i></i></div><div class="pw-vs" id="pwVs" aria-live="polite"><i class="dot"></i><span></span><button type="button" class="t" hidden>✍️</button><button type="button" class="e">⏹</button></div>
+ <div class="pw-ai notr" id="pwAi" aria-live="polite"></div><div class="pw-fx" id="pwFx"></div><div class="pw-ring" id="pwRing"></div><div class="pw-tip" id="pwTip"></div><div class="pw-parrot" id="pwParrot"></div><div class="pw-lv" id="pwLv"><i></i><i></i><i></i><i></i><i></i></div><div class="pw-vs" id="pwVs" aria-live="polite"><i class="dot"></i><span></span><button type="button" class="t">⌨️ <b>Escribir</b></button><button type="button" class="e" aria-label="Terminar">⏹</button></div>
  <div class="pw-tray" id="pwTray"></div>
  <form class="pw-talk" id="pwTalk"><button class="pw-mic" id="pwMic" type="button" aria-label="Hablar con Colmillín por voz">🎙️</button><input id="pwIn" maxlength="200" autocomplete="off" placeholder="Escríbele a Colmillín…" aria-label="Escríbele a Colmillín"><button class="pw-send" aria-label="Enviar">➤</button></form>
  <div class="pw-dock" id="pwDock">
@@ -185,8 +187,10 @@ function build(){
  r.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pop();panel(b.dataset.p)});
  r.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>action(b.dataset.a,b));
  $('pwPX').onclick=closePanel;
- $('pwTalk').onsubmit=e=>{e.preventDefault();const v=$('pwIn').value.trim();if(!v)return;$('pwIn').value='';aiAsk(v)};
- $('pwMic').onclick=voiceToggle;$('pwVs').querySelector('.e').onclick=()=>{vS&&vS.end()};$('pwVs').querySelector('.t').onclick=()=>{vS&&vS.end();talkUI(true);setTimeout(()=>$('pwIn').focus(),80)};
+ $('pwTalk').onsubmit=e=>{e.preventDefault();const v=$('pwIn').value.trim();if(!v)return;$('pwIn').value='';aiAsk(v);if(vS){$('pwIn').blur();vzType(false)}};
+ $('pwMic').onclick=voiceToggle;$('pwVs').querySelector('.e').onclick=()=>{vS&&vS.end()};$('pwVs').querySelector('.t').onclick=()=>{if(vS){vzType(true);return}talkUI(true);setTimeout(()=>$('pwIn').focus(),80)};
+ $('pwAi').addEventListener('scroll',e=>e.target.classList.toggle('scr',e.target.scrollTop>4),{passive:true});
+ $('pwIn').addEventListener('blur',()=>setTimeout(()=>{if(vS&&!$('pwIn').value.trim()&&document.activeElement!==$('pwIn'))vzType(false)},250));
  touchSetup();
  ['gesturestart','gesturechange'].forEach(t=>r.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  r.addEventListener('contextmenu',e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName))e.preventDefault()});
@@ -472,6 +476,7 @@ function aiCtx(c){c=c||aiV||aiT;if(!c)return;try{const s=cur(),o=(P&&P.outfit)||
  const wear=SLOTS.filter(k=>o[k]&&!['explorer','arbol'].includes(o[k])).map(k=>(IT(o[k])||{}).name).filter(Boolean);
  c.sendContextualUpdate((EN()?'IMPORTANT: answer in English. ':'')+`MODO MASCOTA "Mi Colmillín": ahora eres Colmillín como mascota virtual del usuario dentro de la app de Honduras Secreta. Habla en primera persona, con respuestas cortas (1 o 2 frases), tierno, gracioso y un poquito coqueto, siempre apto para niños (nada de romance de adultos ni temas delicados). Puedes preguntar cosas al usuario y recordar lo que te cuente en esta conversación. Tu ánimo ahora: ${m}${m==='enojado'?' (un enojo gracioso porque te tocaron demasiado; se te pasa con un abrazo o comida)':''}. Tu panza está llena al ${Math.round(s.hunger)}%, limpieza ${Math.round(s.clean)}%, felicidad ${Math.round(s.fun)}%, energía ${Math.round(s.energy)}%. ${s.hunger<35?'Tienes hambre: pide con gracia que te den de comer (baleada, mango, tajadas, semita). ':''}${s.clean<35?'Estás sucio: pide un baño con burbujas. ':''}${s.energy<25?'Tienes sueño. ':''}${wear.length?'Llevas puesto: '+wear.join(', ')+'. ':''}Siempre llevas tu sombrero con el logo de Honduras Secreta. Si preguntan cómo ganar tokens: viendo episodios en la app, cumpliendo misiones y escaneando sellos del Pasaporte Secreto; cuidarte da poquitas.${H.prof&&H.prof.name?' El usuario se llama '+H.prof.name+'.':''}`)}catch(e){}}
 function aiMsg(m){const txt=(m.message||'').trim();if(!txt)return;const who=m.role||m.source;if(who==='user'||who==='human')return;
+ if(vS){clearTimeout(aiAsk.to);aiShow(txt.replace(/\*\*/g,''));H.track('pet_ai',txt.slice(0,60));return}
  say(txt.replace(/\*\*/g,''),aiV?0:Math.min(9000,2500+txt.length*55),true);if(!aiV){mouth(Math.min(4000,600+txt.length*40))}H.track('pet_ai',txt.slice(0,60))}
 function mouth(ms){talking=true;setTimeout(ambVol,0);petEl().classList.add('talking');if(!(AN.cur&&AN.cur.n==='talk'))anPlay('talk',{loop:1});clearInterval(mouthT);let k=0;const t0=now();
  mouthT=setInterval(()=>{let open;if(aiV&&aiV.getOutputVolume){try{vol=aiV.getOutputVolume()}catch(e){vol=0}open=vol>.04}else if(vzBusy()&&vzAn){vol=vzLevel();open=vol>.06}else open=k++%2===0;
@@ -486,23 +491,44 @@ async function aiAsk(t){if(!navigator.onLine){const r=offAns(t);say(r,Math.min(9
   aiCtx(aiT);aiT.sendUserMessage(t);H.track('pet_chat',t.slice(0,60))}
  catch(e){aiT=null;const r=offAns(t);say(r,Math.min(9000,2500+r.length*55),true)}}
 /* voz: "Hablar" o 🎙️ = micrófono pedido en el mismo toque y conversación enseguida (js/voz.js) */
-let vS=null;const VST={connecting:['Conectando…','Connecting…'],listening:['🎙️ Te escucho…','🎙️ I\'m listening…'],thinking:['💭 Pensando…','💭 Thinking…'],speaking:['🦜 Colmillín está hablando…','🦜 Colmillín is talking…'],
+let vS=null;const VST={connecting:['Conectando…','Connecting…'],listening:['🎙️ Te escucho…','🎙️ I\'m listening…'],thinking:['💭 Pensando…','💭 Thinking…'],speaking:['🦜 Hablando…','🦜 Talking…'],
  noaudio:['No me llega tu voz 🎙️','I can\'t hear you 🎙️'],reconnecting:['Reconectando…','Reconnecting…']};
 function vsUI(k){const b=$('pwMic'),v=$('pwVs'),x=VST[k];
- if(x){v.className='pw-vs on '+k;v.querySelector('span').textContent=x[EN()?1:0];v.querySelector('.t').hidden=k!=='noaudio';b.classList.add('on');b.textContent='⏹';
-  $('pwLv').classList.toggle('on',k==='listening'||k==='noaudio');if(k==='speaking')mouth(0);else if(aiV&&talking&&!vzBusy())stopMouth()}
- else{v.className='pw-vs';b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on');if(talking&&!vzBusy())stopMouth()}}
+ if(x){if(!VZON){VZON=true;vzStop();dockH();elRoot.classList.add('vzOn');ambVol()}
+  v.className='pw-vs on '+k;v.querySelector('span').textContent=x[EN()?1:0];v.querySelector('.t b').textContent=EN()?'Type':'Escribir';v.querySelector('.e').setAttribute('aria-label',EN()?'End':'Terminar');b.classList.add('on');b.textContent='⏹';b.setAttribute('aria-label',EN()?'End conversation':'Terminar la conversación');
+  elRoot.querySelector('[data-a=talk]').classList.add('on');
+  if(k==='speaking')mouth(0);else{if(aiV&&talking&&!vzBusy())stopMouth();if(k==='listening'&&AIR.go)aiFlush()}}
+ else{const was=VZON;VZON=false;elRoot.classList.remove('vzOn','vzType');v.className='pw-vs';b.classList.remove('on');b.textContent='🎙️';b.setAttribute('aria-label','Hablar con Colmillín por voz');
+  elRoot.querySelector('[data-a=talk]').classList.remove('on');$('pwTalk').classList.remove('on');aiFlush();
+  if(was){const a=$('pwAi');clearTimeout(aiT0);if(a.classList.contains('on')&&a.textContent)aiT0=setTimeout(()=>a.classList.remove('on'),2500);else a.classList.remove('on')}
+  if(talking&&!vzBusy())stopMouth();ambVol()}}
+/* alto real de la fila de botones: la barra de conversación y la caja de texto van justo encima, con aire */
+function dockH(){try{elRoot.style.setProperty('--dockH',$('pwDock').offsetHeight+'px')}catch(e){}}
+/* en conversación: una sola barra abajo; "Escribir" la cambia por la caja de texto (nunca las dos a la vez) */
+function vzType(on){elRoot.classList.toggle('vzType',!!on);$('pwTalk').classList.toggle('on',!!on);if(on)setTimeout(()=>$('pwIn').focus(),60)}
+/* burbuja de la IA: el texto se va mostrando al ritmo del audio (alineación del SDK; si no llega, ~14 letras/s mientras suena) y al terminar queda completo */
+let AIR={t:'',n:0,tm:0,f:0,al:null};
+function aiRender(n){const b=$('pwAi');b.textContent=n?AIR.t.slice(0,n):'…';b.scrollTop=b.scrollHeight;b.classList.toggle('scr',b.scrollTop>4)}
+function aiShow(t){aiFlush();AIR={t,n:0,tm:0,f:0,al:null,base:0,go:false};const b=$('pwAi');$('pwSay').classList.remove('on');clearTimeout(aiT0);b.classList.add('on');b.scrollTop=0;aiRender(0);AIR.tm=setInterval(aiTick,80)}
+function aiAlign(a){if(!AIR.tm||!a)return;const ch=a.chars||a.characters||[],st=a.char_start_times_ms||a.character_start_times_seconds&&a.character_start_times_seconds.map(x=>x*1000)||[];
+ if(AIR.al)AIR.base+=AIR.al.ch.length;AIR.al={ch,st,t0:performance.now()};AIR.go=true}
+function aiTick(){const t=AIR.t;if(!t||!vS)return aiFlush();const sp=vS.mode==='speaking';if(sp)AIR.go=true;if(!AIR.go)return;
+ let n;if(AIR.al){const e=performance.now()-AIR.al.t0;let k=0;while(k<AIR.al.st.length&&AIR.al.st[k]<=e)k++;n=AIR.base+k}
+ else{if(sp)AIR.f+=1.15;n=Math.floor(AIR.f)}
+ if(n>=t.length)return aiFlush();if(n>0){const w=t.indexOf(' ',n);n=w<0?t.length:w}
+ if(n>AIR.n){AIR.n=n;aiRender(n)}}
+function aiFlush(){if(!AIR.tm)return;clearInterval(AIR.tm);AIR.tm=0;AIR.n=AIR.t.length;aiRender(AIR.n)}
 function vHelp(html){let h=$('pwVh');if(!h){h=document.createElement('div');h.id='pwVh';h.className='pw-vhelp';elRoot.appendChild(h)}
  h.innerHTML=html;h.hidden=false;h.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>{h.hidden=true;if(x.dataset.x==='w'){talkUI(true);setTimeout(()=>$('pwIn').focus(),80)}if(x.dataset.x==='r')voiceToggle()})}
-function voiceToggle(){if(vS){vS.end();return}
+function voiceToggle(){if(vS){vS.end();return}dockH();
  if(!window.HSVoz){H.toast(EN()?'One second, voice is loading…':'Un segundito, la voz está cargando…');return}
  vzStop();const h=$('pwVh');if(h)h.hidden=true;
  if(aiT){try{aiT.endSession()}catch(e){}aiT=null}
  try{ac().resume().catch(()=>{})}catch(e){}
  const first=EN()?`Hi${H.prof&&H.prof.name?', '+H.prof.name.split(' ')[0]:''}! It's me, Colmillín! What shall we do today?`:`¡Hola${H.prof&&H.prof.name?', '+H.prof.name.split(' ')[0]:''}! Soy Colmillín, ¿qué hacemos hoy?`;
- talkUI(true);
- vS=HSVoz.start({firstMessage:first,onMessage:aiMsg,context:c=>{aiV=c;aiCtx(c)},
-  onLevel:(vi,vo,mode)=>{$('pwLv').querySelectorAll('i').forEach((i,k)=>i.style.height=Math.max(15,Math.min(100,vi*300*(0.6+((k*37)%5)/6)))+'%')},
+ $('pwTalk').classList.remove('on');
+ vS=HSVoz.start({firstMessage:first,onMessage:aiMsg,context:c=>{aiV=c;aiCtx(c)},onAlign:aiAlign,
+  onLevel:(vi,vo,mode)=>{$('pwVs').style.setProperty('--lv',Math.min(1,(mode==='speaking'?vo:vi)*5).toFixed(2))},
   onState:(k,i)=>{if(VST[k]){if(k==='listening'&&!aiV)return vsUI('connecting');return vsUI(k)}
    vS=null;aiV=null;vsUI(null);
    if(k==='denied')vHelp(`<h3>${EN()?'🎙️ I need the microphone':'🎙️ Necesito el micrófono'}</h3>${EN()?'Your phone blocked it. To turn it on:':'Tu teléfono lo tiene bloqueado. Para activarlo:'}${i.help||''}<div class="row"><button type="button" data-x="w">✍️ ${EN()?'Type instead':'Mejor escribo'}</button><button type="button" class="s" data-x="r">🎙️ ${EN()?'Try again':'Probar otra vez'}</button></div>`);

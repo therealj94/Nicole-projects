@@ -57,6 +57,9 @@ async function connect(s,o,again){
    overrides:{agent:Object.assign(en?{language:'en'}:{},first?{firstMessage:first}:{})},
    onMessage:m=>{const w=m&&(m.source||m.role);if(w==='user'||w==='human'){const real=/[a-zA-Z0-9\u00c0-\u024f]/.test(String(m.message||''));if(!real)return;s.heard=true;if(s.mode!=='speaking')s.setMode('thinking')}try{o.onMessage&&o.onMessage(m)}catch(e){}},
    onModeChange:({mode})=>{s.setMode(mode==='speaking'?'speaking':'listening')},
+   /* el texto de la burbuja avanza con el audio que de verdad está sonando */
+   onAudioAlignmentPlayback:a=>{try{o.onAlign&&o.onAlign(a&&(a.alignment||a))}catch(e){}},
+   onInterruption:()=>{s.cuts=(s.cuts||0)+1;lg('interruption',{});try{o.onCut&&o.onCut()}catch(e){}},
    onDisconnect:d=>{if(s.conv&&s.conv!==conv&&conv)return;onDisc(s,o,d)},
    onError:(m,x)=>{s.lastErr=m;lg('sdkerror',{err:String(m&&m.message||m).slice(0,160)+' '+JSON.stringify(x||'').slice(0,200)})}};
   var conv=await wait(Conversation.startSession(opts),20000);

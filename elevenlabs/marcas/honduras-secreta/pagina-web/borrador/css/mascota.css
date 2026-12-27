@@ -436,3 +436,32 @@ body.petOn .confetti{z-index:85}
 @media(max-width:380px){#pet .pw-ttl b{font-size:20px}#pet .pw-bell{padding:0 7px}}
 /* orden 27: los puntos rojos respetaban mal el atributo hidden (display:grid lo pisaba) y salían siempre */
 .dot[hidden],.pw-btn .dot[hidden],#pet .pw-btn .dot[hidden]{display:none!important}
+
+/* ---------- orden 33: conversación de voz con aire ----------
+   La burbuja va arriba, entre las barras de cuidado y el sombrero; el escenario baja y Colmillín se achica lo necesario
+   para que nunca quede texto sobre su cara ni su cuerpo. Abajo, una sola barra de conversación encima de la fila de botones. */
+#pet{--vzBub:clamp(84px,19vh,200px)}
+#pet .pw-left,#pet .pw-side,#pet .lv-chip,#pet .gm-roomrec{transition:opacity .3s,transform .3s var(--ease)}
+#pet.vzOn .pw-left,#pet.vzOn .pw-side,#pet.vzOn .lv-chip,#pet.vzOn .gm-roomrec,#pet.vzOn .pw-say,#pet.vzOn .pw-lv,#pet.vzOn .pw-tip{opacity:0!important;pointer-events:none!important}
+#pet.vzOn .pw-left{transform:translateX(-24px)}#pet.vzOn .pw-side{transform:translateX(24px)}
+#pet .pw-stage{transition:top .4s var(--ease),bottom .4s var(--ease)}
+#pet.vzOn .pw-stage{top:calc(110px + var(--top) + var(--vzBub) + 10px);bottom:calc(var(--dockH,100px) + 72px)}
+/* el sombrero sobresale ~13 % por arriba del cuerpo: se deja ese espacio libre */
+#pet.vzOn .pw-pet{height:min(86%,56vh,470px)}
+#pet.vzOn .pw-ai{top:calc(108px + var(--top));width:min(calc(100% - 28px),460px);max-height:var(--vzBub);padding:12px 16px;font-size:16px;line-height:1.38;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border-radius:22px}
+/* si el texto no cabe, la burbuja hace scroll y la línea de arriba se desvanece (nunca queda media línea cortada en seco) */
+#pet .pw-ai.scr::before{content:'';position:sticky;z-index:1;top:-12px;display:block;height:26px;margin:-12px -16px -14px;background:linear-gradient(#fff 35%,#fff0);pointer-events:none}
+/* barra de conversación: estado · Escribir · Terminar */
+#pet.vzOn .pw-vs{left:12px;right:12px;bottom:calc(var(--dockH,100px) + 12px);max-width:440px;margin:0 auto;transform:translateY(10px);min-height:52px;padding:6px 6px 6px 16px;gap:10px;
+ background:#0b1230e0;box-shadow:inset 0 0 0 1.5px #ffffff26,0 8px 22px #0006;font-size:15px}
+#pet.vzOn .pw-vs.on{transform:none}
+#pet .pw-vs span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#pet .pw-vs .dot{flex:none;transform:scale(calc(1 + var(--lv,0)*.7));transition:transform .1s linear}
+#pet .pw-vs button{flex:none;height:40px;padding:0 14px;font-size:14px}
+#pet .pw-vs button.e{width:44px;padding:0;font-size:16px}
+#pet.vzType .pw-vs,#pet.vzOn:has(.pw-tray.on) .pw-vs{opacity:0;pointer-events:none}
+#pet.vzOn .pw-talk{bottom:calc(var(--dockH,100px) + 10px)}
+@media(max-width:360px){#pet .pw-vs button.t b{display:none}}
+@media(max-height:700px){#pet{--vzBub:clamp(78px,17vh,150px)}#pet.vzOn .pw-stage{bottom:calc(var(--dockH,96px) + 66px)}}
+@media(min-width:900px){#pet.vzOn .pw-ai{top:calc(118px + var(--top))}#pet.vzOn .pw-stage{top:calc(120px + var(--top) + var(--vzBub) + 12px)}}
