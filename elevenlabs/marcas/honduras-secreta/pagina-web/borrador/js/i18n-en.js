@@ -160,3 +160,34 @@ window.HS_EN_RX.push(
 [/^Rechazada: (.*)$/,(m,a)=>`Rejected: ${a}`],
 [/^🔒 (.+)$/,(m,a)=>`🔒 ${HS_EN[a]||a}`]
 );
+
+/* Niveles de Colmillín y Premios de verdad (js/niveles.js) */
+Object.assign(window.HS_EN,{
+"Niveles":"Levels","Nivel":"Level","Niveles y premios":"Levels & prizes","Camino":"Path","Premios de verdad":"Real prizes","Mis boletos":"My tickets","Cargando…":"Loading…",
+"Plata":"Silver","Bronce":"Bronze","Oro":"Gold","Diamante":"Diamond","siguiente":"next","Hoy":"Today","¡Nivel máximo!":"Max level!","Crea tu cuenta para subir de nivel":"Create your account to level up",
+"Crea tu cuenta":"Create your account","Crear mi cuenta":"Create my account","Cajas de regalo":"Gift boxes","Tienes":"You have","¡Ábrela gratis!":"Open it for free!",
+"¡Ganaste un premio!":"You won a prize!","Reclamar":"Claim","Cómo gana experiencia":"How he earns XP","Cuidar a Colmillín":"Caring for Colmillín","Racha de días":"Day streak",
+"Ver episodios":"Watching episodes","Misiones":"Missions","Sellos del pasaporte":"Passport stamps","Entrar cada día":"Coming back daily",
+"Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas monedas, cajas de regalo, boletos para los premios de verdad y desbloqueas cosas nuevas en la tienda.":"There is a daily XP cap so everyone moves forward evenly. Leveling up gives you coins, gift boxes, tickets for the real prizes and unlocks new things in the shop.",
+"Se desbloquea":"Unlocks","¡Leyenda de Honduras!":"Legend of Honduras!","Tegucigalpa":"Tegucigalpa","Lago de Yojoa":"Lake Yojoa","Copán Ruinas":"Copán Ruinas","Islas de la Bahía":"Bay Islands","Pico Bonito":"Pico Bonito","Trujillo y el Caribe":"Trujillo & the Caribbean","La Mosquitia":"La Mosquitia",
+"✈️ Vuelo":"✈️ Flight","🧭 Tour":"🧭 Tour","🏨 Hotel":"🏨 Hotel","🌋 Experiencia":"🌋 Experience","🎁 Producto":"🎁 Product","⭐ Premio":"⭐ Prize",
+"Próximamente":"Coming soon","Participa ya":"Enter now","Cerrado, pronto el sorteo":"Closed, draw coming soon","Sorteado":"Drawn","Entregado":"Delivered",
+"EJEMPLO":"EXAMPLE","Disponibles":"Available","Aliado":"Partner","Fecha límite":"Deadline","Por anunciar":"To be announced","Aliado por confirmar":"Partner to be confirmed",
+"tuyos":"yours","participan":"entered","Meter boleto":"Enter ticket","Llega al nivel":"Reach level",
+"Vuelos, tours, hoteles y experiencias en Honduras con nuestros aliados. Gana boletos subiendo de nivel y con misiones especiales, y mételos en el premio que más te guste.":"Flights, tours, hotels and experiences in Honduras with our partners. Earn tickets by leveling up and with special missions, and put them in the prize you like most.",
+"Nada se compra con dinero":"Nothing is bought with money","Lo reclama un adulto":"An adult claims it","Muy pronto anunciaremos los primeros premios.":"We will announce the first prizes very soon.",
+"Si quien gana es menor de edad, el premio lo reclama su madre, padre o un adulto responsable. Los premios marcados como EJEMPLO todavía no existen: muestran cómo se verán.":"If the winner is a minor, the prize is claimed by their mother, father or a responsible adult. Prizes marked EXAMPLE do not exist yet: they show how prizes will look.",
+"📜 Bases del sorteo":"📜 Official rules","Bases del sorteo":"Official rules","En premios":"In prizes","Cómo ganar boletos":"How to earn tickets","Misiones especiales":"Special missions",
+"las semanales marcadas con 🎟️":"weekly ones marked with 🎟️","Historial":"History","Mis premios":"My prizes","Por reclamar":"To be claimed","Reclamado, te contactaremos":"Claimed, we will contact you",
+"Todavía no tienes boletos. ¡Sube a nivel 5!":"You have no tickets yet. Reach level 5!","Reclamar premio":"Claim prize",
+"El premio lo reclama un adulto responsable (mamá, papá o tutor). Te contactaremos por teléfono para coordinar la entrega con el aliado.":"The prize is claimed by a responsible adult (mom, dad or guardian). We will call to arrange delivery with the partner.",
+"Nombre completo del adulto":"Adult's full name","Teléfono del adulto":"Adult's phone","Soy el adulto responsable y acepto las bases del sorteo":"I am the responsible adult and accept the official rules",
+"📜 Leer las bases":"📜 Read the rules","Enviar":"Send","Abriendo…":"Opening…","¡Genial!":"Awesome!","¡Subiste de nivel!":"Level up!","Desbloqueaste":"You unlocked","Ver mi camino":"See my path",
+"¡Qué chivo! ¡Estoy más fuerte!":"So cool! I'm stronger!","¡Vamos por más aventuras, maje!":"Let's go for more adventures, buddy!","¡Puchica, qué nivelazo!":"Wow, what a level!","¡Honduras nos espera!":"Honduras awaits us!","¡Gracias por cuidarme tanto!":"Thanks for taking such good care of me!",
+"Común":"Common","Raro":"Rare","Épico":"Epic","Legendario":"Legendary","Volver":"Back","Mi nivel: ver el camino de niveles":"My level: see the level path","Mis boletos ":"My tickets"
+});
+window.HS_EN_RX.push(
+[/^🔒 Nivel (\d+)$/,(m,a)=>`🔒 Level ${a}`],
+[/^Premio (\d+)$/,(m,a)=>`Prize ${a}`],
+[/^Misión (.+)$/,(m,a)=>`Mission ${a}`]
+);

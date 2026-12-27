@@ -190,6 +190,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="shp" aria-selected="false">Tienda y novedades</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
    <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
+   <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -317,6 +318,24 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <label class="full">Abre<select name="url"><option value="./#colmillin">Mi Colmillín</option><option value="./#episodios">Episodios</option><option value="./#puntos">Puntos</option><option value="./#tienda">Tienda</option><option value="./">Inicio</option></select></label>
      <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Enviar aviso</button><span class="note" id="pushMsg" role="status"></span></div>
      <p class="note full" style="grid-column:1/-1">Llega solo a quienes activaron los avisos de Colmillín. Úsalo con medida (máximo uno al día).</p></form></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-lvl">
+   <div class="kpis" id="lvK"></div>
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Premios de verdad</h2><button class="btn pri" id="addPz">+ Nuevo premio</button></div>
+     <div class="tw"><table id="tPz"></table></div>
+     <p class="note">Estados: <b>Oculto</b> (no se ve), <b>Próximamente</b> (se ve, sin boletos), <b>Abierto</b> (reciben boletos hasta la fecha límite), <b>Cerrado</b> (listo para sortear), <b>Sorteado</b>, <b>Entregado</b>. Los premios de <b>ejemplo</b> no se pueden sortear: edítalos con el premio real y quita la marca de ejemplo. El sorteo se hace al azar en el servidor; cada boleto es una oportunidad y queda guardada la semilla y la lista para auditarlo. Si gana un menor, el premio lo reclama un adulto (nombre, teléfono y aceptación de bases).</p></div>
+    <div class="card wide"><h2>Niveles (curva, recompensas y nombres)</h2><div class="tw"><table id="tLv"></table></div>
+     <p class="note">La XP se gana sola en el servidor: cada moneda ganada por cuidar (×5), entrar cada día (×3), sellos (×3), minutos y episodios (×2) y misiones (×2) suma XP, con tope diario. Los cambios se guardan al salir de cada casilla.</p>
+     <form id="fXp" class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><label>Tope de XP por día <input name="xp_daily_cap" type="number" min="10" max="2000" style="width:90px"></label><label class="full">Multiplicadores <input name="xp_rates" style="width:330px"></label><button class="btn pri">Guardar</button><span class="note" id="xpMsg"></span></form></div>
+    <div class="card"><h2>Desbloqueos de la tienda por nivel</h2><div class="tw"><table id="tLi"></table></div><p class="note">Nivel mínimo para comprar cada objeto. Quien ya lo tiene lo conserva.</p></div>
+    <div class="card"><h2>Misiones que dan boletos</h2><div class="tw"><table id="tLm"></table></div><p class="note">Boletos extra al cumplir la misión (la misión debe dar al menos 1 moneda).</p>
+     <h2 style="margin-top:18px">Más XP</h2><div class="tw"><table id="tTop"></table></div></div>
+    <div class="card wide"><h2>Bases del sorteo</h2><form id="fRules"><textarea name="body" id="rulesTx" rows="14" style="width:100%;font:inherit" maxlength="12000"></textarea>
+     <div class="row" style="margin-top:6px"><button class="btn pri">Guardar bases</button><span class="note" id="rulesMsg"></span></div></form>
+     <p class="note">Se muestran en la app con el enlace "Bases del sorteo". Revísalas con asesoría legal antes de publicar premios reales.</p></div>
    </div>
   </section>
 
@@ -671,6 +690,58 @@ $('fPush').onsubmit=async e=>{e.preventDefault();const F=Object.fromEntries(new 
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));$('pushMsg').textContent=`✓ Enviado a ${j.sent} teléfonos (${j.users} personas).`;loadPet()}
  catch(x){$('pushMsg').textContent=/Failed to fetch|404|NOT_FOUND/i.test(x.message)?'El servicio de avisos aún no está publicado en Supabase.':'No se pudo enviar: '+x.message}};
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S){drawRes();drawHours()}},200)});
+/* ---------- niveles y premios ---------- */
+let LVO=null;const PZS={oculto:'Oculto',proximamente:'Próximamente',abierto:'Abierto',cerrado:'Cerrado',sorteado:'Sorteado',entregado:'Entregado'};
+const PZK={vuelo:'✈️ Vuelo',tour:'🧭 Tour',hotel:'🏨 Hotel',experiencia:'🌋 Experiencia',producto:'🎁 Producto',otro:'⭐ Otro'};
+const WST={ganador:'Ganador (por reclamar)',reclamado:'Reclamado',entregado:'Entregado',anulado:'Anulado'};
+const pzImg=v=>!v?'img/hero.jpg':v;
+async function loadLvl(){const {data,error}=await SB.rpc('admin_lvl_overview');if(error){$('tPz').innerHTML=`<tbody><tr><td class="empty">${esc(error.message)}</td></tr></tbody>`;return}LVO=data;
+ const pend=LVO.prizes.reduce((a,p)=>a+p.winners.filter(w=>w.status==='reclamado').length,0);$('lvlBadge').hidden=!pend;$('lvlBadge').textContent=pend;
+ $('lvK').innerHTML=[['Personas con nivel',LVO.people,'#f4b10e'],['Boletos sin usar',LVO.tickets_out,'#cb194e'],['Premios abiertos',LVO.prizes.filter(p=>p.status==='abierto').length,'#41924a'],['Por entregar',pend,'#2a9fd8']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('tPz').innerHTML=`<thead><tr><th></th><th>Premio</th><th>Tipo</th><th>Aliado</th><th class="n">Nivel</th><th class="n">Cantidad</th><th>Fecha límite</th><th>Estado</th><th class="n">Participan</th><th>Ganadores</th><th></th></tr></thead><tbody>`+
+  (LVO.prizes.map(p=>`<tr><td><img class="thumb" src="${esc(pzImg(p.img))}" alt=""></td><td><b>${esc(p.title)}</b>${p.is_example?' <span class="pill r">EJEMPLO</span>':''}</td><td>${PZK[p.kind]||p.kind}</td><td>${esc(p.partner||'—')}</td><td class="n">${p.min_level}</td><td class="n">${p.stock}</td><td>${p.ends_at?dt(p.ends_at+'T12:00'):'—'}</td>
+   <td>${PZS[p.status]||p.status}</td><td class="n">${fmt(p.people)} · ${fmt(p.total)} 🎟️</td>
+   <td>${p.winners.map(w=>`<div style="margin-bottom:6px"><b>${esc(w.user||'—')}</b> · ${WST[w.status]}${w.adult?`<br><span class="note">Adulto: ${esc(w.adult)} · ${esc(w.phone||'')}</span>`:''}<br><span class="note" title="Semilla ${esc(w.seed)} · boleto ${w.pick} de ${w.total}">boleto #${w.pick+1} de ${w.total}</span><br>
+    <select class="sel" data-wm="${w.id}" aria-label="Estado del ganador">${Object.entries(WST).map(([k,v])=>`<option value="${k}" ${k===w.status?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'—'}</td>
+   <td style="white-space:nowrap"><button class="btn" data-pe="${p.id}">Editar</button> <button class="btn" data-pp="${p.id}">Participantes</button> ${['abierto','cerrado','sorteado'].includes(p.status)&&!p.is_example?`<button class="btn pri" data-pd="${p.id}">🎲 Sortear</button>`:''} ${!p.people?`<button class="btn" data-px="${p.id}">Borrar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">Sin premios todavía.</td></tr>')+'</tbody>';
+ $('tPz').querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>editPz(LVO.prizes.find(x=>x.id==b.dataset.pe)));
+ $('tPz').querySelectorAll('[data-pp]').forEach(b=>b.onclick=async()=>{const {data,error}=await SB.rpc('admin_prize_entries',{pid:+b.dataset.pp});if(error)return alert(error.message);
+  form('Participantes',`<div class="full tw"><table><thead><tr><th>Nombre</th><th>Correo</th><th class="n">Nivel</th><th class="n">Boletos</th><th>Fecha</th></tr></thead><tbody>${(data||[]).map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.email||'')}</td><td class="n">${e.level||1}</td><td class="n">${e.tickets}</td><td>${dt(e.at)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nadie participa todavía.</td></tr>'}</tbody></table></div>`,async()=>{})});
+ $('tPz').querySelectorAll('[data-pd]').forEach(b=>b.onclick=async()=>{const p=LVO.prizes.find(x=>x.id==b.dataset.pd);if(!confirm(`¿Sortear "${p.title}" ahora? Se elegirán ${p.stock} ganador(es) al azar entre ${p.total} boletos.`))return;
+  b.disabled=true;const {data,error}=await SB.rpc('admin_prize_draw',{pid:p.id});b.disabled=false;if(error)return alert(error.message);alert(`✓ Sorteo hecho: ${data.length} ganador(es). Avísales para que un adulto reclame el premio.`);loadLvl()});
+ $('tPz').querySelectorAll('[data-px]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar este premio?'))return;const {error}=await SB.rpc('admin_delete_prize',{pid:+b.dataset.px});if(error)return alert(error.message);loadLvl()});
+ $('tPz').querySelectorAll('[data-wm]').forEach(s=>s.onchange=async()=>{let why=null;if(s.value==='anulado'){why=prompt('Motivo (por ejemplo: no reclamó a tiempo)');if(why===null){loadLvl();return}}
+  const {error}=await SB.rpc('admin_prize_mark',{did:+s.dataset.wm,st:s.value,why});if(error)alert(error.message);loadLvl()});
+ $('tLv').innerHTML=`<thead><tr><th class="n">Nivel</th><th>Ícono</th><th>Nombre</th><th>Nombre en inglés</th><th class="n">XP total</th><th class="n">Monedas</th><th class="n">Boletos</th><th class="n">Cajas</th><th>Premio extra (texto)</th><th class="n">Personas</th></tr></thead><tbody>`+
+  LVO.levels.map(l=>`<tr data-lv="${l.lvl}"><td class="n"><b>${l.lvl}</b></td><td><input class="pi-in" name="icon" value="${esc(l.icon)}" style="width:52px" aria-label="Ícono"></td><td><input class="pi-in" name="name" value="${esc(l.name)}" maxlength="40" aria-label="Nombre"></td><td><input class="pi-in" name="name_en" value="${esc(l.name_en||'')}" maxlength="40" aria-label="Nombre en inglés"></td>
+   <td class="n"><input class="pi-in" type="number" name="xp" value="${l.xp}" ${l.lvl===1?'disabled':''} style="width:80px" aria-label="XP"></td><td class="n"><input class="pi-in" type="number" name="coins" value="${l.coins}" style="width:70px" aria-label="Monedas"></td>
+   <td class="n"><input class="pi-in" type="number" name="tickets" value="${l.tickets}" min="0" max="20" style="width:60px" aria-label="Boletos"></td><td class="n"><input class="pi-in" type="number" name="gift_boxes" value="${l.gift_boxes}" min="0" max="10" style="width:60px" aria-label="Cajas"></td>
+   <td><input class="pi-in" name="perk" value="${esc(l.perk||'')}" maxlength="120" aria-label="Premio extra"><input type="hidden" name="perk_en" value="${esc(l.perk_en||'')}"></td><td class="n">${fmt(l.people)}</td></tr>`).join('')+'</tbody>';
+ $('tLv').querySelectorAll('tr[data-lv]').forEach(r=>r.querySelectorAll('input').forEach(e=>e.onchange=async()=>{const p={lvl:+r.dataset.lv};r.querySelectorAll('input').forEach(x=>p[x.name]=x.value);
+  e.style.outline='2px solid #f4b10e';const {error}=await SB.rpc('admin_save_level',{p});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)}));
+ $('tLi').innerHTML=`<thead><tr><th></th><th>Objeto</th><th class="n">Precio</th><th class="n">Nivel</th></tr></thead><tbody>`+LVO.items.filter(i=>i.cost>0).map(i=>`<tr><td><img class="thumb" src="img/pet/${esc(i.img)}.webp" alt="" style="object-fit:contain;background:var(--bg)"></td><td>${esc(i.name)}</td><td class="n">${i.cost}</td><td class="n"><input class="pi-in" type="number" min="1" max="99" value="${i.min_level}" data-il="${esc(i.id)}" style="width:60px" aria-label="Nivel mínimo"></td></tr>`).join('')+'</tbody>';
+ $('tLi').querySelectorAll('[data-il]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_item_level',{item:e.dataset.il,lvl:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
+ $('tLm').innerHTML=`<thead><tr><th>Misión</th><th class="n">Monedas</th><th class="n">Boletos</th></tr></thead><tbody>`+LVO.missions.map(m=>`<tr><td>${esc(m.icon||'')} ${esc(m.title)} <span class="note">${m.period==='weekly'?'semanal':'diaria'}</span></td><td class="n">${m.points}</td><td class="n"><input class="pi-in" type="number" min="0" max="10" value="${m.tickets}" data-mt="${esc(m.id)}" style="width:60px" aria-label="Boletos"></td></tr>`).join('')+'</tbody>';
+ $('tLm').querySelectorAll('[data-mt]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_mission_tickets',{mid:e.dataset.mt,n:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
+ $('tTop').innerHTML=`<thead><tr><th>Nombre</th><th class="n">Nivel</th><th class="n">XP</th><th class="n">Boletos</th></tr></thead><tbody>`+(LVO.top.map(t=>`<tr><td>${esc(t.name||'—')}</td><td class="n">${t.level}</td><td class="n">${fmt(t.xp)}</td><td class="n">${t.tickets}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Sin datos</td></tr>')+'</tbody>';
+ if(document.activeElement!==$('rulesTx'))$('rulesTx').value=LVO.rules||'';
+ const {data:st}=await SB.from('settings').select('key,value').in('key',['xp_daily_cap','xp_rates']);(st||[]).forEach(x=>{const f=$('fXp').elements[x.key];if(f)f.value=x.value})}
+function editPz(p){p=p||{kind:'tour',stock:1,min_level:5,max_tickets:10,status:'proximamente',sort:100,is_example:false};
+ form(p.id?'Editar premio':'Nuevo premio',inp('title','Nombre del premio',p.title,'required maxlength=80 full')+inp('title_en','Nombre en inglés',p.title_en,'maxlength=80 full')+
+  `<label class="full">Descripción y condiciones<textarea name="descr" maxlength="400">${esc(p.descr||'')}</textarea></label>`+`<label class="full">Descripción en inglés<textarea name="descr_en" maxlength="400">${esc(p.descr_en||'')}</textarea></label>`+
+  `<label class="full">Foto<div class="imgrow"><img src="${esc(pzImg(p.img))}" alt=""><input type="file" accept="image/*"><input type="hidden" name="img" value="${esc(p.img||'')}"></div></label>`+
+  `<label>Tipo<select name="kind">${Object.entries(PZK).map(([k,v])=>`<option value="${k}" ${k===p.kind?'selected':''}>${v}</option>`).join('')}</select></label>`+
+  `<label>Estado<select name="status">${Object.entries(PZS).map(([k,v])=>`<option value="${k}" ${k===p.status?'selected':''}>${v}</option>`).join('')}</select></label>`+
+  inp('partner','Aliado o patrocinador',p.partner,'maxlength=80')+inp('partner_url','Enlace del aliado',p.partner_url,'type=url maxlength=300')+
+  inp('min_level','Nivel requerido',p.min_level,'type=number min=1 max=99')+inp('stock','Cantidad disponible',p.stock,'type=number min=1 max=100')+
+  inp('max_tickets','Máximo de boletos por persona',p.max_tickets,'type=number min=1 max=100')+inp('ends_at','Fecha límite',p.ends_at,'type=date')+inp('sort','Orden',p.sort,'type=number')+
+  `<label class="chk"><input type="checkbox" name="is_example" ${p.is_example?'checked':''}> Es un ejemplo (no se puede sortear)</label>`,
+  async fd=>{const {error}=await SB.rpc('admin_save_prize',{p:{...fd,id:p.id||''}});if(error)throw error;loadLvl()})}
+$('addPz').onclick=()=>editPz();
+$('fRules').onsubmit=async e=>{e.preventDefault();$('rulesMsg').textContent='Guardando…';const {error}=await SB.rpc('admin_save_rules',{body:$('rulesTx').value});$('rulesMsg').textContent=error?'No se pudo guardar: '+error.message:'✓ Guardado. La app ya lo muestra.'};
+$('fXp').onsubmit=async e=>{e.preventDefault();const F=$('fXp').elements;try{JSON.parse(F.xp_rates.value);for(const k of ['xp_daily_cap','xp_rates']){const {error}=await SB.rpc('admin_set_setting',{k,v:F[k].value});if(error)throw error}$('xpMsg').textContent='✓ Guardado'}catch(x){$('xpMsg').textContent='No se pudo guardar: '+x.message}};
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t=lvl]');if(b)loadLvl()});
+setTimeout(()=>{SB.auth.getSession().then(({data})=>{if(data.session)loadLvl().catch(()=>{})})},1500);
 boot();
 }
 

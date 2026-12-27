@@ -31,10 +31,10 @@ const unlocksAt=n=>ITEMS.filter(i=>i.min_level===n&&n>1);
 
 /* ---------- chip de nivel y botón en el cuarto ---------- */
 function inject(){const pet=$('pet');if(!pet)return;
- const ttl=pet.querySelector('.pw-ttl');
+ const ttl=pet.querySelector('.pw-top');
  if(ttl&&!$('lvChip')){const b=document.createElement('button');b.type='button';b.id='lvChip';b.className='lv-chip';b.setAttribute('aria-label','Mi nivel: ver el camino de niveles');
   b.innerHTML='<span class="lv-badge" id="lvChipN">1</span><span class="lv-meta"><span class="lv-nm" id="lvChipNm">Pichón</span><span class="lv-bar"><i id="lvChipBar"></i></span></span>';
-  b.onclick=()=>{pop();open('road')};ttl.appendChild(b)}
+  b.onclick=()=>{pop();open('road')};pet.appendChild(b)}
  const left=pet.querySelector('.pw-left');
  if(left&&!$('lvBtn')){const b=document.createElement('button');b.type='button';b.id='lvBtn';b.className='pw-btn';b.style.setProperty('--k','#f4b10e');
   b.innerHTML='<span class="ic">🏆</span><span>Niveles</span><b class="dot" id="lvDot" hidden></b>';b.onclick=()=>{pop();open('road')};left.prepend(b)}
@@ -53,7 +53,7 @@ function lockShop(){const body=$('pwBody');if(!body)return;const n=lvl();
 
 let schT=0;function sched(){clearTimeout(schT);schT=setTimeout(refresh,700)}
 async function refresh(){if(busy)return;busy=true;try{const prev=ST&&ST.level;await loadState();drawChip();lockShop();
-  if(ST&&ST.level>ST.seen_level&&shown<ST.level)levelUp(ST.seen_level,ST.level);
+  if(ST&&ST.level>ST.seen_level&&shown<ST.level){shown=ST.level;levelUp(ST.seen_level,ST.level)}
   else if(prev&&ST&&ST.xp>0&&root&&root.classList.contains('on'))draw()}finally{busy=false}}
 
 /* ---------- pantalla principal ---------- */
@@ -76,7 +76,7 @@ function hero(){const n=lvl(),l=LV.find(x=>x.lvl===n)||{},nx=LV.find(x=>x.lvl===
   <div class="lv-hi"><span class="lv-k"><span>Nivel</span> ${n}${TIER[tier(n)]?` · <span>${TIER[tier(n)]}</span>`:''}</span><h2>${esc(nm(l)||'Pichón')}</h2>
   <div class="lv-xp"><i style="width:${pct()}%"></i></div>
   <div class="lv-xpt">${g?(ST&&ST.max?'<span>¡Nivel máximo!</span>':`<b>${ST?ST.xp-ST.xp_from:0}</b> / ${ST?ST.xp_to-ST.xp_from:30} XP · <span>siguiente</span>: ${esc(nm(nx))}`):'<span>Crea tu cuenta para subir de nivel</span>'}</div>
-  ${g?`<div class="lv-today"><span>Hoy</span> <b>${ST?ST.today:0}</b> / ${ST?ST.cap:150} XP</div>`:''}</div>
+  ${g?`<div class="lv-today"><span>Hoy</span> <b>${ST?Math.min(ST.today,ST.cap):0}</b> / ${ST?ST.cap:150} XP</div>`:''}</div>
   <img class="lv-pet" src="img/pet/c_happy.webp" alt=""></section>
   ${!g?'<button class="lv-cta" type="button" id="lvAcc">Crear mi cuenta</button>':''}
   ${ST&&ST.gift_boxes>0?`<button class="lv-gift" type="button" id="lvGift"><img src="img/pet/box.webp" alt=""><span><b>Cajas de regalo</b><span class="lv-sub"><span>Tienes</span> ${ST.gift_boxes} · <span>¡Ábrela gratis!</span></span></span><span class="lv-go">🎁</span></button>`:''}
@@ -166,7 +166,7 @@ async function gift(){pop();const g=$('lvGift');if(g)g.disabled=true;sx('box_dru
  catch(e){modal(false);H().toast(ERRM(e));if(g)g.disabled=false}}
 
 /* ---------- ¡Subiste de nivel! ---------- */
-function levelUp(from,to){shown=to;const l=LV.find(x=>x.lvl===to)||{lvl:to,name:'',icon:'⭐'};const span=LV.filter(x=>x.lvl>from&&x.lvl<=to);
+function levelUp(from,to){const tr=document.getElementById('tour');if(tr&&tr.classList.contains('on')){setTimeout(()=>levelUp(from,to),1500);return}shown=to;const l=LV.find(x=>x.lvl===to)||{lvl:to,name:'',icon:'⭐'};const span=LV.filter(x=>x.lvl>from&&x.lvl<=to);
  const coins=span.reduce((a,x)=>a+x.coins,0),tk=span.reduce((a,x)=>a+x.tickets,0),gb=span.reduce((a,x)=>a+x.gift_boxes,0);
  const un=ITEMS.filter(i=>i.min_level>from&&i.min_level<=to&&i.min_level>1);
  const PH=['¡Qué chivo! ¡Estoy más fuerte!','¡Vamos por más aventuras, maje!','¡Puchica, qué nivelazo!','¡Honduras nos espera!','¡Gracias por cuidarme tanto!'];
