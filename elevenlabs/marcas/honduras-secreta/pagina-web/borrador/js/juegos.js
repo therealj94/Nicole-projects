@@ -162,10 +162,8 @@ function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent
 const MED=['','🥉','🥈','🥇'];
 function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
- const cc=lg&&s.coins_cap?Math.min(100,(s.coins_today||0)/s.coins_cap*100):0;
  b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
-  ${lg?`<div class="gm-meter"><span>${T('Tokens de hoy','Tokens today')}: <b>${s.coins_today||0}</b> / ${s.coins_cap||20}</span><i style="width:${cc}%"></i></div>
-  <p class="gm-note">${T(`Partidas con tokens: ${s.plays_left??5} de ${s.plays_max??5}. Después sigue jugando gratis por el récord.`,`Token games left: ${s.plays_left??5} of ${s.plays_max??5}. After that, keep playing free for the record.`)}</p>`
+  ${lg?`<p class="gm-note">${T('¡Cada partida suma tokens! Supera tu récord.','Every game adds tokens! Beat your record.')}</p>`
   :`<p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar tokens, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button>`}</div></section>
   ${REC&&REC.best>0?`<button class="gm-wr" type="button" data-rank="vuelo"><span class="gm-wrt">🏆 ${t('Récord mundial')}</span><img src="${window.avImg?avImg(REC.av):'img/hero.jpg'}" alt="" onerror="this.src='img/pet/avatar.webp'"><b>${REC.best}</b><span>${esc(REC.nick)}</span><span class="gm-go">${t('¿Lo superas?')}</span></button>`:''}
   ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
@@ -175,7 +173,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
-  <p class="gm-note c">${t('Los tokens tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
+  <p class="gm-note c">${t('Cada partida suma tokens, sin tope diario. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
@@ -237,8 +235,6 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
  o.innerHTML=`<div class="gm-rc${rec||wr?' rec':''}"><img class="gm-rpet" src="${P}${rec||wr?'c_happy_h':sc>=best0*.7?'c_wave_h':'c_dizzy_h'}.webp" alt="">
   <span class="gm-rk1">${head}</span><div class="gm-big">${sc}</div>${extra||''}<div class="gm-rbest">${t('Tu récord')}: <b>${Math.max(best0,sc)}</b>${G.id==='vuelo'&&REC&&REC.best?` · 🏆 ${T('Mundial','World')}: <b>${Math.max(REC.best,wr?sc:0)}</b>`:''}</div>
   <div class="gm-rw">${res.coins?`<span class="gm-coinf"><img src="img/coin.png" alt="">+<b id="gmCn">0</b></span>`:''}${res.bonus?`<span class="gm-coinf b">🎯 +${res.bonus}</span>`:''}${res.ticket?'<span class="gm-coinf t">🎟️ +1</span>':''}${res.medal_now?`<span class="gm-coinf m">${MED[res.medal_now]}</span>`:''}</div>
-  ${res.ok&&!res.guest&&!res.coins&&res.prize===false?`<p class="gm-note c">${t('Ya usaste las partidas con tokens de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
-  ${res.ok&&!res.guest&&!res.coins&&res.prize!==false&&res.coins_today>=res.coins_cap?`<p class="gm-note c">${t('Llegaste al tope de tokens de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
   ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar tokens.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
   ${res.rank&&res.ok?`<p class="gm-note c">${T(`Vas #${res.rank} esta semana`,`You are #${res.rank} this week`)}</p>`:''}
   <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>📊 ${t('Rankings')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;

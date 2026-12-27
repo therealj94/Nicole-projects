@@ -7,7 +7,7 @@ El código está en `supabase/15_cacao.sql`, `16_referidos.sql`, `17_referidos_b
 
 Solo hay **dos saldos**. Funciona como las máquinas de tickets: **juegas, ganas y lo cambias por premios**.
 
-> **Tokens para jugar y para tu Colmillín. Cacao para premios de verdad. Juntas tokens, los cambias por cacao y con 1500 cacao sacas un boleto para Roatán.**
+> **Tokens para jugar y para tu Colmillín. Cacao para premios de verdad. Juntas tokens, los cambias por cacao y con 3000 cacao sacas un boleto para el sorteo de Roatán.**
 
 - **Tokens**: para todo lo de la app. Se usan en ¡Cruzá, Colmillín! y en el Modo Reto (cada partida usa como mínimo 2 tokens; si ganas recuperas tus tokens multiplicados, si pierdes pierdes los de esa partida), para cuidar a Colmillín, en su tienda y vestidor, la caja, la ruleta y los premios de la app (títulos, marcos, ropa y cuartos legendarios, trofeo "Cacao de Oro").
 - **Cacao**: son los "tickets". Sirve para premios físicos de bajo valor que regala Honduras Secreta y para los descuentos de la tienda. **El cacao nunca se usa para jugar y nunca se pierde jugando.** No vuelve a ser tokens ni dinero.
@@ -86,7 +86,7 @@ Al **Guardar** en la casilla k se ganan granos de cacao (10 granos = 1 cacao; lo
 | Medio | 0.16 | 2 |
 | Hardcore | 0.36 | 4 |
 
-El máximo por partida es proporcional a lo que se avanzó. No hay tope diario de cacao en ¡Cruzá! (lo limitan las 200 partidas diarias y la pérdida de tokens). Si atropellan a Colmillín: 0 cacao.
+El máximo por partida es proporcional a lo que se avanzó. No hay tope diario de cacao en ¡Cruzá! (lo limitan las 20 partidas por minuto, una partida abierta a la vez y la pérdida de tokens; desde `19_sin_topes.sql` no hay máximo de partidas al día). Si atropellan a Colmillín: 0 cacao.
 
 ### Simulación (100 000 partidas por nivel)
 
@@ -110,7 +110,7 @@ En Vuelo, Trivia, Memoria y Atrapa se elige Fácil, Medio o Hardcore y los token
 | Medio | ×2 | 4–15 | 0.8 | 8 |
 | Hardcore | ×3.5 | 6–20 | 1.2 | 16 |
 
-Topes: 10 retos al día y 30 cacao de retos al día.
+Topes: 30 cacao de retos al día. Desde `19_sin_topes.sql` no hay máximo de retos al día (`day_max` = 0 = sin límite).
 
 | Juego | Fácil | Medio | Hardcore |
 |---|---|---|---|
@@ -121,7 +121,9 @@ Topes: 10 retos al día y 30 cacao de retos al día.
 
 ## 4. De dónde salen los tokens
 
-Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios, misiones, cuidar a Colmillín, sellos del Pasaporte, juegos, metas del día de ¡Cruzá!, logros, niveles, seguir las redes sociales e invitar amigos. Los topes diarios de antes siguen igual.
+Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios, misiones, cuidar a Colmillín, sellos del Pasaporte, juegos, metas del día de ¡Cruzá!, logros, niveles, seguir las redes sociales e invitar amigos.
+
+**Sin topes diarios de tokens jugando** (`19_sin_topes.sql`): cada partida de Vuelo, Atrapa, Memoria y Trivia da tokens según el puntaje (máximo por partida de cada juego), sin tope de tokens al día ni de partidas premiadas. Tampoco hay máximo de retos ni de partidas de ¡Cruzá! al día, ni tope diario de tokens por misiones. Se mantienen: validación de puntajes en el servidor, una partida abierta a la vez, 20 partidas por minuto, los topes de cacao y el tope semanal de 150 cacao del cambio. Otros topes que no son de jugar siguen igual (episodios, cuidados de Colmillín).
 
 ## 5. De dónde sale el cacao
 
@@ -156,28 +158,32 @@ Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios,
 
 | Premio | Cacao | Existencias | Máximo por persona |
 |---|---|---|---|
-| Stickers de Colmillín | 300 | 100 | 5 |
+| **Boleto para el sorteo del viaje a Roatán (premio top)** | **3000** | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos: 26 en total), hasta el 29 de enero |
+| Peluche de Colmillín | 1500 | 20 | 1 |
 | Llavero o pin | 800 | 50 | 2 |
-| Boleto extra para el Giveaway de Roatán | 1500 | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos: 26 en total), hasta el cierre del Giveaway |
-| Peluche de Colmillín | 3000 | 20 | 1 |
+| Stickers de Colmillín | 300 | 100 | 5 |
+
+El boleto es el premio top y sale primero en Premios, en una tarjeta grande con el viaje (ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno, transporte ida y vuelta al aeropuerto, sorteo el 30 de enero), el texto "Compra boletos con cacao: más boletos, más chances" y cuántos boletos tienes. Precios desde `20_precios.sql` (antes: boleto 1500 y peluche 3000).
 
 **Descuentos de la tienda (cacao):** 10 % = 150 · stickers gratis = 300 · 20 % = 500 · 30 % = 800.
 
 **Premios de la app (tokens):** títulos (120 a 800), marcos (240 a 900), corona, sombrero, traje, capa, mirador y casa grande de Colmillín (1000 a 3000) y trofeo "Cacao de Oro" (5000).
 
-### Tiempo para cada premio (simulación de 150 días, mediana, con el cambio a 10 = 1 y tope de 150 por semana)
+### Tiempo para cada premio (simulación de 150 días, mediana, con el cambio a 10 = 1, tope de 150 cacao por semana y sin topes diarios de tokens)
 
 Supone que la persona cambia todos los tokens que le sobran. Es un límite superior: no cuenta lo que gasta en Colmillín.
 
-| Perfil | Días para stickers (300) | Días para el boleto (1500) | Días para el peluche (3000) |
+| Perfil | Días para stickers (300) | Días para el peluche (1500) | Días para el boleto (3000) |
 |---|---|---|---|
-| Juega a diario, de forma normal (objetivo) | 6 | 26 | 51 |
-| Típico (85 % de los días) | 8 | 38 | 75 |
-| A diario y muy activo | 4 | 16 | 32 |
+| Juega a diario, de forma normal (objetivo) | 6 | 25 | 50 |
+| Típico (85 % de los días) | 8 | 37 | 73 |
+| A diario y muy activo | 4 | 16 | 31 |
 | Muy bueno (máximo razonable) | 2 | 8 | 16 |
-| Casual | 25 | ~120 | más de 150 |
+| Casual | 26 | ~117 | más de 150 |
 
-Sin el cambio, el jugador diario normal tardaba 6 / 29 / 57 días: el tope semanal hace que el cambio acelere poco.
+Ojo: del 28 de diciembre al cierre (29 de enero) hay unos 33 días, así que solo los perfiles "muy activo" y "muy bueno" alcanzan a comprar boletos con cacao antes del cierre. Quitar los topes diarios de tokens casi no cambia estos tiempos, porque el límite real es el tope semanal de 150 cacao del cambio.
+
+Sin el cambio, el jugador diario normal tardaba 6 / 29 / 57 días para 300 / 1500 / 3000 cacao: el tope semanal hace que el cambio acelere poco.
 
 Los referidos suman como máximo (20 + 40) × 2 = 120 cacao por semana para quien invita.
 
@@ -194,7 +200,7 @@ Se rechaza todo lo siguiente:
 - leer el crash desde el navegador (permiso denegado)
 - puntajes imposibles o demasiado rápidos en los retos
 - pedir otra vez las preguntas de un reto, o contestar preguntas ajenas o repetidas
-- pasarse de los topes diarios
+- pasarse de los topes de cacao (retos, récords, niveles de juego)
 - usar el código de referido propio o desde el mismo teléfono
 
 Para pedir premios de verdad se exige un inicio de sesión hecho en los últimos 5 minutos: un adulto vuelve a escribir la contraseña.

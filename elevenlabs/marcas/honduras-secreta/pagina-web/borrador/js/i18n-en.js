@@ -76,6 +76,10 @@ window.HS_EN_RX=[
 ];
 /* ---------- Mi Colmillín (mascota virtual) ---------- */
 Object.assign(window.HS_EN,{
+"🏆 Premio top":"🏆 Top prize","Sorteo del viaje a Roatán":"Roatán trip draw","Sorteo el 30 de enero":"Draw on January 30",
+"⛴️ Ferry ida y vuelta":"⛴️ Round-trip ferry","🏨 3 días y 2 noches de hotel con desayuno":"🏨 3 days and 2 nights at a hotel with breakfast","🚐 Transporte ida y vuelta al aeropuerto":"🚐 Round-trip airport transfers",
+"Compra boletos con cacao: más boletos, más chances":"Buy tickets with cacao: more tickets, more chances","= 1 boleto":"= 1 ticket","Boleto, peluche, llavero y stickers":"Ticket, plush, keychain and stickers",
+"boletos":"tickets","boleto":"ticket",
 "Mi Colmillín":"My Colmillín","Cuídalo, juega, háblale y gana premios cada día":"Care for him, play, talk to him and win prizes every day","Misiones, caja misteriosa y premios diarios":"Missions, mystery box and daily prizes","Abrir Mi Colmillín":"Open My Colmillín",
 "¡Tiene hambre!":"He's hungry!","¡Necesita un baño!":"He needs a bath!","¡Te extraña!":"He misses you!",
 "Salir":"Exit","Racha de días":"Day streak","Mis tokens":"My tokens","Comida":"Food","Baño":"Bath","Ánimo":"Mood","Energía":"Energy",
@@ -222,7 +226,7 @@ Object.assign(window.HS_EN,{
 "Récord mundial":"World record","¿Lo superas?":"Can you beat it?","Desafío del día":"Daily challenge","Récord":"Record","ESTRELLA":"STAR",
 "Ruleta diaria":"Daily wheel","¡Lista! Un giro gratis hoy":"Ready! One free spin today","Vuelve mañana por otro giro":"Come back tomorrow for another spin","Crea tu cuenta para girar":"Create your account to spin",
 "Rankings":"Rankings","Mi apodo":"My nickname","Récord de Honduras Secreta":"Honduras Secreta record",
-"Los tokens tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).":"Tokens have a daily cap so everyone moves forward evenly. First gold medal in a game or first place of the week: 1 ticket for the real prizes (up to 2 per week).",
+"Cada partida suma tokens, sin tope diario. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).":"Every game adds tokens, with no daily cap. First gold medal in a game or first place of the week: 1 ticket for the real prizes (up to 2 per week).",
 "Vuelo de Colmillín":"Colmillín Flight","Toca para aletear y esquiva los troncos":"Tap to flap and dodge the trunks","Atrapa la baleada":"Catch the baleada","Atrapa comida catracha, esquiva las piedras":"Catch Honduran food, dodge the rocks",
 "Memoria catracha":"Honduran memory","Encuentra las parejas y aprende datos":"Find the pairs and learn facts","Trivia Honduras":"Honduras trivia","8 preguntas con datos verificados":"8 questions with verified facts","Preguntas verificadas por niveles, sin repetir":"Verified questions by level, no repeats","Vuela por los lugares de Honduras":"Fly across the places of Honduras",
 "Cerrar":"Close","Volver":"Back","Histórico":"All time","Semana":"Week","Hoy":"Today","Cargando…":"Loading…","tú":"you","Jugar":"Play",
@@ -234,8 +238,6 @@ Object.assign(window.HS_EN,{
 "Un giro gratis al día. Si sale boleto y ya llegaste al tope semanal, recibes 5 tokens.":"One free spin per day. If you land on a ticket after reaching the weekly cap, you get 5 tokens.",
 "Ya giraste la ruleta hoy":"You already spun the wheel today","Algo salió mal. Inténtalo otra vez":"Something went wrong. Try again","¡Ganaste 1 boleto! 🎟️":"You won 1 ticket! 🎟️",
 "Tu récord":"Your record","Otra vez":"Again","Otros juegos":"Other games",
-"Ya usaste las partidas con tokens de hoy. ¡Sigue jugando por el récord!":"You used today's token games. Keep playing for the record!",
-"Llegaste al tope de tokens de hoy. ¡Sigue jugando por el récord!":"You reached today's token cap. Keep playing for the record!",
 "Crea tu cuenta para guardar tu récord y ganar tokens.":"Create your account to save your record and win tokens.",
 "¡Ganaste 1 boleto para los premios de verdad! 🎟️":"You won 1 ticket for the real prizes! 🎟️",
 "Toca para aletear":"Tap to flap","Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!":"Dodge the trunks and the stelae. Collect tokens and mangoes!",
@@ -334,7 +336,7 @@ Object.assign(window.HS_EN,{
 "Sirven para jugar ¡Cruzá, Colmillín! y el Modo Reto. Te regalamos tokens cada día.":"They're for playing Colmillín Crossing and Challenge Mode. We give you free tokens every day.",
 "Lo ganas jugando y lo cambias por premios de verdad. El cacao nunca se pierde.":"You earn it by playing and trade it for real prizes. You never lose cacao.",
 "🎁 Ver premios":"🎁 See prizes","🎮 Ir a jugar":"🎮 Go play","Regalo":"Gift","Vuelo, Trivia, Memoria, Atrapa y ruleta":"Flight, Trivia, Memory, Catch and the wheel",
-"Los tokens tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).":"Tokens have a daily cap so everyone moves forward evenly. First gold medal in a game or first place of the week: 1 ticket for the prize draws (up to 2 per week).",
+"Cada partida suma tokens, sin tope diario. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).":"Every game adds tokens, with no daily cap. First gold medal in a game or first place of the week: 1 ticket for the prize draws (up to 2 per week).",
 "¡Ganaste 1 boleto para los sorteos! 🎟️":"You won 1 ticket for the prize draws! 🎟️",
 "Niveles y sorteos":"Levels & draws","Sorteos":"Draws",
 "Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas tokens, cajas de regalo, boletos para los sorteos y desbloqueas cosas nuevas en la tienda.":"There is a daily XP cap so everyone moves forward evenly. Leveling up gives you tokens, gift boxes, tickets for the prize draws and unlocks new things in the shop."
@@ -354,10 +356,10 @@ window.HS_EN_RX.unshift(
 /* economía simple: solo tokens y cacao (18_tokens_cacao.sql) */
 Object.assign(window.HS_EN,{
 "🔄 Cambiar tokens por cacao":"🔄 Exchange tokens for cacao",
-"Tokens para jugar y para tu Colmillín. Cacao para premios de verdad. Juntas tokens, los cambias por cacao y con 1500 cacao sacas un boleto para Roatán.":"Tokens to play and for your Colmillín. Cacao for real prizes. Collect tokens, exchange them for cacao, and with 1500 cacao you get a ticket for the Roatán trip.",
+"Tokens para jugar y para tu Colmillín. Cacao para premios de verdad. Juntas tokens, los cambias por cacao y con 3000 cacao sacas un boleto para el sorteo de Roatán.":"Tokens to play and for your Colmillín. Cacao for real prizes. Collect tokens, exchange them for cacao, and with 3000 cacao you get a ticket for the Roatán trip draw.",
 "Para jugar y para tu Colmillín. Los ganas viendo episodios, con misiones, cuidando a Colmillín, jugando y con el regalo del día. Úsalos en ¡Cruzá!, el Modo Reto, la tienda y el vestidor de Colmillín, la caja y la ruleta.":"To play and for your Colmillín. You earn them by watching episodes, with missions, caring for Colmillín, playing and with the daily gift. Use them in Crossing, Challenge Mode, Colmillín's shop and wardrobe, the box and the wheel.",
 "Para premios de verdad: stickers, llavero, peluche, boletos para el viaje a Roatán y descuentos en la tienda. El cacao nunca se pierde jugando.":"For real prizes: stickers, keychain, plush toy, tickets for the Roatán trip and shop discounts. Cacao is never lost by playing.",
-"Juntas tokens":"Collect tokens","🔄 Los cambias por cacao":"🔄 Exchange them for cacao","🎟️ 1500 cacao = 1 boleto para Roatán":"🎟️ 1500 cacao = 1 Roatán ticket",
+"Juntas tokens":"Collect tokens","🔄 Los cambias por cacao":"🔄 Exchange them for cacao","🎟️ 3000 cacao = 1 boleto para Roatán":"🎟️ 3000 cacao = 1 Roatán ticket",
 "Con tu cacao, en la tienda":"With your cacao, in the shop","🏷️ Descuentos con cacao":"🏷️ Discounts with cacao",
 "Para canjear tu cacao necesitas una cuenta. Los cupones se usan al pedir en la tienda.":"You need an account to redeem cacao. Coupons are used when ordering in the shop.",
 "Usa tus cupones de descuento y llévate a los personajes a casa.":"Use your discount coupons and take the characters home.",

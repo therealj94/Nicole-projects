@@ -153,3 +153,14 @@ body.ccOn{overflow:hidden}
 .cc-tcf span{display:inline-flex;align-items:center;gap:4px}.cc-tcf i{font-style:normal;color:#c98a00}
 .cc-lead.c{text-align:center}
 #ccToC{width:100%;margin:6px 0 4px}
+/* premio top: boleto del sorteo de Roatán (20_precios.sql) */
+.cc-top{position:relative;background:linear-gradient(160deg,#0a8fb0,#0b5f8a 60%,#1d3f7a);color:#fff;border-radius:20px;padding:14px 14px 12px;margin:6px 0 12px;box-shadow:0 6px 18px #0b5f8a55;overflow:hidden}
+.cc-top::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(#ffd84d55,transparent 70%);pointer-events:none}
+.cc-toptag{display:inline-block;background:#ffd84d;color:#3a2400;border-radius:99px;padding:3px 10px;font:900 12.5px Nunito,sans-serif;letter-spacing:.3px}
+.cc-toph{display:flex;align-items:center;gap:10px;margin:8px 0 4px}.cc-toph img{width:72px;height:72px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 6px #0006)}
+.cc-toph b{display:block;font:800 21px/1.1 'Baloo 2',Nunito,sans-serif}.cc-toph span{display:block;font-size:13.5px;font-weight:800;color:#ffe58a}
+.cc-top ul{list-style:none;margin:4px 0 8px;padding:0;display:flex;flex-direction:column;gap:3px;font-size:14px;font-weight:700}
+.cc-topb{margin:0 0 8px;background:#ffffff22;border-radius:12px;padding:7px 10px;font-weight:900;font-size:14.5px;text-align:center}
+.cc-topf{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:900;font-size:14px;margin-bottom:6px}.cc-topf .cc-i{width:18px;height:18px;vertical-align:-3px}.cc-topf b{color:#ffe58a;font-size:17px}
+.cc-top .cc-pb{background:#ffffff33}.cc-topn{display:block;font-size:12px;font-weight:800;opacity:.9;margin:3px 0 8px}
+.cc-top .cc-cta{width:100%}

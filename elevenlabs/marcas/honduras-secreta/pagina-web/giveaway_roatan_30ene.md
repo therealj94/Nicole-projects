@@ -22,7 +22,7 @@
 | Cada nivel por encima del 15 (sugerido) | +1 |
 | Seguir las 4 redes con captura aprobada (una vez) | +1 |
 | Misión semanal de sellos y de 3 episodios | +1 cada una |
-| Canje de 1500 cacao | +1 |
+| Compra con 3000 cacao (premio top de la tienda de cacao) | +1 |
 | Medalla de oro en un juego, ruleta o primer lugar semanal | +1 (máximo 2 por semana) |
 | **Tope por persona (nivel, misiones, juegos y cacao)** | 20 |
 | **Referidos:** cada 10 amigos válidos | +1, directo al sorteo (máximo 6, aparte de los 20) |

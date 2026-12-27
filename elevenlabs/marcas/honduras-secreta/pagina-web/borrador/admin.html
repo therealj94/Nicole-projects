@@ -375,7 +375,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <div class="kpis" id="gmK"></div>
    <div class="grid">
     <div class="card"><h2>Valores y topes</h2><form id="fGm" class="row" style="flex-direction:column;align-items:stretch;gap:6px"></form>
-     <p class="note">Los tokens de juegos tienen tope diario; las partidas sin tokens no tienen límite. En cada juego: <b>min_s</b> duración mínima para dar tokens, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por token, <b>max</b> tokens por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
+     <p class="note">Los tokens de juegos no tienen tope diario: <b>games_daily_coins</b> y <b>games_daily_plays</b> en 0 = sin límite. En cada juego: <b>min_s</b> duración mínima para dar tokens, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por token, <b>max</b> tokens por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
      <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
    </div>
@@ -385,7 +385,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pedidos de premios de cacao</h2><select id="ccOSt"><option value="abiertos">Abiertos</option><option value="entregado">Entregados</option><option value="cancelado">Cancelados</option><option value="todos">Todos</option></select></div>
     <div id="ccOrd"></div><p class="note">Cancelar devuelve el cacao y el inventario (y quita el boleto extra si era boleto). Los datos de entrega son privados: úsalos solo para enviar el premio.</p></div>
    <div class="grid">
-    <div class="card"><h2>Premios de verdad (inventario y precio)</h2><div id="ccRw"></div><button class="btn" id="ccRwNew" type="button">+ Premio nuevo</button><p class="note"><b>cost</b> en cacao · <b>stock</b> vacío = sin límite · <b>per_user</b> máximo por persona · <b>cost_lps</b> costo real para el reporte.</p></div>
+    <div class="card"><h2>Premios de verdad (inventario y precio)</h2><div id="ccRw"></div><button class="btn" id="ccRwNew" type="button">+ Premio nuevo</button><p class="note"><b>cost</b> en cacao · <b>stock</b> vacío = sin límite · <b>per_user</b> máximo por persona · <b>cost_lps</b> costo real para el reporte. Precios vigentes: boleto del sorteo de Roatán 3000 (premio top, sale primero: <b>sort</b> 1) · peluche 1500 · llavero 800 · sticker 300.</p></div>
     <div class="card"><h2>🔄 Cambio de tokens por cacao</h2><form id="tcF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
      <label>Tokens por 1 cacao<input name="rate" type="number" min="1" max="1000" step="1" required style="width:110px"></label>
      <label>Máximo de cacao por semana y persona<input name="week" type="number" min="0" max="100000" step="1" required style="width:130px"></label>
@@ -393,8 +393,8 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <button class="btn">Guardar</button></form><p class="note" id="tcMsg"></p><div id="tcSt"></div>
      <p class="note">Una sola dirección: tokens → cacao. <b>0</b> en el máximo semanal = sin límite (no recomendado: un jugador muy bueno podría pedir muchos premios). Por defecto 10 tokens = 1 cacao y 150 cacao por semana (ver <code>cacao_reglas.md</code>). La semana empieza el lunes, hora de Honduras.</p></div>
     <div class="card"><h2>Configuración (JSON)</h2><form id="ccCfg" style="display:flex;flex-direction:column;gap:6px">
-     <label>Tokens y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio, topes)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
-     <label>Modo Reto<textarea name="r" rows="6" style="font:12px monospace"></textarea></label>
+     <label>Tokens y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio; rate_min = partidas por minuto; rate_day y mission_max: 0 = sin límite)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
+     <label>Modo Reto (day_max: 0 = retos sin límite; cacao_day = tope diario de cacao)<textarea name="r" rows="6" style="font:12px monospace"></textarea></label>
      <label>Fuentes de cacao<textarea name="c" rows="5" style="font:12px monospace"></textarea></label>
      <label>Invita amigos<textarea name="ref" rows="4" style="font:12px monospace"></textarea></label>
      <label class="row"><input type="checkbox" name="on"> Canje de premios de verdad abierto</label>
