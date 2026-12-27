@@ -1068,7 +1068,7 @@ $('invRow').onclick=()=>{play('tap');if(window.HSInv)HSInv.open();else cc('invit
 /* ---------- puntos ---------- */
 /* tokens arriba; descuentos de la tienda: con cacao (18_tokens_cacao.sql) */
 const cacaoBal=()=>{try{return user&&window.HSCacao&&HSCacao.state?(HSCacao.state.cacao||0):0}catch(e){return 0}};
-function drawPts(){const b=bal(),cb=cacaoBal();countTo($('ptsTop'),b);countTo($('ptsBig'),b);if($('wM'))$('wM').textContent=b;
+function drawPts(){const b=bal(),cb=cacaoBal();countTo($('ptsTop'),b);countTo($('ptsBig'),b);if($('gmPts'))$('gmPts').textContent=b;if($('wM'))$('wM').textContent=b;
  const nx=R.find(r=>r.c>cb);requestAnimationFrame(()=>$('lvl').style.width=(nx?Math.max(4,Math.min(100,cb/nx.c*100)):100)+'%');
  $('next').textContent=nx?`Te faltan ${nx.c-cb} de cacao para "${nx.t}"`:'¡Puedes canjear cualquier descuento!';
  $('rw').innerHTML=R.map((r,j)=>{const cp=st.coupons.filter(c=>c.r===j);return `<div class="rwd" style="--k:${r.k}"><span class="c"><img src="img/cacao/cacao.webp" alt="">${r.c} cacao</span><h3>${r.t}</h3><span class="note">${r.d}</span>${cp.map(c=>`<div class="cupon">Cupón: ${esc(c.code)}</div>`).join('')}${cb<r.c?`<button class="btn sun off" data-r="${j}" aria-disabled="true">Te faltan ${r.c-cb} de cacao</button>`:`<button class="btn sun" data-r="${j}">Canjear</button>`}</div>`}).join('')}
@@ -1499,6 +1499,9 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
+/* saldo de tokens siempre igual al del servidor: al volver a la app y cada minuto */
+async function syncPts(){if(!user||document.hidden)return;try{const {data,error}=await SB.rpc('my_points');if(!error&&typeof data==='number'&&data!==srvPts){srvPts=data;drawPts()}}catch(e){}}
+document.addEventListener('visibilitychange',syncPts);setInterval(syncPts,60000);
 let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=21';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
  return petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
