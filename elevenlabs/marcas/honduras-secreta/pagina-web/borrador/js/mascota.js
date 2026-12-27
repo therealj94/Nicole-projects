@@ -69,24 +69,43 @@ const PH={
  parrot:['¡Habla y yo te repito!']
 };
 const lastPh={};
-function pick(k){const a=PH[k]||[k];if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
+function pick(k){pkK=k;pkT=now();const a=PH[k]||[k];if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
 
 /* ---------- sonidos ---------- */
 const SND={};['s_giggle','s_squawk','s_grumpy','s_munch','s_bubbles','s_chest','s_yawn','s_sparkle'].forEach(n=>SND[n]=null);
+/* voces grabadas (snd/pet/voz/manifest.json): la frase suena con el pico moviéndose; nunca encima de la IA; sin repetir */
+let VZ=null,VZL={},vzA=null,vzAn=null,vzBuf=null,pkK='',pkT=0;
+fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)return;const o={};const root=m.events||m;
+ const add=(k,x,lg)=>{if(!x)return;if(typeof x==='string')x={file:x};const f=x.file||x.src||x.path||x.f;if(!f)return;const en=lg?lg==='en':/_en\.(mp3|ogg|m4a|wav)$/i.test(f)||x.lang==='en';
+  const K=String(k).toLowerCase();(o[K]=o[K]||{es:[],en:[]})[en?'en':'es'].push({f:/^(https?:|\/|snd\/)/.test(f)?f:'snd/pet/voz/'+f,t:x.text||x.t||x.texto||'',v:x.vol||x.volume||1})};
+ for(const k in root){if(k[0]==='_')continue;const e=root[k];if(Array.isArray(e))e.forEach(x=>add(k,x));else if(e&&typeof e==='object'){if(e.es||e.en){(e.es||[]).forEach(x=>add(k,x,'es'));(e.en||[]).forEach(x=>add(k,x,'en'))}else if(e.files)(e.files||[]).forEach((x,i)=>add(k,typeof x==='string'?{file:x,text:(e.texts||[])[i]}:x));else add(k,e)}}
+ VZ=o}).catch(()=>{});
+function vzBusy(){return !!(vzA&&!vzA.paused&&!vzA.ended)}
+function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
+/* devuelve el texto que se va a decir (o null si no hay voz para ese evento) */
+function vz(k,t){if(!VZ||!H.sndOn()||aiV||(talking&&!vzBusy()))return null;const e=VZ[String(k).toLowerCase()];if(!e)return null;let L=EN()?e.en:e.es;if(!L.length)L=EN()?[]:e.es;if(!L.length)return null;
+ let c=L.length>1?L.filter(x=>x.f!==VZL[k]):L;const x=rnd(c);VZL[k]=x.f;vzStop();
+ try{const a=new Audio(x.f);a.volume=clamp(.95*x.v,0,1);vzA=a;
+  try{const C=ac();if(C){const src=C.createMediaElementSource(a);vzAn=C.createAnalyser();vzAn.fftSize=256;vzBuf=new Uint8Array(vzAn.fftSize);src.connect(vzAn);vzAn.connect(C.destination)}}catch(err){vzAn=null}
+  a.onplaying=()=>{if(vzA!==a)return;ambVol();if(!busyAnim&&(!AN.cur||ALOOP[AN.cur.n]||AN.cur.n==='idle'))mouth(Math.round((a.duration||2)*1000)+150)};
+  a.onended=a.onerror=()=>{if(vzA===a){vzA=null;vzAn=null;ambVol()}};
+  a.play().catch(()=>{if(vzA===a)vzA=null})}catch(err){return null}
+ return x.t||t}
+function vzLevel(){if(!vzAn)return -1;vzAn.getByteTimeDomainData(vzBuf);let m=0;for(let i=0;i<vzBuf.length;i++)m=Math.max(m,Math.abs(vzBuf[i]-128));return m/128}
 /* efectos nuevos (snd/pet/manifest.json): variante al azar sin repetir; más bajos mientras alguien habla */
 let SM=null,SML={};fetch('snd/pet/manifest.json').then(r=>r.ok?r.json():null).then(m=>{SM=m}).catch(()=>{});
 const OLD={s_giggle:'giggle',s_munch:'munch',s_grumpy:'grumpy',s_yawn:'yawn',s_sparkle:'sparkle',s_bubbles:'bubbles',s_chest:'box_open',s_squawk:'tail_ouch'};
 const SA={};let lastBub=0;
 function sx(ev,mul=1){if(!H.sndOn()||!SM||!SM[ev])return false;const e=SM[ev];if(ev==='bubbles'){if(now()-lastBub<250)return true;lastBub=now()}
  let fs=e.files;if(fs.length>1)fs=fs.filter(f=>f!==SML[ev]);const f=rnd(fs);SML[ev]=f;
- try{if(!SA[f]){SA[f]=new Audio(f);SA[f].preload='auto'}const a=SA[f].cloneNode();a.volume=clamp(e.vol*mul*(talking||aiV?.45:1),0,1);a.play().catch(()=>{})}catch(x){}return true}
+ try{if(!SA[f]){SA[f]=new Audio(f);SA[f].preload='auto'}const a=SA[f].cloneNode();a.volume=clamp(e.vol*mul*(talking||aiV||vzBusy()?.4:1),0,1);a.play().catch(()=>{})}catch(x){}return true}
 /* ambiente en loop sin hueco (WebAudio) */
 let amb=null;
 async function ambOn(){if(!H.sndOn()||!SM||!SM.ambient_room||!opened)return;try{const c=ac();if(c.state==='suspended')c.resume().catch(()=>{});
  if(!amb){const g=c.createGain();g.gain.value=0;g.connect(c.destination);amb={g,src:null,buf:null}}
  if(!amb.buf){const r=await fetch(SM.ambient_room.files[0]);amb.buf=await c.decodeAudioData(await r.arrayBuffer())}
  if(!amb.src){const s=c.createBufferSource();s.buffer=amb.buf;s.loop=true;s.connect(amb.g);s.start();amb.src=s}ambVol()}catch(e){}}
-function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()?0:(SM.ambient_room.vol||.35)*(P&&P.asleep?.35:1)*(talking||aiV?.3:1);amb.g.gain.setTargetAtTime(v,c.currentTime,.4)}
+function ambVol(){if(!amb)return;const c=ac(),v=!opened||!H.sndOn()?0:(SM.ambient_room.vol||.35)*(P&&P.asleep?.35:1)*(talking||aiV||vzBusy()?.3:1);amb.g.gain.setTargetAtTime(v,c.currentTime,.4)}
 function ambOff(){if(!amb)return;ambVol();const s=amb.src;amb.src=null;if(s)setTimeout(()=>{try{s.stop()}catch(e){}},1500)}
 function snd(n,vol=.8){if(OLD[n]&&sx(OLD[n],vol/.8))return;if(!H.sndOn())return;try{if(!SND[n]){SND[n]=new Audio('snd/'+n+'.mp3');SND[n].preload='auto'}const a=SND[n].cloneNode();a.volume=vol;a.play().catch(()=>{})}catch(e){}}
 let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
@@ -164,6 +183,7 @@ function drawOutfit(){const o=(P&&P.outfit)||{hat:'explorer'};
  elRoot.querySelectorAll('img[data-s]').forEach(im=>{const s=im.dataset.s,id=o[s]||(s==='hat'?'explorer':''),it=id&&IT(id),p=it&&POS[id];
   if(!it||!p){im.hidden=true;return}im.hidden=false;const src=`${IMG}${it.img}.webp`;if(im.getAttribute('src')!==src)im.src=src;
   im.style.cssText=`width:${p[0]}%;left:${p[1]-p[0]/2}%;top:${p[2]}%`});
+ if(AN.set&&AN.set!==anSet()){Object.keys(LOADED).forEach(k=>delete LOADED[k]);anLoad().then(()=>{if(opened&&!busyAnim&&!talking)pose(idlePose())});if(curPose)spr(curPose);petEl().classList.toggle('hm',HM())}
  const rd=o.ride&&IT(o.ride),re=$('pwRide');if(rd){re.src=`${IMG}${rd.img}.webp`;re.hidden=false}else re.hidden=true;setRoom()}
 function drawBars(){const s=cur();elRoot.querySelectorAll('.pw-bar').forEach(b=>{const v=s[b.dataset.k];b.querySelector('i').style.width=Math.max(3,v)+'%';b.classList.toggle('low',v<25)});
  const m=mood(),M=MOODS[m];$('pwMood').textContent=`${M[0]} ${M[1]}`;
@@ -178,16 +198,22 @@ function idlePose(){const m=mood();return m==='dormido'?'sleep':m==='enojado'?(b
 
 /* poses: imágenes ya cargadas para cambiar sin parpadeo */
 const LOADED={};
-function preload(list){list.forEach(n=>{if(LOADED[n])return;const i=new Image();i.decoding='async';i.src=`${IMG}c_${n}.webp`;LOADED[n]=i})}
+function preload(list){list.forEach(n=>{if(LOADED[n])return;const i=new Image();i.decoding='async';i.src=`${IMG}c_${n}${hatId()==='explorer'&&HSPR[n]?'_h':''}.webp`;LOADED[n]=i})}
 /* ---------- animaciones (hojas WebP con alfa, 12 cuadros/s). Si algo no carga, siguen las poses fijas ---------- */
-const AN={meta:null,img:{},cur:null,raf:0,lru:[],loading:null,fi:-1};
+/* sombrero de explorador dibujado dentro del personaje (hojas anim_h y sprites c_<pose>_h); otros sombreros van como capa */
+const HSPR={base:1,back:1,sleep:1,sad:1,surprised:1,fallen:1,talk:1,happy:1,wave:1,angry:1,dizzy:1,yawn:1,scratch:1,point:1};
+const hatId=()=>((P&&P.outfit&&P.outfit.hat)||'explorer');
+const HM=()=>hatId()==='explorer'&&!(elRoot&&petEl().classList.contains('hatoff'));
+function spr(n){const h=HM()&&HSPR[n];const sp=$('pwSp');if(sp){sp.classList.toggle('ext',!!h);sp.src=`${IMG}c_${n}${h?'_h':''}.webp`}}
+const AN={meta:null,img:{},cur:null,raf:0,lru:[],loading:null,fi:-1,set:''};
 const CLIP={base:'idle',talk:'talk',happy:'tickle',wave:'wave',angry:'angry',dizzy:'dizzy',yawn:'yawn',scratch:'scratch',point:'point',fallen:'laughfall'};
 const AKEEP={idle:1,talk:1,sleep:1,doze:1},ALOOP={idle:1,talk:1,sleep:1},AACC={idle:1,talk:1,sleep:1,doze:1};
-function anLoad(){if(reduce)return Promise.resolve(null);if(AN.loading)return AN.loading;
- AN.loading=fetch(IMG+'anim/anim.json').then(r=>r.ok?r.json():null).then(m=>{AN.meta=m;if(m){['idle','talk','wave','tickle'].forEach(anSheet);
+function anSet(){return hatId()==='explorer'?'anim_h':'anim'}
+function anLoad(){if(reduce)return Promise.resolve(null);const set=anSet();if(AN.set!==set){anStop();Object.values(AN.img).forEach(i=>{i.src=''});AN.img={};AN.lru=[];AN.meta=null;AN.loading=null;AN.set=set}if(AN.loading)return AN.loading;
+ AN.loading=fetch(IMG+set+'/anim.json').then(r=>r.ok?r.json():null).then(m=>{AN.meta=m;if(m){['idle','talk','wave','tickle'].forEach(anSheet);
   let k=0;const rest=Object.keys(m).filter(x=>!AN.img[x]);const nx=()=>{if(!opened||k>=rest.length)return;anSheet(rest[k++]);setTimeout(nx,1500)};setTimeout(nx,2500)}return m}).catch(()=>null);return AN.loading}
 function anSheet(n){const m=AN.meta&&AN.meta[n];if(!m)return null;let i=AN.img[n];
- if(!i){i=new Image();i.decoding='async';i.onload=()=>{i.ready=1;if(AKEEP[n]&&i.decode)i.decode().catch(()=>{})};i.src=IMG+'anim/'+m.src;AN.img[n]=i}
+ if(!i){i=new Image();i.decoding='async';i.onload=()=>{i.ready=1;if(AKEEP[n]&&i.decode)i.decode().catch(()=>{})};i.src=IMG+AN.set+'/'+m.src;AN.img[n]=i}
  AN.lru=AN.lru.filter(x=>x!==n);AN.lru.push(n);
  while(AN.lru.length>9){const o=AN.lru.find(x=>!AKEEP[x]&&x!==n&&!(AN.cur&&AN.cur.n===x));if(!o)break;AN.lru=AN.lru.filter(x=>x!==o);AN.img[o].src='';delete AN.img[o]}
  return i}
@@ -207,9 +233,9 @@ function anTick(t){AN.raf=0;const a=AN.cur;if(!a)return;AN.raf=requestAnimationF
  if(f>=m.n){if(a.loop)f%=m.n;else if(a.next){const nx=a.next;anPlay(nx.n,nx.o);return}else f=m.n-1}
  if(f===AN.fi)return;AN.fi=f;const cx=AN.cx;cx.clearRect(0,0,m.fw,m.fh);
  try{cx.drawImage(a.img,(f%m.cols)*m.fw,Math.floor(f/m.cols)*m.fh,m.fw,m.fh,0,0,m.fw,m.fh)}catch(e){anStop();return}
- const h=m.hat[f];if(h){const tr=`translate(${h[0]}%,${h[1]}%) rotate(${h[2]}deg)`;elRoot.querySelector('.hatw').style.transform=tr;const ey=elRoot.querySelector('img[data-s=eyes]');if(ey&&!ey.hidden)ey.style.transform=tr}}
+ const h=m.hat[f];if(h){const tr=`translate(${h[0]}%,${h[1]}%) rotate(${h[2]}deg)`;if(AN.set==='anim')elRoot.querySelector('.hatw').style.transform=tr;const ey=elRoot.querySelector('img[data-s=eyes]');if(ey&&!ey.hidden)ey.style.transform=tr}}
 /* elige la animación de cada pose; devuelve cuánto dura (o 0 si se queda la pose fija) */
-function anPose(n,ms,clip,rate){if(!AN.meta)return 0;
+function anPose(n,ms,clip,rate){if(!AN.meta)return 0;if(hatId()==='explorer'&&!HM()){anStop();return 0}
  if(n==='sleep'&&P&&P.asleep){if(AN.cur&&AN.cur.group==='sleep')return -1;
   if(anOk('doze')&&anOk('sleep')){anPlay('doze',{group:'sleep',next:{n:'sleep',o:{loop:1,group:'sleep'}}});return -1}
   if(anOk('sleep')){anPlay('sleep',{loop:1,group:'sleep'});return -1}anStop();return 0}
@@ -218,12 +244,12 @@ function anPose(n,ms,clip,rate){if(!AN.meta)return 0;
  const d=anDur(c);const r=rate||(ms?clamp(d/(ms*1.5),1,1.7):1);
  if(!anPlay(c,{rate:r,next:ms?null:{n:'idle',o:{loop:1}}})){anStop();return 0}return d/r}
 function sfxClip(n){const E={bath:'feather_shake',wave:'wing',reconcile:'kiss',laughfall:'belly_fall',scratch:'scratch',dizzy:'dizzy',point:'hungry'};if(E[n])sx(E[n])}
-function pose(n,ms,clip,rate){const sp=$('pwSp');if(!sp)return;curPose=n;sp.src=`${IMG}c_${n}.webp`;petEl().classList.toggle('noacc',!!NOACC[n]);{const hw=elRoot.querySelector('.hatw');hw.style.transform=HATPOSE[n]||''}petEl().classList.toggle('sleeping',n==='sleep'&&!!(P&&P.asleep));
+function pose(n,ms,clip,rate){const sp=$('pwSp');if(!sp)return;curPose=n;spr(n);petEl().classList.toggle('hm',HM());petEl().classList.toggle('noacc',!!NOACC[n]);{const hw=elRoot.querySelector('.hatw');hw.style.transform=HATPOSE[n]||''}petEl().classList.toggle('sleeping',n==='sleep'&&!!(P&&P.asleep));
  {const ad=anPose(n,ms,clip,rate);if(ad>0&&ms)ms=Math.max(ms,ad)}
  clearTimeout(poseT);if(ms){busyAnim=true;poseT=setTimeout(()=>{busyAnim=false;pose(idlePose())},ms)}else busyAnim=false}
 function anim(c,ms=700){const e=petEl();e.classList.remove('hop','squash','wiggle','shake','dizzy','hug');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)}
 let sayT=0,aiT0=0;
-function say(t,ms=2600,ai){const b=$(ai?'pwAi':'pwSay');if(ai)$('pwSay').classList.remove('on');b.textContent=t;b.classList.add('on');b.scrollTop=0;if(ai){clearTimeout(aiT0);if(ms)aiT0=setTimeout(()=>b.classList.remove('on'),ms)}else{clearTimeout(sayT);if(ms)sayT=setTimeout(()=>b.classList.remove('on'),ms)}}
+function say(t,ms=2600,ai){if(!ai&&pkK&&now()-pkT<30){const k=pkK;pkK='';const r=vz(k,t);if(r){t=r;if(ms)ms=Math.max(ms,1800+t.length*45)}}const b=$(ai?'pwAi':'pwSay');if(ai)$('pwSay').classList.remove('on');b.textContent=t;b.classList.add('on');b.scrollTop=0;if(ai){clearTimeout(aiT0);if(ms)aiT0=setTimeout(()=>b.classList.remove('on'),ms)}else{clearTimeout(sayT);if(ms)sayT=setTimeout(()=>b.classList.remove('on'),ms)}}
 function blush(ms=1600){const e=petEl();e.classList.add('blushing');setTimeout(()=>e.classList.remove('blushing'),ms)}
 
 /* partículas */
@@ -250,7 +276,7 @@ function gotPoints(d,label){const n=(d&&(d.added||0)+(d.bonus||0))||0;if(n>0){co
 
 /* ---------- vida en reposo: respira, parpadea, mira, habla solo ---------- */
 let lifeT=0,blinkT=0,lastTouch=now();
-function life(){clearTimeout(blinkT);blinkT=setTimeout(function b(){if(opened&&!busyAnim&&!talking&&curPose==='base'&&!AN.cur){const sp=$('pwSp');sp.src=`${IMG}c_sleep.webp`;setTimeout(()=>{if(curPose==='base')sp.src=`${IMG}c_base.webp`},140)}
+function life(){clearTimeout(blinkT);blinkT=setTimeout(function b(){if(opened&&!busyAnim&&!talking&&curPose==='base'&&!AN.cur){spr('sleep');setTimeout(()=>{if(curPose==='base')spr('base')},140)}
   blinkT=setTimeout(b,2600+Math.random()*3800)},2200);
  clearInterval(lifeT);lifeT=setInterval(()=>{if(!opened)return;drawBars();if(busyAnim||talking||P.asleep||game||$('pwAi').classList.contains('on')||aiV)return;
   if(now()-lastTouch>9000&&Math.random()<.35){const m=mood(),s=cur();lastTouch=now();
@@ -291,7 +317,7 @@ function tap(z){buzz(10);const t=now();taps=taps.filter(x=>t-x<1700);taps.push(t
  else if(z==='wing'){pose('wave',1800);anim('hop');say(pick('wing'))}
  else if(z==='tail'){pose('surprised',1200);anim('hop');snd('s_squawk',.8);burstAt(.75,.85,['💥','✨'],3);say(pick('tail'),1600)}
  else if(z==='hat'){const pe=petEl();if(pe.classList.contains('hatoff'))return;pe.classList.add('hatoff');pose('surprised',1100);snd('s_squawk',.6);say(pick('hat'),2200);
-  setTimeout(()=>{pose('happy',1200)},1300);setTimeout(()=>pe.classList.remove('hatoff'),2450)}}
+  setTimeout(()=>{pose('happy',1200)},1300);setTimeout(()=>{pe.classList.remove('hatoff');if(!busyAnim)pose(idlePose());else{spr(curPose);pe.classList.toggle('hm',HM())}},2450)}}
 function getAngry(){annoy=0;sx('angry');const t=now();const ad=anOk('angry')?Math.round(anDur('angry',1.25)):2400;angryUntil=t+9000+ad-2400;backUntil=t+6500+ad-2400;pose('angry',ad,null,1.25);anim('shake',500);petEl().classList.add('huff','blushing');snd('s_grumpy',.8);smoke();say(pick('angry'),2400);buzz([20,40,20]);drawBars();
  setTimeout(()=>{if(isAngry()){pose('back',3800);say(pick('back'),2400)}},ad);
  setTimeout(()=>{petEl().classList.remove('huff','blushing')},2200);
@@ -348,7 +374,7 @@ function foodDrag(b){const id=b.dataset.f;let g=null,sx=0,sy=0,moved=false;
  b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end)}
 async function eat(id){if(P.asleep){say(pick('asleepTap'));return}if(isAngry()){calmFood();}
  if(cur().hunger>=97){pose('base');anim('shake',500);say(pick('full'));return}
- const ed=anOk('eat')?Math.round(anDur('eat',1.3)):0;if(ed)pose('happy',ed,'eat',1.3);else{busyAnim=true;let k=0;const chew=setInterval(()=>{$('pwSp').src=`${IMG}c_${k++%2?'base':'talk'}.webp`;if(k>7){clearInterval(chew)}},150)}snd('s_munch',.8);
+ const ed=anOk('eat')?Math.round(anDur('eat',1.3)):0;if(ed)pose('happy',ed,'eat',1.3);else{busyAnim=true;let k=0;const chew=setInterval(()=>{spr(k++%2?'base':'talk');if(k>7){clearInterval(chew)}},150)}snd('s_munch',.8);
  burstAt(.5,.4,['✨','🟡','🟤'],5,{size:12,dy:60,dx:0});
  const d=await care('feed',id);setTimeout(()=>{if(d){if(!ed)pose('happy',1700);anim('hop');hearts(3);say(pick('eat'))}else if(!ed)pose(idlePose())},ed?Math.max(400,ed*.6):1250);
  setTimeout(()=>{if($('pwTray').classList.contains('on'))tray(true)},400)}
@@ -411,24 +437,33 @@ function aiCtx(c){c=c||aiV||aiT;if(!c)return;try{const s=cur(),o=(P&&P.outfit)||
 function aiMsg(m){const txt=(m.message||'').trim();if(!txt)return;const who=m.role||m.source;if(who==='user'||who==='human')return;
  say(txt.replace(/\*\*/g,''),aiV?0:Math.min(9000,2500+txt.length*55),true);if(!aiV){mouth(Math.min(4000,600+txt.length*40))}H.track('pet_ai',txt.slice(0,60))}
 function mouth(ms){talking=true;setTimeout(ambVol,0);petEl().classList.add('talking');if(!(AN.cur&&AN.cur.n==='talk'))anPlay('talk',{loop:1});clearInterval(mouthT);let k=0;const t0=now();
- mouthT=setInterval(()=>{let open;if(aiV&&aiV.getOutputVolume){try{vol=aiV.getOutputVolume()}catch(e){vol=0}open=vol>.04}else open=k++%2===0;
-  if(!(AN.cur&&AN.cur.n==='talk'))$('pwSp').src=`${IMG}c_${open?'talk':'base'}.webp`;if(ms&&now()-t0>ms)stopMouth()},120)}
+ mouthT=setInterval(()=>{let open;if(aiV&&aiV.getOutputVolume){try{vol=aiV.getOutputVolume()}catch(e){vol=0}open=vol>.04}else if(vzBusy()&&vzAn){vol=vzLevel();open=vol>.06}else open=k++%2===0;
+  if(!(AN.cur&&AN.cur.n==='talk'))spr(open?'talk':'base');if(ms&&now()-t0>ms)stopMouth()},120)}
 function stopMouth(){clearInterval(mouthT);talking=false;setTimeout(ambVol,0);petEl().classList.remove('talking');if(AN.cur&&AN.cur.n==='talk')anPlay('idle',{loop:1});if(!busyAnim)pose(idlePose())}
 async function aiAsk(t){say('…',0,true);try{await H.loadAI();const {Conversation}=window.ElevenLabsClient;
   if(!aiT){aiT=await Conversation.startSession({agentId:H.AGENT,textOnly:true,connectionType:'websocket',overrides:EN()?{agent:{language:'en'}}:undefined,onMessage:aiMsg,onDisconnect:()=>{aiT=null},onError:()=>{}});aiCtx(aiT)}
   aiCtx(aiT);aiT.sendUserMessage(t);H.track('pet_chat',t.slice(0,60))}
  catch(e){aiT=null;say('Se me enredaron las plumas… ¿me lo dices otra vez?',3000)}}
 async function voiceToggle(){const b=$('pwMic');if(aiV){try{await aiV.endSession()}catch(e){}return}
- b.disabled=true;tip('Conectando…',2000);
- try{await H.loadAI();if(aiT){try{await aiT.endSession()}catch(e){}aiT=null}const {Conversation}=window.ElevenLabsClient;
+ vzStop();b.disabled=true;tip('Conectando…',2000);
+ /* el micrófono se pide en el mismo toque (Android/iOS) y se despiertan los contextos de audio */
+ let pre=null;const preP=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}):Promise.reject(new Error('NotAllowedError'));
+ try{ac().resume().catch(()=>{})}catch(e){}
+ try{pre=await preP;await H.loadAI();if(aiT){try{await aiT.endSession()}catch(e){}aiT=null}const {Conversation}=window.ElevenLabsClient;
   const first=EN()?"Hi! It's me, Colmillín! What shall we do today?":`¡Hola${H.prof&&H.prof.name?', '+H.prof.name:''}! Soy Colmillín, ¿qué hacemos hoy?`;
-  aiV=await Conversation.startSession({agentId:H.AGENT,connectionType:'websocket',overrides:{agent:EN()?{language:'en',firstMessage:first}:{firstMessage:first}},onMessage:m=>{if(m&&(m.source==='user'||m.role==='user'))tip(EN()?'💭 Thinking…':'💭 Pensando…',4000);aiMsg(m)},
+  const opts={agentId:H.AGENT,overrides:{agent:EN()?{language:'en',firstMessage:first}:{firstMessage:first}},onMessage:m=>{if(m&&(m.source==='user'||m.role==='user'))tip(EN()?'💭 Thinking…':'💭 Pensando…',4000);aiMsg(m)},
    onModeChange:({mode})=>{if(mode==='speaking'){mouth(0);$('pwLv').classList.remove('on');tip(EN()?'🦜 Colmillín is talking…':'🦜 Colmillín está hablando…',1600)}else{stopMouth();$('pwLv').classList.add('on');tip('🎙️ Te escucho… habla cuando quieras',2500)}},
    onDisconnect:()=>{aiV=null;stopMouth();b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on')},
-   onError:()=>{}});
+   onError:()=>{}};
+  /* WebRTC primero (mejor eco y micrófono en teléfonos); si no conecta, websocket */
+  try{aiV=await Conversation.startSession({...opts,connectionType:'webrtc'})}catch(e1){aiV=await Conversation.startSession({...opts,connectionType:'websocket'})}
+  try{pre&&pre.getTracks().forEach(t=>t.stop())}catch(e){}pre=null;micWatch();
   aiCtx(aiV);b.classList.add('on');b.textContent='⏹';H.track('pet_voice');lvLoop()}
- catch(e){const den=/permission|denied|NotAllowed/i.test(String(e&&e.name||e));H.toast(den?'No tengo permiso del micrófono 🎙️ ¡Pero puedes escribirme aquí abajo!':'No pude conectar la voz. Escríbeme mientras tanto 💬');aiV=null;talkUI(true)}
+ catch(e){try{pre&&pre.getTracks().forEach(t=>t.stop())}catch(x){}const den=/permission|denied|NotAllowed/i.test(String(e&&e.name||e));H.toast(den?'No tengo permiso del micrófono 🎙️ ¡Pero puedes escribirme aquí abajo!':'No pude conectar la voz. Escríbeme mientras tanto 💬');aiV=null;talkUI(true)}
  b.disabled=false}
+/* si el micrófono no capta nada en unos segundos, lo dice y ofrece escribir */
+let micT=0;function micWatch(){clearInterval(micT);let quiet=0,heard=false;micT=setInterval(()=>{if(!aiV){clearInterval(micT);return}let v=0;try{v=aiV.getInputVolume()}catch(e){}
+ if(v>.02)heard=true;if(talking)return;quiet=v<.004?quiet+1:0;if(!heard&&quiet===16){tip('No te escucho 🎙️ Revisa el permiso del micrófono o escríbeme aquí abajo',4500);talkUI(true)}},500)}
 function lvLoop(){if(!aiV)return;let v=0;try{v=aiV.getInputVolume()}catch(e){}$('pwLv').querySelectorAll('i').forEach((i,k)=>i.style.height=Math.max(15,Math.min(100,v*300*(0.6+((k*37)%5)/6)))+'%');requestAnimationFrame(lvLoop)}
 function endAI(){try{aiV&&aiV.endSession()}catch(e){}try{aiT&&aiT.endSession()}catch(e){}aiV=null;aiT=null;stopMouth()}
 
@@ -451,7 +486,7 @@ async function playParrot(){const r=rec;rec=null;if(!recChunks.length){pose(idle
   const an=c.createAnalyser();an.fftSize=256;const out=c.createGain();out.gain.value=H.sndOn()?1.4:0;
   src.connect(hp).connect(pk).connect(trem).connect(an).connect(out).connect(c.destination);lfo.start();src.start();snd('s_squawk',.4);
   const data=new Uint8Array(an.frequencyBinCount);talking=true;petEl().classList.add('talking');anPlay('talk',{loop:1});
-  const loop=()=>{if(!talking)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));if(!AN.cur)$('pwSp').src=`${IMG}c_${m>14?'talk':'base'}.webp`;requestAnimationFrame(loop)};loop();
+  const loop=()=>{if(!talking)return;an.getByteTimeDomainData(data);let m=0;for(const v of data)m=Math.max(m,Math.abs(v-128));if(!AN.cur)spr(m>14?'talk':'base');requestAnimationFrame(loop)};loop();
   src.onended=()=>{lfo.stop();talking=false;petEl().classList.remove('talking');pose('happy',1400);anim('hop');H.track('pet_parrot')}}
  catch(e){pose(idlePose());H.toast('No pude repetir eso. Intenta otra vez')}}
 
@@ -619,7 +654,7 @@ function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&hi
  elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);anStop();ambOff();clearTimeout(blinkT);H.drawPts();badge();
  if(location.hash==='#colmillin')history.replaceState(history.state,'','#turismo')}
 addEventListener('popstate',()=>{if(opened)close(true)});
-const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=3';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
+const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=4';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
 let itemsLoaded=false;
 async function ITEMSload(){if(itemsLoaded||!H.SB)return;try{const {data}=await H.SB.from('pet_items').select('id,kind,name,name_en,img,cost,rarity,in_shop,in_box,effect,sort,active').order('sort');if(data&&data.length){ITEMS=data;itemsLoaded=true;if(opened)drawAll()}}catch(e){}}
 /* aviso en el botón de la app cuando le falta algo */

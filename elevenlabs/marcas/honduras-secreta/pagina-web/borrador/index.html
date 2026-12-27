@@ -33,7 +33,8 @@
 <link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/mascota.css?v=3">
+<link rel="stylesheet" href="css/mascota.css?v=4">
+<link rel="stylesheet" href="css/tour.css?v=1">
 <style>
 :root{color-scheme:light;--ink:#14204a;--soft:#5b6583;--line:#e8ebf3;--tint:#f4f6fc;
 --g:#41924a;--c:#2a9fd8;--b:#1e589d;--p:#8a3fa8;--m:#cb194e;--o:#ec7a0e;--y:#f4b10e;
@@ -608,7 +609,7 @@ main{padding-bottom:calc(200px + var(--bot))}
    <div class="pk" style="--k:var(--b)"><h3>Serie o temporada</h3><ul><li>Presencia en toda una serie</li><li>Producto o lugar en la historia</li><li>Licencia de personajes</li></ul></div>
   </div>
   <div class="banner" style="margin-top:24px;background:linear-gradient(135deg,var(--c),var(--b))"><img src="img/icon-192.png" alt="" style="border-radius:20px"><div><h3>Instálala en tu celular</h3>Agrégala a la pantalla de inicio de tu iPhone o Android.<div style="margin-top:10px"><button class="btn sun" id="howBtn">📲 Instalar</button></div></div></div>
-  <p style="margin-top:6px"><button class="btn ghost" id="replay">▶ Ver la intro otra vez</button></p>
+  <p style="margin-top:6px"><button class="btn sun" id="tourBtn" type="button">❓ ¿Cómo funciona?</button> <button class="btn ghost" id="replay">▶ Ver la intro otra vez</button></p>
   <p class="note">Privacidad: para mejorar la app guardamos estadísticas sin nombre (país aproximado, tipo de dispositivo, secciones visitadas y las preguntas que le haces a Colmillín). Las cuentas las crea una persona adulta.</p>
  </section>
 </main>
@@ -1301,5 +1302,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPe
 setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=4';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
+<script src="js/tour.js?v=1" defer></script>
+<link rel="stylesheet" href="css/niveles.css?v=1"><script src="js/niveles.js?v=1" defer></script>
 </body>
 </html>

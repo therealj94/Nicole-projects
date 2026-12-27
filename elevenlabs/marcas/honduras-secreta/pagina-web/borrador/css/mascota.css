@@ -327,3 +327,11 @@ body.petOn .confetti{z-index:85}
 .pw-boxv{position:absolute;inset:0;z-index:29;display:grid;place-items:center;background:radial-gradient(#1d1446,#08061a);opacity:0;transition:opacity .35s}
 .pw-boxv.on{opacity:1}.pw-boxv.out{opacity:0}
 .pw-boxv video{width:min(86vw,460px);aspect-ratio:1;border-radius:24px;display:block}
+
+/* sombrero de explorador dibujado en el personaje: el sprite trae margen arriba (mismo recuadro que las animaciones) */
+.pw-pet img.sp.ext{inset:auto;left:-6.25%;top:-9.67%;width:112.5%;height:114.51%}
+.pw-pet.hm .hatw{display:none}
+/* otros sombreros (capa): sombra de contacto sobre la frente */
+.pw-pet .hatw img.L{filter:drop-shadow(0 5px 4px #0006) drop-shadow(0 1px 1px #0004)}
+.pw-pet .hatw::before{content:'';position:absolute;left:31%;width:38%;top:9.5%;height:5.5%;border-radius:50%;background:radial-gradient(#000a,#0000 70%);filter:blur(4px);pointer-events:none}
+.pw-pet.hatoff .hatw::before{opacity:0}

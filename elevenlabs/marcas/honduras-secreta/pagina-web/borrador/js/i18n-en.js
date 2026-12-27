@@ -1,7 +1,7 @@
 /* Honduras Secreta · traducción al inglés de la interfaz */
 window.HS_EN={
 "Una aventura por los secretos de Honduras":"An adventure through the secrets of Honduras","▶ Toca para empezar":"▶ Tap to start","Saltar intro ›":"Skip intro ›","¡Descubre los secretos de Honduras!":"Discover the secrets of Honduras!",
-"Turismo":"Travel","Episodios":"Episodes","Puntos":"Points","Tienda":"Shop","Más":"More",
+"❓ ¿Cómo funciona?":"❓ How does it work?","Turismo":"Travel","Episodios":"Episodes","Puntos":"Points","Tienda":"Shop","Más":"More",
 "✦ Viaja como en los episodios":"✦ Travel like in the episodes","Descubre los":"Discover the","secretos":"secrets","de Honduras":"of Honduras",
 "Hoteles, tours y restaurantes en los mismos lugares que visitan Colmillín y sus amigos.":"Hotels, tours and restaurants in the same places Colmillín and his friends visit.",
 "Explorar destinos":"Explore destinations","Arma tu viaje con Colmillín":"Plan your trip with Colmillín","¿A dónde vamos?":"Where to?",
