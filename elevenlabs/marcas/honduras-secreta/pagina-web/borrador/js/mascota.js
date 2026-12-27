@@ -422,8 +422,8 @@ async function voiceToggle(){const b=$('pwMic');if(aiV){try{await aiV.endSession
  b.disabled=true;tip('Conectando…',2000);
  try{await H.loadAI();if(aiT){try{await aiT.endSession()}catch(e){}aiT=null}const {Conversation}=window.ElevenLabsClient;
   const first=EN()?"Hi! It's me, Colmillín! What shall we do today?":`¡Hola${H.prof&&H.prof.name?', '+H.prof.name:''}! Soy Colmillín, ¿qué hacemos hoy?`;
-  aiV=await Conversation.startSession({agentId:H.AGENT,connectionType:'websocket',overrides:{agent:EN()?{language:'en',firstMessage:first}:{firstMessage:first}},onMessage:aiMsg,
-   onModeChange:({mode})=>{if(mode==='speaking'){mouth(0);$('pwLv').classList.remove('on')}else{stopMouth();$('pwLv').classList.add('on');tip('🎙️ Te escucho… habla cuando quieras',2500)}},
+  aiV=await Conversation.startSession({agentId:H.AGENT,connectionType:'websocket',overrides:{agent:EN()?{language:'en',firstMessage:first}:{firstMessage:first}},onMessage:m=>{if(m&&(m.source==='user'||m.role==='user'))tip(EN()?'💭 Thinking…':'💭 Pensando…',4000);aiMsg(m)},
+   onModeChange:({mode})=>{if(mode==='speaking'){mouth(0);$('pwLv').classList.remove('on');tip(EN()?'🦜 Colmillín is talking…':'🦜 Colmillín está hablando…',1600)}else{stopMouth();$('pwLv').classList.add('on');tip('🎙️ Te escucho… habla cuando quieras',2500)}},
    onDisconnect:()=>{aiV=null;stopMouth();b.classList.remove('on');b.textContent='🎙️';$('pwLv').classList.remove('on');$('pwAi').classList.remove('on')},
    onError:()=>{}});
   aiCtx(aiV);b.classList.add('on');b.textContent='⏹';H.track('pet_voice');lvLoop()}
