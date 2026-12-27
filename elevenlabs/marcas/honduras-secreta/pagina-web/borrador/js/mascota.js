@@ -571,7 +571,7 @@ async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,
   `<div class="pw-sec">${head} <small>${t==='once'?'una vez por cuenta':'se renueva en '+resetIn(t)}</small></div>
   <div class="pw-mprog"><div class="pb"><i style="width:${L.length?Math.round(done/L.length*100):0}%"></i></div><span>${done} / ${L.length}</span></div>
   <div class="pw-ms">${L.map(row).join('')||'<p class="pw-note">No hay misiones aquí por ahora.</p>'}</div>
-  ${hasUp?`<p class="pw-note" style="margin-top:12px">Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas. Máximo ${H.SET.mission_photo_day||5} al día.</p>`:''}<input type="file" id="pwFile" accept="image/*" hidden>`;
+  ${hasUp?`<p class="pw-note" style="margin-top:12px">Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas. Máximo ${H.SET.mission_photo_day||5} al día.</p>`:''}`;
  const B=$('pwBody');
  B.querySelectorAll('[data-cl]').forEach(b=>b.onclick=async()=>{b.disabled=true;const m=MS.find(x=>x.id===b.dataset.cl)||{};
   try{const d=await rpc('mission_claim',{mid:b.dataset.cl,ctx:m.kind==='install'&&standalone()?'standalone':null});if(m.kind==='chest'){b.closest('.pw-m').classList.add('open');snd('s_sparkle',.8)}gotMission(d,b);H.track('mission_claim',b.dataset.cl);setTimeout(()=>drawMiss(mTab),m.kind==='chest'?900:0)}catch(e){H.toast(ERR(e));b.disabled=false}});
@@ -586,7 +586,13 @@ async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,
  B.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const m=MS.find(x=>x.id===b.dataset.open)||{};const u=m.url||H.SET.youtube||H.SET.instagram||H.SET.tiktok||H.SET.facebook;if(!u)return;window.open(u,'_blank','noopener');H.track('mission_open',m.id)});
  B.querySelectorAll('[data-tv]').forEach(b=>b.onclick=trivia);
  B.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>drawMiss('ref'));
- B.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{const f=$('pwFile');f.value='';f.onchange=()=>f.files[0]&&photo(b.dataset.ph,f.files[0]);f.click()})}
+ B.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>pickPhoto(b.dataset.ph))}
+/* selector de fotos fijo fuera de la lista: en iPhone, al volver de la galería la app se refresca y si el campo estaba dentro de la lista se perdía la foto */
+let phMid=null,phIn=null;
+function pickPhoto(mid){phMid=mid;if(!phIn){phIn=document.createElement('input');phIn.type='file';phIn.accept='image/*';phIn.setAttribute('aria-hidden','true');phIn.tabIndex=-1;
+  phIn.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';document.body.appendChild(phIn);
+  const go=()=>{const f=phIn.files&&phIn.files[0];if(f&&phMid){const m=phMid;phMid=null;photo(m,f)}};phIn.addEventListener('change',go);phIn.addEventListener('input',go)}
+ phIn.value='';phIn.click()}
 /* pregunta del día */
 async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(ERR(e));return}if(!q)return;const rv=$('pwRev'),o=(EN()&&q.opts_en)||q.opts;
  const card=res=>`<div class="pw-card pw-tv" style="--r:var(--b)"><span class="rk">❓ Pregunta del día</span><h3 class="notr" style="font-size:19px">${esc(EN()&&q.q_en?q.q_en:q.q)}</h3>
@@ -620,8 +626,8 @@ setTimeout(refAuto,1500);
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
  const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  for(const q of [.82,.7,.55]){const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',q));if(b&&b.size<1.9e6)return {b,u:c.toDataURL('image/jpeg',.5)}}throw new Error('grande')}finally{URL.revokeObjectURL(url)}}
-async function photo(mid,file){if(!/^image\//.test(file.type)){H.toast('Elige una foto');return}if(file.size>25e6){H.toast('La foto es muy pesada');return}
- let r;try{r=await shrink(file)}catch(e){H.toast('No pude leer esa foto. Prueba con otra');return}
+async function photo(mid,file){if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|heic|heif|webp)$/i.test(file.name||'')){H.toast('Elige una foto');return}if(!H.user){H.toast('Inicia sesión para enviar fotos');return}if(file.size>25e6){H.toast('La foto es muy pesada');return}
+ H.toast('Preparando tu foto…',1500);let r;try{r=await shrink(file)}catch(e){H.toast('No pude leer esa foto. Prueba con otra');return}
  const m=MS.find(x=>x.id===mid)||{};const rv=$('pwRev');
  rv.innerHTML=`<div class="pw-card" style="--r:var(--c)"><span class="rk">Revisa tu foto</span><div class="im" style="height:auto"><img src="${r.u}" alt="" style="max-height:190px;border-radius:14px"></div><h3 class="notr" style="font-size:19px">${esc(EN()&&m.title_en?m.title_en:m.title||'')}</h3>
   <div class="pw-warn" style="text-align:left"><b>📵</b><span>${m.kind==='social'?'¿Seguro que en la captura no salen caras ni datos personales (teléfono, correo, dirección)?':'¿Seguro que no salen personas ni caras? Solo el lugar, la comida o tu dibujo.'}</span></div><div class="pw-bbtn"><button class="pw-big b" id="pwNo" type="button">Cancelar</button><button class="pw-big g" id="pwYes" type="button">Enviar</button></div></div>`;
