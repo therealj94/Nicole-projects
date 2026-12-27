@@ -127,7 +127,7 @@ async function endRun(g,score,lvl){const best0=myBest(g);
  if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));return {ok:x.ok,score:x.score,best0,tokens:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,tokens:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
  if(!logged())return {ok:true,guest:true,score,tokens:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
- try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
+ try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;try{document.dispatchEvent(new CustomEvent('hs-game',{detail:{g,ok:!!x.ok,score:x.score}}))}catch(e){}if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
 
 /* ---------- entrada: botón en el cuarto, tarjeta en la pantalla principal ---------- */

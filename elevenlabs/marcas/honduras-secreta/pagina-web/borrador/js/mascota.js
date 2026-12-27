@@ -688,10 +688,15 @@ async function drawRef(){if(window.HSCacao)return HSCacao.invite($('pwBody'));le
  $('pwRefK').onclick=async()=>{try{await navigator.clipboard.writeText(link);H.toast('¡Enlace copiado!')}catch(e){H.toast(link,5000)}};
  if($('pwRefF'))$('pwRefF').onsubmit=async e=>{e.preventDefault();const c=$('pwRefI').value.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c)){H.toast('El código tiene 6 letras o números');return}await refUse(c,true);drawRef()}}
 const REFERR=m=>{m=String(m&&m.message||m||'');return /no existe/.test(m)?'Ese código no existe':/propio/.test(m)?'No puedes usar tu propio código':/Ya usaste/.test(m)?'Ya usaste un código de amigo':/cuentas nuevas/.test(m)?'El código es solo para cuentas nuevas':/confirma tu correo/.test(m)?'Primero confirma tu correo':/no es válido|ya entró/.test(m)?'Ese código no es válido para tu cuenta':'No se pudo usar el código'};
-async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c,dev:(window.HSCacao&&HSCacao.dev())||null});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} tokens`,1)}return true}
- catch(e){const m=String(e&&e.message||e);if(!/confirma tu correo|sesión/.test(m))H.ls.set('ref_code',null);if(loud)H.toast(REFERR(e));return false}}
+let refBusy=false;
+const refEv=x=>{try{document.dispatchEvent(new CustomEvent('hs-ref',{detail:x}))}catch(e){}};
+async function refUse(c,loud){if(refBusy)return false;refBusy=true;try{const d=await rpc('ref_redeem',{code:c,dev:(window.HSCacao&&HSCacao.dev())||null});H.ls.set('ref_code',null);if(d.added||d.fichas_added){if(d.added)H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(EN()?`Welcome from your friend! +${d.fichas_added||d.added} tokens`:`¡Bienvenida de tu amigo! +${d.fichas_added||d.added} tokens`,1)}refEv({ok:true,d});return true}
+ catch(e){const m=String(e&&e.message||e);const keep=/confirma tu correo|sesión/.test(m);if(!keep)H.ls.set('ref_code',null);refEv({ok:false,keep,err:m});if(loud)H.toast(REFERR(e));return false}finally{refBusy=false}}
 try{const rc=new URLSearchParams(location.search).get('ref');if(rc&&/^[A-Za-z2-9]{6}$/.test(rc))H.ls.set('ref_code',rc.toUpperCase())}catch(e){}
-function refAuto(){const c=H.ls.get('ref_code',null);if(c&&H.user)refUse(c,false)}
+/* antes de canjear solo, se pregunta si la cuenta todavía puede usar un código (así una cuenta vieja o el propio enlace no dan error) */
+async function refAuto(){const c=H.ls.get('ref_code',null);if(!c||!H.user||refBusy)return;
+ try{const m=await rpc('ref_my');if(!m.can_use||m.code===c){H.ls.set('ref_code',null);refEv({ok:false,keep:false,err:m.code===c?'propio':'no puede'});return}}catch(e){}
+ refUse(c,false)}
 setTimeout(refAuto,1500);
 async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=url});
  const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);

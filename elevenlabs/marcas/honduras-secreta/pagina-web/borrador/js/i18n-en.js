@@ -318,6 +318,7 @@ Object.assign(window.HS_EN,{
 "Premios con tokens":"Token prizes","Cosas para tu app":"Things for your app","Descuentos":"Discounts","Con tus tokens, en la tienda":"With your tokens, in the shop",
 "⭐ Gana más":"⭐ Earn more","Regalo del día":"Daily gift","Tokens gratis cada día":"Free tokens every day","Retos de hoy y de la semana":"Today's and this week's challenges",
 "Invita amigos":"Invite friends","Tokens, cacao y boletos para Roatán":"Tokens, cacao and Roatán tickets","Mira episodios":"Watch episodes","1 token por cada minuto":"1 token for every minute",
+"🤝 Invita amigos":"🤝 Invite friends","Envía tu enlace por WhatsApp y gana boletos para Roatán":"Send your link on WhatsApp and win Roatán tickets","🤝 Invita amigos y gana boletos":"🤝 Invite friends and win tickets","Código de amigo (opcional)":"Friend code (optional)","Ej. ABC123":"E.g. ABC123","El código de amigo tiene 6 letras o números.":"The friend code has 6 letters or numbers.",
 "🏷️ Descuentos con tokens":"🏷️ Discounts with tokens","Para canjear tus tokens necesitas una cuenta. Los cupones se usan al pedir en la tienda.":"You need an account to redeem tokens. Coupons are used when ordering in the shop.",
 "Visita a los aliados de Honduras Secreta, escanea su código QR y colecciona sellos. Cada sello nuevo te da tokens.":"Visit Honduras Secreta partners, scan their QR code and collect stamps. Every new stamp gives you tokens.",
 "1 token":"1 token",". Máximo 60 tokens al día.":". Up to 60 tokens a day.",

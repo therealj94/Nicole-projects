@@ -523,7 +523,7 @@ header .in{gap:8px}
 .hplay .cc-home .pim{display:grid;place-items:center}
 .hplay .cc-home .cc-hico img{width:58px;height:58px}
 .hplay .gm-rec{display:inline-block;margin-top:6px;background:#0003;border-radius:999px;padding:3px 9px}.hplay .gm-rec[hidden]{display:none}.hplay .gm-rec .gm-htt{display:inline;font-size:12px!important;font-weight:900;margin:0}
-.pcard .dot[hidden],.dot[hidden]{display:none!important}
+.pcard .dot[hidden],.dot[hidden],.btn[hidden]{display:none!important}
 .hlink{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px auto 0;padding:12px 18px;border-radius:999px;background:#fff;box-shadow:var(--soft-sh);font-weight:900;color:var(--b);text-decoration:none;width:max-content;max-width:100%}
 #homePrize .gvw{margin:0}
 .hs-sub{margin:-6px 0 12px;font-weight:700;color:var(--soft)}
@@ -639,6 +639,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
   <div class="hplay" id="homePlay"></div>
   <h2 class="ttl hs-t">🎁 Premios</h2>
   <div id="homePrize"></div>
+  <div id="homeInv" class="iv-slot"></div>
   <a class="hlink" href="#puntos">Todos los premios y cómo ganar más ›</a>
   <h2 class="ttl hs-t">🗺️ Turismo</h2>
   <p class="hs-sub">Explora Honduras como en los episodios</p>
@@ -678,6 +679,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
  </section>
 
  <section data-v="puntos">
+  <div id="przInv" class="iv-slot"></div>
   <div class="wal3" id="wal3" role="group" aria-label="Mi billetera">
    <button type="button" class="w3" data-wal><img src="img/coin.png" alt=""><b id="ptsBig">0</b><span>Tokens</span></button>
    <button type="button" class="w3" data-wal><img src="img/cacao/cacao.webp" alt=""><b data-ccc>0</b><span>Cacao</span></button>
@@ -723,6 +725,10 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
  </section>
 
  <section data-v="mas">
+  <h2 class="ttl hs-t">🤝 Invita amigos</h2>
+  <div class="set">
+   <button type="button" class="glr" id="invRow" style="--k:#25d366"><span class="gi">🤝</span><span><b>Invita amigos</b><small>Envía tu enlace por WhatsApp y gana boletos para Roatán</small></span><span class="go">›</span></button>
+  </div>
   <h2 class="ttl hs-t">⚙️ Ayuda y ajustes</h2>
   <div class="set">
    <button type="button" class="glr" id="tourBtn" style="--k:var(--y)"><span class="gi">❓</span><span><b>¿Cómo funciona?</b><small>Colmillín te enseña la app</small></span><span class="go">›</span></button>
@@ -758,6 +764,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
     <label class="field">Apodo para los rankings<input id="aNick" autocomplete="nickname" maxlength="16" placeholder="Ej. Guara Veloz"><small class="note" style="display:block;margin-top:4px;font-weight:600">Así te verán en los récords. Nunca uses tu nombre completo ni tu correo.</small></label>
     <div class="field" style="margin-bottom:0">Elige tu personaje</div>
     <div class="avs" id="avs" role="group" aria-label="Personaje"></div>
+    <label class="field" id="aRefRow">Código de amigo (opcional)<input id="aRef" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ej. ABC123"></label>
    </div>
    <label class="field">Correo de la persona adulta<input id="aMail" type="email" autocomplete="email" placeholder="correo@ejemplo.com"></label>
    <label class="field">Contraseña<input id="aPass" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres"></label>
@@ -774,6 +781,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
   <div class="wallet" style="padding:18px;margin-bottom:14px"><div><div class="lbl">Tus tokens</div><div class="big" id="pPts" style="font-size:54px">0</div></div><img class="coin3d" src="img/coin.png" alt="" style="width:90px"></div>
   <p id="pStats" style="font-weight:800"></p>
   <button class="btn sun" style="width:100%;margin-bottom:10px" data-go="puntos">🎁 Ver mis premios</button>
+  <button class="btn iv-pbtn" type="button" style="width:100%;margin-bottom:10px" id="pInv">🤝 Invita amigos y gana boletos</button>
   <a class="btn blue" style="width:100%;margin-bottom:10px" id="adminLink" href="admin.html" hidden>📊 Panel de administración</a>
   <button class="btn ghost" style="width:100%" id="logout">Cerrar sesión</button>
  </div>
@@ -879,7 +887,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/i18n-en.js?v=8"></script>
+<script src="js/i18n-en.js?v=9"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1022,8 +1030,10 @@ $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim
    if(!/^[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 _.-]{3,16}$/.test(nk)||/[0-9]{5,}/.test(nk))return err.textContent='Escribe un apodo de 3 a 16 letras (sin correos ni teléfonos).';
    ls.set('pending_nick',nk);
    if(!$('aAdult').checked)return err.textContent='La cuenta debe crearla una persona adulta.';
+   const rf=$('aRef').value.trim().toUpperCase();if(rf&&!/^[A-Z2-9]{6}$/.test(rf))return err.textContent='El código de amigo tiene 6 letras o números.';
+   if(rf)ls.set('ref_code',rf);
    await countryP;
-   const {data,error}=await SB.auth.signUp({email:mail,password:pass,options:{data:{name,avatar:av,country},emailRedirectTo:location.origin+location.pathname}});
+   const {data,error}=await SB.auth.signUp({email:mail,password:pass,options:{data:{name,avatar:av,country},emailRedirectTo:location.origin+location.pathname+(rf?'?ref='+rf:'')}});
    if(error)throw error;
    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return err.textContent='Ese correo ya tiene cuenta. Inicia sesión.';
    track('signup');
@@ -1047,11 +1057,13 @@ async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user&&!was&&justIn){play('fanfare');confetti();toast(prof&&prof.name&&justIn==='¡Hola de nuevo!'?`¡Hola de nuevo, ${prof.name}!`:justIn);justIn=null;openAcc()}}
 if(SB)SB.auth.onAuthStateChange((ev,s)=>setTimeout(()=>onAuth(ev,s),0));
 $('logout').onclick=async()=>{track('logout');await flush();await SB.auth.signOut();closeAll();toast('Sesión cerrada')};
-function openAcc(){$('accForm').hidden=!!user;$('accIn').hidden=!user;
+function openAcc(){$('accForm').hidden=!!user;$('accIn').hidden=!user;if(!user){const rc=ls.get('ref_code','');if(rc&&!$('aRef').value)$('aRef').value=rc}
  if(user){$('pAv').src=avImg(prof&&prof.avatar);$('pName').textContent=prof&&prof.name||'Explorador';$('pMail').textContent=user.email;$('pPts').textContent=bal();
   $('pStats').textContent=`${Math.floor(Object.values(st.watch).reduce((a,w)=>a+(w.w||0),0)/60)} minutos vistos · ${st.seen.length} episodios terminados · ${st.coupons.length} cupones`;$('adminLink').hidden=!(prof&&prof.is_admin)}
  openS('sAcc')}
 $('accBtn').onclick=openAcc;
+$('pInv').onclick=()=>{play('tap');closeAll();setTimeout(()=>{if(window.HSInv)HSInv.open();else cc('inviteSheet')},200)};
+$('invRow').onclick=()=>{play('tap');if(window.HSInv)HSInv.open();else cc('inviteSheet')};
 
 /* ---------- puntos ---------- */
 /* tokens arriba; descuentos de la tienda: con cacao (18_tokens_cacao.sql) */
@@ -1444,7 +1456,8 @@ $('tapGo').onclick=()=>{intro.classList.add('playing');play('intro');track('intr
  setTimeout(()=>{if(!introDone&&(vid.hidden||vid.paused))finishIntro()},12000)};
 /* la intro sale cada vez que se abre la app (una vez por sesión); se puede saltar */
 let introSess=false;try{introSess=!!sessionStorage.getItem('hs_introSess')}catch(e){}
-if(introSess&&!location.hash.includes('intro')){introDone=true;intro.style.display='none'}
+const refLink=/[?&]ref=[A-Za-z2-9]{6}\b/.test(location.search);
+if((introSess||refLink)&&!location.hash.includes('intro')){introDone=true;intro.style.display='none';if(refLink){ls.set('askedAcc',true);try{sessionStorage.setItem('hs_introSess','1')}catch(e){}}}
 $('skip').onclick=()=>{try{A.intro.pause()}catch(e){}track('intro_skip');finishIntro()};
 $('replay').onclick=()=>{introDone=false;intro.style.display='';intro.className='';intro.querySelectorAll('.burst').forEach(x=>x.remove());vid.hidden=true;scrollTo(0,0)};
 
@@ -1486,21 +1499,22 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
-let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=20';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=21';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
  return petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
 if(location.hash==='#colmillin')setTimeout(openPet,300);
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
-setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=20';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=21';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
 <script src="js/voz.js?v=2" defer></script>
 <script src="js/respuestas.js?v=1" defer></script>
-<script src="js/tour.js?v=10" defer></script>
+<script src="js/tour.js?v=11" defer></script>
 <script src="js/giveaway.js?v=3" defer></script>
 <link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=4" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=10" defer></script>
-<link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=7" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=11" defer></script>
+<link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=8" defer></script>
 <link rel="stylesheet" href="css/cruza.css?v=1"><script src="js/cruza.js?v=1" defer></script>
+<link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>
 </body>
 </html>
