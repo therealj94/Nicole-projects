@@ -69,7 +69,8 @@ const PH={
  parrot:['¡Habla y yo te repito!']
 };
 const lastPh={};
-function pick(k){pkK=k;pkT=now();const a=PH[k]||[k];if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
+const PHX={};
+function pick(k){pkK=k;pkT=now();const a=EN()?(PH[k]||[k]):(PH[k]||[]).concat(PHX[k]||[]);if(!a.length)a.push(k);if(a.length<2)return a[0];let t;do{t=rnd(a)}while(t===lastPh[k]);lastPh[k]=t;return t}
 
 /* ---------- sonidos ---------- */
 const SND={};['s_giggle','s_squawk','s_grumpy','s_munch','s_bubbles','s_chest','s_yawn','s_sparkle'].forEach(n=>SND[n]=null);
@@ -79,7 +80,7 @@ fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{if(!m)re
  const add=(k,x,lg)=>{if(!x)return;if(typeof x==='string')x={file:x};const f=x.file||x.src||x.path||x.f;if(!f)return;const en=lg?lg==='en':/_en\.(mp3|ogg|m4a|wav)$/i.test(f)||x.lang==='en';
   const K=String(k).toLowerCase();(o[K]=o[K]||{es:[],en:[]})[en?'en':'es'].push({f:/^(https?:|\/|snd\/)/.test(f)?f:'snd/pet/voz/'+f,t:x.text||x.t||x.texto||'',v:x.vol||x.volume||1})};
  for(const k in root){if(k[0]==='_')continue;const e=root[k];if(Array.isArray(e))e.forEach(x=>{if(x&&typeof x==='object'&&(x.es||x.en)&&!x.file){if(x.es)add(k,{file:x.es,text:x.es_txt||''},'es');if(x.en)add(k,{file:x.en,text:x.en_txt||''},'en')}else add(k,x)});else if(e&&typeof e==='object'){if(e.es||e.en){(e.es||[]).forEach(x=>add(k,x,'es'));(e.en||[]).forEach(x=>add(k,x,'en'))}else if(e.files)(e.files||[]).forEach((x,i)=>add(k,typeof x==='string'?{file:x,text:(e.texts||[])[i]}:x));else add(k,e)}}
- VZ=o}).catch(()=>{});
+ VZ=o;/* las frases grabadas nuevas también salen en texto (sin sonido) */for(const k in root){if(k[0]==='_'||!Array.isArray(root[k]))continue;const have=new Set(PH[k]||[]);root[k].forEach(x=>{const t=x&&x.es_txt;if(t&&!have.has(t)){have.add(t);(PHX[k]=PHX[k]||[]).push(t)}})}}).catch(()=>{});
 function vzBusy(){return !!(vzA&&!vzA.paused&&!vzA.ended)}
 function vzStop(){if(vzA){try{vzA.pause()}catch(e){}vzA=null}}
 /* devuelve el texto que se va a decir (o null si no hay voz para ese evento) */
@@ -150,9 +151,9 @@ function build(){
  <div class="pw-top"><button class="pw-x" id="pwX" type="button" aria-label="Salir">‹</button><div class="pw-ttl"><b>Mi Colmillín</b><span class="pw-mood" id="pwMood"></span></div>
   <button class="pw-streak" id="pwStreak" type="button" aria-label="Racha de días">🔥 <span id="pwStreakN">0</span></button><button class="pw-coins" id="pwCoins" type="button" aria-label="Mis monedas"><img src="img/coin.png" alt=""><span id="pwCoinN">0</span></button></div>
  <div class="pw-bars" id="pwBars">${[['hunger','🍗','Comida','var(--o)'],['clean','🫧','Baño','var(--c)'],['fun','💛','Ánimo','var(--y)'],['energy','⚡','Energía','var(--g)']].map(([k,i,l,c])=>`<div class="pw-bar" data-k="${k}" style="--k:${c}" title="${l}"><span class="ic">${i}</span><span class="lb">${l}</span><span class="tr"><i></i></span></div>`).join('')}</div>
- <div class="pw-left"><button class="pw-btn" style="--k:var(--p)" data-p="cal" type="button"><span class="ic">📅</span>Premios</button><button class="pw-btn" style="--k:var(--b)" data-p="push" type="button"><span class="ic">🔔</span>Avisos</button></div>
- <div class="pw-side"><button class="pw-btn" style="--k:var(--m)" data-p="shop" type="button"><span class="ic">🛍️</span>Tienda</button><button class="pw-btn" style="--k:var(--p)" data-p="ward" type="button"><span class="ic">👕</span>Vestidor</button>
-  <button class="pw-btn" style="--k:var(--g)" data-p="miss" type="button"><span class="ic">📋</span>Misiones<b class="dot" id="pwMDot" hidden></b></button><button class="pw-btn" style="--k:var(--o)" data-p="box" type="button"><span class="ic">🎁</span>Caja<b class="dot" id="pwBDot" hidden></b></button></div>
+ <div class="pw-left"><button class="pw-btn" style="--k:var(--p)" data-p="cal" type="button"><span class="ic">📅</span><span>Premios</span></button><button class="pw-btn" style="--k:var(--b)" data-p="push" type="button"><span class="ic">🔔</span><span>Avisos</span></button></div>
+ <div class="pw-side"><button class="pw-btn" style="--k:var(--m)" data-p="shop" type="button"><span class="ic">🛍️</span><span>Tienda</span></button><button class="pw-btn" style="--k:var(--p)" data-p="ward" type="button"><span class="ic">👕</span><span>Vestidor</span></button>
+  <button class="pw-btn" style="--k:var(--g)" data-p="miss" type="button"><span class="ic">📋</span><span>Misiones</span><b class="dot" id="pwMDot" hidden></b></button><button class="pw-btn" style="--k:var(--o)" data-p="box" type="button"><span class="ic">🎁</span><span>Caja</span><b class="dot" id="pwBDot" hidden></b></button></div>
  <div class="pw-stage" id="pwStage"><div class="pw-floor"></div><img class="pw-ride" id="pwRide" alt="" hidden>
   <div class="pw-pet" id="pwPet" aria-label="Colmillín: tócalo, acarícialo o mantén presionado para abrazarlo" role="img">
    <div class="pw-say" id="pwSay"></div>
@@ -164,12 +165,12 @@ function build(){
  <div class="pw-tray" id="pwTray"></div>
  <form class="pw-talk" id="pwTalk"><button class="pw-mic" id="pwMic" type="button" aria-label="Hablar con Colmillín por voz">🎙️</button><input id="pwIn" maxlength="200" autocomplete="off" placeholder="Escríbele a Colmillín…" aria-label="Escríbele a Colmillín"><button class="pw-send" aria-label="Enviar">➤</button></form>
  <div class="pw-dock" id="pwDock">
-  <button class="pw-btn" style="--k:var(--o)" data-a="feed" type="button"><span class="ic">🍽️</span>Comer</button>
-  <button class="pw-btn" style="--k:var(--c)" data-a="bath" type="button"><span class="ic">🛁</span>Bañar</button>
+  <button class="pw-btn" style="--k:var(--o)" data-a="feed" type="button"><span class="ic">🍽️</span><span>Comer</span></button>
+  <button class="pw-btn" style="--k:var(--c)" data-a="bath" type="button"><span class="ic">🛁</span><span>Bañar</span></button>
   <button class="pw-btn" style="--k:var(--b)" data-a="light" type="button"><span class="ic" id="pwLight">🌙</span><span id="pwLightL">Dormir</span></button>
-  <button class="pw-btn" style="--k:var(--g)" data-a="play" type="button"><span class="ic">⚽</span>Jugar</button>
-  <button class="pw-btn" style="--k:var(--m)" data-a="talk" type="button"><span class="ic">🎙️</span>Hablar</button>
-  <button class="pw-btn" style="--k:var(--p)" data-a="parrot" type="button"><span class="ic">🦜</span>Loro</button>
+  <button class="pw-btn" style="--k:var(--g)" data-a="play" type="button"><span class="ic">⚽</span><span>Jugar</span></button>
+  <button class="pw-btn" style="--k:var(--m)" data-a="talk" type="button"><span class="ic">🎙️</span><span>Hablar</span></button>
+  <button class="pw-btn" style="--k:var(--p)" data-a="parrot" type="button"><span class="ic">🦜</span><span>Loro</span></button>
  </div>
  <div class="pw-sponge" id="pwSponge">🧽</div>
  <section class="pw-panel" id="pwPanel" aria-live="polite"><div class="pw-ph"><h2 id="pwPT"></h2><span class="pw-coins" style="cursor:default"><img src="img/coin.png" alt=""><span id="pwPC">0</span></span><button class="pw-close" id="pwPX" type="button" aria-label="Cerrar">×</button></div><div class="pw-tabs" id="pwTabs"></div><div class="pw-body" id="pwBody"></div></section>
@@ -276,8 +277,11 @@ function pose(n,ms,clip,rate){const sp=$('pwSp');if(!sp)return;curPose=n;spr(n);
  {const ad=anPose(n,ms,clip,rate);if(ad>0&&ms)ms=Math.max(ms,ad)}
  clearTimeout(poseT);if(ms){busyAnim=true;poseT=setTimeout(()=>{busyAnim=false;pose(idlePose())},ms)}else busyAnim=false}
 function anim(c,ms=700){const e=petEl();e.classList.remove('hop','squash','wiggle','shake','dizzy','hug');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)}
-let sayT=0,aiT0=0;
-function say(t,ms=2600,ai){if(!ai&&pkK&&now()-pkT<30){const k=pkK;pkK='';const r=vz(k,t);if(r){t=r;if(ms)ms=Math.max(ms,1800+t.length*45)}}const b=$(ai?'pwAi':'pwSay');if(ai)$('pwSay').classList.remove('on');b.textContent=t;b.classList.add('on');b.scrollTop=0;if(ai){clearTimeout(aiT0);if(ms)aiT0=setTimeout(()=>b.classList.remove('on'),ms)}else{clearTimeout(sayT);if(ms)sayT=setTimeout(()=>b.classList.remove('on'),ms)}}
+let sayT=0,aiT0=0,vzQuiet=false,hadTap=false,lastIdleV=0,idleGap=30000;
+addEventListener('pointerdown',()=>{hadTap=true},{passive:true,capture:true});
+/* habla sola con voz solo si ya hubo un toque, nada más sonando y como máximo 1 vez cada 25–40 s */
+const idleVoiceOk=()=>hadTap&&!vzBusy()&&now()-lastIdleV>idleGap;
+function say(t,ms=2600,ai){if(!ai&&vzQuiet)pkK='';if(!ai&&pkK&&now()-pkT<30){const k=pkK;pkK='';const r=vz(k,t);if(r){t=r;if(ms)ms=Math.max(ms,1800+t.length*45)}}const b=$(ai?'pwAi':'pwSay');if(ai)$('pwSay').classList.remove('on');b.textContent=t;b.classList.add('on');b.scrollTop=0;if(ai){clearTimeout(aiT0);if(ms)aiT0=setTimeout(()=>b.classList.remove('on'),ms)}else{clearTimeout(sayT);if(ms)sayT=setTimeout(()=>b.classList.remove('on'),ms)}}
 function blush(ms=1600){const e=petEl();e.classList.add('blushing');setTimeout(()=>e.classList.remove('blushing'),ms)}
 
 /* partículas */
@@ -307,10 +311,10 @@ let lifeT=0,blinkT=0,lastTouch=now();
 function life(){clearTimeout(blinkT);blinkT=setTimeout(function b(){if(opened&&!busyAnim&&!talking&&curPose==='base'&&!AN.cur){spr('sleep');setTimeout(()=>{if(curPose==='base')spr('base')},140)}
   blinkT=setTimeout(b,2600+Math.random()*3800)},2200);
  clearInterval(lifeT);lifeT=setInterval(()=>{if(!opened)return;drawBars();if(busyAnim||talking||P.asleep||game||$('pwAi').classList.contains('on')||aiV)return;
-  if(now()-lastTouch>9000&&Math.random()<.35){const m=mood(),s=cur();lastTouch=now();
+  if(now()-lastTouch>9000&&Math.random()<.35){const m=mood(),s=cur();lastTouch=now();vzQuiet=!idleVoiceOk();try{
    if(s.hunger<30){pose('point',2600);say(pick('hungry'))}else if(s.clean<30){pose('scratch',2200);say(pick('dirty'))}else if(s.energy<22){pose('yawn',2000);snd('s_yawn',.6);say(pick('sleepy'))}
    else if(m==='aburrido'){pose('sad',2400);say(pick('bored'))}else if(m==='triste'){say(pick('sad'))}
-   else{const r=Math.random();if(r<.35){pose('wave',1800);anim('hop')}else if(r<.6){pose('happy',1600)}say(pick('idle'),3200)}}},3000)}
+   else{const r=Math.random();if(r<.35){pose('wave',1800);anim('hop')}else if(r<.6){pose('happy',1600)}say(pick('idle'),3200)}}finally{if(!vzQuiet&&vzBusy()){lastIdleV=now();idleGap=25000+Math.random()*15000}vzQuiet=false}}},3000)}
 
 /* ---------- tocarlo ---------- */
 let down=null,hugT=0,strokeAcc=0,lastPetSrv=0;
@@ -633,7 +637,7 @@ async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(E
  rv.innerHTML=card(q.answered?q:null);rv.classList.add('on');$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
  rv.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{rv.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);const ch=+b.dataset.k;
   try{const d=await rpc('trivia_answer',{choice:ch});rv.innerHTML=card(Object.assign({pick:ch},d));$('pwNo').onclick=()=>{rv.classList.remove('on');drawMiss(mTab)};
-   if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick('hug')||'¡Bien!')}else{snd('s_grumpy',.4)}H.track('trivia',d.correct?'ok':'no')}
+   if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick(EN()?'hug':'tvOk'),2800)}else{snd('s_grumpy',.4);if(!EN())setTimeout(()=>say(pick('tvNo'),2800),350)}H.track('trivia',d.correct?'ok':'no')}
   catch(e){H.toast(ERR(e));rv.classList.remove('on')}})}
 /* invitar amigos */
 async function drawRef(){let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;
@@ -743,7 +747,7 @@ async function open(){if(opened)return;if(!elRoot){await cssReady;build()}
  drawAll();elRoot.classList.add('on');document.body.classList.add('petOn');opened=true;H.closeAll();
  if(!history.state||!history.state.pet){history.pushState({pet:1},'');pushed=true}
  H.track('pet_open');life();ITEMSload();sx('room_open');setTimeout(sfxPre,1500);setTimeout(ambOn,600);setTimeout(()=>{if(opened&&Math.random()<.5)sx('flirty_whistle')},2600);
- setTimeout(()=>{if(!opened)return;pose('wave',1800);anim('hop');snd('s_squawk',.5);say(pick('hola'),2600)},450);
+ setTimeout(()=>{if(!opened)return;pose('wave',1800);anim('hop');snd('s_squawk',.5);const hr=new Date().getHours(),gk=hr>=5&&hr<12?'greetMorning':hr>=12&&hr<19?'greetAfternoon':'greetNight';say(pick(!EN()&&PHX[gk]&&Math.random()<.6?gk:'hola'),2600)},450);
  if(P.asleep)setTimeout(zzz,800);
  if(!guest){setTimeout(mDotRefresh,900);try{const d=await rpc('pet_open');apply(d);if(d.login_reward>0){setTimeout(()=>{panel('cal');drawCal(d.login_reward);coinFly(d.login_reward)},1600)}}catch(e){}}
  else if(!H.ls.get('pet_gwelcome',0)){H.ls.set('pet_gwelcome',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar monedas y premios diarios'),3200)}}
@@ -753,7 +757,7 @@ function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&hi
  elRoot.classList.remove('on');document.body.classList.remove('petOn');clearInterval(lifeT);anStop();ambOff();clearTimeout(blinkT);H.drawPts();badge();
  if(location.hash==='#colmillin')history.replaceState(history.state,'','#turismo')}
 addEventListener('popstate',()=>{if(opened)close(true)});
-const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=6';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
+const cssReady=new Promise(ok=>{if(document.querySelector('link[href*="mascota.css"]'))return ok();const l=document.createElement('link');l.rel='stylesheet';l.href='css/mascota.css?v=7';l.onload=ok;l.onerror=ok;document.head.appendChild(l)});
 let itemsLoaded=false;
 async function ITEMSload(){if(itemsLoaded||!H.SB)return;try{const {data}=await H.SB.from('pet_items').select('id,kind,name,name_en,img,cost,rarity,in_shop,in_box,effect,sort,active').order('sort');if(data&&data.length){ITEMS=data;itemsLoaded=true;if(opened)drawAll()}}catch(e){}}
 /* aviso en el botón de la app cuando le falta algo */

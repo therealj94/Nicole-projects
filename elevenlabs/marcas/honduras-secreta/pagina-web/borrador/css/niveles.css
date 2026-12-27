@@ -112,10 +112,10 @@ body.lvOn{overflow:hidden}
 .lv-cn{display:block;font:800 15px/1.15 "Baloo 2",Nunito,sans-serif}
 .lv-cx{font-size:11px;font-weight:800;opacity:.6}
 .lv-rw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.rw{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:900;background:#fff3cc;color:#8a5a00}
-.rw img{width:15px;height:15px}
-.rw.t{background:#ffe0ea;color:#a4133f}.rw.g{background:#e2f3ff;color:#145c96}
-.lv-node.lock .rw{background:#ffffff26;color:#fff}
+#lvRoot .rw,.lv-up .rw{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:900;background:#fff3cc;color:#8a5a00}
+#lvRoot .rw img,.lv-up .rw img{width:15px;height:15px}
+#lvRoot .rw.t,.lv-up .rw.t{background:#ffe0ea;color:#a4133f}#lvRoot .rw.g,.lv-up .rw.g{background:#e2f3ff;color:#145c96}
+#lvRoot .lv-node.lock .rw{background:#ffffff26;color:#fff}
 .lv-un{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
 .lv-un .u{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f3ecdf;box-shadow:inset 0 0 0 1.5px #0001}
 .lv-node.lock .lv-un .u{background:#ffffff22}
@@ -202,7 +202,7 @@ body.lvOn{overflow:hidden}
 .lv-up-pet{position:relative;margin-top:6px;display:flex;align-items:center;gap:6px}
 .lv-up-pet img{width:clamp(110px,34vw,150px);animation:lvBob 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 14px #0006)}
 .lv-bub{max-width:170px;padding:10px 12px;border-radius:18px 18px 18px 4px;background:#fff;color:#1f2a3c;font-weight:900;font-size:13.5px;text-align:left;box-shadow:0 8px 20px #0005;animation:lvPop .6s .6s var(--lv-ease) both}
-.lv-rw.big{justify-content:center;gap:8px;margin-top:10px}.lv-rw.big .rw{font-size:16px;padding:6px 12px}.lv-rw.big .rw img{width:20px;height:20px}
+.lv-rw.big{justify-content:center;gap:8px;margin-top:10px}.lv-up .lv-rw.big .rw{font-size:16px;padding:6px 12px}.lv-up .lv-rw.big .rw img{width:20px;height:20px}
 .lv-un.big{justify-content:center;gap:8px}.lv-un.big .u{width:72px;height:auto;padding:6px 4px;flex-direction:column;display:flex;align-items:center;gap:2px;background:#ffffffee;color:#1f2a3c;border-radius:16px;animation:lvPop .6s .9s var(--lv-ease) both}
 .lv-un.big .u img{width:46px;height:46px}.lv-un.big small{font-size:10px;font-weight:900;line-height:1.1}
 .lv-uc .lv-h3{margin:14px 0 6px}

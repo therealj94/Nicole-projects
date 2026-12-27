@@ -33,7 +33,7 @@
 <link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="css/mascota.css?v=6">
+<link rel="stylesheet" href="css/mascota.css?v=7">
 <link rel="stylesheet" href="css/tour.css?v=1">
 <style>
 :root{color-scheme:light;--ink:#14204a;--soft:#5b6583;--line:#e8ebf3;--tint:#f4f6fc;
@@ -157,6 +157,14 @@ header .logo{height:clamp(52px,9vw,72px);width:auto;margin-right:auto;cursor:poi
 .tabs a img{width:40px;height:40px;transition:transform .45s var(--ease);filter:saturate(.75)}
 .tabs a[aria-current=page]{color:var(--ink)}
 .tabs a[aria-current=page] img{transform:translateY(-8px) scale(1.18);filter:drop-shadow(0 6px 8px #0002)}
+/* menú: celdas iguales, etiquetas que nunca se tocan */
+.tabs .row>*{min-width:0}
+.tabs a,.tabs .ctab{font-size:11px;letter-spacing:-.1px;min-height:48px}
+.tabs .tl,.tabs .ctab .clbl{display:block;max-width:calc(100% - 4px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}
+.tabs a:active img{transform:scale(.88);transition-duration:.15s}
+.tabs a[aria-current=page]:active img{transform:translateY(-8px) scale(1.06)}
+.tabs .ctab .cdisc img{width:72%;bottom:-4px}
+@media(max-width:380px){.tabs a,.tabs .ctab{font-size:10.5px;letter-spacing:-.2px}.tabs a img{width:36px;height:36px}}
 main{padding:12px max(4vw,14px) calc(130px + var(--bot));max-width:1180px;margin:0 auto}
 section[data-v]{display:none}
 section[data-v].on{display:block;animation:viewIn .55s var(--ease) both}
@@ -440,6 +448,7 @@ body.lock .fab{display:none}
 
 .toast{pointer-events:none;position:fixed;left:50%;bottom:calc(110px + var(--bot));transform:translate(-50%,30px) scale(.9);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:800;opacity:0;transition:all .45s var(--ease);z-index:60;max-width:90vw;text-align:center;display:flex;align-items:center;gap:8px}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast{border-radius:20px;width:max-content;max-width:min(88vw,400px);line-height:1.3;padding:11px 18px}
 .toast img{width:26px;height:26px}
 .fly{position:fixed;z-index:70;width:44px;height:44px;pointer-events:none}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
@@ -459,16 +468,21 @@ body.lock .fab{display:none}
 }
 @media(max-width:560px){.shop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.shop .t b,.shop b{font-size:14px}}
 @media(max-width:560px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin:14px 0 18px}.steps div{font-size:12px;padding:10px 6px;border-radius:18px;line-height:1.25}.steps img{width:40px;height:40px}}
-/* barra de chat (reemplaza la esfera) */
-.fab{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(calc(100vw - 28px),460px)!important;height:58px!important;border-radius:999px!important;display:flex;align-items:center;gap:10px;padding:5px 8px 5px 5px!important;background:linear-gradient(#fff,#fff) padding-box,var(--rb) border-box!important;border:2.5px solid transparent!important;text-align:left;animation:fabIn2 .7s var(--ease) both!important}
-.fab img{width:44px!important;height:44px!important;flex:none;border-width:2px!important}
-.fab .fq{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
-.fab .fq b{font-size:14px;color:var(--b)}.fab .fq span{font-size:14px;color:#5b6483;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fab .fmic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,var(--c),var(--b))}
+/* botón de Colmillín (chat): burbuja pequeña a la derecha, encima del menú; nunca tapa una franja entera */
+.fab{left:auto!important;right:14px!important;bottom:calc(102px + var(--bot))!important;transform:none;width:60px!important;height:60px!important;border-radius:50%!important;padding:0!important;border:0!important;display:block;overflow:visible;
+ background:conic-gradient(from 200deg,#e63b2e,#f7a823,#ffd23f,#3fb96b,#1fa3d6,#7b4dd6,#e6408f,#e63b2e)!important;box-shadow:0 10px 24px #14204a45,0 0 0 3px #fff;animation:fabIn3 .5s var(--ease) backwards!important;transition:transform .18s var(--ease),box-shadow .18s;-webkit-tap-highlight-color:transparent}
+.fab:active{transform:scale(.9);box-shadow:0 4px 12px #14204a45,0 0 0 3px #fff}
+.fab img{position:absolute;left:3px;top:3px;width:calc(100% - 6px)!important;height:calc(100% - 6px)!important;border:2px solid #fff!important;border-radius:50%}
+.fab .fq{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);display:block;background:#fff;border-radius:16px 16px 4px 16px;padding:8px 13px;box-shadow:0 8px 22px #14204a2e,0 0 0 1px #14204a12;white-space:nowrap;pointer-events:none;line-height:1.2;animation:fqIn 6s var(--ease) 1.2s both}
+.fab .fq b{display:none}
+.fab .fq span{font-size:13.5px;font-weight:900;color:var(--b)}
+.fab .fmic{position:absolute;right:-3px;bottom:-3px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:linear-gradient(135deg,var(--c),var(--b));box-shadow:0 0 0 2px #fff,0 2px 6px #0003}
 .fab .bub{display:none!important}
-@keyframes fabIn2{from{opacity:0;transform:translate(-50%,30px)}to{opacity:1;transform:translate(-50%,0)}}
-main{padding-bottom:calc(200px + var(--bot))}
-@media(min-width:900px){.fab{left:auto!important;right:24px!important;transform:none;bottom:24px!important;width:340px!important;animation:none!important}main{padding-bottom:110px}}
+@media(hover:hover){.fab:hover .fq{animation:none;opacity:1;visibility:visible}}
+@keyframes fabIn3{from{opacity:0;transform:scale(.6)}}
+@keyframes fqIn{0%{opacity:0;transform:translate(8px,-50%) scale(.9)}8%,86%{opacity:1;transform:translate(0,-50%)}100%{opacity:0;transform:translate(8px,-50%) scale(.9);visibility:hidden}}
+main{padding-bottom:calc(190px + var(--bot))}
+@media(min-width:900px){.fab{bottom:24px!important;right:24px!important;width:64px!important;height:64px!important}main{padding-bottom:110px}}
 .cback{width:40px;height:40px;flex:none;border-radius:50%;border:0;background:#ffffff33;color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:3px}
 .chead .close{width:42px;height:42px;background:#fff!important;color:var(--b)!important;font-weight:900;box-shadow:0 2px 8px #0003}
 .chatbox{height:min(92dvh,820px)}
@@ -529,12 +543,12 @@ main{padding-bottom:calc(200px + var(--bot))}
 
 <nav class="tabs" aria-label="Secciones"><div class="row" id="tabs">
  <span class="pill" id="pill"></span>
- <a href="#turismo" style="--k:var(--g)"><img src="img/ic_turismo.png" alt="">Turismo</a>
- <a href="#episodios" style="--k:var(--m)"><img src="img/ic_episodios.png" alt="">Episodios</a>
+ <a href="#turismo" style="--k:var(--g)"><img src="img/ic_turismo.png" alt=""><span class="tl">Turismo</span></a>
+ <a href="#episodios" style="--k:var(--m)"><img src="img/ic_episodios.png" alt=""><span class="tl">Episodios</span></a>
  <button class="ctab" type="button" data-pet aria-label="Mi Colmillín"><span class="cring"><span class="cdisc"><img src="img/pet/avatar.webp" alt=""></span></span><span class="clbl">Colmillín</span><span class="hrt" data-pet-need hidden></span></button>
- <a href="#puntos" style="--k:var(--o)"><img src="img/ic_puntos.png" alt="">Puntos</a>
- <a href="#tienda" style="--k:var(--p)"><img src="img/ic_tienda.png" alt="">Tienda</a>
- <a href="#mas" style="--k:var(--b)"><img src="img/ic_mas.png" alt="">Más</a>
+ <a href="#puntos" style="--k:var(--o)"><img src="img/ic_puntos.png" alt=""><span class="tl">Puntos</span></a>
+ <a href="#tienda" style="--k:var(--p)"><img src="img/ic_tienda.png" alt=""><span class="tl">Tienda</span></a>
+ <a href="#mas" style="--k:var(--b)"><img src="img/ic_mas.png" alt=""><span class="tl">Más</span></a>
 </div></nav>
 
 <main>
@@ -630,7 +644,8 @@ main{padding-bottom:calc(200px + var(--bot))}
   <div class="seg" id="seg"><i></i><button type="button" aria-pressed="true" data-m="new">Crear cuenta</button><button type="button" aria-pressed="false" data-m="in">Iniciar sesión</button></div>
   <form id="fAcc" novalidate>
    <div id="newOnly">
-    <label class="field">Nombre del explorador<input id="aName" autocomplete="nickname" maxlength="24" placeholder="Ej. Sofía"></label>
+    <label class="field">Nombre del explorador<input id="aName" autocomplete="given-name" maxlength="24" placeholder="Ej. Sofía"></label>
+    <label class="field">Apodo para los rankings<input id="aNick" autocomplete="nickname" maxlength="16" placeholder="Ej. Guara Veloz"><small class="note" style="display:block;margin-top:4px;font-weight:600">Así te verán en los récords. Nunca uses tu nombre completo ni tu correo.</small></label>
     <div class="field" style="margin-bottom:0">Elige tu personaje</div>
     <div class="avs" id="avs" role="group" aria-label="Personaje"></div>
    </div>
@@ -686,7 +701,7 @@ main{padding-bottom:calc(200px + var(--bot))}
 </div></div>
 
 <button class="pfab" id="pfab" type="button" data-pet aria-label="Abrir Mi Colmillín" hidden style="display:none"><img src="img/pet/avatar.webp" alt=""><span class="hrt" data-pet-need hidden></span></button>
-<button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="fq"><b>Colmillín</b><span>Pregúntale a Colmillín…</span></span><span class="fmic" aria-hidden="true">🎙️</span><span class="bub" hidden></span></button>
+<button class="fab" id="fab" type="button" aria-label="Hablar con Colmillín, tu guía de viaje"><img src="img/hero.jpg" alt=""><span class="fq"><b>Colmillín</b><span>¿Pregúntame algo?</span></span><span class="fmic" aria-hidden="true">🎙️</span><span class="bub" hidden></span></button>
 
 <div class="sheet" id="sChat" role="dialog" aria-modal="true" aria-labelledby="cT"><div class="box chatbox">
  <div class="chead"><button class="cback" type="button" data-close aria-label="Volver">‹</button><img src="img/hero.jpg" alt=""><div><h2 id="cT">Colmillín</h2><span id="cSt"><i></i>Tu guía secreto de Honduras</span></div><button class="cpet" type="button" data-pet aria-label="Abrir Mi Colmillín">🦜</button><button class="close" data-close aria-label="Cerrar">×</button></div>
@@ -742,7 +757,7 @@ main{padding-bottom:calc(200px + var(--bot))}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/i18n-en.js"></script>
+<script src="js/i18n-en.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -881,6 +896,9 @@ $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim
  const btn=$('aGo');btn.disabled=true;
  try{if(mode==='new'){const name=$('aName').value.trim();
    if(!name)return err.textContent='Escribe el nombre del explorador.';
+   const nk=$('aNick').value.trim().replace(/\s+/g,' ');
+   if(!/^[A-Za-zÁÉÍÓÚáéíóúÑñÜü0-9 _.-]{3,16}$/.test(nk)||/[0-9]{5,}/.test(nk))return err.textContent='Escribe un apodo de 3 a 16 letras (sin correos ni teléfonos).';
+   ls.set('pending_nick',nk);
    if(!$('aAdult').checked)return err.textContent='La cuenta debe crearla una persona adulta.';
    await countryP;
    const {data,error}=await SB.auth.signUp({email:mail,password:pass,options:{data:{name,avatar:av,country},emailRedirectTo:location.origin+location.pathname}});
@@ -898,6 +916,7 @@ async function onAuth(ev,session){const was=user;user=session?session.user:null;
  if(user){await pull();const g=ls.get('data_guest',{});
   const items=Object.entries(g.watch||{}).filter(([,w])=>w.w>0).map(([ep,w])=>({ep,w:Math.round(w.w)}));
   {const w=await SB.rpc('claim_welcome');if(!w.error&&w.data>0){await pull();setTimeout(()=>{play('coin');confetti();toast(`¡Regalo de bienvenida! +${w.data} puntos`,1)},justIn?2600:900)}}
+  {const pn=ls.get('pending_nick','');if(pn){const r=await SB.rpc('game_set_nick',{n:pn});ls.set('pending_nick','');if(r.error)setTimeout(()=>toast('Ese apodo no se pudo usar. Elige otro en la Sala de juegos.'),3500)}}
   await pullStamps();const ps=ls.get('pending_stamp','');if(ps)setTimeout(()=>doStamp(ps),1500);
   if(items.length){const r=await SB.rpc('claim_guest',{items});if(!r.error){ls.set('data_guest',{});await pull();if(r.data&&r.data.added)setTimeout(()=>toast(`Pasamos ${r.data.added} puntos a tu cuenta`,1),2600)}}
  }else{prof=null;loadGuest();myStamps=[];drawPass()}
@@ -1302,17 +1321,17 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
-let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=10';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=11';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
  petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
 if(location.hash==='#colmillin')setTimeout(openPet,300);
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
-setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=10';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=11';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
 <script src="js/tour.js?v=1" defer></script>
 <script src="js/giveaway.js?v=1" defer></script>
-<link rel="stylesheet" href="css/niveles.css?v=1"><script src="js/niveles.js?v=1" defer></script>
+<link rel="stylesheet" href="css/niveles.css?v=2"><script src="js/niveles.js?v=1" defer></script>
 <link rel="stylesheet" href="css/juegos.css?v=3"><script src="js/juegos.js?v=4" defer></script>
 </body>
 </html>
