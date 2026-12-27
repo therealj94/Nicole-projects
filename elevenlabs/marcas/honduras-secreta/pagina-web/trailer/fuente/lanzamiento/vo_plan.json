@@ -1,0 +1,98 @@
+[
+{
+"t": 0.2,
+"f": "vo/v01.wav",
+"txt": "¿Listo para la aventura más catracha?",
+"dur": 2.081
+},
+{
+"t": 2.85,
+"f": "vo/v02.wav",
+"txt": "¡Ya llegó Honduras Secreta!",
+"dur": 2.026
+},
+{
+"t": 5.45,
+"f": "vo/v03.wav",
+"txt": "Descubre playas, ruinas y montañas… y si tienes dudas, ¡pregúntame! Te respondo por chat o por voz.",
+"dur": 6.728
+},
+{
+"t": 12.35,
+"f": "vo/v04.wav",
+"txt": "Cuídame, vísteme… ¡y abre la caja misteriosa!",
+"dur": 3.097
+},
+{
+"t": 16.15,
+"f": "vo/v05.wav",
+"txt": "En la Sala de juegos eliges tu reto: Fácil, Medio… ¡o Hardcore!",
+"dur": 4.395
+},
+{
+"t": 20.75,
+"f": "vo/v06.wav",
+"txt": "En Vuelo, toca para volar y esquiva los obstáculos.",
+"dur": 3.103
+},
+{
+"t": 24.45,
+"f": "vo/v07.wav",
+"txt": "En Trivia, contesta bien… ¡y rápido!",
+"dur": 2.652
+},
+{
+"t": 27.45,
+"f": "vo/v08.wav",
+"txt": "En Memoria, encuentra las parejas.",
+"dur": 2.182
+},
+{
+"t": 30.15,
+"f": "vo/v09.wav",
+"txt": "Y en Atrapa, agarra la comida y esquiva las piedras.",
+"dur": 2.974
+},
+{
+"t": 33.55,
+"f": "vo/v10.wav",
+"txt": "Aquí no gana la suerte: ¡gana el que juega mejor! Practica, supera tu récord y sube de nivel.",
+"dur": 6.111
+},
+{
+"t": 40.25,
+"f": "vo/v11.wav",
+"txt": "¡Y el nuevo: Cruzá, Colmillín! Salta casilla por casilla, y tú decides cuándo guardar. Se juega con tokens, nunca con dinero real.",
+"dur": 8.478
+},
+{
+"t": 49.15,
+"f": "vo/v12.wav",
+"txt": "Juntas tokens, los cambias por cacao… ¡y el cacao se canjea por premios de verdad! ¡Qué chivo!",
+"dur": 6.764
+},
+{
+"t": 56.2,
+"f": "vo/v13.wav",
+"txt": "¡Y el premio estrella! Con 3000 cacao compras un boleto para el sorteo del viaje a Roatán: ¡más boletos, más chances! Ferry, tres días y dos noches de hotel con desayuno. ¡El sorteo es el 30 de enero!",
+"dur": 14.19
+},
+{
+"t": 70.75,
+"f": "vo/v14.wav",
+"txt": "¡E invita a tus amigos! Cada diez amigos que jueguen te dan un boleto.",
+"dur": 3.638
+},
+{
+"t": 74.95,
+"f": "vo/v15.wav",
+"txt": "¿Tienes un hotel, un tour o un restaurante? ¡Súmate a Honduras Secreta!",
+"dur": 4.328
+},
+{
+"t": 80.15,
+"f": "vo/v16.wav",
+"txt": "Instálala gratis en hondurassecreta.online. ¡Vamos, pues!",
+"dur": 4.729
+}
+]

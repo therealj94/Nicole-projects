@@ -1,0 +1,11 @@
+const {setup,mkvid}=require('./lib.js');
+(async()=>{const S=await setup({logged:true});const {p,F,RUN,start,pause,logTap}=S;
+const vis=await p.evaluate(()=>{const b=document.getElementById('joinBtn');const sec=b.closest('section');return sec?sec.dataset.v:null});console.log('section',vis);
+await p.evaluate(v=>{location.hash=v},vis);await p.waitForTimeout(1200);
+const y=await p.evaluate(()=>{const c=document.getElementById('joinBtn').parentElement;return c.getBoundingClientRect().top+scrollY-200});
+await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(600);
+await pause();start('lead');await F(30);
+const r=await p.evaluate(()=>{const b=document.getElementById('joinBtn');const q=b.getBoundingClientRect();b.click();return [q.left+q.width/2,q.top+q.height/2]});logTap(r[0],r[1]);await F(30);
+const T='Mi hotel en Copán';const inp=await p.evaluate(()=>{const i=document.querySelector('#fLead input');i.focus();const q=i.getBoundingClientRect();return [q.left+30,q.top+q.height/2]});logTap(inp[0],inp[1]);
+await F(T.length,50,async i=>{await p.evaluate(v=>{document.querySelector('#fLead input').value=v},T.slice(0,i+1))});await F(40);
+mkvid('lead');S.saveTaps();await p.unrouteAll({behavior:'ignoreErrors'});await S.b.close()})();
