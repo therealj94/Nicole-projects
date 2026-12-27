@@ -58,10 +58,29 @@ let GV=null;fetch('snd/juegos/voz/manifest.json').then(r=>r.ok?r.json():null).th
 const vFile=k=>GV&&GV[k]?GV[k][EN()?'en':'es']:null;
 function vWarm(keys){if(!acx())return;keys.forEach(k=>{const f=vFile(k);f&&loadBuf(f)})}
 const lvKey=n=>n>=2&&n<=10?'l'+n:'lv';
-function gsay(k){try{if(!GV||!GV[k])return;const l=GV[k],f=vFile(k);bubble(EN()?l.en_txt:l.es_txt);if(!sndOk())return;const C=ACX;
+function gsay(k,w){try{if(!GV||!GV[k])return;const wt=jxUntil-performance.now();if(wt>0&&!w&&wt<3500){setTimeout(()=>gsay(k,1),wt+80);return}const l=GV[k],f=vFile(k);bubble(EN()?l.en_txt:l.es_txt);if(!sndOk())return;const C=ACX;
  if(!(C&&C.state==='running'&&BUF[f])){loadBuf(f);return}
  const src=C.createBufferSource(),g=C.createGain();src.buffer=BUF[f];g.gain.value=1;src.connect(g);g.connect(C.destination);src.start();
+ jxUntil=Math.max(jxUntil,performance.now()+BUF[f].duration*1000+200);
  const n=mCur;if(n){mRamp(n,MUSV*.35,.15);setTimeout(()=>{if(mCur===n)mRamp(n,MUSV,.6)},BUF[f].duration*1000+150)}}catch(e){}}
+/* ---------- frases chistosas de Colmillín (snd/juegos/voz/x): al azar sin repetir la anterior, se cargan bajo demanda (solo la próxima de cada tipo),
+   nunca encima de otra voz y con pausa mínima entre frases. En inglés no hay grabación: se omite. ---------- */
+let JX=null,jxUntil=0,jxLast=0;const JXN={},JXL={};fetch('snd/juegos/voz/x/manifest.json').then(r=>r.ok?r.json():null).then(m=>{JX=m}).catch(()=>{});
+function jxNext(k){const L=JX&&JX[k];if(!L||!L.length)return null;const c=L.length>1?L.filter(x=>x.f!==JXL[k]):L;const x=c[Math.floor(Math.random()*c.length)];JXN[k]=x;if(sndOk())loadBuf(x.f);return x}
+function jxWarm(ks){if(!JX||EN()||!acx())return;ks.forEach(k=>{if(!JXN[k])jxNext(k)})}
+const jxBusy=()=>performance.now()<jxUntil||!!(voice&&!voice.paused&&!voice.ended);
+function jx(k,o){o=o||{};try{if(!JX||!JX[k]||EN())return false;const t=performance.now();if(jxBusy()||t-jxLast<(o.gap==null?2500:o.gap))return false;if(o.p!=null&&Math.random()>o.p)return false;
+ const x=JXN[k]||jxNext(k);if(!x)return false;
+ const done=()=>{JXL[k]=x.f;jxLast=t;jxNext(k)};
+ if(!sndOk()){bubble(x.t);done();return true}
+ const C=ACX;if(!(C&&C.state==='running'&&BUF[x.f])){loadBuf(x.f);return false}
+ const b=BUF[x.f],src=C.createBufferSource(),g=C.createGain();src.buffer=b;g.gain.value=1;src.connect(g);g.connect(C.destination);src.start();
+ src.onended=()=>{try{src.disconnect();g.disconnect()}catch(e){}if(!Object.values(JXN).some(y=>y&&y.f===x.f)){delete BUF[x.f];delete LOADING[x.f]}}; /* libera memoria en iPhone */
+ jxUntil=t+b.duration*1000+250;bubble(x.t);done();
+ const n=mCur;if(n){mRamp(n,MUSV*.35,.15);setTimeout(()=>{if(mCur===n)mRamp(n,MUSV,.6)},b.duration*1000+150)}return true}catch(e){return false}}
+/* si está sonando otra frase, espera a que termine (máx. 3.5 s); si no, la omite */
+function jxQ(k){const w=jxUntil-performance.now();if(w>0){if(w<3500)setTimeout(()=>jx(k,{gap:0}),w+120);return true}return jx(k,{gap:0})}
+const JXG=['gStart','gRec','gAlmost','gEnd','gLose','gLvUp'];
 const LVWARM=['l2','l3','l4','l5','l6','l7','l8','l9','l10','lv'];
 
 /* ---------- niveles ---------- */
@@ -69,7 +88,7 @@ const LVMAX={vuelo:10,atrapa:10,memoria:8,trivia:30};
 const localLvl=g=>+(localStorage.getItem('hsg_lvl_'+g)||0);
 const myLvl=g=>Math.max(localLvl(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].lvl||0:0);
 function lvlUp(big,small,vk){const p=$('gmPlay');if(!p)return;const o=document.createElement('div');o.className='gm-lvup';o.innerHTML=`<b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;p.appendChild(o);
- confetti();sx('streak_up',.8);buzz([30,40,30]);if(vk)setTimeout(()=>gsay(vk),350);setTimeout(()=>o.remove(),2600)}
+ confetti();sx('streak_up',.8);buzz([30,40,30]);if(vk)setTimeout(()=>{if(!(Math.random()<.5&&jx('gLvUp',{gap:0})))gsay(vk)},350);setTimeout(()=>o.remove(),2600)}
 /* selector de nivel: los bloqueados muestran candado */
 function pickLevel(p,g,descr,onGo){const max=LVMAX[g],top=Math.min(max,myLvl(g)+1),show=Math.min(max,Math.max(g==='trivia'?10:max,top+3));
  const w=document.createElement('div');w.className='gm-lvp';
@@ -79,7 +98,7 @@ function pickLevel(p,g,descr,onGo){const max=LVMAX[g],top=Math.min(max,myLvl(g)+
  setTimeout(()=>{const b=w.querySelector('.nx');b&&b.focus({preventScroll:true})},60);return w}
 
 let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const l=VZ[k][Math.floor(Math.random()*VZ[k].length)];
- const txt=EN()?l.en_txt:l.es_txt;bubble(txt);if(!sndOk())return;if(voice)voice.pause();voice=new Audio(EN()&&l.en?l.en:l.es);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
+ const txt=EN()?l.en_txt:l.es_txt;bubble(txt);if(!sndOk()||jxBusy())return;if(voice)voice.pause();voice=new Audio(EN()&&l.en?l.en:l.es);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
 function bubble(txt){const b=root&&root.querySelector('.gm-say');if(!b)return;b.textContent=txt;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),3200)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const pop=()=>sx('ui_pop',.6);
@@ -177,10 +196,10 @@ async function ranking(g,per){const tabs=[['all','Histórico'],['week','Semana']
   <p class="gm-note c">${t('Solo se muestran apodos, nunca correos ni nombres completos.')}</p><button class="gm-cta" type="button" data-pg="${g}">▶ ${t('Jugar')}</button>`,'rank');
  const m=$('gmSheet');m.querySelectorAll('[data-rg]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rg,per)});m.querySelectorAll('[data-rp]').forEach(x=>x.onclick=()=>{pop();ranking(g,x.dataset.rp)});
  m.querySelector('[data-pg]').onclick=()=>{sheet(false);play(g)}}
-function nick(){if(!logged())return;sheet(`<div class="gm-mh"><b>✏️ ${t('Mi apodo')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
- <p class="gm-note">${t('Así te verán en el ranking. Usa un apodo o el nombre de un personaje, nunca tu nombre completo ni tu correo.')}</p>
+function nick(after){if(!logged())return;sheet(`<div class="gm-mh"><b>✏️ ${t(after?'Elige tu apodo para jugar':'Mi apodo')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
+ ${after?`<p class="gm-note"><b>${t('¡Tu apodo saldrá en los rankings y récords mundiales!')}</b></p>`:''}<p class="gm-note">${t('Así te verán en el ranking. Usa un apodo o el nombre de un personaje, nunca tu nombre completo ni tu correo.')}</p>
  <form id="gmNf" class="gm-form"><input name="n" maxlength="16" minlength="3" required value="${esc(ST&&ST.has_nick?ST.nick:'')}" placeholder="${t('Ej.: Guara Veloz')}" autocomplete="off"><p class="gm-err" id="gmNe"></p><button class="gm-cta">${t('Guardar')}</button></form>`);
- $('gmNf').onsubmit=async e=>{e.preventDefault();const v=e.target.n.value;try{const r=await rpc('game_set_nick',{n:v});if(ST){ST.nick=r.nick;ST.has_nick=true}sheet(false);H().toast(t('¡Apodo guardado!'));lobby()}catch(x){$('gmNe').textContent=t('Apodo no válido: usa de 3 a 16 letras, sin groserías ni datos personales')}}}
+ const ni=$('gmNf').n;setTimeout(()=>{try{ni.focus()}catch(e){}},300);$('gmNf').onsubmit=async e=>{e.preventDefault();const v=e.target.n.value;try{const r=await rpc('game_set_nick',{n:v});if(ST){ST.nick=r.nick;ST.has_nick=true}sheet(false);H().toast(t('¡Apodo guardado!'));if(after)after();else lobby()}catch(x){$('gmNe').textContent=t('Apodo no válido: usa de 3 a 16 letras, sin groserías ni datos personales')}}}
 
 /* ---------- ruleta diaria ---------- */
 function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta'));return}
@@ -201,7 +220,7 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
 
 /* ---------- jugar ---------- */
 function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
-function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
+function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
 
@@ -223,7 +242,8 @@ function result(G,res,again,extra,againTxt){const p=$('gmPlay');let o=p.querySel
  o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelector('[data-rk]').onclick=()=>ranking(G.id,'week');o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
  setTimeout(()=>{const b=o.querySelector('[data-again]');b&&b.focus({preventScroll:true})},60);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
- if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd');
+ const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=!EN()&&JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(!EN()&&performance.now()-jxLast<4000))say0(k)};
+ if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd')}
  if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los premios de verdad! 🎟️')),900)}
 function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();
  for(let i=0;i<Math.min(10,n*2);i++){const c=document.createElement('img');c.src='img/coin.png';c.className='gm-fly';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+'px';document.body.appendChild(c);
@@ -262,7 +282,7 @@ const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])retu
  return BGC[k]={c,w:c.width/dpr,h:H}}
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
-function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
+function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
  const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span></div>`);
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
@@ -280,7 +300,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();music(ZONES[0].mus);mP
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
  function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(0)}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
- async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);
+ async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);jx('gCrash',{p:.7,gap:0});
   const sc=S.score,zr=S.zone+1;const res=await endRun('vuelo',sc,zr);if(!cur||cur.id!==id)return;
   setTimeout(()=>{if(!cur||cur.id!==id)return;const z=ZONES[zr-1];result(G,res,again,`<div class="gm-lvinfo">📍 ${esc(EN()?z.en:z.es)} · ${T(`zona ${zr} de ${ZONES.length}`,`zone ${zr} of ${ZONES.length}`)}</div>`)},Math.max(0,550-(performance.now()-dead)))}
  function again(){reset();state='ready';tap.classList.remove('off');flap()}
@@ -295,7 +315,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();music(ZONES[0].mus);mP
   const v=spd()*dt;S.dist+=v;S.next-=v;if(S.next<=0){spawn();S.next=spacing()}
   for(const o of S.obs){o.x-=v;if(!o.passed&&o.x+o.w<S.bx){o.passed=true;S.score++;sEl.textContent=S.score;sEl.classList.remove('pop');void sEl.offsetWidth;sEl.classList.add('pop');sx('coin',.45);
    const zi=ZONES.reduce((a,z,i)=>S.score>=z.at?i:a,0);if(zi!==S.zone)zone(zi);
-   if(S.score===best()+1&&best()>0){bubble(T('¡Nuevo récord personal!','New personal record!'));sx('streak_up',.7)}
+   if(S.score===best()+1&&best()>0){bubble(T('¡Nuevo récord personal!','New personal record!'));sx('streak_up',.7);jx('gRec',{gap:0})}
    if(wbest()&&S.score===wbest()+1){bubble(T('¡Récord mundial!','World record!'));sx('reveal_epico',.7)}}
    if(hit(o))return die()}
   S.obs=S.obs.filter(o=>o.x+o.w>-40);
@@ -349,20 +369,20 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();music(ZONES[0].mus);mP
 const FOOD=[['f_baleada',3,.24],['f_mango',1,.2],['f_tajadas',1,.16],['f_semita',1,.14],['f_coco',1,.12],['f_tipico',5,.04]];
 /* nivel: más velocidad, más piedras y botas, y una meta más alta para pasar */
 const ATL=l=>({goal:18+l*7,spd:1+(l-1)*.13,bad:Math.min(.5,.16+(l-1)*.035),every:Math.max(.3,.8-(l-1)*.04)});
-function Atrapa(p,G){music('atrapa');vWarm(LVWARM);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},L=1;const DUR=40;
+function Atrapa(p,G){music('atrapa');vWarm(LVWARM);jxWarm(JXG.concat('gOuch'));const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},L=1;const DUR=40;
  const h=hud(p,`<div class="gm-score" id="gaS">0</div><div class="gm-timer"><i id="gaT"></i></div><div class="gm-lives" id="gaL">❤️❤️❤️</div><div class="gm-goal" id="gaG"></div>
   <div class="gm-tap" id="gaP"><img src="${P}c_happy_h.webp" alt=""><b>${t('Desliza para moverte')}</b><span>${t('Atrapa baleadas (+3), mangos y semitas. ¡Cuidado con las piedras!')}</span><span class="gm-tz" id="gaI"></span><button class="gm-cta" type="button" id="gaGo">▶ ${t('Jugar')}</button></div>`);
  const sEl=h.querySelector('#gaS'),tEl=h.querySelector('#gaT'),lEl=h.querySelector('#gaL'),gEl=h.querySelector('#gaG'),pr=h.querySelector('#gaP');
  function reset(){const u=Math.min(cv.W/420,cv.H/700);S={u,px:cv.W/2,tx:cv.W/2,score:0,lives:3,time:DUR,items:[],next:.5,t:0,fx:[],hurt:0,cf:ATL(L)};sEl.textContent=0;lEl.textContent='❤️❤️❤️';tEl.style.width='100%';
   gEl.textContent=T(`Nivel ${L} · meta ${S.cf.goal}`,`Level ${L} · goal ${S.cf.goal}`);h.querySelector('#gaI').textContent=T(`Nivel ${L}: junta ${S.cf.goal} puntos en ${DUR} s`,`Level ${L}: get ${S.cf.goal} points in ${DUR} s`)}
  function ready(l){L=l;reset();state='ready';pr.classList.remove('off')}
- function go(){reset();S.end=performance.now()+DUR*1000;state='play';pr.classList.add('off');startRun('atrapa')}
+ function go(){reset();S.end=performance.now()+DUR*1000;state='play';pr.classList.add('off');startRun('atrapa');jx('gStart',{p:.8,gap:0})}
  h.querySelector('#gaGo').onclick=e=>{e.stopPropagation();pop();go()};
  function spawn(){const u=S.u,bad=Math.random()<Math.min(.55,S.cf.bad+S.t*.003);let k,v;
   if(bad){k=Math.random()<.5?'🪨':'🥾';v=0}else{let r=Math.random(),a=0;for(const f of FOOD){a+=f[2];if(r<a*1.11){k=f[0];v=f[1];break}}if(!k){k='f_mango';v=1}}
   S.items.push({x:30*u+Math.random()*(cv.W-60*u),y:-40*u,vy:(170+S.t*4+Math.random()*60)*S.cf.spd*u,k,v,bad,r:(k==='f_tipico'?30:24)*u,rot:Math.random()*6,vr:(Math.random()-.5)*3})}
  async function end(){if(state!=='play')return;state='end';const pass=S.lives>0&&S.score>=S.cf.goal,lv=pass?L:0;sx(pass?'streak_up':'game_over',.8);
-  const res=await endRun('atrapa',S.score,lv);if(!(cur&&cur.id===id))return;
+  const res=await endRun('atrapa',S.score,lv);if(!(cur&&cur.id===id))return;if(!pass)res._vk='gLose';
   if(pass&&L>=myLvl('atrapa')&&L<LVMAX.atrapa)lvlUp(T(`¡Nivel ${L+1} desbloqueado!`,`Level ${L+1} unlocked!`),T('Más rápido y con más piedras','Faster and with more rocks'),lvKey(L+1));
   const nx=pass?Math.min(LVMAX.atrapa,L+1):L;
   result(G,res,()=>ready(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):T(`❌ Necesitabas ${S.cf.goal} puntos${S.lives<=0?' y te quedaste sin vidas':''}: repite el nivel ${L}`,`❌ You needed ${S.cf.goal} points${S.lives<=0?' and ran out of lives':''}: replay level ${L}`)}</div>`,
@@ -372,7 +392,7 @@ function Atrapa(p,G){music('atrapa');vWarm(LVWARM);const cv=canvasIn(p),x=cv.x;l
   const py=cv.H*.84,u=S.u;
   for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
    if(!it.got&&Math.abs(it.x-S.px)<46*u&&Math.abs(it.y-py)<36*u){it.got=true;
-    if(it.bad){S.lives--;S.hurt=.5;lEl.textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(3-Math.max(0,S.lives));sx('tail_ouch',.8);buzz([40,30,40]);if(S.lives<=0)return end()}
+    if(it.bad){S.lives--;S.hurt=.5;lEl.textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(3-Math.max(0,S.lives));sx('tail_ouch',.8);buzz([40,30,40]);if(S.lives<=0)return end();jx('gOuch',{p:.6,gap:5000})}
     else{S.score+=it.v;sEl.textContent=S.score;sx(it.v>=3?'yum':'munch',.6);buzz(8);S.fx.push({x:it.x,y:py-40*u,txt:'+'+it.v,l:.8});if(S.score>=S.cf.goal&&S.score-it.v<S.cf.goal){bubble(T('¡Meta lograda! Sigue sumando','Goal reached! Keep going'));sx('sparkle',.7)}}}}
   S.items=S.items.filter(i=>!i.got&&i.y<cv.H+50);for(const f of S.fx){f.y-=50*dt;f.l-=dt}S.fx=S.fx.filter(f=>f.l>0)}
  function draw(){const W=cv.W,Hh=cv.H,u=S.u;if(!cover(x,img('img/pet/bg_roatan.webp'),W,Hh,0)){x.fillStyle='#8fd3f4';x.fillRect(0,0,W,Hh)}x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,W,Hh);
@@ -404,7 +424,7 @@ const CARDS=[
  {id:'lencas',img:'img/m_lencas.jpg',es:'Pueblo lenca',en:'Lenca people',fes:'Es el pueblo indígena más numeroso de Honduras.',fen:'It is the most numerous Indigenous people of Honduras.'},
  {id:'navidad',img:'img/m_navidad.jpg',es:'Nacatamales',en:'Nacatamales',fes:'Tamales y nacatamales son comida típica de Navidad.',fen:'Tamales and nacatamales are typical Christmas food.'}];
 const MEML=[null,[4,45,12],[6,60,16],[8,80,20],[10,100,24],[12,120,28],[12,105,26],[12,95,25],[12,85,24]]; /* parejas, segundos, movimientos */
-function Memoria(p,G){music('memoria');vWarm(LVWARM);let t0=0,iv=0,open=[],lock=false,found=0,miss=0,moves=0,state='ready',L=1,NP=4,TL=45,MM=12;const id=Math.random();
+function Memoria(p,G){music('memoria');vWarm(LVWARM);jxWarm(JXG);let t0=0,iv=0,open=[],lock=false,found=0,miss=0,moves=0,state='ready',L=1,NP=4,TL=45,MM=12;const id=Math.random();
  const w=document.createElement('div');w.className='gm-mem';p.appendChild(w);
  const h=hud(p,`<div class="gm-mstat"><span>🏅 <b id="gmL">1</b></span><span>⏱️ <b id="gmT">0</b>s</span><span>✅ <b id="gmF">0</b>/<i id="gmN">4</i></span><span>👆 <b id="gmM">0</b>/<i id="gmMM">12</i></span></div><div class="gm-fact" id="gmFact"></div>`);
  const q=s=>h.querySelector(s);
@@ -413,7 +433,7 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);let t0=0,iv=0,open=[],lock=
   const cols=NP<=8?4:NP<=10?5:6;w.style.setProperty('--cols',cols);w.style.maxWidth=cols*104+'px';
   w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}" style="animation-delay:${i*18}ms"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
   q('#gmL').textContent=L;q('#gmN').textContent=NP;q('#gmMM').textContent=MM;q('#gmF').textContent=0;q('#gmM').textContent=0;q('#gmT').textContent=TL;q('#gmFact').classList.remove('on');
-  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria')}
+  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria');jx('gStart',{p:.7,gap:0})}
  w.onclick=e=>{const b=e.target.closest('.gm-mc');if(!b||lock||b.classList.contains('up')||state!=='play')return;b.classList.add('up');sx('wing',.4);open.push(b);
   if(open.length<2)return;const [a,c]=open;open=[];moves++;q('#gmM').textContent=moves;
   if(a.dataset.c===c.dataset.c){found++;a.classList.add('ok');c.classList.add('ok');sx('coin',.8);buzz(10);q('#gmF').textContent=found;
@@ -424,7 +444,7 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);let t0=0,iv=0,open=[],lock=
  function finish(pass,why){if(state!=='play')return;state='end';clearInterval(iv);const s=(performance.now()-t0)/1000;
   const score=pass?Math.max(0,NP*8+Math.min(30,Math.floor(Math.max(0,TL-s)/3))+Math.max(0,MM-moves)):found*4;const lv=pass?L:0;
   if(!pass){sx('game_over',.7);w.classList.add('lose')}
-  setTimeout(async()=>{w.classList.remove('lose');const res=await endRun('memoria',score,lv);if(!(cur&&cur.id===id))return;
+  setTimeout(async()=>{w.classList.remove('lose');const res=await endRun('memoria',score,lv);if(!(cur&&cur.id===id))return;if(!pass)res._vk='gLose';
    if(pass&&L>=myLvl('memoria')&&L<LVMAX.memoria)lvlUp(T(`¡Nivel ${L+1} desbloqueado!`,`Level ${L+1} unlocked!`),T(`${MEML[L+1][0]} parejas · ${MEML[L+1][1]} s`,`${MEML[L+1][0]} pairs · ${MEML[L+1][1]} s`),lvKey(L+1));
    const nx=pass?Math.min(LVMAX.memoria,L+1):L;
    result(G,res,()=>deal(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):why==='time'?T(`⏱️ Se acabó el tiempo: repite el nivel ${L}`,`⏱️ Time is up: replay level ${L}`):T(`👆 Sin movimientos: repite el nivel ${L}`,`👆 Out of moves: replay level ${L}`)}</div>`,
@@ -475,7 +495,7 @@ async function tvFetch(l){try{const r=await SB().rpc('trivia_next',{lv:l,n:TVN,s
 async function tvCheck(q,txt){if(q.local){const k=q.local;return {ok:txt===k[2][0]||txt===k[3][0],right_es:k[2][0],right_en:k[3][0],exp_es:k[4],exp_en:k[5],src:'colmillin-ia/'+k[6]}}
  const r=await SB().rpc('trivia_check',{q:q.id,a:txt});if(r.error)throw r.error;return r.data}
 const CATN={geo:['🗺️ Geografía','🗺️ Geography'],his:['🏛️ Historia','🏛️ History'],cul:['🎭 Cultura','🎭 Culture'],nat:['🌿 Naturaleza','🌿 Nature'],com:['🫓 Comida','🫓 Food'],pue:['🤝 Pueblos','🤝 Peoples']};
-function Trivia(p,G){music('trivia');vWarm(LVWARM);let qs=[],i=0,score=0,tq=0,tim=0,state='ready',okN=0,L=1,L0=1,passed=0;const seenRun=[];const id=Math.random();
+function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime','tvStreak','tvHard','tvLose','tvWin','gLvUp']);let strk=0,qs=[],i=0,score=0,tq=0,tim=0,state='ready',okN=0,L=1,L0=1,passed=0;const seenRun=[];const id=Math.random();
  const w=document.createElement('div');w.className='gm-tv';p.appendChild(w);
  async function level(l,fresh){L=l;i=0;okN=0;state='load';w.innerHTML=`<div class="gm-tvload"><img src="${P}c_point_h.webp" alt=""><b>${T(`Nivel ${L}`,`Level ${L}`)}</b><span>${T(`Acierta ${tvNeed(L)} de ${TVN} para pasar`,`Get ${tvNeed(L)} of ${TVN} right to pass`)}</span></div>`;
   if(fresh){score=0;passed=0;L0=l;startRun('trivia')}
@@ -485,13 +505,14 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);let qs=[],i=0,score=0,tq=0,ti
   <div class="gm-q"><img src="${P}c_point_h.webp" alt=""><p>${q.cat&&CATN[q.cat]?`<small>${CATN[q.cat][e]}</small>`:''}${esc(q.q[e])}</p></div>
   <div class="gm-opts">${q.o[e].map((o,k)=>`<button type="button" class="gm-op" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div>`;
   const TL=tvTL(L);tq=performance.now();clearInterval(tim);tim=setInterval(()=>{const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
-  w.querySelectorAll('.gm-op').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
+  w.querySelectorAll('.gm-op').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+  if(L>=4&&Math.random()<(L>=8?.3:.15))setTimeout(()=>{if(state==='play'&&qs[i]===q&&!w.querySelector('.gm-op[disabled]'))jx('tvHard',{gap:4000})},600)}
  async function pick(k){if(state!=='play'||w.querySelector('.gm-op[disabled]'))return;clearInterval(tim);const q=qs[i],e=EN()?1:0,left=Math.max(0,tvTL(L)-(performance.now()-tq)/1000);
   w.querySelectorAll('.gm-op').forEach(b=>b.disabled=true);const txt=k>=0?q.o[e][k]:'';let r;
   try{r=await tvCheck(q,txt)}catch(x){r={ok:false,right_es:'',right_en:'',exp_es:'No se pudo revisar la respuesta. Revisa tu conexión.',exp_en:'Could not check the answer. Check your connection.',src:''}}
   if(!(cur&&cur.id===id))return;const right=!!r.ok,rt=e?r.right_en:r.right_es;
   w.querySelectorAll('.gm-op').forEach(b=>{const o=q.o[e][+b.dataset.k];if(o===rt)b.classList.add('ok');else if(+b.dataset.k===k)b.classList.add('bad')});
-  if(right){okN++;score+=10+Math.min(5,Math.ceil(left/3));sx('coin',.8);buzz(10)}else{sx('tail_ouch',.6);buzz([30,20,30])}
+  if(right){okN++;strk++;score+=10+Math.min(5,Math.ceil(left/3));sx('coin',.8);buzz(10);if(!(strk>=3&&strk%3===0&&jx('tvStreak',{gap:0})))jx('tvOk',{p:.75,gap:0})}else{strk=0;sx('tail_ouch',.6);buzz([30,20,30]);jx(k<0?'tvTime':'tvNo',{p:k<0?1:.85,gap:0})}
   const last=i+1>=TVN,fail=TVN-(i+1)<tvNeed(L)-okN;
   const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(e?r.exp_en:r.exp_es)}${r.src?`<small>${t('Fuente')}: ${esc(r.src)}</small>`:''}<button class="gm-cta" type="button" id="gtN">${fail||(last&&L>=LVMAX.trivia)?t('Ver resultado'):last?T('Siguiente nivel','Next level'):t('Siguiente')} ›</button>`;a.classList.add('on');
   w.querySelector('.gm-tvs b').textContent=score;w.querySelector('.gm-tvok').textContent='●'.repeat(okN)+'○'.repeat(Math.max(0,tvNeed(L)-okN));
@@ -501,7 +522,7 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);let qs=[],i=0,score=0,tq=0,ti
    if(L<LVMAX.trivia){state='lvup';lvlUp(T(`¡Nivel ${nx}!`,`Level ${nx}!`),up?T('Nivel nuevo desbloqueado · preguntas más difíciles','New level unlocked · harder questions'):T('Preguntas más difíciles','Harder questions'),lvKey(nx));
     return setTimeout(()=>{if(cur&&cur.id===id)level(nx,false)},1700)}}
   finish(pass)}
- async function finish(pass){state='end';clearInterval(tim);const res=await endRun('trivia',score,passed);if(!(cur&&cur.id===id))return;
+ async function finish(pass){state='end';clearInterval(tim);const res=await endRun('trivia',score,passed);if(!(cur&&cur.id===id))return;res._vk=pass?'tvWin':'tvLose';
   result(G,res,()=>level(L,true),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T('🏆 ¡Terminaste todos los niveles!','🏆 You finished every level!'):T(`❌ Te faltaron respuestas para pasar el nivel ${L}. Vuelve a intentarlo con otras preguntas.`,`❌ Not enough right answers to pass level ${L}. Try again with other questions.`)}${passed?`<br>${T(`Niveles superados en esta partida: ${L0} a ${passed}`,`Levels beaten this game: ${L0} to ${passed}`)}`:''}</div>`,
    T(`Repetir nivel ${L}`,`Replay level ${L}`))}
  pickLevel(p,'trivia',l=>`${tvNeed(l)}/${TVN}`,l=>level(l,true));

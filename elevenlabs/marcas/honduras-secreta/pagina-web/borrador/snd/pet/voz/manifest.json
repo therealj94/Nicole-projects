@@ -97,6 +97,21 @@
    "en_txt": "That's my favorite spot!",
    "dur": 2.09,
    "dur_en": 1.96
+  },
+  {
+   "es": "snd/pet/voz/head_7.mp3",
+   "es_txt": "¡Púchica, qué rico se siente!",
+   "dur": 1.96
+  },
+  {
+   "es": "snd/pet/voz/head_8.mp3",
+   "es_txt": "Así me rascaba mi abuelita guara",
+   "dur": 2.01
+  },
+  {
+   "es": "snd/pet/voz/head_9.mp3",
+   "es_txt": "¡Qué macizo! Otro poquito, porfa",
+   "dur": 2.38
   }
  ],
  "belly": [
@@ -147,6 +162,26 @@
    "en_txt": "Hehehe, you're so naughty!",
    "dur": 3.06,
    "dur_en": 2.04
+  },
+  {
+   "es": "snd/pet/voz/belly_7.mp3",
+   "es_txt": "¡Jajaja, me haces cosquillas en las plumas!",
+   "dur": 2.74
+  },
+  {
+   "es": "snd/pet/voz/belly_8.mp3",
+   "es_txt": "¡Jijiji, soy cosquilludo de nacimiento!",
+   "dur": 2.74
+  },
+  {
+   "es": "snd/pet/voz/belly_9.mp3",
+   "es_txt": "¡Para, para, que me hago bolita!",
+   "dur": 1.96
+  },
+  {
+   "es": "snd/pet/voz/belly_10.mp3",
+   "es_txt": "¡Jajaja, ni el viento me da tantas cosquillas!",
+   "dur": 3.08
   }
  ],
  "fall": [
@@ -499,6 +534,16 @@
    "en_txt": "One more and I'll get grumpy, okay?",
    "dur": 1.49,
    "dur_en": 2.22
+  },
+  {
+   "es": "snd/pet/voz/annoy_7.mp3",
+   "es_txt": "¡Ey, ey, que no soy botón de elevador!",
+   "dur": 2.27
+  },
+  {
+   "es": "snd/pet/voz/annoy_8.mp3",
+   "es_txt": "¡Despacito, que me desplumas!",
+   "dur": 2.59
   }
  ],
  "angry": [
@@ -541,6 +586,16 @@
    "en_txt": "I'm super grumpy! Well, kind of",
    "dur": 3.37,
    "dur_en": 2.69
+  },
+  {
+   "es": "snd/pet/voz/angry_6.mp3",
+   "es_txt": "¡Púchica! Ya me enojé",
+   "dur": 1.57
+  },
+  {
+   "es": "snd/pet/voz/angry_7.mp3",
+   "es_txt": "¡Hmph! Me voy a hacer el dormido",
+   "dur": 1.8
   }
  ],
  "back": [
@@ -633,6 +688,21 @@
    "en_txt": "Best friends forever?",
    "dur": 1.44,
    "dur_en": 1.36
+  },
+  {
+   "es": "snd/pet/voz/calm_7.mp3",
+   "es_txt": "¡Va pues, ya se me pasó!",
+   "dur": 1.54
+  },
+  {
+   "es": "snd/pet/voz/calm_8.mp3",
+   "es_txt": "Está bien, pero me debes una baleada",
+   "dur": 1.85
+  },
+  {
+   "es": "snd/pet/voz/calm_9.mp3",
+   "es_txt": "¡Cheque! Amigos otra vez",
+   "dur": 1.96
   }
  ],
  "sleepy": [
@@ -725,6 +795,26 @@
    "en_txt": "I'm as hungry as a macaw",
    "dur": 1.78,
    "dur_en": 1.83
+  },
+  {
+   "es": "snd/pet/voz/hungry_7.mp3",
+   "es_txt": "¡Tengo más hambre que un cipote después del recreo!",
+   "dur": 2.61
+  },
+  {
+   "es": "snd/pet/voz/hungry_8.mp3",
+   "es_txt": "Mi pancita está cantando punta",
+   "dur": 2.19
+  },
+  {
+   "es": "snd/pet/voz/hungry_9.mp3",
+   "es_txt": "¿Hay baleadas? ¡Con aguacate, porfa!",
+   "dur": 2.27
+  },
+  {
+   "es": "snd/pet/voz/hungry_10.mp3",
+   "es_txt": "Si no como, me desmayo… bueno, no tanto",
+   "dur": 2.74
   }
  ],
  "dirty": [
@@ -817,6 +907,31 @@
    "en_txt": "Mmm, finger-licking good!",
    "dur": 2.12,
    "dur_en": 1.96
+  },
+  {
+   "es": "snd/pet/voz/eat_7.mp3",
+   "es_txt": "¡Esta baleada está riquísima!",
+   "dur": 2.14
+  },
+  {
+   "es": "snd/pet/voz/eat_8.mp3",
+   "es_txt": "¡Qué macizo! Sabe a la de mi abuela",
+   "dur": 1.99
+  },
+  {
+   "es": "snd/pet/voz/eat_9.mp3",
+   "es_txt": "¡Ñam! Tajadas crujientes, mis favoritas",
+   "dur": 2.77
+  },
+  {
+   "es": "snd/pet/voz/eat_10.mp3",
+   "es_txt": "¡Panza llena, corazón contento!",
+   "dur": 2.25
+  },
+  {
+   "es": "snd/pet/voz/eat_11.mp3",
+   "es_txt": "¡Mmm! Esto está para chuparse las plumas",
+   "dur": 3.16
   }
  ],
  "full": [
@@ -885,6 +1000,21 @@
    "en_txt": "Oh, the sponge tickles!",
    "dur": 2.04,
    "dur_en": 1.7
+  },
+  {
+   "es": "snd/pet/voz/bath_5.mp3",
+   "es_txt": "¡Ay, el agua está helada! Mentira, está rica",
+   "dur": 2.82
+  },
+  {
+   "es": "snd/pet/voz/bath_6.mp3",
+   "es_txt": "Lávame detrás de las alas, porfa",
+   "dur": 1.62
+  },
+  {
+   "es": "snd/pet/voz/bath_7.mp3",
+   "es_txt": "¡Glu, glu! ¡Soy un pato catracho!",
+   "dur": 2.19
   }
  ],
  "bathDone": [
@@ -927,6 +1057,16 @@
    "en_txt": "Now I'm ready for a photo!",
    "dur": 1.96,
    "dur_en": 1.57
+  },
+  {
+   "es": "snd/pet/voz/bathdone_6.mp3",
+   "es_txt": "¡Quedé más limpio que patio de abuela!",
+   "dur": 2.14
+  },
+  {
+   "es": "snd/pet/voz/bathdone_7.mp3",
+   "es_txt": "¡Huelo a jabón y a flores de pino!",
+   "dur": 2.19
   }
  ],
  "wake": [
@@ -961,6 +1101,21 @@
    "en_txt": "Oh, I slept so well!",
    "dur": 1.91,
    "dur_en": 1.96
+  },
+  {
+   "es": "snd/pet/voz/wake_5.mp3",
+   "es_txt": "¡Ya amaneció! ¡A darle, pues!",
+   "dur": 2.22
+  },
+  {
+   "es": "snd/pet/voz/wake_6.mp3",
+   "es_txt": "¡Buenos días! Dormí como tronco de ceiba",
+   "dur": 3.29
+  },
+  {
+   "es": "snd/pet/voz/wake_7.mp3",
+   "es_txt": "¿Ya es de día? Yo estaba soñando con mangos",
+   "dur": 3.08
   }
  ],
  "sleep": [
@@ -995,6 +1150,21 @@
    "en_txt": "Good night, I love you so much",
    "dur": 2.32,
    "dur_en": 2.14
+  },
+  {
+   "es": "snd/pet/voz/sleep_5.mp3",
+   "es_txt": "Me voy a soñar con baleadas…",
+   "dur": 1.7
+  },
+  {
+   "es": "snd/pet/voz/sleep_6.mp3",
+   "es_txt": "Apaga la luz, pero no te vayas lejos",
+   "dur": 2.4
+  },
+  {
+   "es": "snd/pet/voz/sleep_7.mp3",
+   "es_txt": "Buenas noches, mi cipote favorito",
+   "dur": 1.91
   }
  ],
  "asleepTap": [
@@ -1239,6 +1409,46 @@
    "en_txt": "Shall we open a mystery box?",
    "dur": 1.83,
    "dur_en": 2.69
+  },
+  {
+   "es": "snd/pet/voz/idle_10.mp3",
+   "es_txt": "¿Sabías que las guaras vivimos muchísimos años?",
+   "dur": 3.16
+  },
+  {
+   "es": "snd/pet/voz/idle_11.mp3",
+   "es_txt": "Estoy practicando mi baile de punta",
+   "dur": 2.06
+  },
+  {
+   "es": "snd/pet/voz/idle_12.mp3",
+   "es_txt": "Si me das una moneda, te canto… bueno, te grazno",
+   "dur": 3.71
+  },
+  {
+   "es": "snd/pet/voz/idle_13.mp3",
+   "es_txt": "¿Sabías que el Lago de Yojoa es el lago más grande de Honduras?",
+   "dur": 3.42
+  },
+  {
+   "es": "snd/pet/voz/idle_14.mp3",
+   "es_txt": "Me pregunto qué hay detrás de esa nube",
+   "dur": 2.4
+  },
+  {
+   "es": "snd/pet/voz/idle_15.mp3",
+   "es_txt": "¡Bwak! Perdón, se me salió",
+   "dur": 1.75
+  },
+  {
+   "es": "snd/pet/voz/idle_16.mp3",
+   "es_txt": "¿Vamos a la sala de juegos? Te reto",
+   "dur": 2.14
+  },
+  {
+   "es": "snd/pet/voz/idle_17.mp3",
+   "es_txt": "¿Me haces un cariñito? Nadie me ve",
+   "dur": 2.4
   }
  ],
  "bored": [
@@ -1349,6 +1559,21 @@
    "en_txt": "Will you take my picture?",
    "dur": 1.25,
    "dur_en": 1.62
+  },
+  {
+   "es": "snd/pet/voz/dress_5.mp3",
+   "es_txt": "¡Ahora sí, bien catracho y bien guapo!",
+   "dur": 2.51
+  },
+  {
+   "es": "snd/pet/voz/dress_6.mp3",
+   "es_txt": "¡Quedé más elegante que en la Feria Juniana!",
+   "dur": 2.32
+  },
+  {
+   "es": "snd/pet/voz/dress_7.mp3",
+   "es_txt": "¿Me veo macizo o qué?",
+   "dur": 1.65
   }
  ],
  "parrot": [
@@ -1435,6 +1660,16 @@
    "en_txt": "Good morning! The sun came out just for you",
    "dur": 3.32,
    "dur_en": 3.06
+  },
+  {
+   "es": "snd/pet/voz/greetmorning_4.mp3",
+   "es_txt": "¡Buenos días! ¿Ya desayunaste tu baleada?",
+   "dur": 2.25
+  },
+  {
+   "es": "snd/pet/voz/greetmorning_5.mp3",
+   "es_txt": "¡Arriba, arriba, que el sol ya salió!",
+   "dur": 2.3
   }
  ],
  "greetAfternoon": [
@@ -1461,6 +1696,16 @@
    "en_txt": "Good afternoon! Shall we play for a bit?",
    "dur": 2.25,
    "dur_en": 2.01
+  },
+  {
+   "es": "snd/pet/voz/greetafternoon_4.mp3",
+   "es_txt": "¡Buenas tardes! ¿Hacemos algo divertido?",
+   "dur": 2.32
+  },
+  {
+   "es": "snd/pet/voz/greetafternoon_5.mp3",
+   "es_txt": "¡Qué bueno que viniste! Ya me estaba aburriendo",
+   "dur": 2.32
   }
  ],
  "greetNight": [
@@ -1487,6 +1732,16 @@
    "en_txt": "Good evening! It's almost bedtime",
    "dur": 3.24,
    "dur_en": 2.77
+  },
+  {
+   "es": "snd/pet/voz/greetnight_4.mp3",
+   "es_txt": "¡Buenas noches! Las luciérnagas ya salieron",
+   "dur": 3.37
+  },
+  {
+   "es": "snd/pet/voz/greetnight_5.mp3",
+   "es_txt": "¡Ya es de noche! ¿Me cuentas un cuento?",
+   "dur": 2.04
   }
  ],
  "levelUp": [
@@ -1597,6 +1852,95 @@
    "en_txt": "Great! More coins for the shop",
    "dur": 2.4,
    "dur_en": 2.22
+  }
+ ],
+ "tvOk": [
+  {
+   "es": "snd/juegos/voz/x/tvok_1.mp3",
+   "es_txt": "¡Cheque! Esa estaba facilita",
+   "dur": 2.01
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_2.mp3",
+   "es_txt": "¡Correcto! ¡Eres un cerebrito catracho!",
+   "dur": 2.77
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_3.mp3",
+   "es_txt": "¡Púchica, qué inteligente!",
+   "dur": 1.96
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_4.mp3",
+   "es_txt": "¡Bien hecho! Hasta se me pararon las plumas",
+   "dur": 2.82
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_5.mp3",
+   "es_txt": "¡Eso! ¡Le diste al clavo!",
+   "dur": 1.99
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_6.mp3",
+   "es_txt": "¡Qué macizo! Sabes un montón",
+   "dur": 1.8
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_7.mp3",
+   "es_txt": "¡Correctísimo! Te aplaudo con las alas",
+   "dur": 2.59
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_8.mp3",
+   "es_txt": "¡Así se hace, campeón!",
+   "dur": 1.75
+  },
+  {
+   "es": "snd/juegos/voz/x/tvok_9.mp3",
+   "es_txt": "¡Bingo! Esa te la sabías",
+   "dur": 1.91
+  }
+ ],
+ "tvNo": [
+  {
+   "es": "snd/juegos/voz/x/tvno_1.mp3",
+   "es_txt": "¡Uy, casi! Pero ahora ya lo sabes",
+   "dur": 2.22
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_2.mp3",
+   "es_txt": "¡Púchica, esa me la ganó a mí también!",
+   "dur": 2.27
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_3.mp3",
+   "es_txt": "¡No pasa nada! Yo me equivoco cuando tengo hambre",
+   "dur": 2.98
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_4.mp3",
+   "es_txt": "¡Ups! Esa estaba tramposa",
+   "dur": 1.62
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_5.mp3",
+   "es_txt": "¡Casi, casi! La próxima es tuya",
+   "dur": 2.17
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_6.mp3",
+   "es_txt": "Tranquilo, de los errores se aprende, dice mi abuela",
+   "dur": 2.69
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_7.mp3",
+   "es_txt": "¡Ay! Yo también dudé con esa",
+   "dur": 1.96
+  },
+  {
+   "es": "snd/juegos/voz/x/tvno_8.mp3",
+   "es_txt": "¡Fallaste, pero aprendiste algo nuevo! Eso vale oro",
+   "dur": 3.27
   }
  ]
 }

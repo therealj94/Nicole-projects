@@ -1,0 +1,342 @@
+{
+ "tvOk": [
+  {
+   "f": "snd/juegos/voz/x/tvok_1.mp3",
+   "t": "¡Cheque! Esa estaba facilita",
+   "d": 2.01
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_2.mp3",
+   "t": "¡Correcto! ¡Eres un cerebrito catracho!",
+   "d": 2.77
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_3.mp3",
+   "t": "¡Púchica, qué inteligente!",
+   "d": 1.96
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_4.mp3",
+   "t": "¡Bien hecho! Hasta se me pararon las plumas",
+   "d": 2.82
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_5.mp3",
+   "t": "¡Eso! ¡Le diste al clavo!",
+   "d": 1.99
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_6.mp3",
+   "t": "¡Qué macizo! Sabes un montón",
+   "d": 1.8
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_7.mp3",
+   "t": "¡Correctísimo! Te aplaudo con las alas",
+   "d": 2.59
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_8.mp3",
+   "t": "¡Así se hace, campeón!",
+   "d": 1.75
+  },
+  {
+   "f": "snd/juegos/voz/x/tvok_9.mp3",
+   "t": "¡Bingo! Esa te la sabías",
+   "d": 1.91
+  }
+ ],
+ "tvNo": [
+  {
+   "f": "snd/juegos/voz/x/tvno_1.mp3",
+   "t": "¡Uy, casi! Pero ahora ya lo sabes",
+   "d": 2.22
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_2.mp3",
+   "t": "¡Púchica, esa me la ganó a mí también!",
+   "d": 2.27
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_3.mp3",
+   "t": "¡No pasa nada! Yo me equivoco cuando tengo hambre",
+   "d": 2.98
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_4.mp3",
+   "t": "¡Ups! Esa estaba tramposa",
+   "d": 1.62
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_5.mp3",
+   "t": "¡Casi, casi! La próxima es tuya",
+   "d": 2.17
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_6.mp3",
+   "t": "Tranquilo, de los errores se aprende, dice mi abuela",
+   "d": 2.69
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_7.mp3",
+   "t": "¡Ay! Yo también dudé con esa",
+   "d": 1.96
+  },
+  {
+   "f": "snd/juegos/voz/x/tvno_8.mp3",
+   "t": "¡Fallaste, pero aprendiste algo nuevo! Eso vale oro",
+   "d": 3.27
+  }
+ ],
+ "tvTime": [
+  {
+   "f": "snd/juegos/voz/x/tvtime_1.mp3",
+   "t": "¡Se acabó el tiempo! Yo también me quedé pensando",
+   "d": 3.16
+  },
+  {
+   "f": "snd/juegos/voz/x/tvtime_2.mp3",
+   "t": "¡Uy, el reloj voló más rápido que una guara!",
+   "d": 2.69
+  }
+ ],
+ "tvStreak": [
+  {
+   "f": "snd/juegos/voz/x/tvstreak_1.mp3",
+   "t": "¡Tres seguidas! ¡Estás que ardes!",
+   "d": 2.72
+  },
+  {
+   "f": "snd/juegos/voz/x/tvstreak_2.mp3",
+   "t": "¡Racha de campeón! ¡No te para nadie!",
+   "d": 2.85
+  },
+  {
+   "f": "snd/juegos/voz/x/tvstreak_3.mp3",
+   "t": "¡Otra más! ¡Eres una enciclopedia con plumas!",
+   "d": 2.87
+  },
+  {
+   "f": "snd/juegos/voz/x/tvstreak_4.mp3",
+   "t": "¡Imparable! Ni el viento de La Ceiba te alcanza",
+   "d": 2.98
+  }
+ ],
+ "tvHard": [
+  {
+   "f": "snd/juegos/voz/x/tvhard_1.mp3",
+   "t": "¡Uy, esta está peluda! Piénsala bien",
+   "d": 2.9
+  },
+  {
+   "f": "snd/juegos/voz/x/tvhard_2.mp3",
+   "t": "Mmm, esta es difícil… ¡tú puedes!",
+   "d": 2.74
+  },
+  {
+   "f": "snd/juegos/voz/x/tvhard_3.mp3",
+   "t": "¡Ojo! Esta pregunta es tramposa",
+   "d": 1.96
+  }
+ ],
+ "tvLose": [
+  {
+   "f": "snd/juegos/voz/x/tvlose_1.mp3",
+   "t": "¡Va pues, otra vez! Esta vez lo pasamos",
+   "d": 2.93
+  },
+  {
+   "f": "snd/juegos/voz/x/tvlose_2.mp3",
+   "t": "No se pudo, pero casi. ¡Intentémoslo de nuevo!",
+   "d": 3.21
+  },
+  {
+   "f": "snd/juegos/voz/x/tvlose_3.mp3",
+   "t": "¡Púchica! Ese nivel estaba bravo. ¿Otra?",
+   "d": 2.93
+  }
+ ],
+ "tvWin": [
+  {
+   "f": "snd/juegos/voz/x/tvwin_1.mp3",
+   "t": "¡Terminaste todos los niveles! ¡Eres un genio catracho!",
+   "d": 3.66
+  },
+  {
+   "f": "snd/juegos/voz/x/tvwin_2.mp3",
+   "t": "¡Lo lograste todo! Me quito el sombrero",
+   "d": 2.27
+  }
+ ],
+ "gStart": [
+  {
+   "f": "snd/juegos/voz/x/gstart_1.mp3",
+   "t": "¡Agárrate las plumas, que nos vamos!",
+   "d": 2.59
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_2.mp3",
+   "t": "¡Va pues, a jugar!",
+   "d": 1.52
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_3.mp3",
+   "t": "¡A darle, que hoy sí rompemos el récord!",
+   "d": 2.35
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_4.mp3",
+   "t": "¡Concéntrate, que yo te echo porras!",
+   "d": 2.53
+  },
+  {
+   "f": "snd/juegos/voz/x/gstart_5.mp3",
+   "t": "¡Aquí vamos! ¡Bwak!",
+   "d": 1.62
+  }
+ ],
+ "gRec": [
+  {
+   "f": "snd/juegos/voz/x/grec_1.mp3",
+   "t": "¡Récord nuevo! ¡Qué macizo!",
+   "d": 2.38
+  },
+  {
+   "f": "snd/juegos/voz/x/grec_2.mp3",
+   "t": "¡Púchica! ¡Rompiste tu récord!",
+   "d": 2.01
+  },
+  {
+   "f": "snd/juegos/voz/x/grec_3.mp3",
+   "t": "¡Eres una leyenda catracha!",
+   "d": 2.19
+  },
+  {
+   "f": "snd/juegos/voz/x/grec_4.mp3",
+   "t": "¡Nuevo récord! Esto hay que contárselo a la abuela",
+   "d": 2.95
+  },
+  {
+   "f": "snd/juegos/voz/x/grec_5.mp3",
+   "t": "¡Wepa! ¡El mejor puntaje de tu vida!",
+   "d": 2.56
+  }
+ ],
+ "gCrash": [
+  {
+   "f": "snd/juegos/voz/x/gcrash_1.mp3",
+   "t": "¡Púchica, ese tronco salió de la nada!",
+   "d": 2.06
+  },
+  {
+   "f": "snd/juegos/voz/x/gcrash_2.mp3",
+   "t": "¡Ay, mi piquito!",
+   "d": 1.41
+  },
+  {
+   "f": "snd/juegos/voz/x/gcrash_3.mp3",
+   "t": "¡Bwak! Choqué… ¡pero con estilo!",
+   "d": 2.82
+  },
+  {
+   "f": "snd/juegos/voz/x/gcrash_4.mp3",
+   "t": "¡Uy! Ese palo estaba atravesado",
+   "d": 2.4
+  },
+  {
+   "f": "snd/juegos/voz/x/gcrash_5.mp3",
+   "t": "¡Me di un trompón! Jajaja",
+   "d": 2.04
+  }
+ ],
+ "gAlmost": [
+  {
+   "f": "snd/juegos/voz/x/galmost_1.mp3",
+   "t": "¡Casi, casi! Te faltó un pelito",
+   "d": 3.16
+  },
+  {
+   "f": "snd/juegos/voz/x/galmost_2.mp3",
+   "t": "¡Uy, quedaste ahí nomás del récord!",
+   "d": 1.93
+  },
+  {
+   "f": "snd/juegos/voz/x/galmost_3.mp3",
+   "t": "¡Por poquito! La próxima sí",
+   "d": 1.88
+  },
+  {
+   "f": "snd/juegos/voz/x/galmost_4.mp3",
+   "t": "¡Estuvo cerquita! ¡Dale otra vez!",
+   "d": 2.09
+  }
+ ],
+ "gEnd": [
+  {
+   "f": "snd/juegos/voz/x/gend_1.mp3",
+   "t": "¡Buen juego! ¿Otra partidita?",
+   "d": 2.09
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_2.mp3",
+   "t": "¡Qué divertido! Mis alas quieren más",
+   "d": 2.25
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_3.mp3",
+   "t": "¡Eso estuvo macizo! ¿Jugamos otra?",
+   "d": 2.27
+  },
+  {
+   "f": "snd/juegos/voz/x/gend_4.mp3",
+   "t": "¡Bien jugado! Me encantó",
+   "d": 2.19
+  }
+ ],
+ "gLvUp": [
+  {
+   "f": "snd/juegos/voz/x/glvup_1.mp3",
+   "t": "¡Subimos de nivel! ¡Qué macizo!",
+   "d": 2.85
+  },
+  {
+   "f": "snd/juegos/voz/x/glvup_2.mp3",
+   "t": "¡Nivel nuevo! Ahora sí se pone bueno",
+   "d": 2.38
+  },
+  {
+   "f": "snd/juegos/voz/x/glvup_3.mp3",
+   "t": "¡Cheque! Vamos por el siguiente",
+   "d": 1.57
+  }
+ ],
+ "gLose": [
+  {
+   "f": "snd/juegos/voz/x/glose_1.mp3",
+   "t": "¡No pasa nada! Lo intentamos otra vez",
+   "d": 2.46
+  },
+  {
+   "f": "snd/juegos/voz/x/glose_2.mp3",
+   "t": "¡Ay, se nos escapó! Pero ya casi",
+   "d": 2.46
+  },
+  {
+   "f": "snd/juegos/voz/x/glose_3.mp3",
+   "t": "Respira, guara… ¡la otra sí la pasamos!",
+   "d": 3.08
+  }
+ ],
+ "gOuch": [
+  {
+   "f": "snd/juegos/voz/x/gouch_1.mp3",
+   "t": "¡Ay! ¡Eso no se come!",
+   "d": 2.04
+  },
+  {
+   "f": "snd/juegos/voz/x/gouch_2.mp3",
+   "t": "¡Una piedra! ¡Mi pico no es de hierro!",
+   "d": 2.22
+  }
+ ]
+}
