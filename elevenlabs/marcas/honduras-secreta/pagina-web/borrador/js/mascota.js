@@ -155,7 +155,7 @@ function build(){
  <div class="pw-side"><button class="pw-btn" style="--k:var(--m)" data-p="shop" type="button"><span class="ic">🛍️</span><span>Tienda</span></button><button class="pw-btn" style="--k:var(--p)" data-p="ward" type="button"><span class="ic">👕</span><span>Vestidor</span></button>
   <button class="pw-btn" style="--k:var(--g)" data-p="miss" type="button"><span class="ic">📋</span><span>Misiones</span><b class="dot" id="pwMDot" hidden></b></button><button class="pw-btn" style="--k:var(--o)" data-p="box" type="button"><span class="ic">🎁</span><span>Caja</span><b class="dot" id="pwBDot" hidden></b></button></div>
  <div class="pw-stage" id="pwStage"><div class="pw-floor"></div><img class="pw-ride" id="pwRide" alt="" hidden>
-  <div class="pw-pet" id="pwPet" aria-label="Colmillín: tócalo, acarícialo o mantén presionado para abrazarlo" role="img">
+  <div class="pw-pet" id="pwPet" aria-label="Colmillín: hazle cosquillas o mantén presionado para abrazarlo" role="img">
    <div class="pw-say" id="pwSay"></div>
    <div class="bd" id="pwBd"><div class="acc"><img class="L" data-s="back" alt=""></div><img class="L sp" id="pwSp" src="${IMG}c_base.webp" alt="">
     <div class="dirt" id="pwDirt"></div><span class="blush l"></span><span class="blush r"></span>

@@ -80,7 +80,7 @@ Object.assign(window.HS_EN,{
 "¡Tiene hambre!":"He's hungry!","¡Necesita un baño!":"He needs a bath!","¡Te extraña!":"He misses you!",
 "Salir":"Exit","Racha de días":"Day streak","Mis monedas":"My coins","Comida":"Food","Baño":"Bath","Ánimo":"Mood","Energía":"Energy",
 "Premios":"Prizes","Avisos":"Alerts","Vestidor":"Closet","Misiones":"Missions","Caja":"Box","Comer":"Eat","Bañar":"Bath","Dormir":"Sleep","Despertar":"Wake up","Jugar":"Play","Hablar":"Talk","Loro":"Parrot",
-"Colmillín: tócalo, acarícialo o mantén presionado para abrazarlo":"Colmillín: tap him, stroke him or press and hold to hug him",
+"Colmillín: hazle cosquillas o mantén presionado para abrazarlo":"Colmillín: tickle him or press and hold to hug him",
 "Escríbele a Colmillín…":"Write to Colmillín…","Escríbele a Colmillín":"Write to Colmillín","Hablar con Colmillín por voz":"Talk to Colmillín by voice","Enviar":"Send","Cerrar":"Close","Cancelar":"Cancel",
 "Feliz":"Happy","Contento":"Content","Aburrido":"Bored","Triste":"Sad","Enojado":"Grumpy","Dormido":"Asleep",
 "Tienda de Colmillín":"Colmillín's Shop","Caja misteriosa":"Mystery box","Premio diario":"Daily prize","Avisos de Colmillín":"Colmillín alerts",
