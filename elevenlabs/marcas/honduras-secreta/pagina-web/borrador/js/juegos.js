@@ -19,6 +19,8 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 const gById=id=>GAMES.find(g=>g.id===id);
 let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
+/* Modo Reto (js/cacao.js): RM = meta y dificultad fijadas por el servidor; RETO = partida abierta en reto_start */
+let RM=null,RETO=null,RMNEXT=null;
 
 /* ---------- sonido y voz (manifiestos existentes) ---------- */
 let SM=null,VZ=null;const POOL={};
@@ -90,10 +92,10 @@ const LVWARM=['l2','l3','l4','l5','l6','l7','l8','l9','l10','lv'];
 const LVMAX={vuelo:10,atrapa:10,memoria:8,trivia:30};
 const localLvl=g=>+(localStorage.getItem('hsg_lvl_'+g)||0);
 const myLvl=g=>Math.max(localLvl(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].lvl||0:0);
-function lvlUp(big,small,vk){const p=$('gmPlay');if(!p)return;const o=document.createElement('div');o.className='gm-lvup';o.innerHTML=`<b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;p.appendChild(o);
+function lvlUp(big,small,vk){const p=$('gmPlay');if(!p||RM)return;const o=document.createElement('div');o.className='gm-lvup';o.innerHTML=`<b>${esc(big)}</b>${small?`<span>${esc(small)}</span>`:''}`;p.appendChild(o);
  confetti();sx('streak_up',.8);buzz([30,40,30]);if(vk)setTimeout(()=>{if(!(Math.random()<.5&&jx('gLvUp',{gap:0})))gsay(vk)},350);setTimeout(()=>o.remove(),2600)}
 /* selector de nivel: los bloqueados muestran candado */
-function pickLevel(p,g,descr,onGo){const max=LVMAX[g],top=Math.min(max,myLvl(g)+1),show=Math.min(max,Math.max(g==='trivia'?10:max,top+3));
+function pickLevel(p,g,descr,onGo){if(RM){setTimeout(()=>onGo(RM.lv||1),0);return null}const max=LVMAX[g],top=Math.min(max,myLvl(g)+1),show=Math.min(max,Math.max(g==='trivia'?10:max,top+3));
  const w=document.createElement('div');w.className='gm-lvp';
  w.innerHTML=`<div class="gm-lvc"><img src="${P}c_wave_h.webp" alt=""><b>${T('Elige tu nivel','Choose your level')}</b><span>${T('Supera un nivel para desbloquear el siguiente','Beat a level to unlock the next one')}</span>
   <div class="gm-lvg">${Array.from({length:show},(_,i)=>i+1).map(l=>`<button type="button" data-l="${l}"${l>top?' disabled':''} class="${l===top?'nx':l<top?'ok':''}"><b>${l>top?'🔒':l}</b><small>${l<=top?esc(descr(l)):''}</small></button>`).join('')}</div></div>`;
@@ -119,9 +121,10 @@ async function loadState(){try{ST=await rpc('game_state')}catch(e){ST=ST||null}r
 async function loadRec(){try{REC=await rpc('game_record',{g:'vuelo'})}catch(e){}drawRecCards();return REC}
 const localBest=g=>+(localStorage.getItem('hsg_best_'+g)||0);
 const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best:0);
-function startRun(g){run=null;if(!logged()){runP=Promise.resolve(null);return}
+function startRun(g){run=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);return}if(!logged()){runP=Promise.resolve(null);return}
  runP=rpc('game_start',{g}).then(r=>{run=r;return r}).catch(e=>{console.warn(e);return null})}
-async function endRun(g,score,lvl){const best0=myBest(g);lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
+async function endRun(g,score,lvl){const best0=myBest(g);
+ if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));return {ok:x.ok,score:x.score,best0,coins:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,coins:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
  if(!logged())return {ok:true,guest:true,score,coins:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
  try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
@@ -176,7 +179,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
   <p class="gm-note c">${t('Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).')}</p>`;
- b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});
+ b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
  const n=$('gmNick');if(n)n.onclick=()=>nick();$('gmSpinBtn').onclick=()=>{pop();spin()};drawRecCards()}
@@ -222,13 +225,14 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} monedas!`,`You won ${r.coins} coins!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
-function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
 function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
+ if(RMNEXT){RM=RMNEXT.cfg;RETO={run:RMNEXT.run};RMNEXT=null}
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
 
 /* pantalla de resultado común (monedas animadas, medalla, récord, botón Otra vez) */
-function result(G,res,again,extra,againTxt){const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
+function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=HSCacao.retoBlock(res.reto,G.id);again=()=>HSCacao.retoPick(G.id);againTxt=T('Otro reto','Another challenge')}const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
  const best0=res.best0||0,sc=res.score,rec=res.new_record||(sc>best0&&best0>0),wr=G.id==='vuelo'&&REC&&res.ok&&sc>0&&sc>REC.best&&!res.guest;
  const miss=best0>0&&sc<best0?best0-sc:0;
  const head=wr?T('¡NUEVO RÉCORD MUNDIAL!','NEW WORLD RECORD!'):rec?T('¡Nuevo récord!','New record!'):miss&&miss<=5?T(`¡Casi! Te faltaron ${miss} para tu récord`,`So close! ${miss} short of your record`):sc===0?T('¡Uy! Otra vez','Oops! Try again'):T('¡Buen vuelo!','Nice run!');
@@ -289,7 +293,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
  const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span></div>`);
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
- function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(0,true)}
+ function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}
  function zone(i,silent){S.prevZ=silent?null:S.zone;S.zf=silent?1:0;S.zone=i;const z=ZONES[i];music(z.mus);mPre(ZONES[i+1]&&ZONES[i+1].mus);
   lEl.textContent=T(`Zona ${i+1}/${ZONES.length}`,`Zone ${i+1}/${ZONES.length}`);if(!silent)banner(i)}
  function banner(i){const z=ZONES[i];zEl.querySelector('b').textContent='📍 '+(EN()?z.en:z.es);zEl.querySelector('small').textContent=EN()?z.fen:z.fes;zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');
@@ -301,7 +305,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.zone>=3&&Math.random()<Math.min(.5,.1+S.zone*.045)?Math.random()*6.28:null};
   ob.idx=S.cnt=(S.cnt||0)+1;S.obs.push(ob);
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
- function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(0)}
+ function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(S.zone)}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
  async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);jx('gCrash',{p:.7,gap:0});
   const sc=S.score,zr=S.zone+1;const res=await endRun('vuelo',sc,zr);if(!cur||cur.id!==id)return;
@@ -317,7 +321,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   if(state==='dead'){if(S.y>cv.H+60)S.y=cv.H+60;return}
   const v=spd()*dt;S.dist+=v;S.next-=v;if(S.next<=0){spawn();S.next=spacing()}
   for(const o of S.obs){o.x-=v;if(!o.passed&&o.x+o.w<S.bx){o.passed=true;S.score++;sEl.textContent=S.score;sEl.classList.remove('pop');void sEl.offsetWidth;sEl.classList.add('pop');sx('coin',.45);
-   const zi=ZONES.reduce((a,z,i)=>S.score>=z.at?i:a,0);if(zi!==S.zone)zone(zi);
+   const zi=Math.max(RM?RM.zb||0:0,ZONES.reduce((a,z,i)=>S.score>=z.at?i:a,0));if(zi!==S.zone)zone(zi);if(RM&&S.score===RM.goal){bubble(T('¡Reto cumplido! Sigue volando','Challenge done! Keep flying'));sx('reveal_epico',.7)}
    if(S.score===best()+1&&best()>0){bubble(T('¡Nuevo récord personal!','New personal record!'));sx('streak_up',.7);jx('gRec',{gap:0})}
    if(wbest()&&S.score===wbest()+1){bubble(T('¡Récord mundial!','World record!'));sx('reveal_epico',.7)}}
    if(hit(o))return die()}
@@ -486,16 +490,16 @@ const QS=[
 /* Trivia por niveles. El banco (234 preguntas con fuente) vive en Supabase: trivia_next entrega preguntas no vistas
    sin decir cuál es la correcta y trivia_check la revisa. Las vistas se guardan en el servidor (cuentas) y en el teléfono (invitados).
    Si falla el nivel, no avanza: repite el nivel con otras preguntas. Sin conexión usa las 24 de arriba (QS). */
-const TVN=5,tvNeed=l=>l<=2?3:4,tvTL=l=>Math.max(10,18-l);
+const TVN=5,tvNeed=l=>RM&&RM.need?RM.need:l<=2?3:4,tvTL=l=>RM&&RM.tl?RM.tl:Math.max(10,18-l);
 const TVK='hsg_tv_seen',tvSeen=()=>{try{return JSON.parse(localStorage.getItem(TVK)||'[]')}catch(e){return []}};
 function tvMark(ids){const s=new Set(tvSeen());ids.forEach(i=>s.add(i));localStorage.setItem(TVK,JSON.stringify([...s].slice(-600)))}
 const tvLk=q=>'L'+q[0].length+q[0].slice(0,12);
-async function tvFetch(l){try{const r=await SB().rpc('trivia_next',{lv:l,n:TVN,seen:tvSeen().filter(x=>typeof x==='number')});if(r.error)throw r.error;const d=r.data;
+async function tvFetch(l){if(RETO){const d=await rpc('reto_trivia_q',{run:RETO.run});return d.qs.map(q=>({id:q.id,cat:q.cat,q:[q.q_es,q.q_en],o:[q.o_es,q.o_en],reto:RETO.run}))}try{const r=await SB().rpc('trivia_next',{lv:l,n:TVN,seen:tvSeen().filter(x=>typeof x==='number')});if(r.error)throw r.error;const d=r.data;
   if(d.reset)localStorage.setItem(TVK,'[]');if(!d.qs||d.qs.length<TVN)throw 0;tvMark(d.qs.map(q=>q.id));return d.qs.map(q=>({id:q.id,cat:q.cat,q:[q.q_es,q.q_en],o:[q.o_es,q.o_en]}))}
  catch(e){const seen=new Set(tvSeen());let pool=QS.filter(q=>!seen.has(tvLk(q)));if(pool.length<TVN){pool=QS.slice();localStorage.setItem(TVK,'[]')}
   const pick=pool.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,TVN).map(o=>o.q);tvMark(pick.map(tvLk));
   return pick.map(q=>{const perm=[0,1,2,3].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.k);return {local:q,q:[q[0],q[1]],o:[perm.map(k=>q[2][k]),perm.map(k=>q[3][k])]}})}}
-async function tvCheck(q,txt){if(q.local){const k=q.local;return {ok:txt===k[2][0]||txt===k[3][0],right_es:k[2][0],right_en:k[3][0],exp_es:k[4],exp_en:k[5],src:'colmillin-ia/'+k[6]}}
+async function tvCheck(q,txt){if(q.reto)return rpc('reto_answer',{run:q.reto,q:q.id,a:txt});if(q.local){const k=q.local;return {ok:txt===k[2][0]||txt===k[3][0],right_es:k[2][0],right_en:k[3][0],exp_es:k[4],exp_en:k[5],src:'colmillin-ia/'+k[6]}}
  const r=await SB().rpc('trivia_check',{q:q.id,a:txt});if(r.error)throw r.error;return r.data}
 const CATN={geo:['🗺️ Geografía','🗺️ Geography'],his:['🏛️ Historia','🏛️ History'],cul:['🎭 Cultura','🎭 Culture'],nat:['🌿 Naturaleza','🌿 Nature'],com:['🫓 Comida','🫓 Food'],pue:['🤝 Pueblos','🤝 Peoples']};
 function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime','tvStreak','tvHard','tvLose','tvWin','gLvUp']);let strk=0,qs=[],i=0,score=0,tq=0,tim=0,state='ready',okN=0,L=1,L0=1,passed=0;const seenRun=[];const id=Math.random();
@@ -520,7 +524,7 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime
   const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(e?r.exp_en:r.exp_es)}${r.src?`<small>${t('Fuente')}: ${esc(r.src)}</small>`:''}<button class="gm-cta" type="button" id="gtN">${fail||(last&&L>=LVMAX.trivia)?t('Ver resultado'):last?T('Siguiente nivel','Next level'):t('Siguiente')} ›</button>`;a.classList.add('on');
   w.querySelector('.gm-tvs b').textContent=score;w.querySelector('.gm-tvok').textContent='●'.repeat(okN)+'○'.repeat(Math.max(0,tvNeed(L)-okN));
   $('gtN').onclick=()=>{pop();if(fail)return endLevel(false);i++;if(i<TVN)ask();else endLevel(true)}}
- function endLevel(pass){if(pass){passed=L;const nx=Math.min(LVMAX.trivia,L+1);const up=L>=myLvl('trivia');
+ function endLevel(pass){if(RM){passed=pass?L:0;return finish(pass)}if(pass){passed=L;const nx=Math.min(LVMAX.trivia,L+1);const up=L>=myLvl('trivia');
    if(L>localLvl('trivia'))localStorage.setItem('hsg_lvl_trivia',L);
    if(L<LVMAX.trivia){state='lvup';lvlUp(T(`¡Nivel ${nx}!`,`Level ${nx}!`),up?T('Nivel nuevo desbloqueado · preguntas más difíciles','New level unlocked · harder questions'):T('Preguntas más difíciles','Harder questions'),lvKey(nx));
     return setTimeout(()=>{if(cur&&cur.id===id)level(nx,false)},1700)}}
@@ -538,6 +542,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,get state(){return ST},get cur(){return cur},get rec(){return REC}};
+window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC}};
 boot();
 })();

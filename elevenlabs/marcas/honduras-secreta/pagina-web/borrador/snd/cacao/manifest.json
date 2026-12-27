@@ -1,0 +1,128 @@
+{
+"start": {
+"es": "snd/cacao/start_es.mp3",
+"en": "snd/cacao/start_en.mp3",
+"es_txt": "¡Vamos a cruzar Honduras, vos!",
+"en_txt": "Let's cross Honduras!"
+},
+"uno": {
+"es": "snd/cacao/uno_es.mp3",
+"en": "snd/cacao/uno_en.mp3",
+"es_txt": "¡Uno más, vos!",
+"en_txt": "One more, come on!"
+},
+"guarda": {
+"es": "snd/cacao/guarda_es.mp3",
+"en": "snd/cacao/guarda_en.mp3",
+"es_txt": "¡Guardá ya tu premio!",
+"en_txt": "Save your prize now!"
+},
+"poquito": {
+"es": "snd/cacao/poquito_es.mp3",
+"en": "snd/cacao/poquito_en.mp3",
+"es_txt": "¡Púchica, por poquito!",
+"en_txt": "Oh no, so close!"
+},
+"cobro": {
+"es": "snd/cacao/cobro_es.mp3",
+"en": "snd/cacao/cobro_en.mp3",
+"es_txt": "¡Qué alegre! Te lo ganaste.",
+"en_txt": "Woohoo! You earned it!"
+},
+"racha": {
+"es": "snd/cacao/racha_es.mp3",
+"en": "snd/cacao/racha_en.mp3",
+"es_txt": "¡Vas en racha, catracho!",
+"en_txt": "You're on a streak!"
+},
+"record": {
+"es": "snd/cacao/record_es.mp3",
+"en": "snd/cacao/record_en.mp3",
+"es_txt": "¡Nuevo récord, qué chivo!",
+"en_txt": "New record, awesome!"
+},
+"z0": {
+"es": "snd/cacao/z0_es.mp3",
+"en": "snd/cacao/z0_en.mp3",
+"es_txt": "¡Bulevar de Tegucigalpa! Cuidado con los rapiditos.",
+"en_txt": "Tegucigalpa boulevard! Watch out for the buses."
+},
+"z1": {
+"es": "snd/cacao/z1_es.mp3",
+"en": "snd/cacao/z1_en.mp3",
+"es_txt": "¡Río Plátano! Saltá los troncos y ojo con los cocodrilos.",
+"en_txt": "Río Plátano! Hop the logs and watch the crocodiles."
+},
+"z2": {
+"es": "snd/cacao/z2_es.mp3",
+"en": "snd/cacao/z2_en.mp3",
+"es_txt": "¡Roatán! Brincá entre los botes.",
+"en_txt": "Roatán! Hop between the boats."
+},
+"z3": {
+"es": "snd/cacao/z3_es.mp3",
+"en": "snd/cacao/z3_en.mp3",
+"es_txt": "¡Copán! Esquivá las pelotas de piedra.",
+"en_txt": "Copán! Dodge the stone balls."
+},
+"z4": {
+"es": "snd/cacao/z4_es.mp3",
+"en": "snd/cacao/z4_en.mp3",
+"es_txt": "¡Carnaval de La Ceiba! Bailá entre las carrozas.",
+"en_txt": "La Ceiba carnival! Dance between the floats."
+},
+"meta": {
+"es": "snd/cacao/meta_es.mp3",
+"en": "snd/cacao/meta_en.mp3",
+"es_txt": "¡Cruzaste toda Honduras!",
+"en_txt": "You crossed all of Honduras!"
+},
+"retoPick": {
+"es": "snd/cacao/retoPick_es.mp3",
+"en": "snd/cacao/retoPick_en.mp3",
+"es_txt": "¿Te animás al reto? Elegí tu nivel.",
+"en_txt": "Up for the challenge? Pick your level."
+},
+"retoWin": {
+"es": "snd/cacao/retoWin_es.mp3",
+"en": "snd/cacao/retoWin_en.mp3",
+"es_txt": "¡Reto cumplido! Ganaste cacao de verdad.",
+"en_txt": "Challenge complete! You earned real cacao."
+},
+"retoLose": {
+"es": "snd/cacao/retoLose_es.mp3",
+"en": "snd/cacao/retoLose_en.mp3",
+"es_txt": "¡Ay no! Esta vez no, intentalo otra vez.",
+"en_txt": "Oh no! Not this time, try again."
+},
+"cacao": {
+"es": "snd/cacao/cacao_es.mp3",
+"en": "snd/cacao/cacao_en.mp3",
+"es_txt": "¡Cacao para tus premios!",
+"en_txt": "Cacao for your prizes!"
+},
+"ayuda": {
+"es": "snd/cacao/ayuda_es.mp3",
+"en": "snd/cacao/ayuda_en.mp3",
+"es_txt": "Las fichas son para jugar. El cacao es para premios de verdad.",
+"en_txt": "Tokens are for playing. Cacao is for real prizes."
+},
+"invita": {
+"es": "snd/cacao/invita_es.mp3",
+"en": "snd/cacao/invita_en.mp3",
+"es_txt": "¡Invitá a tus amigos y ganamos todos!",
+"en_txt": "Invite your friends and we all win!"
+},
+"diario": {
+"es": "snd/cacao/diario_es.mp3",
+"en": "snd/cacao/diario_en.mp3",
+"es_txt": "¡Tus fichas del día están listas!",
+"en_txt": "Your daily tokens are ready!"
+},
+"hard": {
+"es": "snd/cacao/hard_es.mp3",
+"en": "snd/cacao/hard_en.mp3",
+"es_txt": "¡Hardcore! Solo para valientes.",
+"en_txt": "Hardcore! Only for the brave."
+}
+}

@@ -192,6 +192,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
    <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
    <button role="tab" data-t="games" aria-selected="false">🎮 Juegos</button>
+   <button role="tab" data-t="cacao" aria-selected="false">🍫 Fichas y cacao <span class="pill r" id="ccBadge" hidden></span></button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -356,6 +357,35 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <p class="note">Las monedas de juegos tienen tope diario; las partidas sin monedas no tienen límite. En cada juego: <b>min_s</b> duración mínima para dar monedas, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por moneda, <b>max</b> monedas por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
      <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
+   </div>
+  </section>
+  <section class="view" id="v-cacao">
+   <div class="kpis" id="ccK"></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pedidos de premios de cacao</h2><select id="ccOSt"><option value="abiertos">Abiertos</option><option value="entregado">Entregados</option><option value="cancelado">Cancelados</option><option value="todos">Todos</option></select></div>
+    <div id="ccOrd"></div><p class="note">Cancelar devuelve el cacao y el inventario (y quita el boleto extra si era boleto). Los datos de entrega son privados: úsalos solo para enviar el premio.</p></div>
+   <div class="grid">
+    <div class="card"><h2>Premios de verdad (inventario y precio)</h2><div id="ccRw"></div><button class="btn" id="ccRwNew" type="button">+ Premio nuevo</button><p class="note"><b>cost</b> en cacao · <b>stock</b> vacío = sin límite · <b>per_user</b> máximo por persona · <b>cost_lps</b> costo real para el reporte.</p></div>
+    <div class="card"><h2>Configuración (JSON)</h2><form id="ccCfg" style="display:flex;flex-direction:column;gap:6px">
+     <label>Fichas y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio, topes)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
+     <label>Modo Reto<textarea name="r" rows="6" style="font:12px monospace"></textarea></label>
+     <label>Fuentes de cacao<textarea name="c" rows="5" style="font:12px monospace"></textarea></label>
+     <label>Invita amigos<textarea name="ref" rows="4" style="font:12px monospace"></textarea></label>
+     <label class="row"><input type="checkbox" name="on"> Canje de premios de verdad abierto</label>
+     <button class="btn">Guardar configuración</button><p class="note" id="ccMsg"></p></form>
+     <p class="note">p = probabilidad de pasar cada casilla; el multiplicador es (1−edge)/p^k. Revisa <code>cacao_reglas.md</code> antes de cambiar valores: subir t, cap o los bonos acelera los premios físicos.</p></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Partidas (30 días)</h2><div id="ccKind"></div></div>
+    <div class="card"><h2>Cacao por semana</h2><div id="ccWk"></div></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Saldos (top 40)</h2><div id="ccTop"></div>
+     <form id="ccGive" class="row"><input name="nick" placeholder="Apodo exacto" required><select name="cur"><option value="f">fichas</option><option value="c">cacao</option></select><input name="amt" type="number" required style="width:90px" placeholder="±n"><input name="why" placeholder="Motivo"><button class="btn">Ajustar</button></form></div>
+    <div class="card"><h2>Últimas partidas</h2><div id="ccRuns" style="max-height:420px;overflow:auto"></div></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div></div>
+    <div class="card"><h2>Referidos recientes</h2><div id="ccRefL" style="max-height:420px;overflow:auto"></div><p class="note">🚩 = marcado (mismo teléfono o sospechoso): no recibe premios.</p></div>
    </div>
   </section>
   <section class="view" id="v-cup">
@@ -784,6 +814,39 @@ document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.c
 /* etiquetas para ver las tablas como tarjetas en el teléfono */
 function labelTables(root){(root||document).querySelectorAll('.tw table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
  t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(td.colSpan>1)return;const l=h[i]||'';if(td.dataset.l!==l)td.dataset.l=l}))})}
+
+/* ---------- Fichas y cacao (supabase/15_cacao.sql, 16_referidos.sql) ---------- */
+let CCD=null,CCU=[];
+const ccT=(rows,cols)=>rows.length?`<div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin datos</div>';
+const ccD=d=>d?new Date(d).toLocaleString('es-HN',{dateStyle:'short',timeStyle:'short'}):'';
+async function loadCacao(){const [a,o,r]=await Promise.all([SB.rpc('fichas_admin'),SB.rpc('cacao_admin_orders',{st:$('ccOSt').value}),SB.rpc('ref_admin')]);
+ if(a.error){$('ccK').innerHTML=`<div class="empty">${esc(a.error.message)}</div>`;return}const d=CCD=a.data,t=d.today||{};
+ const open=(o.data||[]).filter(x=>x.status==='pendiente').length;const bd=$('ccBadge');bd.hidden=!open;bd.textContent=open;
+ $('ccK').innerHTML=[['Partidas hoy',t.plays,'#2a9fd8'],['Jugadores hoy',t.players,'#41924a'],['Fichas usadas hoy',t.bet,'#8a3fa8'],['Fichas devueltas hoy',t.paid,'#ec7a0e'],['Cacao de juegos hoy',t.cacao,'#7a4a24'],['Pedidos pendientes',open,'#cb194e']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
+ $('ccOrd').innerHTML=ccT(o.data||[],[['Fecha',x=>ccD(x.at)],['Premio',x=>esc(x.reward)+' · '+x.cost+' 🍫'],['Usuario',x=>esc(x.nick||x.user)],['Adulto',x=>esc(x.adult||'')+'<br>'+esc(x.phone||'')],['Dirección',x=>esc(x.address||'—')],
+  ['Estado',x=>`<select data-ord="${x.id}">${['pendiente','preparando','enviado','entregado','cancelado'].map(v=>`<option ${v===x.status?'selected':''}>${v}</option>`).join('')}</select>${x.note?`<br><small>${esc(x.note)}</small>`:''}`]]);
+ $('ccRw').innerHTML=ccT(d.rewards||[],[['Premio',x=>`<img src="${esc(x.img||'')}" alt="" style="width:34px;vertical-align:middle"> ${esc(x.name)}`],['Cacao',x=>x.cost],['Stock',x=>x.stock??'∞'],['Por persona',x=>x.per_user],['L',x=>x.cost_lps??''],['Activo',x=>x.active?'✓':'—'],['',x=>`<button class="btn" data-rw="${esc(x.id)}" type="button">Editar</button>`]]);
+ const f=$('ccCfg');f.f.value=JSON.stringify(d.fichas_cfg,null,1);f.r.value=JSON.stringify(d.reto,null,1);f.c.value=JSON.stringify(d.cacao_cfg,null,1);f.ref.value=JSON.stringify((r.data||{}).cfg||{},null,1);f.on.checked=String(d.real_on)==='true';
+ $('ccKind').innerHTML=ccT(d.by_kind||[],[['Tipo',x=>x.kind+(x.game?' · '+x.game:'')],['Nivel',x=>x.lvl||''],['Partidas',x=>fmt(x.plays)],['Ganadas',x=>fmt(x.won)],['Retorno fichas',x=>(x.rtp??'—')+' %'],['Cacao',x=>fmt(x.cacao||0)],['Rechazadas',x=>x.rejected]]);
+ $('ccWk').innerHTML=ccT(d.weeks||[],[['Semana',x=>x.week],['Cacao emitido',x=>fmt(x.emitted)],['Canjeado',x=>fmt(x.redeemed)],['Usuarios',x=>x.users],['Por fuente',x=>Object.entries(x.by_src||{}).map(([k,v])=>`${k} ${v}`).join(' · ')],['Costo premios (L)',x=>fmt((d.week_cost||[]).filter(c=>c.week===x.week).reduce((a,c)=>a+(+c.lps||0),0))]]);
+ CCU=d.top||[];$('ccTop').innerHTML=ccT(CCU,[['Apodo',x=>esc(x.nick)],['Nombre',x=>esc(x.name||'')],['Fichas',x=>fmt(x.fichas)],['Cacao',x=>fmt(x.cacao)]]);
+ $('ccRuns').innerHTML=ccT(d.runs||[],[['Hora',x=>ccD(x.started_at)],['Apodo',x=>esc(x.nick)],['Juego',x=>x.kind==='cruza'?'¡Cruzá! '+x.lvl:'Reto '+x.game+' '+x.lvl],['Fichas',x=>x.bet+' → '+(x.payout||0)],['Paso/crash',x=>x.step+' / '+(x.crash??'·')],['Estado',x=>x.status+(x.why?' ('+esc(x.why)+')':'')],['Cacao',x=>x.cacao||0]]);
+ const R=r.data||{};$('ccRefTop').innerHTML=ccT(R.top||[],[['Apodo',x=>esc(x.nick)],['Invitados',x=>x.total],['Activos',x=>x.active],['Nivel 10',x=>x.l10],['🚩',x=>x.flagged],['Cacao',x=>x.cacao||0]]);
+ $('ccRefL').innerHTML=ccT(R.list||[],[['Fecha',x=>ccD(x.at)],['Invita',x=>esc(x.inviter_nick)],['Amigo',x=>esc(x.friend_nick)+' (nv '+x.friend_lvl+')'],['Etapa',x=>x.flagged?'🚩 '+esc(x.flagged):(x.l10_at?'nivel 10':x.active_at?'activo':'registro')],['Cacao inv/amigo',x=>(x.cacao_inviter||0)+' / '+(x.cacao_friend||0)]])}
+$('ccOSt').onchange=loadCacao;
+$('ccOrd').onchange=async e=>{const s=e.target.closest('[data-ord]');if(!s)return;let why=null;if(s.value==='cancelado'){why=prompt('Motivo de la cancelación (se devuelve el cacao):');if(why===null){loadCacao();return}}
+ const {error}=await SB.rpc('cacao_admin_order_set',{oid:+s.dataset.ord,st:s.value,why});if(error)alert(error.message);loadCacao()};
+function ccRwEdit(x){x=x||{kind:'fisico',active:true,per_user:1,sort:100};const F=['id','kind','name','name_en','descr','descr_en','img','cost','stock','per_user','cost_lps','sort'];
+ $('dT').textContent=x.id?'Editar premio':'Premio nuevo';$('dErr').textContent='';
+ $('dBody').innerHTML=F.map(k=>`<label>${k}<input name="${k}" value="${esc(x[k]??'')}" ${k==='id'&&x.id?'readonly':''}></label>`).join('')+`<label><input type="checkbox" name="active" ${x.active?'checked':''}> activo</label>`;
+ const fm=$('dForm');fm.onsubmit=async e=>{if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();const p={};F.forEach(k=>p[k]=fm.elements[k].value);p.active=fm.elements.active.checked;
+  const {error}=await SB.rpc('cacao_admin_reward_save',{p});if(error){$('dErr').textContent=error.message;return}$('dlg').close();loadCacao()};$('dlg').showModal()}
+$('ccRw').onclick=e=>{const b=e.target.closest('[data-rw]');if(b)ccRwEdit((CCD.rewards||[]).find(r=>r.id===b.dataset.rw))};$('ccRwNew').onclick=()=>ccRwEdit();
+$('ccCfg').onsubmit=async e=>{e.preventDefault();const f=e.target;let J;try{J=[f.f.value,f.r.value,f.c.value,f.ref.value].map(v=>JSON.parse(v))}catch(x){$('ccMsg').textContent='JSON no válido: '+x.message;return}
+ const a=await SB.rpc('fichas_admin_save',{fcfg:J[0],reto:J[1],ccfg:J[2],real_on:f.on.checked});const b=await SB.rpc('ref_admin_save',{cfg:J[3]});$('ccMsg').textContent=(a.error||b.error)?.message||'✓ Guardado. La app ya lo usa.';if(!a.error)loadCacao()};
+$('ccGive').onsubmit=async e=>{e.preventDefault();const f=e.target,u=CCU.find(x=>x.nick===f.nick.value.trim());if(!u)return alert('No encontré ese apodo en el top. Usa el apodo exacto.');
+ if(!confirm(`¿Ajustar ${f.amt.value} ${f.cur.value==='f'?'fichas':'cacao'} a ${u.nick}?`))return;const {error}=await SB.rpc('fichas_admin_give',{uid:u.user_id,cur:f.cur.value,amt:+f.amt.value,why:f.why.value||null});if(error)return alert(error.message);f.reset();loadCacao()};
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b)loadCacao()});
 new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 </script>

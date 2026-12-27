@@ -26,7 +26,7 @@ const nm=i=>i?(EN()&&i.name_en?i.name_en:i.name):'';
 const RAR={comun:'Común',raro:'Raro',epico:'Épico',legendario:'Legendario'};
 const SLOTS=['hat','eyes','neck','body','back','room','ride'];
 /* posición de cada accesorio sobre el dibujo: [ancho %, centro x %, arriba %] */
-const POS={explorer:[64,50,-11],navidad:[60,52,-12.5],pescador:[62,50,-10],paja:[78,50,-13],maya:[66,50,-22],lentes:[46,50,15.5],mono:[28,50,40.5],bufanda:[42,50,35],camisa:[48,50,43],capa:[88,50,30]};
+const POS={cc_corona:[62,50,-16],cc_sombrero:[66,50,-12],cc_embajador:[66,50,-12],cc_capa:[88,50,30],cc_traje:[50,50,42],explorer:[64,50,-11],navidad:[60,52,-12.5],pescador:[62,50,-10],paja:[78,50,-13],maya:[66,50,-22],lentes:[46,50,15.5],mono:[28,50,40.5],bufanda:[42,50,35],camisa:[48,50,43],capa:[88,50,30]};
 const SPR=['base','talk','happy','sleep','sad','wave','dizzy','surprised','angry','back','yawn','fallen','scratch','point'];
 const NOACC={back:1,fallen:1};
 /* el sombrero nunca se quita: en poses distintas se mueve con la cabeza */
@@ -640,7 +640,7 @@ async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(E
    if(d.correct){gotMission(d,rv.querySelector('.ok'));pose('happy',1600);say(pick('tvOk'),2800)}else{snd('s_grumpy',.4);setTimeout(()=>say(pick('tvNo'),2800),350)}H.track('trivia',d.correct?'ok':'no')}
   catch(e){H.toast(ERR(e));rv.classList.remove('on')}})}
 /* invitar amigos */
-async function drawRef(){let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;
+async function drawRef(){if(window.HSCacao)return HSCacao.invite($('pwBody'));let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;
  const link=`https://hondurassecreta.online/?ref=${r.code}`;
  $('pwBody').innerHTML=`<div class="pw-ref"><span class="rk">Tu código de amigo</span><b class="notr" id="pwRefC">${esc(r.code)}</b>
   <p class="pw-note notr">${EN()?`When your friend creates an account with your code, you get ${r.coins} coins and your friend gets ${r.coins_friend}.`:`Cuando tu amigo crea su cuenta con tu código, tú ganas ${r.coins} monedas y tu amigo ${r.coins_friend}.`}</p>
@@ -653,7 +653,7 @@ async function drawRef(){let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').in
  $('pwRefK').onclick=async()=>{try{await navigator.clipboard.writeText(link);H.toast('¡Enlace copiado!')}catch(e){H.toast(link,5000)}};
  if($('pwRefF'))$('pwRefF').onsubmit=async e=>{e.preventDefault();const c=$('pwRefI').value.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c)){H.toast('El código tiene 6 letras o números');return}await refUse(c,true);drawRef()}}
 const REFERR=m=>{m=String(m&&m.message||m||'');return /no existe/.test(m)?'Ese código no existe':/propio/.test(m)?'No puedes usar tu propio código':/Ya usaste/.test(m)?'Ya usaste un código de amigo':/cuentas nuevas/.test(m)?'El código es solo para cuentas nuevas':/confirma tu correo/.test(m)?'Primero confirma tu correo':/no es válido|ya entró/.test(m)?'Ese código no es válido para tu cuenta':'No se pudo usar el código'};
-async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} monedas`,1)}return true}
+async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c,dev:(window.HSCacao&&HSCacao.dev())||null});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} monedas`,1)}return true}
  catch(e){const m=String(e&&e.message||e);if(!/confirma tu correo|sesión/.test(m))H.ls.set('ref_code',null);if(loud)H.toast(REFERR(e));return false}}
 try{const rc=new URLSearchParams(location.search).get('ref');if(rc&&/^[A-Za-z2-9]{6}$/.test(rc))H.ls.set('ref_code',rc.toUpperCase())}catch(e){}
 function refAuto(){const c=H.ls.get('ref_code',null);if(c&&H.user)refUse(c,false)}
