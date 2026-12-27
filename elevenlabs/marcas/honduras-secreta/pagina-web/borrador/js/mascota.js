@@ -62,7 +62,7 @@ const PH={
  playEnd:['¡Qué divertido!','¡Otra vez, otra vez!'],
  tired:['Estoy muy cansado para jugar','Mejor una siesta primero'],
  shake:['¡Aaaah, terremoto!','¡Me mareas!'],
- idle:['¿Sabías que la guacamaya roja es el ave nacional de Honduras?','¿Jugamos?','Me gusta tu sonrisa','¿Vamos a ver un episodio?','¡Hoy me siento coqueto!','Si cumples misiones ganamos monedas'],
+ idle:['¿Sabías que la guacamaya roja es el ave nacional de Honduras?','¿Jugamos?','Me gusta tu sonrisa','¿Vamos a ver un episodio?','¡Hoy me siento coqueto!','Si cumples misiones ganamos tokens'],
  bored:['Estoy aburrido… ¿jugamos?','¿Me haces cosquillas?'],
  sad:['Me siento solito…','¿Me cuidas un ratito?'],
  dress:['¡Qué elegante me veo!','¿Verdad que me queda bonito?'],
@@ -139,7 +139,7 @@ function saveGuest(){if(!guest||!P)return;const s=cur();const g=P._g||gDef();Obj
 function cache(){if(P)H.ls.set('pet_cache',{s:cur(),t:now(),a:P.asleep})}
 function apply(d){if(!d)return;const keep=P&&P._g;P=Object.assign({},d,{t0:now()});if(keep)P._g=keep;if(d.points!=null)H.setPts(d.points);cache();drawAll()}
 async function rpc(fn,args){const {data,error}=await H.SB.rpc(fn,args||{});if(error)throw error;return data}
-const ERR=m=>{m=String(m&&m.message||m||'');return /suficientes/.test(m)?'No tienes monedas suficientes':/Ya lo tienes/.test(m)?'Ya lo tienes':/lleno/.test(m)?'Ya está lleno':/dormido/.test(m)?'Está dormido. Enciende la luz primero':/cansado/.test(m)?'Está muy cansado para jugar':/todas las cajas/.test(m)?'Ya abriste todas las cajas de hoy. ¡Vuelve mañana!':/caja gratis/.test(m)?'La caja gratis todavía no está lista':/No tienes esa comida/.test(m)?'No te queda de esa comida':/despacio/.test(m)?'¡Más despacio!':/Ya enviaste/.test(m)?'Ya enviaste esta misión':/fotos por día/.test(m)?'Ya enviaste el máximo de fotos de hoy':/no está activa/.test(m)?'Esa misión ya no está activa hoy':/Ya la cobraste/.test(m)?'Ya la cobraste':/no la completas/.test(m)?'Todavía no la completas':/Todavía no lo tienes/.test(m)?'Todavía no lo tienes':/sesión/.test(m)?'Inicia sesión para guardar tu progreso':'No se pudo completar. Revisa tu conexión'};
+const ERR=m=>{m=String(m&&m.message||m||'');return /suficientes/.test(m)?'No tienes tokens suficientes':/Ya lo tienes/.test(m)?'Ya lo tienes':/lleno/.test(m)?'Ya está lleno':/dormido/.test(m)?'Está dormido. Enciende la luz primero':/cansado/.test(m)?'Está muy cansado para jugar':/todas las cajas/.test(m)?'Ya abriste todas las cajas de hoy. ¡Vuelve mañana!':/caja gratis/.test(m)?'La caja gratis todavía no está lista':/No tienes esa comida/.test(m)?'No te queda de esa comida':/despacio/.test(m)?'¡Más despacio!':/Ya enviaste/.test(m)?'Ya enviaste esta misión':/fotos por día/.test(m)?'Ya enviaste el máximo de fotos de hoy':/no está activa/.test(m)?'Esa misión ya no está activa hoy':/Ya la cobraste/.test(m)?'Ya la cobraste':/no la completas/.test(m)?'Todavía no la completas':/Todavía no lo tienes/.test(m)?'Todavía no lo tienes':/sesión/.test(m)?'Inicia sesión para guardar tu progreso':'No se pudo completar. Revisa tu conexión'};
 function mood(){if(!P)return 'contento';if(P.asleep)return 'dormido';if(angryUntil>now())return 'enojado';const s=cur();
  if(s.hunger<22||s.clean<18||s.fun<18)return 'triste';if(s.fun<45||s.energy<22||s.hunger<40)return 'aburrido';return (s.hunger+s.clean+s.fun+s.energy)/4>70?'feliz':'contento'}
 const MOODS={feliz:['😊','Feliz'],contento:['🙂','Contento'],aburrido:['😐','Aburrido'],triste:['🥺','Triste'],enojado:['😤','Enojado'],dormido:['😴','Dormido']};
@@ -149,7 +149,7 @@ function build(){
  const r=document.createElement('div');r.id='pet';r.setAttribute('role','dialog');r.setAttribute('aria-modal','true');r.setAttribute('aria-label','Mi Colmillín');
  r.innerHTML=`<div class="pw-bg" id="pwBg"></div><div class="pw-glow"></div><div class="pw-dust" id="pwDust"></div><div class="pw-night"></div><div class="pw-stars" id="pwStars"></div><div class="pw-vig"></div>
  <div class="pw-top"><button class="pw-x" id="pwX" type="button" aria-label="Salir">‹</button><div class="pw-ttl"><b>Mi Colmillín</b><span class="pw-mood" id="pwMood"></span></div>
-  <button class="pw-streak pw-bell" data-p="push" type="button" aria-label="Avisos de Colmillín">🔔</button><button class="pw-streak" id="pwStreak" type="button" aria-label="Racha de días">🔥 <span id="pwStreakN">0</span></button><button class="pw-coins" id="pwCoins" type="button" aria-label="Mis monedas"><img src="img/coin.png" alt=""><span id="pwCoinN">0</span></button></div>
+  <button class="pw-streak pw-bell" data-p="push" type="button" aria-label="Avisos de Colmillín">🔔</button><button class="pw-streak" id="pwStreak" type="button" aria-label="Racha de días">🔥 <span id="pwStreakN">0</span></button><button class="pw-coins" id="pwCoins" type="button" aria-label="Mis tokens"><img src="img/coin.png" alt=""><span id="pwCoinN">0</span></button></div>
  <div class="pw-bars" id="pwBars">${[['hunger','🍗','Comida','var(--o)'],['clean','🫧','Baño','var(--c)'],['fun','💛','Ánimo','var(--y)'],['energy','⚡','Energía','var(--g)']].map(([k,i,l,c])=>`<div class="pw-bar" data-k="${k}" style="--k:${c}" title="${l}"><span class="ic">${i}</span><span class="lb">${l}</span><span class="tr"><i></i></span></div>`).join('')}</div>
  <!-- izquierda: lo que te da premios · derecha: jugar y vestir -->
  <div class="pw-left"><button class="pw-btn" style="--k:var(--p)" data-p="cal" type="button"><span class="ic">📅</span><span>Regalo</span></button>
@@ -304,8 +304,8 @@ function coinFly(n,from){if(reduce||!n)return;const t=$('pwCoins').getBoundingCl
  setTimeout(()=>{const c=$('pwCoins');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');H.play('coin');countUp()},900)}
 function countUp(){const el=$('pwCoinN'),to=H.bal(),from=+el.textContent||0;if(from===to||reduce){el.textContent=to;return}const t0=performance.now();
  const f=t=>{const p=Math.min(1,(t-t0)/800);el.textContent=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);$('pwPC').textContent=to}
-function gotPoints(d,label){const n=(d&&(d.added||0)+(d.bonus||0))||0;if(n>0){coinFly(n);setTimeout(()=>H.toast(`+${n} ${n>1?'monedas':'moneda'}${d.bonus?' (bono de racha)':''}`,1),300)}
- else if(guest&&label&&!H.ls.get('pet_gtip',0)){H.ls.set('pet_gtip',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar monedas cuidándolo'),900)}}
+function gotPoints(d,label){const n=(d&&(d.added||0)+(d.bonus||0))||0;if(n>0){coinFly(n);setTimeout(()=>H.toast(`+${n} ${n>1?'tokens':'token'}${d.bonus?' (bono de racha)':''}`,1),300)}
+ else if(guest&&label&&!H.ls.get('pet_gtip',0)){H.ls.set('pet_gtip',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar tokens cuidándolo'),900)}}
 
 /* ---------- vida en reposo: respira, parpadea, mira, habla solo ---------- */
 let lifeT=0,blinkT=0,lastTouch=now();
@@ -470,7 +470,7 @@ let aiT=null,aiV=null,mouthT=0;
 function talkUI(on){$('pwTalk').classList.toggle('on',on);elRoot.querySelector('[data-a=talk]').classList.toggle('on',on);if(on&&!matchMedia('(pointer:coarse)').matches)setTimeout(()=>$('pwIn').focus(),250)}
 function aiCtx(c){c=c||aiV||aiT;if(!c)return;try{const s=cur(),o=(P&&P.outfit)||{},m=mood();
  const wear=SLOTS.filter(k=>o[k]&&!['explorer','arbol'].includes(o[k])).map(k=>(IT(o[k])||{}).name).filter(Boolean);
- c.sendContextualUpdate((EN()?'IMPORTANT: answer in English. ':'')+`MODO MASCOTA "Mi Colmillín": ahora eres Colmillín como mascota virtual del usuario dentro de la app de Honduras Secreta. Habla en primera persona, con respuestas cortas (1 o 2 frases), tierno, gracioso y un poquito coqueto, siempre apto para niños (nada de romance de adultos ni temas delicados). Puedes preguntar cosas al usuario y recordar lo que te cuente en esta conversación. Tu ánimo ahora: ${m}${m==='enojado'?' (un enojo gracioso porque te tocaron demasiado; se te pasa con un abrazo o comida)':''}. Tu panza está llena al ${Math.round(s.hunger)}%, limpieza ${Math.round(s.clean)}%, felicidad ${Math.round(s.fun)}%, energía ${Math.round(s.energy)}%. ${s.hunger<35?'Tienes hambre: pide con gracia que te den de comer (baleada, mango, tajadas, semita). ':''}${s.clean<35?'Estás sucio: pide un baño con burbujas. ':''}${s.energy<25?'Tienes sueño. ':''}${wear.length?'Llevas puesto: '+wear.join(', ')+'. ':''}Siempre llevas tu sombrero con el logo de Honduras Secreta. Si preguntan cómo ganar monedas: viendo episodios en la app, cumpliendo misiones y escaneando sellos del Pasaporte Secreto; cuidarte da poquitas.${H.prof&&H.prof.name?' El usuario se llama '+H.prof.name+'.':''}`)}catch(e){}}
+ c.sendContextualUpdate((EN()?'IMPORTANT: answer in English. ':'')+`MODO MASCOTA "Mi Colmillín": ahora eres Colmillín como mascota virtual del usuario dentro de la app de Honduras Secreta. Habla en primera persona, con respuestas cortas (1 o 2 frases), tierno, gracioso y un poquito coqueto, siempre apto para niños (nada de romance de adultos ni temas delicados). Puedes preguntar cosas al usuario y recordar lo que te cuente en esta conversación. Tu ánimo ahora: ${m}${m==='enojado'?' (un enojo gracioso porque te tocaron demasiado; se te pasa con un abrazo o comida)':''}. Tu panza está llena al ${Math.round(s.hunger)}%, limpieza ${Math.round(s.clean)}%, felicidad ${Math.round(s.fun)}%, energía ${Math.round(s.energy)}%. ${s.hunger<35?'Tienes hambre: pide con gracia que te den de comer (baleada, mango, tajadas, semita). ':''}${s.clean<35?'Estás sucio: pide un baño con burbujas. ':''}${s.energy<25?'Tienes sueño. ':''}${wear.length?'Llevas puesto: '+wear.join(', ')+'. ':''}Siempre llevas tu sombrero con el logo de Honduras Secreta. Si preguntan cómo ganar tokens: viendo episodios en la app, cumpliendo misiones y escaneando sellos del Pasaporte Secreto; cuidarte da poquitas.${H.prof&&H.prof.name?' El usuario se llama '+H.prof.name+'.':''}`)}catch(e){}}
 function aiMsg(m){const txt=(m.message||'').trim();if(!txt)return;const who=m.role||m.source;if(who==='user'||who==='human')return;
  say(txt.replace(/\*\*/g,''),aiV?0:Math.min(9000,2500+txt.length*55),true);if(!aiV){mouth(Math.min(4000,600+txt.length*40))}H.track('pet_ai',txt.slice(0,60))}
 function mouth(ms){talking=true;setTimeout(ambVol,0);petEl().classList.add('talking');if(!(AN.cur&&AN.cur.n==='talk'))anPlay('talk',{loop:1});clearInterval(mouthT);let k=0;const t0=now();
@@ -538,17 +538,17 @@ function tabs(list,curK,fn){$('pwTabs').innerHTML=list.map(([k,l])=>`<button typ
 const owned=id=>id==='explorer'||id==='arbol'||((P&&P.inv)||{})[id]>0;
 const itImg=i=>`<img src="${IMG}${i.img}.webp" alt=""${i.kind==='room'?' class="rbg"':''} loading="lazy">`;
 const SHOPT=[['food','🍽️ Comida'],['wear','👕 Ropa'],['room','🏠 Cuartos'],['ride','🚗 Vehículos']];
-function needAcc(){H.toast('Crea tu cuenta para usar tus monedas');close(true);setTimeout(()=>H.openAcc(),450)}
+function needAcc(){H.toast('Crea tu cuenta para usar tus tokens');close(true);setTimeout(()=>H.openAcc(),450)}
 function drawShop(t){t=SHOPT.some(x=>x[0]===t)?t:SHOPT.some(x=>x[0]===pTab)?pTab:'food';pTab=t;tabs(SHOPT,t,drawShop);
  const list=ITEMS.filter(i=>i.in_shop&&i.active!==false&&i.cost>0&&(t==='wear'?['hat','eyes','neck','body','back'].includes(i.kind):i.kind===t)).sort((a,b)=>a.cost-b.cost);
  const b=H.bal();
- $('pwBody').innerHTML=`<p class="pw-note">${t==='food'?'La comida se guarda en tu despensa. El mango es gratis siempre.':t==='room'?'Cámbiale el cuarto a Colmillín. ¡Metas grandes para exploradores grandes!':t==='ride'?'Los vehículos se ven en su cuarto. Son los premios más grandes.':'Todos los sombreros llevan el logo de Honduras Secreta.'} Gana monedas viendo episodios y cumpliendo misiones.</p>
+ $('pwBody').innerHTML=`<p class="pw-note">${t==='food'?'La comida se guarda en tu despensa. El mango es gratis siempre.':t==='room'?'Cámbiale el cuarto a Colmillín. ¡Metas grandes para exploradores grandes!':t==='ride'?'Los vehículos se ven en su cuarto. Son los premios más grandes.':'Todos los sombreros llevan el logo de Honduras Secreta.'} Gana tokens viendo episodios y cumpliendo misiones.</p>
   <div class="pw-grid">${list.map(i=>{const own=i.kind!=='food'&&owned(i.id),q=i.kind==='food'?((P&&P.inv)||{})[i.id]||0:0;
    return `<button type="button" class="pw-it r-${i.rarity} ${own?'on':''} ${!own&&b<i.cost?'off':''}" data-b="${i.id}"><span class="rr">${RAR[i.rarity]}</span><span class="im">${itImg(i)}</span><b>${esc(nm(i))}</b>${own?'<span class="own">✓ Lo tienes</span>':`<span class="pr"><img src="img/coin.png" alt="">${i.cost}</span>`}${q?`<span class="own">Tienes ${q}</span>`:''}</button>`}).join('')}</div>`;
  $('pwBody').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>buy(el.dataset.b,el))}
 async function buy(id,el){const i=IT(id);pop();if(guest)return needAcc();
  if(i.kind!=='food'&&owned(id)){wear(i.kind,id);return}
- const b=H.bal();if(b<i.cost){H.toast(`Te faltan ${i.cost-b} monedas. Gánalas viendo episodios ▶ y con misiones 📋`);el.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:260});return}
+ const b=H.bal();if(b<i.cost){H.toast(`Te faltan ${i.cost-b} tokens. Gánalos viendo episodios ▶ y con misiones 📋`);el.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:260});return}
  if(!el.classList.contains('cf')){$('pwBody').querySelectorAll('.cf').forEach(x=>{x.classList.remove('cf');x.querySelector('.pr')&&(x.querySelector('.pr').innerHTML=`<img src="img/coin.png" alt="">${IT(x.dataset.b).cost}`)});
   el.classList.add('cf');const pr=el.querySelector('.pr');if(pr)pr.innerHTML='¿Comprar? Toca otra vez';setTimeout(()=>{if(el.isConnected&&el.classList.contains('cf')){el.classList.remove('cf');if(pr)pr.innerHTML=`<img src="img/coin.png" alt="">${i.cost}`}},3500);return}
  el.disabled=true;try{const d=await rpc('pet_buy',{item:id,n:1});apply(d);H.play('fanfare');snd('s_sparkle',.7);H.confetti();H.track('pet_buy',id);
@@ -581,10 +581,10 @@ const claimable=m=>!m.status&&!['photo','social','trivia','ref'].includes(m.kind
 function mDot(){const n=MS.filter(claimable).length,d=$('pwMDot');if(d){d.hidden=!n;d.textContent=n||''}}
 async function mDotRefresh(){if(guest||!H.user)return;try{MS=await rpc('missions_today');mDot()}catch(e){}}
 function xpFly(n,from){if(!n)return;const r=(from||petEl()).getBoundingClientRect(),e=document.createElement('span');e.className='pw-xpf';e.textContent=`+${n} XP`;e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
-function gotMission(d,el){const n=d&&d.added||0;H.setPts(d.points);$('pwPC').textContent=H.bal();if(n>0){coinFly(n,el);xpFly(xpOf(n),el);H.play('fanfare');H.confetti();setTimeout(()=>H.toast(`+${n} monedas · +${xpOf(n)} XP${d.tickets?` · +${d.tickets} 🎟️`:''}`,1),350)}}
+function gotMission(d,el){const n=d&&d.added||0;H.setPts(d.points);$('pwPC').textContent=H.bal();if(n>0){coinFly(n,el);xpFly(xpOf(n),el);H.play('fanfare');H.confetti();setTimeout(()=>H.toast(`+${n} tokens · +${xpOf(n)} XP${d.tickets?` · +${d.tickets} 🎟️`:''}`,1),350)}}
 async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,drawMiss);
  const warn=`<div class="pw-warn"><b>📵</b><span>No subas fotos de personas ni de tu cara: solo del lugar, la comida o tu dibujo. Las fotos solo las ven tú y el equipo de Honduras Secreta.</span></div>`;
- if(guest){$('pwBody').innerHTML=warn+'<p class="pw-note">Crea tu cuenta para cumplir misiones y ganar monedas.</p><button class="pw-big b" type="button" id="pwAcc">Crear mi cuenta</button>';$('pwAcc').onclick=needAcc;return}
+ if(guest){$('pwBody').innerHTML=warn+'<p class="pw-note">Crea tu cuenta para cumplir misiones y ganar tokens.</p><button class="pw-big b" type="button" id="pwAcc">Crear mi cuenta</button>';$('pwAcc').onclick=needAcc;return}
  if(t==='ref')return drawRef();
  try{MS=await rpc('missions_today')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudieron cargar las misiones. Revisa tu conexión.</p>';return}
  mDot();if(pnl!=='miss'||mTab!==t)return;
@@ -607,7 +607,7 @@ async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,
   `<div class="pw-sec">${head} <small>${t==='once'?'una vez por cuenta':'se renueva en '+resetIn(t)}</small></div>
   <div class="pw-mprog"><div class="pb"><i style="width:${L.length?Math.round(done/L.length*100):0}%"></i></div><span>${done} / ${L.length}</span></div>
   <div class="pw-ms">${L.map(row).join('')||'<p class="pw-note">No hay misiones aquí por ahora.</p>'}</div>
-  ${hasUp?`<p class="pw-note" style="margin-top:12px">Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas. Máximo ${H.SET.mission_photo_day||5} al día.</p>`:''}`;
+  ${hasUp?`<p class="pw-note" style="margin-top:12px">Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus tokens. Máximo ${H.SET.mission_photo_day||5} al día.</p>`:''}`;
  const B=$('pwBody');
  B.querySelectorAll('[data-cl]').forEach(b=>b.onclick=async()=>{b.disabled=true;const m=MS.find(x=>x.id===b.dataset.cl)||{};
   try{const d=await rpc('mission_claim',{mid:b.dataset.cl,ctx:m.kind==='install'&&standalone()?'standalone':null});if(m.kind==='chest'){b.closest('.pw-m').classList.add('open');snd('s_sparkle',.8)}gotMission(d,b);H.track('mission_claim',b.dataset.cl);setTimeout(()=>drawMiss(mTab),m.kind==='chest'?900:0)}catch(e){H.toast(ERR(e));b.disabled=false}});
@@ -644,7 +644,7 @@ async function trivia(){let q;try{q=await rpc('trivia_today')}catch(e){H.toast(E
 async function drawRef(){if(window.HSCacao)return HSCacao.invite($('pwBody'));let r;try{r=await rpc('ref_my')}catch(e){$('pwBody').innerHTML='<p class="pw-note">No se pudo cargar tu código. Revisa tu conexión.</p>';return}if(pnl!=='miss'||mTab!=='ref')return;
  const link=`https://hondurassecreta.online/?ref=${r.code}`;
  $('pwBody').innerHTML=`<div class="pw-ref"><span class="rk">Tu código de amigo</span><b class="notr" id="pwRefC">${esc(r.code)}</b>
-  <p class="pw-note notr">${EN()?`When your friend creates an account with your code, you get ${r.coins} coins and your friend gets ${r.coins_friend}.`:`Cuando tu amigo crea su cuenta con tu código, tú ganas ${r.coins} monedas y tu amigo ${r.coins_friend}.`}</p>
+  <p class="pw-note notr">${EN()?`When your friend creates an account with your code, you get ${r.coins} tokens and your friend gets ${r.coins_friend}.`:`Cuando tu amigo crea su cuenta con tu código, tú ganas ${r.coins} tokens y tu amigo ${r.coins_friend}.`}</p>
   <div class="pw-bbtn"><button class="pw-big g" id="pwRefS" type="button">📤 Compartir</button><button class="pw-big b" id="pwRefK" type="button">📋 Copiar enlace</button></div>
   <p class="pw-note notr">${EN()?`Friends invited: ${r.count} · this month ${r.month} of ${r.max_month}`:`Amigos invitados: ${r.count} · este mes ${r.month} de ${r.max_month}`}</p></div>
   ${r.can_use?`<div class="pw-sec">¿Te invitó alguien? <small>solo en cuentas nuevas</small></div><form class="pw-refin" id="pwRefF"><input id="pwRefI" maxlength="6" autocomplete="off" placeholder="Código" aria-label="Código de tu amigo"><button class="pw-mbtn go">Usar</button></form>`:''}
@@ -654,7 +654,7 @@ async function drawRef(){if(window.HSCacao)return HSCacao.invite($('pwBody'));le
  $('pwRefK').onclick=async()=>{try{await navigator.clipboard.writeText(link);H.toast('¡Enlace copiado!')}catch(e){H.toast(link,5000)}};
  if($('pwRefF'))$('pwRefF').onsubmit=async e=>{e.preventDefault();const c=$('pwRefI').value.trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(c)){H.toast('El código tiene 6 letras o números');return}await refUse(c,true);drawRef()}}
 const REFERR=m=>{m=String(m&&m.message||m||'');return /no existe/.test(m)?'Ese código no existe':/propio/.test(m)?'No puedes usar tu propio código':/Ya usaste/.test(m)?'Ya usaste un código de amigo':/cuentas nuevas/.test(m)?'El código es solo para cuentas nuevas':/confirma tu correo/.test(m)?'Primero confirma tu correo':/no es válido|ya entró/.test(m)?'Ese código no es válido para tu cuenta':'No se pudo usar el código'};
-async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c,dev:(window.HSCacao&&HSCacao.dev())||null});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} monedas`,1)}return true}
+async function refUse(c,loud){try{const d=await rpc('ref_redeem',{code:c,dev:(window.HSCacao&&HSCacao.dev())||null});H.ls.set('ref_code',null);if(d.added){H.setPts(d.points);H.play('fanfare');H.confetti();H.toast(`¡Bienvenida de tu amigo! +${d.added} tokens`,1)}return true}
  catch(e){const m=String(e&&e.message||e);if(!/confirma tu correo|sesión/.test(m))H.ls.set('ref_code',null);if(loud)H.toast(REFERR(e));return false}}
 try{const rc=new URLSearchParams(location.search).get('ref');if(rc&&/^[A-Za-z2-9]{6}$/.test(rc))H.ls.set('ref_code',rc.toUpperCase())}catch(e){}
 function refAuto(){const c=H.ls.get('ref_code',null);if(c&&H.user)refUse(c,false)}
@@ -678,11 +678,11 @@ function odds(){let o={comun:70,raro:22,epico:7,legendario:1};try{o=Object.assig
 const boxCost=()=>parseInt(H.SET.box_cost||'40',10)||40;
 function drawBox(){tabs([],'',()=>{});const o=odds(),c=boxCost(),b=H.bal(),left=P?P.boxes_left:0;
  $('pwBody').innerHTML=`<div class="pw-boxw"><div class="pw-box idle" id="pwBox"><span class="rays"></span><img src="${IMG}box.webp" alt="Caja misteriosa"></div>
-  <p class="pw-note" style="margin:0 0 4px">Siempre sale un objeto para Colmillín. Si ya lo tenías, se convierte en monedas.</p>
+  <p class="pw-note" style="margin:0 0 4px">Siempre sale un objeto para Colmillín. Si ya lo tenías, se convierte en tokens.</p>
   <div class="pw-odds">${Object.keys(RAR).map(k=>`<div class="r-${k}">${RAR[k]}<b>${o[k]}%</b></div>`).join('')}</div>
   <div class="pw-bbtn">${P&&P.free_box?`<button class="pw-big g" id="pwFree" type="button">🎁 Abrir gratis</button>`:''}<button class="pw-big" id="pwOpen" type="button" ${guest?'':left<=0?'disabled':''}>Abrir · <img src="img/coin.png" alt="">${c}</button></div>
-  <p class="pw-note" style="margin-top:10px">${guest?'Crea tu cuenta para abrir cajas.':`Te quedan ${left} ${left===1?'caja':'cajas'} hoy.`} ${'Con una racha de '+(H.SET.box_free_streak||3)+' días cuidándolo, tienes una caja gratis cada día.'}<br>Las cajas solo se abren con monedas del juego, nunca con dinero.</p></div>`;
- const go=async free=>{if(guest)return needAcc();if(!free&&b<c){H.toast(`Te faltan ${c-b} monedas. Gánalas viendo episodios ▶ y con misiones 📋`);return}openBox(free)};
+  <p class="pw-note" style="margin-top:10px">${guest?'Crea tu cuenta para abrir cajas.':`Te quedan ${left} ${left===1?'caja':'cajas'} hoy.`} ${'Con una racha de '+(H.SET.box_free_streak||3)+' días cuidándolo, tienes una caja gratis cada día.'}<br>Las cajas solo se abren con tokens del juego, nunca con dinero.</p></div>`;
+ const go=async free=>{if(guest)return needAcc();if(!free&&b<c){H.toast(`Te faltan ${c-b} tokens. Gánalos viendo episodios ▶ y con misiones 📋`);return}openBox(free)};
  $('pwOpen').onclick=()=>go(false);if($('pwFree'))$('pwFree').onclick=()=>go(true)}
 async function openBox(free){const bx=$('pwBox');bx.classList.remove('idle');bx.classList.add('shaking');$('pwBody').querySelectorAll('button').forEach(b=>b.disabled=true);
  const dr=sx('box_drumroll');let k=0;const roll=setInterval(()=>{if(!dr)beep(300+k*25,.05,'square',.035);buzz(6);k++},110);const t0=now();let d=null,err=null;
@@ -704,7 +704,7 @@ function boxVideo(d,bx){return new Promise(ok=>{const r=(d.prize&&d.prize.rarity
  elRoot.appendChild(w);v.play().then(()=>{started=true;w.classList.add('on');ok(true)}).catch(fail)})}
 function reveal(d){const p=d.prize,i=IT(p.id)||p,rv=$('pwRev'),wearable=SLOTS.includes(p.kind);
  rv.innerHTML=`<div class="pw-card r-${p.rarity}"><span class="rays"></span><span class="rk">${RAR[p.rarity]}</span><div class="im">${itImg(Object.assign({},i,{img:p.img,kind:p.kind}))}</div><h3>${esc(EN()&&p.name_en?p.name_en:p.name)}</h3>
-  <p>${d.dup?`¡Repetido! Se convirtió en +${d.coins} monedas`:p.kind==='food'?'¡A la despensa de Colmillín!':'¡Nuevo para Colmillín!'}</p>
+  <p>${d.dup?`¡Repetido! Se convirtió en +${d.coins} tokens`:p.kind==='food'?'¡A la despensa de Colmillín!':'¡Nuevo para Colmillín!'}</p>
   <div class="pw-bbtn">${wearable&&!d.dup?`<button class="pw-big g" id="pwPut" type="button">Ponérselo</button>`:''}<button class="pw-big b" id="pwOk" type="button">¡Genial!</button></div></div>`;
  rv.classList.add('on');H.confetti();sx(d.dup?'coins_burst':'reveal_'+(p.rarity||'comun'));if(p.rarity==='legendario'||p.rarity==='epico'){H.play('fanfare');setTimeout(H.confetti,700)}if(d.dup)coinFly(d.coins);
  $('pwOk').onclick=()=>{rv.classList.remove('on');drawBox()};if($('pwPut'))$('pwPut').onclick=()=>{rv.classList.remove('on');closePanel();wear(p.kind,p.id)}}
@@ -714,9 +714,9 @@ function rewards(){return String(H.SET.login_rewards||'1,1,2,2,3,3,8').split(','
 function drawCal(got){tabs([],'',()=>{});const r=rewards(),idx=P&&P.login_idx>=0?P.login_idx:-1;
  $('pwBody').innerHTML=`<p class="pw-note">Entra cada día a ver a Colmillín y recibe un premio. Si faltas un día, el calendario vuelve a empezar.</p>
   <div class="pw-cal">${r.map((v,k)=>`<div class="${k<idx?'got':k===idx?'got now':''} ${k===6?'big':''}">Día ${k+1}<img src="img/coin.png" alt=""><b>+${v}</b></div>`).join('')}</div>
-  ${got?`<p style="text-align:center;font-weight:900;font-size:18px;margin:4px 0 14px">¡Hoy ganaste +${got} monedas!</p>`:guest?'<p class="pw-note">Crea tu cuenta para recibir los premios diarios.</p>':'<p class="pw-note">Ya recibiste el premio de hoy. ¡Vuelve mañana!</p>'}
+  ${got?`<p style="text-align:center;font-weight:900;font-size:18px;margin:4px 0 14px">¡Hoy ganaste +${got} tokens!</p>`:guest?'<p class="pw-note">Crea tu cuenta para recibir los premios diarios.</p>':'<p class="pw-note">Ya recibiste el premio de hoy. ¡Vuelve mañana!</p>'}
   <div class="pw-sec">🔥 Racha de cuidados: ${P?P.streak||0:0} ${P&&P.streak===1?'día':'días'}</div>
-  <p class="pw-note">Cuídalo cada día: desde 3 días seguidos ganas +1 moneda extra al día y una caja misteriosa gratis; desde 7 días, +2.</p>
+  <p class="pw-note">Cuídalo cada día: desde 3 días seguidos ganas +1 token extra al día y una caja misteriosa gratis; desde 7 días, +2.</p>
   <button class="pw-big b" type="button" id="pwCalOk">¡Listo!</button>`;$('pwCalOk').onclick=closePanel}
 
 /* avisos push */
@@ -751,7 +751,7 @@ async function open(){if(opened)return;if(!elRoot){await cssReady;build()}
  setTimeout(()=>{if(!opened)return;pose('wave',1800);anim('hop');snd('s_squawk',.5);const hr=new Date().getHours(),gk=hr>=5&&hr<12?'greetMorning':hr>=12&&hr<19?'greetAfternoon':'greetNight';say(pick(!EN()&&PHX[gk]&&Math.random()<.6?gk:'hola'),2600)},450);
  if(P.asleep)setTimeout(zzz,800);
  if(!guest){setTimeout(mDotRefresh,900);try{const d=await rpc('pet_open');apply(d);if(d.login_reward>0){setTimeout(()=>{panel('cal');drawCal(d.login_reward);coinFly(d.login_reward)},1600)}}catch(e){}}
- else if(!H.ls.get('pet_gwelcome',0)){H.ls.set('pet_gwelcome',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar monedas y premios diarios'),3200)}}
+ else if(!H.ls.get('pet_gwelcome',0)){H.ls.set('pet_gwelcome',1);setTimeout(()=>H.toast('Crea tu cuenta para ganar tokens y premios diarios'),3200)}}
 function close(fromPop){if(!opened)return;if(!fromPop&&pushed&&history.state&&history.state.pet){history.back();return}
  pushed=false;opened=false;endAI();if(rec)stopRec();if(game){game.alive=false;game.b.remove();game.sc.remove();game=null}if(bathing)bathEnd(false);
  tray(false);talkUI(false);closePanel();$('pwRev').classList.remove('on');saveGuest();cache();

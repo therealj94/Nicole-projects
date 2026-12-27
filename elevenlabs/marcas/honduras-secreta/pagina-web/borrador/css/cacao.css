@@ -146,7 +146,7 @@ body.ccOn{overflow:hidden}
 .cc-cta.save{background:linear-gradient(180deg,#5fd36e,#2f9a4a);color:#fff;box-shadow:0 4px 0 #1b6b34}
 .cc-cta.jump{background:linear-gradient(180deg,#ff6b8f,#cb194e);color:#fff;box-shadow:0 4px 0 #8a0f33}
 .cc-cta.go{animation:ccGo 1.8s ease-in-out infinite}@keyframes ccGo{50%{transform:scale(1.03)}}
-.cc-chips{display:flex;gap:6px;justify-content:center;margin:4px 0}.cc-chips button{border:2px solid #e3e6ef;background:#fff;border-radius:99px;padding:6px 14px;font:900 15px Nunito;color:var(--cc-ink);cursor:pointer}.cc-chips button[aria-pressed=true]{border-color:var(--cc-red);background:#fff1f5}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0}.cc-chips button{border:2px solid #e3e6ef;background:#fff;border-radius:99px;padding:6px 14px;font:900 15px Nunito;color:var(--cc-ink);cursor:pointer}.cc-chips button[aria-pressed=true]{border-color:var(--cc-red);background:#fff1f5}
 .cc-res{text-align:center;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:3px}
 .cc-res.yes{background:#e6f7e8}.cc-res.ko{background:#ffecec}.cc-res .h{font:800 24px 'Baloo 2',Nunito;line-height:1.1}.cc-res.ko .h{color:#a3242b}.cc-res.yes .h{color:#1f6b2a}.cc-res small{font-size:13px;color:#444a63}
 .cc-say{position:absolute;left:50%;top:calc(170px + var(--cc-top));transform:translate(-50%,10px);opacity:0;background:#fff;color:var(--cc-ink);border-radius:18px;padding:8px 14px;font-weight:900;font-size:15px;max-width:80%;text-align:center;z-index:5;pointer-events:none;transition:opacity .2s,transform .3s var(--cc-ease)}
@@ -175,3 +175,9 @@ body.ccOn{overflow:hidden}
 .cc-frs .np{font-size:11.5px;color:#6b7390}
 .cc-mbtn.nd{background:#fff;border:2px solid var(--cc-red);color:var(--cc-red);padding:6px 10px;font-size:13px}
 .cc-tkx{display:inline-block;white-space:nowrap;background:#fff;border:1.5px dashed #0a8fb0;border-radius:8px;padding:1px 7px;margin:3px 3px 0 0;font:900 13px ui-monospace,Menlo,monospace;color:#0a6f85}
+/* tokens → cacao y modo práctica sin cuenta (18_tokens_cacao.sql) */
+.cc-demo{position:absolute;left:50%;transform:translateX(-50%);top:calc(56px + var(--cc-top));z-index:4;border:0;border-radius:99px;padding:6px 14px;background:#ffd84d;color:#3a2400;font:800 13px/1.2 Nunito,system-ui,sans-serif;box-shadow:0 4px 12px #0005;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.cc-tcf{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 8px;margin:4px 0 6px;font-weight:900;font-size:14px;color:var(--cc-ink)}
+.cc-tcf span{display:inline-flex;align-items:center;gap:4px}.cc-tcf i{font-style:normal;color:#c98a00}
+.cc-lead.c{text-align:center}
+#ccToC{width:100%;margin:6px 0 4px}

@@ -210,7 +210,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
    <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
    <button role="tab" data-t="games" aria-selected="false">🎮 Juegos</button>
-   <button role="tab" data-t="cacao" aria-selected="false">🍫 Fichas y cacao <span class="pill r" id="ccBadge" hidden></span></button>
+   <button role="tab" data-t="cacao" aria-selected="false">🍫 Tokens y cacao <span class="pill r" id="ccBadge" hidden></span></button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -260,7 +260,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <div class="grid">
     <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Empresas y aliados</h2><div class="row" style="margin:0"><select id="oF" aria-label="Filtrar por lugar" class="sel"></select><button class="btn pri" id="addOp">+ Agregar empresa</button></div></div>
      <div class="tw"><table id="tOps"></table></div>
-     <p class="note">Aliado = aparece primero y puede dar sellos del Pasaporte Secreto. Imprime su QR y pégalo en el local: el turista lo escanea y gana puntos. Contactos = toques en WhatsApp, Instagram, web o llamar.</p></div>
+     <p class="note">Aliado = aparece primero y puede dar sellos del Pasaporte Secreto. Imprime su QR y pégalo en el local: el turista lo escanea y gana tokens. Contactos = toques en WhatsApp, Instagram, web o llamar.</p></div>
     <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Lugares</h2><button class="btn pri" id="addPl">+ Agregar lugar</button></div>
      <div class="tw"><table id="tPls"></table></div></div>
     <div class="card wide"><h2>Solicitudes de negocios</h2><div class="tw"><table id="tLeads"></table></div></div>
@@ -313,17 +313,17 @@ nav.tabs button{flex:none;scroll-snap-align:start}
     <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Fotos y capturas por revisar</h2>
      <select id="phSt" class="sel" aria-label="Estado"><option value="pending">En revisión</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="all">Todas</option></select></div>
      <div class="phg" id="phList"></div>
-     <p class="note">Las fotos son privadas: solo las ven su dueño y las administradoras. Al aprobar se suman las monedas de la misión. Rechaza cualquier foto con personas o caras. Puedes borrar la foto después de revisarla.</p></div>
+     <p class="note">Las fotos son privadas: solo las ven su dueño y las administradoras. Al aprobar se suman los tokens de la misión. Rechaza cualquier foto con personas o caras. Puedes borrar la foto después de revisarla.</p></div>
     <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Misiones</h2><button class="btn pri" id="addMs">+ Nueva misión</button></div>
      <div class="tw"><table id="tMs"></table></div>
-     <p class="note">Las capturas de redes y las fotos se aprueban arriba. Los enlaces de Instagram, TikTok, Facebook y YouTube se cambian en la pestaña Tienda → Datos de contacto; si un enlace está vacío, su misión no aparece. "Invita a un amigo": sus monedas son lo que gana quien invita.</p>
+     <p class="note">Las capturas de redes y las fotos se aprueban arriba. Los enlaces de Instagram, TikTok, Facebook y YouTube se cambian en la pestaña Tienda → Datos de contacto; si un enlace está vacío, su misión no aparece. "Invita a un amigo": sus tokens son lo que gana quien invita.</p>
      <p class="note">Cada día la app muestra las misiones "siempre", 3 diarias y 2 semanales que van rotando. Tipos: foto (la revisas tú), episode (terminar episodios), minutes (minutos vistos), stamp (sellos del pasaporte), care (cuidados distintos), feed (darle de comer), box (abrir cajas).</p></div>
     <div class="card wide"><h2>Amigos invitados</h2><div class="tw"><table id="tRef"></table></div>
      <p class="note">Cada fila es una cuenta nueva que entró con el código de otra persona. El código solo sirve en cuentas nuevas con el correo confirmado, una vez por persona y con tope por mes y en total.</p></div>
     <div class="card wide"><h2>Tienda de Colmillín (precios y caja)</h2><div class="tw"><table id="tPi"></table></div>
      <p class="note">"Tienda" lo muestra a la venta; "Caja" permite que salga en la caja misteriosa según su rareza. Los cambios se guardan al salir de cada casilla.</p></div>
-    <div class="card"><h2>Monedas, caja y avisos</h2><form id="fPet" class="dgrid" style="margin-top:0">
-     <label>Monedas por cuidado<input name="pet_care_pts" type="number" min="0" max="10"></label>
+    <div class="card"><h2>Tokens, caja y avisos</h2><form id="fPet" class="dgrid" style="margin-top:0">
+     <label>Tokens por cuidado<input name="pet_care_pts" type="number" min="0" max="10"></label>
      <label>Tope diario por cuidados<input name="pet_care_cap" type="number" min="0" max="50"></label>
      <label>Bono máximo de racha<input name="pet_streak_bonus_max" type="number" min="0" max="10"></label>
      <label>Premios del calendario (7 días)<input name="login_rewards" placeholder="1,1,2,2,3,3,8"></label>
@@ -332,19 +332,19 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <label>Racha para caja gratis (días)<input name="box_free_streak" type="number" min="1" max="60"></label>
      <label>Avisos máximos por día<input name="push_max_day" type="number" min="0" max="3"></label>
      <label>Fotos o capturas por día<input name="mission_photo_day" type="number" min="1" max="20"></label>
-     <label>Monedas para el amigo invitado<input name="ref_coins_friend" type="number" min="0" max="100"></label>
+     <label>Tokens para el amigo invitado<input name="ref_coins_friend" type="number" min="0" max="100"></label>
      <label>Amigos por mes (máximo)<input name="ref_max_month" type="number" min="0" max="50"></label>
      <label>Amigos en total (máximo)<input name="ref_max_total" type="number" min="0" max="500"></label>
      <label>Días para usar un código<input name="ref_days" type="number" min="1" max="60"></label>
      <label class="chk full"><input type="checkbox" name="push_missions_on"> Aviso de las 7 p. m. "Te faltan N misiones hoy"</label>
      <label class="full">Probabilidades de la caja (%)<input name="box_odds" placeholder='{"comun":70,"raro":22,"epico":7,"legendario":1}'></label>
-     <label class="full">Monedas por repetido<input name="box_dup" placeholder='{"comun":3,"raro":8,"epico":20,"legendario":60}'></label>
+     <label class="full">Tokens por repetido<input name="box_dup" placeholder='{"comun":3,"raro":8,"epico":20,"legendario":60}'></label>
      <label class="chk full"><input type="checkbox" name="push_on"> Avisos automáticos encendidos</label>
      <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Guardar</button><span class="note" id="petMsg" role="status"></span></div></form></div>
     <div class="card"><h2>Enviar un aviso a todos</h2><form id="fPush" class="dgrid" style="margin-top:0">
      <label class="full">Título<input name="title" maxlength="80" required placeholder="¡Colmillín estrenó sombrero! 🎩"></label>
      <label class="full">Mensaje<input name="body" maxlength="160" placeholder="Entra a verlo y gana una caja"></label>
-     <label class="full">Abre<select name="url"><option value="./#colmillin">Mi Colmillín</option><option value="./#episodios">Episodios</option><option value="./#puntos">Puntos</option><option value="./#tienda">Tienda</option><option value="./">Inicio</option></select></label>
+     <label class="full">Abre<select name="url"><option value="./#colmillin">Mi Colmillín</option><option value="./#episodios">Episodios</option><option value="./#puntos">Premios</option><option value="./#tienda">Tienda</option><option value="./">Inicio</option></select></label>
      <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Enviar aviso</button><span class="note" id="pushMsg" role="status"></span></div>
      <p class="note full" style="grid-column:1/-1">Llega solo a quienes activaron los avisos de Colmillín. Úsalo con medida (máximo uno al día).</p></form></div>
    </div>
@@ -360,10 +360,10 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <div class="tw"><table id="tPz"></table></div>
      <p class="note">Estados: <b>Oculto</b> (no se ve), <b>Próximamente</b> (se ve, sin boletos), <b>Abierto</b> (reciben boletos hasta la fecha límite), <b>Cerrado</b> (listo para sortear), <b>Sorteado</b>, <b>Entregado</b>. Los premios de <b>ejemplo</b> no se pueden sortear: edítalos con el premio real y quita la marca de ejemplo. El sorteo se hace al azar en el servidor; cada boleto es una oportunidad y queda guardada la semilla y la lista para auditarlo. Si gana un menor, el premio lo reclama un adulto (nombre, teléfono y aceptación de bases).</p></div>
     <div class="card wide"><h2>Niveles (curva, recompensas y nombres)</h2><div class="tw"><table id="tLv"></table></div>
-     <p class="note">La XP se gana sola en el servidor: cada moneda ganada por cuidar (×5), entrar cada día (×3), sellos (×3), minutos y episodios (×2) y misiones (×2) suma XP, con tope diario. Los cambios se guardan al salir de cada casilla.</p>
+     <p class="note">La XP se gana sola en el servidor: cada token ganado por cuidar (×5), entrar cada día (×3), sellos (×3), minutos y episodios (×2) y misiones (×2) suma XP, con tope diario. Los cambios se guardan al salir de cada casilla.</p>
      <form id="fXp" class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><label>Tope de XP por día <input name="xp_daily_cap" type="number" min="10" max="2000" style="width:90px"></label><label class="full">Multiplicadores <input name="xp_rates" style="width:330px"></label><button class="btn pri">Guardar</button><span class="note" id="xpMsg"></span></form></div>
     <div class="card"><h2>Desbloqueos de la tienda por nivel</h2><div class="tw"><table id="tLi"></table></div><p class="note">Nivel mínimo para comprar cada objeto. Quien ya lo tiene lo conserva.</p></div>
-    <div class="card"><h2>Misiones que dan boletos</h2><div class="tw"><table id="tLm"></table></div><p class="note">Boletos extra al cumplir la misión (la misión debe dar al menos 1 moneda).</p>
+    <div class="card"><h2>Misiones que dan boletos</h2><div class="tw"><table id="tLm"></table></div><p class="note">Boletos extra al cumplir la misión (la misión debe dar al menos 1 token).</p>
      <h2 style="margin-top:18px">Más XP</h2><div class="tw"><table id="tTop"></table></div></div>
     <div class="card wide"><h2>Bases del sorteo</h2><form id="fRules"><textarea name="body" id="rulesTx" rows="14" style="width:100%;font:inherit" maxlength="12000"></textarea>
      <div class="row" style="margin-top:6px"><button class="btn pri">Guardar bases</button><span class="note" id="rulesMsg"></span></div></form>
@@ -375,7 +375,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <div class="kpis" id="gmK"></div>
    <div class="grid">
     <div class="card"><h2>Valores y topes</h2><form id="fGm" class="row" style="flex-direction:column;align-items:stretch;gap:6px"></form>
-     <p class="note">Las monedas de juegos tienen tope diario; las partidas sin monedas no tienen límite. En cada juego: <b>min_s</b> duración mínima para dar monedas, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por moneda, <b>max</b> monedas por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
+     <p class="note">Los tokens de juegos tienen tope diario; las partidas sin tokens no tienen límite. En cada juego: <b>min_s</b> duración mínima para dar tokens, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por token, <b>max</b> tokens por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
      <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
    </div>
@@ -386,8 +386,14 @@ nav.tabs button{flex:none;scroll-snap-align:start}
     <div id="ccOrd"></div><p class="note">Cancelar devuelve el cacao y el inventario (y quita el boleto extra si era boleto). Los datos de entrega son privados: úsalos solo para enviar el premio.</p></div>
    <div class="grid">
     <div class="card"><h2>Premios de verdad (inventario y precio)</h2><div id="ccRw"></div><button class="btn" id="ccRwNew" type="button">+ Premio nuevo</button><p class="note"><b>cost</b> en cacao · <b>stock</b> vacío = sin límite · <b>per_user</b> máximo por persona · <b>cost_lps</b> costo real para el reporte.</p></div>
+    <div class="card"><h2>🔄 Cambio de tokens por cacao</h2><form id="tcF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
+     <label>Tokens por 1 cacao<input name="rate" type="number" min="1" max="1000" step="1" required style="width:110px"></label>
+     <label>Máximo de cacao por semana y persona<input name="week" type="number" min="0" max="100000" step="1" required style="width:130px"></label>
+     <label class="row"><input type="checkbox" name="on"> Cambio abierto</label>
+     <button class="btn">Guardar</button></form><p class="note" id="tcMsg"></p><div id="tcSt"></div>
+     <p class="note">Una sola dirección: tokens → cacao. <b>0</b> en el máximo semanal = sin límite (no recomendado: un jugador muy bueno podría pedir muchos premios). Por defecto 10 tokens = 1 cacao y 150 cacao por semana (ver <code>cacao_reglas.md</code>). La semana empieza el lunes, hora de Honduras.</p></div>
     <div class="card"><h2>Configuración (JSON)</h2><form id="ccCfg" style="display:flex;flex-direction:column;gap:6px">
-     <label>Fichas y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio, topes)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
+     <label>Tokens y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio, topes)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
      <label>Modo Reto<textarea name="r" rows="6" style="font:12px monospace"></textarea></label>
      <label>Fuentes de cacao<textarea name="c" rows="5" style="font:12px monospace"></textarea></label>
      <label>Invita amigos<textarea name="ref" rows="4" style="font:12px monospace"></textarea></label>
@@ -401,11 +407,11 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    </div>
    <div class="grid">
     <div class="card"><h2>Saldos (top 40)</h2><div id="ccTop"></div>
-     <form id="ccGive" class="row"><input name="nick" placeholder="Apodo exacto" required><select name="cur"><option value="f">fichas</option><option value="c">cacao</option></select><input name="amt" type="number" required style="width:90px" placeholder="±n"><input name="why" placeholder="Motivo"><button class="btn">Ajustar</button></form></div>
+     <form id="ccGive" class="row"><input name="nick" placeholder="Apodo exacto" required><select name="cur"><option value="f">tokens</option><option value="c">cacao</option></select><input name="amt" type="number" required style="width:90px" placeholder="±n"><input name="why" placeholder="Motivo"><button class="btn">Ajustar</button></form></div>
     <div class="card"><h2>Últimas partidas</h2><div id="ccRuns" style="max-height:420px;overflow:auto"></div></div>
    </div>
    <div class="grid">
-    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div><p class="note">Válido = entró con el código, no está marcado 🚩 y terminó al menos 1 partida validada. Cada 10 válidos = 1 boleto directo al Giveaway (máximo 6, aparte de los 20). El tope de 2 amigos por semana solo aplica a fichas y cacao.</p></div>
+    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div><p class="note">Válido = entró con el código, no está marcado 🚩 y terminó al menos 1 partida validada. Cada 10 válidos = 1 boleto directo al Giveaway (máximo 6, aparte de los 20). El tope de 2 amigos por semana solo aplica a tokens y cacao.</p></div>
     <div class="card"><h2>Referidos recientes</h2><div id="ccRefL" style="max-height:420px;overflow:auto"></div><p class="note">🚩 = marcado (mismo teléfono o sospechoso): no recibe premios.</p></div>
    </div>
   </section>
@@ -541,7 +547,7 @@ function editOp(o){o=o||{place_id:$('oF').value||(PLS[0]||{}).id,type:'Tour',sta
   `<label class="full">Descripción corta<textarea name="descr" maxlength="300">${esc(o.descr||'')}</textarea></label>`+
   inp('whatsapp','WhatsApp (con o sin 504)',o.whatsapp,'inputmode=tel')+inp('phone','Teléfono',o.phone)+inp('instagram','Instagram (usuario)',o.instagram)+inp('website','Sitio web',o.website)+
   `<label>Precio<select name="price"><option value="">—</option>${[1,2,3].map(n=>`<option value="${n}" ${o.price==n?'selected':''}>${'$'.repeat(n)}</option>`).join('')}</select></label>`+inp('sort','Orden',o.sort,'type=number')+
-  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Puntos por sello',o.stamp_points,'type=number min=0 max=100')+
+  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Tokens por sello',o.stamp_points,'type=number min=0 max=100')+
   `<label class="chk"><input type="checkbox" name="active" ${o.active?'checked':''}> Visible en la app</label>`+(o.id?`<label class="chk"><button type="button" class="btn" id="delO" style="color:var(--critical)">Eliminar empresa</button></label>`:''),
   async fd=>{const {error}=await SB.rpc('admin_save_operator',{p:{...fd,id:o.id||null}});if(error)throw error});
  const del=$('delO');if(del)del.onclick=async()=>{if(!confirm(`¿Eliminar "${o.name}"? Se borran también sus sellos.`))return;const {error}=await SB.rpc('admin_delete',{kind:'operator',key:String(o.id)});if(error)return alert(error.message);$('dlg').close();loadLug()}}
@@ -566,7 +572,7 @@ function showQR(o){const url=`https://hondurassecreta.online/?sello=${o.stamp_co
  const n=q.getModuleCount(),cell=12,pad=4*cell,W=n*cell+pad*2,H=W+190;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#14204a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(pad+k*cell,pad+r*cell,cell,cell);
  x.textAlign='center';x.font='800 34px "Baloo 2",sans-serif';x.fillText('Pasaporte Secreto',W/2,W+40);x.font='700 24px Nunito,sans-serif';x.fillStyle='#5b6583';
- x.fillText(o.name.slice(0,34),W/2,W+80);x.fillText('Escanéame y gana +'+o.stamp_points+' puntos',W/2,W+116);x.font='800 26px monospace';x.fillStyle='#14204a';x.fillText(o.stamp_code,W/2,W+160);
+ x.fillText(o.name.slice(0,34),W/2,W+80);x.fillText('Escanéame y gana +'+o.stamp_points+' tokens',W/2,W+116);x.font='800 26px monospace';x.fillStyle='#14204a';x.fillText(o.stamp_code,W/2,W+160);
  const g=x.createLinearGradient(0,0,W,0);['#41924a','#2a9fd8','#1e589d','#8a3fa8','#cb194e','#ec7a0e','#f4b10e'].forEach((h,i)=>g.addColorStop(i/6,h));x.fillStyle=g;x.fillRect(0,H-14,W,14);
  const logo=new Image();logo.onload=()=>{const lw=W*.26,lh=logo.height*lw/logo.width;x.fillStyle='#fff';x.fillRect(W/2-lw/2-10,pad+n*cell/2-lh/2-8,lw+20,lh+16);x.drawImage(logo,W/2-lw/2,pad+n*cell/2-lh/2,lw,lh)};logo.src='img/logo.png';
  $('qrBox').innerHTML='';$('qrBox').appendChild(c);$('qrDl').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`QR-sello-${o.name.replace(/[^\w]+/g,'-')}.png`;a.click()};$('qrDlg').showModal()}
@@ -587,7 +593,7 @@ function editPr(p){p=p||{status:'venta',sort:PRD.length+1,active:true};
   async fd=>{const {error}=await SB.rpc('admin_save_product',{p:{...fd,id:p.id||null}});if(error)throw error;await loadShp()});bindDel('product',p.id,p.name)}
 function editNw(n){n=n||{kind:'video',active:true,url:'#episodios'};
  form(n.id?'Editar novedad':'Nueva novedad',`<label>Tipo<select name="kind">${Object.keys(NKD).map(k=>`<option value="${k}" ${k===n.kind?'selected':''}>${NKD[k]}</option>`).join('')}</select></label>`+
-  `<label>Al tocarla abre<select name="url">${[['#episodios','Episodios'],['#turismo','Turismo'],['#tienda','Tienda'],['#puntos','Puntos'],['','Nada']].map(([v,t])=>`<option value="${v}" ${v===(n.url||'')?'selected':''}>${t}</option>`).join('')}${n.url&&!/^#/.test(n.url)?`<option value="${esc(n.url)}" selected>${esc(n.url)}</option>`:''}</select></label>`+
+  `<label>Al tocarla abre<select name="url">${[['#episodios','Episodios'],['#turismo','Turismo'],['#tienda','Tienda'],['#puntos','Premios'],['','Nada']].map(([v,t])=>`<option value="${v}" ${v===(n.url||'')?'selected':''}>${t}</option>`).join('')}${n.url&&!/^#/.test(n.url)?`<option value="${esc(n.url)}" selected>${esc(n.url)}</option>`:''}</select></label>`+
   inp('title','Título',n.title,'required maxlength=90 full')+`<label class="full">Texto corto<textarea name="body" maxlength="300">${esc(n.body||'')}</textarea></label>`+imgF(n.img)+
   `<label class="chk"><input type="checkbox" name="active" ${n.active?'checked':''}> Visible en la app</label>`+delBtn(n.id,'novedad'),
   async fd=>{const {error}=await SB.rpc('admin_save_news',{p:{...fd,id:n.id||null}});if(error)throw error;await loadShp()});bindDel('news',n.id,n.title)}
@@ -615,8 +621,8 @@ async function openUser(id){$('uBody').innerHTML='<p class="empty">Cargando…</
  <div class="usec"><h3>Sellos del Pasaporte</h3>${li(d.stamps,s=>`<li>${esc(s.business)}<span>${dth(s.at)}</span></li>`,'Todavía no tiene sellos.')}</div>
  <div class="usec"><h3>Movimientos de puntos</h3>${li(d.log,l=>`<li><div>${esc(KIND[l.kind]||l.kind)}${l.episode?' · '+esc(l.episode):''}<br><span>${dth(l.at)}</span></div><b>+${fmt(l.amount)}</b></li>`,'Sin movimientos.')}</div>
  <div class="usec"><h3>Actividad reciente</h3>${li(d.activity,a=>`<li><div>${esc(ACT[a.type]||a.type)}${a.target?' · '+esc(a.target):''}<br><span>${esc(a.device||'')} ${esc(a.os||'')}</span></div><span>${dth(a.at)}</span></li>`,'Sin actividad registrada.')}</div>
- <div class="usec"><h3>Regalar puntos</h3><div class="give"><input id="gAmt" type="number" min="1" max="500" value="10" aria-label="Puntos a regalar"><button class="btn pri" id="gGo">🎁 Regalar puntos</button><span class="note" id="gMsg" role="status"></span></div></div>
- ${d.is_admin?'':`<div class="danger"><h3 style="margin:0 0 6px;color:var(--critical)">Borrar usuario</h3><p class="note" style="margin:0 0 8px">Borra la cuenta, sus puntos, minutos, cupones y sellos. No se puede deshacer. Las visitas quedan en las estadísticas sin nombre.</p><button class="btn" id="uDel" style="color:var(--critical);box-shadow:inset 0 0 0 2px #f3c2c2">🗑 Borrar a ${esc(d.name||d.email)}</button></div>`}`;
+ <div class="usec"><h3>Regalar puntos</h3><div class="give"><input id="gAmt" type="number" min="1" max="500" value="10" aria-label="Tokens a regalar"><button class="btn pri" id="gGo">🎁 Regalar puntos</button><span class="note" id="gMsg" role="status"></span></div></div>
+ ${d.is_admin?'':`<div class="danger"><h3 style="margin:0 0 6px;color:var(--critical)">Borrar usuario</h3><p class="note" style="margin:0 0 8px">Borra la cuenta, sus tokens, cacao, minutos, cupones y sellos. No se puede deshacer. Las visitas quedan en las estadísticas sin nombre.</p><button class="btn" id="uDel" style="color:var(--critical);box-shadow:inset 0 0 0 2px #f3c2c2">🗑 Borrar a ${esc(d.name||d.email)}</button></div>`}`;
  $('gGo').onclick=async()=>{const n=+$('gAmt').value;if(!(n>=1&&n<=500)){$('gMsg').textContent='Escribe entre 1 y 500';return}
   if(!confirm(`¿Regalar ${n} puntos a ${d.name||d.email}?`))return;$('gGo').disabled=true;const {error}=await SB.rpc('admin_give_points',{uid:id,amt:n});$('gGo').disabled=false;
   if(error){$('gMsg').textContent=error.message;return}await loadAll();openUser(id)};
@@ -667,7 +673,7 @@ $('addEp').onclick=()=>{EPS.push({id:'',title:'',series:'Colmillín y sus amigos
 function drawRes(){const t=S.totals;const K=[
  ['Visitantes únicos',t.visitors,'personas distintas','#2a9fd8'],['Visitas',t.visits,`${fmt(t.app_visits)} desde la app instalada`,'#1e589d'],
  ['Clics y acciones',t.clicks,'toques dentro de la app','#8a3fa8'],['Usuarios',t.users_total,`+${fmt(t.users_new)} en el periodo`,'#cb194e'],
- ['Episodios terminados',t.completions,'por usuarios con cuenta','#ec7a0e'],['Puntos entregados',t.points_issued,`${fmt(t.points_redeemed)} canjeados`,'#f4b10e'],
+ ['Episodios terminados',t.completions,'por usuarios con cuenta','#ec7a0e'],['Tokens entregados',t.points_issued,`${fmt(t.points_redeemed)} canjeados`,'#f4b10e'],
  ['Cupones',t.coupons,'canjeados en el periodo','#41924a'],['Instalaciones',t.installs,'agregada a inicio (Android)','#2a9fd8'],
  ['Avisos activados',t.notif_optins,'personas que quieren avisos','#8a3fa8'],['Contactos a operadores',t.contacts,'clics en Contactar','#cb194e'],
  ['Países',t.countries,'con al menos una visita','#41924a'],['Minutos vistos',t.watch_minutes,`por ${fmt(t.watch_viewers)} personas`,'#ec7a0e']];
@@ -689,7 +695,7 @@ function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th
 const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';
 function drawUsers(){const q=$('uq').value.trim().toLowerCase();
  const rows=U.filter(u=>!q||[u.name,u.email,u.country,cname(u.country)].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const A=a[sortU.k],B=b[sortU.k];return (A>B?1:A<B?-1:0)*sortU.d});
- const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Puntos','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin'],['','']];
+ const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Tokens','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin'],['','']];
  $('tUsr').innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[2]||''}" data-k="${h[0]}">${h[1]}${sortU.k===h[0]?(sortU.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
  (rows.map(u=>`<tr><td><img class="av" src="img/av_${({hero:'colmillin',p_kevin:'kevin',p_camila:'camila',p_lucia:'lucia',p_dulce:'dulce',p_apawsa:'apawsa'})[u.avatar]||'colmillin'}.webp" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.minutes)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td><td><button class="btn pri" data-ver="${u.id}">Ver ficha</button></td></tr>`).join('')||'<tr><td colspan="12" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
 $('tUsr').onclick=e=>{const v=e.target.closest('[data-ver]');if(v)return openUser(v.dataset.ver);const th=e.target.closest('th[data-k]');if(th&&!th.dataset.k)return;if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
@@ -698,7 +704,7 @@ $('tUsr').onchange=async e=>{const c=e.target.closest('[data-adm]');if(!c)return
  const {error}=await SB.rpc('admin_set_admin',{uid:c.dataset.adm,val:c.checked});if(error){alert(error.message);c.checked=!c.checked}else{const u=U.find(x=>x.id===c.dataset.adm);if(u)u.is_admin=c.checked}};
 $('uq').oninput=drawUsers;
 function drawCup(){const q=$('cq').value.trim().toLowerCase();const rows=C.filter(c=>!q||[c.code,c.user_name,c.email,c.reward].join(' ').toLowerCase().includes(q));
- $('tCup').innerHTML=`<thead><tr><th>Código</th><th>Recompensa</th><th class="n">Puntos</th><th>Usuario</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>`+
+ $('tCup').innerHTML=`<thead><tr><th>Código</th><th>Recompensa</th><th class="n">Cacao</th><th>Usuario</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>`+
  (rows.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.reward)}</td><td class="n">${fmt(c.cost)}</td><td>${esc(c.user_name||'—')}<br><span class="note">${esc(c.email)}</span></td><td>${dt(c.created_at)}</td><td>${c.used_at?`<span class="pill g">Usado ${dt(c.used_at)}</span>`:`<button class="btn" data-use="${c.id}">Marcar como usado</button>`}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Todavía no hay cupones</td></tr>')+'</tbody>'}
 $('cq').oninput=drawCup;
 $('tCup').onclick=async e=>{const b=e.target.closest('[data-use]');if(!b||!confirm('¿Marcar este cupón como usado?'))return;
@@ -706,19 +712,19 @@ $('tCup').onclick=async e=>{const b=e.target.closest('[data-use]');if(!b||!confi
 function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
  const blob=new Blob(['\ufeff'+[head.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Puntos','Minutos','Episodios terminados','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.minutes,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
-$('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Puntos','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
+$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Tokens','Minutos','Episodios terminados','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.minutes,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
+$('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Cacao','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
 /* ---------- Mi Colmillín: fotos, misiones, tienda, ajustes y avisos ---------- */
 let MSS=[],PIS=[];const RRZ={comun:'Común',raro:'Raro',epico:'Épico',legendario:'Legendario'};
 async function loadPet(){const [k,m,i,st]=await Promise.all([SB.rpc('admin_pet_stats'),SB.rpc('admin_missions'),SB.rpc('admin_pet_items'),SB.from('settings').select('key,value')]);
- const K=k.data||{};$('petK').innerHTML=[['Mascotas creadas',K.pets,'#cb194e'],['Cuidaron hoy',K.active_today,'#41924a'],['Fotos por revisar',K.pending_photos,'#ec7a0e'],['Cajas abiertas hoy',K.boxes_today,'#8a3fa8'],['Monedas gastadas (total)',K.spent_total,'#f4b10e'],['Avisos activos',K.push_subs,'#2a9fd8'],['Avisos enviados hoy',K.push_sent_today,'#1e589d']]
+ const K=k.data||{};$('petK').innerHTML=[['Mascotas creadas',K.pets,'#cb194e'],['Cuidaron hoy',K.active_today,'#41924a'],['Fotos por revisar',K.pending_photos,'#ec7a0e'],['Cajas abiertas hoy',K.boxes_today,'#8a3fa8'],['Tokens gastados (total)',K.spent_total,'#f4b10e'],['Avisos activos',K.push_subs,'#2a9fd8'],['Avisos enviados hoy',K.push_sent_today,'#1e589d']]
   .map(([l,v,c])=>`<div class="kpi" style="--k:${c}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
  $('petBadge').hidden=!K.pending_photos;$('petBadge').textContent=K.pending_photos||'';
  MSS=m.data||[];PIS=i.data||[];
  const F=$('fPet').elements;(st.data||[]).forEach(x=>{const e=F[x.key];if(!e)return;if(e.type==='checkbox')e.checked=x.value==='true';else e.value=x.value||''});
  drawMs();drawPi();loadPh();loadRef()}
 async function loadRef(){const {data,error}=await SB.rpc('admin_referrals');const L=data||[];
- $('tRef').innerHTML=`<thead><tr><th>Fecha</th><th>Invitó</th><th>Amigo nuevo</th><th class="n">Monedas (invitó / amigo)</th><th class="n">Total de esa persona</th></tr></thead><tbody>`+(error?`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`:L.map(r=>`<tr><td>${dt(r.at)}</td><td>${esc(r.inviter||'—')}</td><td>${esc(r.friend||'—')}</td><td class="n">${r.coins_inviter} / ${r.coins_friend}</td><td class="n">${r.inviter_total}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Todavía nadie invitó amigos.</td></tr>')+'</tbody>'}
+ $('tRef').innerHTML=`<thead><tr><th>Fecha</th><th>Invitó</th><th>Amigo nuevo</th><th class="n">Tokens (invitó / amigo)</th><th class="n">Total de esa persona</th></tr></thead><tbody>`+(error?`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`:L.map(r=>`<tr><td>${dt(r.at)}</td><td>${esc(r.inviter||'—')}</td><td>${esc(r.friend||'—')}</td><td class="n">${r.coins_inviter} / ${r.coins_friend}</td><td class="n">${r.inviter_total}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Todavía nadie invitó amigos.</td></tr>')+'</tbody>'}
 async function loadPh(){const el=$('phList');el.innerHTML='<p class="note">Cargando…</p>';const {data,error}=await SB.rpc('admin_mission_queue',{st:$('phSt').value});
  if(error){el.innerHTML=`<p class="note">${esc(error.message)}</p>`;return}const L=data||[];
  if(!L.length){el.innerHTML='<p class="empty">No hay fotos aquí. 🎉</p>';return}
@@ -734,7 +740,7 @@ async function loadPh(){const el=$('phList');el.innerHTML='<p class="note">Carga
  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar esta foto para siempre?'))return;const {error}=await SB.storage.from('misiones').remove([b.dataset.del]);if(error)return alert(error.message);loadPh()})}
 $('phSt').onchange=loadPh;
 const PER={daily:'Diaria',weekly:'Semanal',once:'Una vez'};const MKIND={photo:'Foto',social:'Captura de redes'};
-function drawMs(){$('tMs').innerHTML=`<thead><tr><th></th><th>Misión</th><th>Tipo</th><th>Período</th><th class="n">Meta</th><th class="n">Monedas</th><th>Visible</th><th></th></tr></thead><tbody>`+
+function drawMs(){$('tMs').innerHTML=`<thead><tr><th></th><th>Misión</th><th>Tipo</th><th>Período</th><th class="n">Meta</th><th class="n">Tokens</th><th>Visible</th><th></th></tr></thead><tbody>`+
  (MSS.map(m=>`<tr><td>${esc(m.icon||'⭐')}</td><td><b>${esc(m.title)}</b>${m.always?' <span class="pill">siempre</span>':''}<br><span class="note">${esc(m.descr||'')}</span></td><td>${esc(m.kind)}</td><td>${PER[m.period]||m.period}</td><td class="n">${m.target}</td><td class="n">${m.points}</td><td>${m.active?'Sí':'<span class="pill r">Oculta</span>'}</td><td><button class="btn" data-em="${esc(m.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin misiones.</td></tr>')+'</tbody>';
  $('tMs').querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>editMs(MSS.find(x=>x.id===b.dataset.em)))}
 function editMs(m){m=m||{kind:'photo',period:'daily',target:1,points:8,sort:100,active:true,icon:'📸'};
@@ -742,7 +748,7 @@ function editMs(m){m=m||{kind:'photo',period:'daily',target:1,points:8,sort:100,
   `<label>Tipo<select name="kind">${['photo','social','episode','minutes','stamp','care','feed','box','streak','profile','install','push','trivia','chest','ref'].map(k=>`<option ${k===m.kind?'selected':''}>${k}</option>`).join('')}</select></label>`+
   `<label>Período<select name="period"><option value="daily" ${m.period==='daily'?'selected':''}>Diaria</option><option value="weekly" ${m.period==='weekly'?'selected':''}>Semanal</option><option value="once" ${m.period==='once'?'selected':''}>Una vez por cuenta</option></select></label>`+
   `<label>Red (solo capturas)<select name="net"><option value="">—</option>${['instagram','tiktok','facebook','youtube'].map(k=>`<option ${k===m.net?'selected':''}>${k}</option>`).join('')}</select></label>`+
-  inp('icon','Ícono (emoji)',m.icon,'maxlength=8')+inp('target','Meta (cantidad)',m.target,'type=number min=1 max=600')+inp('points','Monedas',m.points,'type=number min=0 max=200')+inp('sort','Orden',m.sort,'type=number')+
+  inp('icon','Ícono (emoji)',m.icon,'maxlength=8')+inp('target','Meta (cantidad)',m.target,'type=number min=1 max=600')+inp('points','Tokens',m.points,'type=number min=0 max=200')+inp('sort','Orden',m.sort,'type=number')+
   `<label class="chk"><input type="checkbox" name="always" ${m.always?'checked':''}> Mostrar siempre</label><label class="chk"><input type="checkbox" name="active" ${m.active!==false?'checked':''}> Visible</label>`,
   async fd=>{const {error}=await SB.rpc('admin_save_mission',{p:{...fd,id:m.id||''}});if(error)throw error;loadPet()})}
 $('addMs').onclick=()=>editMs();
@@ -788,16 +794,16 @@ async function loadLvl(){const {data,error}=await SB.rpc('admin_lvl_overview');i
  $('tPz').querySelectorAll('[data-px]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar este premio?'))return;const {error}=await SB.rpc('admin_delete_prize',{pid:+b.dataset.px});if(error)return alert(error.message);loadLvl()});
  $('tPz').querySelectorAll('[data-wm]').forEach(s=>s.onchange=async()=>{let why=null;if(s.value==='anulado'){why=prompt('Motivo (por ejemplo: no reclamó a tiempo)');if(why===null){loadLvl();return}}
   const {error}=await SB.rpc('admin_prize_mark',{did:+s.dataset.wm,st:s.value,why});if(error)alert(error.message);loadLvl()});
- $('tLv').innerHTML=`<thead><tr><th class="n">Nivel</th><th>Ícono</th><th>Nombre</th><th>Nombre en inglés</th><th class="n">XP total</th><th class="n">Monedas</th><th class="n">Boletos</th><th class="n">Cajas</th><th>Premio extra (texto)</th><th class="n">Personas</th></tr></thead><tbody>`+
+ $('tLv').innerHTML=`<thead><tr><th class="n">Nivel</th><th>Ícono</th><th>Nombre</th><th>Nombre en inglés</th><th class="n">XP total</th><th class="n">Tokens</th><th class="n">Boletos</th><th class="n">Cajas</th><th>Premio extra (texto)</th><th class="n">Personas</th></tr></thead><tbody>`+
   LVO.levels.map(l=>`<tr data-lv="${l.lvl}"><td class="n"><b>${l.lvl}</b></td><td><input class="pi-in" name="icon" value="${esc(l.icon)}" style="width:52px" aria-label="Ícono"></td><td><input class="pi-in" name="name" value="${esc(l.name)}" maxlength="40" aria-label="Nombre"></td><td><input class="pi-in" name="name_en" value="${esc(l.name_en||'')}" maxlength="40" aria-label="Nombre en inglés"></td>
-   <td class="n"><input class="pi-in" type="number" name="xp" value="${l.xp}" ${l.lvl===1?'disabled':''} style="width:80px" aria-label="XP"></td><td class="n"><input class="pi-in" type="number" name="coins" value="${l.coins}" style="width:70px" aria-label="Monedas"></td>
+   <td class="n"><input class="pi-in" type="number" name="xp" value="${l.xp}" ${l.lvl===1?'disabled':''} style="width:80px" aria-label="XP"></td><td class="n"><input class="pi-in" type="number" name="coins" value="${l.coins}" style="width:70px" aria-label="Tokens"></td>
    <td class="n"><input class="pi-in" type="number" name="tickets" value="${l.tickets}" min="0" max="20" style="width:60px" aria-label="Boletos"></td><td class="n"><input class="pi-in" type="number" name="gift_boxes" value="${l.gift_boxes}" min="0" max="10" style="width:60px" aria-label="Cajas"></td>
    <td><input class="pi-in" name="perk" value="${esc(l.perk||'')}" maxlength="120" aria-label="Premio extra"><input type="hidden" name="perk_en" value="${esc(l.perk_en||'')}"></td><td class="n">${fmt(l.people)}</td></tr>`).join('')+'</tbody>';
  $('tLv').querySelectorAll('tr[data-lv]').forEach(r=>r.querySelectorAll('input').forEach(e=>e.onchange=async()=>{const p={lvl:+r.dataset.lv};r.querySelectorAll('input').forEach(x=>p[x.name]=x.value);
   e.style.outline='2px solid #f4b10e';const {error}=await SB.rpc('admin_save_level',{p});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)}));
  $('tLi').innerHTML=`<thead><tr><th></th><th>Objeto</th><th class="n">Precio</th><th class="n">Nivel</th></tr></thead><tbody>`+LVO.items.filter(i=>i.cost>0).map(i=>`<tr><td><img class="thumb" src="img/pet/${esc(i.img)}.webp" alt="" style="object-fit:contain;background:var(--bg)"></td><td>${esc(i.name)}</td><td class="n">${i.cost}</td><td class="n"><input class="pi-in" type="number" min="1" max="99" value="${i.min_level}" data-il="${esc(i.id)}" style="width:60px" aria-label="Nivel mínimo"></td></tr>`).join('')+'</tbody>';
  $('tLi').querySelectorAll('[data-il]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_item_level',{item:e.dataset.il,lvl:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
- $('tLm').innerHTML=`<thead><tr><th>Misión</th><th class="n">Monedas</th><th class="n">Boletos</th></tr></thead><tbody>`+LVO.missions.map(m=>`<tr><td>${esc(m.icon||'')} ${esc(m.title)} <span class="note">${m.period==='weekly'?'semanal':'diaria'}</span></td><td class="n">${m.points}</td><td class="n"><input class="pi-in" type="number" min="0" max="10" value="${m.tickets}" data-mt="${esc(m.id)}" style="width:60px" aria-label="Boletos"></td></tr>`).join('')+'</tbody>';
+ $('tLm').innerHTML=`<thead><tr><th>Misión</th><th class="n">Tokens</th><th class="n">Boletos</th></tr></thead><tbody>`+LVO.missions.map(m=>`<tr><td>${esc(m.icon||'')} ${esc(m.title)} <span class="note">${m.period==='weekly'?'semanal':'diaria'}</span></td><td class="n">${m.points}</td><td class="n"><input class="pi-in" type="number" min="0" max="10" value="${m.tickets}" data-mt="${esc(m.id)}" style="width:60px" aria-label="Boletos"></td></tr>`).join('')+'</tbody>';
  $('tLm').querySelectorAll('[data-mt]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_mission_tickets',{mid:e.dataset.mt,n:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
  $('tTop').innerHTML=`<thead><tr><th>Nombre</th><th class="n">Nivel</th><th class="n">XP</th><th class="n">Boletos</th></tr></thead><tbody>`+(LVO.top.map(t=>`<tr><td>${esc(t.name||'—')}</td><td class="n">${t.level}</td><td class="n">${fmt(t.xp)}</td><td class="n">${t.tickets}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Sin datos</td></tr>')+'</tbody>';
  if(document.activeElement!==$('rulesTx'))$('rulesTx').value=LVO.rules||'';
@@ -821,7 +827,7 @@ setTimeout(()=>{SB.auth.getSession().then(({data})=>{if(data.session)loadLvl().c
 /* ---------- juegos ---------- */
 const GMN={vuelo:'🦜 Vuelo',atrapa:'🫓 Atrapa',memoria:'🃏 Memoria',trivia:'❓ Trivia'};
 async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(error){$('gmRk').textContent=error.message;return}const s=data.settings||{},t=data.today||{};
- $('gmK').innerHTML=[['Partidas hoy',t.plays],['Jugadores hoy',t.players],['Monedas hoy',t.coins],['Rechazadas hoy',t.rejected],['Boletos esta semana',data.awards]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${fmt(v||0)}</b></div>`).join('');
+ $('gmK').innerHTML=[['Partidas hoy',t.plays],['Jugadores hoy',t.players],['Tokens hoy',t.coins],['Rechazadas hoy',t.rejected],['Boletos esta semana',data.awards]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${fmt(v||0)}</b></div>`).join('');
  $('fGm').innerHTML=Object.keys(s).filter(k=>k!=='games_week_reset').sort().map(k=>`<label>${esc(k)} <input name="${esc(k)}" value="${esc(s[k])}" maxlength="200" style="width:100%"></label>`).join('')+'<button class="btn pri">Guardar</button><span class="note" id="gmMsg"></span>';
  $('gmRk').innerHTML=Object.keys(GMN).map(g=>`<b>${GMN[g]}</b><ol>${(data.rank[g]||[]).map(r=>`<li>${esc(r.nick)} · <b>${r.best}</b></li>`).join('')||'<li class="note">Sin partidas</li>'}</ol>`).join('')+`<p class="note">Semana desde ${dt(data.week_from)}</p>`;
  $('fGm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);let bad='';for(const [k,v] of fd){const {error}=await SB.rpc('admin_set_setting',{k,v:String(v)});if(error)bad=error.message}$('gmMsg').textContent=bad||'✓ Guardado';loadGames()}}
@@ -866,24 +872,28 @@ document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.c
 function labelTables(root){(root||document).querySelectorAll('.tw table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
  t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(td.colSpan>1)return;const l=h[i]||'';if(td.dataset.l!==l)td.dataset.l=l}))})}
 
-/* ---------- Fichas y cacao (supabase/15_cacao.sql, 16_referidos.sql) ---------- */
+/* ---------- Tokens y cacao (supabase/15_cacao.sql, 16_referidos.sql) ---------- */
 let CCD=null,CCU=[];
 const ccT=(rows,cols)=>rows.length?`<div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin datos</div>';
 const ccD=d=>d?new Date(d).toLocaleString('es-HN',{dateStyle:'short',timeStyle:'short'}):'';
 async function loadCacao(){const [a,o,r]=await Promise.all([SB.rpc('fichas_admin'),SB.rpc('cacao_admin_orders',{st:$('ccOSt').value}),SB.rpc('ref_admin')]);
  if(a.error){$('ccK').innerHTML=`<div class="empty">${esc(a.error.message)}</div>`;return}const d=CCD=a.data,t=d.today||{};
  const open=(o.data||[]).filter(x=>x.status==='pendiente').length;const bd=$('ccBadge');bd.hidden=!open;bd.textContent=open;
- $('ccK').innerHTML=[['Partidas hoy',t.plays,'#2a9fd8'],['Jugadores hoy',t.players,'#41924a'],['Fichas usadas hoy',t.bet,'#8a3fa8'],['Fichas devueltas hoy',t.paid,'#ec7a0e'],['Cacao de juegos hoy',t.cacao,'#7a4a24'],['Pedidos pendientes',open,'#cb194e']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
+ $('ccK').innerHTML=[['Partidas hoy',t.plays,'#2a9fd8'],['Jugadores hoy',t.players,'#41924a'],['Tokens usados hoy',t.bet,'#8a3fa8'],['Tokens devueltos hoy',t.paid,'#ec7a0e'],['Cacao de juegos hoy',t.cacao,'#7a4a24'],['Pedidos pendientes',open,'#cb194e']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
  $('ccOrd').innerHTML=ccT(o.data||[],[['Fecha',x=>ccD(x.at)],['Premio',x=>esc(x.reward)+' · '+x.cost+' 🍫'],['Usuario',x=>esc(x.nick||x.user)],['Adulto',x=>esc(x.adult||'')+'<br>'+esc(x.phone||'')],['Dirección',x=>esc(x.address||'—')],
   ['Estado',x=>`<select data-ord="${x.id}">${['pendiente','preparando','enviado','entregado','cancelado'].map(v=>`<option ${v===x.status?'selected':''}>${v}</option>`).join('')}</select>${x.note?`<br><small>${esc(x.note)}</small>`:''}`]]);
  $('ccRw').innerHTML=ccT(d.rewards||[],[['Premio',x=>`<img src="${esc(x.img||'')}" alt="" style="width:34px;vertical-align:middle"> ${esc(x.name)}`],['Cacao',x=>x.cost],['Stock',x=>x.stock??'∞'],['Por persona',x=>x.per_user],['L',x=>x.cost_lps??''],['Activo',x=>x.active?'✓':'—'],['',x=>`<button class="btn" data-rw="${esc(x.id)}" type="button">Editar</button>`]]);
  const f=$('ccCfg');f.f.value=JSON.stringify(d.fichas_cfg,null,1);f.r.value=JSON.stringify(d.reto,null,1);f.c.value=JSON.stringify(d.cacao_cfg,null,1);f.ref.value=JSON.stringify((r.data||{}).cfg||{},null,1);f.on.checked=String(d.real_on)==='true';
- $('ccKind').innerHTML=ccT(d.by_kind||[],[['Tipo',x=>x.kind+(x.game?' · '+x.game:'')],['Nivel',x=>x.lvl||''],['Partidas',x=>fmt(x.plays)],['Ganadas',x=>fmt(x.won)],['Retorno fichas',x=>(x.rtp??'—')+' %'],['Cacao',x=>fmt(x.cacao||0)],['Rechazadas',x=>x.rejected]]);
+ $('ccKind').innerHTML=ccT(d.by_kind||[],[['Tipo',x=>x.kind+(x.game?' · '+x.game:'')],['Nivel',x=>x.lvl||''],['Partidas',x=>fmt(x.plays)],['Ganadas',x=>fmt(x.won)],['Retorno tokens',x=>(x.rtp??'—')+' %'],['Cacao',x=>fmt(x.cacao||0)],['Rechazadas',x=>x.rejected]]);
  $('ccWk').innerHTML=ccT(d.weeks||[],[['Semana',x=>x.week],['Cacao emitido',x=>fmt(x.emitted)],['Canjeado',x=>fmt(x.redeemed)],['Usuarios',x=>x.users],['Por fuente',x=>Object.entries(x.by_src||{}).map(([k,v])=>`${k} ${v}`).join(' · ')],['Costo premios (L)',x=>fmt((d.week_cost||[]).filter(c=>c.week===x.week).reduce((a,c)=>a+(+c.lps||0),0))]]);
- CCU=d.top||[];$('ccTop').innerHTML=ccT(CCU,[['Apodo',x=>esc(x.nick)],['Nombre',x=>esc(x.name||'')],['Fichas',x=>fmt(x.fichas)],['Cacao',x=>fmt(x.cacao)]]);
- $('ccRuns').innerHTML=ccT(d.runs||[],[['Hora',x=>ccD(x.started_at)],['Apodo',x=>esc(x.nick)],['Juego',x=>x.kind==='cruza'?'¡Cruzá! '+x.lvl:'Reto '+x.game+' '+x.lvl],['Fichas',x=>x.bet+' → '+(x.payout||0)],['Paso/crash',x=>x.step+' / '+(x.crash??'·')],['Estado',x=>x.status+(x.why?' ('+esc(x.why)+')':'')],['Cacao',x=>x.cacao||0]]);
+ CCU=d.top||[];$('ccTop').innerHTML=ccT(CCU,[['Apodo',x=>esc(x.nick)],['Nombre',x=>esc(x.name||'')],['Tokens',x=>fmt(x.fichas)],['Cacao',x=>fmt(x.cacao)]]);
+ $('ccRuns').innerHTML=ccT(d.runs||[],[['Hora',x=>ccD(x.started_at)],['Apodo',x=>esc(x.nick)],['Juego',x=>x.kind==='cruza'?'¡Cruzá! '+x.lvl:'Reto '+x.game+' '+x.lvl],['Tokens',x=>x.bet+' → '+(x.payout||0)],['Paso/crash',x=>x.step+' / '+(x.crash??'·')],['Estado',x=>x.status+(x.why?' ('+esc(x.why)+')':'')],['Cacao',x=>x.cacao||0]]);
  const R=r.data||{};$('ccRefTop').innerHTML=ccT(R.top||[],[['Apodo',x=>esc(x.nick)],['Invitados',x=>x.total],['✅ Válidos (jugaron)',x=>x.valid||0],['⏳ Pendientes',x=>x.pending||0],['🎟️ Boletos',x=>(x.tk||0)+'/6'],['Activos',x=>x.active],['Nivel 10',x=>x.l10],['🚩',x=>x.flagged],['Cacao',x=>x.cacao||0]]);
  $('ccRefL').innerHTML=ccT(R.list||[],[['Fecha',x=>ccD(x.at)],['Invita',x=>esc(x.inviter_nick)],['Amigo',x=>esc(x.friend_nick)+' (nv '+x.friend_lvl+')'],['Etapa',x=>x.flagged?'🚩 '+esc(x.flagged):(x.l10_at?'nivel 10':x.active_at?'activo':'registro')],['Jugó',x=>x.played_at?'✅ '+ccD(x.played_at):'⏳'],['Cacao inv/amigo',x=>(x.cacao_inviter||0)+' / '+(x.cacao_friend||0)]])}
+async function loadTc(){const {data,error}=await SB.rpc('tc_admin');if(error){$('tcSt').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}const f=$('tcF'),c=data.cfg||{};
+ f.rate.value=c.rate??10;f.week.value=c.week??150;f.on.checked=c.on!==false;const w=data.week||{};
+ $('tcSt').innerHTML=`<p class="note">Esta semana: <b>${fmt(w.cacao||0)}</b> cacao cambiado por <b>${fmt(w.users||0)}</b> personas.</p>`+ccT(data.weeks||[],[['Semana',x=>x.week],['Cacao por cambio',x=>fmt(x.cacao)],['Personas',x=>x.users]])}
+$('tcF').onsubmit=async e=>{e.preventDefault();const f=e.target;const {error}=await SB.rpc('tc_admin_save',{cfg:{rate:+f.rate.value,week:+f.week.value,on:f.on.checked}});$('tcMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)loadTc()};
 $('ccOSt').onchange=loadCacao;
 $('ccOrd').onchange=async e=>{const s=e.target.closest('[data-ord]');if(!s)return;let why=null;if(s.value==='cancelado'){why=prompt('Motivo de la cancelación (se devuelve el cacao):');if(why===null){loadCacao();return}}
  const {error}=await SB.rpc('cacao_admin_order_set',{oid:+s.dataset.ord,st:s.value,why});if(error)alert(error.message);loadCacao()};
@@ -896,8 +906,8 @@ $('ccRw').onclick=e=>{const b=e.target.closest('[data-rw]');if(b)ccRwEdit((CCD.r
 $('ccCfg').onsubmit=async e=>{e.preventDefault();const f=e.target;let J;try{J=[f.f.value,f.r.value,f.c.value,f.ref.value].map(v=>JSON.parse(v))}catch(x){$('ccMsg').textContent='JSON no válido: '+x.message;return}
  const a=await SB.rpc('fichas_admin_save',{fcfg:J[0],reto:J[1],ccfg:J[2],real_on:f.on.checked});const b=await SB.rpc('ref_admin_save',{cfg:J[3]});$('ccMsg').textContent=(a.error||b.error)?.message||'✓ Guardado. La app ya lo usa.';if(!a.error)loadCacao()};
 $('ccGive').onsubmit=async e=>{e.preventDefault();const f=e.target,u=CCU.find(x=>x.nick===f.nick.value.trim());if(!u)return alert('No encontré ese apodo en el top. Usa el apodo exacto.');
- if(!confirm(`¿Ajustar ${f.amt.value} ${f.cur.value==='f'?'fichas':'cacao'} a ${u.nick}?`))return;const {error}=await SB.rpc('fichas_admin_give',{uid:u.user_id,cur:f.cur.value,amt:+f.amt.value,why:f.why.value||null});if(error)return alert(error.message);f.reset();loadCacao()};
-document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b)loadCacao()});
+ if(!confirm(`¿Ajustar ${f.amt.value} ${f.cur.value==='f'?'tokens':'cacao'} a ${u.nick}?`))return;const {error}=await SB.rpc('fichas_admin_give',{uid:u.user_id,cur:f.cur.value,amt:+f.amt.value,why:f.why.value||null});if(error)return alert(error.message);f.reset();loadCacao()};
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b){loadCacao();loadTc()}});
 new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 }

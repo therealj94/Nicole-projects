@@ -1,7 +1,7 @@
 /* Honduras Secreta · Sala de juegos de Mi Colmillín.
    Vuelo de Colmillín (juego estrella), Atrapa la baleada, Memoria catracha, Trivia Honduras y Ruleta diaria.
    Todos tienen niveles (el siguiente se desbloquea al superar el anterior) y música ambiente con Web Audio.
-   Las monedas, medallas, boletos y rankings los decide el servidor (game_*). Este archivo solo dibuja y juega. */
+   Los tokens, medallas, boletos y rankings los decide el servidor (game_*). Este archivo solo dibuja y juega. */
 (()=>{
 if(window.HSGames)return;
 const $=id=>document.getElementById(id);
@@ -124,8 +124,8 @@ const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best
 function startRun(g){run=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);return}if(!logged()){runP=Promise.resolve(null);return}
  runP=rpc('game_start',{g}).then(r=>{run=r;return r}).catch(e=>{console.warn(e);return null})}
 async function endRun(g,score,lvl){const best0=myBest(g);
- if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));return {ok:x.ok,score:x.score,best0,coins:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,coins:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
- if(!logged())return {ok:true,guest:true,score,coins:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
+ if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));return {ok:x.ok,score:x.score,best0,tokens:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,tokens:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
+ if(!logged())return {ok:true,guest:true,score,tokens:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
  try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
@@ -164,9 +164,9 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
  const cc=lg&&s.coins_cap?Math.min(100,(s.coins_today||0)/s.coins_cap*100):0;
  b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
-  ${lg?`<div class="gm-meter"><span>${T('Monedas de hoy','Coins today')}: <b>${s.coins_today||0}</b> / ${s.coins_cap||20}</span><i style="width:${cc}%"></i></div>
-  <p class="gm-note">${T(`Partidas con monedas: ${s.plays_left??5} de ${s.plays_max??5}. Después sigue jugando gratis por el récord.`,`Coin games left: ${s.plays_left??5} of ${s.plays_max??5}. After that, keep playing free for the record.`)}</p>`
-  :`<p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar monedas, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button>`}</div></section>
+  ${lg?`<div class="gm-meter"><span>${T('Tokens de hoy','Tokens today')}: <b>${s.coins_today||0}</b> / ${s.coins_cap||20}</span><i style="width:${cc}%"></i></div>
+  <p class="gm-note">${T(`Partidas con tokens: ${s.plays_left??5} de ${s.plays_max??5}. Después sigue jugando gratis por el récord.`,`Token games left: ${s.plays_left??5} of ${s.plays_max??5}. After that, keep playing free for the record.`)}</p>`
+  :`<p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar tokens, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button>`}</div></section>
   ${REC&&REC.best>0?`<button class="gm-wr" type="button" data-rank="vuelo"><span class="gm-wrt">🏆 ${t('Récord mundial')}</span><img src="${window.avImg?avImg(REC.av):'img/hero.jpg'}" alt="" onerror="this.src='img/pet/avatar.webp'"><b>${REC.best}</b><span>${esc(REC.nick)}</span><span class="gm-go">${t('¿Lo superas?')}</span></button>`:''}
   ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
   <div class="gm-list">${GAMES.map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id);return `<button class="gm-card${g.star?' star':''}" type="button" data-g="${g.id}" style="--k:${g.col}">
@@ -175,7 +175,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
-  <p class="gm-note c">${t('Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
+  <p class="gm-note c">${t('Los tokens tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
@@ -213,13 +213,13 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
  sheet(`<div class="gm-mh"><b>🎡 ${t('Ruleta diaria')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
  <div class="gm-wheelw"><div class="gm-ptr">▼</div><div class="gm-wheel" id="gmWheel" style="background:conic-gradient(${grad})">${keys.map((k,i)=>`<span style="transform:rotate(${i*seg+seg/2}deg)"><b>${lab(k)}</b>${k!=='ticket'?'<img src="img/coin.png" alt="">':''}</span>`).join('')}</div><img class="gm-wpet" src="${P}c_happy_h.webp" alt=""></div>
  <button class="gm-cta" type="button" id="gmSpin" ${ST&&ST.spin_ready?'':'disabled'}>${ST&&ST.spin_ready?t('¡Girar gratis!'):t('Vuelve mañana')}</button>
- <b class="gm-h3">${t('Probabilidades')}</b><ul class="gm-odds">${keys.map(k=>`<li><span>${k==='ticket'?'🎟️ '+t('1 boleto'):`<img src="img/coin.png" alt=""> ${k} ${t('monedas')}`}</span><b>${odds[k]}%</b></li>`).join('')}</ul>
- <p class="gm-note c">${t('Un giro gratis al día. Si sale boleto y ya llegaste al tope semanal, recibes 5 monedas.')}</p>`,'spin');
+ <b class="gm-h3">${t('Probabilidades')}</b><ul class="gm-odds">${keys.map(k=>`<li><span>${k==='ticket'?'🎟️ '+t('1 boleto'):`<img src="img/coin.png" alt=""> ${k} ${t('tokens')}`}</span><b>${odds[k]}%</b></li>`).join('')}</ul>
+ <p class="gm-note c">${t('Un giro gratis al día. Si sale boleto y ya llegaste al tope semanal, recibes 5 tokens.')}</p>`,'spin');
  const btn=$('gmSpin');btn.onclick=async()=>{btn.disabled=true;sx('box_drumroll');let r;try{r=await rpc('game_spin')}catch(e){H().toast(String(e.message||'').includes('Ya giraste')?t('Ya giraste la ruleta hoy'):t('Algo salió mal. Inténtalo otra vez'));return}
   if(ST)ST.spin_ready=false;const i=Math.max(0,keys.indexOf(r.pick==='ticket'&&!r.ticket?'5':r.pick));const to=360*6+(360-(i*seg+seg/2));
   const w=$('gmWheel');w.style.transition=reduce?'none':'transform 4.2s cubic-bezier(.12,.7,.15,1)';w.style.transform=`rotate(${to}deg)`;
   setTimeout(()=>{sx(r.ticket?'reveal_legendario':'coins_burst');buzz([20,40,20]);if(r.points!=null)H().setPts(r.points);setTop(t('Sala de juegos'));
-   btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} monedas!`,`You won ${r.coins} coins!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
+   btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} tokens!`,`You won ${r.coins} tokens!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
 function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
@@ -228,7 +228,7 @@ function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){ni
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
 
-/* pantalla de resultado común (monedas animadas, medalla, récord, botón Otra vez) */
+/* pantalla de resultado común (tokens animados, medalla, récord, botón Otra vez) */
 function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=HSCacao.retoBlock(res.reto,G.id);again=()=>HSCacao.retoPick(G.id);againTxt=T('Otro reto','Another challenge')}const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
  const best0=res.best0||0,sc=res.score,rec=res.new_record||(sc>best0&&best0>0),wr=G.id==='vuelo'&&REC&&res.ok&&sc>0&&sc>REC.best&&!res.guest;
  const miss=best0>0&&sc<best0?best0-sc:0;
@@ -237,9 +237,9 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
  o.innerHTML=`<div class="gm-rc${rec||wr?' rec':''}"><img class="gm-rpet" src="${P}${rec||wr?'c_happy_h':sc>=best0*.7?'c_wave_h':'c_dizzy_h'}.webp" alt="">
   <span class="gm-rk1">${head}</span><div class="gm-big">${sc}</div>${extra||''}<div class="gm-rbest">${t('Tu récord')}: <b>${Math.max(best0,sc)}</b>${G.id==='vuelo'&&REC&&REC.best?` · 🏆 ${T('Mundial','World')}: <b>${Math.max(REC.best,wr?sc:0)}</b>`:''}</div>
   <div class="gm-rw">${res.coins?`<span class="gm-coinf"><img src="img/coin.png" alt="">+<b id="gmCn">0</b></span>`:''}${res.bonus?`<span class="gm-coinf b">🎯 +${res.bonus}</span>`:''}${res.ticket?'<span class="gm-coinf t">🎟️ +1</span>':''}${res.medal_now?`<span class="gm-coinf m">${MED[res.medal_now]}</span>`:''}</div>
-  ${res.ok&&!res.guest&&!res.coins&&res.prize===false?`<p class="gm-note c">${t('Ya usaste las partidas con monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
-  ${res.ok&&!res.guest&&!res.coins&&res.prize!==false&&res.coins_today>=res.coins_cap?`<p class="gm-note c">${t('Llegaste al tope de monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
-  ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar monedas.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
+  ${res.ok&&!res.guest&&!res.coins&&res.prize===false?`<p class="gm-note c">${t('Ya usaste las partidas con tokens de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
+  ${res.ok&&!res.guest&&!res.coins&&res.prize!==false&&res.coins_today>=res.coins_cap?`<p class="gm-note c">${t('Llegaste al tope de tokens de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
+  ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar tokens.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
   ${res.rank&&res.ok?`<p class="gm-note c">${T(`Vas #${res.rank} esta semana`,`You are #${res.rank} this week`)}</p>`:''}
   <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>📊 ${t('Rankings')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
  o.classList.add('on');
@@ -287,7 +287,7 @@ const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])retu
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
 function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
- const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span></div>`);
+ const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span></div>`);
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
  function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}

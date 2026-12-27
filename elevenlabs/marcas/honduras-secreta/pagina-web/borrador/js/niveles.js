@@ -36,7 +36,7 @@ function inject(){const pet=$('pet');if(!pet)return;
   b.innerHTML='<span class="lv-badge" id="lvChipN">1</span><span class="lv-meta"><span class="lv-nm" id="lvChipNm">Pichón</span><span class="lv-bar"><i id="lvChipBar"></i></span></span>';
   b.onclick=()=>{pop();open('road')};pet.appendChild(b)}
  /* el nivel se abre tocando el chip de arriba (antes había además un botón "Niveles" repetido al costado) */
- const coin=$('pwCoinN');if(coin&&!coin.dataset.lv){coin.dataset.lv=1;new MutationObserver(()=>{const v=coin.textContent;if(v!==lastCoins){lastCoins=v;sched()}}).observe(coin,{childList:true,characterData:true,subtree:true})}
+ const token=$('pwCoinN');if(token&&!token.dataset.lv){token.dataset.lv=1;new MutationObserver(()=>{const v=token.textContent;if(v!==lastCoins){lastCoins=v;sched()}}).observe(token,{childList:true,characterData:true,subtree:true})}
  const body=$('pwBody');if(body&&!body.dataset.lv){body.dataset.lv=1;new MutationObserver(lockShop).observe(body,{childList:true});
   body.addEventListener('click',e=>{const it=e.target.closest('.pw-it.lv-lock');if(!it)return;e.stopPropagation();e.preventDefault();const n=+it.dataset.lvn;buzz(20);
    it.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:260});H().toast(T(`Se desbloquea en el nivel ${n} 🔒`,`Unlocks at level ${n} 🔒`))},true)}
@@ -93,7 +93,7 @@ function drawRoad(b){const n=lvl();
    ${un.length?`<div class="lv-un">${un.map(i=>`<span class="u" title="${esc(EN()&&i.name_en?i.name_en:i.name)}"><img src="img/pet/${esc(i.img)}.webp" alt="" loading="lazy"></span>`).join('')}<span class="ul">Se desbloquea</span></div>`:''}
    ${l.perk?`<p class="lv-pk">${esc(EN()&&l.perk_en?l.perk_en:l.perk)}</p>`:''}
    ${pz.map(p=>`<button type="button" class="lv-pz" data-pz="${p.id}">🏆 <span>${esc(EN()&&p.title_en?p.title_en:p.title)}</span></button>`).join('')}</div></div>`}).join('');
- b.innerHTML=hero()+`<div class="lv-how"><b class="lv-h3">Cómo gana experiencia</b><div class="lv-chips">${HOW.map(([i,t])=>`<span>${i} <span>${t}</span></span>`).join('')}</div><p class="lv-note">Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas monedas, cajas de regalo, boletos para los sorteos y desbloqueas cosas nuevas en la tienda.</p></div>
+ b.innerHTML=hero()+`<div class="lv-how"><b class="lv-h3">Cómo gana experiencia</b><div class="lv-chips">${HOW.map(([i,t])=>`<span>${i} <span>${t}</span></span>`).join('')}</div><p class="lv-note">Hay un tope de XP por día para que todos avancen parejo. Al subir de nivel ganas tokens, cajas de regalo, boletos para los sorteos y desbloqueas cosas nuevas en la tienda.</p></div>
   <div class="lv-road"><svg class="lv-path" aria-hidden="true"></svg>${rows}<div class="lv-end">👑 <span>¡Leyenda de Honduras!</span></div></div>`;
  wire(b);requestAnimationFrame(()=>{roadPath(b);const c=b.querySelector('.lv-node.cur');if(c&&n>2)c.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'})})}
 function roadPath(b){const road=b.querySelector('.lv-road'),svg=road&&road.querySelector('svg');if(!svg)return;const R=road.getBoundingClientRect();
@@ -167,20 +167,20 @@ async function gift(){pop();const g=$('lvGift');if(g)g.disabled=true;sx('box_dru
   const p=data.prize,R={comun:'Común',raro:'Raro',epico:'Épico',legendario:'Legendario'};sx(p.rarity==='legendario'?'reveal_legendario':p.rarity==='epico'?'reveal_epico':'box_open');buzz([20,40,20]);
   if(ST)ST.gift_boxes=data.gift_boxes;if(data.points!=null)H().setPts(data.points);
   modal(`<div class="lv-rev r-${p.rarity}"><div class="lv-rays"></div><span class="lv-rar">${R[p.rarity]||''}</span><img class="lv-prz" src="img/pet/${esc(p.img)}.webp" alt=""><h3>${esc(EN()&&p.name_en?p.name_en:p.name)}</h3>
-   <p class="lv-note">${data.dup?T(`¡Repetido! Se convirtió en +${data.coins} monedas`,`Duplicate! It turned into +${data.coins} coins`):T('¡Ya está en tu vestidor o despensa!','It is now in your wardrobe or pantry!')}</p><button type="button" class="lv-in big" data-x>¡Genial!</button></div>`);
+   <p class="lv-note">${data.dup?T(`¡Repetido! Se convirtió en +${data.coins} tokens`,`Duplicate! It turned into +${data.coins} tokens`):T('¡Ya está en tu vestidor o despensa!','It is now in your wardrobe or pantry!')}</p><button type="button" class="lv-in big" data-x>¡Genial!</button></div>`);
   confetti();draw();drawChip()}
  catch(e){modal(false);H().toast(ERRM(e));if(g)g.disabled=false}}
 
 /* ---------- ¡Subiste de nivel! ---------- */
 function levelUp(from,to){const tr=document.getElementById('tour');if(tr&&tr.classList.contains('on')){setTimeout(()=>levelUp(from,to),1500);return}shown=to;const l=LV.find(x=>x.lvl===to)||{lvl:to,name:'',icon:'⭐'};const span=LV.filter(x=>x.lvl>from&&x.lvl<=to);
- const coins=span.reduce((a,x)=>a+x.coins,0),tk=span.reduce((a,x)=>a+x.tickets,0),gb=span.reduce((a,x)=>a+x.gift_boxes,0);
+ const tokens=span.reduce((a,x)=>a+x.coins,0),tk=span.reduce((a,x)=>a+x.tickets,0),gb=span.reduce((a,x)=>a+x.gift_boxes,0);
  const un=ITEMS.filter(i=>i.min_level>from&&i.min_level<=to&&i.min_level>1);
  const PH=['¡Qué chivo! ¡Estoy más fuerte!','¡Vamos por más aventuras, maje!','¡Puchica, qué nivelazo!','¡Honduras nos espera!','¡Gracias por cuidarme tanto!'];
  const o=document.createElement('div');o.className='lv-up';o.setAttribute('role','dialog');o.setAttribute('aria-label','Subiste de nivel');
  o.innerHTML=`<div class="lv-rays"></div><div class="lv-uc"><span class="lv-uk">¡Subiste de nivel!</span>
   <div class="lv-medal big t-${tier(to)}"><span class="lv-ico">${esc(l.icon)}</span><b>${to}</b></div><h2>${esc(nm(l))}</h2>
   <div class="lv-up-pet"><img src="img/pet/c_happy.webp" alt=""><span class="lv-bub">${esc(PH[to%PH.length])}</span></div>
-  <div class="lv-rw big">${coins?`<span class="rw c"><img src="img/coin.png" alt="">+${coins}</span>`:''}${tk?`<span class="rw t">🎟️ +${tk}</span>`:''}${gb?`<span class="rw g">🎁 +${gb}</span>`:''}</div>
+  <div class="lv-rw big">${tokens?`<span class="rw c"><img src="img/coin.png" alt="">+${tokens}</span>`:''}${tk?`<span class="rw t">🎟️ +${tk}</span>`:''}${gb?`<span class="rw g">🎁 +${gb}</span>`:''}</div>
   ${un.length?`<b class="lv-h3">Desbloqueaste</b><div class="lv-un big">${un.map(i=>`<span class="u"><img src="img/pet/${esc(i.img)}.webp" alt=""><small>${esc(EN()&&i.name_en?i.name_en:i.name)}</small></span>`).join('')}</div>`:''}
   ${l.perk?`<p class="lv-pk">${esc(EN()&&l.perk_en?l.perk_en:l.perk)}</p>`:''}
   <div class="lv-ub"><button type="button" class="lv-in big" data-ok>¡Genial!</button><button type="button" class="lv-link" data-road>Ver mi camino</button></div></div>`;
