@@ -229,7 +229,7 @@ function anPlay(n,o={}){if(!AN.meta||!anOk(n))return false;const m=AN.meta[n],c=
  if(!AN.raf)AN.raf=requestAnimationFrame(anTick);return true}
 function anStop(){if(!AN.cur)return;AN.cur=null;cancelAnimationFrame(AN.raf);AN.raf=0;const pe=petEl();pe.classList.remove('anim','anx');
  elRoot.querySelector('.hatw').style.transform=HATPOSE[curPose]||'';const ey=elRoot.querySelector('img[data-s=eyes]');if(ey)ey.style.transform=''}
-function anTick(t){AN.raf=0;const a=AN.cur;if(!a)return;AN.raf=requestAnimationFrame(anTick);if(!opened||document.hidden)return;
+function anTick(t){AN.raf=0;const a=AN.cur;if(!a)return;AN.raf=requestAnimationFrame(anTick);if(!opened||document.hidden||document.body.classList.contains('gmOn'))return;
  const m=a.m;if(a.n==='talk'&&aiV&&aiV.getOutputVolume){let v=0;try{v=aiV.getOutputVolume()}catch(e){}if(v<.015&&a.lt){a.t0+=t-a.lt}}a.lt=t;let f=Math.floor((t-a.t0)/1000*m.fps*a.rate);
  if(f>=m.n){if(a.loop)f%=m.n;else if(a.next){const nx=a.next;anPlay(nx.n,nx.o);return}else f=m.n-1}
  if(f===AN.fi)return;AN.fi=f;const cx=AN.cx;cx.clearRect(0,0,m.fw,m.fh);

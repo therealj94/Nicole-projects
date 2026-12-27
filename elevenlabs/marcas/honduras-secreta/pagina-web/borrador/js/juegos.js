@@ -24,7 +24,16 @@ let SM=null,VZ=null;const POOL={};
 fetch('snd/pet/manifest.json').then(r=>r.ok?r.json():null).then(m=>{SM=m;['wing','coin','ball_hit','tail_ouch'].forEach(k=>{if(m&&m[k])POOL[k]=m[k].files.map(f=>{const a=new Audio(f);a.preload='auto';return a})})}).catch(()=>{});
 fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{VZ=m}).catch(()=>{});
 const sndOk=()=>H()&&(!H().sndOn||H().sndOn());
-function sx(k,v){try{if(!sndOk()||!SM||!SM[k])return;let a;const p=POOL[k];
+/* Web Audio: en iPhone crear/clonar <audio> en cada aleteo traba el cuadro; los búferes decodificados se reproducen sin costo */
+let ACX=null;const BUF={},LOADING={};
+function acx(){if(!ACX){try{ACX=new (window.AudioContext||window.webkitAudioContext)()}catch(e){ACX=null}}if(ACX&&ACX.state!=='running'){try{ACX.resume()}catch(e){}}return ACX}
+function loadBuf(f){if(BUF[f]||LOADING[f]||!acx())return;LOADING[f]=1;fetch(f).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>ACX.decodeAudioData(b,ok,ko))).then(d=>{BUF[f]=d}).catch(()=>{delete LOADING[f]})}
+function warmSnd(){if(!SM||!acx())return;['wing','coin','ball_hit','tail_ouch','sparkle','streak_up','reveal_epico','pop'].forEach(k=>SM[k]&&SM[k].files.forEach(loadBuf))}
+addEventListener('pointerdown',()=>{if(root&&root.classList.contains('on'))warmSnd()},{passive:true,capture:true});
+function sx(k,v){try{if(!sndOk()||!SM||!SM[k])return;const fs=SM[k].files,f=fs[Math.floor(Math.random()*fs.length)],C=ACX;
+ if(C&&C.state==='running'&&BUF[f]){const src=C.createBufferSource(),g=C.createGain();src.buffer=BUF[f];g.gain.value=Math.min(1,(SM[k].vol||.8)*(v||1));src.connect(g);g.connect(C.destination);src.start();return}
+ if(C)loadBuf(f);if(document.querySelector('.gm-play.on .gm-cv'))return; /* en partida de lienzo nunca usar <audio>: si el búfer aún no carga, se omite */
+ let a;const p=POOL[k];
  if(p){a=p[Math.floor(Math.random()*p.length)];if(!a.paused){a=a.cloneNode()}a.currentTime=0}else{const f=SM[k].files;a=new Audio(f[Math.floor(Math.random()*f.length)])}
  a.volume=Math.min(1,(SM[k].vol||.8)*(v||1));a.play().catch(()=>{})}catch(e){}}
 let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const l=VZ[k][Math.floor(Math.random()*VZ[k].length)];
@@ -149,8 +158,8 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} monedas!`,`You won ${r.coins} coins!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
-function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
-function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.add('on');
+function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.add('on');document.body.classList.add('gmPlay');
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
 
@@ -191,21 +200,28 @@ function cover(x,im,W,H,off){if(!ok(im))return false;const s=Math.max(W/im.natur
  const ox=-((off%(w-W))+(w-W))%(w-W);x.drawImage(im,ox,(H-h)/2,w,h);return true}
 
 /* ===================== 1. VUELO DE COLMILLÍN ===================== */
-const ZONES=[{at:0,name:'Selva hondureña',bg:'img/pet/bg_arbol.webp',tint:'rgba(20,90,40,.25)',ob:'ceiba'},{at:10,name:'Copán Ruinas',bg:'img/pet/bg_copan.webp',tint:'rgba(90,60,20,.2)',ob:'estela'},
- {at:25,name:'Roatán',bg:'img/pet/bg_roatan.webp',tint:'rgba(10,80,120,.15)',ob:'palma'},{at:40,name:'La Mosquitia',bg:'img/pet/bg_arbol.webp',tint:'rgba(5,50,25,.45)',ob:'ceiba'}];
-function Vuelo(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
+const ZONES=[{at:0,name:'Selva hondureña',bg:'img/juegos/bg_selva.webp',tint:'rgba(0,0,0,0)',ob:'ceiba'},{at:10,name:'Copán Ruinas',bg:'img/juegos/bg_copan.webp',tint:'rgba(0,0,0,0)',ob:'estela'},
+ {at:25,name:'Roatán',bg:'img/juegos/bg_roatan.webp',tint:'rgba(0,0,0,0)',ob:'palma'},{at:40,name:'La Mosquitia',bg:'img/juegos/bg_selva.webp',tint:'rgba(5,45,30,.38)',ob:'ceiba'}];
+/* fondo pre-dibujado a la altura del lienzo (imagen + su espejo = mosaico sin costuras); por cuadro solo 2 drawImage sin escalar */
+const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])return BGC[k];const im=img(src);if(!ok(im))return null;
+ const dpr=Math.min(1.5,devicePixelRatio||1),h=Math.round(H*dpr),w=Math.round(im.naturalWidth*h/im.naturalHeight),c=document.createElement('canvas');c.width=w*2;c.height=h;const g=c.getContext('2d');
+ g.drawImage(im,0,0,w,h);g.save();g.translate(w*2,0);g.scale(-1,1);g.drawImage(im,0,0,w,h);g.restore();
+ return BGC[k]={c,w:c.width/dpr,h:H}}
+function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
+ x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
+function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
  const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span></div>`);
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
  function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(0,true)}
- function zone(i,silent){S.zone=i;if(!silent){zEl.textContent='📍 '+t(ZONES[i].name);zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');sx('sparkle',.7)}}
+ function zone(i,silent){S.prevZ=silent?null:S.zone;S.zf=silent?1:0;S.zone=i;if(!silent){zEl.textContent='📍 '+t(ZONES[i].name);zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');sx('sparkle',.7)}}
  const gap=()=>Math.max(150,205-S.score*1.6)*S.u, spd=()=>(185+Math.min(95,S.score*2.6))*S.u, spacing=()=>Math.max(225,270-S.score)*S.u;
  function spawn(){const u=S.u,g=gap(),top=cv.H*.12,bot=cv.H*.86;const mid=top+g/2+Math.random()*(bot-top-g);
   const z=ZONES[S.zone],w=(z.ob==='estela'?78:64)*u;
   const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.score>=18&&Math.random()<.35?Math.random()*6.28:null};
   ob.idx=S.cnt=(S.cnt||0)+1;S.obs.push(ob);
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
- function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');say('play')}
+ function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo')}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
  async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);
   const sc=S.score;const res=await endRun('vuelo',sc);if(!cur||cur.id!==id)return;
@@ -215,6 +231,7 @@ function Vuelo(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S
   let y1=ob.gy-ob.g/2,y2=ob.gy+ob.g/2;if(ob.bob!=null){const o=Math.sin(S.t*2+ob.bob)*ob.g*.18;y1+=o;y2+=o}return by-r<y1||by+r>y2}
  function step(dt){S.t+=dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
   for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}S.parts=S.parts.filter(q=>q.l>0);
+  if(!S.pre){S.pre=ZONES.every(z=>bgTile(z.bg,cv.H))} /* prepara los fondos antes de que hagan falta: sin tirones al cambiar de zona */
   if(state==='ready'){S.y=cv.H*.42+Math.sin(S.t*3)*10*S.u;S.dist+=60*S.u*dt;return}
   S.vy=Math.min(S.vy+1500*S.u*dt,720*S.u);S.y+=S.vy*dt;
   if(state==='dead'){if(S.y>cv.H+60)S.y=cv.H+60;return}
@@ -247,7 +264,11 @@ function Vuelo(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S
   x.fillStyle=col;x.font=`800 ${13*S.u+3}px Nunito,system-ui,sans-serif`;x.textAlign='center';const w=x.measureText(label).width+16;x.beginPath();x.roundRect?x.roundRect(xx-w/2,cv.H*.06,w,24*S.u+4,10):x.rect(xx-w/2,cv.H*.06,w,24*S.u+4);x.fill();
   x.fillStyle='#fff';x.fillText(label,xx,cv.H*.06+17*S.u+2);x.restore()}
  function draw(){const W=cv.W,Hh=cv.H,u=S.u;x.save();if(S.shake)x.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
-  const z=ZONES[S.zone];if(!cover(x,img(z.bg),W,Hh,S.dist*.15)){x.fillStyle='#7fc97f';x.fillRect(0,0,W,Hh)}x.fillStyle=z.tint;x.fillRect(0,0,W,Hh);
+  const z=ZONES[S.zone],off=Math.round(S.dist*.25);if(S.zf<1)S.zf=Math.min(1,(S.zf||0)+1/45);
+  const pz=S.prevZ!=null&&S.zf<1?ZONES[S.prevZ]:null;
+  if(pz){bgDraw(x,pz.bg,W,Hh,off);x.fillStyle=pz.tint;x.fillRect(0,0,W,Hh)}
+  if(!bgDraw(x,z.bg,W,Hh,off,pz?S.zf:1)&&!pz){const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#8fd3ff');g.addColorStop(1,'#5fb86a');x.fillStyle=g;x.fillRect(0,0,W,Hh)}
+  x.globalAlpha=pz?S.zf:1;x.fillStyle=z.tint;x.fillRect(0,0,W,Hh);x.globalAlpha=1;
   // colinas en primer plano (paralaje)
   x.fillStyle='rgba(30,90,40,.55)';x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W+40;i+=40){x.lineTo(i,Hh*.86+Math.sin((i+S.dist*.5)/90)*14*u)}x.lineTo(W,Hh);x.fill();
   for(const o of S.obs)drawOb(o);
@@ -377,6 +398,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={open,close,play,lobby,ranking,spin,get state(){return ST},get cur(){return cur},get rec(){return REC}};
+window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,get state(){return ST},get cur(){return cur},get rec(){return REC}};
 boot();
 })();
