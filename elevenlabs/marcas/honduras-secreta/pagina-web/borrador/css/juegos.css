@@ -173,9 +173,15 @@ body.gmOn{overflow:hidden}
 .gm-roomrec{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(104px + var(--gm-top));border:0;background:linear-gradient(135deg,#fff2b0,#f4b10e);color:#4a2a00;border-radius:99px;padding:5px 12px;font:900 12.5px Nunito,system-ui,sans-serif;box-shadow:0 3px 10px #0005;cursor:pointer;white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
 .gm-roomrec[hidden]{display:none}
 .gm-roomrec span{font-weight:700;opacity:.8}
-.gm-home{background:linear-gradient(135deg,#fff8d6,#ffe38a)!important}
-.gm-home.g2{background:linear-gradient(135deg,#e5f7e4,#bfe9c0)!important}
-.gm-hico{display:grid!important;place-items:center;font-size:30px}
+.gm-home{background:linear-gradient(135deg,#8a4dff 0%,#b23bd6 55%,#e0338f 100%)!important;box-shadow:0 10px 24px #8a4dff40!important}
+.gm-home.g2{background:linear-gradient(135deg,#22b35a 0%,#0f9a86 55%,#0b6f9e 100%)!important;box-shadow:0 10px 24px #0b6f9e40!important}
+.gm-home b,.gm-home span{color:#fff;text-shadow:0 1px 2px #0005}
+.gm-home .gm-htt{font-size:20px}
+.gm-home .go{color:#8a4dff!important}.gm-home.g2 .go{color:#0b6f9e!important}
+.gm-home .gm-hico{display:flex!important;justify-content:flex-end;align-items:flex-start;font-size:19px;line-height:1;text-shadow:none;background:url(../img/pet/c_happy_h.webp) center bottom/contain no-repeat;filter:drop-shadow(0 6px 8px #0004)}
+.gm-home.g2 .gm-hico{background-image:url(../img/pet/c_wave_h.webp)}
+.gm-home .gm-hico::before{content:"";position:absolute;right:-6px;top:-2px;width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 3px 8px #0003;z-index:-1}
+.gm-home .gm-hico{position:relative;z-index:0;padding:5px 1px 0 0}
 @media (prefers-reduced-motion:reduce){.gm-hpet,.gm-tap img,.gm-card .dot{animation:none}}
 @media(min-width:700px){.gm-play{max-width:min(620px,100%);margin:0 auto 12px;border-radius:22px;box-shadow:0 10px 40px #0007}}
 /* fluidez: mientras juegas, la habitación de Colmillín y la app de fondo no se pintan */
