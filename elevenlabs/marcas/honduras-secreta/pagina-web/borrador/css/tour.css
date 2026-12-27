@@ -40,10 +40,10 @@ body.tourOn .fab .bub{display:none!important}
 .tr-skip[hidden]{display:none}
 .tr-txt{margin:0 0 10px;font-size:15.5px;line-height:1.38;font-weight:700;min-height:3.9em}
 .tr-bot{display:flex;align-items:center;gap:10px}
-.tr-dots{flex:1;display:flex;gap:5px;flex-wrap:wrap}
-.tr-dots i{width:7px;height:7px;border-radius:4px;background:#d5daee;transition:width .3s,background .3s}
+.tr-dots{flex:1;min-width:0;display:flex;gap:4px;flex-wrap:nowrap;align-items:center}
+.tr-dots i{flex:0 0 auto;width:6px;height:6px;border-radius:3px;background:#d5daee;transition:width .3s,background .3s}
 .tr-dots i.past{background:#f7a823}
-.tr-dots i.on{width:20px;background:linear-gradient(90deg,#e63b2e,#f7a823)}
+.tr-dots i.on{width:16px;background:linear-gradient(90deg,#e63b2e,#f7a823)}
 .tr-next{border:0;border-radius:999px;padding:10px 18px;min-height:42px;font:inherit;font-weight:900;font-size:15px;color:#fff;cursor:pointer;white-space:nowrap;
  background:linear-gradient(135deg,#e63b2e,#f7a823);box-shadow:0 6px 16px #e63b2e66;transition:transform .15s}
 .tr-next:active{transform:scale(.94)}

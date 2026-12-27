@@ -1,27 +1,34 @@
 /* Honduras Secreta · Tour guiado por Colmillín (tutorial animado con voz)
    - Tour principal: se muestra solo la primera vez y se repite desde Más → ¿Cómo funciona?
    - Mini tour del cuarto de Colmillín: la primera vez que se abre (body.petOn).
-   - Voz: snd/tour/<paso>_<es|en>.mp3 · botón para silenciar (hs_tourMute). */
+   - Voz: snd/tour/<paso>_<es|en>.mp3 · botón para silenciar (hs_tourMute).
+   - v2: giveaway, Mi Colmillín, misiones, niveles y Sala de juegos. Claves hs_tourDone_v2 / hs_tourRoom_v2.
+   - Si el elemento de un paso no existe o está oculto, el paso se salta solo. */
 (function(){'use strict';
-const TX={"hola":["¡Hola! Soy Colmillín, tu guía secreto de Honduras. En un ratito te enseño cómo funciona todo. ¿Vamos?","Hi! I'm Colmillín, your secret guide to Honduras. Let me quickly show you how everything works. Ready?"],"turismo":["En Turismo están los destinos de los episodios y los operadores aliados: hoteles, tours, restaurantes y transporte.","In Travel you'll find the places from the episodes and our partner operators: hotels, tours, restaurants and transport."],"chat":["¡Aquí armas tu viaje conmigo! Escríbeme o toca el micrófono y háblame. Te armo el viaje día por día.","Here you plan your trip with me! Type, or tap the microphone and talk to me. I'll plan your trip day by day."],"episodios":["En Episodios ves nuestras aventuras. Cada minuto que veas te da una moneda, y al terminar el episodio ganas un bono.","In Episodes you watch our adventures. Every minute you watch earns a coin, and you get a bonus when the episode ends."],"puntos":["En Puntos está tu Pasaporte Secreto. Cuando visites a un aliado, escanea su código QR, colecciona sellos y gana puntos.","Points has your Secret Passport. When you visit a partner, scan their QR code, collect stamps and earn points."],"tienda":["Con tus puntos sacas cupones de descuento, y en la Tienda los usas para llevarte a los personajes a casa.","Trade your points for discount coupons, and use them in the Shop to take the characters home."],"mascota":["¡Y este botón es mi cuarto! Dame de comer, báñame, tócame y háblame. Hay tienda, vestidor, caja misteriosa, misiones con foto y niveles con premios de verdad.","And this button is my room! Feed me, bathe me, pet me and talk to me. There's a shop, a wardrobe, a mystery box, photo missions and levels with real prizes."],"avisos":["En la campanita activas los avisos, así te aviso cuando tenga hambre o salga un episodio nuevo. Y en Más puedes instalar la app.","Tap the bell to turn on alerts, so I can tell you when I'm hungry or a new episode is out. And in More you can install the app."],"fin":["¡Listo, explorador! Si quieres ver este tour otra vez, búscalo en Más. ¡A explorar Honduras!","All set, explorer! To see this tour again, find it in More. Let's explore Honduras!"],"r_bars":["Estas barras son mi comida, mi baño, mi ánimo y mi energía. Si bajan, me pongo triste.","These bars are my food, bath, mood and energy. If they drop, I get sad."],"r_dock":["Con estos botones me das de comer, me bañas, me duermes, jugamos, me hablas o me imitas en modo loro.","With these buttons you feed me, bathe me, put me to sleep, play, talk to me, or use parrot mode."],"r_pet":["Tócame y acaríciame, ¡me encanta! Pero si me tocas demasiado, me enojo.","Tap me and pet me, I love it! But if you poke me too much, I get grumpy."],"r_shop":["En la Tienda y el Vestidor compras comida, sombreros, ropa y hasta un carro o una lancha.","In the Shop and Wardrobe you buy food, hats, clothes, and even a car or a boat."],"r_miss":["En Misiones cumples retos, algunos con foto, y ganas monedas para subir de nivel.","In Missions you complete challenges, some with a photo, and earn coins to level up."],"r_box":["Y la caja misteriosa: ¡puede salir algo barato o algo carísimo! ¡Suerte!","And the mystery box: you might get something cheap or something super fancy! Good luck!"]};
+const TX={"turismo": ["En Turismo están los destinos de los episodios y los operadores aliados: hoteles, tours, restaurantes y transporte.", "In Travel you'll find the places from the episodes and our partner operators: hotels, tours, restaurants and transport."], "episodios": ["En Episodios ves nuestras aventuras. Cada minuto que veas te da una moneda, y al terminar el episodio ganas un bono.", "In Episodes you watch our adventures. Every minute you watch earns a coin, and you get a bonus when the episode ends."], "r_bars": ["Estas barras son mi comida, mi baño, mi ánimo y mi energía. Si bajan, me pongo triste.", "These bars are my food, bath, mood and energy. If they drop, I get sad."], "r_dock": ["Con estos botones me das de comer, me bañas, me duermes, jugamos, me hablas o me imitas en modo loro.", "With these buttons you feed me, bathe me, put me to sleep, play, talk to me, or use parrot mode."], "r_pet": ["Tócame y acaríciame, ¡me encanta! Pero si me tocas demasiado, me enojo.", "Tap me and pet me, I love it! But if you poke me too much, I get grumpy."], "r_shop": ["En la Tienda y el Vestidor compras comida, sombreros, ropa y hasta un carro o una lancha.", "In the Shop and Wardrobe you buy food, hats, clothes, and even a car or a boat."], "r_box": ["Y la caja misteriosa: ¡puede salir algo barato o algo carísimo! ¡Suerte!", "And the mystery box: you might get something cheap or something super fancy! Good luck!"], "hola2": ["¡Hola! Soy Colmillín, tu guía secreto. ¡La app tiene muchas cosas nuevas! Te las enseño en un ratito. ¿Vamos?", "Hi! I'm Colmillín, your secret guide. The app has lots of new stuff! Let me show you real quick. Ready?"], "give": ["¡Gran Giveaway! Gana 3 días en Roatán: lleva a tu Colmillín al nivel 15 antes del 30 de enero. ¡Es gratis!", "Big Giveaway! Win 3 days in Roatán: get your Colmillín to level 15 before January 30. It's free!"], "mascota2": ["Este botón es mi cuarto. Cuídame: dame de comer, báñame y juega conmigo. Gana monedas, vísteme y abre la caja misteriosa.", "This button is my room. Take care of me: feed me, bathe me and play with me. Earn coins, dress me up and open the mystery box."], "misiones": ["En Misiones cumples retos diarios, compartes en redes y subes fotos. Así subo de nivel y ganas premios de verdad.", "In Missions you do daily challenges, share on social media and upload photos. That's how I level up and you win real prizes."], "juegos": ["¡La Sala de juegos! Vuelo, Trivia, Memoria y Atrapa. Gana monedas y rompe el récord mundial de Honduras Secreta.", "The Game Room! Flight, Trivia, Memory and Catch. Earn coins and beat the Honduras Secreta world record."], "chat2": ["¡Háblame cuando quieras! Toca aquí, escríbeme o usa el micrófono. Te contesto con mi voz y te armo el viaje.", "Talk to me anytime! Tap here, type or use the microphone. I'll answer with my voice and plan your trip."], "puntos2": ["Tu Pasaporte Secreto: escanea el QR de los aliados, junta sellos y puntos, y cámbialos por cupones en la Tienda.", "Your Secret Passport: scan partners' QR codes, collect stamps and points, and trade them for coupons in the Shop."], "fin2": ["Arriba cambias el idioma y activas los avisos. En Más instalas la app y repites este tour. ¡A explorar Honduras!", "Up here you switch language and turn on alerts. In More you can install the app and replay this tour. Let's explore Honduras!"], "r_lvl": ["Este es mi nivel. Cuídame, juega y cumple misiones para ganar experiencia. Tócalo para ver los premios.", "This is my level. Take care of me, play and do missions to earn experience. Tap it to see the prizes."], "r_miss2": ["En Misiones hay retos diarios, con foto y para compartir en redes. ¡Cada una te da monedas!", "Missions has daily challenges, photo challenges and ones to share on social media. Each one gives you coins!"], "r_games": ["Aquí está la Sala de juegos. ¡Juega, gana monedas y bate tu récord!", "Here's the Game Room. Play, earn coins and beat your record!"]};
 const IMG='img/pet/',SND='snd/tour/';
 const MAIN=[
- {k:'hola',pose:'wave'},
+ {k:'hola2',pose:'wave'},
+ {k:'give',v:'turismo',sel:['#gvw'],pose:'surprised'},
+ {k:'mascota2',v:'turismo',sel:['.ctab .cring','.ctab .clbl'],pose:'happy'},
+ {k:'misiones',v:'turismo',sel:['section[data-v="turismo"] .pcard[data-pet]'],pose:'point'},
+ {k:'juegos',v:'turismo',sel:['#gmHome2','#gmHome'],pose:'happy'},
  {k:'turismo',v:'turismo',sel:['#dests'],pose:'point'},
- {k:'chat',v:'turismo',sel:['#fab'],pose:'talk'},
+ {k:'chat2',v:'turismo',sel:['#fab'],pose:'talk'},
  {k:'episodios',v:'episodios',sel:['#feat'],pose:'happy'},
- {k:'puntos',v:'puntos',sel:['#pass .ph'],pose:'point'},
- {k:'tienda',v:'tienda',sel:['#shop > :first-child','#tabs a[href="#tienda"]'],pose:'happy'},
- {k:'mascota',v:'turismo',sel:['.ctab .cring','.ctab .clbl'],pose:'surprised'},
- {k:'avisos',v:'turismo',sel:['#bellBtn'],pose:'point'},
- {k:'fin',pose:'happy',end:1}];
+ {k:'puntos2',v:'puntos',sel:['#pass .ph'],pose:'point'},
+ {k:'fin2',sel:['#langBtn','#bellBtn'],pose:'happy',end:1,opt:1}];
 const ROOM=[
  {k:'r_bars',sel:['#pwBars'],pose:'point'},
  {k:'r_dock',sel:['#pwDock'],pose:'talk'},
  {k:'r_pet',sel:['#pwPet .bd','#pwPet'],pose:'happy',pad:4},
+ {k:'r_lvl',sel:['#lvChip','#lvBtn'],pose:'surprised'},
  {k:'r_shop',sel:['#pet [data-p=shop]','#pet [data-p=ward]'],pose:'point'},
- {k:'r_miss',sel:['#pet [data-p=miss]'],pose:'happy'},
- {k:'r_box',sel:['#pet [data-p=box]'],pose:'surprised',end:1}];
+ {k:'r_miss2',sel:['#pet [data-p=miss]'],pose:'happy'},
+ {k:'r_games',sel:['#gmBtn'],pose:'happy'},
+ {k:'r_box',sel:['#pet [data-p=box]'],pose:'surprised',end:1,opt:1}];
+/* claves con versión: quien vio el tour viejo ve el nuevo una vez */
+const K_MAIN='tourDone_v2',K_ROOM='tourRoom_v2';
 const UI={es:{next:'Siguiente',done:'¡A explorar!',ok:'¡Entendido!',skip:'Saltar',mute:'Silenciar voz',unmute:'Activar voz',of:'de',tap:'Toca para seguir',room:'Tu cuarto'},
  en:{next:'Next',done:"Let's explore!",ok:'Got it!',skip:'Skip',mute:'Mute voice',unmute:'Turn voice on',of:'of',tap:'Tap to continue',room:'Your room'}};
 const H=()=>window.HS||{};
@@ -50,7 +57,7 @@ function build(){if(root)return;
  spr.onclick=e=>{e.stopPropagation();spr.classList.remove('hop');void spr.offsetWidth;spr.classList.add('hop');sfx('tap');if(!muted)voice(list[idx].k)};
  card.onclick=e=>e.stopPropagation();
  root.onclick=()=>next();
- addEventListener('keydown',e=>{if(!list)return;if(e.key==='Escape')end(true);else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft'&&idx>0){go(idx-1)}});
+ addEventListener('keydown',e=>{if(!list)return;if(e.key==='Escape')end(true);else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next()}else if(e.key==='ArrowLeft'&&idx>0){go(idx-1,-1)}});
  addEventListener('resize',()=>list&&place());
  addEventListener('scroll',()=>list&&place(),{passive:true});
  if(window.visualViewport)visualViewport.addEventListener('resize',()=>list&&place());
@@ -70,7 +77,9 @@ function voice(k){stopVoice();if(muted)return;
 
 /* ---------- foco ---------- */
 function rectOf(st){if(!st.sel)return null;let r=null;
- for(const s of st.sel){const el=document.querySelector(s);if(!el)continue;const b=el.getBoundingClientRect();if(!b.width&&!b.height)continue;
+ for(const s of st.sel){const el=document.querySelector(s);if(!el)continue;let b=el.getBoundingClientRect();if(!b.width&&!b.height)continue;
+  // tamaño sin transformar (el aro de la pestaña Colmillín gira y su caja crece)
+  const ow=el.offsetWidth,oh=el.offsetHeight;if(ow&&oh&&(Math.abs(ow-b.width)>2||Math.abs(oh-b.height)>2)){const cx=(b.left+b.right)/2,cy=(b.top+b.bottom)/2;b={left:cx-ow/2,right:cx+ow/2,top:cy-oh/2,bottom:cy+oh/2}}
   r=r?{l:Math.min(r.l,b.left),t:Math.min(r.t,b.top),r:Math.max(r.r,b.right),b:Math.max(r.b,b.bottom)}:{l:b.left,t:b.top,r:b.right,b:b.bottom}}
  if(!r)return null;const p=st.pad==null?8:st.pad,W=innerWidth,Hh=innerHeight;
  r={l:Math.max(4,r.l-p),t:Math.max(4,r.t-p),r:Math.min(W-4,r.r+p),b:Math.min(Hh-4,r.b+p)};if(r.r-r.l<8||r.b-r.t<8)return null;return r}
@@ -84,10 +93,16 @@ function place(){const st=list[idx],r=rectOf(st),W=innerWidth,Hh=innerHeight;
  else y=(Hh-ch)/2;
  card.style.top=Math.round(Math.min(hi,Math.max(lo,y)))+'px';
  card.dataset.pos=pos}
-async function show(i){const st=list[i];idx=i;
+async function show(i,dir){const st=list[i];idx=i;dir=dir||1;
  card.classList.add('swap');stopVoice();
  if(st.v&&location.hash.slice(1)!==st.v){location.hash=st.v;await sleep(380)}
- if(st.sel){const el=document.querySelector(st.sel[0]);if(el&&getComputedStyle(el).position!=='fixed'&&!el.closest('#pet,.tabs,header,.fab')){el.scrollIntoView({block:'center',behavior:reduce()?'auto':'smooth'});await sleep(reduce()?60:420)}}
+ if(st.sel){const el=st.sel.map(q=>document.querySelector(q)).find(Boolean);if(el&&getComputedStyle(el).position!=='fixed'&&!el.closest('#pet,.tabs,header,.fab')){
+  // el elemento y la burbuja se centran juntos bajo el encabezado, así la burbuja cabe debajo sin taparlo
+  const bs=st.sel.map(q=>document.querySelector(q)).filter(Boolean).map(e=>e.getBoundingClientRect()).filter(r=>r.width||r.height),b={top:Math.min(...bs.map(r=>r.top)),height:Math.max(...bs.map(r=>r.bottom))-Math.min(...bs.map(r=>r.top))},hd=document.querySelector('header'),top=(hd?hd.getBoundingClientRect().bottom:0)+14,ch=card.offsetHeight||220;
+  const dy=b.top-(top+Math.max(0,(innerHeight-top-b.height-ch-28)/2));
+  if(bs.length&&Math.abs(dy)>4){scrollBy({top:dy,behavior:reduce()?'auto':'smooth'});await sleep(reduce()?60:450)}}}
+ // si el elemento no existe o está oculto (p. ej. el giveaway ya terminó), el paso se salta solo
+ if(st.sel&&!st.opt&&!rectOf(st)&&list.length>1){list.splice(i,1);return show(dir<0?Math.max(0,i-1):Math.min(i,list.length-1),dir)}
  const u=UI[L()];txt.textContent=TX[st.k][L()==='en'?1:0];
  spr.src=IMG+'c_'+st.pose+'_h.webp';
  stepN.textContent=mode==='room'?`${u.room} · ${i+1} ${u.of} ${list.length}`:`${i+1} ${u.of} ${list.length}`;
@@ -98,17 +113,17 @@ async function show(i){const st=list[i];idx=i;
  sfx(i?'whoosh':'tap');voice(st.k);
  try{H().track&&H().track('tour_step',mode+':'+st.k)}catch(e){}
  bNext.focus({preventScroll:true})}
-async function go(i){if(busy)return;busy=true;try{await show(i)}finally{busy=false}}
+async function go(i,dir){if(busy)return;busy=true;try{await show(i,dir)}finally{busy=false}}
 function next(){if(!list||busy)return;if(idx>=list.length-1)return end(false);go(idx+1)}
 
 function start(which){build();if(list)return;
  if(which!=='room'){try{H().closeAll&&H().closeAll()}catch(e){}if(document.body.classList.contains('petOn')&&window.HSPet&&HSPet.close)try{HSPet.close()}catch(e){}}
- mode=which==='room'?'room':'main';list=mode==='room'?ROOM:MAIN;idx=0;
+ mode=which==='room'?'room':'main';list=(mode==='room'?ROOM:MAIN).filter(st=>!st.sel||st.opt||st.sel.some(q=>document.querySelector(q)));idx=0;
  root.classList.remove('out');root.classList.add('on');clearInterval(tick);tick=setInterval(()=>{if(list&&!busy)place()},200);document.body.classList.add('tourOn');
  try{H().track&&H().track('tour_start',mode)}catch(e){}
  go(0)}
 function end(skipped){if(!list)return;const st=list[idx],m=mode;stopVoice();
- clearInterval(tick);ls.set(m==='room'?'tourRoom':'tourDone',Date.now());
+ clearInterval(tick);ls.set(m==='room'?K_ROOM:K_MAIN,Date.now());
  try{H().track&&H().track(skipped?'tour_skip':'tour_end',m+':'+st.k)}catch(e){}
  root.classList.add('out');document.body.classList.remove('tourOn');
  if(!skipped&&st.end){sfx('fanfare');try{H().confetti&&H().confetti();const c=document.querySelectorAll('.confetti');if(c.length)c[c.length-1].style.zIndex=95}catch(e){}}
@@ -119,15 +134,15 @@ function end(skipped){if(!list)return;const st=list[idx],m=mode;stopVoice();
 /* ---------- arranque automático ---------- */
 const introGone=()=>{const i=document.getElementById('intro');return !i||getComputedStyle(i).display==='none'};
 const sheetOpen=()=>!!document.querySelector('.sheet.on');
-function maybeMain(){if(ls.get('tourDone',0)||list)return;let calm=0;
- const t=setInterval(()=>{if(list||ls.get('tourDone',0))return clearInterval(t);
+function maybeMain(){if(ls.get(K_MAIN,0)||list)return;let calm=0;
+ const t=setInterval(()=>{if(list||ls.get(K_MAIN,0))return clearInterval(t);
   if(introGone()&&!sheetOpen()&&!document.body.classList.contains('petOn')&&!document.hidden){if(++calm>=2){clearInterval(t);start('main')}}else calm=0},700)}
-function maybeRoom(){if(list||ls.get('tourRoom',0)||!document.body.classList.contains('petOn'))return;
- setTimeout(()=>{if(!list&&document.body.classList.contains('petOn')&&!ls.get('tourRoom',0)&&document.getElementById('pwDock'))start('room')},1100)}
+function maybeRoom(){if(list||ls.get(K_ROOM,0)||!document.body.classList.contains('petOn'))return;
+ setTimeout(()=>{if(!list&&document.body.classList.contains('petOn')&&!ls.get(K_ROOM,0)&&document.getElementById('pwDock'))start('room')},1100)}
 new MutationObserver(()=>{if(document.body.classList.contains('petOn'))maybeRoom()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 function bind(){const b=document.getElementById('tourBtn');if(b&&!b.dataset.tb){b.dataset.tb=1;b.addEventListener('click',()=>{sfx('tap');start('main')})}}
-window.HSTour={start:()=>start('main'),room:()=>start('room'),reset(){ls.set('tourDone',0);ls.set('tourRoom',0)},get on(){return !!list}};
+window.HSTour={start:()=>start('main'),room:()=>start('room'),reset(){ls.set(K_MAIN,0);ls.set(K_ROOM,0)},get on(){return !!list}};
 const boot=()=>{bind();if(!/[?&]notour\b/.test(location.search))maybeMain();if(document.body.classList.contains('petOn'))maybeRoom()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
