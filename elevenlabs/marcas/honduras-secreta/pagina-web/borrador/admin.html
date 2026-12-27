@@ -191,6 +191,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
    <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
    <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
+   <button role="tab" data-t="games" aria-selected="false">🎮 Juegos</button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -348,6 +349,15 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    </div>
   </section>
 
+  <section class="view" id="v-games">
+   <div class="kpis" id="gmK"></div>
+   <div class="grid">
+    <div class="card"><h2>Valores y topes</h2><form id="fGm" class="row" style="flex-direction:column;align-items:stretch;gap:6px"></form>
+     <p class="note">Las monedas de juegos tienen tope diario; las partidas sin monedas no tienen límite. En cada juego: <b>min_s</b> duración mínima para dar monedas, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por moneda, <b>max</b> monedas por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
+     <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
+   </div>
+  </section>
   <section class="view" id="v-cup">
    <div class="card">
     <div class="row"><input id="cq" type="search" placeholder="Buscar código o usuario" aria-label="Buscar cupones"><button class="btn" id="cCsv">⬇ Exportar CSV</button></div>
@@ -754,6 +764,15 @@ $('fRules').onsubmit=async e=>{e.preventDefault();$('rulesMsg').textContent='Gua
 $('fXp').onsubmit=async e=>{e.preventDefault();const F=$('fXp').elements;try{JSON.parse(F.xp_rates.value);for(const k of ['xp_daily_cap','xp_rates']){const {error}=await SB.rpc('admin_set_setting',{k,v:F[k].value});if(error)throw error}$('xpMsg').textContent='✓ Guardado'}catch(x){$('xpMsg').textContent='No se pudo guardar: '+x.message}};
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t=lvl]');if(b)loadLvl()});
 setTimeout(()=>{SB.auth.getSession().then(({data})=>{if(data.session)loadLvl().catch(()=>{})})},1500);
+/* ---------- juegos ---------- */
+const GMN={vuelo:'🦜 Vuelo',atrapa:'🫓 Atrapa',memoria:'🃏 Memoria',trivia:'❓ Trivia'};
+async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(error){$('gmRk').textContent=error.message;return}const s=data.settings||{},t=data.today||{};
+ $('gmK').innerHTML=[['Partidas hoy',t.plays],['Jugadores hoy',t.players],['Monedas hoy',t.coins],['Rechazadas hoy',t.rejected],['Boletos esta semana',data.awards]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${fmt(v||0)}</b></div>`).join('');
+ $('fGm').innerHTML=Object.keys(s).filter(k=>k!=='games_week_reset').sort().map(k=>`<label>${esc(k)} <input name="${esc(k)}" value="${esc(s[k])}" maxlength="200" style="width:100%"></label>`).join('')+'<button class="btn pri">Guardar</button><span class="note" id="gmMsg"></span>';
+ $('gmRk').innerHTML=Object.keys(GMN).map(g=>`<b>${GMN[g]}</b><ol>${(data.rank[g]||[]).map(r=>`<li>${esc(r.nick)} · <b>${r.best}</b></li>`).join('')||'<li class="note">Sin partidas</li>'}</ol>`).join('')+`<p class="note">Semana desde ${dt(data.week_from)}</p>`;
+ $('fGm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);let bad='';for(const [k,v] of fd){const {error}=await SB.rpc('admin_set_setting',{k,v:String(v)});if(error)bad=error.message}$('gmMsg').textContent=bad||'✓ Guardado';loadGames()}}
+$('gmReset').onclick=async()=>{if(!confirm('¿Cerrar la semana? El primer lugar de cada juego recibe 1 boleto y el ranking semanal vuelve a cero.'))return;const {data,error}=await SB.rpc('game_admin_reset_week');if(error)return alert(error.message);alert(`✓ Semana cerrada. Boletos entregados: ${data.winners}`);loadGames()};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadGames()});
 boot();
 }
 

@@ -17,6 +17,8 @@ const MSG: Record<string, { es: [string, string]; en: [string, string] }> = {
   bano: { es: ["¡Hora del baño! 🛁", "Tengo las plumas despeinadas. ¿Me ayudas con burbujas?"], en: ["Bath time! 🛁", "My feathers are a mess. Can you help me with bubbles?"] },
   extrano: { es: ["Te extraño… 🥺", "Guardé un abrazo solo para ti. ¿Vienes a verme?"], en: ["I miss you… 🥺", "I saved a hug just for you. Will you come see me?"] },
   jugar: { es: ["Colmillín está aburrido 🎾", "¿Jugamos un ratito? ¡Prometo no hacer trampa!"], en: ["Colmillín is bored 🎾", "Shall we play for a bit? I promise not to cheat!"] },
+  misiones: { es: ["¡Te faltan {n} misiones hoy! 📋", "Cúmplelas antes de dormir y abre el cofre del día."], en: ["You have {n} missions left today! 📋", "Finish them before bedtime and open the daily chest."] },
+  record: { es: ["¡Alguien superó tu récord! 😱", "Te sacaron del top 10 de Vuelo de Colmillín. ¿Lo recuperas?"], en: ["Someone beat your record! 😱", "You were pushed out of the Colmillín Flight top 10. Win it back?"] },
   caja: { es: ["Tu caja misteriosa está lista 🎁", "Por cuidarme tantos días seguidos tienes una caja gratis."], en: ["Your mystery box is ready 🎁", "For taking care of me so many days in a row, you get a free box."] },
 };
 
@@ -54,8 +56,9 @@ Deno.serve(async (req) => {
       const done = new Set<string>(); let ok = 0;
       for (const c of list || []) {
         const m = MSG[c.kind]; if (!m) continue;
-        const [title, text] = m[c.lang === "en" ? "en" : "es"];
-        const sent = await send({ id: c.sub_id, endpoint: c.endpoint, p256dh: c.p256dh, auth: c.auth }, { title, body: text, url: "./#colmillin", tag: "pet-" + c.kind });
+        const [t0, text] = m[c.lang === "en" ? "en" : "es"];
+        const nn = Number(c.n) || 0, title = nn === 1 ? t0.replace("{n} misiones", "1 misión").replace("{n} missions", "1 mission") : t0.replace("{n}", String(nn));
+        const sent = await send({ id: c.sub_id, endpoint: c.endpoint, p256dh: c.p256dh, auth: c.auth }, { title, body: text, url: c.kind === "record" ? "./#juegos" : "./#colmillin", tag: "pet-" + c.kind });
         if (sent) ok++;
         if (!done.has(c.user_id)) { done.add(c.user_id); await db.from("push_log").insert({ user_id: c.user_id, kind: c.kind, title, ok: sent }); }
       }

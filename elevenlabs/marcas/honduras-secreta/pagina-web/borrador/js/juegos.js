@@ -1,0 +1,382 @@
+/* Honduras Secreta · Sala de juegos de Mi Colmillín.
+   Vuelo de Colmillín (juego estrella), Atrapa la baleada, Memoria catracha, Trivia Honduras y Ruleta diaria.
+   Las monedas, medallas, boletos y rankings los decide el servidor (game_*). Este archivo solo dibuja y juega. */
+(()=>{
+if(window.HSGames)return;
+const $=id=>document.getElementById(id);
+const H=()=>window.HS;
+const EN=()=>H()&&H().LANG==='en';
+const t=s=>EN()?((window.HS_EN||{})[s]||s):s;
+const T=(es,en)=>EN()?en:es;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P='img/pet/';
+const GAMES=[
+ {id:'vuelo',ic:'🦜',name:'Vuelo de Colmillín',sub:'Toca para aletear y esquiva los troncos',col:'#2f9a4a',img:'img/d_copan.jpg',star:1},
+ {id:'atrapa',ic:'🫓',name:'Atrapa la baleada',sub:'Atrapa comida catracha, esquiva las piedras',col:'#ff8a00',img:'img/pet/f_baleada.webp'},
+ {id:'memoria',ic:'🃏',name:'Memoria catracha',sub:'Encuentra las parejas y aprende datos',col:'#2f7fd1',img:'img/d_roatan.jpg'},
+ {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'8 preguntas con datos verificados',col:'#cb194e',img:'img/d_yojoa.jpg'}];
+const gById=id=>GAMES.find(g=>g.id===id);
+let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
+
+/* ---------- sonido y voz (manifiestos existentes) ---------- */
+let SM=null,VZ=null;const POOL={};
+fetch('snd/pet/manifest.json').then(r=>r.ok?r.json():null).then(m=>{SM=m;['wing','coin','ball_hit','tail_ouch'].forEach(k=>{if(m&&m[k])POOL[k]=m[k].files.map(f=>{const a=new Audio(f);a.preload='auto';return a})})}).catch(()=>{});
+fetch('snd/pet/voz/manifest.json').then(r=>r.ok?r.json():null).then(m=>{VZ=m}).catch(()=>{});
+const sndOk=()=>H()&&(!H().sndOn||H().sndOn());
+function sx(k,v){try{if(!sndOk()||!SM||!SM[k])return;let a;const p=POOL[k];
+ if(p){a=p[Math.floor(Math.random()*p.length)];if(!a.paused){a=a.cloneNode()}a.currentTime=0}else{const f=SM[k].files;a=new Audio(f[Math.floor(Math.random()*f.length)])}
+ a.volume=Math.min(1,(SM[k].vol||.8)*(v||1));a.play().catch(()=>{})}catch(e){}}
+let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const l=VZ[k][Math.floor(Math.random()*VZ[k].length)];
+ const txt=EN()?l.en_txt:l.es_txt;bubble(txt);if(!sndOk())return;if(voice)voice.pause();voice=new Audio(EN()&&l.en?l.en:l.es);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
+function bubble(txt){const b=root&&root.querySelector('.gm-say');if(!b)return;b.textContent=txt;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),3200)}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const pop=()=>sx('ui_pop',.6);
+
+/* ---------- imágenes ---------- */
+const IM={};function img(src){if(!IM[src]){const i=new Image();i.decoding='async';i.src=src;IM[src]=i}return IM[src]}
+['c_happy_h','c_surprised_h','c_dizzy_h','c_wave_h','f_baleada','f_mango','f_tajadas','f_semita','f_coco','f_tipico'].forEach(n=>img(P+n+'.webp'));
+['img/coin.png','img/pet/bg_arbol.webp','img/pet/bg_copan.webp','img/pet/bg_roatan.webp'].forEach(img);
+const ok=i=>i&&i.complete&&i.naturalWidth>0;
+
+/* ---------- servidor ---------- */
+const SB=()=>H()&&H().SB;const logged=()=>!!(H()&&H().user);
+async function rpc(fn,args){const {data,error}=await SB().rpc(fn,args||{});if(error)throw error;return data}
+async function loadState(){try{ST=await rpc('game_state')}catch(e){ST=ST||null}return ST}
+async function loadRec(){try{REC=await rpc('game_record',{g:'vuelo'})}catch(e){}drawRecCards();return REC}
+const localBest=g=>+(localStorage.getItem('hsg_best_'+g)||0);
+const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best:0);
+function startRun(g){run=null;if(!logged()){runP=Promise.resolve(null);return}
+ runP=rpc('game_start',{g}).then(r=>{run=r;return r}).catch(e=>{console.warn(e);return null})}
+async function endRun(g,score){const best0=myBest(g);if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);
+ if(!logged())return {ok:true,guest:true,score,coins:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
+ const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
+ try{const x=await rpc('game_end',{run:r.run,score});x.best0=best0;if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
+ catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
+
+/* ---------- entrada: botón en el cuarto, tarjeta en la pantalla principal ---------- */
+function injectRoom(){const pet=$('pet');if(!pet)return;const side=pet.querySelector('.pw-left')||pet.querySelector('.pw-side');
+ if(side&&!$('gmBtn')){const b=document.createElement('button');b.type='button';b.id='gmBtn';b.className='pw-btn gm-pbtn';b.style.setProperty('--k','#2f9a4a');
+  b.innerHTML='<span class="ic">🎮</span><span>Juegos</span><b class="dot" id="gmDot" hidden></b>';b.onclick=e=>{e.stopPropagation();pop();open()};side.appendChild(b)}
+ if(!$('gmRoomRec')){const r=document.createElement('button');r.type='button';r.id='gmRoomRec';r.className='gm-roomrec';r.hidden=true;r.onclick=()=>{pop();open('vuelo')};pet.appendChild(r)}
+ drawRecCards()}
+function injectHome(){const first=document.querySelector('.pcard[data-pet]');if(!first||$('gmHome'))return;
+ const b=document.createElement('button');b.type='button';b.id='gmHome';b.className='pcard gm-home';
+ b.innerHTML=`<span class="pim gm-hico">🏆</span><span><b class="gm-htt">Récord de Honduras Secreta</b><span class="gm-hsub">Vuelo de Colmillín · ¿Lo superas?</span></span><span class="go">›</span>`;
+ b.onclick=()=>{try{H().play&&H().play('tap')}catch(e){}open('vuelo')};first.after(b);
+ const g=document.createElement('button');g.type='button';g.id='gmHome2';g.className='pcard gm-home g2';
+ g.innerHTML=`<span class="pim gm-hico">🎮</span><span><b>Sala de juegos</b><span>Vuelo, memoria, trivia y ruleta diaria: gana monedas y boletos</span></span><span class="go">›</span>`;
+ g.onclick=()=>{try{H().play&&H().play('tap')}catch(e){}open()};b.after(g);drawRecCards()}
+function drawRecCards(){const has=REC&&REC.best>0;
+ const h=$('gmHome');if(h){h.querySelector('.gm-htt').textContent=has?T(`Récord de Honduras Secreta: ${REC.best}`,`Honduras Secreta record: ${REC.best}`):t('Récord de Honduras Secreta');
+  h.querySelector('.gm-hsub').textContent=has?T(`${REC.nick} · Vuelo de Colmillín · ¿Lo superas?`,`${REC.nick} · Colmillín Flight · Can you beat it?`):T('Vuelo de Colmillín · ¡Sé el primero!','Colmillín Flight · Be the first!')}
+ const r=$('gmRoomRec');if(r){r.hidden=!has;if(has)r.innerHTML=`🏆 <b>${REC.best}</b> <span>${esc(REC.nick)}</span>`}
+ const d=$('gmDot');if(d)d.hidden=!(ST&&(ST.spin_ready||!ST.challenge.done))}
+
+/* ---------- sala ---------- */
+function build(){root=document.createElement('div');root.id='gmRoot';root.className='notr';root.setAttribute('role','dialog');root.setAttribute('aria-modal','true');root.setAttribute('aria-label',t('Sala de juegos'));
+ root.innerHTML=`<div class="gm-top"><button class="gm-x" id="gmX" type="button" aria-label="${t('Volver')}">‹</button><b class="gm-ttl" id="gmTtl"></b><span class="gm-coins"><img src="img/coin.png" alt=""><span id="gmPts">0</span></span></div>
+ <div class="gm-body" id="gmBody"></div><div class="gm-play" id="gmPlay"></div><div class="gm-sheet" id="gmSheet"></div><div class="gm-say"></div>`;
+ document.body.appendChild(root);$('gmX').onclick=back;
+ addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back()}if(cur&&cur.key)cur.key(e)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.pause)cur.pause()})}
+async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');
+ try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
+ lobby();await Promise.all([loadState(),loadRec()]);if(!cur)lobby();if(g&&!cur)play(g)}
+function close(){if(!root)return;stopGame();root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function back(){if($('gmSheet').classList.contains('on')){sheet(false);return}if(cur){stopGame();lobby();return}close()}
+function setTop(ttl){$('gmTtl').textContent=ttl;$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
+const MED=['','🥉','🥈','🥇'];
+function lobby(){stopGame();setTop(t('Sala de juegos'));const b=$('gmBody');b.hidden=false;$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
+ const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
+ const cc=lg&&s.coins_cap?Math.min(100,(s.coins_today||0)/s.coins_cap*100):0;
+ b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
+  ${lg?`<div class="gm-meter"><span>${T('Monedas de hoy','Coins today')}: <b>${s.coins_today||0}</b> / ${s.coins_cap||20}</span><i style="width:${cc}%"></i></div>
+  <p class="gm-note">${T(`Partidas con monedas: ${s.plays_left??5} de ${s.plays_max??5}. Después sigue jugando gratis por el récord.`,`Coin games left: ${s.plays_left??5} of ${s.plays_max??5}. After that, keep playing free for the record.`)}</p>`
+  :`<p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar monedas, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button>`}</div></section>
+  ${REC&&REC.best>0?`<button class="gm-wr" type="button" data-rank="vuelo"><span class="gm-wrt">🏆 ${t('Récord mundial')}</span><img src="img/${esc(REC.av||'hero')}.jpg" alt="" onerror="this.src='img/pet/avatar.webp'"><b>${REC.best}</b><span>${esc(REC.nick)}</span><span class="gm-go">${t('¿Lo superas?')}</span></button>`:''}
+  ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
+  <div class="gm-list">${GAMES.map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id);return `<button class="gm-card${g.star?' star':''}" type="button" data-g="${g.id}" style="--k:${g.col}">
+   <span class="gm-ci" style="background-image:url('${g.img}')"><span>${g.ic}</span></span><span class="gm-cb"><b>${esc(t(g.name))}</b><span>${esc(t(g.sub))}</span>
+   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b></span></span></span>
+   ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
+   <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
+  <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
+  <p class="gm-note c">${t('Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).')}</p>`;
+ b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});
+ b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
+ const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
+ const n=$('gmNick');if(n)n.onclick=()=>nick();$('gmSpinBtn').onclick=()=>{pop();spin()};drawRecCards()}
+
+/* ---------- hoja inferior (ranking, apodo, ruleta, resultado) ---------- */
+function sheet(html,cls){const m=$('gmSheet');if(html===false){m.classList.remove('on');m.innerHTML='';return}
+ m.innerHTML=`<div class="gm-sh ${cls||''}">${html}</div>`;m.classList.add('on');m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]')){pop();sheet(false)}}}
+async function ranking(g,per){const tabs=[['all','Histórico'],['week','Semana'],['day','Hoy']];
+ const head=`<div class="gm-mh"><b>📊 ${t('Rankings')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
+  <div class="gm-seg">${GAMES.map(x=>`<button type="button" data-rg="${x.id}" aria-pressed="${x.id===g}">${x.ic}</button>`).join('')}</div>
+  <div class="gm-seg">${tabs.map(([k,l])=>`<button type="button" data-rp="${k}" aria-pressed="${k===per}">${t(l)}</button>`).join('')}</div>`;
+ sheet(head+`<p class="gm-note c">${t('Cargando…')}</p>`,'rank');
+ let d=null;try{d=await rpc('game_board',{g,per,n:50})}catch(e){}
+ if(!$('gmSheet').classList.contains('on'))return;
+ const me=d&&d.me,lg=logged();
+ const rows=(d&&d.top||[]).map(r=>`<li class="${r.me?'me':''} p${r.pos}"><span class="gm-pos">${r.pos<=3?MED[4-r.pos]:'#'+r.pos}</span><img src="img/${esc(r.av)}.jpg" alt="" loading="lazy" onerror="this.src='img/pet/avatar.webp'"><span class="gm-nk">${esc(r.nick)}${r.me?` <i>(${t('tú')})</i>`:''}</span><b>${r.best}</b></li>`).join('');
+ const meTxt=!lg?t('Crea tu cuenta para salir en el ranking.'):me?(me.pos===1?T('¡Eres el n.º 1! Defiende tu récord 👑','You are #1! Defend your record 👑'):T(`Estás en el #${me.pos}, te faltan ${me.gap} para subir`,`You are #${me.pos}, ${me.gap} more to move up`)):T('Juega una partida para entrar al ranking','Play a game to enter the ranking');
+ sheet(head+`<div class="gm-meb">${meTxt}</div><ol class="gm-rk">${rows||`<li class="empty">${t('Nadie ha jugado todavía. ¡Sé el primero!')}</li>`}</ol>
+  ${me&&me.pos>50?`<ol class="gm-rk"><li class="me"><span class="gm-pos">#${me.pos}</span><img src="img/pet/avatar.webp" alt=""><span class="gm-nk">${esc(me.nick)} <i>(${t('tú')})</i></span><b>${me.best}</b></li></ol>`:''}
+  <p class="gm-note c">${t('Solo se muestran apodos, nunca correos ni nombres completos.')}</p><button class="gm-cta" type="button" data-pg="${g}">▶ ${t('Jugar')}</button>`,'rank');
+ const m=$('gmSheet');m.querySelectorAll('[data-rg]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rg,per)});m.querySelectorAll('[data-rp]').forEach(x=>x.onclick=()=>{pop();ranking(g,x.dataset.rp)});
+ m.querySelector('[data-pg]').onclick=()=>{sheet(false);play(g)}}
+function nick(){if(!logged())return;sheet(`<div class="gm-mh"><b>✏️ ${t('Mi apodo')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
+ <p class="gm-note">${t('Así te verán en el ranking. Usa un apodo o el nombre de un personaje, nunca tu nombre completo ni tu correo.')}</p>
+ <form id="gmNf" class="gm-form"><input name="n" maxlength="16" minlength="3" required value="${esc(ST&&ST.has_nick?ST.nick:'')}" placeholder="${t('Ej.: Guara Veloz')}" autocomplete="off"><p class="gm-err" id="gmNe"></p><button class="gm-cta">${t('Guardar')}</button></form>`);
+ $('gmNf').onsubmit=async e=>{e.preventDefault();const v=e.target.n.value;try{const r=await rpc('game_set_nick',{n:v});if(ST){ST.nick=r.nick;ST.has_nick=true}sheet(false);H().toast(t('¡Apodo guardado!'));lobby()}catch(x){$('gmNe').textContent=t('Apodo no válido: usa de 3 a 16 letras, sin groserías ni datos personales')}}}
+
+/* ---------- ruleta diaria ---------- */
+function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta'));return}
+ const odds=(ST&&ST.spin)||{},keys=Object.keys(odds).sort((a,b)=>(a==='ticket')-(b==='ticket')||a-b);const n=keys.length,seg=360/n;
+ const C=['#f4b10e','#2f7fd1','#41924a','#cb194e','#ff8a00','#8e44ad','#169bd5','#3c8a2e'];
+ const grad=keys.map((k,i)=>`${C[i%8]} ${i*seg}deg ${(i+1)*seg}deg`).join(',');
+ const lab=k=>k==='ticket'?'🎟️':`${k}`;
+ sheet(`<div class="gm-mh"><b>🎡 ${t('Ruleta diaria')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
+ <div class="gm-wheelw"><div class="gm-ptr">▼</div><div class="gm-wheel" id="gmWheel" style="background:conic-gradient(${grad})">${keys.map((k,i)=>`<span style="transform:rotate(${i*seg+seg/2}deg)"><b>${lab(k)}</b>${k!=='ticket'?'<img src="img/coin.png" alt="">':''}</span>`).join('')}</div><img class="gm-wpet" src="${P}c_happy_h.webp" alt=""></div>
+ <button class="gm-cta" type="button" id="gmSpin" ${ST&&ST.spin_ready?'':'disabled'}>${ST&&ST.spin_ready?t('¡Girar gratis!'):t('Vuelve mañana')}</button>
+ <b class="gm-h3">${t('Probabilidades')}</b><ul class="gm-odds">${keys.map(k=>`<li><span>${k==='ticket'?'🎟️ '+t('1 boleto'):`<img src="img/coin.png" alt=""> ${k} ${t('monedas')}`}</span><b>${odds[k]}%</b></li>`).join('')}</ul>
+ <p class="gm-note c">${t('Un giro gratis al día. Si sale boleto y ya llegaste al tope semanal, recibes 5 monedas.')}</p>`,'spin');
+ const btn=$('gmSpin');btn.onclick=async()=>{btn.disabled=true;sx('box_drumroll');let r;try{r=await rpc('game_spin')}catch(e){H().toast(String(e.message||'').includes('Ya giraste')?t('Ya giraste la ruleta hoy'):t('Algo salió mal. Inténtalo otra vez'));return}
+  if(ST)ST.spin_ready=false;const i=Math.max(0,keys.indexOf(r.pick==='ticket'&&!r.ticket?'5':r.pick));const to=360*6+(360-(i*seg+seg/2));
+  const w=$('gmWheel');w.style.transition=reduce?'none':'transform 4.2s cubic-bezier(.12,.7,.15,1)';w.style.transform=`rotate(${to}deg)`;
+  setTimeout(()=>{sx(r.ticket?'reveal_legendario':'coins_burst');buzz([20,40,20]);if(r.points!=null)H().setPts(r.points);setTop(t('Sala de juegos'));
+   btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} monedas!`,`You won ${r.coins} coins!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
+
+/* ---------- jugar ---------- */
+function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function play(g){const G=gById(g);if(!G)return;stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.add('on');
+ try{H().track('game_play',g)}catch(e){}
+ cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia})[g](p,G)}
+
+/* pantalla de resultado común (monedas animadas, medalla, récord, botón Otra vez) */
+function result(G,res,again){const p=$('gmPlay');let o=p.querySelector('.gm-res');if(!o){o=document.createElement('div');o.className='gm-res';p.appendChild(o)}
+ const best0=res.best0||0,sc=res.score,rec=res.new_record||(sc>best0&&best0>0),wr=G.id==='vuelo'&&REC&&res.ok&&sc>0&&sc>REC.best&&!res.guest;
+ const miss=best0>0&&sc<best0?best0-sc:0;
+ const head=wr?T('¡NUEVO RÉCORD MUNDIAL!','NEW WORLD RECORD!'):rec?T('¡Nuevo récord!','New record!'):miss&&miss<=5?T(`¡Casi! Te faltaron ${miss} para tu récord`,`So close! ${miss} short of your record`):sc===0?T('¡Uy! Otra vez','Oops! Try again'):T('¡Buen vuelo!','Nice run!');
+ const st=res.ok===false&&!res.offline?(res.error?T('Esta partida no se pudo validar: no cuenta para premios.','This game could not be validated: it does not count for prizes.'):''):'';
+ o.innerHTML=`<div class="gm-rc${rec||wr?' rec':''}"><img class="gm-rpet" src="${P}${rec||wr?'c_happy_h':sc>=best0*.7?'c_wave_h':'c_dizzy_h'}.webp" alt="">
+  <span class="gm-rk1">${head}</span><div class="gm-big">${sc}</div><div class="gm-rbest">${t('Tu récord')}: <b>${Math.max(best0,sc)}</b>${G.id==='vuelo'&&REC&&REC.best?` · 🏆 ${T('Mundial','World')}: <b>${Math.max(REC.best,wr?sc:0)}</b>`:''}</div>
+  <div class="gm-rw">${res.coins?`<span class="gm-coinf"><img src="img/coin.png" alt="">+<b id="gmCn">0</b></span>`:''}${res.bonus?`<span class="gm-coinf b">🎯 +${res.bonus}</span>`:''}${res.ticket?'<span class="gm-coinf t">🎟️ +1</span>':''}${res.medal_now?`<span class="gm-coinf m">${MED[res.medal_now]}</span>`:''}</div>
+  ${res.ok&&!res.guest&&!res.coins&&res.prize===false?`<p class="gm-note c">${t('Ya usaste las partidas con monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
+  ${res.ok&&!res.guest&&!res.coins&&res.prize!==false&&res.coins_today>=res.coins_cap?`<p class="gm-note c">${t('Llegaste al tope de monedas de hoy. ¡Sigue jugando por el récord!')}</p>`:''}
+  ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar monedas.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
+  ${res.rank&&res.ok?`<p class="gm-note c">${T(`Vas #${res.rank} esta semana`,`You are #${res.rank} this week`)}</p>`:''}
+  <button class="gm-cta big" type="button" data-again>↻ ${t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>📊 ${t('Rankings')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
+ o.classList.add('on');
+ o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelector('[data-rk]').onclick=()=>ranking(G.id,'week');o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
+ setTimeout(()=>{const b=o.querySelector('[data-again]');b&&b.focus({preventScroll:true})},60);
+ if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
+ if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say('ballDrop');else say('playEnd');
+ if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los premios de verdad! 🎟️')),900)}
+function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();
+ for(let i=0;i<Math.min(10,n*2);i++){const c=document.createElement('img');c.src='img/coin.png';c.className='gm-fly';c.style.left=r.left+r.width/2+'px';c.style.top=r.top+'px';document.body.appendChild(c);
+  c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${to.left-r.left-r.width/2}px,${to.top-r.top}px) scale(.5)`,opacity:.9}],{duration:700+i*60,delay:i*50,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).onfinish=()=>c.remove()}
+ setTimeout(()=>{const p=$('gmPts');p.textContent=H().bal?H().bal():p.textContent;p.parentElement.animate([{transform:'scale(1.3)'},{transform:'none'}],{duration:300})},900)}
+function confetti(){if(reduce)return;const w=document.createElement('div');w.className='gm-conf';const C=['#f4b10e','#cb194e','#2f7fd1','#41924a','#ff8a00','#8e44ad','#fff'];
+ for(let k=0;k<120;k++){const i=document.createElement('i');i.style.cssText=`left:${Math.random()*100}%;background:${C[k%7]};animation-duration:${1.8+Math.random()*1.8}s;animation-delay:${Math.random()*.5}s;--r:${Math.random()*900-450}deg;--x:${(Math.random()-.5)*160}px`;w.appendChild(i)}
+ document.body.appendChild(w);setTimeout(()=>w.remove(),4600)}
+
+/* ---------- lienzo común ---------- */
+function canvasIn(p){const c=document.createElement('canvas');c.className='gm-cv';p.appendChild(c);const x=c.getContext('2d');let W=0,Hh=0,dpr=1;
+ const fit=()=>{const r=p.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr);x.setTransform(dpr,0,0,dpr,0,0)};
+ fit();const ro=new ResizeObserver(fit);ro.observe(p);return {c,x,get W(){return W},get H(){return Hh},done(){ro.disconnect()}}}
+function hud(p,html){const h=document.createElement('div');h.className='gm-hud';h.innerHTML=html;p.appendChild(h);return h}
+function cover(x,im,W,H,off){if(!ok(im))return false;const s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.15,w=im.naturalWidth*s,h=im.naturalHeight*s;
+ const ox=-((off%(w-W))+(w-W))%(w-W);x.drawImage(im,ox,(H-h)/2,w,h);return true}
+
+/* ===================== 1. VUELO DE COLMILLÍN ===================== */
+const ZONES=[{at:0,name:'Selva hondureña',bg:'img/pet/bg_arbol.webp',tint:'rgba(20,90,40,.25)',ob:'ceiba'},{at:10,name:'Copán Ruinas',bg:'img/pet/bg_copan.webp',tint:'rgba(90,60,20,.2)',ob:'estela'},
+ {at:25,name:'Roatán',bg:'img/pet/bg_roatan.webp',tint:'rgba(10,80,120,.15)',ob:'palma'},{at:40,name:'La Mosquitia',bg:'img/pet/bg_arbol.webp',tint:'rgba(5,50,25,.45)',ob:'ceiba'}];
+function Vuelo(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
+ const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!')}</span></div>`);
+ const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),tap=h.querySelector('#gvT');
+ const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
+ function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(0,true)}
+ function zone(i,silent){S.zone=i;if(!silent){zEl.textContent='📍 '+t(ZONES[i].name);zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');sx('sparkle',.7)}}
+ const gap=()=>Math.max(150,205-S.score*1.6)*S.u, spd=()=>(185+Math.min(95,S.score*2.6))*S.u, spacing=()=>Math.max(225,270-S.score)*S.u;
+ function spawn(){const u=S.u,g=gap(),top=cv.H*.12,bot=cv.H*.86;const mid=top+g/2+Math.random()*(bot-top-g);
+  const z=ZONES[S.zone],w=(z.ob==='estela'?78:64)*u;
+  const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.score>=18&&Math.random()<.35?Math.random()*6.28:null};
+  ob.idx=S.cnt=(S.cnt||0)+1;S.obs.push(ob);
+  if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
+ function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');say('play')}
+  S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
+ async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);
+  const sc=S.score;const res=await endRun('vuelo',sc);if(!cur||cur.id!==id)return;
+  setTimeout(()=>{if(!cur||cur.id!==id)return;result(G,res,again)},Math.max(0,550-(performance.now()-dead)))}
+ function again(){reset();state='ready';tap.classList.remove('off');flap()}
+ function hit(ob){const r=13*S.u,bx=S.bx,by=S.y;if(bx+r<ob.x||bx-r>ob.x+ob.w)return false;
+  let y1=ob.gy-ob.g/2,y2=ob.gy+ob.g/2;if(ob.bob!=null){const o=Math.sin(S.t*2+ob.bob)*ob.g*.18;y1+=o;y2+=o}return by-r<y1||by+r>y2}
+ function step(dt){S.t+=dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
+  for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}S.parts=S.parts.filter(q=>q.l>0);
+  if(state==='ready'){S.y=cv.H*.42+Math.sin(S.t*3)*10*S.u;S.dist+=60*S.u*dt;return}
+  S.vy=Math.min(S.vy+1500*S.u*dt,720*S.u);S.y+=S.vy*dt;
+  if(state==='dead'){if(S.y>cv.H+60)S.y=cv.H+60;return}
+  const v=spd()*dt;S.dist+=v;S.next-=v;if(S.next<=0){spawn();S.next=spacing()}
+  for(const o of S.obs){o.x-=v;if(!o.passed&&o.x+o.w<S.bx){o.passed=true;S.score++;sEl.textContent=S.score;sEl.classList.remove('pop');void sEl.offsetWidth;sEl.classList.add('pop');sx('coin',.45);
+   const zi=ZONES.reduce((a,z,i)=>S.score>=z.at?i:a,0);if(zi!==S.zone)zone(zi);
+   if(S.score===best()+1&&best()>0){bubble(T('¡Nuevo récord personal!','New personal record!'));sx('streak_up',.7)}
+   if(wbest()&&S.score===wbest()+1){bubble(T('¡Récord mundial!','World record!'));sx('reveal_epico',.7)}}
+   if(hit(o))return die()}
+  S.obs=S.obs.filter(o=>o.x+o.w>-40);
+  for(const it of S.items){it.x-=v;if(!it.got&&Math.hypot(it.x-S.bx,it.y-S.y)<it.r+16*S.u){it.got=true;S.score++;sEl.textContent=S.score;sx('coin',.8);buzz(8);
+   for(let i=0;i<8;i++)S.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,l:.5,c:it.k==='coin'?'#f4b10e':'#ff8a00'})}}
+  S.items=S.items.filter(i=>i.x>-40&&!i.got);
+  if(S.y>cv.H*.93||S.y<-30*S.u)die()}
+ function drawOb(o){const u=S.u,y1=o.gy-o.g/2,y2=o.gy+o.g/2;let off=0;if(o.bob!=null)off=Math.sin(S.t*2+o.bob)*o.g*.18;
+  const seg=(y,hh,top)=>{if(o.type==='estela'){const g=x.createLinearGradient(o.x,0,o.x+o.w,0);g.addColorStop(0,'#8d8473');g.addColorStop(.5,'#c2b8a3');g.addColorStop(1,'#7a705f');x.fillStyle=g;x.fillRect(o.x,y,o.w,hh);
+    x.strokeStyle='rgba(60,50,35,.55)';x.lineWidth=2*u;for(let k=(top?y+hh-30*u:y+18*u);top?k>y:k<y+hh;k+=(top?-34:34)*u){x.strokeRect(o.x+10*u,k-10*u,o.w-20*u,22*u);x.beginPath();x.arc(o.x+o.w/2,k+1*u,5*u,0,6.3);x.stroke()}
+    x.fillStyle='#6d6454';x.fillRect(o.x-6*u,top?y+hh-14*u:y,o.w+12*u,14*u)}
+   else if(o.type==='palma'){const g=x.createLinearGradient(o.x,0,o.x+o.w,0);g.addColorStop(0,'#8a6235');g.addColorStop(.5,'#c08a4e');g.addColorStop(1,'#7a5228');x.fillStyle=g;x.fillRect(o.x+o.w*.18,y,o.w*.64,hh);
+    x.strokeStyle='rgba(70,40,15,.5)';x.lineWidth=2*u;for(let k=y;k<y+hh;k+=16*u){x.beginPath();x.moveTo(o.x+o.w*.18,k);x.lineTo(o.x+o.w*.82,k+6*u);x.stroke()}
+    const ey=top?y+hh:y;x.fillStyle='#2f8a3c';for(let a=0;a<5;a++){x.beginPath();x.ellipse(o.x+o.w/2+(a-2)*14*u,ey+(top?4:-4)*u,26*u,8*u,(a-2)*.5,0,6.3);x.fill()}
+    x.fillStyle='#6b4a1f';for(let a=0;a<3;a++){x.beginPath();x.arc(o.x+o.w/2+(a-1)*13*u,ey+(top?12:-12)*u,8*u,0,6.3);x.fill()}}
+   else{const g=x.createLinearGradient(o.x,0,o.x+o.w,0);g.addColorStop(0,'#6d5a45');g.addColorStop(.45,'#a89077');g.addColorStop(1,'#5b4a38');x.fillStyle=g;x.fillRect(o.x,y,o.w,hh);
+    x.strokeStyle='rgba(50,35,20,.45)';x.lineWidth=2*u;for(let k=0;k<3;k++){x.beginPath();x.moveTo(o.x+o.w*(.25+k*.25),y);x.lineTo(o.x+o.w*(.22+k*.25),y+hh);x.stroke()}
+    const ey=top?y+hh:y;x.fillStyle='#3f8f3a';x.beginPath();x.ellipse(o.x+o.w/2,ey,o.w*.75,12*u,0,0,6.3);x.fill();x.fillStyle='#5b4a38';x.fillRect(o.x-5*u,top?ey-10*u:ey,o.w+10*u,10*u)}};
+  seg(-10,y1+off+10,true);seg(y2+off,cv.H-(y2+off),false)}
+ function ghost(val,label,col){if(!val||state==='ready')return;const ahead=val-S.score;if(ahead<0||ahead>6)return;
+  const nx=S.obs.find(o=>!o.passed);let xx;if(!nx)return;xx=nx.x+nx.w+(ahead)*spacing()+6*S.u;if(xx>cv.W+20)return;
+  x.save();x.strokeStyle=col;x.lineWidth=3*S.u;x.setLineDash([10*S.u,8*S.u]);x.globalAlpha=.85;x.beginPath();x.moveTo(xx,0);x.lineTo(xx,cv.H);x.stroke();x.setLineDash([]);
+  x.fillStyle=col;x.font=`800 ${13*S.u+3}px Nunito,system-ui,sans-serif`;x.textAlign='center';const w=x.measureText(label).width+16;x.beginPath();x.roundRect?x.roundRect(xx-w/2,cv.H*.06,w,24*S.u+4,10):x.rect(xx-w/2,cv.H*.06,w,24*S.u+4);x.fill();
+  x.fillStyle='#fff';x.fillText(label,xx,cv.H*.06+17*S.u+2);x.restore()}
+ function draw(){const W=cv.W,Hh=cv.H,u=S.u;x.save();if(S.shake)x.translate((Math.random()-.5)*S.shake,(Math.random()-.5)*S.shake);
+  const z=ZONES[S.zone];if(!cover(x,img(z.bg),W,Hh,S.dist*.15)){x.fillStyle='#7fc97f';x.fillRect(0,0,W,Hh)}x.fillStyle=z.tint;x.fillRect(0,0,W,Hh);
+  // colinas en primer plano (paralaje)
+  x.fillStyle='rgba(30,90,40,.55)';x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W+40;i+=40){x.lineTo(i,Hh*.86+Math.sin((i+S.dist*.5)/90)*14*u)}x.lineTo(W,Hh);x.fill();
+  for(const o of S.obs)drawOb(o);
+  ghost(best(),T('Tu récord','Your record'),'#2f7fd1');ghost(wbest()>best()?wbest():0,T('Récord mundial','World record'),'#cb194e');
+  for(const it of S.items){const im=img(it.k==='coin'?'img/coin.png':P+'f_mango.webp'),s=it.r*2.2,bob=Math.sin(S.t*4+it.x*.02)*3*u;if(ok(im))x.drawImage(im,it.x-s/2,it.y-s/2+bob,s,s)}
+  for(const q of S.parts){x.globalAlpha=Math.max(0,q.l*2);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,3*u,0,6.3);x.fill()}x.globalAlpha=1;
+  // suelo
+  x.fillStyle='#3d7a2c';x.fillRect(0,Hh*.93,W,Hh*.07);x.fillStyle='#57a23c';for(let i=-((S.dist)%30);i<W;i+=30){x.fillRect(i,Hh*.93,16,5*u)}
+  // Colmillín (con sombrero, dos alas)
+  const im=img(P+(state==='dead'?'c_dizzy_h':S.flapT>0?'c_surprised_h':'c_happy_h')+'.webp'),s=72*u,rot=state==='ready'?0:Math.max(-.45,Math.min(1.1,S.vy/(700*u)));
+  x.save();x.translate(S.bx,S.y);x.rotate(rot);if(S.flapT>0)x.scale(1.06,.94);if(ok(im))x.drawImage(im,-s/2,-s*.55,s,s);else{x.fillStyle='#cb194e';x.beginPath();x.arc(0,0,16*u,0,6.3);x.fill()}x.restore();
+  x.restore()}
+ function loop(ts){raf=requestAnimationFrame(loop);if(paused)return;const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
+ const down=e=>{if(e.target.closest('.gm-res,button'))return;e.preventDefault();flap()};
+ p.addEventListener('pointerdown',down);
+ const id=Math.random();reset();raf=requestAnimationFrame(loop);
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
+  _state:()=>({state,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
+
+/* ===================== 2. ATRAPA LA BALEADA ===================== */
+const FOOD=[['f_baleada',3,.24],['f_mango',1,.2],['f_tajadas',1,.16],['f_semita',1,.14],['f_coco',1,.12],['f_tipico',5,.04]];
+function Atrapa(p,G){const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={};const DUR=45;
+ const h=hud(p,`<div class="gm-score" id="gaS">0</div><div class="gm-timer"><i id="gaT"></i></div><div class="gm-lives" id="gaL">❤️❤️❤️</div><div class="gm-tap" id="gaP"><img src="${P}c_happy_h.webp" alt=""><b>${t('Desliza para moverte')}</b><span>${t('Atrapa baleadas (+3), mangos y semitas. ¡Cuidado con las piedras!')}</span><button class="gm-cta" type="button" id="gaGo">▶ ${t('Jugar')}</button></div>`);
+ const sEl=h.querySelector('#gaS'),tEl=h.querySelector('#gaT'),lEl=h.querySelector('#gaL'),pr=h.querySelector('#gaP');
+ function reset(){const u=Math.min(cv.W/420,cv.H/700);S={u,px:cv.W/2,tx:cv.W/2,score:0,lives:3,time:DUR,items:[],next:.5,t:0,fx:[],hurt:0};sEl.textContent=0;lEl.textContent='❤️❤️❤️';tEl.style.width='100%'}
+ function go(){reset();S.end=performance.now()+DUR*1000;state='play';pr.classList.add('off');startRun('atrapa');say('play')}
+ h.querySelector('#gaGo').onclick=e=>{e.stopPropagation();pop();go()};
+ function spawn(){const u=S.u,bad=Math.random()<Math.min(.38,.18+S.t*.005);let k,v;
+  if(bad){k=Math.random()<.5?'🪨':'🥾';v=0}else{let r=Math.random(),a=0;for(const f of FOOD){a+=f[2];if(r<a*1.11){k=f[0];v=f[1];break}}if(!k){k='f_mango';v=1}}
+  S.items.push({x:30*u+Math.random()*(cv.W-60*u),y:-40*u,vy:(170+S.t*4.5+Math.random()*60)*u,k,v,bad,r:(k==='f_tipico'?30:24)*u,rot:Math.random()*6,vr:(Math.random()-.5)*3})}
+ async function end(){if(state!=='play')return;state='end';sx('game_over',.8);const res=await endRun('atrapa',S.score);if(cur&&cur.id===id)result(G,res,go)}
+ function step(dt){if(state!=='play')return;S.t+=dt;S.time=(S.end-performance.now())/1000;tEl.style.width=Math.max(0,S.time/DUR*100)+'%';if(S.time<=0)return end();if(S.hurt>0)S.hurt-=dt;
+  S.px+=(S.tx-S.px)*Math.min(1,dt*14);S.next-=dt;if(S.next<=0){spawn();S.next=Math.max(.32,.85-S.t*.012)}
+  const py=cv.H*.84,u=S.u;
+  for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
+   if(!it.got&&Math.abs(it.x-S.px)<46*u&&Math.abs(it.y-py)<36*u){it.got=true;
+    if(it.bad){S.lives--;S.hurt=.5;lEl.textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(3-Math.max(0,S.lives));sx('tail_ouch',.8);buzz([40,30,40]);if(S.lives<=0)return end()}
+    else{S.score+=it.v;sEl.textContent=S.score;sx(it.v>=3?'yum':'munch',.6);buzz(8);S.fx.push({x:it.x,y:py-40*u,txt:'+'+it.v,l:.8})}}}
+  S.items=S.items.filter(i=>!i.got&&i.y<cv.H+50);for(const f of S.fx){f.y-=50*dt;f.l-=dt}S.fx=S.fx.filter(f=>f.l>0)}
+ function draw(){const W=cv.W,Hh=cv.H,u=S.u;if(!cover(x,img('img/pet/bg_roatan.webp'),W,Hh,0)){x.fillStyle='#8fd3f4';x.fillRect(0,0,W,Hh)}x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,W,Hh);
+  x.fillStyle='#e9d49a';x.fillRect(0,Hh*.9,W,Hh*.1);
+  for(const it of S.items){x.save();x.translate(it.x,it.y);x.rotate(it.rot*.3);if(it.bad){x.font=`${it.r*1.8}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.k,0,0)}else{const im=img(P+it.k+'.webp');if(ok(im))x.drawImage(im,-it.r,-it.r,it.r*2,it.r*2)}x.restore()}
+  const im=img(P+(S.hurt>0?'c_dizzy_h':'c_happy_h')+'.webp'),s=100*u;if(ok(im))x.drawImage(im,S.px-s/2,Hh*.84-s*.6,s,s);
+  x.font=`900 ${22*u+6}px Nunito,system-ui`;x.textAlign='center';for(const f of S.fx){x.globalAlpha=Math.min(1,f.l*2);x.fillStyle='#fff';x.strokeStyle='#cb194e';x.lineWidth=4;x.strokeText(f.txt,f.x,f.y);x.fillText(f.txt,f.x,f.y)}x.globalAlpha=1}
+ function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
+ const mv=e=>{if(state!=='play')return;const r=cv.c.getBoundingClientRect();S.tx=Math.max(30,Math.min(cv.W-30,e.clientX-r.left))};
+ p.addEventListener('pointermove',mv);p.addEventListener('pointerdown',mv);
+ const id=Math.random();reset();raf=requestAnimationFrame(loop);
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},
+  key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'){e.preventDefault();go()}},
+  _state:()=>({state,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go}}
+
+/* ===================== 3. MEMORIA CATRACHA ===================== */
+const CARDS=[
+ {id:'copan',img:'img/d_copan.jpg',es:'Copán Ruinas',en:'Copán Ruins',fes:'Sitio maya, Patrimonio de la Humanidad de la UNESCO desde 1980.',fen:'Maya site, UNESCO World Heritage Site since 1980.'},
+ {id:'roatan',img:'img/d_roatan.jpg',es:'Roatán',en:'Roatán',fes:'Las Islas de la Bahía son parte del Sistema Arrecifal Mesoamericano, el segundo arrecife de barrera más grande del mundo.',fen:'The Bay Islands are part of the Mesoamerican Reef, the second largest barrier reef in the world.'},
+ {id:'yojoa',img:'img/d_yojoa.jpg',es:'Lago de Yojoa',en:'Lake Yojoa',fes:'Es el lago natural más grande de Honduras.',fen:'It is the largest natural lake in Honduras.'},
+ {id:'platano',img:'img/d_platano.jpg',es:'Río Plátano',en:'Río Plátano',fes:'La Reserva de la Biosfera del Río Plátano es Patrimonio de la Humanidad desde 1982.',fen:'The Río Plátano Biosphere Reserve has been a World Heritage Site since 1982.'},
+ {id:'amapala',img:'img/d_amapala.jpg',es:'Amapala',en:'Amapala',fes:'Está en la isla del Tigre, en el Golfo de Fonseca. La isla entera es un volcán extinto.',fen:'It is on Tigre Island in the Gulf of Fonseca. The whole island is an extinct volcano.'},
+ {id:'guara',img:P+'c_happy_h.webp',es:'Guara roja',en:'Scarlet macaw',fes:'La guara roja es el ave nacional de Honduras.',fen:'The scarlet macaw is the national bird of Honduras.'},
+ {id:'baleada',img:P+'f_baleada.webp',es:'Baleada',en:'Baleada',fes:'Tortilla de harina con frijoles fritos, queso o mantequilla rala.',fen:'A flour tortilla with refried beans, cheese or Honduran cream.'},
+ {id:'talgua',img:'img/d_talgua.jpg',es:'Cuevas de Talgua',en:'Talgua Caves',fes:'Destino de Olancho visitado en los episodios de Honduras Secreta.',fen:'An Olancho destination visited in the Honduras Secreta episodes.'}];
+function Memoria(p,G){let t0=0,iv=0,open=[],lock=false,found=0,miss=0,state='ready';const id=Math.random();
+ const w=document.createElement('div');w.className='gm-mem';p.appendChild(w);
+ const h=hud(p,`<div class="gm-mstat"><span>⏱️ <b id="gmT">0</b>s</span><span>✅ <b id="gmF">0</b>/8</span><span>❌ <b id="gmM">0</b></span></div><div class="gm-fact" id="gmFact"></div>`);
+ function deal(){const d=[...CARDS,...CARDS].map(c=>({c,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.c);found=0;miss=0;open=[];lock=false;state='play';
+  w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
+  h.querySelector('#gmF').textContent=0;h.querySelector('#gmM').textContent=0;t0=performance.now();clearInterval(iv);iv=setInterval(()=>{h.querySelector('#gmT').textContent=Math.floor((performance.now()-t0)/1000)},250);startRun('memoria');say('play')}
+ w.onclick=e=>{const b=e.target.closest('.gm-mc');if(!b||lock||b.classList.contains('up')||state!=='play')return;b.classList.add('up');sx('wing',.4);open.push(b);
+  if(open.length<2)return;const [a,c]=open;open=[];
+  if(a.dataset.c===c.dataset.c){found++;a.classList.add('ok');c.classList.add('ok');sx('coin',.8);buzz(10);h.querySelector('#gmF').textContent=found;
+   const k=CARDS.find(x=>x.id===a.dataset.c),f=h.querySelector('#gmFact');f.innerHTML=`<b>${esc(EN()?k.en:k.es)}</b> ${esc(EN()?k.fen:k.fes)}<small>${t('Fuente')}: ${t('Base de datos verificada de Colmillín')}</small>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+   if(found===8)finish()}
+  else{miss++;h.querySelector('#gmM').textContent=miss;lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');lock=false},750)}};
+ async function finish(){state='end';clearInterval(iv);const s=(performance.now()-t0)/1000;const score=Math.max(0,Math.round(80+Math.max(0,50-s)-Math.max(0,miss-4)*2));
+  setTimeout(async()=>{const res=await endRun('memoria',score);if(cur&&cur.id===id)result(G,res,deal)},700)}
+ deal();return {id,stop(){clearInterval(iv)},_state:()=>({state,found,miss})}}
+
+/* ===================== 4. TRIVIA HONDURAS ===================== */
+// Datos tomados solo de pagina-web/colmillin-ia/*.md (datos_generales y mas_destinos_fiestas_historia).
+const SRC1='datos_generales.md',SRC2='mas_destinos_fiestas_historia.md';
+const QS=[
+ ['¿Cuál es la capital de Honduras?','What is the capital of Honduras?',['Tegucigalpa','San Pedro Sula','La Ceiba','Comayagua'],['Tegucigalpa','San Pedro Sula','La Ceiba','Comayagua'],'Tegucigalpa; con Comayagüela forma el Distrito Central.','Tegucigalpa; together with Comayagüela it forms the Central District.',SRC1],
+ ['¿Cuántos departamentos tiene Honduras?','How many departments does Honduras have?',['18','12','20','15'],['18','12','20','15'],'Honduras tiene 18 departamentos.','Honduras has 18 departments.',SRC1],
+ ['¿Cómo se llama la moneda de Honduras?','What is the currency of Honduras called?',['Lempira','Colón','Quetzal','Córdoba'],['Lempira','Colón','Quetzal','Córdoba'],'El lempira, nombrado por el cacique lenca Lempira.','The lempira, named after the Lenca chief Lempira.',SRC1],
+ ['¿Cuál es el ave nacional de Honduras?','What is the national bird of Honduras?',['La guara roja','El tucán','El quetzal','El colibrí'],['The scarlet macaw','The toucan','The quetzal','The hummingbird'],'La guara roja (guacamaya roja) es el ave nacional.','The scarlet macaw is the national bird.',SRC1],
+ ['¿Cuál es el mamífero nacional?','What is the national mammal?',['El venado cola blanca','El jaguar','El manatí','El mono aullador'],['The white-tailed deer','The jaguar','The manatee','The howler monkey'],'El venado cola blanca es el mamífero nacional.','The white-tailed deer is the national mammal.',SRC1],
+ ['¿Cuál es el árbol nacional de Honduras?','What is the national tree of Honduras?',['El pino','La ceiba','El mango','La caoba'],['The pine','The ceiba','The mango tree','Mahogany'],'El árbol nacional es el pino.','The national tree is the pine.',SRC1],
+ ['¿Qué representan las cinco estrellas de la bandera?','What do the five stars on the flag represent?',['Los países de la antigua Federación Centroamericana','Cinco ríos','Cinco islas','Cinco ciudades'],['The countries of the former Central American Federation','Five rivers','Five islands','Five cities'],'Representan a los cinco países de la antigua Federación Centroamericana.','They represent the five countries of the former Central American Federation.',SRC1],
+ ['¿Qué día se celebra la independencia?','When is Independence Day?',['15 de septiembre','12 de octubre','1 de enero','3 de octubre'],['September 15','October 12','January 1','October 3'],'Honduras se independizó el 15 de septiembre de 1821, junto con Centroamérica.','Honduras became independent on September 15, 1821, with Central America.',SRC1],
+ ['¿Desde qué año Copán Ruinas es Patrimonio de la Humanidad?','Since what year is Copán Ruins a World Heritage Site?',['1980','1950','2001','1995'],['1980','1950','2001','1995'],'Copán es Patrimonio de la Humanidad de la UNESCO desde 1980.','Copán has been a UNESCO World Heritage Site since 1980.',SRC1],
+ ['¿Cuál es el lago natural más grande de Honduras?','What is the largest natural lake in Honduras?',['Lago de Yojoa','Laguna de Caratasca','Lago de Nicaragua','Laguna de Ticamaya'],['Lake Yojoa','Caratasca Lagoon','Lake Nicaragua','Ticamaya Lagoon'],'El Lago de Yojoa es el lago natural más grande del país.','Lake Yojoa is the country\'s largest natural lake.',SRC1],
+ ['¿Cuál es la montaña más alta de Honduras?','What is the highest mountain in Honduras?',['Cerro Las Minas (Celaque)','Pico Bonito','El Picacho','Volcán Amapala'],['Cerro Las Minas (Celaque)','Pico Bonito','El Picacho','Amapala Volcano'],'El Cerro Las Minas, en Celaque, mide más de 2,800 metros.','Cerro Las Minas, in Celaque, is over 2,800 meters high.',SRC1],
+ ['¿Qué lleva una baleada?','What is in a baleada?',['Tortilla de harina con frijoles y queso','Masa de maíz con pollo','Pan con coco','Arroz con leche'],['Flour tortilla with beans and cheese','Corn dough with chicken','Bread with coconut','Rice pudding'],'Tortilla de harina con frijoles fritos, queso o mantequilla rala.','Flour tortilla with refried beans, cheese or Honduran cream.',SRC1],
+ ['¿Qué significa "cipote"?','What does "cipote" mean?',['Niño','Amigo','Dinero','Bonito'],['Kid','Friend','Money','Pretty'],'Cipote: niño. Pisto: dinero. Maje: amigo.','Cipote: kid. Pisto: money. Maje: friend.',SRC1],
+ ['¿Cuándo es el Gran Carnaval de La Ceiba?','When is the Great Carnival of La Ceiba?',['En mayo','En diciembre','En marzo','En agosto'],['In May','In December','In March','In August'],'El Gran Carnaval de La Ceiba es en mayo.','The Great Carnival of La Ceiba is in May.',SRC1],
+ ['¿Qué se celebra el 12 de abril?','What is celebrated on April 12?',['La llegada garífuna','La independencia','La Feria Juniana','El Día del Árbol'],['The Garifuna arrival','Independence','The Feria Juniana','Arbor Day'],'El 12 de abril se celebra la llegada garífuna.','April 12 celebrates the Garifuna arrival.',SRC1],
+ ['¿Cuál es el código telefónico de Honduras?','What is the phone code of Honduras?',['+504','+502','+505','+506'],['+504','+502','+505','+506'],'Código +504. Emergencias: 911.','Code +504. Emergencies: 911.',SRC1],
+ ['¿A qué isla llegó Colón en 1502?','Which island did Columbus reach in 1502?',['Guanaja','Utila','Roatán','Isla del Tigre'],['Guanaja','Utila','Roatán','Tigre Island'],'Cristóbal Colón llegó a Guanaja en 1502, en su cuarto viaje.','Columbus reached Guanaja in 1502, on his fourth voyage.',SRC2],
+ ['¿Qué isla llaman la "Venecia de Honduras"?','Which island is called the "Venice of Honduras"?',['Guanaja','Utila','Roatán','Cayo Menor'],['Guanaja','Utila','Roatán','Cayo Menor'],'Guanaja, por sus canales: casi todo el transporte es en lancha.','Guanaja, for its canals: almost all transport is by boat.',SRC2],
+ ['¿Qué animal en peligro vive en Cayos Cochinos?','Which endangered animal lives in Cayos Cochinos?',['La boa rosada','El jaguar','El quetzal','El pingüino'],['The pink boa','The jaguar','The quetzal','The penguin'],'En Cayos Cochinos vive la boa rosada, una serpiente en peligro.','The pink boa, an endangered snake, lives in Cayos Cochinos.',SRC2],
+ ['¿Cuál fue el primer parque nacional de Honduras?','What was the first national park in Honduras?',['La Tigra','Pico Bonito','Celaque','Jeannette Kawas'],['La Tigra','Pico Bonito','Celaque','Jeannette Kawas'],'La Tigra es el primer parque nacional de Honduras (1980).','La Tigra is the first national park of Honduras (1980).',SRC2],
+ ['¿Por qué es famoso Ojojona?','What is Ojojona famous for?',['Artesanías de barro','Playas','Volcanes','Café'],['Clay crafts','Beaches','Volcanoes','Coffee'],'Ojojona es famoso por sus artesanías de barro.','Ojojona is famous for its clay crafts.',SRC2],
+ ['¿Cuál es el símbolo de Cuero y Salado?','What is the symbol of Cuero y Salado?',['El manatí antillano','La guara roja','El tiburón ballena','El tucán'],['The Antillean manatee','The scarlet macaw','The whale shark','The toucan'],'Su símbolo es el manatí antillano, en peligro de extinción.','Its symbol is the Antillean manatee, an endangered species.',SRC2],
+ ['¿Qué pez gigante e inofensivo se ve en Utila?','Which giant, harmless fish can be seen in Utila?',['El tiburón ballena','El pez espada','La barracuda','El pez león'],['The whale shark','The swordfish','The barracuda','The lionfish'],'El tiburón ballena: el pez más grande del mundo, pero inofensivo.','The whale shark: the biggest fish in the world, but harmless.',SRC2],
+ ['¿Qué río de La Ceiba es famoso por el rafting?','Which La Ceiba river is famous for rafting?',['Río Cangrejal','Río Choluteca','Río Ulúa','Río Plátano'],['Cangrejal River','Choluteca River','Ulúa River','Plátano River'],'El río Cangrejal es de los más conocidos para hacer rafting.','The Cangrejal River is one of the best known for rafting.',SRC2]];
+function Trivia(p,G){let qs=[],i=0,score=0,tq=0,tim=0,state='play',ok=0;const id=Math.random();const N=8,TL=15;
+ const w=document.createElement('div');w.className='gm-tv';p.appendChild(w);
+ function deal(){qs=QS.map(q=>({q,r:Math.random()})).sort((a,b)=>a.r-b.r).slice(0,N).map(o=>o.q);i=0;score=0;ok=0;state='play';startRun('trivia');say('play');ask()}
+ function ask(){const q=qs[i],e=EN();const opts=[0,1,2,3].map(k=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r);
+  w.innerHTML=`<div class="gm-tvh"><span>${i+1} / ${N}</span><span class="gm-tvs">⭐ <b>${score}</b></span></div><div class="gm-timer"><i id="gtT"></i></div>
+  <div class="gm-q"><img src="${P}c_point_h.webp" alt=""><p>${esc(e?q[1]:q[0])}</p></div>
+  <div class="gm-opts">${opts.map(o=>`<button type="button" class="gm-op" data-k="${o.k}">${esc((e?q[3]:q[2])[o.k])}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div>`;
+  tq=performance.now();clearInterval(tim);tim=setInterval(()=>{const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
+  w.querySelectorAll('.gm-op').forEach(b=>b.onclick=()=>pick(+b.dataset.k))}
+ function pick(k){if(w.querySelector('.gm-op[disabled]'))return;clearInterval(tim);const q=qs[i],left=Math.max(0,TL-(performance.now()-tq)/1000),right=k===0;
+  w.querySelectorAll('.gm-op').forEach(b=>{b.disabled=true;if(+b.dataset.k===0)b.classList.add('ok');else if(+b.dataset.k===k)b.classList.add('bad')});
+  if(right){ok++;score+=10+Math.min(5,Math.ceil(left/3));sx('coin',.8);buzz(10)}else{sx('tail_ouch',.6);buzz([30,20,30])}
+  const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(EN()?q[5]:q[4])}<small>${t('Fuente')}: colmillin-ia/${q[6]}</small><button class="gm-cta" type="button" id="gtN">${i+1<N?t('Siguiente'):t('Ver resultado')} ›</button>`;a.classList.add('on');
+  w.querySelector('.gm-tvs b').textContent=score;$('gtN').onclick=()=>{pop();i++;if(i<N)ask();else finish()}}
+ async function finish(){state='end';const res=await endRun('trivia',score);if(cur&&cur.id===id)result(G,res,deal)}
+ deal();return {id,stop(){clearInterval(tim)},key(e){if(/^[1-4]$/.test(e.key)){const b=w.querySelectorAll('.gm-op')[+e.key-1];b&&b.click()}if(e.key==='Enter'){const n=$('gtN');n&&n.click()}},_state:()=>({state,i,score})}}
+
+/* ---------- arranque ---------- */
+function boot(){if(!H()){setTimeout(boot,300);return}
+ injectHome();loadRec();if(logged())loadState().then(drawRecCards);
+ const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
+ if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
+ if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
+window.HSGames={open,close,play,lobby,ranking,spin,get state(){return ST},get cur(){return cur},get rec(){return REC}};
+boot();
+})();

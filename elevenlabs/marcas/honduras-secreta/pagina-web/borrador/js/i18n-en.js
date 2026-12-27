@@ -214,3 +214,31 @@ window.HS_EN_RX.push(
 [/^¡Bienvenida de tu amigo! \+(\d+) monedas$/,(m,a)=>`Welcome gift from your friend! +${a} coins`],
 [/^Las fotos y capturas las revisa el equipo y, si cumplen, se suman tus monedas\. Máximo (\d+) al día\.$/,(m,a)=>`The team reviews photos and screenshots and, if they qualify, adds your coins. Up to ${a} per day.`]
 );
+/* Sala de juegos (js/juegos.js) */
+Object.assign(window.HS_EN,{
+"Juegos":"Games","Sala de juegos":"Game room","¡A jugar con Colmillín!":"Let's play with Colmillín!","Crear mi cuenta":"Create my account",
+"Juega gratis. Crea tu cuenta para ganar monedas, boletos y salir en el ranking.":"Play for free. Create your account to win coins, tickets and appear in the ranking.",
+"Récord mundial":"World record","¿Lo superas?":"Can you beat it?","Desafío del día":"Daily challenge","Récord":"Record","ESTRELLA":"STAR",
+"Ruleta diaria":"Daily wheel","¡Lista! Un giro gratis hoy":"Ready! One free spin today","Vuelve mañana por otro giro":"Come back tomorrow for another spin","Crea tu cuenta para girar":"Create your account to spin",
+"Rankings":"Rankings","Mi apodo":"My nickname","Récord de Honduras Secreta":"Honduras Secreta record",
+"Las monedas tienen un tope diario para que todos avancen parejo. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los premios de verdad (máximo 2 por semana).":"Coins have a daily cap so everyone moves forward evenly. First gold medal in a game or first place of the week: 1 ticket for the real prizes (up to 2 per week).",
+"Vuelo de Colmillín":"Colmillín Flight","Toca para aletear y esquiva los troncos":"Tap to flap and dodge the trunks","Atrapa la baleada":"Catch the baleada","Atrapa comida catracha, esquiva las piedras":"Catch Honduran food, dodge the rocks",
+"Memoria catracha":"Honduran memory","Encuentra las parejas y aprende datos":"Find the pairs and learn facts","Trivia Honduras":"Honduras trivia","8 preguntas con datos verificados":"8 questions with verified facts",
+"Cerrar":"Close","Volver":"Back","Histórico":"All time","Semana":"Week","Hoy":"Today","Cargando…":"Loading…","tú":"you","Jugar":"Play",
+"Crea tu cuenta para salir en el ranking.":"Create your account to appear in the ranking.","Nadie ha jugado todavía. ¡Sé el primero!":"Nobody has played yet. Be the first!",
+"Solo se muestran apodos, nunca correos ni nombres completos.":"Only nicknames are shown, never emails or full names.",
+"Así te verán en el ranking. Usa un apodo o el nombre de un personaje, nunca tu nombre completo ni tu correo.":"This is how others will see you in the ranking. Use a nickname or a character name, never your full name or email.",
+"Ej.: Guara Veloz":"E.g.: Speedy Macaw","Guardar":"Save","¡Apodo guardado!":"Nickname saved!","Apodo no válido: usa de 3 a 16 letras, sin groserías ni datos personales":"Invalid nickname: use 3 to 16 letters, no bad words or personal data",
+"Crea tu cuenta para girar la ruleta":"Create your account to spin the wheel","¡Girar gratis!":"Spin for free!","Vuelve mañana":"Come back tomorrow","Probabilidades":"Odds","1 boleto":"1 ticket","monedas":"coins",
+"Un giro gratis al día. Si sale boleto y ya llegaste al tope semanal, recibes 5 monedas.":"One free spin per day. If you land on a ticket after reaching the weekly cap, you get 5 coins.",
+"Ya giraste la ruleta hoy":"You already spun the wheel today","Algo salió mal. Inténtalo otra vez":"Something went wrong. Try again","¡Ganaste 1 boleto! 🎟️":"You won 1 ticket! 🎟️",
+"Tu récord":"Your record","Otra vez":"Again","Otros juegos":"Other games",
+"Ya usaste las partidas con monedas de hoy. ¡Sigue jugando por el récord!":"You used today's coin games. Keep playing for the record!",
+"Llegaste al tope de monedas de hoy. ¡Sigue jugando por el récord!":"You reached today's coin cap. Keep playing for the record!",
+"Crea tu cuenta para guardar tu récord y ganar monedas.":"Create your account to save your record and win coins.",
+"¡Ganaste 1 boleto para los premios de verdad! 🎟️":"You won 1 ticket for the real prizes! 🎟️",
+"Toca para aletear":"Tap to flap","Esquiva los troncos y las estelas. ¡Recoge monedas y mangos!":"Dodge the trunks and the stelae. Collect coins and mangoes!",
+"Selva hondureña":"Honduran jungle","Copán Ruinas":"Copán Ruins","Roatán":"Roatán","La Mosquitia":"La Mosquitia",
+"Desliza para moverte":"Slide to move","Atrapa baleadas (+3), mangos y semitas. ¡Cuidado con las piedras!":"Catch baleadas (+3), mangoes and sweet breads. Watch out for the rocks!",
+"Carta":"Card","Fuente":"Source","Base de datos verificada de Colmillín":"Colmillín's verified knowledge base","Siguiente":"Next","Ver resultado":"See result"
+});
