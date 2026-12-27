@@ -149,6 +149,17 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 .pi-in{width:86px;min-height:36px;border-radius:10px;border:2px solid var(--grid);padding:0 8px}
 #phZoom{padding:0;border:0;background:#000;max-width:96vw;max-height:92vh}#phZoom img{display:block;max-width:96vw;max-height:92vh}
 
+/* solicitudes de aliados */
+.alh{display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.alh h2{margin:0;font-size:24px}
+.alg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.alg figure{margin:0;border:1px solid var(--grid);border-radius:14px;overflow:hidden;background:#fff}
+.alg .im{aspect-ratio:4/3;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--text-secondary);font-size:13px;cursor:zoom-in}
+.alg figcaption{padding:6px 8px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.alg figcaption a{font-weight:900}
+.ald{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.ald dt{color:var(--text-secondary);font-weight:800}.ald dd{margin:0;overflow-wrap:anywhere}
+.pill.y{background:#fff3d6;color:#8a5a00}.pill.b{background:#e3effd;color:#1e589d}
+.free{display:inline-block;background:#e3f3e5;color:#0b6a1a;border-radius:12px;padding:4px 10px;font-weight:900}
 /* tómbola del Giveaway */
 #gvT{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:20px;
  background:radial-gradient(circle at 50% 35%,#18b6a2 0%,#0a5f7a 55%,#06283a 100%)}
@@ -204,6 +215,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="aud" aria-selected="false">Audiencia</button>
    <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
    <button role="tab" data-t="lug" aria-selected="false">Lugares y empresas</button>
+   <button role="tab" data-t="ali" aria-selected="false">🤝 Solicitudes de aliados <span class="pill r" id="aliBadge" hidden></span></button>
    <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
    <button role="tab" data-t="shp" aria-selected="false">Tienda y novedades</button>
    <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
@@ -266,6 +278,15 @@ nav.tabs button{flex:none;scroll-snap-align:start}
     <div class="card wide"><h2>Solicitudes de negocios</h2><div class="tw"><table id="tLeads"></table></div></div>
     <div class="card wide"><h2>Lo que le preguntan a Colmillín</h2><div class="bars" id="bChat"></div><p class="note">Mensajes escritos en el chat en el periodo elegido. Sirve para saber qué lugares y empresas agregar.</p></div>
    </div>
+  </section>
+
+  <section class="view" id="v-ali">
+   <div class="kpis" id="aliK"></div>
+   <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Solicitudes de aliados</h2>
+    <div class="row" style="margin:0"><select id="aliF" class="sel" aria-label="Filtrar por estado"><option value="">Todas</option><option value="nuevo">Nuevas</option><option value="revision">En revisión</option><option value="aprobado">Aprobadas</option><option value="publicado">Publicadas</option><option value="rechazado">Rechazadas</option><option value="subiendo">Fotos incompletas</option><option value="mail">Correo pendiente</option></select>
+    <a class="btn" href="aliados.html" target="_blank" rel="noopener">Ver formulario ↗</a></div></div>
+    <div class="tw"><table id="tAli"></table></div>
+    <p class="note">Llegan desde <b>hondurassecreta.online/aliados.html</b>. Promo: 2 meses gratis para negocios que se unan hasta el 5 de enero de 2027, contados desde que se publican. Planes: mensual USD 20 o anual USD 200. Las fotos originales son privadas: solo las ven las administradoras (enlaces de descarga temporales). "Fotos incompletas" = el negocio no terminó de subir las fotos.</p></div>
   </section>
 
   <section class="view" id="v-shp">
@@ -469,7 +490,7 @@ async function loadAll(){$('refresh').disabled=true;
  const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
  $('refresh').disabled=false;
  if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
- S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadShp();loadPet();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
+ S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadAli();loadShp();loadPet();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
 async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
  $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
 setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
@@ -908,6 +929,84 @@ $('ccCfg').onsubmit=async e=>{e.preventDefault();const f=e.target;let J;try{J=[f
 $('ccGive').onsubmit=async e=>{e.preventDefault();const f=e.target,u=CCU.find(x=>x.nick===f.nick.value.trim());if(!u)return alert('No encontré ese apodo en el top. Usa el apodo exacto.');
  if(!confirm(`¿Ajustar ${f.amt.value} ${f.cur.value==='f'?'tokens':'cacao'} a ${u.nick}?`))return;const {error}=await SB.rpc('fichas_admin_give',{uid:u.user_id,cur:f.cur.value,amt:+f.amt.value,why:f.why.value||null});if(error)return alert(error.message);f.reset();loadCacao()};
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b){loadCacao();loadTc()}});
+/* ---------- solicitudes de aliados (aliados.html) ---------- */
+const AST={subiendo:['Fotos incompletas','y'],nuevo:['Nueva','r'],revision:['En revisión','b'],aprobado:['Aprobada','g'],publicado:['Publicada','g'],rechazado:['Rechazada','']};
+const AMAIL={pendiente:['Correo pendiente','y'],enviado:['Correo enviado','g'],error:['Error de correo','r']};
+const APLAN={mensual:'Mensual · USD 20/mes',anual:'Anual · USD 200/año'};
+let ALI=[];
+const aPlace=a=>a.place_id?plN(a.place_id):(a.place_other?a.place_other+' (otro)':'—');
+const aFree=a=>a.free_until?new Date(a.free_until+'T12:00:00').toLocaleDateString('es-HN',{day:'numeric',month:'long',year:'numeric'}):'';
+const aSize=n=>(n/1048576).toFixed(1).replace('.',',')+' MB';
+async function loadAli(){if(!PLS.length)await loadLug().catch(()=>{});const {data,error}=await SB.rpc('admin_ally_list');if(error){$('tAli').innerHTML=`<tr><td class="empty">${esc(error.message)}</td></tr>`;return}
+ ALI=data||[];const n=ALI.filter(a=>a.status==='nuevo').length;$('aliBadge').hidden=!n;$('aliBadge').textContent=n||'';drawAli()}
+function drawAli(){const f=$('aliF').value;const L=ALI.filter(a=>!f||(f==='mail'?a.mail_status!=='enviado'&&a.status!=='subiendo':a.status===f));
+ const c=k=>ALI.filter(a=>a.status===k).length;
+ $('aliK').innerHTML=[['Nuevas',c('nuevo'),'#cb194e'],['En revisión',c('revision'),'#2a9fd8'],['Aprobadas',c('aprobado'),'#41924a'],['Publicadas',c('publicado'),'#8a3fa8'],
+  ['Correo pendiente',ALI.filter(a=>a.mail_status!=='enviado'&&a.status!=='subiendo').length,'#f4b10e'],['Plan anual',ALI.filter(a=>a.plan==='anual').length,'#ec7a0e']]
+  .map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('tAli').innerHTML=`<thead><tr><th>Fecha</th><th>Negocio</th><th>Destino</th><th>Plan</th><th class="n">Fotos</th><th>Estado</th><th>Correo</th><th>Gratis hasta</th><th></th></tr></thead><tbody>`+
+  (L.map(a=>`<tr><td>${dt(a.created_at)}</td><td><b>${esc(a.name)}</b><br><span class="note">${esc(a.type)}</span></td><td>${esc(aPlace(a))}</td><td>${esc(APLAN[a.plan]||a.plan)}</td><td class="n">${(a.photos||[]).length}</td>
+   <td><span class="pill ${AST[a.status][1]}">${AST[a.status][0]}</span></td><td>${a.status==='subiendo'?'—':`<span class="pill ${AMAIL[a.mail_status][1]}">${AMAIL[a.mail_status][0]}</span>`}</td>
+   <td>${a.free_until?`<span class="free">${esc(aFree(a))}</span>`:'—'}</td><td><button class="btn pri" data-al="${a.id}">Ver ficha</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No hay solicitudes con este filtro. Comparte el enlace hondurassecreta.online/aliados.html</td></tr>')+'</tbody>'}
+$('aliF').onchange=drawAli;
+$('tAli').onclick=e=>{const b=e.target.closest('[data-al]');if(b)openAli(b.dataset.al)};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t="ali"]'))loadAli()});
+async function openAli(id){const a=ALI.find(x=>x.id===id);if(!a)return;const P=a.photos||[];
+ let urls={};if(P.length){const {data}=await SB.storage.from('aliados').createSignedUrls(P.map(p=>p.path),3600);(data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ const fn=p=>`${a.name.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,40)}_${p.path.split('/')[1]}`;
+ const row=(k,v)=>v===null||v===undefined||v===''?'':`<dt>${k}</dt><dd>${v}</dd>`;
+ const wa=`https://wa.me/${esc(a.whatsapp)}?text=${encodeURIComponent(`Hola ${a.contact_name} 👋 Te escribimos de Honduras Secreta por la solicitud de aliado de "${a.name}".`)}`;
+ $('uBody').innerHTML=`<div class="alh"><h2 id="uT">${esc(a.name)}</h2><span class="pill ${AST[a.status][1]}">${AST[a.status][0]}</span>${a.status!=='subiendo'?`<span class="pill ${AMAIL[a.mail_status][1]}">${AMAIL[a.mail_status][0]}</span>`:''}
+  ${a.free_until?`<span class="free">🎁 Gratis hasta: ${esc(aFree(a))}</span>`:''}</div>
+  <div class="usec"><h3>Fotos en calidad original (${P.length})</h3>${P.length?`<div class="alg">${P.map(p=>`<figure><div class="im" data-zoom="${esc(urls[p.path]||'')}" style="background-image:url('${esc(urls[p.path]||'')}')">${/\.(heic|heif)$/i.test(p.path)?'HEIC (descárgala para verla)':''}</div>
+   <figcaption><span>${p.main?'⭐ Principal':'Adicional'} · ${aSize(p.size)}</span><a href="#" data-dl="${esc(p.path)}" data-fn="${esc(fn(p))}">⬇ Original</a></figcaption></figure>`).join('')}</div>`:'<p class="note">Sin fotos registradas.</p>'}</div>
+  <div class="usec"><h3>Negocio</h3><dl class="ald">${row('Tipo',esc(a.type))}${row('Destino',esc(aPlace(a)))}${row('Descripción',esc(a.descr))}${row('Promo para usuarios',esc(a.promo))}${row('Pasaporte Secreto',a.passport?'Sí, quiere ser parada':'No')}
+   ${row('Plan',esc(APLAN[a.plan]))}${row('Promo 2 meses',a.promo_free?'Sí (se unió antes del 5 de enero de 2027)':'No')}</dl></div>
+  <div class="usec"><h3>Contacto público (se muestra en la app)</h3><dl class="ald">${row('WhatsApp',`<a href="${wa}" target="_blank" rel="noopener">+${esc(a.whatsapp)}</a>`)}${row('Teléfono',esc(a.phone))}
+   ${row('Instagram',a.instagram?`<a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>`:'')}${row('Sitio web',esc(a.website))}${row('Precios',a.price?'$'.repeat(a.price):'')}</dl></div>
+  <div class="usec"><h3>Contacto interno (no se publica)</h3><dl class="ald">${row('Persona',esc(a.contact_name))}${row('Correo',a.contact_email?`<a href="mailto:${esc(a.contact_email)}">${esc(a.contact_email)}</a>`:'')}${row('Teléfono',esc(a.contact_phone))}
+   ${row('Idioma',a.lang==='en'?'Inglés':'Español')}${row('Enviada',new Date(a.created_at).toLocaleString('es-HN'))}${row('Publicada',a.published_at?new Date(a.published_at).toLocaleString('es-HN'):'')}${row('Correo',a.mail_error?esc(a.mail_error):a.mail_sent_at?'Enviado el '+new Date(a.mail_sent_at).toLocaleString('es-HN'):'')}</dl></div>
+  <div class="usec"><h3>Seguimiento</h3><div class="dgrid" style="margin-top:0"><label>Estado<select id="alSt">${['nuevo','revision','aprobado','publicado','rechazado'].map(k=>`<option value="${k}" ${a.status===k?'selected':''}>${AST[k][0]}</option>`).join('')}</select></label>
+   <label class="full">Notas del admin<textarea id="alNo" maxlength="2000">${esc(a.admin_notes||'')}</textarea></label></div>
+   <div class="row" style="margin-top:8px"><button class="btn pri" id="alSave">Guardar estado y notas</button><span class="note" id="alMsg" role="status"></span></div></div>
+  <div class="row" style="margin-top:10px">${a.status!=='publicado'?'<button class="btn pri" id="alPub">🚀 Publicar como empresa</button>':(a.operator_id?`<span class="pill g">Empresa #${a.operator_id} creada</span>`:'')}
+   <button class="btn" id="alMail">✉️ ${a.mail_status==='enviado'?'Reenviar correo':'Reenviar correo (pendiente)'}</button><a class="btn" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+  <div class="danger"><div class="row" style="margin:0;justify-content:space-between"><span class="note">Borra la solicitud y sus fotos originales para siempre.</span><button class="btn" id="alDel" style="color:var(--critical)">Borrar solicitud</button></div></div>`;
+ const D=$('uDlg');if(!D.open)D.showModal();
+ $('uBody').querySelectorAll('[data-zoom]').forEach(x=>x.onclick=()=>{if(!x.dataset.zoom||/HEIC/.test(x.textContent))return;$('phZoom').querySelector('img').src=x.dataset.zoom;$('phZoom').showModal()});
+ $('uBody').querySelectorAll('[data-dl]').forEach(x=>x.onclick=async e=>{e.preventDefault();const {data,error}=await SB.storage.from('aliados').createSignedUrl(x.dataset.dl,600,{download:x.dataset.fn});if(error)return alert(error.message);location.href=data.signedUrl});
+ $('alSave').onclick=async()=>{$('alMsg').textContent='Guardando…';const {error}=await SB.rpc('admin_ally_update',{aid:a.id,st:$('alSt').value,notes:$('alNo').value||null});
+  if(error){$('alMsg').textContent=error.message;return}$('alMsg').textContent='✓ Guardado';await loadAli();openAli(a.id)};
+ $('alMail').onclick=async()=>{const b=$('alMail');b.disabled=true;b.textContent='Enviando…';
+  try{const {data:{session}}=await SB.auth.getSession();const r=await fetch('https://aicwdhnqlcopllqkcmzk.supabase.co/functions/v1/aliado-nuevo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'},body:JSON.stringify({id:a.id,resend:true})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));
+   alert(j.mail==='enviado'?'✓ Correo enviado a hondurassecreta@gmail.com':j.mail==='pendiente'?'El correo sigue pendiente: falta configurar la clave BREVO_API_KEY en Supabase (Edge Functions → Secrets).':'No se pudo enviar: '+(j.mail_error||'error del proveedor'))}
+  catch(x){alert('No se pudo enviar: '+x.message)}await loadAli();openAli(a.id)};
+ $('alDel').onclick=async()=>{if(!confirm(`¿Borrar la solicitud de "${a.name}" y sus fotos para siempre?`))return;
+  if(P.length){const {error}=await SB.storage.from('aliados').remove(P.map(p=>p.path));if(error)return alert(error.message)}
+  const {error}=await SB.rpc('admin_ally_delete',{aid:a.id});if(error)return alert(error.message);D.close();loadAli()};
+ const pub=$('alPub');if(pub)pub.onclick=()=>publishAli(a,urls)}
+async function publishAli(a,urls){const main=(a.photos||[]).find(p=>p.main);let img='',warn='';
+ if(!PLS.length)await loadLug();
+ const b=$('alPub');b.disabled=true;b.textContent='Preparando la foto…';
+ // la foto principal se copia a "media" (pública) en tamaño para la app; la original queda en el bucket privado
+ if(main&&urls[main.path]){try{const r=await fetch(urls[main.path]);if(!r.ok)throw new Error(r.status);img=await upload(await r.blob())}catch(x){warn='No se pudo convertir la foto principal (si es HEIC, descárgala y súbela aquí como JPG).'}}
+ b.disabled=false;b.textContent='🚀 Publicar como empresa';$('uDlg').close();
+ const o={name:a.name,place_id:a.place_id||$('oF').value||(PLS[0]||{}).id,type:a.type,descr:a.descr,whatsapp:a.whatsapp,phone:a.phone,instagram:a.instagram,website:a.website,price:a.price,sort:100,img,ally:a.passport,stamp_points:20,active:true};
+ form('Publicar como empresa',(a.place_id?'':`<p class="note full" style="grid-column:1/-1;color:var(--critical)">El negocio escribió otro destino: "${esc(a.place_other||'')}". Elige el lugar más cercano o crea el lugar primero.</p>`)+
+  (warn?`<p class="note full" style="grid-column:1/-1;color:var(--critical)">${esc(warn)}</p>`:'')+inp('name','Nombre',o.name,'required maxlength=80 full')+
+  `<label>Lugar<select name="place_id">${PLS.map(p=>`<option value="${esc(p.id)}" ${p.id===o.place_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`+
+  `<label>Tipo<select name="type">${OTYPES.map(t=>`<option ${t===o.type?'selected':''}>${t}</option>`).join('')}</select></label>`+
+  `<label class="full">Descripción corta<textarea name="descr" maxlength="300">${esc(o.descr||'')}</textarea></label>`+
+  inp('whatsapp','WhatsApp (con o sin 504)',o.whatsapp,'inputmode=tel')+inp('phone','Teléfono',o.phone)+inp('instagram','Instagram (usuario)',o.instagram)+inp('website','Sitio web',o.website)+
+  `<label>Precio<select name="price"><option value="">—</option>${[1,2,3].map(n=>`<option value="${n}" ${o.price==n?'selected':''}>${'$'.repeat(n)}</option>`).join('')}</select></label>`+inp('sort','Orden',o.sort,'type=number')+
+  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Tokens por sello',o.stamp_points,'type=number min=0 max=100')+
+  `<label class="chk"><input type="checkbox" name="active" checked> Visible en la app</label>`,
+  async fd=>{if(!fd.img&&!confirm('La empresa no tiene foto. ¿Publicar igual?'))throw new Error('Agrega una foto');
+   const {data:oid,error}=await SB.rpc('admin_save_operator',{p:{...fd,id:null}});if(error)throw error;
+   const {data:fu,error:e2}=await SB.rpc('admin_ally_publish',{aid:a.id,oid});if(e2)throw e2;
+   await loadAli();setTimeout(()=>alert(`✓ "${fd.name}" ya está visible en la app.${fu?`\nGratis hasta: ${new Date(fu+'T12:00:00').toLocaleDateString('es-HN',{day:'numeric',month:'long',year:'numeric'})}`:''}`),50)});
+ $('dOk').textContent='Publicar';$('dlg').addEventListener('close',()=>{$('dOk').textContent='Guardar'},{once:true})}
 new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 }

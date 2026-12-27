@@ -1114,7 +1114,8 @@ async function loadPlaces(){if(!SB)return;try{const [a,b]=await Promise.all([SB.
 const FAV=ls.get('favs',[]);
 
 /* ---------- solicitudes de negocios ---------- */
-$('joinBtn').onclick=()=>{$('lErr').textContent='';$('lOk').textContent='';if(dSel)$('lPlace').value=plName(dSel);openS('sLead');track('lead_open')};
+// El botón lleva al formulario completo para negocios (aliados.html: datos, fotos originales y plan)
+$('joinBtn').onclick=()=>{track('lead_open');setTimeout(()=>{location.href='aliados.html?lang='+LANG},120)};
 $('fLead').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';const wa=$('lWa').value.replace(/[^0-9+]/g,'');
  if(wa.replace(/\D/g,'').length<8)return $('lErr').textContent='Escribe un número de WhatsApp válido.';
  $('lGo').disabled=true;try{const {error}=await SB.from('leads').insert({business:$('lBiz').value.trim(),contact:$('lName').value.trim(),whatsapp:wa,place:$('lPlace').value,type:$('lType').value,note:$('lNote').value.trim()||null});
