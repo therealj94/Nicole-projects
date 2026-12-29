@@ -211,5 +211,41 @@ Los bucles usan `mus/loops.json`. Las `tonada_mina_*`, `himno_mina_tarareo` y `t
 **Del capítulo 1:** `chatarra_loop`, `chatarra_desarma`, `olla`, `tronco_rueda`, `perro`, `vaca`, `choque`, `alas_*`, `planeo_*`, `turbo`, `jade`, `cacao_*`, `cofre_abre`, `color_vuelve`, `pueblo_apaga`, `latido_loop`, `cohetes_cielo`, `slowmo_*`.
 - **Últimos:** `sombrero_vuela`, `carreta_pasa`, `carreta_esquiva`, `tomates_caen`, `teja_color`, `tejas_ola`, `girasoles_voltean`, `comal_loop`, `tortilla_palmea`.
 
+## 10. Frases que no caben en su hueco (los dos lugares)
+Cuenta hecha con `../../audio/huecos.py` en nivel Aventurero: el hueco es el tiempo hasta el próximo aviso de peligro con voz, la próxima frase o el final del tramo. Es una estimación: con el máximo de 2 avisos por partida, los huecos crecen.
+**Uso:** si no cabe, la versión `_c`; si tampoco, esperar. Las reglas (`cop_regla_1`, `cop_regla_2`, `oak_regla_1`) y los datos merecen 4 a 6 s sin peligro: conviene mover el estorbo, no cortar la frase.
+
+| Tramo | Frase | Empieza | Dura ES/EN | Hueco | Versión corta |
+|---|---|---|---|---|---|
+| llegada | oak_ruta_vuelta_2 | 0.3 s | 1.23/1.42 | 0.1 s | — |
+| canales | oak_ruta_canal_1 | 8.3 s | 1.22/1.45 | 0.5 s | — |
+| boca | oak_ruta_manglar_1 | 0.3 s | 0.98/1.43 | 0.1 s | — |
+| boca | oak_regla_1 | 3 s | 3.69/3.94 | 0.5 s | oak_regla_1_c 1.53/1.41 |
+| boca | oak_manglar_1 | 8.4 s | 2.09/3.16 | 0.2 s | oak_manglar_1_c 1.42/1.55 |
+| boca | oak_manglar_2 | 10 s | 2.8/3.15 | 1.5 s | oak_manglar_2_c 1.2/1.51 |
+| manglar | oak_ruta_manglar_1 | 0.3 s | 0.98/1.43 | 0.4 s | — |
+| manglar | oak_pir_boca_1 | 2.2 s | 3.23/2.77 | 1.5 s | oak_pir_boca_1_c 2.06/2.36 |
+| manglar | oak_pir_lab_2 | 10.6 s | 3.86/4.0 | 0.5 s | oak_pir_lab_2_c 1.26/1.65 |
+| manglar | oak_pir_barco_1 | 15.3 s | 2.39/2.59 | 2.3 s | — |
+| arrecife | oak_meta | 0.3 s | 2.01/2.11 | 0.4 s | — |
+| cop_calle | cop_tr_1 | 0.3 s | 1.82/2.05 | 1.9 s | — |
+| cop_calle | cop_regla_1 | 2.2 s | 4.31/4.12 | 1.3 s | cop_regla_1_c 2.07/2.5 |
+| cop_calle | cop_dato_1 | 5 s | 8.1/7.99 | 4.1 s | cop_dato_1_c 4.32/3.62 |
+| cop_parque | cop_tr_2 | 0.3 s | 2.14/2.12 | 0.9 s | — |
+| cop_parque | cop_dato_2 | 2.6 s | 5.7/5.71 | 1.1 s | cop_dato_2_c 2.27/2.31 |
+| cop_girasoles | cop_tr_3 | 0.3 s | 2.38/3.02 | 1.3 s | — |
+| cop_girasoles | cop_dato_3 | 7.4 s | 4.75/5.58 | 0.1 s | cop_dato_3_c 3.17/2.91 |
+| cop_cafetal | cop_tr_4 | 0.3 s | 2.5/3.94 | 1.0 s | cop_tr_4_c 1.35/1.86 |
+| cop_cafetal | cop_dato_4 | 4 s | 4.6/5.66 | 2.3 s | cop_dato_4_c 1.71/1.79 |
+| cop_termales | cop_tr_5 | 0.3 s | 3.76/2.64 | 2.7 s | cop_tr_5_c 1.55/2.15 |
+| cop_termales | cop_dato_5 | 3 s | 5.54/5.81 | 3.2 s | cop_dato_5_c 2.64/3.1 |
+| cop_vado | cop_tr_6 | 0.3 s | 3.94/3.59 | 3.1 s | cop_tr_6_c 1.61/1.63 |
+| cop_vuelo | cop_bien_4 | 2.6 s | 1.81/1.27 | 0.9 s | — |
+| cop_tunel | cop_tr_8 | 0.3 s | 2.78/2.38 | 2.7 s | — |
+| cop_tunel | cop_dato_8 | 3 s | 6.64/6.75 | 5.8 s | cop_dato_8_c 2.37/2.09 |
+| cop_plaza | cop_tr_9 | 0.3 s | 3.98/3.58 | 1.0 s | cop_tr_9_c 1.34/1.64 |
+| cop_regreso | cop_tr_10 | 0.3 s | 2.38/2.73 | 2.1 s | — |
+| cop_regreso | cop_dato_10 | 2.4 s | 7.36/7.5 | 1.2 s | cop_dato_10_c 2.86/2.55 |
+
 ## Por decidir
 - Voces elegidas por la usuaria: **Doña Mina 1** (`lAAMgdmSFDX9YjFySHvd`) y **Beto 1** (`zJtOCbdQjTZt7YZtkRDP`).

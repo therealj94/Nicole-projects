@@ -2500,10 +2500,10 @@
  },
  "prac_fin": {
   "who": "C",
-  "es": "¡Listo! Ya sabés jugar.",
-  "en": "All set! You know how to play.",
-  "dur_es": 1.56,
-  "dur_en": 1.58
+  "es": "¡Eso es! Ya sabés lo que hay que hacer.",
+  "en": "That's it! Now you know what to do.",
+  "dur_es": 2.48,
+  "dur_en": 1.93
  },
  "prac_cop_1": {
   "who": "C",
@@ -2542,10 +2542,10 @@
  },
  "cop_dato_1_c": {
   "who": "C",
-  "es": "Un viajero escribió que pagó cincuenta dólares… ¡por Copán!",
-  "en": "A traveler wrote that he paid fifty dollars… for Copán!",
-  "dur_es": 4.69,
-  "dur_en": 4.35,
+  "es": "Un viajero escribió: cincuenta dólares… ¡por Copán!",
+  "en": "A traveler wrote: fifty dollars… for Copán!",
+  "dur_es": 4.32,
+  "dur_en": 3.62,
   "corta_de": "cop_dato_1"
  },
  "cop_dato_2_c": {
@@ -2646,10 +2646,10 @@
  },
  "oak_manglar_1_c": {
   "who": "G",
-  "es": "¡Qué oscuro! ¿Verdad?",
-  "en": "Dark, isn't it?",
-  "dur_es": 2.11,
-  "dur_en": 1.44,
+  "es": "¡Qué oscuro!",
+  "en": "So dark!",
+  "dur_es": 1.42,
+  "dur_en": 1.55,
   "corta_de": "oak_manglar_1"
  },
  "oak_manglar_2_c": {
@@ -2683,5 +2683,29 @@
   "dur_es": 1.23,
   "dur_en": 1.44,
   "corta_de": "oak_pir_cofre_2"
+ },
+ "cop_regla_1_c": {
+  "who": "C",
+  "es": "¡Oí! Hay canto, hay color.",
+  "en": "Listen! Where there's song, there's color.",
+  "dur_es": 2.07,
+  "dur_en": 2.5,
+  "corta_de": "cop_regla_1"
+ },
+ "cop_regla_2_c": {
+  "who": "C",
+  "es": "¡Sin canto, no hay color!",
+  "en": "No song, no color!",
+  "dur_es": 1.61,
+  "dur_en": 1.43,
+  "corta_de": "cop_regla_2"
+ },
+ "oak_regla_1_c": {
+  "who": "C",
+  "es": "¡Sin luz, no hay color!",
+  "en": "No light, no color!",
+  "dur_es": 1.53,
+  "dur_en": 1.41,
+  "corta_de": "oak_regla_1"
  }
 }

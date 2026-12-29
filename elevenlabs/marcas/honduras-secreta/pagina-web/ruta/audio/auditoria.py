@@ -40,13 +40,16 @@ prac_5|C|Si me quedo atrás, todo se pone gris. ¡No lo dejés ir!|If I fall beh
 prac_bien_1|C|¡Eso!|That's it!|[delighted]
 prac_bien_2|C|¡Qué bien, vos!|Nice one!|[delighted]
 prac_otra|C|Probá otra vez, sin prisa.|Try again, no rush.|[kind, patient]
-prac_fin|C|¡Listo! Ya sabés jugar.|All set! You know how to play.|[proud, cheerful]
+prac_fin|C|¡Eso es! Ya sabés lo que hay que hacer.|That's it! Now you know what to do.|[proud, cheerful]
 prac_cop_1|C|Poné el dedo y girá el mototaxi.|Put your finger down and steer the mototaxi.|[friendly, clear coach]
 prac_cop_2|C|Tocá, ¡y saltamos el charco!|Tap, and we'll hop over the puddle!|[friendly, playful coach]
 prac_cop_3|C|Si el río te jala, dejate llevar y salís.|If the river pulls you, go with it, then steer out.|[friendly, calm coach]
 prac_cop_4|C|¡Y ahora, a volar! Mové el dedo para arriba y para abajo.|And now, let's fly! Move your finger up and down.|[friendly, excited coach]
 prac_cop_5|C|Si el canto se aleja, todo se pone gris. ¡No lo dejés ir!|If the song drifts away, everything turns gray. Don't let it go!|[friendly, a little urgent]
-cop_dato_1_c|C|Un viajero escribió que pagó cincuenta dólares… ¡por Copán!|A traveler wrote that he paid fifty dollars… for Copán!|[amused, quick]
+cop_dato_1_c|C|Un viajero escribió: cincuenta dólares… ¡por Copán!|A traveler wrote: fifty dollars… for Copán!|[amused, quick]
+cop_regla_1_c|C|¡Oí! Hay canto, hay color.|Listen! Where there's song, there's color.|[hushed, quick, amazed]
+cop_regla_2_c|C|¡Sin canto, no hay color!|No song, no color!|[worried, quick]
+oak_regla_1_c|C|¡Sin luz, no hay color!|No light, no color!|[worried, quick]
 cop_dato_2_c|C|La guara roja es nuestra ave nacional.|The scarlet macaw is our national bird.|[proud, quick]
 cop_dato_3_c|C|Sembraron girasoles para darles de comer a las vacas.|They planted these sunflowers to feed the cows.|[amused, quick]
 cop_dato_4_c|C|Aquí el café crece a la sombra.|Coffee grows in the shade here.|[warm, quick]
@@ -59,7 +62,7 @@ cop_tr_5_c|C|¿Niebla? ¡Está calientita!|Fog? No, it's warm!|[surprised, quick
 cop_tr_6_c|C|¡Viene crecido el río!|The river's running high!|[excited, quick]
 cop_tr_9_c|C|¡Volá, y no toqués nada!|Fly, and don't touch a thing!|[urgent, quick]
 oak_pir_boca_1_c|C|Dicen que aquí se escondían piratas…|They say pirates hid here…|[hushed, quick]
-oak_manglar_1_c|G|¡Qué oscuro! ¿Verdad?|Dark, isn't it?|
+oak_manglar_1_c|G|¡Qué oscuro!|So dark!|
 oak_manglar_2_c|C|¡Yo sigo tu brillo!|I'll follow your glow!|[defiant, quick]
 oak_pir_lab_2_c|G|¡Perdete, pajarito!|Get lost, little bird!|
 oak_pir_barco_2_c|C|¡Se cae! ¡A la proa!|It's falling! To the bow!|[urgent, quick]

@@ -186,6 +186,12 @@ Manda `ruta/HISTORIA_CORAZON.md`. La mamá habla español catracho y suena igual
 
 **La tonada** (`mus/tonada_*.mp3`): `tarareo` y `tarareo_manglar` (Don Guazalo), `caja`, `guitarra`, `completa` (El color). Partitura en `ruta/audio/tonada/`; otro instrumento con `tonada.py instrumento <nombre> <número General MIDI> [bpm] [transporte]`.
 
+## 12. Auditoría de la historia y voces isleñas
+- Frases nuevas de Oak Ridge, práctica (`prac_*`) y versiones cortas (`*_c`): textos en `auditoria.py`; duraciones en `voces.json`.
+- Prólogo: cor_ivy_1 · cor_junior_1 · cor_ivy_2 · cor_col_olvido · cor_col_jade_1 · cor_col_jade_2. Robo: cor_col_robo. Enlace: cor_guaz_copan · cor_col_copan.
+- Miss Ivy, Junior y el lanchero (isla_aviso_1 y _3) se regrabaron con acento caribeño: `islenas.py`. Voces de la biblioteca de ElevenLabs: Paulette (Miss Ivy), Annakay con el tono subido 9 % (Junior), Donovan Wilson (lanchero). Muestra: `muestra_islenas.mp3` y `.srt`.
+- El nombre Samuel no se usó: en las series ya es un niño isleño de 12 años con voz aprobada.
+
 ## Retiradas: no usar
 Los archivos siguen en su lugar para no romper el juego; en `voces.json` llevan `retirada`.
 | id | Quién | Español | English | Por qué |
