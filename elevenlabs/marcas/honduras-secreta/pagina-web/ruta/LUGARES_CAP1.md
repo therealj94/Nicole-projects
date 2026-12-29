@@ -20,6 +20,24 @@ Estado de cada dato: **[C]** página abierta y comprobada · **[P]** ya comproba
 - **Respeto:** gente adulta en sus oficios de hoy; nada de pobreza como decorado. Las casas se muestran gastadas por la sal, pero vividas y cuidadas.
 - Fuentes: [Thirdeyemom](https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/) · [Rough Guides](https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station) · [Fodor's](https://www.fodors.com/world/mexico-and-central-america/honduras/roatan-and-the-bay-islands/places/roatan/oak-ridge) · [Frommer's](https://www.frommers.com/destinations/roatan/regions-in-brief) · [Minority Rights Group](https://minorityrights.org/communities/bay-island-creoles/) · [NOAA, manglares](https://floridakeys.noaa.gov/plants/mangroves.html) · [Pew](https://www.pew.org/en/about/news-room/news/2011/06/24/honduras-creates-a-shark-sanctuary)
 
+## Un dato por tramo · Oak Ridge
+Los dice Colmillín mientras se juega. Textos para grabar, en español e inglés, larga y corta: `lugares/datos_voz.json` (trae también la corta de los 10 de La Mosquitia). Consultado el 29/12/2026.
+
+| Id · tramo | Larga | Corta | Respaldo |
+|---|---|---|---|
+| `oak_dato_1` llegada | De las Islas de la Bahía, Roatán es la más grande. ¡Y vista de aquí, la más galana! | ¡Roatán, la más grande de las Islas de la Bahía! | «La más grande»: fundación de iguanas y Wikipedia (Roatán). «La más galana» es opinión de Colmillín |
+| `oak_dato_2` canales | Hace casi doscientos años llegó gente de las Islas Caimán. ¡Por eso aquí se oye inglés isleño! | ¡Aquí también se habla inglés isleño! | Encyclopedia.com, abierta: los caimaneses llegaron en 1835 y el inglés quedó firme en las islas |
+| `oak_dato_3` boca | Los bucaneros pasaban el invierno en Roatán. ¡Las ensenadas de esta costa sur eran su mejor refugio! | ¡En Roatán pasaban el invierno los bucaneros! | Encyclopedia.com, abierta: «wintered on Roatán»; ensenadas del sur, «the best refuges in the region» |
+| `oak_dato_4` manglar | Esas raíces parecen zancos, ¿verdad? Entre ellas crecen los pececitos: ¡es su guardería! | ¡El manglar es guardería de peces! | NOAA, Florida Keys, abierta: raíces «resembling tall stilts»; hábitat de cría de peces |
+| `oak_dato_5` arrecife | Este arrecife es parte de la segunda barrera de coral más grande del mundo. ¡Y está viva! | ¡Es parte del segundo arrecife más grande del mundo! | Coral Reef Alliance (Roatán) y otras fuentes que coinciden; el coral es un animal: NOAA, abierta |
+| `oak_dato_6` vuelo | Allá abajo vive una iguana que solo existe en Roatán y sus islitas vecinas. ¡En ningún otro lado! | ¡Aquí vive una iguana que no hay en otro lado! | UICN, plan de acción 2020: Roatán, Barbareta y cayos cercanos. En peligro |
+| `oak_dato_7` bahia | ¿Miedo al tiburón? Aquí se cuida: Honduras fue el primer santuario de tiburones de toda América. | ¡Honduras cuida a sus tiburones! | Pew, 24/06/2011, anunciado en Roatán; varias publicaciones coinciden. Pew no abrió completa: leída en buscador |
+
+- Philip Ashton no se repite: ya lo cuenta la cinemática. Los pilotes, la lancha y el manglar siguen en las postales.
+- El 6 no dice "solo en Roatán" a secas: la UICN incluye Barbareta y cayos vecinos.
+- No se dice cuánto mide el arrecife (las fuentes van de 900 a 1.000 km) ni que los piratas se escondían en los túneles de manglar.
+- Fuentes: [Encyclopedia.com, Bahía, Islas de](https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de) · [NOAA, manglares](https://floridakeys.noaa.gov/plants/mangroves.html) · [NOAA, coral](https://oceanservice.noaa.gov/facts/coral.html) · [Coral Reef Alliance, Roatán](https://coral.org/where-we-work/western-caribbean/honduras/roatan/) · [UICN, plan de la iguana](https://portals.iucn.org/library/sites/library/files/documents/2020-014-En.pdf) · [Fundación de iguanas](https://www.iguanafoundation.org/what-we-support/spiny-tailed-iguanas/roatan-spiny-tailed-iguana/) · [Pew, anuncio](https://www.pew.org/en/about/news-room/press-releases-and-statements/2011/06/24/honduran-president-lobo-sosa-announces-permanent-shark-sanctuary)
+
 ## Guardado para después: otros lugares de Roatán
 Las distancias son de juego: Punta Gorda y Oak Ridge quedan a unos 5 km entre sí, en el oriente; West End y West Bay, en el poniente [C]. La feria, la bodega de cohetes y Don Guazalo son **ficción**.
 

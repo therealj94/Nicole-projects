@@ -1,0 +1,124 @@
+{
+ "voz": "Colmillín",
+ "nota": "larga: hasta 6 s; corta: hasta 3 s. Una sola voz a la vez: los avisos de peligro mandan.",
+ "oak": [
+  {
+   "id": "oak_dato_1",
+   "tramo": "llegada",
+   "larga_es": "De las Islas de la Bahía, Roatán es la más grande. ¡Y vista de aquí, la más galana!",
+   "corta_es": "¡Roatán, la más grande de las Islas de la Bahía!",
+   "larga_en": "Of all the Bay Islands, Roatán is the biggest. And from up here, the prettiest!",
+   "corta_en": "Roatán, the biggest of the Bay Islands!"
+  },
+  {
+   "id": "oak_dato_2",
+   "tramo": "canales",
+   "larga_es": "Hace casi doscientos años llegó gente de las Islas Caimán. ¡Por eso aquí se oye inglés isleño!",
+   "corta_es": "¡Aquí también se habla inglés isleño!",
+   "larga_en": "Almost two hundred years ago, people came from the Cayman Islands. That's why you hear island English here!",
+   "corta_en": "They speak island English here too!"
+  },
+  {
+   "id": "oak_dato_3",
+   "tramo": "boca",
+   "larga_es": "Los bucaneros pasaban el invierno en Roatán. ¡Las ensenadas de esta costa sur eran su mejor refugio!",
+   "corta_es": "¡En Roatán pasaban el invierno los bucaneros!",
+   "larga_en": "Buccaneers spent the winter on Roatán. The deep inlets of this south coast were their best shelter!",
+   "corta_en": "Buccaneers spent the winter on Roatán!"
+  },
+  {
+   "id": "oak_dato_4",
+   "tramo": "manglar",
+   "larga_es": "Esas raíces parecen zancos, ¿verdad? Entre ellas crecen los pececitos: ¡es su guardería!",
+   "corta_es": "¡El manglar es guardería de peces!",
+   "larga_en": "Those roots look like stilts, right? Baby fish grow up in between them: it's their nursery!",
+   "corta_en": "Mangroves are a nursery for fish!"
+  },
+  {
+   "id": "oak_dato_5",
+   "tramo": "arrecife",
+   "larga_es": "Este arrecife es parte de la segunda barrera de coral más grande del mundo. ¡Y está viva!",
+   "corta_es": "¡Es parte del segundo arrecife más grande del mundo!",
+   "larga_en": "This reef is part of the second-largest barrier reef in the world. And it's alive!",
+   "corta_en": "It's part of the world's second-largest barrier reef!"
+  },
+  {
+   "id": "oak_dato_6",
+   "tramo": "vuelo",
+   "larga_es": "Allá abajo vive una iguana que solo existe en Roatán y sus islitas vecinas. ¡En ningún otro lado!",
+   "corta_es": "¡Aquí vive una iguana que no hay en otro lado!",
+   "larga_en": "Down there lives an iguana found only on Roatán and its little neighbour islands. Nowhere else!",
+   "corta_en": "There's an iguana here found nowhere else!"
+  },
+  {
+   "id": "oak_dato_7",
+   "tramo": "bahia",
+   "larga_es": "¿Miedo al tiburón? Aquí se cuida: Honduras fue el primer santuario de tiburones de toda América.",
+   "corta_es": "¡Honduras cuida a sus tiburones!",
+   "larga_en": "Scared of sharks? Here they're protected: Honduras was the first shark sanctuary in all the Americas.",
+   "corta_en": "Honduras protects its sharks!"
+  }
+ ],
+ "mos": [
+  {
+   "id": "mos_dato_1",
+   "tramo": "mos_rio",
+   "corta_es": "¡El río Plátano mide unos 115 kilómetros!",
+   "corta_en": "The Plátano River is about 115 kilometres long!"
+  },
+  {
+   "id": "mos_dato_2",
+   "tramo": "mos_garganta",
+   "corta_es": "En un punto, este río se pierde bajo piedras gigantes.",
+   "corta_en": "At one spot, this river disappears under giant boulders."
+  },
+  {
+   "id": "mos_dato_3",
+   "tramo": "mos_rapidos",
+   "corta_es": "Contaba un viajero: en los raudales solo se oía al de la proa.",
+   "corta_en": "A traveller wrote: in the rapids you only heard the man at the bow."
+  },
+  {
+   "id": "mos_dato_4",
+   "tramo": "mos_petroglifos",
+   "corta_es": "Hay piedras grabadas de verdad. Las de este juego son inventadas.",
+   "corta_en": "The real carved stones exist. The ones in this game are made up."
+  },
+  {
+   "id": "mos_dato_5",
+   "tramo": "mos_copas",
+   "corta_es": "¡Es Patrimonio de la Humanidad desde 1982!",
+   "corta_en": "It's been a World Heritage Site since 1982!"
+  },
+  {
+   "id": "mos_dato_6",
+   "tramo": "mos_noche",
+   "corta_es": "En otro valle hallaron un murciélago que no se veía hacía 75 años.",
+   "corta_en": "In another valley they found a bat not seen for 75 years."
+  },
+  {
+   "id": "mos_dato_7",
+   "tramo": "mos_sabana",
+   "corta_es": "Aquí las guacamayas rojas anidan en los pinos.",
+   "corta_en": "Here, scarlet macaws nest in the pine trees."
+  },
+  {
+   "id": "mos_dato_8",
+   "tramo": "mos_barra",
+   "corta_es": "El pipante es de fondo plano: es de río, no de mar.",
+   "corta_en": "The pipante is flat-bottomed: for rivers, not the sea."
+  },
+  {
+   "id": "mos_dato_9",
+   "tramo": "mos_laguna",
+   "corta_es": "La laguna de Ibans es de agua dulce, ¡y el mar está ahí nomás!",
+   "corta_en": "Ibans Lagoon is fresh water, and the sea is right there!"
+  },
+  {
+   "id": "mos_dato_10",
+   "tramo": "mos_casa",
+   "corta_es": "Tierra de miskitos, pech, tawahkas y garífunas.",
+   "corta_en": "Home to the Miskito, Pech, Tawahka and Garifuna."
+  }
+ ]
+}
