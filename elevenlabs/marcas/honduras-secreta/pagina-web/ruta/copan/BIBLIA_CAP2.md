@@ -64,3 +64,12 @@ Prefijo `cop_`. Lugares: `ruta/copan/lugares/`; cine: `ruta/copan/cine/`; audio:
 
 ## Mototaxi y manejo (exigencia alta)
 Calidad de foto: metal con brillo y raspones, toldo de lona, vidrio con gotas, lodo que se acumula, luces que alumbran el piso mojado. Colmillín **sentado al frente, en el asiento del conductor**, no atrás ni encima; garras en los pedales o piso y puntas de las alas sobre el manubrio, sin dedos ni manos; se inclina en las curvas, mira por el espejo, suena la bocina, se le vuela el sombrero y lo agarra. El toldo no debe taparlo en cámara: trasera abierta o cámara un poco de lado. Las ruedas nunca flotan ni se hunden.
+
+## Decisiones del arquitecto (la usuaria delegó: "toma tú las decisiones")
+- Voces elegidas por ella: **Mina 1** y **Beto 1**.
+- **Cuadros de lugares y guion visual: aprobados para animar**, con estas correcciones ANTES: mototaxi siempre como en la hoja (sin lona atrás ni a los lados) y patas de Colmillín más cortas y naturales; el logo se lee completo "Honduras Secreta"; Beto pícaro, no enojado, en el cuadro 6; chaleco igual en todos; girasoles que sí voltean en el 9; cuadro 7 a ~10 m de altura; misma lona de la Escalinata en todas las tomas (la de `lugares/`).
+- Sí al recuerdo de la trenza y a que Don Guazalo huya a pie en el parque.
+- Frase: "Cuando se cayó, la volvieron a armar sin poder leerla toda."
+- `cop_voz` y `cop_color` se montan con el hueco `[FRASE CH'ORTI']` cubierto por el tarareo y listos para recibir la grabación real.
+- El final puede contar que ocho personas la aprendieron de nuevo y se quiere enseñar en la escuela (FILAC), si la fuente se relee.
+- **Nada se lanza al público** ni se cambian premios, probabilidades o interruptores: eso lo decide ella.
