@@ -1,0 +1,61 @@
+# Fondo real · formato por tramo (acordado con Juego)
+
+**Lugares** entrega video, profundidad, luz, agua y datos. **Juego** (`js/ruta3.js`) pone reglas, rivales, peligros, caídas, voces y servidor, y no toca `ruta-real.html`: copia el dibujo a `js/ruta3-fondo.js`.
+Ejemplo completo y jugable: `borrador/ruta-real.html` + `borrador/data/ruta_real.json` (tramo `manglar`).
+
+## 1. Índice: `data/ruta_real/indice.json`
+`{lugar, tramos:[{id, nombre, json, video:{a,b}, peso:{a,b}, sigue}]}`. Se baja el tramo actual y el siguiente.
+- `sigue`: lista de `{id, x0, x1}`. Se va al tramo cuyo rango contiene la `x` del jugador (metros de cámara) al llegar a `fin`. Con una sola salida, un solo elemento sin rango. Vacío = último.
+- Solo está hecho `manglar`. Los demás esperan la aprobación de los cuadros.
+
+## 2. Video
+- MP4 H.264, 24 cuadros por segundo, sin sonido. `a`: 864 de ancho, 0,48 MB por segundo. `b`: 540 de ancho, 0,17 MB por segundo.
+- Cada cuadro lleva **la foto arriba y la profundidad abajo, girada**, para que siempre vayan juntas. `vc` = parte del alto que ocupa la foto; `pu`, `pv` = parte útil de la profundidad. Valor 0–1 = 3 / distancia en metros (0,33 = 9 m).
+- **No hacen falta máscaras aparte:** con la profundidad, raíces y postes tapan solos a los personajes.
+- Avanza solo hacia adelante. Velocidad natural: 0,85 a 1,25; en caída, 0,5 se ve bien. No hay marcha atrás ni parada larga (el agua se congela).
+- Dos copias del mismo archivo: una corre y la otra espera en el punto de control. Se cambia solo cuando la que espera ya tiene su imagen; así no hay negro.
+
+## 3. JSON del tramo
+| Campo | Qué es |
+|---|---|
+| `id`, `n`, `fps`, `t0`, `fin` | nombre, cuadros, inicio y fin útil en segundos |
+| `W`, `Hp`, `f`, `H` | tamaño de la foto, lente en píxeles y altura de la cámara en metros |
+| `yh`, `px`, `pz`, `pa` | por cuadro: horizonte, posición (m) y giro de la cámara. Cada tramo empieza en 0, 0, 0 |
+| `g`, `agua`, `vuelo` | rejilla 8 veces por segundo (`x0,dx,nx,z0,dz,nz,hz,nt`), un bit por casilla en base64: 1 = choque en el agua / en el aire |
+| `guia` | `[x,z]` en metros de cámara, 8 por segundo: camino seguro |
+| `libre` | `[izquierda, derecha]` de la guía, metros libres, 8 por segundo |
+| `estrecho` | 1 donde algún lado tiene menos de 1,2 m. Ahí no va ningún peligro |
+| `anclas` | `[{tipo, t, x, z, r, lado}]`: sitios donde cabe una pieza. `x, z` en metros del **mundo** del tramo; `t` = cuándo pasa el jugador; `lado` = metros respecto a la guía. Tipos: `refugio`, `cofre`, `remolino`, `tronco`, `red`, `marca` |
+| `control` | `[t, x, z]` puntos de control |
+| `luz` | color de `cielo`, `suelo`, `fondo` y `lados`, 4 por segundo, para iluminar los personajes |
+
+`chispas`, `guazalo`, `saltos` y `avisos` son de la prueba; Juego puede ignorarlos. `ollas` va vacío.
+**Aviso:** el tramo `manglar` es estrecho en 11,2–11,8 s, 17,8–18,8 s y 19,6–20,6 s (dentro del barco hay de 2,2 a 3,2 m en total). En los demás tramos pediré al menos 5 m libres.
+
+## 4. De un tramo a otro
+- El último cuadro de uno es el primero del siguiente. Al cambiar se pasa la pose: lo que siga vivo (estela, gotas, rival) se convierte de mundo a cámara con el tramo viejo y de cámara a mundo con el nuevo.
+- La luz se mezcla durante 0,5 s.
+- **Bifurcación:** la foto muestra las dos bocas; cada lado es otro video que empieza con ese mismo cuadro y gira hacia su boca. Hay que tener bajados los dos. Mejor pocas: cada una duplica videos y peso.
+- **Vuelo y muelle:** `H` cambia dentro del tramo. Para tierra y rampas se agrega `piso` (altura del suelo por casilla). **Sin probar todavía.**
+
+## 5. Pueblo gris y regreso del color
+Ya funciona sobre el mismo video, sin grabar otro. Imagen: `ruta/lugares/real/gris_y_onda.jpg`. Verlo: `ruta-real.html?gris=0` (todo gris) o `?gris=9` (color hasta 9 m).
+- `gris` (0 a 1): cuánto color perdió el lugar. Propuesta: sube con la distancia a Don Guazalo, con cambios de 1 a 2 s.
+- `onda` (metros desde la cámara): hasta dónde ha vuelto el color. Usa la distancia real de cada cosa, así que el color **corre por el agua, sube a las casas y llega al cerro**, con un borde dorado. Para ganar: de 0 a 80 m en unos 2,5 s.
+- Colmillín, Don Guazalo y el jade nunca pierden su color: por eso siempre se ven.
+- Personas y ventanas encendidas no pueden aparecer solas en el video: eso va en las escenas de cine.
+
+## 6. Recorrido propuesto (cuadros en `ruta/lugares/oak_real_cuadros.jpg`)
+| Tramo | Cuadros | Qué se juega | Segundos |
+|---|---|---|---|
+| `llegada` | 1 → 2 | bajar volando y tocar el agua | 8 |
+| `canales` | 2 → 3 → 4 | persecución entre casas, por debajo, salto en el muelle | 24 |
+| `boca` | 4 → 5 → manglar | entrada al manglar; el agua pasa de clara a oscura | 8 |
+| `manglar` | hecho | laberinto y barco | 21 |
+| `arrecife` | manglar → 6 → 7 | corales, corriente y la ola | 18 |
+| `vuelo` | 7 → 8 → 9 | despegue y vuelo sobre el pueblo | 14 |
+| `bahia` | 9, en círculo | final contra Don Guazalo; se repite sin corte | 16 |
+
+Total: unos 109 s; con `a`, unos 52 MB, y con `b`, unos 18 MB, bajados por partes. Segundos y pesos son estimados.
+
+**Estado:** tramos sin animar hasta que la usuaria apruebe los cuadros.
