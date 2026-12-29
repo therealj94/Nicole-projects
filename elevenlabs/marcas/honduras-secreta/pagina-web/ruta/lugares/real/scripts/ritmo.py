@@ -9,7 +9,11 @@ FIN=int(os.environ.get('FIN',N-1));kh=(np.load('Hz.npy')[:-1]/2.4)**.6 if os.pat
 vo=gf(np.minimum(np.clip(v,LO*kh,HI*kh),np.interp(i,TOPE[0],TOPE[1])*kh),10,mode='nearest');pos=[0.];
 while pos[-1]<FIN:
     a=int(pos[-1]);s=float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.35));pos.append(pos[-1]+min(s,CF.get('salto',12) if not isinstance(CF.get('salto'),list) else float(np.interp(pos[-1],*zip(*CF['salto'])))))
-pos=np.array(pos);pos*=FIN/pos[-1];print('cuadros',len(pos),len(pos)/24,'s; paso max',np.diff(pos).max());np.save('pos.npy',pos)
+pos=np.array(pos);pos*=FIN/pos[-1]
+if 'meta' in CF:  # [[cuadro de origen, cuadro de salida],...]: las uniones caen donde caian en la version publicada
+    from scipy.interpolate import PchipInterpolator as PI
+    ms,mo=zip(*CF['meta']);q=PI(mo,np.interp(ms,pos,np.arange(len(pos))))(np.arange(mo[-1]+1));pos=np.interp(q,np.arange(len(pos)),pos)
+print('cuadros',len(pos),len(pos)/24,'s; paso max',np.diff(pos).max());np.save('pos.npy',pos)
 os.makedirs(O+'/f',exist_ok=True);os.makedirs(O+'/d',exist_ok=True);dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);gx,gy=np.meshgrid(np.arange(864,dtype='f4'),np.arange(1536,dtype='f4'));ca={}
 def L(k):
     if k not in ca:

@@ -59,10 +59,17 @@ Ya funciona sobre el mismo video, sin grabar otro. Imagen: `ruta/lugares/real/gr
 | `canales` | 2 → 3 → 4 | persecución entre casas, por debajo, salto en el muelle | 25,7 | 13,3 / 4,5 |
 | `boca` | 4 → 5 | del muelle al manglar; el agua pasa de clara a oscura | 19,3 | 10,4 / 3,5 |
 | `manglar` | (antes) | laberinto y barco | 21,4 | 10,2 / 3,6 |
-| `arrecife` | 6 → 7 | se abre la niebla, corales y la ola | 19,1 | 12,2 / 4,0 |
-| `vuelo` | 7 → 8 → 9 | la ola levanta a Colmillín, vuelo sobre el pueblo y bajada | 22,5 | 14,9 / 4,8 |
-| `bahia` | 9, a ras del agua | final contra Don Guazalo; se repite sin corte | 16,7 | 9,1 / 3,0 |
+| `arrecife` | 6 → 7 | paso entre mangles, se abre el cielo, corales y la ola | 19,1 | 11,2 / 3,7 |
+| `vuelo` | 7 → 8 → 9 | la ola levanta a Colmillín, vuelo sobre el pueblo y bajada | 22,5 | 15,4 / 5,0 |
+| `bahia` | 9, a ras del agua | final contra Don Guazalo; se repite sin corte | 16,7 | 8,5 / 2,9 |
 
 Total: 134 s; 77 MB con `a` y 26 MB con `b`, bajados por partes.
+
+Versión liviana para el celular: `vid/ruta_n/*.mp4` (576 de ancho, `lig.sh id bytes`).
+
+## 7. Islas de la Bahía: `data/ruta_real/indice_islas.json`
+Mismo formato. Ids `isl_we_1..3` (West End), `isl_gu_1..3` (Guanaja), `isl_pg_1..3` (Punta Gorda), `isl_ut_1..3` (Utila). Cada parada es una sola toma continua: el paso de un tramo a otro ocurre dentro de la imagen (rama, loma, bruma o burbujas), sin velo aparte.
+- Punta Gorda: la bruma ya viene en la toma al final de 1, al inicio de 2 y a la mitad de 2. El agua cercana siempre se ve. Ahí no van peligros.
+- Utila: la zambullida ocupa el final de 2 y el inicio de 3. Bajo el agua no hay fondo ni choques: la profundidad es un plano vacío y todo lo que se esquiva lo pone Juego.
 
 Cómo se hace un tramo: `ruta/lugares/real/scripts/` (orden: `junta`, `prof_todo` o `prof_rapido`, `geo1`, `ritmo`, `arma.sh`).
