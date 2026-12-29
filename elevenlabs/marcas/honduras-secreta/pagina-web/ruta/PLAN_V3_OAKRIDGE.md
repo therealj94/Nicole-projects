@@ -69,3 +69,5 @@ Hasta decidir, no gastar más tiempo en pulir geometría del pueblo.
 
 ## 11. Tierra con el mismo realismo (tercer video de la usuaria)
 Referencia: `<scratchpad>/referencia_tierra.jpg` (carrito entre piedras mojadas; cámara baja, rampas, túnel, huellas). Propuesta: **Copán Ruinas en mototaxi**, calles de piedra después de la lluvia. Cuadro meta: `ruta/lugares/muestra_real_copan.jpg` (imagen de ambiente, no una calle exacta). En el juego, el mototaxi va más pequeño para ver el camino. Se decide después de la prueba del manglar.
+
+**Aprobado por la usuaria:** Copán Ruinas en mototaxi es el lugar de tierra. Empieza cuando ella elija la técnica con la prueba del manglar.
