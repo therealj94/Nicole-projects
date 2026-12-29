@@ -1,0 +1,76 @@
+{
+ "c1_apertura": {
+  "dur": 15.0,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 4.7,
+    "es": "Dicen que Honduras tiene un corazón… y que brilla más que el sol.",
+    "en": "They say Honduras has a heart… and it shines brighter than the sun."
+   },
+   {
+    "t0": 4.7,
+    "t1": 8.7,
+    "es": "¡Todo fríamente calculado! Ups.",
+    "en": "It's all coldly calculated! Oops."
+   },
+   {
+    "t0": 10.1,
+    "t1": 12.82,
+    "es": "¡No, no, no! ¡El Corazón de Jade!",
+    "en": "No, no, no! The Heart of Jade!"
+   }
+  ]
+ },
+ "c1_rival": {
+  "dur": 8.0,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 3.59,
+    "es": "¡Alcanzame si podés, plumero con sombrero!",
+    "en": "Catch me if you can, you feather duster in a hat!"
+   },
+   {
+    "t0": 3.75,
+    "t1": 7.83,
+    "es": "¿Plumero? ¡Ahora sí te pasaste, guazalo!",
+    "en": "Feather duster?! Oh, now you've crossed the line, possum!"
+   }
+  ]
+ },
+ "c1_antes": {
+  "dur": 8.0,
+  "subs": [
+   {
+    "t0": 1.65,
+    "t1": 5.58,
+    "es": "Shhh… ahí está. Y hoy no se me escapa.",
+    "en": "Shhh… there he is. And today, he's not getting away."
+   }
+  ]
+ },
+ "c1_final": {
+  "dur": 12.0,
+  "subs": [
+   {
+    "t0": 1.85,
+    "t1": 4.02,
+    "es": "¡Uno! Faltan cinco.",
+    "en": "That's one! Five to go."
+   },
+   {
+    "t0": 4.6,
+    "t1": 8.1,
+    "es": "No entendés, pajarito… yo lo estaba escondiendo.",
+    "en": "You don't understand, little bird… I was hiding it."
+   },
+   {
+    "t0": 8.1,
+    "t1": 10.55,
+    "es": "¿Escondiendo… de quién?",
+    "en": "Hiding it… from who?"
+   }
+  ]
+ }
+}

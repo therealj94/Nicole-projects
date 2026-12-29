@@ -1,0 +1,78 @@
+{
+"c1_apertura": {"dur": 15.0, "mb": 2.9, "poster": 3.9, "entra": 0.35, "cola": 0.12,
+ "tomas": [
+  {"f": "ap_1", "ini": 0.0, "dur": 4.6, "vel": 1.07},
+  {"f": "ap_2", "ini": 0.0, "dur": 3.9, "vel": 1.25},
+  {"f": "ap_3", "ini": 0.0, "dur": 2.0, "vel": 1.25},
+  {"f": "ap_4", "ini": 0.4, "dur": 2.2, "vel": 1.25},
+  {"f": "ap_5", "ini": 0.0, "dur": 2.3, "vel": 1.25}],
+ "voces": [
+  {"id": "c1_ap_1", "g": 1.3, "t": 0.2, "t_en": 0.05, "fin": 4.6},
+  {"id": "c1_ap_2", "t": 4.7, "t2": 7.95, "corte": {"es": [2.2, 3.2], "en": [2.75, 4.58]}, "fin": 8.7},
+  {"id": "c1_ap_3", "t": 10.1, "t_en": 10.35, "fin": 12.8}],
+ "fx": [
+  {"f": "olas_loop", "t": 0, "hasta": 15, "v": 0.35, "sube": 0.5},
+  {"f": "corazon", "t": 1.7, "v": 0.4}, {"f": "latido", "t": 3.6, "v": 0.8},
+  {"f": "desliza", "t": 5.95, "v": 0.7}, {"f": "roce", "t": 6.6, "v": 0.6}, {"f": "roce", "t": 7.05, "v": 0.6}, {"f": "salto", "t": 7.3, "v": 0.4},
+  {"f": "bum_grave", "t": 8.5, "v": 1.0}, {"f": "explosion", "t": 8.5, "v": 0.6, "cola": 1.0}, {"f": "jade", "t": 8.55, "v": 0.8},
+  {"f": "cohete_sube", "t": 8.65, "v": 0.45}, {"f": "corazon", "t": 8.9, "v": 0.5},
+  {"f": "viento_loop", "t": 8.8, "hasta": 15, "v": 0.3, "sube": 0.6},
+  {"f": "aleteo", "t": 12.8, "v": 0.5}, {"f": "aleteo", "t": 13.7, "v": 0.45}],
+ "musica": [
+  {"f": "feria", "t": 0, "hasta": 6.0, "v": 0.5, "cola": 0.12},
+  {"f": "persecucion_3", "t": 12.7, "hasta": 15, "v": 0.6, "sube": 0.03, "cola": 0.12}]},
+
+"c1_rival": {"dur": 8.0, "mb": 1.95, "poster": 0.4, "cola": 0.3,
+ "tomas": [
+  {"f": "ri_1", "ini": 0.0, "dur": 3.15, "vel": 1.25},
+  {"f": "ri_2", "ini": 0.65, "dur": 2.65, "vel": 1.25, "funde": 0.2},
+  {"f": "ri_3", "ini": 0.0, "dur": 2.2, "vel": 1.1}],
+ "voces": [
+  {"id": "c1_ri_1", "t": 0.15, "t_en": 0.05, "fin": 3.5},
+  {"id": "c1_ri_2", "t": 4.05, "t_en": 3.75, "fin": 6.7}],
+ "fx": [
+  {"f": "chatarra_loop", "t": 0, "hasta": 3.3, "v": 0.55, "sube": 0.05, "cola": 0.4}, {"f": "claxon", "t": 2.55, "v": 0.3},
+  {"f": "olas_loop", "t": 0, "hasta": 8, "v": 0.4},
+  {"f": "chapuzon", "t": 1.75, "v": 0.45}, {"f": "aleteo", "t": 3.2, "v": 0.7}, {"f": "aterriza", "t": 4.45, "v": 0.5},
+  {"f": "chatarra_loop", "t": 5.7, "hasta": 8, "v": 0.25, "sube": 0.2, "cola": 1.2},
+  {"f": "olla", "t": 5.95, "v": 0.8}, {"f": "chapuzon", "t": 6.3, "v": 0.7}],
+ "musica": [
+  {"f": "persecucion_1", "t": 0, "hasta": 3.3, "v": 0.45, "sube": 0.05, "cola": 0.15},
+  {"f": "arrecife", "t": 5.75, "hasta": 8, "v": 0.5, "sube": 0.15, "cola": 0.35}]},
+
+"c1_antes": {"dur": 8.0, "mb": 1.95, "poster": 1.6, "entra": 0.3, "cola": 0.25,
+ "tomas": [
+  {"f": "an_1", "ini": 1.3, "dur": 2.6},
+  {"f": "an_2", "ini": 1.2, "dur": 2.7},
+  {"f": "an_3", "ini": 0.6, "dur": 2.7, "vel": 1.25}],
+ "voces": [{"id": "c1_an_1", "g": 1.5, "t": 1.75, "t_en": 1.65, "fin": 5.5}],
+ "fx": [
+  {"f": "selva_loop", "t": 0, "hasta": 8, "v": 0.45, "sube": 0.3},
+  {"f": "latido", "t": 0.7, "v": 0.9}, {"f": "latido", "t": 2.6, "v": 0.7}, {"f": "latido", "t": 4.2, "v": 0.7},
+  {"f": "chatarra_loop", "t": 3.6, "hasta": 5.3, "v": 0.18, "sube": 1.4, "cola": 0.02},
+  {"f": "bum_grave", "t": 5.3, "v": 0.9}, {"f": "chatarra_loop", "t": 5.3, "hasta": 7.6, "v": 0.8, "cola": 0.7},
+  {"f": "claxon", "t": 5.75, "v": 0.45}, {"f": "chapuzon", "t": 6.3, "v": 0.7}, {"f": "chapuzon", "t": 7.35, "v": 0.9}, {"f": "remo", "t": 7.0, "v": 0.5}],
+ "musica": [
+  {"f": "tormenta", "t": 0, "hasta": 5.2, "v": 0.22, "sube": 1.0, "cola": 0.1, "filtro": "lowpass=f=320"},
+  {"f": "persecucion_3", "t": 5.3, "hasta": 8, "v": 0.6, "sube": 0.02, "cola": 0.25}]},
+
+"c1_final": {"dur": 12.0, "mb": 2.4, "poster": 2.4, "negro": [11.3, 0.45], "cola": 0.4,
+ "tomas": [
+  {"f": "fi_1", "ini": 0.0, "dur": 3.5, "vel": 1.25},
+  {"f": "fi_2", "ini": 0.8, "dur": 4.2},
+  {"f": "fi_3", "ini": 0.4, "dur": 2.4, "vel": 1.25},
+  {"f": "fi_4", "ini": 1.0, "dur": 1.9, "vel": 1.25}],
+ "voces": [
+  {"id": "c1_fi_1", "t": 1.85, "fin": 3.9},
+  {"id": "c1_fi_2", "g": 1.6, "t": 5.05, "t_en": 4.6, "fin": 7.9},
+  {"id": "c1_fi_3", "g": 1.6, "t": 8.1, "t_en": 8.15, "fin": 10.2}],
+ "fx": [
+  {"f": "selva_loop", "t": 0.9, "hasta": 9.3, "v": 0.4, "sube": 0.8, "cola": 1.2},
+  {"f": "jade", "t": 0.55, "v": 0.9}, {"f": "corazon", "t": 0.7, "v": 0.8}, {"f": "poder", "t": 0.95, "v": 0.35},
+  {"f": "aleteo", "t": 2.2, "v": 0.5}, {"f": "roce", "t": 4.25, "v": 0.3},
+  {"f": "slowmo_in", "t": 8.9, "v": 0.5}, {"f": "viento_loop", "t": 8.6, "hasta": 12, "v": 0.6, "sube": 1.0, "cola": 0.5},
+  {"f": "bum_grave", "t": 10.35, "v": 1.0, "tono": 0.75}, {"f": "trueno", "t": 10.5, "v": 0.5, "tono": 0.8, "cola": 0.8}, {"f": "latido", "t": 11.3, "v": 0.9}],
+ "musica": [
+  {"f": "tortugas", "t": 0.6, "hasta": 4.6, "v": 0.5, "sube": 0.4, "cola": 0.6},
+  {"f": "tormenta", "t": 6.4, "hasta": 11.6, "v": 0.22, "sube": 1.6, "cola": 0.6, "filtro": "lowpass=f=260"}]}
+}
