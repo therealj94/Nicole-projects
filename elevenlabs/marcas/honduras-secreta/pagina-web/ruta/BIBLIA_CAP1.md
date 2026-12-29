@@ -33,7 +33,7 @@ Archivos: `borrador/vid/ruta/<id>.mp4` + `<id>.jpg` (póster y respaldo) + audio
 - `c1_final` (10–12 s, después de M5): el primer pedazo encaja y vuelve el color; Don Guazalo, tirado haciéndose el muerto, abre un ojo y susurra; una sombra enorme pasa sobre la selva. Corte a negro.
 
 ## Voces: `borrador/snd/ruta/<id>_<es|en>.mp3` y `borrador/snd/ruta/voces.json` = `{id:{who,es,en,dur_es,dur_en}}`
-C = Colmillín (`5rpOswWClIYBLr0xKelj`). G = Don Guazalo (voz por elegir: masculina, teatral, cómica, latina; la misma en ES y EN).
+C = Colmillín (`5rpOswWClIYBLr0xKelj`). G = Don Guazalo (`pmbvTcigLSLJPZPWD6QD`, "Profesor Quirk": nasal, excéntrica y teatral, español latino; la misma en ES y EN).
 
 **Cinemáticas**
 - `c1_ap_1` C: "Dicen que Honduras tiene un corazón… y que brilla más que el sol."
