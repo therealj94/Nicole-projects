@@ -6,7 +6,7 @@ Ejemplo completo y jugable: `borrador/ruta-real.html` + `borrador/data/ruta_real
 ## 1. Índice: `data/ruta_real/indice.json`
 `{lugar, tramos:[{id, nombre, json, video:{a,b}, peso:{a,b}, sigue}]}`. Se baja el tramo actual y el siguiente.
 - `sigue`: lista de `{id, x0, x1}`. Se va al tramo cuyo rango contiene la `x` del jugador (metros de cámara) al llegar a `fin`. Con una sola salida, un solo elemento sin rango. Vacío = último.
-- Solo está hecho `manglar`. Los demás esperan la aprobación de los cuadros.
+- Los siete tramos de Oak Ridge están hechos y encadenados (sección 6).
 
 ## 2. Video
 - MP4 H.264, 24 cuadros por segundo, sin sonido. `a`: 864 de ancho, 0,48 MB por segundo. `b`: 540 de ancho, 0,17 MB por segundo.
@@ -27,6 +27,12 @@ Ejemplo completo y jugable: `borrador/ruta-real.html` + `borrador/data/ruta_real
 | `estrecho` | 1 donde algún lado tiene menos de 1,2 m. Ahí no va ningún peligro |
 | `anclas` | `[{tipo, t, x, z, r, lado}]`: sitios donde cabe una pieza. `x, z` en metros del **mundo** del tramo; `t` = cuándo pasa el jugador; `lado` = metros respecto a la guía. Tipos: `refugio`, `cofre`, `remolino`, `tronco`, `red`, `marca` |
 | `control` | `[t, x, z]` puntos de control |
+| `modo`, `modos` | modo con que empieza (`agua`, `vuelo`, `tierra`) y cambios `[[t, modo]]`. En `tierra` y `vuelo` no hay estela ni reflejo |
+| `Hz` | altura de la cámara por cuadro, en metros. Solo si cambia; si falta, vale `H`. Héroe y rival suben `Hz - H`; las chispas ya lo traen sumado |
+| `muelle` | segundo en que la tabla debe saltar al muelle (`canales`) |
+| `ola` | segundo en que empieza a crecer la ola (`arrecife`) |
+| `lazo` | 1 = al llegar a `fin` vuelve a 0 sin corte. El camino cierra en el mismo punto y `pa` da una vuelta entera (`bahia`) |
+| `texto` | título, intro, sonido de ambiente y cierre de la prueba |
 | `luz` | color de `cielo`, `suelo`, `fondo` y `lados`, 4 por segundo, para iluminar los personajes |
 
 `chispas`, `guazalo`, `saltos` y `avisos` son de la prueba; Juego puede ignorarlos. `ollas` va vacío.
@@ -36,7 +42,8 @@ Ejemplo completo y jugable: `borrador/ruta-real.html` + `borrador/data/ruta_real
 - El último cuadro de uno es el primero del siguiente. Al cambiar se pasa la pose: lo que siga vivo (estela, gotas, rival) se convierte de mundo a cámara con el tramo viejo y de cámara a mundo con el nuevo.
 - La luz se mezcla durante 0,5 s.
 - **Bifurcación:** la foto muestra las dos bocas; cada lado es otro video que empieza con ese mismo cuadro y gira hacia su boca. Hay que tener bajados los dos. Mejor pocas: cada una duplica videos y peso.
-- **Vuelo y muelle:** `H` cambia dentro del tramo. Para tierra y rampas se agrega `piso` (altura del suelo por casilla). **Sin probar todavía.**
+- `fin` es el último cuadro, (n-1)/24. Si se corta antes, se nota un brinco.
+- **Muelle:** la cámara sigue a 2,4 m sobre la madera; la rejilla ya trae libre su ancho.
 
 ## 5. Pueblo gris y regreso del color
 Ya funciona sobre el mismo video, sin grabar otro. Imagen: `ruta/lugares/real/gris_y_onda.jpg`. Verlo: `ruta-real.html?gris=0` (todo gris) o `?gris=9` (color hasta 9 m).
@@ -45,17 +52,17 @@ Ya funciona sobre el mismo video, sin grabar otro. Imagen: `ruta/lugares/real/gr
 - Colmillín, Don Guazalo y el jade nunca pierden su color: por eso siempre se ven.
 - Personas y ventanas encendidas no pueden aparecer solas en el video: eso va en las escenas de cine.
 
-## 6. Recorrido propuesto (cuadros en `ruta/lugares/oak_real_cuadros.jpg`)
-| Tramo | Cuadros | Qué se juega | Segundos |
-|---|---|---|---|
-| `llegada` | 1 → 2 | bajar volando y tocar el agua | 8 |
-| `canales` | 2 → 3 → 4 | persecución entre casas, por debajo, salto en el muelle | 24 |
-| `boca` | 4 → 5 → manglar | entrada al manglar; el agua pasa de clara a oscura | 8 |
-| `manglar` | hecho | laberinto y barco | 21 |
-| `arrecife` | manglar → 6 → 7 | corales, corriente y la ola | 18 |
-| `vuelo` | 7 → 8 → 9 | despegue y vuelo sobre el pueblo | 14 |
-| `bahia` | 9, en círculo | final contra Don Guazalo; se repite sin corte | 16 |
+## 6. Recorrido (cuadros en `ruta/lugares/oak_real_cuadros.jpg`)
+| Tramo | Cuadros | Qué se juega | Segundos | MB (`a` / `b`) |
+|---|---|---|---|---|
+| `llegada` | 1 → 2 | bajar volando y tocar el agua | 9,8 | 7,1 / 2,4 |
+| `canales` | 2 → 3 → 4 | persecución entre casas, por debajo, salto en el muelle | 25,7 | 13,3 / 4,5 |
+| `boca` | 4 → 5 | del muelle al manglar; el agua pasa de clara a oscura | 19,3 | 10,4 / 3,5 |
+| `manglar` | (antes) | laberinto y barco | 21,4 | 10,2 / 3,6 |
+| `arrecife` | 6 → 7 | se abre la niebla, corales y la ola | 19,1 | 12,2 / 4,0 |
+| `vuelo` | 7 → 8 → 9 | la ola levanta a Colmillín, vuelo sobre el pueblo y bajada | 22,5 | 14,9 / 4,8 |
+| `bahia` | 9, a ras del agua | final contra Don Guazalo; se repite sin corte | 16,7 | 9,1 / 3,0 |
 
-Total: unos 109 s; con `a`, unos 52 MB, y con `b`, unos 18 MB, bajados por partes. Segundos y pesos son estimados.
+Total: 134 s; 77 MB con `a` y 26 MB con `b`, bajados por partes.
 
-**Estado:** tramos sin animar hasta que la usuaria apruebe los cuadros.
+Cómo se hace un tramo: `ruta/lugares/real/scripts/` (orden: `junta`, `prof_todo` o `prof_rapido`, `geo1`, `ritmo`, `arma.sh`).
