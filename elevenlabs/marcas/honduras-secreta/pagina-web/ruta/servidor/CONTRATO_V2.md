@@ -135,3 +135,38 @@ Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `le
 - **Escondites:** mismo orden y cantidad que `boletos` y `cofres`. `gold_at` = `[5,8,27,38,49,57]`, `chest_at` = `[9,30,54,58]`, `cacao_at` vacío (usa los del cofre). Si cambia el recorrido, hay que volver a medir.
 - **Pieza `ptabla_oak_ridge`:** ahora se llama "Tabla cayuco / Cayuco board".
 - `extra.el` (`"jade" | "olla"`): se puede mandar sin error, pero todavía no se guarda.
+
+## Oak Ridge con fondo real (`?ruta=3`): mediciones y propuesta, SIN APLICAR
+Medido el 29 de diciembre sobre 126ba00: 120 carreras simuladas (40 por nivel), sin cines, más 6 con trayectoria pasadas por el servidor en transacciones deshechas. El jugador simulado recoge casi todo el jade, así que su estilo siempre topa el máximo; hay que confirmar con personas. **La 1-1 en producción sigue con los valores de la V3 (`?ruta=2`).**
+
+| Nivel | Tiempo del jugador simulado | Hoy en el servidor | Propuesta: `guazalo_ms` / `jade_ms` | Propuesta: bronce, plata, oro, jade |
+|---|---|---|---|---|
+| explorador | 133–150 s | todos bronce, jade imposible | 150000 / 140000 | 0, 8000, 8300, 8500 |
+| aventurero | 124–161 s | todos oro, jade imposible | 140000 / 128000 | 0, 9300, 9700, 10050 |
+| leyenda | 116–157 s | todos oro, jade imposible | 130000 / 120000 | 0, 10500, 11100, 11450 |
+
+- **Límites:** `min_ms` 75000 y `max_ms` 600000 no rechazan a nadie. Propuesta: `min_ms` 90000. `style_max` (3000, 4500, 6000) queda igual.
+- **Los 10663 puntos** de la prueba (2:35.0) salen del `gz` local (237534): el servidor de hoy daría 6709, bronce. Con los valores locales de `ruta3.js` (`Z(...)`) las 120 carreras sacan jade. Al llegar `levels`, esos valores se reemplazan solos; conviene igualarlos a esta tabla.
+- **`?ruta=2` y `?ruta=3` no pueden compartir la 1-1 a la vez:** mezclarían ranking, medallas y tramos. Los valores se cambian el día que la 3 reemplace a la 2.
+
+### Escondites propuestos
+Mismo orden que las listas del servidor. `t` = segundo del video del tramo. Mínimo = 85 % de la llegada más rápida medida en cualquier nivel. No se ponen en la bahía porque su video se repite.
+
+| Boleto | Tramo, `t` | Llegada más rápida | Mínimo | | Cofre | Tramo, `t` | Llegada más rápida | Mínimo |
+|---|---|---|---|---|---|---|---|---|
+| 0 | canales 6 | 11,3 s | 9 | | 0 | canales 13 | 16,7 s | 14 |
+| 1 | canales 21 | 22,8 s | 19 | | 1 | manglar 17 | 54,9 s | 46 |
+| 2 | boca 8 | 33,2 s | 28 | | 2 | arrecife 17 | 71,2 s | 60 |
+| 3 | manglar 11 | 50,3 s | 42 | | 3 | vuelo 20 | 89,7 s | 76 |
+| 4 | arrecife 14 | 68,9 s | 58 | | | | | |
+| 5 | vuelo 13 | 83,4 s | 70 | | | | | |
+
+`gold_at` = `[9,19,28,42,58,70]`, `chest_at` = `[14,46,60,76]`, `cacao_at` vacío. Los mínimos vigentes no bloquean a nadie en este recorrido, solo quedan flojos. Falta que el equipo del juego ponga lado y altura (`x`, `h`) sin chocar con los peligros.
+
+### Lo que falta en `ruta3` para conectarse
+1. `m:'1-1'` en `ruta3-oakridge.js`.
+2. `traza(ms)`: hoy no existe, y sin trayectoria la victoria **no entra al ranking ni paga medallas ni objetivos**. Las coordenadas del mundo vuelven a cero en cada tramo y contarían como saltos. Sirve usar el recorrido: `p = s / s final × 10000`, `x` = lado, `y` = alto, `z` = −`s` (en cm), giro 0. Así probadas, las 6 trayectorias entraron al ranking.
+3. `sorpresas(x)`: hoy no existe, así que no se dibuja boleto, cofre ni cacao.
+4. `metas()`: devuelve vacío; ninguno de los 4 objetivos se puede cumplir. Casas, vuelo rasante y gato son del recorrido anterior: decir cuáles quedan o cuáles se cambian.
+5. Postales: `descubre:/^$/` las apaga; así no se completa el álbum ni se gana la Tabla cayuco.
+6. `lost.seg` llega de 1 a 13 y el servidor tiene 4 nombres. Al cambiar: `segs` = La llegada, Los canales, Las casas, El muelle, La boca, El manglar, El laberinto, El barco hundido, El arrecife, La ola, El vuelo, La vuelta, La bahía.
