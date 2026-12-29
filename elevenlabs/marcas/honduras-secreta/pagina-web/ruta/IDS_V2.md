@@ -21,3 +21,11 @@ Sube cada GLB apenas esté, aunque falte m3d.json. Lo que falte se dibuja con fo
 **Los hace el motor:** suelo, camino de tablas con pilotes, arena, agua, cielo, monedas y partículas.
 
 **Reparto:** Personajes = personajes, obstáculos, vida. Lugares = kit de lugar, lancha y cayuco flotando.
+
+## Lugares: kit de Oak Ridge listo (para el líder del motor)
+- **Mapa:** `borrador/m3d/ruta/oak_ridge.json` trae recorrido de los 5 momentos, instancias `[x,y,z,giroY,escala,tinte?]`, `lod`, `choques` y `pistas` por pieza, luz, niebla, agua, rayos del manglar, vida y puntos de voz. Trazado de ficción.
+- **Piezas:** or_casa_a…f, muelle, muelle_rampa, galera (techo de lámina que sirve de rampa), iglesia, tendedero, pilotes, lancha, lancha_b, cayuco, barco_pesca, palma_a, palma_b, almendro, mangle, tunel_mangle (12 m, libre 8 × 5,5 m), monte, terreno_or. Versiones lejanas con `_lod`; las dos palmas comparten `palma_lod`.
+- **Texturas:** los GLB apuntan a `l_atlas_or.webp` y `l_atlas_or_n.webp` por fuera (`l_atlas_or_s.webp` para teléfonos sencillos). Usa **un solo material por nombre**: `l_or` (Standard), `l_or_hojas` y `l_terreno` (**Lambert**; con Standard las copas salen tostadas a contraluz).
+- **Atributos por vértice:** `_tinte` (color *= mix(vec3(1), tinteInstancia, _tinte)) y `_viento` (cuánto se mece, 0–1).
+- **Agua:** `l_mapa_or.webp` (R profundidad, G arrecife, B distancia a la orilla) sobre `limites`. `l_fondo.webp` para el fondo.
+- **Ejemplo que ya lo arma todo:** `ruta/lugares/visor.html` (reparto por distancia, tinte, viento, agua y rayos de luz). Se regenera con `piezas.py` → `oak_ridge.py` → `empaca.mjs`.

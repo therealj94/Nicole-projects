@@ -1,5 +1,7 @@
 # Ruta Catracha · Lugares del capítulo 1
 
+> **Kit 3D de Oak Ridge listo:** mapa en `borrador/m3d/ruta/oak_ridge.json`, notas para el motor al final de `ruta/IDS_V2.md`, hoja en `ruta/lugares/tramos_m1.jpg`.
+
 > **AVISO PARA AUDIO · guion de M1 REESCRITO y LISTO** (Oak Ridge). Son 6 voces de Colmillín, ES y EN, en `borrador/data/ruta_lugares.json`: `lug_m1_llegada`, `lug_m1_canales`, `lug_m1_familias`, `lug_m1_manglar` (susurro), `lug_m1_vuelo`, `lug_m1_bahia`. Las cuatro anteriores (Punta Gorda, Oak Ridge, Half Moon Bay, West Bay) quedaron guardadas para después con `mision: "guardado"` e ids `lug_g_*`; no hacen falta ahora. M2–M5: escrito, esperar aprobación de la muestra.
 
 Estado de cada dato: **[C]** página abierta y comprobada · **[P]** ya comprobado en la investigación de la marca (`../../series-2027/`) · **[B]** leído solo en el extracto del buscador porque la página no dejó abrirse; revisar antes de imprimir o publicar aparte.
