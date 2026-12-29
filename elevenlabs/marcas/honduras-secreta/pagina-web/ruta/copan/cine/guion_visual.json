@@ -1,0 +1,65 @@
+{
+ "estado": "cuadros por aprobar; nada animado",
+ "flujo": "gTp0eagm71kCARoy9U9N",
+ "modelo": "gemini-nano-banana-3",
+ "refs": {
+  "dona_mina": "YHISig6Ud6HOS2oBH3fg",
+  "beto": "5pUtgQ5Ih5plH1vNjCBg",
+  "chatarra_ruedas": "gMtL8CslxLletO3RMuT6",
+  "mototaxi_colmillin": "n3tZKjnw6lyYn74ZGf9Q",
+  "mototaxi_tres_cuartos": "fPzzthUGaHZzlhOQNg8Y",
+  "guazalo": "ivWCRL9cAEJ2J0CPZhVR",
+  "guazalo_chaleco": "yzcFTZB8IYA39ESTfoYl",
+  "jade": "PBpnjW2VNP8RtTAcewT1",
+  "colmillin": "1Cdp0q1LjiVXET3pYhos",
+  "logo": "Bjw7ZZUnHV50BYzLA3pC"
+ },
+ "cuadros": {
+  "cop_prologo": {
+   "p1": "7O7ILuFnjuI6KU0WtGv3",
+   "p2": "TKtib5nlQkbOaOe0Icz4",
+   "p3": "InCRdxdfvPZk1MJ0eQrZ"
+  },
+  "cop_robo": {
+   "r1": "fguJ3exhIXHBCu1AipJu",
+   "r2": "gtNaEXrV12wCWmkC7JxL"
+  },
+  "cop_prestado": {
+   "b1": "i7GWztN7E02LYhlBuqUl",
+   "b2": "IzmdtModJ2CVvDwLsTIu"
+  },
+  "cop_girasoles": {
+   "g1": "9ZhrXY2Fb3VEENgK7TI7",
+   "g2": "BhVOzSAoMgvu4kaGio7I"
+  },
+  "cop_libro": {
+   "l1": "EFrZ6cDBiZqGnuDEXENi",
+   "l2": "6cp5pcyqVMgSvTELbPba"
+  },
+  "cop_alcanza": {
+   "a1": "7nrm7QoFdqllMHWBMxmI",
+   "a2": "peK9sykAb99uiGizFHBV"
+  },
+  "cop_voz": {
+   "v1": "mRwv2zMWEcOi7Xz8YvIS",
+   "v2": "1vex4jKVDqEsnH5uwu2T",
+   "v3": "IxXxMP4SZrasC3qxN6qw"
+  },
+  "cop_color": {
+   "c1": "6BlA3UDIc1hq1PCtgkje",
+   "c2": "vrR5ueMKGo0eGu40ZRwk",
+   "c3": "GKnWx3aOpUss4UqhuE3W"
+  },
+  "cop_pierde": {
+   "d1": "iz4SoZKkWbc7S09jv2ix"
+  }
+ },
+ "antes_de_animar": [
+  "b1, b2 y g1: quitar la lona de atrás y de los lados del mototaxi, como en la hoja",
+  "r1 y l1: misma forma de lona sobre la Escalinata",
+  "v1 y v3: pared del mismo gris; el brillo del jade se agregó en la hoja",
+  "g2: más girasoles volteando hacia el jade",
+  "a2: menos parches en la espalda del chaleco",
+  "b1: Beto más pícaro que enojado"
+ ]
+}
