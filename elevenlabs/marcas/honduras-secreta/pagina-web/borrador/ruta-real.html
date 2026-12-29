@@ -85,11 +85,11 @@ void main(){vec2 p=vec2((s.x*2.-1.)*an*.5-o.x,1.-s.y);
  if(gris>.001){float ds=length(vec2(b.x/FF,1.))/q+(vn(b*9.)-.5)*3.;float ap=gris*smoothstep(onda-1.5,onda+1.5,ds);float L=dot(c,vec3(.21,.72,.07));vec3 gr=vec3(L)*vec3(.93,.98,1.04)*.82+.004;c=mix(c,gr,ap);c+=vec3(1.,.72,.3)*exp(-pow((ds-onda)/1.1,2.))*gris*.22*step(.05,onda)*(.35+L*3.);}
  c*=1.-clamp(k.a,0.,.86)*wm;
  if(w>.01){vec4 r=texture2D(tR,s+rz*vec2(.012,.022)*(3./zw+.3)+dn*.05);float fr=.86;c=mix(c,r.rgb*tono*.8,clamp(r.a,0.,1.)*fr*w);
-  float fo=clamp(k.b,0.,1.)*w;float fa=1.-exp(-fo*2.3);c=mix(c,mix(luz*.62+c*.5,luz*(.72+.7*fo),fa),fa*.93);}
+  float fo=clamp(k.b,0.,1.)*w;float fa=1.-exp(-fo*1.5);c=mix(c,mix(c*.75+luz*.4,luz*(.7+.6*fo),fa*fa),fa*.85);}
  vec2 px1=.85/res;vec4 h=texture2D(tH,s)*.44+.14*(texture2D(tH,s+vec2(px1.x,0.))+texture2D(tH,s-vec2(px1.x,0.))+texture2D(tH,s+vec2(0.,px1.y))+texture2D(tH,s-vec2(0.,px1.y)));float d=texture2D(tHd,s).x;float zo=.5*90./(90.-d*(90.-.5));float qo=1./zo;
  if(h.a>.003||h.g>.003){float lj=max(0.,zo-8.);float oc=smoothstep(1.06+lj*.09,1.24+lj*.13,q/qo)*smoothstep(.02+lj*.05,.22+lj*.07,al)*step(d,.99999);if(d>.9999)oc=0.;float a=clamp(h.a,0.,1.),nb=1.-exp(-max(zo-6.,0.)*.013);vec3 hb=h.rgb*tono;hb=max(mix(vec3(dot(hb,vec3(.21,.72,.07))),hb,1.08),0.)+niebla*a*.035;vec3 hc=mix(hb,niebla*a,nb*step(d,.9999));c=c*(1.-a*(1.-oc))+hc*(1.-oc);}
  c=pow(max(c,0.),vec3(1./2.2));
- vec2 vv=s-.5;c*=1.-dot(vv,vv)*.42;c+=(h2(floor(gl_FragCoord.xy*.75)+fract(T*7.13)*61.)-.5)*.034*(1.-.4*c.g);
+ vec2 vv=s-.5;c*=1.-dot(vv,vv)*.2;c+=(h2(floor(gl_FragCoord.xy*.75)+fract(T*7.13)*61.)-.5)*.022*(1.-.4*c.g);
  c*=1.-osc;if(ver>.5&&ver<1.5)c=vec3(q*3.,w,0.);if(ver>1.5)c=vec3(k.b,k.a,w);gl_FragColor=vec4(c,1.);}`});
 const FS=new T3.Mesh(new T3.PlaneGeometry(2,2),C),SF=new T3.Scene();FS.frustumCulled=false;SF.add(FS);const oc=new T3.Camera();
 
@@ -125,9 +125,9 @@ const NT=70;class Estela{constructor(anc,fu){this.p=[];this.anc=anc;this.g=new T
  this.m=new T3.ShaderMaterial({...ADD,uniforms:{T:{value:0},fu:{value:fu},foto:{value:espuma}},vertexShader:'attribute vec4 d;attribute float e;varying float l;varying vec4 v;varying vec2 w;void main(){v=d;l=e;w=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`precision highp float;varying vec4 v;varying vec2 w;varying float l;uniform sampler2D foto;uniform float T,fu;${RU}void main(){float u=v.x,ed=v.y,k=min(v.z*fu,1.2),an=v.w,x=abs(u)*an;/* x: metros desde el centro */
   float vida=exp(-ed*.95);
-  vec2 q=vec2(.5+x*sign(u)/(1.25+ed*1.15)*.62,0.);float a=texture2D(foto,vec2(q.x,l*.17),.9).r,b2=texture2D(foto,vec2(1.-q.x*.96,l*.263+.37),1.1).r,n=a;float t=max(a,b2*.8);
-  float lad=(1.-smoothstep(.62,1.,abs(q.x-.5)*2.4))*smoothstep(0.,.16,ed+.05*n-.05*x);float um=.2+.42*(1.-exp(-ed*1.3))+.16*smoothstep(.2,1.,abs(q.x-.5)*2.4);float esp=smoothstep(um,um+.62,t+.3*exp(-ed*3.4)*exp(-pow(x/.42,2.)*2.))*lad*(.2+.8*vida)*(.38+.6*b2+.22*a);
-  float bz=.3+ed*1.0,cr=exp(-pow((x-bz)/(.1+ed*.1),2.));esp=max(esp,cr*exp(-ed*1.0)*smoothstep(.1,.45,b2+a*.5));float cen=lad;
+  vec2 q=vec2(.5+x*sign(u)/(.62+ed*1.3)*.62,0.);float a=texture2D(foto,vec2(q.x,l*.17),.9).r,b2=texture2D(foto,vec2(1.-q.x*.96,l*.263+.37),1.1).r,n=a;float t=max(a,b2*.8);
+  float lad=(1.-smoothstep(.3,.95,abs(q.x-.5)*2.4+(b2-.5)*.5))*smoothstep(0.,.16,ed+.05*n-.05*x);float um=.2+.42*(1.-exp(-ed*1.3))+.16*smoothstep(.2,1.,abs(q.x-.5)*2.4);float esp=smoothstep(um,um+.62,t+.3*exp(-ed*3.4)*exp(-pow(x/.42,2.)*2.))*lad*(.2+.8*vida)*(.38+.6*b2+.22*a);
+  float bz=.16+ed*.9,cr=exp(-pow((x-bz)/(.1+ed*.1),2.));esp=max(esp*.8,cr*exp(-ed*1.7)*smoothstep(.3,.95,b2+a*.5)*.6);float cen=lad;
   float on=sin((x-ed*1.)*9.)*exp(-ed*.75)*smoothstep(an,an*.6,x)*.55+cr*1.2*exp(-ed*.7);
   gl_FragColor=vec4(sign(u)*on*k*.5,(n-.5)*cen*vida*k*1.6+on*k*.18,clamp(esp,0.,1.)*k,(cen*.22*vida+cr*.1)*k);}`});this.o=new T3.Mesh(this.g,this.m);this.o.frustumCulled=false;mundoW.add(this.o)}
  pon(X,Z,t,k,dir){const l=this.p[0];if(!l||Math.hypot(l.X-X,l.Z-Z)>.22||l.k!==k){if(l)this.lg+=Math.min(1,Math.hypot(l.X-X,l.Z-Z));this.p.unshift({X,Z,t,k,dir,lg:this.lg})}else if(this.p.length>1){l.X=X;l.Z=Z;l.t=t;l.dir=dir}if(this.p.length>NT)this.p.pop()}
