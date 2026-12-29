@@ -6,7 +6,7 @@ def tabla(m, c, s, R=np.eye(3), uv='tabla', j=0, w='x'):
     """tabla con cantos gastados: caja con uv de una de las cuatro tablas de la foto"""
     k = (j % 4); u0 = .5*((j*7) % 3)/3; caja(m, c, s, A.sub(uv, u0, k*.25+.015, min(u0+.6, 1), k*.25+.225), w, R)
 if ID == 'cop_carreta':
-    A.put('tabla', tl(2, 0)*V(.92, .80, .66), 0, 0, 256, 256, .82, 1.2); A.put('naranja', seam((lambda t: (t-gaussian_filter(t, (40, 40, 0)))*1.1+V(238, 138, 26))(tl(1, 0)[180:600, 120:540])), 256, 0, 256, 128, .42, 1.6); A.put('goma', plano(26, 26, 27)+ruido(64, 1, 1)[..., None]*4, 256, 128, 64, 64, .85); A.put('fierro', t2(2, 1)*V(.5, .5, .5)+14, 320, 128, 96, 64, .6); A.put('verde', plano(48, 86, 38)+ruido(64, 3, 2)[..., None]*12, 416, 128, 64, 64, .6)
+    A.put('tabla', tl(2, 0)*V(.92, .80, .66), 0, 0, 256, 256, .82, 1.2); A.put('naranja', seam((lambda t: (t-gaussian_filter(t, (40, 40, 0)))*1.1+V(238, 138, 26))(tl(1, 0)[180:600, 120:540])), 256, 0, 256, 128, .42, 1.6); A.put('monton', A.a[:128, 256:512]*.42, 256, 192, 128, 64, 1.); A.put('goma', plano(26, 26, 27)+ruido(64, 1, 1)[..., None]*4, 256, 128, 64, 64, .85); A.put('fierro', t2(2, 1)*V(.5, .5, .5)+14, 320, 128, 96, 64, .6); A.put('verde', plano(48, 86, 38)+ruido(64, 3, 2)[..., None]*12, 416, 128, 64, 64, .6)
     CB = V(0, .30, .32); parts.append(('cuerpo', Mesh(), 0, CB)); m = pieza('carreta', (0, .3, 0)); L, W_, Y0 = 1.30, .86, .74
     for j in range(5): tabla(m, (-W_/2+.086+.172*j, Y0, 0), (.166, .026, L), j=j)
     for s in (1, -1):
@@ -18,18 +18,14 @@ if ID == 'cop_carreta':
     for s, n in ((1, 'r'), (-1, 'l')):                    # ruedas de rayos
         c = V(s*.535, .33, -.05); m = pieza('rueda_'+n, c); th = np.linspace(0, 2*pi, 25); tubo(m, [c+V(0, .305*np.cos(t), .305*np.sin(t)) for t in th], .025, A.UV['goma'], 'x', 7, cap=False); tubo(m, [c+V(0, .282*np.cos(t), .282*np.sin(t)) for t in th], .012, A.UV['fierro'], 'x', 5, cap=False); giro(m, [(0, -.045), (.028, -.04), (.028, .04), (0, .045)], c, A.UV['fierro'], 'x', X_, 8)
         for i in range(12): a = 2*pi*i/12; tubo(m, [c+V(.03*(-1)**i, .02*np.cos(a+.5*(-1)**i), .02*np.sin(a+.5*(-1)**i)), c+V(0, .28*np.cos(a), .28*np.sin(a))], .0045, A.UV['fierro'], 'x', 3)
-    R_ = .047; pila = []                                   # montón: capas que se van cerrando
-    for h in range(6):
-        nx, nz = 8-h*1.45, 12-h*2.1
-        for i in range(int(nx)):
-            for k in range(int(nz)):
-                x, z = (i-(int(nx)-1)/2)*.098, (k-(int(nz)-1)/2)*.102
-                if h == 0 and 0 < i < int(nx)-1 and 0 < k < int(nz)-1: continue
-                if h and 0 < i < int(nx)-1 and 0 < k < int(nz)-1 and h < 3: continue
-                pila.append(V(x, Y0+.030+R_+h*.066, z)+V(*rg.normal(0, .007, 3)))
+    R_ = .050; pila = []                                   # montón: una sola capa pegada sobre la lomita (lo de adentro no se ve)
+    for k in range(-7, 8):
+        for i in range(-5, 6):
+            x, z = (i+.5*(k % 2))*.094, k*.083; q = np.hypot(x/.40, z/.62); 
+            if max(abs(x)/.385, abs(z)/.60) <= 1: pila.append(V(x, Y0+.018+R_+.23*max(0, 1-min(q, 1.)**1.7), z)+V(*rg.normal(0, .006, 3)))
     def naranja(m, c, r=R_):
         q = rg.uniform(0, 360, 2); R = rx(np.radians(q[0])) @ ry(np.radians(q[1])); v, u, f = ball(c, r*rg.uniform(.94, 1.10), 7, 5, (A.UV['naranja'][0], A.UV['naranja'][1], A.UV['naranja'][2], A.UV['naranja'][3]), R); m.add(v, u, f, 'x', n=nrm(v-c))
-    alt = sorted(range(len(pila)), key=lambda i: -pila[i][1]-.05*rg.random()); suel = alt[:16]; m = pieza('naranjas', (0, Y0, 0)); G = np.array([[V(np.cos(a)*.37*q, Y0+.03+.36*(1-q**1.5), np.sin(a)*.60*q) for a in np.linspace(0, 2*pi, 17)] for q in (.02, .25, .5, .75, 1)]); v, u, f = grid(G, A.UV['naranja']); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[1] > 0 else f[:, ::-1]; m.add(v, u, f, 'x')
+    alt = sorted(range(len(pila)), key=lambda i: -pila[i][1]-.05*rg.random()); suel = alt[:16]; m = pieza('naranjas', (0, Y0, 0)); G = np.array([[V(np.cos(a)*.37*q, Y0+.02+.21*(1-q**1.7), np.sin(a)*.60*q) for a in np.linspace(0, 2*pi, 17)] for q in (.02, .25, .5, .75, 1)]); v, u, f = grid(G, A.UV['monton']); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[1] > 0 else f[:, ::-1]; m.add(v, u, f, 'x')
     for i, c in enumerate(pila):
         if i not in suel: naranja(m, c)
     for j in range(5): c = pila[alt[18+j*3]]; d = nrm(V(*rg.normal(size=3))+V(0, 1.2, 0)); v, u, f = leaf(.09, .022, 4, .1, .15, .8, .3, A.UV['verde']); Rm = np.stack([nrm(np.cross(d, (.3, .2, 1))), np.cross(nrm(np.cross(d, (.3, .2, 1))), d)*-1, d], 1); m.add(v @ Rm.T+c+d*.04, u, f, 'x')

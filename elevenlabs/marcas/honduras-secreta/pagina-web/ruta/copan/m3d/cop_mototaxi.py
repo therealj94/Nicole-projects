@@ -226,7 +226,7 @@ if __name__ == '__main__':
         {**pbr('luz_cola', 0), 'emissiveTexture': {'index': 0}, 'emissiveFactor': [.16, .05, .03]}, {**pbr('luz_faro', 0), 'emissiveTexture': {'index': 0}, 'emissiveFactor': [1, .95, .82]},
         {'name': 'espejo', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [.85, .88, .9, 1], 'metallicFactor': 1, 'roughnessFactor': .06}}, {**pbr('toldo_dentro', 0), 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'baseColorFactor': [.38, .36, .35, 1], 'metallicFactor': 0, 'roughnessFactor': .9}},
         {'name': 'lodo', 'alphaMode': 'MASK', 'alphaCutoff': .55, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 3}, 'metallicFactor': 0, 'roughnessFactor': .55}, 'normalTexture': {'index': 4, 'scale': 1}},
-        {'name': 'gotas', 'alphaMode': 'BLEND', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 5}, 'metallicFactor': 0, 'roughnessFactor': .06}, 'normalTexture': {'index': 6, 'scale': 1.2}},
+        {'name': 'gotas', 'alphaMode': 'BLEND', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 5}, 'baseColorFactor': [1, 1, 1, .55], 'metallicFactor': 0, 'roughnessFactor': .06}, 'normalTexture': {'index': 6, 'scale': 1.2}},
         {'name': 'agua', 'alphaMode': 'BLEND', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 7}, 'metallicFactor': 0, 'roughnessFactor': .3}}]
     parts = [('mototaxi', M, 0), ('toldo_lona', T, 0), ('lodo', LO, 7), ('gotas', GO, 8), ('salpicadura', AG, 9)]
     print({**glb(OUT, parts, A.tex(1.5)+[lod, lon, go, gon, tex_agua()], rig, clips(), 88, mats), 'mojado': {'color': .80, 'roughness': .42, 'normal': .8, 'clearcoat': 1, 'gotas': True}, 'nota': NOTA})
