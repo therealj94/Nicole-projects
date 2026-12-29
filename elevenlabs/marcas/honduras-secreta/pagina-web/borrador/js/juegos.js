@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2=/[?&]ruta=2\b/.test(location.search),RUTA2V='6',RUTA4=/[?&]ruta=4\b/.test(location.search),RUTA3=RUTA4||/[?&]ruta=3\b/.test(location.search),RUTA3V='3',RUTAQ=RUTA2||RUTA3||/[?&]ruta=1\b/.test(location.search);let RUS=null; /* ?ruta=2: muestra nueva de Oak Ridge (js/ruta2.js) */
+const RUTAV='3',RUTA2=/[?&]ruta=2\b/.test(location.search),RUTA2V='6',RUTA4=/[?&]ruta=4\b/.test(location.search),RUTA3=RUTA4||/[?&]ruta=3\b/.test(location.search),RUTA3V='4',RUTAQ=RUTA2||RUTA3||/[?&]ruta=1\b/.test(location.search);let RUS=null; /* ?ruta=2: muestra nueva de Oak Ridge (js/ruta2.js) */
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
 const rutaOn=()=>GAMES.includes(RUTA);if(RUTAQ)GAMES.unshift(RUTA);
 async function loadRuta(){try{RUS=await rpc('ruta_state');if(RUS&&RUS.on&&!rutaOn())GAMES.unshift(RUTA)}catch(e){}return RUS}
