@@ -41,6 +41,12 @@
   "loop_end": 28.88848,
   "dur": 28.78848
  },
+ "oakridge_gris": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
  "persecucion_1": {
   "bpm": 150,
   "loop_start": 0.1,
@@ -58,6 +64,12 @@
   "loop_start": 0.1,
   "loop_end": 32.0954,
   "dur": 31.9954
+ },
+ "piratas": {
+  "bpm": 84,
+  "loop_start": 0.1,
+  "loop_end": 34.36315,
+  "dur": 34.26315
  },
  "tormenta": {
   "bpm": 140,

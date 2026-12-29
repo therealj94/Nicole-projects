@@ -73,7 +73,11 @@ if __name__=="__main__":
     with cf.ThreadPoolExecutor(5) as e:
         for r in e.map(hacer,[(i,l) for i in ids for l in ("es","en")]): print(*r,sep=" | ",flush=True)
     vj=SND/'voces.json'; J={k:v for k,v in (json.loads(vj.read_text()) if vj.exists() else {}).items() if k.startswith('lug_')}
-    for i,(w,es,en,_) in L.items():
+    from guion import filas,RETIRADAS
+    T={**{i:(w,limpio(es),limpio(en)) for i,(w,es,en,_) in L.items()},**filas(),**{f"oak_risa_{n}":("G","(risa)","(laugh)") for n in (1,2,3)}}
+    for i,(w,es,en) in T.items():
         f=[SND/f"{i}_{l}.mp3" for l in ("es","en")]
-        if all(p.exists() for p in f): J[i]={"who":w,"es":limpio(es),"en":limpio(en),"dur_es":dur(f[0]),"dur_en":dur(f[1])}
-    (SND/"voces.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))
+        if all(p.exists() for p in f): J[i]={"who":w,"es":es,"en":en,"dur_es":dur(f[0]),"dur_en":dur(f[1])}
+    for i in RETIRADAS: J[i]['retirada']=True
+    import corazon; J.update(corazon.filas_json())
+    vj.write_text(json.dumps(J,ensure_ascii=False,indent=1))

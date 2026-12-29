@@ -1,4 +1,46 @@
 {
+ "lug_m1_llegada": {
+  "who": "C",
+  "es": "Oak Ridge, Roatán. Aquí la calle principal… ¡es el agua!",
+  "en": "Oak Ridge, Roatán. Around here, Main Street is made of water!",
+  "dur_es": 3.87,
+  "dur_en": 4.0
+ },
+ "lug_m1_canales": {
+  "who": "C",
+  "es": "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
+  "en": "Houses with legs! The water goes right under them, and so do I!",
+  "dur_es": 4.74,
+  "dur_en": 4.96
+ },
+ "lug_m1_familias": {
+  "who": "C",
+  "es": "Muchas familias de aquí vinieron de las Islas Caimán hace casi doscientos años. ¡Y todavía hablan su inglés isleño!",
+  "en": "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
+  "dur_es": 6.3,
+  "dur_en": 6.66
+ },
+ "lug_m1_manglar": {
+  "who": "C",
+  "es": "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
+  "en": "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",
+  "dur_es": 5.94,
+  "dur_en": 6.16
+ },
+ "lug_m1_vuelo": {
+  "who": "C",
+  "es": "¡Mirá esa línea turquesa! Es parte del segundo arrecife de barrera más grande del mundo.",
+  "en": "See that turquoise line? It's part of the second-largest barrier reef in the world!",
+  "dur_es": 5.41,
+  "dur_en": 5.83
+ },
+ "lug_m1_bahia": {
+  "who": "C",
+  "es": "En Honduras los tiburones están protegidos. ¡Pero a mí avísenme antes de saltar!",
+  "en": "Sharks are protected in Honduras. But could somebody warn me before they jump?",
+  "dur_es": 4.97,
+  "dur_en": 5.36
+ },
  "c1_ap_1": {
   "who": "C",
   "es": "Dicen que Honduras tiene un corazón… y que brilla más que el sol.",
@@ -10,8 +52,8 @@
   "who": "G",
   "es": "¡Todo fríamente calculado! Ups.",
   "en": "It's all coldly calculated! Oops.",
-  "dur_es": 2.82,
-  "dur_en": 2.63
+  "dur_es": 3.46,
+  "dur_en": 3.67
  },
  "c1_ap_3": {
   "who": "C",
@@ -24,8 +66,8 @@
   "who": "G",
   "es": "¡Alcanzame si podés, plumero con sombrero!",
   "en": "Catch me if you can, you feather duster in a hat!",
-  "dur_es": 2.49,
-  "dur_en": 2.84
+  "dur_es": 3.61,
+  "dur_en": 3.42
  },
  "c1_ri_2": {
   "who": "C",
@@ -52,15 +94,17 @@
   "who": "G",
   "es": "No entendés, pajarito… yo lo estaba escondiendo.",
   "en": "You don't understand, little bird… I was hiding it.",
-  "dur_es": 2.9,
-  "dur_en": 2.9
+  "dur_es": 3.77,
+  "dur_en": 4.14,
+  "retirada": true
  },
  "c1_fi_3": {
   "who": "C",
   "es": "¿Escondiendo… de quién?",
   "en": "Hiding it… from who?",
   "dur_es": 1.98,
-  "dur_en": 2.25
+  "dur_en": 2.25,
+  "retirada": true
  },
  "m1_ini": {
   "who": "C",
@@ -129,15 +173,15 @@
   "who": "G",
   "es": "¡Fase dos! ¡Bueno… la inventé ahorita!",
   "en": "Phase two! Well… I just made it up!",
-  "dur_es": 2.64,
+  "dur_es": 3.68,
   "dur_en": 2.82
  },
  "m5_f3": {
   "who": "G",
   "es": "¡La olla de mi mamá no!",
   "en": "Not my mama's cooking pot!",
-  "dur_es": 1.95,
-  "dur_en": 1.91
+  "dur_es": 1.33,
+  "dur_en": 1.9
  },
  "m5_fin": {
   "who": "C",
@@ -395,63 +439,983 @@
   "who": "G",
   "es": "¡Soy un genio! ¡Un genio!",
   "en": "I'm a genius! A genius!",
-  "dur_es": 2.35,
-  "dur_en": 2.11
+  "dur_es": 2.14,
+  "dur_en": 2.35
  },
  "burla_2": {
   "who": "G",
   "es": "¡Comé polvo, emplumado!",
   "en": "Eat my dust, feathers!",
-  "dur_es": 1.97,
+  "dur_es": 1.52,
   "dur_en": 1.69
  },
  "burla_3": {
   "who": "G",
   "es": "¡Qué lento, plumero!",
   "en": "Too slow, feather duster!",
-  "dur_es": 1.74,
+  "dur_es": 1.56,
+  "dur_en": 2.04
+ },
+ "oak_intro_1": {
+  "who": "C",
+  "es": "Un pedazo del Corazón cayó en Oak Ridge… y todo se encendió.",
+  "en": "A piece of the Heart fell on Oak Ridge… and everything lit up.",
+  "dur_es": 4.78,
+  "dur_en": 3.9
+ },
+ "oak_intro_2": {
+  "who": "G",
+  "es": "Qué brillo más lindo… ¡Lástima que ahora es mío!",
+  "en": "Such a lovely glow… Too bad it's mine now!",
+  "dur_es": 3.68,
+  "dur_en": 3.46
+ },
+ "oak_intro_3": {
+  "who": "C",
+  "es": "¡El pueblo se está quedando sin color! ¡Mi tabla, rápido!",
+  "en": "The town is losing its color! My board, quick!",
+  "dur_es": 3.32,
+  "dur_en": 3.06
+ },
+ "oak_meta": {
+  "who": "C",
+  "es": "¡Hay que alcanzarlo antes del arrecife!",
+  "en": "We have to catch him before the reef!",
+  "dur_es": 2.01,
+  "dur_en": 2.11
+ },
+ "oak_manglar_1": {
+  "who": "G",
+  "es": "Aquí hasta la luz se pierde…",
+  "en": "In here, even the light gets lost…",
+  "dur_es": 2.09,
+  "dur_en": 3.16
+ },
+ "oak_manglar_2": {
+  "who": "C",
+  "es": "Apagá lo que querás. ¡Yo sigo tu brillo!",
+  "en": "Turn off whatever you like. I'll follow your glow!",
+  "dur_es": 2.8,
+  "dur_en": 3.15
+ },
+ "oak_gana_2": {
+  "who": "C",
+  "es": "Mirá, Oak Ridge… ahí está tu color.",
+  "en": "Look, Oak Ridge… there's your color.",
+  "dur_es": 2.35,
+  "dur_en": 2.36
+ },
+ "oak_pierde_2": {
+  "who": "C",
+  "es": "No… Otra vez. ¡Vos podés!",
+  "en": "No… One more time. You've got this!",
+  "dur_es": 3.58,
+  "dur_en": 2.22
+ },
+ "oak_ruta_canal_1": {
+  "who": "C",
+  "es": "¡Seguí la luz verde!",
+  "en": "Follow the green light!",
+  "dur_es": 1.22,
+  "dur_en": 1.45
+ },
+ "oak_ruta_canal_2": {
+  "who": "C",
+  "es": "¡Entre las casas!",
+  "en": "Between the houses!",
+  "dur_es": 1.43,
+  "dur_en": 1.42
+ },
+ "oak_ruta_manglar_1": {
+  "who": "C",
+  "es": "¡Por el manglar!",
+  "en": "Into the mangroves!",
+  "dur_es": 0.98,
+  "dur_en": 1.43
+ },
+ "oak_ruta_manglar_2": {
+  "who": "C",
+  "es": "¡Se ríe por allá!",
+  "en": "I hear him! There!",
+  "dur_es": 1.17,
+  "dur_en": 1.42
+ },
+ "oak_ruta_ola_1": {
+  "who": "C",
+  "es": "¡Agarrá esa ola!",
+  "en": "Catch that wave!",
+  "dur_es": 1.45,
+  "dur_en": 1.43
+ },
+ "oak_ruta_ola_2": {
+  "who": "C",
+  "es": "¡Ahora, arriba!",
+  "en": "Now! Go up!",
+  "dur_es": 1.38,
+  "dur_en": 1.43
+ },
+ "oak_ruta_bahia_1": {
+  "who": "C",
+  "es": "¡A la bahía!",
+  "en": "To the bay!",
+  "dur_es": 1.07,
+  "dur_en": 1.03
+ },
+ "oak_ruta_vuelta_1": {
+  "who": "C",
+  "es": "¡Al otro lado!",
+  "en": "Other way!",
+  "dur_es": 0.95,
+  "dur_en": 1.03
+ },
+ "oak_ruta_vuelta_2": {
+  "who": "C",
+  "es": "¡Seguí la guacamaya!",
+  "en": "Follow the macaw!",
+  "dur_es": 1.23,
+  "dur_en": 1.42
+ },
+ "oak_ojo_nasa": {
+  "who": "C",
+  "es": "¡Ojo, nasas!",
+  "en": "Watch out, fish traps!",
+  "dur_es": 1.06,
+  "dur_en": 1.44
+ },
+ "oak_ojo_boya": {
+  "who": "C",
+  "es": "¡Ojo, boyas!",
+  "en": "Buoys in the water!",
+  "dur_es": 1.25,
+  "dur_en": 1.25
+ },
+ "oak_ojo_raiz": {
+  "who": "C",
+  "es": "¡Las raíces se cierran!",
+  "en": "The roots are closing in!",
+  "dur_es": 1.42,
+  "dur_en": 1.31
+ },
+ "oak_ojo_tiburon": {
+  "who": "C",
+  "es": "¡Aleta a la vista!",
+  "en": "Fin ahead!",
+  "dur_es": 1.08,
+  "dur_en": 0.93
+ },
+ "oak_ojo_lejos_1": {
+  "who": "C",
+  "es": "¡Se nos va!",
+  "en": "He's getting away!",
+  "dur_es": 0.86,
+  "dur_en": 1.1
+ },
+ "oak_ojo_lejos_2": {
+  "who": "C",
+  "es": "¡El pueblo se apaga! ¡Más rápido!",
+  "en": "The town is fading! Faster!",
+  "dur_es": 1.87,
+  "dur_en": 1.83
+ },
+ "oak_ojo_ultima": {
+  "who": "C",
+  "es": "¡Una caída más y se escapa!",
+  "en": "One more fall and he's gone!",
+  "dur_es": 1.44,
+  "dur_en": 1.84
+ },
+ "oak_prov_1": {
+  "who": "G",
+  "es": "¡Alcanzame si podés, plumero con sombrero!",
+  "en": "Catch me if you can, you feather duster in a hat!",
+  "dur_es": 3.61,
+  "dur_en": 3.42
+ },
+ "oak_prov_2": {
+  "who": "G",
+  "es": "¿Eso es todo, pajarito?",
+  "en": "Is that all, little bird?",
+  "dur_es": 1.51,
   "dur_en": 1.48
  },
- "lug_m1_llegada": {
+ "oak_prov_3": {
+  "who": "G",
+  "es": "¡Mi abuela rema más rápido!",
+  "en": "My grandma paddles faster!",
+  "dur_es": 1.82,
+  "dur_en": 1.77
+ },
+ "oak_prov_4": {
+  "who": "G",
+  "es": "Mirá cómo se apaga tu pueblito…",
+  "en": "Look at your little town fading…",
+  "dur_es": 2.1,
+  "dur_en": 2.35
+ },
+ "oak_prov_5": {
+  "who": "G",
+  "es": "¡Un regalito para vos!",
+  "en": "A little gift for you!",
+  "dur_es": 1.29,
+  "dur_en": 1.42
+ },
+ "oak_prov_6": {
+  "who": "G",
+  "es": "¡Todo fríamente calculado!",
+  "en": "All coldly calculated!",
+  "dur_es": 2.25,
+  "dur_en": 1.95
+ },
+ "oak_prov_7": {
+  "who": "G",
+  "es": "¿Tenés miedo a la oscuridad?",
+  "en": "Afraid of the dark?",
+  "dur_es": 1.66,
+  "dur_en": 1.4
+ },
+ "oak_prov_8": {
+  "who": "G",
+  "es": "¡Uy! ¿Te mojaste el sombrero?",
+  "en": "Oops! Did your hat get wet?",
+  "dur_es": 2.06,
+  "dur_en": 2.25
+ },
+ "oak_nervio_1": {
+  "who": "G",
+  "es": "¡No te me pegués tanto!",
+  "en": "Back off, feathers!",
+  "dur_es": 1.38,
+  "dur_en": 1.12
+ },
+ "oak_nervio_2": {
+  "who": "G",
+  "es": "¿Todavía seguís ahí?",
+  "en": "You're still there?",
+  "dur_es": 1.33,
+  "dur_en": 1.18
+ },
+ "oak_golpe_1": {
+  "who": "G",
+  "es": "¡Eh, eso raspa!",
+  "en": "Hey, watch the paint!",
+  "dur_es": 1.7,
+  "dur_en": 1.46
+ },
+ "oak_golpe_2": {
+  "who": "G",
+  "es": "¡La olla de mi mamá no!",
+  "en": "Not my mama's cooking pot!",
+  "dur_es": 1.33,
+  "dur_en": 1.9
+ },
+ "oak_bien_1": {
   "who": "C",
-  "es": "Oak Ridge, Roatán. Aquí la calle principal… ¡es el agua!",
-  "en": "Oak Ridge, Roatán. Around here, Main Street is made of water!",
-  "dur_es": 3.87,
+  "es": "¡Eso, macizo!",
+  "en": "Oh yeah, smooth!",
+  "dur_es": 1.81,
+  "dur_en": 1.53
+ },
+ "oak_bien_2": {
+  "who": "C",
+  "es": "¡Ya casi lo tengo!",
+  "en": "I've almost got him!",
+  "dur_es": 1.51,
+  "dur_en": 1.52
+ },
+ "oak_bien_3": {
+  "who": "C",
+  "es": "¡Mirá, vuelve el color!",
+  "en": "Look, the color's coming back!",
+  "dur_es": 1.79,
+  "dur_en": 2.0
+ },
+ "oak_turbo_1": {
+  "who": "C",
+  "es": "¡Con todo!",
+  "en": "Full speed!",
+  "dur_es": 1.26,
+  "dur_en": 1.56
+ },
+ "oak_turbo_2": {
+  "who": "C",
+  "es": "¡Agárrense las plumas!",
+  "en": "Hold on to your feathers!",
+  "dur_es": 1.53,
+  "dur_en": 2.25
+ },
+ "oak_vuelo_1": {
+  "who": "C",
+  "es": "¡Esto sí es volar!",
+  "en": "Now this is flying!",
+  "dur_es": 1.54,
+  "dur_en": 1.86
+ },
+ "oak_emb_1": {
+  "who": "C",
+  "es": "¡Uno! ¡Faltan dos!",
+  "en": "One! Two to go!",
+  "dur_es": 1.61,
+  "dur_en": 2.04
+ },
+ "oak_emb_2": {
+  "who": "C",
+  "es": "¡Uno más y lo suelta!",
+  "en": "One more and he drops it!",
+  "dur_es": 1.74,
+  "dur_en": 1.82
+ },
+ "oak_emb_3": {
+  "who": "C",
+  "es": "¡Soltá ese Corazón!",
+  "en": "Let go of that Heart!",
+  "dur_es": 2.02,
+  "dur_en": 2.23
+ },
+ "oak_control_1": {
+  "who": "C",
+  "es": "¡Este tramo ya es nuestro!",
+  "en": "This stretch is ours!",
+  "dur_es": 1.69,
+  "dur_en": 2.46
+ },
+ "oak_cae_1": {
+  "who": "C",
+  "es": "¡Arriba, que sigo aquí!",
+  "en": "Up we go, I'm still here!",
+  "dur_es": 1.69,
+  "dur_en": 2.27
+ },
+ "oak_cae_2": {
+  "who": "C",
+  "es": "El sombrero, bien. Yo, mojado.",
+  "en": "Hat's fine. Me, I'm soaked.",
+  "dur_es": 3.1,
+  "dur_en": 2.29
+ },
+ "oak_cae_3": {
+  "who": "C",
+  "es": "¡Glu…! ¡Eso no cuenta!",
+  "en": "Glub! That didn't count!",
+  "dur_es": 1.96,
+  "dur_en": 1.67
+ },
+ "oak_tip_canal": {
+  "who": "C",
+  "es": "Fijate dónde cae cada nasa antes de girar.",
+  "en": "Watch where each trap lands before you turn.",
+  "dur_es": 3.08,
+  "dur_en": 3.3
+ },
+ "oak_tip_manglar": {
+  "who": "C",
+  "es": "En lo oscuro, seguí su brillo.",
+  "en": "In the dark, follow his glow.",
+  "dur_es": 1.93,
+  "dur_en": 1.98
+ },
+ "oak_tip_ola": {
+  "who": "C",
+  "es": "Esperá a que la ola suba… y ahí saltás.",
+  "en": "Wait for the wave to rise… then jump.",
+  "dur_es": 3.2,
+  "dur_en": 3.34
+ },
+ "oak_tip_bahia": {
+  "who": "C",
+  "es": "Dejalo tirar primero. Después, ¡vas vos!",
+  "en": "Let him throw first. Then it's your turn!",
+  "dur_es": 2.69,
+  "dur_en": 2.15
+ },
+ "oak_fin_oro": {
+  "who": "C",
+  "es": "¡Oro! ¡Qué bárbaro, vos!",
+  "en": "Gold! You're unreal!",
+  "dur_es": 2.1,
+  "dur_en": 1.95
+ },
+ "oak_fin_jade": {
+  "who": "C",
+  "es": "¡Jade! ¡Púchica, sos leyenda!",
+  "en": "Jade! Wow, you're a legend!",
+  "dur_es": 2.5,
+  "dur_en": 2.46
+ },
+ "oak_fin_plata": {
+  "who": "C",
+  "es": "¡Plata! El oro anda cerquita.",
+  "en": "Silver! Gold's right around the corner.",
+  "dur_es": 2.33,
+  "dur_en": 2.89
+ },
+ "oak_fin_bronce": {
+  "who": "C",
+  "es": "¡Bronce! Y el pueblo, a todo color.",
+  "en": "Bronze! And the town's in full color.",
+  "dur_es": 3.19,
+  "dur_en": 3.18
+ },
+ "oak_fin_record": {
+  "who": "C",
+  "es": "¡Tu mejor tiempo!",
+  "en": "Your best time!",
+  "dur_es": 1.65,
+  "dur_en": 1.94
+ },
+ "oak_fin_cofre": {
+  "who": "C",
+  "es": "¿Y este cofre? ¡Abrilo, abrilo!",
+  "en": "What's this chest? Open it, open it!",
+  "dur_es": 2.04,
+  "dur_en": 1.95
+ },
+ "oak_ojo_barril": {
+  "who": "C",
+  "es": "¡Barriles! ¡Agachate!",
+  "en": "Barrels! Duck!",
+  "dur_es": 1.34,
+  "dur_en": 1.26
+ },
+ "oak_ojo_gas": {
+  "who": "C",
+  "es": "¡Gas de pantano!",
+  "en": "Swamp gas!",
+  "dur_es": 1.21,
+  "dur_en": 1.43
+ },
+ "oak_ojo_remolino": {
+  "who": "C",
+  "es": "¡Remolino!",
+  "en": "Whirlpool!",
+  "dur_es": 1.15,
+  "dur_en": 0.8
+ },
+ "oak_ojo_corriente": {
+  "who": "C",
+  "es": "¡Nos jala la corriente!",
+  "en": "Strong current!",
+  "dur_es": 1.32,
+  "dur_en": 1.22
+ },
+ "oak_ojo_puente": {
+  "who": "C",
+  "es": "¡Se cierra el puente!",
+  "en": "Bridge closing!",
+  "dur_es": 1.24,
+  "dur_en": 1.41
+ },
+ "oak_ojo_tronco": {
+  "who": "C",
+  "es": "¡Tronco rodando!",
+  "en": "Rolling log!",
+  "dur_es": 1.06,
+  "dur_en": 1.29
+ },
+ "oak_ojo_red": {
+  "who": "C",
+  "es": "¡Una red!",
+  "en": "Falling net!",
+  "dur_es": 0.67,
+  "dur_en": 0.99
+ },
+ "oak_ojo_lancha": {
+  "who": "C",
+  "es": "¡Lancha cruzando!",
+  "en": "Boat crossing!",
+  "dur_es": 1.43,
+  "dur_en": 1.44
+ },
+ "oak_ojo_rafaga": {
+  "who": "C",
+  "es": "¡Viene una ráfaga!",
+  "en": "Big gust coming!",
+  "dur_es": 1.29,
+  "dur_en": 1.33
+ },
+ "oak_ojo_rayo": {
+  "who": "C",
+  "es": "¡Ojo con el mástil!",
+  "en": "Watch that mast!",
+  "dur_es": 1.21,
+  "dur_en": 1.16
+ },
+ "oak_bum_1": {
+  "who": "C",
+  "es": "¡Mi madre, qué bombazo!",
+  "en": "Whoa, what a blast!",
+  "dur_es": 2.21,
+  "dur_en": 1.91
+ },
+ "oak_bum_2": {
+  "who": "C",
+  "es": "¡Ese muelle ya era viejo!",
+  "en": "That dock was old anyway!",
+  "dur_es": 2.17,
+  "dur_en": 2.73
+ },
+ "oak_bum_3": {
+  "who": "G",
+  "es": "¡Eso… también estaba calculado!",
+  "en": "That was… also calculated!",
+  "dur_es": 2.41,
+  "dur_en": 2.08
+ },
+ "oak_gas_1": {
+  "who": "G",
+  "es": "¡Yo no fui! ¿O sí?",
+  "en": "That wasn't me! Or was it?",
+  "dur_es": 2.03,
+  "dur_en": 2.72
+ },
+ "oak_cohetes_1": {
+  "who": "G",
+  "es": "¡Mis cohetes no!",
+  "en": "Not my fireworks!",
+  "dur_es": 1.19,
+  "dur_en": 1.9
+ },
+ "oak_cohetes_2": {
+  "who": "C",
+  "es": "¡Fiesta en el cielo!",
+  "en": "Party in the sky!",
+  "dur_es": 1.99,
+  "dur_en": 1.93
+ },
+ "oak_cacao_ve": {
+  "who": "C",
+  "es": "Algo brilla por ahí…",
+  "en": "Something's shining over there…",
+  "dur_es": 1.27,
+  "dur_en": 2.16
+ },
+ "oak_cacao_1": {
+  "who": "C",
+  "es": "¡Cacao dorado! ¡Qué suerte, vos!",
+  "en": "Golden cacao! Lucky us!",
+  "dur_es": 2.45,
+  "dur_en": 2.29
+ },
+ "oak_cacao_2": {
+  "who": "C",
+  "es": "¡Una mazorca que brilla!",
+  "en": "A cacao pod that glows!",
+  "dur_es": 1.55,
+  "dur_en": 2.33
+ },
+ "oak_cacao_3": {
+  "who": "C",
+  "es": "¡Esto no se halla todos los días!",
+  "en": "You don't find this every day!",
+  "dur_es": 1.97,
+  "dur_en": 1.92
+ },
+ "oak_pir_boca_1": {
+  "who": "C",
+  "es": "Cuentan que por aquí se escondían los piratas…",
+  "en": "They say pirates used to hide around here…",
+  "dur_es": 3.23,
+  "dur_en": 2.77
+ },
+ "oak_pir_boca_2": {
+  "who": "G",
+  "es": "¿Un camino? ¿Cuál camino?",
+  "en": "A path? What path?",
+  "dur_es": 2.87,
+  "dur_en": 2.24
+ },
+ "oak_pir_lab_1": {
+  "who": "C",
+  "es": "Mirá las raíces… ¡tienen marcas!",
+  "en": "Look at the roots… they've got marks!",
+  "dur_es": 2.75,
+  "dur_en": 2.1
+ },
+ "oak_pir_lab_2": {
+  "who": "G",
+  "es": "Izquierda, derecha… ¡Perdete, pajarito!",
+  "en": "Left, right… Get lost, little bird!",
+  "dur_es": 3.86,
   "dur_en": 4.0
  },
- "lug_m1_canales": {
+ "oak_pir_lab_3": {
   "who": "C",
-  "es": "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
-  "en": "Houses with legs! The water goes right under them, and so do I!",
-  "dur_es": 4.74,
-  "dur_en": 4.96
+  "es": "Por aquí es más largo… ¡pero mirá qué hay!",
+  "en": "This way's longer… but look what's here!",
+  "dur_es": 3.13,
+  "dur_en": 2.62
  },
- "lug_m1_familias": {
+ "oak_pir_barco_1": {
   "who": "C",
-  "es": "Muchas familias de aquí vinieron de las Islas Caimán hace casi doscientos años. ¡Y todavía hablan su inglés isleño!",
-  "en": "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
-  "dur_es": 6.3,
-  "dur_en": 6.66
+  "es": "¡Un barco hundido! Con permiso…",
+  "en": "A sunken ship! Don't mind me…",
+  "dur_es": 2.39,
+  "dur_en": 2.59
  },
- "lug_m1_manglar": {
+ "oak_pir_barco_2": {
   "who": "C",
-  "es": "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
-  "en": "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",
-  "dur_es": 5.94,
-  "dur_en": 6.16
+  "es": "¡Se cae a pedazos! ¡A la proa!",
+  "en": "It's falling apart! To the bow!",
+  "dur_es": 2.36,
+  "dur_en": 2.46
  },
- "lug_m1_vuelo": {
+ "oak_pir_refugio_1": {
   "who": "C",
-  "es": "¡Mirá esa línea turquesa! Es parte del segundo arrecife de barrera más grande del mundo.",
-  "en": "See that turquoise line? It's part of the second-largest barrier reef in the world!",
-  "dur_es": 5.41,
-  "dur_en": 5.83
+  "es": "Un refugio… como el que tuvo Philip Ashton.",
+  "en": "A shelter… like the one Philip Ashton had.",
+  "dur_es": 3.07,
+  "dur_en": 3.08
  },
- "lug_m1_bahia": {
+ "oak_pir_marca": {
   "who": "C",
-  "es": "En Honduras los tiburones están protegidos. ¡Pero a mí avísenme antes de saltar!",
-  "en": "Sharks are protected in Honduras. But could somebody warn me before they jump?",
+  "es": "¡Otra marca del náufrago!",
+  "en": "Another mark from the castaway!",
+  "dur_es": 1.58,
+  "dur_en": 1.81
+ },
+ "oak_pir_cofre_1": {
+  "who": "C",
+  "es": "¿Sin oro? ¡Esto es mejor: un mapa!",
+  "en": "No gold? This is better: a map!",
+  "dur_es": 3.08,
+  "dur_en": 2.44
+ },
+ "oak_pir_cofre_2": {
+  "who": "G",
+  "es": "¡Llegué primero! Y me voy… ¡con estruendo!",
+  "en": "I got here first! And I'm leaving… with a bang!",
+  "dur_es": 3.25,
+  "dur_en": 3.66
+ },
+ "oak_desc_ashton": {
+  "who": "C",
+  "es": "Esto sí pasó: en 1723, el joven Philip Ashton se les escapó a los piratas aquí en Roatán. Al principio solo comía fruta… ¡y vivió para contarlo!",
+  "en": "This one's true: in 1723, young Philip Ashton escaped from pirates right here on Roatán. At first he ate nothing but fruit… and he lived to tell the tale!",
+  "dur_es": 9.49,
+  "dur_en": 10.06
+ },
+ "oak_desc_ensenadas": {
+  "who": "C",
+  "es": "Los bucaneros pasaban el invierno en Roatán. Estas ensenadas hondas del sur eran su mejor refugio.",
+  "en": "Buccaneers spent their winters on Roatán. These deep southern coves were their best shelter.",
+  "dur_es": 5.81,
+  "dur_en": 6.38
+ },
+ "oak_desc_iguana": {
+  "who": "C",
+  "es": "¡Hola, hermosa! Esta iguana solo vive en Roatán, en ningún otro lugar del mundo. Está en peligro: se mira y se cuida.",
+  "en": "Hello, gorgeous! This iguana lives only on Roatán, nowhere else on Earth. She's endangered, so we look and we protect.",
+  "dur_es": 7.35,
+  "dur_en": 7.66
+ },
+ "oak_desc_canal": {
+  "who": "C",
+  "es": "Entre Roatán y Santa Elena hay un canal angostito que cruza el manglar. Mide unos quince metros… ¡mi tabla cabe!",
+  "en": "Between Roatán and Santa Elena there's a skinny channel through the mangroves. About fifty feet wide… my board fits!",
+  "dur_es": 6.71,
+  "dur_en": 7.12
+ },
+ "oak_desc_port_royal": {
+  "who": "C",
+  "es": "En 1782 hubo una batalla en Port Royal. Todavía quedan ruinas inglesas.",
+  "en": "In 1782 there was a battle at Port Royal. You can still find English ruins there.",
+  "dur_es": 6.39,
+  "dur_en": 5.25
+ },
+ "oak_gana_1": {
+  "who": "C",
+  "es": "¡Este pedazo se queda en casa!",
+  "en": "This piece is staying home!",
+  "dur_es": 2.64,
+  "dur_en": 2.05,
+  "retirada": true
+ },
+ "oak_gana_3": {
+  "who": "G",
+  "es": "No entendés, pajarito… yo lo estaba escondiendo.",
+  "en": "You don't understand, little bird… I was hiding it.",
+  "dur_es": 3.77,
+  "dur_en": 4.14,
+  "retirada": true
+ },
+ "oak_olla_1": {
+  "who": "G",
+  "es": "Al menos… la olla flota.",
+  "en": "At least… the pot floats.",
+  "dur_es": 2.08,
+  "dur_en": 1.97,
+  "retirada": true
+ },
+ "oak_pierde_1": {
+  "who": "G",
+  "es": "¡Buenas noches, Oak Ridge!",
+  "en": "Good night, Oak Ridge!",
+  "dur_es": 2.06,
+  "dur_en": 1.42,
+  "retirada": true
+ },
+ "oak_golpe_3": {
+  "who": "G",
+  "es": "¡Esto no estaba calculado!",
+  "en": "This was not calculated!",
+  "dur_es": 1.6,
+  "dur_en": 2.1,
+  "retirada": true
+ },
+ "oak_risa_1": {
+  "who": "G",
+  "es": "(risa)",
+  "en": "(laugh)",
+  "dur_es": 1.74,
+  "dur_en": 1.74
+ },
+ "oak_risa_2": {
+  "who": "G",
+  "es": "(risa)",
+  "en": "(laugh)",
+  "dur_es": 4.59,
+  "dur_en": 4.59
+ },
+ "oak_risa_3": {
+  "who": "G",
+  "es": "(risa)",
+  "en": "(laugh)",
   "dur_es": 4.97,
-  "dur_en": 5.36
+  "dur_en": 4.97
+ },
+ "cor_ivy_1": {
+  "who": "Miss Ivy",
+  "es": "…y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño?",
+  "en": "…and that night the whole sea was shinin', Junior. You hearin' me, child?",
+  "dur_es": 5.24,
+  "dur_en": 5.24,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_junior_1": {
+  "who": "Junior",
+  "es": "Ajá, abuela.",
+  "en": "Mm-hm, Granny.",
+  "dur_es": 1.44,
+  "dur_en": 1.44,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_ivy_2": {
+  "who": "Miss Ivy",
+  "es": "…No importa.",
+  "en": "…Never mind.",
+  "dur_es": 1.22,
+  "dur_en": 1.22,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_junior_2": {
+  "who": "Junior",
+  "es": "Abuela… ¿me la contás otra vez?",
+  "en": "Granny… tell me it again?",
+  "dur_es": 1.9,
+  "dur_en": 1.9,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_ivy_3": {
+  "who": "Miss Ivy",
+  "es": "¿Desde el principio?",
+  "en": "From the start?",
+  "dur_es": 1.47,
+  "dur_en": 1.47,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_junior_3": {
+  "who": "Junior",
+  "es": "Desde el principio.",
+  "en": "From the start.",
+  "dur_es": 1.56,
+  "dur_en": 1.56,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_ivy_corte": {
+  "who": "Miss Ivy",
+  "es": "…y esa noche, todo el mar…",
+  "en": "…and that night, the whole sea was—",
+  "dur_es": 2.71,
+  "dur_en": 2.71,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_saludo_1": {
+  "who": "Miss Ivy",
+  "es": "¡Buenos días, mi niño!",
+  "en": "Mornin', child!",
+  "dur_es": 1.22,
+  "dur_en": 1.22,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_saludo_2": {
+  "who": "Junior",
+  "es": "¡Buenas, buenas!",
+  "en": "Mornin'! Mornin'!",
+  "dur_es": 1.66,
+  "dur_en": 1.66,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_aviso_1": {
+  "who": "Junior",
+  "es": "¡Cuidado con la lancha!",
+  "en": "Watch the boat!",
+  "dur_es": 1.24,
+  "dur_en": 1.24,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_aviso_2": {
+  "who": "Miss Ivy",
+  "es": "¡Fijate por dónde vas, mi niño!",
+  "en": "Watch your step, child!",
+  "dur_es": 1.56,
+  "dur_en": 1.56,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_aviso_3": {
+  "who": "Junior",
+  "es": "¡Se fue por allá, por el manglar!",
+  "en": "He gone that way, by the mangrove!",
+  "dur_es": 2.2,
+  "dur_en": 2.2,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_animo_1": {
+  "who": "Miss Ivy",
+  "es": "¡Dale, mi niño!",
+  "en": "Go on, child!",
+  "dur_es": 1.4,
+  "dur_en": 1.4,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_animo_2": {
+  "who": "Junior",
+  "es": "¡Ya casi! ¡Dale, dale!",
+  "en": "Almost got him! Go, go!",
+  "dur_es": 2.39,
+  "dur_en": 2.39,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "isla_gracias": {
+  "who": "Miss Ivy",
+  "es": "Gracias, mi niño. Vení a comer algo.",
+  "en": "Thank you, child. Come eat somethin'.",
+  "dur_es": 2.54,
+  "dur_en": 2.54,
+  "lengua": "inglés isleño",
+  "borrador": true,
+  "nota": "Falta revisión de una persona isleña antes de publicar"
+ },
+ "cor_col_prologo": {
+  "who": "C",
+  "es": "Mi abuela decía que un lugar no se muere cuando se cae… se muere cuando nadie lo cuenta.",
+  "en": "My grandma used to say a place doesn't die when it falls down… it dies when nobody tells its story.",
+  "dur_es": 5.74,
+  "dur_en": 6.79
+ },
+ "cor_col_naufrago": {
+  "who": "C",
+  "es": "Estuvo solo, aquí mismo. Y lo sabemos… porque él lo contó.",
+  "en": "He was all alone, right here. And we know it… because he told the story.",
+  "dur_es": 4.93,
+  "dur_en": 4.95
+ },
+ "cor_col_mornin": {
+  "who": "C",
+  "es": "¡Mornin', Miss Ivy! ¿Así se dice?",
+  "en": "Mornin', Miss Ivy! Did I say it right?",
+  "dur_es": 2.77,
+  "dur_en": 2.77
+ },
+ "cor_guaz_olla": {
+  "who": "G",
+  "es": "¡No! ¡La olla!",
+  "en": "No! The pot!",
+  "dur_es": 1.89,
+  "dur_en": 1.74
+ },
+ "cor_guaz_voz_1": {
+  "who": "G",
+  "es": "Así sonaba…",
+  "en": "That's how she sounded…",
+  "dur_es": 1.47,
+  "dur_en": 1.64
+ },
+ "cor_guaz_voz_2": {
+  "who": "G",
+  "es": "Ya se me estaba olvidando.",
+  "en": "I was starting to forget.",
+  "dur_es": 1.53,
+  "dur_en": 2.09
+ },
+ "cor_guaz_color": {
+  "who": "G",
+  "es": "Guardala vos. Yo ya la oí.",
+  "en": "You keep it. I already heard her.",
+  "dur_es": 2.46,
+  "dur_en": 2.93
+ },
+ "cor_guaz_agua": {
+  "who": "G",
+  "es": "¿Llorando, yo? Me entró agua.",
+  "en": "Crying? Me? I've got water in my eye.",
+  "dur_es": 3.51,
+  "dur_en": 3.95
+ },
+ "cor_mama_1": {
+  "who": "Mamá",
+  "es": "Mijo… vení, ya está la comida. Se te va a enfriar.",
+  "en": "Honey… come on, food's ready. It's gonna get cold.",
+  "dur_es": 5.2,
+  "dur_en": 5.2,
+  "lengua": "español catracho",
+  "borrador": true,
+  "nota": "Opción de voz; la elige la usuaria"
+ },
+ "cor_mama_2": {
+  "who": "Mamá",
+  "es": "Mijo… vení, ya está la comida. Se te va a enfriar.",
+  "en": "Honey… come on, food's ready. It's gonna get cold.",
+  "dur_es": 4.48,
+  "dur_en": 4.48,
+  "lengua": "español catracho",
+  "borrador": true,
+  "nota": "Opción de voz; la elige la usuaria"
+ },
+ "cor_mama_3": {
+  "who": "Mamá",
+  "es": "Mijo… vení, ya está la comida. Se te va a enfriar.",
+  "en": "Honey… come on, food's ready. It's gonna get cold.",
+  "dur_es": 4.27,
+  "dur_en": 4.27,
+  "lengua": "español catracho",
+  "borrador": true,
+  "nota": "Opción de voz; la elige la usuaria"
  }
 }

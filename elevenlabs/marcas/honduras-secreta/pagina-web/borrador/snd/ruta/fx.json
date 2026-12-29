@@ -15,16 +15,36 @@
   "dur": 0.32,
   "loop": false
  },
+ "barco_desploma": {
+  "dur": 4.07,
+  "loop": false
+ },
  "bum_grave": {
   "dur": 1.49,
+  "loop": false
+ },
+ "cacao_brilla": {
+  "dur": 1.32,
+  "loop": false
+ },
+ "cacao_halla": {
+  "dur": 1.84,
   "loop": false
  },
  "cangrejos": {
   "dur": 1.32,
   "loop": false
  },
+ "casco_cruje": {
+  "dur": 2.88,
+  "loop": false
+ },
  "chapuzon": {
   "dur": 2.03,
+  "loop": false
+ },
+ "chatarra_desarma": {
+  "dur": 3.89,
   "loop": false
  },
  "chatarra_loop": {
@@ -41,12 +61,28 @@
   "dur": 1.0,
   "loop": false
  },
+ "cofre_abre": {
+  "dur": 1.79,
+  "loop": false
+ },
  "cohete_revienta": {
   "dur": 1.7,
   "loop": false
  },
  "cohete_sube": {
   "dur": 1.29,
+  "loop": false
+ },
+ "cohetes_cielo": {
+  "dur": 4.28,
+  "loop": false
+ },
+ "color_vuelve": {
+  "dur": 3.52,
+  "loop": false
+ },
+ "columna_agua": {
+  "dur": 2.37,
   "loop": false
  },
  "combo_1": {
@@ -73,6 +109,16 @@
   "dur": 2.79,
   "loop": false
  },
+ "corriente_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "cuerda_cruje": {
+  "dur": 2.0,
+  "loop": false
+ },
  "derrota": {
   "dur": 1.99,
   "loop": false
@@ -93,8 +139,26 @@
   "dur": 2.61,
   "loop": false
  },
+ "explosion_barriles": {
+  "dur": 3.36,
+  "loop": false
+ },
+ "fogata_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
  "garza": {
   "dur": 1.48,
+  "loop": false
+ },
+ "gas_burbuja": {
+  "dur": 1.56,
+  "loop": false
+ },
+ "gas_puf": {
+  "dur": 1.55,
   "loop": false
  },
  "gaviotas": {
@@ -115,6 +179,20 @@
  },
  "latido": {
   "dur": 0.9,
+  "loop": false
+ },
+ "latido_loop": {
+  "dur": 4.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.1
+ },
+ "lianas": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "madera_cae": {
+  "dur": 1.93,
   "loop": false
  },
  "madera_cruje": {
@@ -151,6 +229,10 @@
   "dur": 0.91,
   "loop": false
  },
+ "olla_flota": {
+  "dur": 1.2,
+  "loop": false
+ },
  "pelicano": {
   "dur": 0.68,
   "loop": false
@@ -162,6 +244,12 @@
  "perro": {
   "dur": 0.83,
   "loop": false
+ },
+ "pirata_manglar_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
  },
  "planeo_rapido_loop": {
   "dur": 8.0,
@@ -179,19 +267,45 @@
   "dur": 1.18,
   "loop": false
  },
+ "pueblo_apaga": {
+  "dur": 2.58,
+  "loop": false
+ },
  "pueblo_loop": {
   "dur": 11.0,
   "loop": true,
   "loop_start": 0.1,
   "loop_end": 11.1
  },
+ "puente_cierra": {
+  "dur": 2.3,
+  "loop": false
+ },
+ "rafaga": {
+  "dur": 1.61,
+  "loop": false
+ },
  "rayo": {
   "dur": 2.15,
+  "loop": false
+ },
+ "rayo_mastil": {
+  "dur": 2.67,
+  "loop": false
+ },
+ "red_cae": {
+  "dur": 1.35,
   "loop": false
  },
  "remo": {
   "dur": 1.0,
   "loop": false
+ },
+ "remolino_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
  },
  "roce": {
   "dur": 0.55,
@@ -253,12 +367,20 @@
   "dur": 3.92,
   "loop": false
  },
+ "tronco_rueda": {
+  "dur": 2.6,
+  "loop": false
+ },
  "trueno": {
   "dur": 3.5,
   "loop": false
  },
  "tunel_sale": {
   "dur": 1.8,
+  "loop": false
+ },
+ "turbo": {
+  "dur": 1.15,
   "loop": false
  },
  "vaca": {

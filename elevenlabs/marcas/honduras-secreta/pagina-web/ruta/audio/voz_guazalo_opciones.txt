@@ -1,4 +1,4 @@
-Opciones de voz para Don Guazalo (guazalo_opciones.mp3). La usuaria elige una; hasta entonces el juego sigue con voz_guazalo.txt.
-1  Diseñada, muy ronca y rasposa   generated_voice_id Qhbp8SQ9mTHPRWTDOvBm  (falta guardarla con creative_save_designed_voice si la elige)
+Opciones que se probaron. La usuaria eligió la 1, ya guardada en la biblioteca con el mismo id.
+1  Diseñada, muy ronca y rasposa   generated_voice_id Qhbp8SQ9mTHPRWTDOvBm 
 2  Murdock, la más grave           OLmSqlYzB06EIKJRy5b0
 3  Fausto, rasposa y cómica        SbMj2UFx6WJvILenwe1D

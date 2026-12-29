@@ -61,13 +61,42 @@ F={
 "pelicano_vuela":("Big pelican taking off from the water, heavy wing flaps and feet slapping water",2.2,2.0,.55,1,0),
 "garza":("Heron startled in mangrove, one short croak and soft wing flaps",1.6,1.5,.5,0,0),
 "lancha_pasa":("Small wooden motor boat passing by from left to right, soft outboard motor, wake splash",4,3.6,.5,0,0),
+# --- Oak Ridge V3: explosiones, peligros, color y cacao ---
+"explosion_barriles":("Old wooden dock with air barrels bursting apart, huge clean cinematic boom, barrels popping, wood splintering, planks and water raining down after",4,3.8,.85,4,0),
+"madera_cae":("Wooden planks and boards falling and splashing in water, clattering",2.4,2.2,.65,1,0),
+"gas_burbuja":("Swamp gas bubbles rising and popping in thick mud, gloopy, comic",2.2,2.0,.55,1,0),
+"gas_puf":("Big comic magical swamp gas poof, deep soft whump with fizzing green smoke cloud",2,1.8,.75,3,0),
+"cohetes_cielo":("Many festival fireworks launching and bursting one after another high in the sky, warm booms, whistles and long crackles",6,5.8,.8,3,0),
+"columna_agua":("Tall water column erupting from the sea, deep underwater thump then big geyser spray and falling water",2.8,2.6,.8,4,0),
+"remolino_loop":("Large sea whirlpool swirling, deep spinning water roar with gurgles, steady",12,7,.45,2,1),
+"corriente_loop":("Strong river current rushing past wooden posts, steady water rush",10,7,.4,1,1),
+"tronco_rueda":("Huge heavy log rolling down and splashing into water, deep wooden rumble",2.8,2.6,.75,3,0),
+"rafaga":("Sudden strong gust of wind sweeping past, deep airy whoosh, no whistle",2.2,2.0,.65,2,0),
+"rayo_mastil":("Lightning striking a wooden ship mast, bright electric crack, wood splitting, deep round thunder tail",3,2.8,.8,3,0),
+"puente_cierra":("Old wooden drawbridge lowering, chains rattling, heavy wooden slam",2.6,2.4,.7,2,0),
+"red_cae":("Heavy wet fishing net falling through the air and landing on water, ropes and small weights",1.5,1.4,.6,1,0),
+"chatarra_desarma":("Funny homemade machine falling apart piece by piece, springs, pots, bolts and boards bouncing, last hubcap wobbling to rest",5,4.8,.7,1,0),
+"olla_flota":("Someone landing seated in a big metal pot floating on water, comic clang, splash and wobble",1.8,1.6,.65,1,0),
+"color_vuelve":("Magical wave of color sweeping outward over a whole town, deep warm whoosh blooming into bright glittering bells and airy choir-like shimmer",4.5,4.3,.8,2,0),
+"pueblo_apaga":("Town losing its light, soft descending magical power down, lamps switching off one after another, fading into hollow quiet air",3.5,3.3,.6,2,0),
+"turbo":("Speed boost burst, punchy airy ignition whoosh with water spray and rising energy",1.8,1.6,.75,3,0),
+"cacao_brilla":("Rare hidden golden treasure glowing nearby, soft warm magical twinkle, inviting",1.8,1.7,.5,0,0),
+"cacao_halla":("Rare golden cacao pod found, woody crack opening into a rich warm magical chime flourish with marimba sparkle",2.4,2.3,.7,0,0),
+# --- El manglar de los piratas ---
+"pirata_manglar_loop":("Deep hidden mangrove jungle, slow water drips echoing, frogs and insects, distant bird calls, still water, mysterious calm, steady",15,11,.4,0,1),
+"lianas":("Pushing through a thick curtain of hanging vines and wet leaves, rustling swish",1.4,1.3,.55,0,0),
+"casco_cruje":("Old sunken wooden ship hull creaking and groaning slowly, deep timber",3.5,3.3,.6,2,0),
+"cuerda_cruje":("Old thick ship rope stretching and creaking under weight, wooden pulley squeak",2.2,2.0,.5,0,0),
+"barco_desploma":("Old wooden shipwreck collapsing, deep timber cracks, deck boards breaking one after another, water rushing",4.5,4.3,.8,3,0),
+"fogata_loop":("Small campfire crackling gently, warm and cozy, steady",10,7,.4,0,1),
+"cofre_abre":("Old wooden treasure chest unlatching and creaking open, then a soft magical shimmer",2.6,2.4,.6,0,0),
 "olla":("Metal cooking pot falling on wood and bouncing, comic clang and wobble",1.4,1.3,.6,0,0),
 }
 # sonoridad objetivo por efecto (LUFS); lo que no está usa -19
-N={"tabla_rapida_loop":-21,"planeo_rapido_loop":-21,"tabla_loop":-26,"planeo_suave_loop":-26,"giro":-18,"salpicon_grande":-14,"despegue":-15,"alas_abre":-18,"alas_bate":-20,"techo_golpe":-18,"muelle_golpe":-18,"roce_agua":-23,"tunel_sale":-17,"gaviotas":-24,"garza":-23,"pelicano_vuela":-20,"lancha_pasa":-22,"madera_cruje":-22,"salpica":-19,"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
+N={"tabla_rapida_loop":-21,"explosion_barriles":-13,"cohetes_cielo":-16,"columna_agua":-14,"rayo_mastil":-15,"color_vuelve":-15,"turbo":-16,"barco_desploma":-15,"gas_puf":-16,"tronco_rueda":-16,"puente_cierra":-17,"chatarra_desarma":-17,"rafaga":-18,"cacao_halla":-17,"cacao_brilla":-23,"remolino_loop":-22,"casco_cruje":-20,"cuerda_cruje":-23,"lianas":-21,"planeo_rapido_loop":-21,"tabla_loop":-26,"planeo_suave_loop":-26,"giro":-18,"salpicon_grande":-14,"despegue":-15,"alas_abre":-18,"alas_bate":-20,"techo_golpe":-18,"muelle_golpe":-18,"roce_agua":-23,"tunel_sale":-17,"gaviotas":-24,"garza":-23,"pelicano_vuela":-20,"lancha_pasa":-22,"madera_cruje":-22,"salpica":-19,"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
 # umbral de recorte: los que responden a un toque arrancan de inmediato
-U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade","salpica","giro","salpicon_grande","alas_abre","techo_golpe","muelle_golpe","roce_agua")}
-ARM={"alas_bate":.6,"tunel_sale":.5,"salpicon_grande":.4,"despegue":.35,"alas_abre":.3,"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
+U={k:-20 for k in ("explosion_barriles","gas_puf","rayo_mastil","turbo","olla_flota","cacao_halla","moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade","salpica","giro","salpicon_grande","alas_abre","techo_golpe","muelle_golpe","roce_agua")}
+ARM={"explosion_barriles":.5,"gas_puf":.4,"columna_agua":.4,"rayo_mastil":.35,"tronco_rueda":.4,"turbo":.4,"rafaga":.3,"barco_desploma":.3,"color_vuelve":.25,"alas_bate":.6,"tunel_sale":.5,"salpicon_grande":.4,"despegue":.35,"alas_abre":.3,"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
 def mezcla(x,y,t,g):
     a=int(t*SR); z=np.zeros(max(len(x),a+len(y))); z[:len(x)]+=x/np.abs(x).max(); z[a:a+len(y)]+=y/np.abs(y).max()*g; return z
 def bucle(x,cruce=.6):
@@ -105,11 +134,18 @@ def combos():
             f=440*2**((nota-69)/12); u=np.maximum(0,t-ini); on=(t>=ini)
             y=y+on*(np.sin(2*np.pi*f*u)*np.exp(-u*9)+.35*np.sin(2*np.pi*3.93*f*u)*np.exp(-u*26)+.12*np.sin(2*np.pi*9.2*f*u)*np.exp(-u*60))*(1-np.exp(-u*1500))
         y=fundido(y,.001,.08); escribir(y*(.55+.03*n)/np.abs(y).max(),SND/f"fx/combo_{n}.mp3",64)
+def latidos():
+    """latido_loop: 1 latido por segundo; el motor lo acelera con playbackRate según el peligro"""
+    y=np.zeros(4*SR)
+    for b in range(4):
+        for ini,a,f in ((.05,1,62),(.31,.7,54)):
+            t=np.arange(int(.32*SR))/SR; g=a*(1-np.exp(-t*220))*np.exp(-t*13)*(np.sin(2*np.pi*f*t*(1+.5*np.exp(-t*30)))+.45*np.sin(2*np.pi*3*f*t)+.25*np.sin(2*np.pi*5*f*t)); k=int((b+ini)*SR); y[k:k+len(g)]+=g
+    escribir(con_margen(nivela(y,-20,.75)),SND/"fx/latido_loop.mp3",64)
 if __name__=="__main__":
     q=sys.argv[1:] or list(F)
     with cf.ThreadPoolExecutor(4) as e:
         for r in e.map(hacer,q): print(*r,flush=True)
-    combos()
-    B=[k for k in F if F[k][5]]
+    combos(); latidos()
+    B=[k for k in F if F[k][5]]+['latido_loop']
     J={p.stem:({"dur":round(len(leer(p))/SR-2*MARGEN,5),"loop":True,"loop_start":MARGEN,"loop_end":round(len(leer(p))/SR-MARGEN,5)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
     (SND/"fx.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))

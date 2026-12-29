@@ -13,12 +13,13 @@ def huella(x):
     return o
 def pareja(a,b): return float(np.mean([p@q for p,q in zip(a,b)]))
 def tono(x):
-    f0=[]
-    for i in range(0,len(x)-2048,512):
-        s=x[i:i+2048]*np.hanning(2048); S=np.fft.irfft(np.abs(np.fft.rfft(s,8192))**2)
-        if S[0]<2: continue
-        a,b=SR//550,SR//75; k=a+S[a:b].argmax()
-        if S[k]>.5*S[0]: f0.append(SR/k)
+    """mediana del tono; baja hasta 45 Hz para voces muy roncas"""
+    f0=[]; w=np.hanning(4096); W=np.fft.irfft(np.abs(np.fft.rfft(w,16384))**2); W=W[:1200]/W[0]; a,b=SR//450,SR//45
+    for i in range(0,len(x)-4096,1024):
+        s=x[i:i+4096]
+        if np.sqrt((s**2).mean())<.02: continue
+        S=np.fft.irfft(np.abs(np.fft.rfft(s*w,16384))**2); r=S[:1200]/S[0]/W; k=a+r[a:b].argmax()
+        if r[k]>.35: f0.append(SR/k)
     return float(np.median(f0)) if len(f0)>4 else 0.
 def silabas(t): return max(1,len(re.findall(r"[aeiouáéíóúüy]+",t.lower())))
 def mide(clips):

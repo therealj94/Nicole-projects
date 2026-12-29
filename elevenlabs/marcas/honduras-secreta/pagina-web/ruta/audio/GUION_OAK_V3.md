@@ -18,10 +18,7 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | oak_meta | C | ¡Hay que alcanzarlo antes del arrecife! | We have to catch him before the reef! | primer segundo de juego |
 | oak_manglar_1 | G | Aquí hasta la luz se pierde… | In here, even the light gets lost… | `oak_manglar` |
 | oak_manglar_2 | C | Apagá lo que querás. ¡Yo sigo tu brillo! | Turn off whatever you like. I'll follow your glow! | al entrar |
-| oak_gana_1 | C | ¡Este pedazo se queda en casa! | This piece is staying home! | `oak_final_gana`, encaja |
 | oak_gana_2 | C | Mirá, Oak Ridge… ahí está tu color. | Look, Oak Ridge… there's your color. | onda de color |
-| oak_gana_3 | G | No entendés, pajarito… yo lo estaba escondiendo. | You don't understand, little bird… I was hiding it. | susurro serio (reemplaza a `c1_fi_2`) |
-| oak_pierde_1 | G | ¡Buenas noches, Oak Ridge! | Good night, Oak Ridge! | `oak_final_pierde`, con risa que se aleja |
 | oak_pierde_2 | C | No… Otra vez. ¡Vos podés! | No… One more time. You've got this! | botón de reintentar ya visible |
 
 ## 2. Avisos de ruta (C)
@@ -41,7 +38,7 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | id | Español | English | Cuándo |
 |---|---|---|---|
 | oak_ojo_nasa | ¡Ojo, nasas! | Watch out, fish traps! | suelta nasas |
-| oak_ojo_boya | ¡Boyas al agua! | Buoys in the water! | suelta boyas |
+| oak_ojo_boya | ¡Ojo, boyas! | Buoys in the water! | suelta boyas |
 | oak_ojo_raiz | ¡Las raíces se cierran! | The roots are closing in! | manglar |
 | oak_ojo_tiburon | ¡Aleta a la vista! | Fin ahead! | antes de que cruce el tiburón |
 | oak_ojo_lejos_1 | ¡Se nos va! | He's getting away! | distancia alta |
@@ -68,7 +65,6 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | oak_nervio_2 | ¿Todavía seguís ahí? | You're still there? | sale del manglar |
 | oak_golpe_1 | ¡Eh, eso raspa! | Hey, watch the paint! | 1.ª embestida |
 | oak_golpe_2 | ¡La olla de mi mamá no! | Not my mama's cooking pot! | 2.ª embestida |
-| oak_golpe_3 | ¡Esto no estaba calculado! | This was not calculated! | 3.ª embestida |
 
 ## 6. Aciertos (C)
 | id | Español | English | Cuándo |
@@ -99,7 +95,7 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | id | Español | English | Cuándo |
 |---|---|---|---|
 | oak_fin_oro | ¡Oro! ¡Qué bárbaro, vos! | Gold! You're unreal! | medalla de oro |
-| oak_fin_jade | ¡Jade! ¡Púchica, sos leyenda! | Jade! Wow, you're a legend! | medalla de jade (existe en el juego y faltaba; por grabar) |
+| oak_fin_jade | ¡Jade! ¡Púchica, sos leyenda! | Jade! Wow, you're a legend! | medalla de jade |
 | oak_fin_plata | ¡Plata! El oro anda cerquita. | Silver! Gold's right around the corner. | medalla de plata |
 | oak_fin_bronce | ¡Bronce! Y el pueblo, a todo color. | Bronze! And the town's in full color. | medalla de bronce |
 | oak_fin_record | ¡Tu mejor tiempo! | Your best time! | récord propio |
@@ -114,7 +110,7 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | oak_ojo_corriente | C | ¡Nos jala la corriente! | Strong current! | corriente |
 | oak_ojo_puente | C | ¡Se cierra el puente! | Bridge closing! | puente levadizo |
 | oak_ojo_tronco | C | ¡Tronco rodando! | Rolling log! | tronco |
-| oak_ojo_red | C | ¡Cae una red! | Falling net! | red |
+| oak_ojo_red | C | ¡Una red! | Falling net! | red |
 | oak_ojo_lancha | C | ¡Lancha cruzando! | Boat crossing! | lancha |
 | oak_ojo_rafaga | C | ¡Viene una ráfaga! | Big gust coming! | viento en el vuelo |
 | oak_ojo_rayo | C | ¡Ojo con el mástil! | Watch that mast! | rayo |
@@ -124,12 +120,82 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | oak_gas_1 | G | ¡Yo no fui! ¿O sí? | That wasn't me! Or was it? | ¡puf! verde |
 | oak_cohetes_1 | G | ¡Mis cohetes no! | Not my fireworks! | se encienden solos |
 | oak_cohetes_2 | C | ¡Fiesta en el cielo! | Party in the sky! | cohetes en la bahía |
-| oak_olla_1 | G | Al menos… la olla flota. | At least… the pot floats. | cae sentado en la olla |
 | oak_cacao_ve | C | Algo brilla por ahí… | Something's shining over there… | cacao cerca |
 | oak_cacao_1 | C | ¡Cacao dorado! ¡Qué suerte, vos! | Golden cacao! Lucky us! | lo agarra |
 | oak_cacao_2 | C | ¡Una mazorca que brilla! | A cacao pod that glows! | lo agarra |
 | oak_cacao_3 | C | ¡Esto no se halla todos los días! | You don't find this every day! | lo agarra |
 
+## 10. El manglar de los piratas
+Lo que tiene respaldo se dice como hecho; lo demás, con "cuentan que…". Fuentes en `ruta/PIRATAS_OAKRIDGE.md`.
+| id | Quién | Español | English | Cuándo |
+|---|---|---|---|---|
+| oak_pir_boca_1 | C | Cuentan que por aquí se escondían los piratas… | They say pirates used to hide around here… | cortina de lianas (leyenda) |
+| oak_pir_boca_2 | G | ¿Un camino? ¿Cuál camino? | A path? What path? | se mete por las lianas |
+| oak_pir_lab_1 | C | Mirá las raíces… ¡tienen marcas! | Look at the roots… they've got marks! | entrada del laberinto |
+| oak_pir_lab_2 | G | Izquierda, derecha… ¡Perdete, pajarito! | Left, right… Get lost, little bird! | laberinto |
+| oak_pir_lab_3 | C | Por aquí es más largo… ¡pero mirá qué hay! | This way's longer… but look what's here! | camino equivocado |
+| oak_pir_barco_1 | C | ¡Un barco hundido! Con permiso… | A sunken ship! Don't mind me… | entra al casco |
+| oak_pir_barco_2 | C | ¡Se cae a pedazos! ¡A la proa! | It's falling apart! To the bow! | se desploma |
+| oak_pir_refugio_1 | C | Un refugio… como el que tuvo Philip Ashton. | A shelter… like the one Philip Ashton had. | fogata |
+| oak_pir_marca | C | ¡Otra marca del náufrago! | Another mark from the castaway! | cada una de las 3 marcas |
+| oak_pir_cofre_1 | C | ¿Sin oro? ¡Esto es mejor: un mapa! | No gold? This is better: a map! | abre el cofre (ficción) |
+| oak_pir_cofre_2 | G | ¡Llegué primero! Y me voy… ¡con estruendo! | I got here first! And I'm leaving… with a bang! | explosión de salida |
+
+**Descubrimientos** (hechos; suenan al tocarlos, con el juego tranquilo)
+| id | Quién | Español | English | Cuándo |
+|---|---|---|---|---|
+| oak_desc_ashton | C | Esto sí pasó: en 1723, el joven Philip Ashton se les escapó a los piratas aquí en Roatán. Al principio solo comía fruta… ¡y vivió para contarlo! | This one's true: in 1723, young Philip Ashton escaped from pirates right here on Roatán. At first he ate nothing but fruit… and he lived to tell the tale! | refugio |
+| oak_desc_ensenadas | C | Los bucaneros pasaban el invierno en Roatán. Estas ensenadas hondas del sur eran su mejor refugio. | Buccaneers spent their winters on Roatán. These deep southern coves were their best shelter. | ensenada |
+| oak_desc_iguana | C | ¡Hola, hermosa! Esta iguana solo vive en Roatán, en ningún otro lugar del mundo. Está en peligro: se mira y se cuida. | Hello, gorgeous! This iguana lives only on Roatán, nowhere else on Earth. She's endangered, so we look and we protect. | iguana |
+| oak_desc_canal | C | Entre Roatán y Santa Elena hay un canal angostito que cruza el manglar. Mide unos quince metros… ¡mi tabla cabe! | Between Roatán and Santa Elena there's a skinny channel through the mangroves. About fifty feet wide… my board fits! | canal |
+| oak_desc_port_royal | C | En 1782 hubo una batalla en Port Royal. Todavía quedan ruinas inglesas. | In 1782 there was a battle at Port Royal. You can still find English ruins there. | ruinas |
+
+## 11. La historia con corazón
+Manda `ruta/HISTORIA_CORAZON.md`. La mamá habla español catracho y suena igual en los dos idiomas.
+| id | Quién | Español (subtítulo) | Inglés | Cuándo |
+|---|---|---|---|---|
+| cor_mama_1, _2, _3 | Mamá | Mijo… vení, ya está la comida. Se te va a enfriar. | (subtítulo) Honey… come on, food's ready. It's gonna get cold. | La voz; la usuaria elige una |
+| cor_col_prologo | C | Mi abuela decía que un lugar no se muere cuando se cae… se muere cuando nadie lo cuenta. | My grandma used to say a place doesn't die when it falls down… it dies when nobody tells its story. | prólogo, en la ventana |
+| cor_col_naufrago | C | Estuvo solo, aquí mismo. Y lo sabemos… porque él lo contó. | He was all alone, right here. And we know it… because he told the story. | El náufrago, después de `oak_desc_ashton` |
+| cor_col_mornin | C | ¡Mornin', Miss Ivy! ¿Así se dice? | Mornin', Miss Ivy! Did I say it right? | aprende su palabra del lugar |
+| cor_guaz_olla | G | ¡No! ¡La olla! | No! The pot! | 3.ª embestida: suelta el jade y se lanza |
+| cor_guaz_voz_1 | G | Así sonaba… | That's how she sounded… | La voz |
+| cor_guaz_voz_2 | G | Ya se me estaba olvidando. | I was starting to forget. | La voz, tras una pausa larga |
+| cor_guaz_color | G | Guardala vos. Yo ya la oí. | You keep it. I already heard her. | El color |
+| cor_guaz_agua | G | ¿Llorando, yo? Me entró agua. | Crying? Me? I've got water in my eye. | El color, vuelve el humor |
+
+**Inglés isleño · BORRADOR.** Falta que lo revise, y ojalá lo grabe, una persona de Oak Ridge. No publicar antes. Suena igual en los dos idiomas, siempre con subtítulo.
+| id | Quién | Español (subtítulo) | Inglés | Cuándo |
+|---|---|---|---|---|
+| cor_ivy_1 | Miss Ivy | …y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño? | …and that night the whole sea was shinin', Junior. You hearin' me, child? | prólogo |
+| cor_junior_1 | Junior | Ajá, abuela. | Mm-hm, Granny. | prólogo, sin ver |
+| cor_ivy_2 | Miss Ivy | …No importa. | …Never mind. | prólogo, bajito |
+| cor_junior_2 | Junior | Abuela… ¿me la contás otra vez? | Granny… tell me it again? | El color |
+| cor_ivy_3 | Miss Ivy | ¿Desde el principio? | From the start? | El color |
+| cor_junior_3 | Junior | Desde el principio. | From the start. | El color |
+| cor_ivy_corte | Miss Ivy | …y esa noche, todo el mar… | …and that night, the whole sea was shinin' bright. | derrota: se corta a media frase |
+| isla_saludo_1 | Miss Ivy | ¡Buenos días, mi niño! | Mornin', child! | casa con color |
+| isla_saludo_2 | Junior | ¡Buenas, buenas! | Mornin'! Mornin'! | casa con color |
+| isla_aviso_1 | Junior | ¡Cuidado con la lancha! | Watch the boat! | lancha cruzando |
+| isla_aviso_2 | Miss Ivy | ¡Fijate por dónde vas, mi niño! | Watch your step, child! | muelle |
+| isla_aviso_3 | Junior | ¡Se fue por allá, por el manglar! | He gone that way, by the mangrove! | señala el camino |
+| isla_animo_1 | Miss Ivy | ¡Dale, mi niño! | Go on, child! | persecución |
+| isla_animo_2 | Junior | ¡Ya casi! ¡Dale, dale! | Almost got him! Go, go! | cerca de alcanzarlo |
+| isla_gracias | Miss Ivy | Gracias, mi niño. Vení a comer algo. | Thank you, child. Come eat somethin'. | color de vuelta |
+
+**La tonada** (`mus/tonada_*.mp3`): `tarareo` y `tarareo_manglar` (Don Guazalo), `caja`, `guitarra`, `completa` (El color). Partitura en `ruta/audio/tonada/`; otro instrumento con `tonada.py instrumento <nombre> <número General MIDI> [bpm] [transporte]`.
+
+## Retiradas: no usar
+Los archivos siguen en su lugar para no romper el juego; en `voces.json` llevan `retirada`.
+| id | Quién | Español | English | Por qué |
+|---|---|---|---|---|
+| oak_gana_1 | C | ¡Este pedazo se queda en casa! | This piece is staying home! | el jade lo coloca Don Guazalo: `cor_guaz_color` |
+| oak_gana_3 | G | No entendés, pajarito… yo lo estaba escondiendo. | You don't understand, little bird… I was hiding it. | contradice el giro nuevo |
+| oak_olla_1 | G | Al menos… la olla flota. | At least… the pot floats. | la olla se hunde y él se lanza por ella: `cor_guaz_olla` |
+| oak_pierde_1 | G | ¡Buenas noches, Oak Ridge! | Good night, Oak Ridge! | en la derrota se corta la voz de la abuela: `cor_ivy_corte` |
+| oak_golpe_3 | G | ¡Esto no estaba calculado! | This was not calculated! | en la 3.ª embestida va `cor_guaz_olla` y se corta la música |
+| c1_fi_2, c1_fi_3 | G / C | (cap. 1 viejo) | | hablan de "esconderlo"; ya no es la historia |
+
 ## Por decidir
-- Revisado por Juego: los tramos son **Canales, Manglar, La ola y Bahía** y las medallas **bronce, plata, oro y jade**. Todo lo grabado coincide; solo falta `oak_fin_jade`.
+- Revisado por Juego: los tramos son **Canales, Manglar, La ola y Bahía** y las medallas **bronce, plata, oro y jade**. Todo lo grabado coincide.
 - Las frases viejas de G (`c1_ap_2`, `c1_ri_1`, `c1_fi_2`, `m5_*`, `burla_*`) se regraban con la voz elegida para que siga siendo una sola persona, y Cine vuelve a mezclar sus videos.
