@@ -21,7 +21,7 @@ Regla: sin respaldo no se usa. Las leyendas van solo como "Cuentan que…".
 | Id | Dato que se puede decir | Fuente | Estado |
 |---|---|---|---|
 | WE1 | El trabajo de CORAL en Roatán empezó en 2005, con Roatan Marine Park, instalando boyas de amarre que protegen el arrecife de las anclas. | [CORAL](https://coral.org/where-we-work/western-caribbean/honduras/roatan/) | Comprobado |
-| WE2 | Half Moon Bay es una bahía resguardada de West End. | Rough Guides, sección de Roatán (falta anotar el enlace) | Comprobado antes; volver a abrir |
+| WE2 | Half Moon Bay es una bahía resguardada de West End. | [Rough Guides](https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station) (la página trae toda la guía de las islas) | Comprobado |
 | WE3 | A mediados del siglo XIX, las goletas llevaban plátano, ñame, piña y banano a Nueva Orleans. | [Illustrated London News, 29/01/1853](https://archive.org/details/sim_illustrated-london-news_1853-01-29_22_605) | Del proyecto |
 
 **Por confirmar, no se usa:** viveros de coral con voluntarios; prohibición de anclar en todo el parque; año de fundación de la reserva (las fuentes no coinciden).
@@ -33,7 +33,7 @@ Regla: sin respaldo no se usa. Las leyendas van solo como "Cuentan que…".
 | UT1 | Cada tiburón ballena tiene un patrón único de manchas, y con él se le reconoce. | [X-Ray Mag](https://xray-mag.com/content/tagging-whale-sharks) · [estudio en PMC](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC1781941/) | Comprobado |
 | UT2 | "Cuentan que" hay uno enorme llamado Old Tom; hoy la gente le dice así a cualquiera. | [Islands](https://www.islands.com/life-utila) | Comprobado como **leyenda** |
 | UT3 | Guías locales para verlos: una lancha a la vez, 8 personas como máximo, entrar sin ruido, no tocar, no montar, no cerrarle el paso, sin flash. | [X-Ray Mag](https://xray-mag.com/content/tagging-whale-sharks) | Comprobado, pero el artículo es viejo: no decir que es la ley de hoy |
-| UT4 | La iguana *Ctenosaura bakeri* solo vive en Utila. Habita en el manglar, pone sus huevos en la playa y está en peligro crítico. | [Wikipedia](https://en.wikipedia.org/wiki/Ctenosaura_bakeri) | Comprobado; mejor respaldarlo con otra fuente |
+| UT4 | La iguana *Ctenosaura bakeri* solo vive en Utila. Habita en el manglar, pone sus huevos en la playa y está en peligro crítico. | [Wikipedia](https://en.wikipedia.org/wiki/Ctenosaura_bakeri) · [Rough Guides](https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station) (solo en Utila) | Comprobado; manglar y playa, solo Wikipedia |
 
 **Por confirmar, no se usa:** 479 encuentros entre 1999 y 2011 (Fox y otros, 2013, [DOI](https://doi.org/10.1111/jfb.12195)); la distancia mínima en metros; el nombre y el ancho de los canales del manglar. El cuadro 15 es un canal genérico, no uno en particular.
 
@@ -43,7 +43,7 @@ Regla: sin respaldo no se usa. Las leyendas van solo como "Cuentan que…".
 | GU1 | La mayoría de la gente vive en el cayo Bonacca: casas sobre pilotes, calles angostas y sin carros. Le dicen "la Venecia de Honduras". | [La Prensa](https://www.laprensa.hn/fotogalerias/honduras/guanaja-bonacca-cayo-crisis-politica-honduras-IK29760954) | Comprobado |
 | GU2 | El huracán Mitch, en 1998, destruyó 1.044 hectáreas de pinar en Guanaja. | [ESNACIFOR-USAID, SAF 2002](https://studio.m-anage.com/ams/2002SAF/webprogram/Paper44426.html) | Comprobado |
 | GU3 | Se resembraron 334 hectáreas entre 1999 y 2000 **con semilla de Guanaja reunida años antes del huracán**: más de 264.000 plantas. | Misma fuente | Comprobado |
-| GU4 | Colón pasó cerca en 1502. Se cuenta que la llamó Isla de los Pinos. | [La Prensa](https://www.laprensa.hn/fotogalerias/honduras/guanaja-bonacca-cayo-crisis-politica-honduras-IK29760954) · [Wikipedia](https://en.wikipedia.org/wiki/Guanaja) | Comprobado |
+| GU4 | Colón llegó a Guanaja en 1502 y la llamó Isla de los Pinos. | [La Prensa](https://www.laprensa.hn/fotogalerias/honduras/guanaja-bonacca-cayo-crisis-politica-honduras-IK29760954) · [Wikipedia](https://en.wikipedia.org/wiki/Guanaja) | Comprobado |
 | GU5 | En 2021 un incendio dañó parte del pueblo y se reconstruyó. | [La Prensa](https://www.laprensa.hn/fotogalerias/honduras/guanaja-bonacca-cayo-crisis-politica-honduras-IK29760954) | Comprobado; no entra en el guion |
 
 **Matiz de GU2:** Mr. Wes dice "ya no había pinos" porque así lo recuerda él. En la ficha va el dato exacto: murió la mayor parte del bosque maduro, no todo.
