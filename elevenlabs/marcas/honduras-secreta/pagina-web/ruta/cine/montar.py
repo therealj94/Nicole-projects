@@ -63,12 +63,13 @@ def voces(c, l):
     """'corte' separa una voz en dos partes para calzar la pausa con el gesto; 'solo' usa nada más el principio de la frase."""
     o = []
     for v in c['voces']:
+        if v.get('mudo'): continue                              # solo subtítulo: la voz de Rosa va como 'frase', sin procesar
         f = fvoz(v['id'], l)
         if not os.path.exists(f): print('falta la voz', v['id'], l); continue
         t = v.get('t_' + l, v['t']); g = v.get('g', 1); q = grupo(v['id'])
         if 'corte' in v:
             a, b = v['corte'][l]; o += [(f, t, 0, a, g, q), (f, v.get('t2_' + l, v['t2']), b, 99, g, q)]
-        else: o.append((f, t, 0, v['solo'][l] if 'solo' in v else 99, g, q))
+        else: o.append((f, t, v.get('ini', 0), v['solo'][l] if 'solo' in v else 99, g, q))      # ini: salta el aire del principio
     return o
 
 def audio(cid, c, l):

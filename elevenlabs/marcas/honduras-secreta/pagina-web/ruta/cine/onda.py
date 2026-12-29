@@ -7,6 +7,7 @@ onda(entrada, salida, cfg) con cfg:
          'apaga' (el verde del jade se va apagando: k = [[segundo, fuerza 0-1], ...], zona = [x0,y0,x1,y1])
   forma  'radial' desde (cx, cy) o 'baja' (de arriba hacia abajo, como pintura que escurre)
   t0, t1 inicio y fin del recorrido; r0, r1 radio inicial y final (en alturas de cuadro; aplana = achatado por la perspectiva)
+  gente  elipses [[cx, cy, rx, ry], ...] que conservan su color aunque alrededor esté gris
   luz    color de la cresta en BGR (por defecto verde y oro)
   verde  True conserva el verde brillante del jade"""
 import subprocess as sp
@@ -50,6 +51,8 @@ def onda(ent, sal, c):
     zona = np.ones((H, W), np.float32)
     for x0, y0, x1, y1 in c.get('fuera', []): zona[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 0
     zona = cv2.GaussianBlur(zona, (0, 0), 6); n = 0
+    gente = np.zeros((H, W), np.float32)                          # elipses [cx, cy, rx, ry] que siempre conservan su color
+    for cx, cy, rx, ry in c.get('gente', []): gente = np.maximum(gente, 1 - suave(.86, 1.14, np.hypot((x / W - cx) / rx, (y / H - cy) / ry)))
     while True:
         b = lee.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
@@ -79,6 +82,8 @@ def onda(ent, sal, c):
                 m = 1 - dentro * pared * c.get('fuerza', .92)
             viva = suave(0, .06, p) * (1 - suave(.93, 1, p))
             brillo = np.exp(-((d - r) / (borde * .8)) ** 2) * viva
+        m = np.maximum(m, gente)
+        if c['modo'] in ('vuelve', 'quita') and c.get('fuera'): m = np.maximum(m, 1 - zona)
         if c.get('verde'):
             v = suave(.05, .2, f[..., 1] - np.maximum(f[..., 0], f[..., 2])) * suave(.5, .75, f[..., 1])
             m = np.maximum(m, cv2.GaussianBlur(v, (0, 0), 4))
