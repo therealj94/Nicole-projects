@@ -14,6 +14,20 @@
     "b": 1648487
    },
    "sigue": []
+  },
+  {
+   "id": "cop_girasoles",
+   "nombre": "El Paseo de los Girasoles",
+   "json": "data/ruta_real/cop_girasoles.json",
+   "video": {
+    "a": "vid/ruta_real/cop_girasoles_a.mp4",
+    "b": "vid/ruta_real/cop_girasoles_b.mp4"
+   },
+   "peso": {
+    "a": 6884717,
+    "b": 2483779
+   },
+   "sigue": []
   }
  ]
 }
