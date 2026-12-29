@@ -2,8 +2,10 @@
 """El color del pueblo: se va cuando se llevan el jade y vuelve en una onda. Se hace en montaje para que sea exacto y siempre igual.
 onda(entrada, salida, cfg) con cfg:
   modo   'vuelve' (gris -> color), 'quita' (color -> gris) o 'limpia' (deja en gris lo que ya casi no tiene color)
+         'pared' (solo la pared verde se apaga, de arriba hacia abajo; no toca a los personajes; fuera = zonas [x0,y0,x1,y1] que se respetan)
   forma  'radial' desde (cx, cy) o 'baja' (de arriba hacia abajo, como pintura que escurre)
   t0, t1 inicio y fin del recorrido; r0, r1 radio inicial y final (en alturas de cuadro; aplana = achatado por la perspectiva)
+  luz    color de la cresta en BGR (por defecto verde y oro)
   verde  True conserva el verde brillante del jade"""
 import subprocess as sp
 import numpy as np, cv2
@@ -27,16 +29,19 @@ def gris(f):
     return g * .95 + f * .05
 
 def onda(ent, sal, c):
+    FPS = c.get('fps', 30)
     lee = sp.Popen(['ffmpeg', '-v', 'error', '-i', ent, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=sp.PIPE)
     esc = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-threads', '4', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv',
                     '-c:v', 'libx264', '-crf', '8', '-preset', 'fast', sal], stdin=sp.PIPE)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32); rn = ruido()
     if c['modo'] != 'limpia':
-        if c.get('forma') == 'baja': d = y / H + rn * .028
+        if c['modo'] == 'pared' or c.get('forma') == 'baja': d = y / H + rn * .028
         else: d = np.hypot((x - c['cx'] * W) / H, (y - c['cy'] * H) / H / c.get('aplana', 1.)) + rn * .012
         borde = c.get('borde', .06)
-    n = 0
+    zona = np.ones((H, W), np.float32)
+    for x0, y0, x1, y1 in c.get('fuera', []): zona[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 0
+    zona = cv2.GaussianBlur(zona, (0, 0), 6); n = 0
     while True:
         b = lee.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
@@ -48,6 +53,10 @@ def onda(ent, sal, c):
             p = np.clip((t - c['t0']) / (c['t1'] - c['t0']), 0, 1); p = p ** c.get('curva', 1.4)
             r = c['r0'] + (c['r1'] - c['r0']) * p
             dentro = 1 - suave(r - borde, r + borde, d); m = dentro if c['modo'] == 'vuelve' else 1 - dentro
+            if c['modo'] == 'pared':
+                h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 0]
+                pared = cv2.GaussianBlur((suave(70, 95, h) * (1 - suave(182, 198, h))) * suave(.07, .16, sat), (0, 0), 2) * zona
+                m = 1 - dentro * pared * c.get('fuerza', .92)
             viva = suave(0, .06, p) * (1 - suave(.93, 1, p))
             brillo = np.exp(-((d - r) / (borde * .8)) ** 2) * viva
         if c.get('verde'):
@@ -55,7 +64,7 @@ def onda(ent, sal, c):
             m = np.maximum(m, cv2.GaussianBlur(v, (0, 0), 4))
         o = g + (f - g) * m[..., None]
         if c['modo'] == 'vuelve':                                 # cresta de luz verde y oro, y el color entra vivo y se asienta
-            o += brillo[..., None] * np.array([.16, .42, .30], np.float32) * (.35 + .65 * f.max(2, keepdims=True))
+            o += brillo[..., None] * np.array(c.get('luz', [.16, .42, .30]), np.float32) * (.35 + .65 * f.max(2, keepdims=True))
         elif c['modo'] == 'quita': o *= 1 - .16 * brillo[..., None]
         esc.stdin.write((np.clip(o, 0, 1) * 255 + .5).astype(np.uint8).tobytes())
     esc.stdin.close(); lee.wait()

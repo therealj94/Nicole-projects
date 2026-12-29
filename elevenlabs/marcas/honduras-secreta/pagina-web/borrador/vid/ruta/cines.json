@@ -4,7 +4,7 @@
   "subs": [
    {
     "t0": 0.05,
-    "t1": 4.7,
+    "t1": 4.6,
     "es": "Dicen que Honduras tiene un corazón… y que brilla más que el sol.",
     "en": "They say Honduras has a heart… and it shines brighter than the sun."
    },
@@ -16,7 +16,7 @@
    },
    {
     "t0": 10.1,
-    "t1": 12.82,
+    "t1": 12.8,
     "es": "¡No, no, no! ¡El Corazón de Jade!",
     "en": "No, no, no! The Heart of Jade!"
    }
@@ -27,13 +27,13 @@
   "subs": [
    {
     "t0": 0.05,
-    "t1": 3.59,
+    "t1": 3.5,
     "es": "¡Alcanzame si podés, plumero con sombrero!",
     "en": "Catch me if you can, you feather duster in a hat!"
    },
    {
     "t0": 3.75,
-    "t1": 7.83,
+    "t1": 6.7,
     "es": "¿Plumero? ¡Ahora sí te pasaste, guazalo!",
     "en": "Feather duster?! Oh, now you've crossed the line, possum!"
    }
@@ -44,7 +44,7 @@
   "subs": [
    {
     "t0": 1.65,
-    "t1": 5.58,
+    "t1": 5.5,
     "es": "Shhh… ahí está. Y hoy no se me escapa.",
     "en": "Shhh… there he is. And today, he's not getting away."
    }
@@ -55,21 +55,163 @@
   "subs": [
    {
     "t0": 1.85,
-    "t1": 4.02,
+    "t1": 3.9,
     "es": "¡Uno! Faltan cinco.",
     "en": "That's one! Five to go."
    },
    {
     "t0": 4.6,
-    "t1": 8.1,
+    "t1": 7.9,
     "es": "No entendés, pajarito… yo lo estaba escondiendo.",
     "en": "You don't understand, little bird… I was hiding it."
    },
    {
     "t0": 8.1,
-    "t1": 10.55,
+    "t1": 10.2,
     "es": "¿Escondiendo… de quién?",
     "en": "Hiding it… from who?"
+   }
+  ]
+ },
+ "oak_prologo": {
+  "dur": 32.0,
+  "subs": [
+   {
+    "t0": 5.35,
+    "t1": 11.3,
+    "es": "…y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño?",
+    "en": "…and that night the whole sea was shinin', Junior. You hearin' me, child?"
+   },
+   {
+    "t0": 12.75,
+    "t1": 14.34,
+    "es": "Ajá, abuela.",
+    "en": "Mm-hm, Granny."
+   },
+   {
+    "t0": 17.65,
+    "t1": 19.02,
+    "es": "…No importa.",
+    "en": "…Never mind."
+   },
+   {
+    "t0": 23.5,
+    "t1": 30.2,
+    "es": "Mi abuela decía que un lugar no se muere cuando se cae… se muere cuando nadie lo cuenta.",
+    "en": "My grandma used to say a place doesn't die when it falls down… it dies when nobody tells its story."
+   }
+  ]
+ },
+ "oak_robo": {
+  "dur": 12.0,
+  "subs": [
+   {
+    "t0": 6.55,
+    "t1": 8.44,
+    "es": "(risa)",
+    "en": "(laugh)"
+   }
+  ]
+ },
+ "oak_cortina": {
+  "dur": 8.4,
+  "subs": []
+ },
+ "oak_naufrago": {
+  "dur": 15.5,
+  "subs": [
+   {
+    "t0": 0.4,
+    "t1": 6.9,
+    "es": "Esto sí pasó: en 1723, el joven Philip Ashton se les escapó a los piratas aquí en Roatán.",
+    "en": "This one's true: in 1723, young Philip Ashton escaped from pirates right here on Roatán."
+   },
+   {
+    "t0": 8.1,
+    "t1": 14.3,
+    "es": "Estuvo solo, aquí mismo. Y lo sabemos… porque él lo contó.",
+    "en": "He was all alone, right here. And we know it… because he told the story."
+   }
+  ]
+ },
+ "oak_voz": {
+  "dur": 29.8,
+  "subs": [
+   {
+    "t0": 9.0,
+    "t1": 13.6,
+    "es": "(Voz de su mamá, desde el jade) Mijo… vení, ya está la comida. Se te va a enfriar.",
+    "en": "(His mama's voice, from the jade) Honey… come on, food's ready. It's gonna get cold."
+   },
+   {
+    "t0": 16.5,
+    "t1": 18.47,
+    "es": "Así sonaba mi mamá…",
+    "en": "That's how my mama sounded…"
+   },
+   {
+    "t0": 20.95,
+    "t1": 23.19,
+    "es": "Ya se me estaba olvidando.",
+    "en": "I was starting to forget."
+   }
+  ]
+ },
+ "oak_color": {
+  "dur": 29.3,
+  "subs": [
+   {
+    "t0": 1.2,
+    "t1": 4.28,
+    "es": "Guardala vos. Yo ya la oí.",
+    "en": "You keep it. I already heard her."
+   },
+   {
+    "t0": 7.3,
+    "t1": 8.67,
+    "es": "¡Buenos días, mi niño!",
+    "en": "Mornin', child!"
+   },
+   {
+    "t0": 9.1,
+    "t1": 10.91,
+    "es": "¡Buenas, buenas!",
+    "en": "Mornin'! Mornin'!"
+   },
+   {
+    "t0": 13.2,
+    "t1": 17.0,
+    "es": "¿Llorando, yo? Me entró agua.",
+    "en": "Crying? Me? I've got water in my eye."
+   },
+   {
+    "t0": 17.05,
+    "t1": 19.25,
+    "es": "Abuela… ¿me la contás otra vez?",
+    "en": "Granny… tell me it again?"
+   },
+   {
+    "t0": 20.5,
+    "t1": 22.05,
+    "es": "¿Desde el principio?",
+    "en": "From the start?"
+   },
+   {
+    "t0": 22.05,
+    "t1": 23.76,
+    "es": "Desde el principio.",
+    "en": "From the start."
+   }
+  ]
+ },
+ "oak_pierde": {
+  "dur": 5.8,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 2.91,
+    "es": "…y esa noche, todo el mar…",
+    "en": "…and that night, the whole sea was—"
    }
   ]
  }
