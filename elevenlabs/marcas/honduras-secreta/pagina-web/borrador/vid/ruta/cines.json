@@ -707,11 +707,11 @@
   ]
  },
  "mos_silencio": {
-  "dur": 7.6,
+  "dur": 7.3,
   "subs": [
    {
-    "t0": 4.1,
-    "t1": 7.38,
+    "t0": 3.95,
+    "t1": 7.23,
     "es": "Vos también lo venís oyendo desde arriba. Hacelo.",
     "en": "You've been hearing it all the way down too. You do it."
    }
@@ -832,7 +832,7 @@
   ]
  },
  "isl_olla": {
-  "dur": 18.7,
+  "dur": 17.7,
   "subs": [
    {
     "t0": 0.45,
@@ -854,7 +854,7 @@
    },
    {
     "t0": 11.25,
-    "t1": 18.47,
+    "t1": 16.51,
     "es": "Andá donde los vecinos. Traeme algo para cocinar… y algo para contar.",
     "en": "Go ask the neighbours. Bring me something to cook… and something to tell."
    }
@@ -980,7 +980,7 @@
   "subs": [
    {
     "t0": 0.3,
-    "t1": 7.79,
+    "t1": 7.95,
     "es": "Hay cosas que duele contar. Pero si no las contás, nadie sabe que volvimos a sembrar.",
     "en": "Some things hurt to tell. But if you don't tell them, nobody knows we planted again."
    },
@@ -1043,13 +1043,13 @@
   "subs": [
    {
     "t0": 0.4,
-    "t1": 3.86,
+    "t1": 3.81,
     "es": "…y entonces mi abuelo me dijo lo mismo que te digo a vos…",
     "en": "…and then my grandfather told me the same thing I'm telling you…"
    },
    {
     "t0": 5.95,
-    "t1": 7.45,
+    "t1": 7.49,
     "es": "¿Y qué pasó después?",
     "en": "And what happened next?"
    },
@@ -1114,46 +1114,46 @@
   ]
  },
  "isl_ut_cierra": {
-  "dur": 12.6,
+  "dur": 9.0,
   "subs": [
    {
-    "t0": 0.5,
-    "t1": 7.01,
+    "t0": 0.9,
+    "t1": 4.04,
     "es": "Es él… Este lo dibujó mi papá.",
     "en": "It's him… My father drew this one."
    },
    {
-    "t0": 7.7,
-    "t1": 8.51,
+    "t0": 4.5,
+    "t1": 5.31,
     "es": "¿Y ahora?",
     "en": "And now?"
    },
    {
-    "t0": 8.95,
-    "t1": 10.54,
+    "t0": 5.75,
+    "t1": 7.34,
     "es": "Ahora paso la página.",
     "en": "Now I turn the page."
    }
   ]
  },
  "isl_mesa": {
-  "dur": 19.0,
+  "dur": 17.95,
   "subs": [
    {
-    "t0": 5.35,
-    "t1": 9.94,
+    "t0": 0.5,
+    "t1": 5.09,
     "es": "¡Mijos… vengan, ya está la comida! ¡Se les va a enfriar!",
     "en": "Kids… come on, food's ready! It's gonna get cold!"
    },
    {
-    "t0": 12.75,
-    "t1": 15.55,
+    "t0": 7.9,
+    "t1": 10.5,
     "es": "Estaría orgullosa de esa sopa.",
     "en": "She'd be proud of that soup."
    },
    {
-    "t0": 15.55,
-    "t1": 17.26,
+    "t0": 10.5,
+    "t1": 12.21,
     "es": "Le falta sal.",
     "en": "It needs salt."
    }

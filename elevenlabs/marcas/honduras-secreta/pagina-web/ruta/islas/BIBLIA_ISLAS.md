@@ -65,7 +65,7 @@ Samuel sostiene la cuerda del ancla.
 | # | Lugar (cuadro) | Qué se juega | s |
 |---|---|---|---|
 | 1 | Half Moon Bay (9) | Encender las primeras boyas pasando a su lado. Remos y tablas sueltas para esquivar. | 15 |
-| 2 | Canal de arena entre corales (10) | Boyas a izquierda y derecha: elegir la línea. El canal está marcado; salirse frena, no golpea nada. | 20 |
+| 2 | Canal de arena entre corales (10) | Boyas a izquierda y derecha del mismo camino: moverse hacia cada una al pasar. El canal está marcado; salirse frena, no golpea nada. | 20 |
 | 3 | Borde del arrecife (11) | Últimas boyas, cada vez más separadas. La goleta aparece al fondo. | 15 |
 
 **Dato mientras se juega:** "Una boya así evita que el ancla caiga en el arrecife. En Roatán las ponen desde 2005." *(WE1)*
@@ -172,9 +172,9 @@ Nora abre un cuaderno viejo en su lancha.
 |---|---|---|---|
 | 1 | Canal del manglar (15) | Seguir los primeros puntos de luz sin rozar raíces. | 15 |
 | 2 | Salida al mar (16) | El agua que hierve de peces marca hacia dónde ir. Se apaga el motor antes de llegar. | 15 |
-| 3 | Mar abierto, bajo el agua (17, 18) | Buceo: juntar luces **por fuera de un círculo suave** alrededor del animal, siempre a su lado, nunca enfrente. | 25 |
+| 3 | Mar abierto, bajo el agua (17, 18) | Buceo hacia adelante: Old Tom nada recto, en la misma dirección y a un costado. Se juntan las luces que deja en el camino. **No se le da la vuelta.** Su costado queda fuera del camino jugable. | 25 |
 
-**Reglas de respeto dentro del juego** *(UT3)*: no se toca, no se monta, no se le cierra el paso, se entra despacio y sin flash. La distancia del círculo es de juego: no se dice en metros, porque no encontramos una cifra confirmada.
+**Reglas de respeto dentro del juego** *(UT3)*: no se toca, no se monta, no se le cierra el paso, se entra despacio y sin flash. La distancia es de juego: no se dice en metros, porque no encontramos una cifra confirmada.
 
 ### Cierre `isl_ut_cierra` (14 s, cuadro 19)
 Las manchas vuelven a encenderse. Nora compara con su cuaderno.
@@ -190,6 +190,9 @@ Las manchas vuelven a encenderse. Nora compara con su cuaderno.
 
 ## 5 · Cierre común: "La olla llena" (`isl_mesa`, 28 s, cuadros 26 y 27)
 Se abre con las cuatro paradas completas. Noche en Oak Ridge.
+
+> **Ya montada (18 s) en otro orden:** primero la llamada, el silencio y "Le falta sal" (3 a 6); después la mesa llena y el gris que se deshace (1 y 2). Así Miss Ivy no salta de la mesa a la olla. El grito va para todos.
+
 1. La mesa larga. Yeyo cuenta con las manos, Samuel dibuja un coral, Nora pasa su cuaderno, Mr. Wes habla y Junior **no mira la pantalla**. Voces mezcladas, risas.
 2. En el mar, un hilo gris busca por dónde entrar. No hay ningún silencio. Se deshace.
 3. Don Guazalo ve que Junior y Colmillín siguen en la orilla y grita, sin pensarlo: **"¡Mijos… vengan, ya está la comida! ¡Se les va a enfriar!"**
@@ -203,12 +206,14 @@ Se abre con las cuatro paradas completas. Noche en Oak Ridge.
 ---
 
 ## Qué pide de programación
+**Regla del motor:** siempre se avanza con el video. No hay parar, girar libre, rodear ni elegir entre dos caminos. Agacharse = deslizar hacia abajo; bucear = mismo control con aspecto submarino. La cinemática que entra o sale del juego empalma con la cámara de frente, detrás del personaje.
+
 | Parada | Ya existe | Nuevo |
 |---|---|---|
 | Todas | Avance continuo, modos `agua` y `vuelo`, efecto `gris`/`onda`, postales | Mapa de paradas opcionales y contador de cuatro ingredientes |
 | Punta Gorda | Cayuco 3D | Ondas al ritmo del tambor, cayucos que siguen al jugador, bruma lateral |
 | West End | Tabla, recoger objetos | Boyas que se encienden y goleta que se acerca como reloj |
-| Utila | Modo `agua` | **Lo más nuevo:** modo buceo (moverse en dos ejes dentro de la burbuja) y círculo de respeto |
+| Utila | Modo `agua` | Buceo: el mismo control de siempre con aspecto submarino (bajar = deslizar hacia abajo). Old Tom avanza en paralelo, fuera del camino |
 | Guanaja | Modo `vuelo` | Juntar y soltar semillas; claros que recuperan el color |
 
 **Por costo, de menor a mayor:** West End, Punta Gorda, Guanaja, Utila. West End va primero también en la historia.
@@ -216,6 +221,7 @@ Se abre con las cuatro paradas completas. Noche en Oak Ridge.
 **Al animar:** el último cuadro de un tramo es el primero del siguiente. Hoy son lugares sueltos: faltan los cuadros puente entre tramos.
 
 ## Ids
+Cinemáticas ya montadas: `cine/CINE_ISLAS.md`.
 Prefijo `isl_`. Cuadros: `islas/cuadros/`. La hoja se rehace con `python3 hoja_islas.py`.
 
 ## Pendiente

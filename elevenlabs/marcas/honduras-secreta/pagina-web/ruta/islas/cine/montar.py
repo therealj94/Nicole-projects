@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Montaje y mezcla de las cinemáticas de Islas de la Bahía (copia de ruta/cine/montar.py; solo cambia rutas y cómo se guarda cines.json).
 uso: python3 montar.py CARPETA_TOMAS CARPETA_TRABAJO [id ...]
-CARPETA_TOMAS contiene ap_1.mp4 … fi_4.mp4 (1080p de Seedance). Los tiempos están en edl.json.
+CARPETA_TOMAS contiene las tomas ya pasadas por logos.py (720p, 24 cuadros). Los tiempos están en edl.json.
 EDL=ruta/al/edl.json usa otro guion de montaje; los sonidos y voces de Copán se buscan también en ruta/copan/audio/."""
 import json, os, re, subprocess as sp, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); PW = os.path.abspath(AQUI + '/../../..')
 sys.path.insert(0, PW + '/ruta/cine'); from onda import onda
+sys.path.insert(0, AQUI); from lento import lento
 CIN = AQUI + '/snd/'; SND = PW + '/borrador/snd/ruta/'; OUT = PW + '/borrador/vid/ruta/'; COP = PW + '/ruta/copan/audio/'
 TOMAS, W = sys.argv[1], sys.argv[2]; os.makedirs(W, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 RE = os.path.abspath(os.environ.get('EDL', AQUI + '/edl.json')); EDL = json.load(open(RE))
 VOC = {**(json.load(open(COP + 'voces.json')) if os.path.exists(COP + 'voces.json') else {}), **json.load(open(SND + 'voces.json'))}
+for x in json.load(open(AQUI + '/voces_islas.json')):              # textos aprobados; las duraciones se miden del archivo
+    if all(os.path.exists(f"{SND}{x['id']}_{l}.mp3") for l in ('es', 'en')): VOC.setdefault(x['id'], {**x, **{'dur_' + l: float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f"{SND}{x['id']}_{l}.mp3"])) for l in ('es', 'en')}})
 def busca(*c): return next((x for x in c if os.path.exists(x)), c[0])
 def fvoz(i, l): return f'{SND}{i}_{l}.mp3'
 def fmus(n): return busca(f'{SND}mus/{n}.mp3', f'{COP}mus/{n}.mp3')
@@ -28,7 +31,9 @@ def imagen(cid, c):
         # Seedance entrega 24 fps. A 1,25x cada cuadro original es un cuadro a 30 fps: nítido y sin inventar nada (tomas de acción).
         # Las tomas lentas conservan su velocidad y se interpolan.
         # Las escenas con fps 24 usan cada cuadro tal como salió: es el ritmo del cine y no inventa cuadros en la lluvia.
-        if F == 24: vf = [f"trim=start={s['ini']}", f'setpts=(PTS-STARTPTS)/{v}', 'fps=24', 'scale=720:1280:flags=lanczos', 'setsar=1']
+        ent, ini = f"{TOMAS}/{s['f']}.mp4", s['ini']
+        if F == 24 and v < 1: lento(ent, o + '.l.mp4', ini, n, v); ent, ini, v = o + '.l.mp4', 0, 1.0
+        if F == 24: vf = [f"trim=start={ini}", f'setpts=(PTS-STARTPTS)/{v}', 'fps=24', 'scale=720:1280:flags=lanczos', 'setsar=1']
         elif v == 1.25: vf = [f"trim=start={s['ini']}", 'setpts=N/30/TB', 'fps=30', 'scale=720:1280:flags=lanczos', 'setsar=1']
         else: vf = [f"trim=start={s['ini']}", f"setpts=(PTS-STARTPTS)/{v}", 'scale=720:1280:flags=lanczos', 'setsar=1',
                     'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
@@ -39,10 +44,11 @@ def imagen(cid, c):
         if s.get('color'): vf += [s['color']]
         if s.get('onda'): vf += ['setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709']   # el color del pueblo se trabaja antes del etalonaje
         else: vf += [GRADO]
-        ff('-i', f"{TOMAS}/{s['f']}.mp4", *(['-r', F] if F != 30 else []), '-vf', ','.join(vf), '-frames:v', n, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', '-pix_fmt', 'yuv420p', o)
+        ff('-i', ent, *(['-r', F] if F != 30 else []), '-vf', ','.join(vf), '-frames:v', n, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', o)
         if s.get('onda'):
             onda(o, o + '.o.mp4', dict(s['onda'], fps=F, **({'voz': fmus(s['onda']['voz'][4:]) if s['onda']['voz'].startswith('mus/') else SND + s['onda']['voz']} if 'voz' in s['onda'] else {})))
-            ff('-i', o + '.o.mp4', '-vf', GRADO, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', o)
+            ff('-i', o + '.o.mp4', '-vf', GRADO, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'veryfast', o)
+        if os.path.exists(o + '.l.mp4'): os.remove(o + '.l.mp4')
         segs.append((o, s))
     inp = sum((['-i', o] for o, _ in segs), []); t = segs[0][1]['dur']
     fc = [f'[{i}]settb=1/{F},fps={F}[s{i}]' for i in range(len(segs))]; cur = '[s0]'
@@ -55,7 +61,7 @@ def imagen(cid, c):
     if c.get('entra'): fin.append(f"fade=t=in:d={c['entra']}")
     if c.get('negro'): fin.append(f"fade=t=out:st={c['negro'][0]}:d={c['negro'][1]}")
     fc.append(cur + ','.join(fin or ['null']) + '[v]')
-    ff(*inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-t', c['dur'], '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', '-pix_fmt', 'yuv420p', f'{W}/{cid}.mp4')
+    ff(*inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-t', c['dur'], '-c:v', 'libx264', '-crf', 8, '-preset', 'veryfast', '-pix_fmt', 'yuv420p', f'{W}/{cid}.mp4')
 
 def grupo(i): return 'isla' if i.startswith(('cor_ivy', 'cor_junior', 'isla_')) else 'mama' if i.startswith('cor_mama') else 'resto'
 
@@ -123,9 +129,9 @@ def main():
         cines[cid] = {'dur': c['dur'], 'subs': subs}
         if len(sys.argv) > 3 and cid not in sys.argv[3:]: continue
         if not os.environ.get('SOLO_AUDIO'):
-            imagen(cid, c)
+            if not (os.environ.get('REUSA') and os.path.exists(f'{W}/{cid}.mp4')): imagen(cid, c)      # REUSA=1: no repite la imagen ya armada
             kb = int((c['mb'] * 8e6 / c['dur'] - (96000 if c.get('pistas') else 128000)) / 1000)
-            x = ['-c:v', 'libx264', '-preset', 'slower', '-b:v', f'{kb}k', '-maxrate', f'{int(kb * 1.8)}k', '-bufsize', f'{kb * 2}k', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', c.get('fps', 30), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', f'{W}/{cid}']
+            x = ['-c:v', 'libx264', '-preset', 'medium', '-b:v', f'{kb}k', '-maxrate', f'{int(kb * 1.8)}k', '-bufsize', f'{kb * 2}k', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-r', c.get('fps', 30), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', f'{W}/{cid}']
             ff('-i', f'{W}/{cid}.mp4', *x, '-pass', 1, '-an', '-f', 'null', '/dev/null'); ff('-i', f'{W}/{cid}.mp4', *x, '-pass', 2, '-an', f'{W}/{cid}_v.mp4')
             ff('-ss', c['poster'], '-i', f'{W}/{cid}.mp4', '-frames:v', 1, '-q:v', 4, f'{OUT}{cid}.jpg')
         for l in ('es', 'en'):

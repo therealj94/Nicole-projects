@@ -1,0 +1,1307 @@
+{
+ "isl_olla": {
+  "dur": 17.7,
+  "mb": 3.54,
+  "poster": 7.4,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "olla",
+    "ini": 0,
+    "dur": 6.2,
+    "vel": 0.84
+   },
+   {
+    "f": "olla",
+    "ini": 5.2,
+    "dur": 2.1,
+    "vel": 1.0
+   },
+   {
+    "f": "olla",
+    "ini": 7.3,
+    "dur": 2.95,
+    "vel": 1.0
+   },
+   {
+    "f": "olla",
+    "ini": 5.4,
+    "dur": 2.2,
+    "vel": 0.8,
+    "zoom": 1.55,
+    "foco": [
+     0.33,
+     0.36
+    ]
+   },
+   {
+    "f": "olla",
+    "ini": 5.6,
+    "dur": 1.4,
+    "vel": 0.9,
+    "zoom": 1.5,
+    "foco": [
+     0.6,
+     0.74
+    ]
+   },
+   {
+    "f": "olla",
+    "ini": 10.1,
+    "dur": 2.85,
+    "vel": 0.66
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_olla_1",
+    "t": 0.45
+   },
+   {
+    "id": "isl_olla_2",
+    "t": 6.35
+   },
+   {
+    "id": "isl_olla_3",
+    "t": 9.2
+   },
+   {
+    "id": "isl_olla_4",
+    "t": 11.25
+   }
+  ],
+  "fx": [
+   {
+    "f": "muelle_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 18.7,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.2,
+    "hasta": 18.7,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "gaviotas",
+    "t": 0.1,
+    "v": 0.15
+   },
+   {
+    "f": "tuerca_olla",
+    "t": 8.35,
+    "v": 0.8
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_guitarra",
+    "t": 11.4,
+    "hasta": 18.7,
+    "v": 0.3,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_we_entra": {
+  "dur": 16.2,
+  "mb": 3.24,
+  "poster": 6.8,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "we_entra",
+    "ini": 0,
+    "dur": 2.7,
+    "vel": 1.0
+   },
+   {
+    "f": "we_entra",
+    "ini": 2.7,
+    "dur": 2.3,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.3,
+     0.42
+    ]
+   },
+   {
+    "f": "we_entra",
+    "ini": 5.0,
+    "dur": 4.15,
+    "vel": 0.62,
+    "zoom": 1.3,
+    "foco": [
+     0.5,
+     0.42
+    ]
+   },
+   {
+    "f": "we_entra",
+    "ini": 7.7,
+    "dur": 1.15,
+    "vel": 1.0
+   },
+   {
+    "f": "we_entra",
+    "ini": 8.7,
+    "dur": 1.25,
+    "vel": 1,
+    "zoom": 1.7,
+    "foco": [
+     0.86,
+     0.92
+    ]
+   },
+   {
+    "f": "we_entra",
+    "ini": 9.0,
+    "dur": 1.4,
+    "vel": 0.85
+   },
+   {
+    "f": "we_entra",
+    "ini": 9.0,
+    "dur": 3.25,
+    "vel": 0.6,
+    "zoom": 1.35,
+    "foco": [
+     0.5,
+     0.42
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_we_entra_1",
+    "t": 0.3,
+    "t_en": 0.1
+   },
+   {
+    "id": "isl_we_entra_2",
+    "t": 2.8
+   },
+   {
+    "id": "isl_we_entra_3",
+    "t": 5.1
+   },
+   {
+    "id": "isl_we_entra_4",
+    "t": 9.25
+   },
+   {
+    "id": "isl_we_entra_5",
+    "t": 12.9
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 16.2,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "casco_cruje",
+    "t": 0.4,
+    "v": 0.25
+   },
+   {
+    "f": "alas_bate",
+    "t": 0,
+    "v": 0.5
+   },
+   {
+    "f": "cuerda_cruje",
+    "t": 2.7,
+    "v": 0.5
+   },
+   {
+    "f": "color_vuelve",
+    "t": 10.3,
+    "v": 0.22
+   },
+   {
+    "f": "pueblo_apaga",
+    "t": 14.2,
+    "v": 0.22
+   }
+  ],
+  "musica": [
+   {
+    "f": "arrecife",
+    "t": 10.1,
+    "hasta": 13.0,
+    "v": 0.22,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_we_mision": {
+  "dur": 5.0,
+  "mb": 1.0,
+  "poster": 4.2,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "we_mision",
+    "ini": 0,
+    "dur": 5.0,
+    "vel": 1.0
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_we_mision_1",
+    "t": 0.25
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 5,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "bajo_agua",
+    "t": 0,
+    "v": 0.12,
+    "hasta": 5,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "isl_boya_enciende",
+    "t": 2.55,
+    "v": 0.7
+   },
+   {
+    "f": "isl_boya_enciende",
+    "t": 3.0,
+    "v": 0.5,
+    "tono": 1.12
+   },
+   {
+    "f": "isl_boya_enciende",
+    "t": 3.75,
+    "v": 0.4,
+    "tono": 1.26
+   }
+  ],
+  "musica": [
+   {
+    "f": "arrecife",
+    "t": 0,
+    "hasta": 5,
+    "v": 0.25,
+    "sube": 0.2,
+    "cola": 0.5
+   }
+  ]
+ },
+ "isl_we_cierra": {
+  "dur": 12.35,
+  "mb": 2.47,
+  "poster": 5.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "we_cierra_a",
+    "ini": 0,
+    "dur": 3.6,
+    "vel": 1.0
+   },
+   {
+    "f": "we_cierra_b",
+    "ini": 0.3,
+    "dur": 4.95,
+    "vel": 0.85
+   },
+   {
+    "f": "we_cierra_b",
+    "ini": 4.5,
+    "dur": 3.8,
+    "vel": 0.9,
+    "zoom": 1.6,
+    "foco": [
+     0.3,
+     0.36
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_we_cierra_1",
+    "t": 4.2
+   },
+   {
+    "id": "isl_we_cierra_2",
+    "t": 7.35
+   },
+   {
+    "id": "isl_we_cierra_3",
+    "t": 8.95
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 12.35,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "bajo_agua",
+    "t": 0,
+    "v": 0.15,
+    "hasta": 3.6,
+    "sube": 0.4,
+    "cola": 0.3
+   },
+   {
+    "f": "casco_cruje",
+    "t": 0.6,
+    "v": 0.3
+   },
+   {
+    "f": "cuerda_cruje",
+    "t": 8.6,
+    "v": 0.6
+   },
+   {
+    "f": "cuerda_cruje",
+    "t": 10.6,
+    "v": 0.45,
+    "tono": 1.15
+   },
+   {
+    "f": "gaviotas",
+    "t": 3.8,
+    "v": 0.12
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_guitarra",
+    "t": 0.2,
+    "hasta": 9.0,
+    "v": 0.32,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_gu_entra": {
+  "dur": 16.95,
+  "mb": 3.39,
+  "poster": 6.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "gu_entra",
+    "ini": 0,
+    "dur": 4.7,
+    "vel": 1.0
+   },
+   {
+    "f": "gu_entra",
+    "ini": 4.7,
+    "dur": 4.2,
+    "vel": 0.67,
+    "zoom": 1.35,
+    "foco": [
+     0.36,
+     0.5
+    ]
+   },
+   {
+    "f": "gu_entra",
+    "ini": 1.1,
+    "dur": 2.6,
+    "vel": 0.8,
+    "zoom": 2.3,
+    "foco": [
+     0.53,
+     0.8
+    ]
+   },
+   {
+    "f": "gu_entra",
+    "ini": 7.5,
+    "dur": 3.5,
+    "vel": 0.72
+   },
+   {
+    "f": "gu_entra",
+    "ini": 10.05,
+    "dur": 1.95,
+    "vel": 1.0
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_gu_entra_1",
+    "t": 0.9
+   },
+   {
+    "id": "isl_gu_entra_2",
+    "t": 3.1
+   },
+   {
+    "id": "isl_gu_entra_3",
+    "t": 4.95
+   },
+   {
+    "id": "isl_gu_entra_4",
+    "t": 11.65
+   },
+   {
+    "id": "isl_gu_entra_5",
+    "t": 13.2
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.18,
+    "hasta": 16.95,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "viento_loop",
+    "t": 5.0,
+    "v": 0.18,
+    "hasta": 16.95,
+    "sube": 3,
+    "cola": 0.5
+   },
+   {
+    "f": "madera_cruje",
+    "t": 6.2,
+    "v": 0.15
+   },
+   {
+    "f": "rafaga",
+    "t": 15.0,
+    "v": 0.7
+   },
+   {
+    "f": "isl_semillas",
+    "t": 15.2,
+    "v": 0.9
+   }
+  ],
+  "musica": [
+   {
+    "f": "oakridge_gris",
+    "t": 5.0,
+    "hasta": 15.0,
+    "v": 0.45,
+    "sube": 2,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_gu_mision": {
+  "dur": 5.8,
+  "mb": 1.16,
+  "poster": 4.2,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "gu_mision",
+    "ini": 0,
+    "dur": 5.8,
+    "vel": 0.85
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_gu_mision_1",
+    "t": 0.25
+   }
+  ],
+  "fx": [
+   {
+    "f": "viento_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 5.8,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "alas_bate",
+    "t": 0.3,
+    "v": 0.35
+   },
+   {
+    "f": "isl_semillas",
+    "t": 0.5,
+    "v": 0.6
+   },
+   {
+    "f": "isl_semillas",
+    "t": 2.6,
+    "v": 0.5
+   },
+   {
+    "f": "color_vuelve",
+    "t": 1.9,
+    "v": 0.25
+   }
+  ],
+  "musica": [
+   {
+    "f": "mapa",
+    "t": 0,
+    "hasta": 5.8,
+    "v": 0.22,
+    "sube": 0.2,
+    "cola": 0.5
+   }
+  ]
+ },
+ "isl_gu_cierra": {
+  "dur": 14.6,
+  "mb": 2.92,
+  "poster": 9.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "gu_cierra",
+    "ini": 0,
+    "dur": 1.8,
+    "vel": 0.8,
+    "zoom": 1.6,
+    "foco": [
+     0.42,
+     0.8
+    ]
+   },
+   {
+    "f": "gu_cierra",
+    "ini": 1.5,
+    "dur": 3.7,
+    "vel": 0.84
+   },
+   {
+    "f": "gu_cierra",
+    "ini": 3.2,
+    "dur": 2.3,
+    "vel": 0.8,
+    "zoom": 2.0,
+    "foco": [
+     0.75,
+     0.71
+    ]
+   },
+   {
+    "f": "gu_cierra",
+    "ini": 5.0,
+    "dur": 4.2,
+    "vel": 0.78
+   },
+   {
+    "f": "gu_cierra",
+    "ini": 8.45,
+    "dur": 2.6,
+    "vel": 0.95,
+    "zoom": 1.2,
+    "foco": [
+     0.58,
+     0.55
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_gu_cierra_1",
+    "t": 0.3
+   },
+   {
+    "id": "isl_gu_cierra_2",
+    "t": 7.95
+   },
+   {
+    "id": "isl_gu_cierra_3",
+    "t": 12.3
+   }
+  ],
+  "fx": [
+   {
+    "f": "selva_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 14.6,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "viento_loop",
+    "t": 0,
+    "v": 0.1,
+    "hasta": 14.6,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "tierra_manos",
+    "t": 0,
+    "v": 0.7
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_guitarra",
+    "t": 0.5,
+    "hasta": 12.0,
+    "v": 0.3,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_pg_entra": {
+  "dur": 17.8,
+  "mb": 3.56,
+  "poster": 8.6,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "pg_entra",
+    "ini": 0,
+    "dur": 5.25,
+    "vel": 0.62
+   },
+   {
+    "f": "pg_entra",
+    "ini": 3.3,
+    "dur": 3.0,
+    "vel": 0.75
+   },
+   {
+    "f": "pg_entra",
+    "ini": 1.2,
+    "dur": 2.05,
+    "vel": 0.75,
+    "zoom": 1.55,
+    "foco": [
+     0.42,
+     0.62
+    ]
+   },
+   {
+    "f": "pg_entra",
+    "ini": 5.7,
+    "dur": 3.1,
+    "vel": 0.68
+   },
+   {
+    "f": "pg_entra",
+    "ini": 7.8,
+    "dur": 4.4,
+    "vel": 0.95
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_pg_entra_1",
+    "t": 0.15
+   },
+   {
+    "id": "isl_pg_entra_2",
+    "t": 5.3
+   },
+   {
+    "id": "isl_pg_entra_3",
+    "t": 10.35
+   },
+   {
+    "id": "isl_pg_entra_4",
+    "t": 13.65
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 17.8,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "viento_loop",
+    "t": 5,
+    "v": 0.12,
+    "hasta": 17.8,
+    "sube": 2,
+    "cola": 0.5
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 16.2,
+    "v": 0.35
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 16.95,
+    "v": 0.45
+   }
+  ],
+  "musica": [
+   {
+    "f": "oakridge_gris",
+    "t": 5.2,
+    "hasta": 15.2,
+    "v": 0.35,
+    "sube": 2,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_pg_mision": {
+  "dur": 6.6,
+  "mb": 1.32,
+  "poster": 3.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "pg_mision",
+    "ini": 0,
+    "dur": 6.6,
+    "vel": 0.75
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_pg_mision_1",
+    "t": 0.3
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_mar_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 6.6,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "remo",
+    "t": 1.3,
+    "v": 0.3
+   },
+   {
+    "f": "remo",
+    "t": 4.1,
+    "v": 0.25
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 0.05,
+    "v": 0.4
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 0.7,
+    "v": 0.2
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 1.0,
+    "v": 0.3
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 1.65,
+    "v": 0.4
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 2.3,
+    "v": 0.2
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 2.6,
+    "v": 0.3
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 3.25,
+    "v": 0.4
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 3.9,
+    "v": 0.2
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 4.2,
+    "v": 0.3
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 4.85,
+    "v": 0.35
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 6.1,
+    "v": 0.5
+   }
+  ],
+  "musica": []
+ },
+ "isl_pg_cierra": {
+  "dur": 14.35,
+  "mb": 2.87,
+  "poster": 2.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "pg_cierra",
+    "ini": 0,
+    "dur": 7.5,
+    "vel": 1.0
+   },
+   {
+    "f": "pg_cierra",
+    "ini": 7.5,
+    "dur": 3.05,
+    "vel": 0.55,
+    "zoom": 1.35,
+    "foco": [
+     0.25,
+     0.72
+    ]
+   },
+   {
+    "f": "pg_cierra",
+    "ini": 9.0,
+    "dur": 2.2,
+    "vel": 0.45,
+    "zoom": 1.6,
+    "foco": [
+     0.86,
+     0.72
+    ]
+   },
+   {
+    "f": "pg_cierra",
+    "ini": 4.4,
+    "dur": 1.6,
+    "vel": 1.0
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_pg_cierra_1",
+    "t": 0.4
+   },
+   {
+    "id": "isl_pg_cierra_2",
+    "t": 5.95
+   },
+   {
+    "id": "isl_pg_cierra_3",
+    "t": 8.0
+   },
+   {
+    "id": "isl_pg_cierra_4",
+    "t": 10.6
+   }
+  ],
+  "fx": [
+   {
+    "f": "fogata_loop",
+    "t": 0,
+    "v": 0.5,
+    "hasta": 14.35,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.2,
+    "hasta": 14.35,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 14.35,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 13.45,
+    "v": 0.35
+   },
+   {
+    "f": "isl_tambor_golpe",
+    "t": 13.75,
+    "v": 0.45
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_guitarra",
+    "t": 0.3,
+    "hasta": 10.0,
+    "v": 0.22,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_ut_entra": {
+  "dur": 12.85,
+  "mb": 2.57,
+  "poster": 4.0,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "ut_entra",
+    "ini": 0,
+    "dur": 4.25,
+    "vel": 0.82
+   },
+   {
+    "f": "ut_entra",
+    "ini": 3.5,
+    "dur": 1.7,
+    "vel": 1.0
+   },
+   {
+    "f": "ut_entra",
+    "ini": 5.3,
+    "dur": 2.2,
+    "vel": 0.78
+   },
+   {
+    "f": "ut_entra",
+    "ini": 7.0,
+    "dur": 4.7,
+    "vel": 0.63
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_ut_entra_1",
+    "t": 0.3
+   },
+   {
+    "id": "isl_ut_entra_2",
+    "t": 4.45
+   },
+   {
+    "id": "isl_ut_entra_3",
+    "t": 6.1
+   },
+   {
+    "id": "isl_ut_entra_4",
+    "t": 8.3
+   },
+   {
+    "id": "isl_ut_entra_5",
+    "t": 10.75
+   }
+  ],
+  "fx": [
+   {
+    "f": "manglar_loop",
+    "t": 0,
+    "v": 0.45,
+    "hasta": 12.85,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "hoja_pagina",
+    "t": 1.2,
+    "v": 0.35
+   }
+  ],
+  "musica": [
+   {
+    "f": "oakridge_gris",
+    "t": 7.8,
+    "hasta": 12.8,
+    "v": 0.3,
+    "sube": 1,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_ut_mision": {
+  "dur": 6.2,
+  "mb": 1.24,
+  "poster": 5.4,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "ut_mision",
+    "ini": 0,
+    "dur": 6.2,
+    "vel": 0.8
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_ut_mision_1",
+    "t": 0.2
+   }
+  ],
+  "fx": [
+   {
+    "f": "bajo_agua",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 6.2,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "isl_burbuja_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 6.2,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "combo_1",
+    "t": 2.9,
+    "v": 0.15
+   },
+   {
+    "f": "combo_2",
+    "t": 3.6,
+    "v": 0.15
+   },
+   {
+    "f": "combo_3",
+    "t": 4.4,
+    "v": 0.15
+   },
+   {
+    "f": "combo_4",
+    "t": 5.2,
+    "v": 0.15
+   }
+  ],
+  "musica": [
+   {
+    "f": "arrecife",
+    "t": 0,
+    "hasta": 6.2,
+    "v": 0.2,
+    "sube": 0.3,
+    "cola": 0.6
+   }
+  ]
+ },
+ "isl_ut_cierra": {
+  "dur": 9.0,
+  "mb": 1.8,
+  "poster": 6.2,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "ut_cierra",
+    "ini": 0,
+    "dur": 9.0,
+    "vel": 1.0
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_ut_cierra_1",
+    "t": 0.9
+   },
+   {
+    "id": "isl_ut_cierra_2",
+    "t": 4.5
+   },
+   {
+    "id": "isl_ut_cierra_3",
+    "t": 5.75
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 9,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "hoja_pagina",
+    "t": 7.1,
+    "v": 0.8
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_guitarra",
+    "t": 0.3,
+    "hasta": 9,
+    "v": 0.32,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "isl_mesa": {
+  "dur": 17.95,
+  "mb": 4,
+  "poster": 2.5,
+  "entra": 0.25,
+  "cola": 0.4,
+  "fps": 24,
+  "tomas": [
+   {
+    "f": "mesa_b",
+    "ini": 0,
+    "dur": 11.95,
+    "vel": 1.0
+   },
+   {
+    "f": "mesa_a",
+    "ini": 0,
+    "dur": 6.0,
+    "vel": 0.99
+   }
+  ],
+  "voces": [
+   {
+    "id": "isl_mesa_1",
+    "t": 0.5
+   },
+   {
+    "id": "isl_mesa_2",
+    "t": 7.9
+   },
+   {
+    "id": "isl_mesa_3",
+    "t": 10.5
+   }
+  ],
+  "fx": [
+   {
+    "f": "olas_loop",
+    "t": 0,
+    "v": 0.2,
+    "hasta": 17.95,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.25,
+    "hasta": 17.95,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "cocina_loop",
+    "t": 0,
+    "v": 0.2,
+    "hasta": 12,
+    "sube": 0.4,
+    "cola": 0.5
+   },
+   {
+    "f": "mos_risas",
+    "t": 11.85,
+    "v": 0.5
+   },
+   {
+    "f": "mesa_voces",
+    "t": 11.8,
+    "v": 0.6,
+    "hasta": 17.95,
+    "sube": 0.3,
+    "cola": 0.8
+   },
+   {
+    "f": "viento_loop",
+    "t": 13.0,
+    "v": 0.18,
+    "hasta": 16.0,
+    "sube": 1,
+    "cola": 1.2
+   },
+   {
+    "f": "color_vuelve",
+    "t": 15.2,
+    "v": 0.22
+   }
+  ],
+  "musica": [
+   {
+    "f": "tonada_completa",
+    "t": 12.1,
+    "hasta": 17.95,
+    "v": 0.32,
+    "sube": 0.5,
+    "cola": 1.2
+   }
+  ]
+ }
+}
