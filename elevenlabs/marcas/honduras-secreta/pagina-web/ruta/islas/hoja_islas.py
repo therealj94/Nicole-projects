@@ -47,8 +47,8 @@ def envuelve(d,t,fo,w):
         else: L.append(l);l=p
     return L+[l]
 im=Image.new('RGB',(PW,14000),bg);d=ImageDraw.Draw(im);y=M
-d.text((M,y),'ISLAS DE LA BAHÍA · cuadros por aprobar',font=f('Bold',46),fill=cl);y+=64
-d.text((M,y),'Cuadros fijos, nada animado. Los tramos van sin gente: son el fondo de la carrera.',font=f('Regular',25),fill=su);y+=66
+d.text((M,y),'ISLAS DE LA BAHÍA · cuadros aprobados',font=f('Bold',46),fill=cl);y+=64
+d.text((M,y),'Logos corregidos y tiburón ballena del 19 bajo el agua. Los tramos van sin gente: son el fondo de la carrera.',font=f('Regular',25),fill=su);y+=66
 n=0;fc=f('Regular',25)
 for t,L in S:
     d.line((M,y,PW-M,y),fill=(48,66,68),width=2);y+=22
@@ -70,3 +70,5 @@ for j,(k,c) in enumerate([('ficha_nora','A · Capitana Nora, lanchera de Utila.'
     x=M+j*(w+G);im.paste(Image.open(D+'cuadros/'+k+'.jpg').resize((w,h),1),(x,y));d.text((x,y+h+12),c,font=fc,fill=cl)
 y+=h+70
 im.crop((0,0,PW,y)).save(D+'cuadros_islas.jpg',quality=86,optimize=True);print(PW,y,n)
+# en dos partes, para verla en el teléfono
+im=Image.open(D+'cuadros_islas.jpg');im.crop((0,0,PW,5184)).save(D+'cuadros_islas_1.jpg',quality=86);im.crop((0,5184,PW,y)).save(D+'cuadros_islas_2.jpg',quality=86)

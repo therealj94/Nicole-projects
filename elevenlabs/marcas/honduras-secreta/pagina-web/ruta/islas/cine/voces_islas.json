@@ -1,0 +1,346 @@
+[
+ {
+  "id": "isl_olla_1",
+  "quien": "Don Guazalo",
+  "tono": "tímido, busca las palabras",
+  "max_s": 6.5,
+  "es": "Quería hacer una sopa. Para… ustedes saben. Para pedir perdón.",
+  "en": "I wanted to make a soup. To… you know. To say sorry."
+ },
+ {
+  "id": "isl_olla_2",
+  "quien": "Miss Ivy",
+  "tono": "cariñosa, con una ceja arriba",
+  "max_s": 2.5,
+  "es": "¿Y qué tenés para echarle?",
+  "en": "And what you got to put in it?"
+ },
+ {
+  "id": "isl_olla_3",
+  "quien": "Colmillín",
+  "tono": "burlón, seco",
+  "max_s": 2,
+  "es": "Sopa de tuerca. Qué rico.",
+  "en": "Nut-and-bolt soup. Yummy."
+ },
+ {
+  "id": "isl_olla_4",
+  "quien": "Miss Ivy",
+  "tono": "tierna, pausa antes de \"algo para contar\"",
+  "max_s": 6.5,
+  "es": "Andá donde los vecinos. Traeme algo para cocinar… y algo para contar.",
+  "en": "Go ask the neighbours. Bring me something to cook… and something to tell."
+ },
+ {
+  "id": "isl_we_entra_1",
+  "quien": "Colmillín",
+  "tono": "alarma, gritando",
+  "max_s": 2.2,
+  "es": "¡Pará, pará! ¡El ancla no!",
+  "en": "Stop, stop! Not the anchor!"
+ },
+ {
+  "id": "isl_we_entra_2",
+  "quien": "Samuel",
+  "tono": "extrañado, inocente",
+  "max_s": 3,
+  "es": "¿Por qué no? Si abajo solo hay piedras.",
+  "en": "Why not? It's only rocks down there."
+ },
+ {
+  "id": "isl_we_entra_3",
+  "quien": "Colmillín",
+  "tono": "baja la voz, con respeto",
+  "max_s": 4,
+  "es": "No son piedras. Es coral. Y está vivo.",
+  "en": "Those aren't rocks. That's coral. And it's alive."
+ },
+ {
+  "id": "isl_we_entra_4",
+  "quien": "Samuel",
+  "tono": "asombro bajito, luego preocupado",
+  "max_s": 3.5,
+  "es": "¿Vivo? Entonces, ¿dónde la amarro?",
+  "en": "…Alive? Then where do I tie her?"
+ },
+ {
+  "id": "isl_we_entra_5",
+  "quien": "Colmillín",
+  "tono": "decidido",
+  "max_s": 3.2,
+  "es": "En una boya. Pero el gris las apagó todas.",
+  "en": "To a buoy. But the gray put them all out."
+ },
+ {
+  "id": "isl_we_mision_1",
+  "quien": "Colmillín",
+  "tono": "alegre y con prisa",
+  "max_s": 5,
+  "es": "Encendé las boyas antes de que llegue la goleta. ¡Y al coral, ni tocarlo!",
+  "en": "Light the buoys before the schooner gets here. And never touch the coral!"
+ },
+ {
+  "id": "isl_we_cierra_1",
+  "quien": "Samuel",
+  "tono": "maravillado, casi en secreto",
+  "max_s": 3.2,
+  "es": "Tanto tiempo… y nadie me lo contó.",
+  "en": "All this time… and nobody told me."
+ },
+ {
+  "id": "isl_we_cierra_2",
+  "quien": "Colmillín",
+  "tono": "suave, sonriendo",
+  "max_s": 1.8,
+  "es": "Ahora contalo vos.",
+  "en": "Now you tell it."
+ },
+ {
+  "id": "isl_we_cierra_3",
+  "quien": "Don Guazalo",
+  "tono": "orgulloso y luego con duda",
+  "max_s": 2.8,
+  "es": "Yo ya amarré… creo.",
+  "en": "I tied it up… I think."
+ },
+ {
+  "id": "isl_gu_entra_1",
+  "quien": "Colmillín",
+  "tono": "curioso, bajito",
+  "max_s": 1.6,
+  "es": "¿Y esas semillas?",
+  "en": "What are those seeds?"
+ },
+ {
+  "id": "isl_gu_entra_2",
+  "quien": "Mr. Wes",
+  "tono": "cortante, sin mirar",
+  "max_s": 1.6,
+  "es": "Cosas viejas.",
+  "en": "Old things."
+ },
+ {
+  "id": "isl_gu_entra_3",
+  "quien": "Mr. Wes",
+  "tono": "despacio, cansado, sin llorar",
+  "max_s": 6.5,
+  "es": "En el 98 un huracán se quedó sobre la isla. Después, ya no había pinos.",
+  "en": "In '98 a hurricane sat on this island. After, no more pines."
+ },
+ {
+  "id": "isl_gu_entra_4",
+  "quien": "Colmillín",
+  "tono": "muy bajito",
+  "max_s": 2,
+  "es": "¿Y por qué no lo cuenta?",
+  "en": "Why don't you tell it?"
+ },
+ {
+  "id": "isl_gu_entra_5",
+  "quien": "Mr. Wes",
+  "tono": "un hilo de voz",
+  "max_s": 1.6,
+  "es": "Porque duele.",
+  "en": "Because it hurts."
+ },
+ {
+  "id": "isl_gu_mision_1",
+  "quien": "Colmillín",
+  "tono": "volando, emocionado",
+  "max_s": 5.5,
+  "es": "¡Juntá las semillas antes de que se las lleve el viento… y soltalas en los claros!",
+  "en": "Catch the seeds before the wind takes them… and drop them on the clearings!"
+ },
+ {
+  "id": "isl_gu_cierra_1",
+  "quien": "Mr. Wes",
+  "tono": "sereno, con pausa tras la primera frase",
+  "max_s": 7.5,
+  "es": "Hay cosas que duele contar. Pero si no las contás, nadie sabe que volvimos a sembrar.",
+  "en": "Some things hurt to tell. But if you don't tell them, nobody knows we planted again."
+ },
+ {
+  "id": "isl_gu_cierra_2",
+  "quien": "Mr. Wes",
+  "tono": "humor seco",
+  "max_s": 3.8,
+  "es": "¿Y con qué pensabas cocinar? ¿Con cariño?",
+  "en": "And what were you going to cook with? Love?"
+ },
+ {
+  "id": "isl_gu_cierra_3",
+  "quien": "Don Guazalo",
+  "tono": "pausa, sincero",
+  "max_s": 1.6,
+  "es": "…También.",
+  "en": "…That too."
+ },
+ {
+  "id": "isl_pg_entra_1",
+  "quien": "Colmillín",
+  "tono": "cuenta con cariño",
+  "max_s": 5,
+  "es": "Punta Gorda. Aquí llegó el pueblo garífuna el 12 de abril de 1797.",
+  "en": "Punta Gorda. The Garifuna people arrived here on April 12th, 1797."
+ },
+ {
+  "id": "isl_pg_entra_2",
+  "quien": "Yeyo",
+  "tono": "preocupado",
+  "max_s": 5,
+  "es": "Mañana es la fiesta y faltan tres cayucos. ¿Por qué no toca, abuelo?",
+  "en": "The celebration's tomorrow, and three canoes are missing. Why won't you play, Grandpa?"
+ },
+ {
+  "id": "isl_pg_entra_3",
+  "quien": "Abuelo Fermín",
+  "tono": "cansado, sin reproche",
+  "max_s": 3.2,
+  "es": "¿Para qué? Ya nadie se acerca a oír.",
+  "en": "What for? Nobody comes to listen anymore."
+ },
+ {
+  "id": "isl_pg_entra_4",
+  "quien": "Yeyo",
+  "tono": "sencillo, firme, sin actuar",
+  "max_s": 1.4,
+  "es": "Yo estoy aquí.",
+  "en": "I'm here."
+ },
+ {
+  "id": "isl_pg_mision_1",
+  "quien": "Colmillín",
+  "tono": "en voz baja, como en la bruma",
+  "max_s": 6,
+  "es": "Seguí el tambor y juntá sus golpes. Si se queda callado, la bruma se cierra.",
+  "en": "Follow the drum and catch its beats. If it goes quiet, the mist closes in."
+ },
+ {
+  "id": "isl_pg_cierra_1",
+  "quien": "Abuelo Fermín",
+  "tono": "contando un cuento; TERMINA en \"digo a vos\" con aire abierto. SIN garífuna y SIN \"buenas noches\"",
+  "max_s": 4.5,
+  "es": "…y entonces mi abuelo me dijo lo mismo que te digo a vos…",
+  "en": "…and then my grandfather told me the same thing I'm telling you…"
+ },
+ {
+  "id": "isl_pg_cierra_2",
+  "quien": "Yeyo",
+  "tono": "con hambre de cuento",
+  "max_s": 1.8,
+  "es": "¿Y qué pasó después?",
+  "en": "And what happened next?"
+ },
+ {
+  "id": "isl_pg_cierra_3",
+  "quien": "Abuelo Fermín",
+  "tono": "pícaro",
+  "max_s": 2.6,
+  "es": "Después… mañana te cuento.",
+  "en": "Next… I'll tell you tomorrow."
+ },
+ {
+  "id": "isl_pg_cierra_4",
+  "quien": "Don Guazalo",
+  "tono": "desesperado, cómico",
+  "max_s": 2.6,
+  "es": "¡No, no, no! ¿Cómo que mañana?",
+  "en": "No, no, no! What do you mean, tomorrow?"
+ },
+ {
+  "id": "isl_ut_entra_1",
+  "quien": "Capitana Nora",
+  "tono": "alegre, orgullosa",
+  "max_s": 4,
+  "es": "Cada tiburón ballena tiene sus propias manchas. Como un nombre.",
+  "en": "Every whale shark has its own spots. Like a name."
+ },
+ {
+  "id": "isl_ut_entra_2",
+  "quien": "Colmillín",
+  "tono": "curioso",
+  "max_s": 1.5,
+  "es": "¿Y este quién es?",
+  "en": "And who is this one?"
+ },
+ {
+  "id": "isl_ut_entra_3",
+  "quien": "Capitana Nora",
+  "tono": "misterio divertido",
+  "max_s": 2.2,
+  "es": "Cuentan que es Old Tom.",
+  "en": "People say he's Old Tom."
+ },
+ {
+  "id": "isl_ut_entra_4",
+  "quien": "Capitana Nora",
+  "tono": "se le apaga la voz",
+  "max_s": 2.6,
+  "es": "Dejé de anotarlos…",
+  "en": "I stopped writing them down…"
+ },
+ {
+  "id": "isl_ut_entra_5",
+  "quien": "Colmillín",
+  "tono": "animándola",
+  "max_s": 2.2,
+  "es": "Pues agarrá el lápiz, capitana.",
+  "en": "Then grab your pencil, Captain."
+ },
+ {
+  "id": "isl_ut_mision_1",
+  "quien": "Colmillín",
+  "tono": "bajito, dentro de una burbuja, con cuidado",
+  "max_s": 5.5,
+  "es": "Juntá sus luces. Siempre a su lado, nunca enfrente… y sin tocarlo.",
+  "en": "Gather his lights. Always beside him, never in front… and no touching."
+ },
+ {
+  "id": "isl_ut_cierra_1",
+  "quien": "Capitana Nora",
+  "tono": "reconoce, voz temblando un poco; pausa larga en \"…\"",
+  "max_s": 4.5,
+  "es": "Es él… Este lo dibujó mi papá.",
+  "en": "It's him… My father drew this one."
+ },
+ {
+  "id": "isl_ut_cierra_2",
+  "quien": "Colmillín",
+  "tono": "suave",
+  "max_s": 1.2,
+  "es": "¿Y ahora?",
+  "en": "And now?"
+ },
+ {
+  "id": "isl_ut_cierra_3",
+  "quien": "Capitana Nora",
+  "tono": "sonríe",
+  "max_s": 2.2,
+  "es": "Ahora paso la página.",
+  "en": "Now I turn the page."
+ },
+ {
+  "id": "isl_mesa_1",
+  "quien": "Don Guazalo",
+  "tono": "grita feliz, sin pensarlo; mismo ritmo que la frase de su mamá en Oak Ridge",
+  "max_s": 5,
+  "es": "¡Mijos… vengan, ya está la comida! ¡Se les va a enfriar!",
+  "en": "Kids… come on, food's ready! It's gonna get cold!"
+ },
+ {
+  "id": "isl_mesa_2",
+  "quien": "Miss Ivy",
+  "tono": "muy suave",
+  "max_s": 2.8,
+  "es": "Estaría orgullosa de esa sopa.",
+  "en": "She'd be proud of that soup."
+ },
+ {
+  "id": "isl_mesa_3",
+  "quien": "Don Guazalo",
+  "tono": "se traga el llanto, chiste chiquito",
+  "max_s": 1.6,
+  "es": "Le falta sal.",
+  "en": "It needs salt."
+ }
+]
