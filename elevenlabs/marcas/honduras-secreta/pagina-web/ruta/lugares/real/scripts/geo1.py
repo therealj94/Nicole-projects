@@ -1,0 +1,33 @@
+# 1) plano del agua por cuadro; 2) movimiento de cámara por flujo óptico. Unidades: px de 864x1536
+import numpy as np,cv2,glob,sys
+W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4
+N=len(sys.argv)>1 and int(sys.argv[1]) or 649
+def plano(d):
+    h,w=d.shape;s=H/h;c=np.median(d[:,int(w*.35):int(w*.65)],1);y=(np.arange(h)+.5)*s;best=None
+    a=y>930;ya,ca=y[a],c[a]
+    for _ in range(3):
+        m,b=np.polyfit(ya,ca,1);r=np.abs(ca-m*ya-b);k=r<max(np.percentile(r,75),.05);ya,ca=ya[k],ca[k]
+    return m,-b/m
+P=np.array([plano(np.load(f'd/{i+1:04d}.npy').astype('f4')) for i in range(N)]);np.save('plano_crudo.npy',P)
+from scipy.ndimage import median_filter,gaussian_filter1d
+m=gaussian_filter1d(median_filter(P[:,0],5,mode='nearest'),1.5,mode='nearest');yh=gaussian_filter1d(median_filter(P[:,1],15,mode='nearest'),6,mode='nearest')
+np.save('plano.npy',np.c_[m,yh]);print('horizonte',yh[::24].round(),'crudo',P[::24,1].round())
+def iz(i):
+    d=cv2.resize(np.load(f'd/{i+1:04d}.npy').astype('f4'),(W//2,H//2));return np.clip(d/m[i]/(F*HC),1e-4,2)  # 1/z en 1/m
+R=[];g0=cv2.imread('f/0001.jpg',0);g0=cv2.resize(g0,(W//2,H//2));Z0=iz(0)
+for i in range(1,N):
+    g=cv2.resize(cv2.imread(f'f/{i+1:04d}.jpg',0),(W//2,H//2))
+    p=cv2.goodFeaturesToTrack(g0,900,.004,7);q,st,e=cv2.calcOpticalFlowPyrLK(g0,g,p,None,winSize=(21,21),maxLevel=4)
+    b,sb,_=cv2.calcOpticalFlowPyrLK(g,g0,q,None,winSize=(21,21),maxLevel=4)
+    ok=(st[:,0]>0)&(np.abs(b-p).max(2)[:,0]<.6);p=p[ok,0]*2;q=q[ok,0]*2
+    xi=np.clip((p/2).astype(int),0,[W//2-1,H//2-1]);z=Z0[xi[:,1],xi[:,0]]
+    x=p[:,0]-W/2;y=p[:,1]-yh[i-1];hg=HC-y/F/z  # altura sobre el agua: se ignora el agua (reflejos)
+    k=(hg>.25)&(z>1/40);x,y,z,D=x[k],y[k],z[k],(q-p)[k]
+    # dx=F*w + (x*T-F*tx)*iz ; dy=F*pt + y*T*iz + roll
+    A=np.r_[np.c_[np.full_like(x,F)+x*x/F,np.zeros_like(x),x*z,-F*z],np.c_[x*y/F,np.full_like(x,F),y*z,0*x]];Bv=np.r_[D[:,0],D[:,1]];wt=np.ones(len(Bv));s=np.zeros(4)
+    if len(x)>12:
+        for _ in range(12):
+            s=np.linalg.lstsq(A*wt[:,None],Bv*wt,rcond=None)[0];r=np.abs(A@s-Bv);wt=1/np.sqrt(1+(r/1.0)**2)/np.sqrt(1+(r/1.0)**2)
+    R.append([*s,len(x),np.median(r) if len(x)>12 else 99]);g0=g;Z0=iz(i)
+R=np.array(R);np.save('mov.npy',R)
+for k in range(0,N-1,12):print(k,'vel m/s %.1f giro %.2f lat %.2f n %d err %.2f'%tuple(np.median(R[k:k+12]*[24*0+0,0,0,0,0,0]+0,0)[:0]) if 0 else (k,(np.median(R[k:k+12,2])*24).round(2),(np.median(R[k:k+12,0])*24*57).round(1),(np.median(R[k:k+12,3])*24).round(2),int(np.median(R[k:k+12,4])),np.median(R[k:k+12,5]).round(2)))

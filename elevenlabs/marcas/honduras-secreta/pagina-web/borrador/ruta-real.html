@@ -23,11 +23,10 @@ h1{font-size:31px;line-height:1.05;margin:0 0 8px}p{margin:0 0 12px;font-size:16
 button{appearance:none;border:0;border-radius:14px;background:#9fe3c0;color:#0d1f17;font:700 19px/1 inherit;font-family:inherit;padding:17px;width:100%;touch-action:manipulation}
 button:disabled{background:#9fe3c044;color:#dff5ea}
 #dbg{position:absolute;left:8px;bottom:8px;font:11px/1.35 monospace;white-space:pre;text-shadow:0 1px 2px #000;pointer-events:none}
-#neg{position:absolute;inset:0;background:#0b100d;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div id="j"><div id="neg"></div>
+<div id="j">
 <div id="hud"><span id="n">0</span><div id="barra"><i></i></div></div><div id="aviso"></div>
 <div id="capa"><h1>El manglar de los piratas</h1><p id="tx">Cuentan que en estos manglares de Oak Ridge escondían sus barcos los piratas. Seguí la luz verde: Don Guazalo ya va adelante.</p><p id="ay">Arrastrá el dedo para moverte libre. Tocá para saltar; mantené tocado en el aire para planear.</p><button id="ir" disabled>Cargando…</button></div>
 <div id="dbg" hidden></div></div>
@@ -62,9 +61,9 @@ const hemi=new T3.HemisphereLight(0xffffff,0x334433,1),sol=new T3.DirectionalLig
  const e=new T3.Scene(),c=document.createElement('canvas');c.width=8;c.height=64;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'#dfe6e2');g.addColorStop(.35,'#8fa096');g.addColorStop(.52,'#39463a');g.addColorStop(1,'#1a1c14');x.fillStyle=g;x.fillRect(0,0,8,64);const t=new T3.CanvasTexture(c);t.mapping=T3.EquirectangularReflectionMapping;t.colorSpace=T3.SRGBColorSpace;const p=new T3.PMREMGenerator(R);S.environment=p.fromEquirectangular(t).texture;t.dispose()}
 
 const RU=`float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}float fb(vec2 p){return vn(p)*.5+vn(p*2.13+7.1)*.28+vn(p*4.37+3.3)*.15+vn(p*9.1)*.07;}`;
-const C=new T3.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tV:{value:tx[0]},tH:{value:null},tHd:{value:null},tR:{value:null},tW:{value:null},o:{value:new T3.Vector2()},cx:{value:0},yh:{value:.5},an:{value:1},T:{value:0},zr:{value:6.5},niebla:{value:new T3.Color()},osc:{value:0},res:{value:new T3.Vector2()},luz:{value:new T3.Color()},ver:{value:0},P:{value:new T3.Vector4()}},
+const C=new T3.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{tV:{value:tx[0]},tH:{value:null},tHd:{value:null},tR:{value:null},tW:{value:null},o:{value:new T3.Vector2()},cx:{value:0},yh:{value:.5},an:{value:1},T:{value:0},zr:{value:6.5},niebla:{value:new T3.Color()},osc:{value:0},res:{value:new T3.Vector2()},luz:{value:new T3.Color()},tono:{value:new T3.Color(1,1,1)},ver:{value:0},P:{value:new T3.Vector4()}},
 vertexShader:'varying vec2 s;void main(){s=uv;gl_Position=vec4(position.xy,0.,1.);}',
-fragmentShader:`precision highp float;varying vec2 s;uniform sampler2D tV,tH,tHd,tR,tW;uniform vec2 o,res;uniform float cx,yh,an,T,zr,osc,ver;uniform vec3 niebla,luz;uniform vec4 P;
+fragmentShader:`precision highp float;varying vec2 s;uniform sampler2D tV,tH,tHd,tR,tW;uniform vec2 o,res;uniform float cx,yh,an,T,zr,osc,ver;uniform vec3 niebla,luz,tono;uniform vec4 P;
 #define WV ${WV.toFixed(6)}
 #define FF ${FF.toFixed(6)}
 #define HC ${HC.toFixed(3)}
@@ -74,15 +73,16 @@ float prof(vec2 p){p=clamp(p,vec2(-WV*.5+.002,.001),vec2(WV*.5-.002,.999));vec2 
 vec3 col(vec2 p){return texture2D(tV,vec2(clamp(p.x/WV+.5,.001,.999),1.-clamp(p.y,.0005,.9985)*VC)).rgb;}
 vec3 lin(vec3 c){return pow(max(c,0.),vec3(2.2));}
 void main(){vec2 p=vec2((s.x*2.-1.)*an*.5-o.x,1.-s.y);
- float q=prof(p);vec2 b=p;b.x=p.x+FF*cx*(q-1./zr);q=prof(b);b.x=p.x+FF*cx*(q-1./zr);q=prof(b);
+ float bo=smoothstep(.0,.075,WV*.5-abs(p.x))*FF*cx;/* el corrimiento se apaga en la orilla y arriba, donde las hojas rompen la profundidad */
+ vec2 b=p;float q=.2*prof(p)+.2*(prof(p+vec2(.012,0.))+prof(p-vec2(.012,0.))+prof(p+vec2(0.,.012))+prof(p-vec2(0.,.012)));b.x=p.x+bo*(min(q,.26)-1./zr)*mix(.35,1.,smoothstep(.25,.5,p.y));q=prof(b);
  float al=HC-(b.y-yh)/FF/q;float w=(1.-smoothstep(.12,.42,al))*smoothstep(.015,.05,b.y-yh);
  vec4 k=texture2D(tW,s);float zw=HC*FF/max(b.y-yh,.004);vec2 wp=vec2(b.x*zw/FF,zw)+P.xy;
  vec2 rz=(vec2(vn(wp*vec2(2.2,.9)+T*.8),vn(wp*vec2(2.6,1.1)-T*.7+9.))-.5);
  vec2 dn=k.xy*w;vec3 c=lin(col(b+dn*vec2(.055,.075)));
- if(w>.01){vec4 r=texture2D(tR,s+rz*vec2(.018,.03)*(4./zw+.35)+dn*.05);float fr=.8;c=mix(c,r.rgb*.75,clamp(r.a,0.,1.)*fr*w);c*=1.-clamp(k.a,0.,.8)*w;
+ if(w>.01){vec4 r=texture2D(tR,s+rz*vec2(.012,.022)*(3./zw+.3)+dn*.05);float fr=.86;c=mix(c,r.rgb*tono*.8,clamp(r.a,0.,1.)*fr*w);c*=1.-clamp(k.a,0.,.86)*w;
   float fo=clamp(k.b,0.,1.)*w;c=mix(c,luz*(.7+.75*fo),min(1.,fo*1.25));}
- vec4 h=texture2D(tH,s);float d=texture2D(tHd,s).x;float zo=.5*90./(90.-d*(90.-.5));float qo=1./zo;
- if(h.a>.003||h.g>.003){float oc=smoothstep(1.05,1.22,q/qo)*smoothstep(.02,.22,al)*step(d,.99999);if(d>.9999)oc=0.;float a=clamp(h.a,0.,1.),nb=1.-exp(-max(zo-5.,0.)*.03);vec3 hc=mix(h.rgb,niebla*a,nb*step(d,.9999));c=c*(1.-a*(1.-oc))+hc*(1.-oc);}
+ vec2 px1=.85/res;vec4 h=texture2D(tH,s)*.44+.14*(texture2D(tH,s+vec2(px1.x,0.))+texture2D(tH,s-vec2(px1.x,0.))+texture2D(tH,s+vec2(0.,px1.y))+texture2D(tH,s-vec2(0.,px1.y)));float d=texture2D(tHd,s).x;float zo=.5*90./(90.-d*(90.-.5));float qo=1./zo;
+ if(h.a>.003||h.g>.003){float lj=max(0.,zo-8.);float oc=smoothstep(1.06+lj*.09,1.24+lj*.13,q/qo)*smoothstep(.02+lj*.05,.22+lj*.07,al)*step(d,.99999);if(d>.9999)oc=0.;float a=clamp(h.a,0.,1.),nb=1.-exp(-max(zo-6.,0.)*.013);vec3 hb=h.rgb*tono;hb=max(mix(vec3(dot(hb,vec3(.21,.72,.07))),hb,1.08),0.)+niebla*a*.035;vec3 hc=mix(hb,niebla*a,nb*step(d,.9999));c=c*(1.-a*(1.-oc))+hc*(1.-oc);}
  c=pow(max(c,0.),vec3(1./2.2));
  vec2 vv=s-.5;c*=1.-dot(vv,vv)*.42;c+=(h2(floor(gl_FragCoord.xy*.75)+fract(T*7.13)*61.)-.5)*.034*(1.-.4*c.g);
  c*=1.-osc;if(ver>.5&&ver<1.5)c=vec3(q*3.,w,0.);if(ver>1.5)c=vec3(k.b,k.a,w);gl_FragColor=vec4(c,1.);}`});
@@ -98,13 +98,13 @@ function matriz(g,p){const c=Math.cos(p.a),s=Math.sin(p.a);/* mundo (X,y,-Z) a c
 const gl=new T3.GLTFLoader();gl.setMeshoptDecoder(T3.MeshoptDecoder);const trae=u=>new Promise((o,e)=>gl.load(u,o,undefined,e));
 const [gc,gt,gh,gg]=await Promise.all(['colmillin','tabla_jade','chatarra','guazalo'].map(n=>trae('m3d/ruta/'+n+'.glb')));
 const mate=(o,r)=>o.traverse(m=>{if(m.isMesh){m.frustumCulled=false;[].concat(m.material).forEach(k=>{if(k.map)k.map.anisotropy=4;if(r!=null)k.roughness=r})}});
-const H=new T3.Group(),HI=new T3.Group();S.add(H);H.add(HI);HI.add(gc.scene);mate(gc.scene);const tab=gt.scene;mate(tab,.35);gc.scene.getObjectByName('board').add(tab);
+const H=new T3.Group(),HI=new T3.Group();S.add(H);H.add(HI);HI.add(gc.scene);H.scale.setScalar(.76);mate(gc.scene);const tab=gt.scene;mate(tab,.35);gc.scene.getObjectByName('board').add(tab);
 const mx=new T3.AnimationMixer(gc.scene),AC={};gc.animations.forEach(a=>{AC[a.name]=mx.clipAction(a)});['jump','land','take_off','fall_water','win'].forEach(n=>{AC[n].setLoop(T3.LoopOnce);AC[n].clampWhenFinished=true});let act=null;
 const anim=(n,f=.25,v=1)=>{const a=AC[n];if(act===a)return;a.reset().setEffectiveTimeScale(v).setEffectiveWeight(1).play();if(act)act.crossFadeTo(a,f);act=a};anim('surf_idle',0);
 const CH=new T3.Group(),chI=gh.scene;mate(chI);S.add(CH);CH.add(chI);chI.getObjectByName('asiento').add(gg.scene);mate(gg.scene);const mc=new T3.AnimationMixer(chI),mg=new T3.AnimationMixer(gg.scene);mc.clipAction(gh.animations[0]).play();const gA=n=>mg.clipAction(gg.animations.find(a=>a.name===n));gA('drive').play();
 /* luz verde que guía: va en la popa de la Chatarra */
 const punto=(c,s,a)=>{const k=document.createElement('canvas');k.width=k.height=64;const x=k.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,c);g.addColorStop(a||.25,c.replace(/[\d.]+\)$/,'.3)'));g.addColorStop(.5,c.replace(/[\d.]+\)$/,'.07)'));g.addColorStop(1,c.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(0,0,64,64);const t=new T3.CanvasTexture(k);t.colorSpace=T3.SRGBColorSpace;return new T3.Sprite(new T3.SpriteMaterial({map:t,blending:T3.CustomBlending,blendSrc:T3.SrcAlphaFactor,blendDst:T3.OneFactor,blendSrcAlpha:T3.ZeroFactor,blendDstAlpha:T3.OneFactor,depthWrite:false,transparent:true}))};
-const faro=punto('rgba(110,255,150,1)',1,.12);faro.scale.setScalar(2.2);faro.position.set(0,1.9,1.9);CH.add(faro);
+const faro=punto('rgba(110,255,150,1)',1,.12);faro.scale.setScalar(1.5);faro.position.set(0,2.45,.6);CH.add(faro);
 
 /* ---------- chispas de jade: van puestas en el mundo, por agua libre ---------- */
 const ch=[];{const g=new T3.OctahedronGeometry(.2,0);g.scale(.72,1.25,.72);const m=new T3.MeshStandardMaterial({color:0x35c98a,roughness:.12,metalness:.1,emissive:0x0c8a58,emissiveIntensity:1.1,flatShading:true}),hal=punto('rgba(60,190,130,1)',1,.18);
@@ -121,15 +121,15 @@ const NT=70;class Estela{constructor(anc,fu){this.p=[];this.anc=anc;this.g=new T
  fragmentShader:`precision highp float;varying vec4 v;varying vec2 w;varying float l;uniform sampler2D foto;uniform float T,fu;${RU}void main(){float u=v.x,ed=v.y,k=min(v.z*fu,1.2),an=v.w,x=abs(u)*an;/* x: metros desde el centro */
   float vida=exp(-ed*.62);
   vec2 q=vec2(.5+x*sign(u)/(1.25+ed*1.15)*.62,0.);float a=texture2D(foto,vec2(q.x,l*.17)).r,b2=texture2D(foto,vec2(1.-q.x*.96,l*.263+.37)).r,n=a;float t=max(a,b2*.8);
-  float lad=1.-smoothstep(.62,1.,abs(q.x-.5)*2.4);float um=.3+.42*(1.-exp(-ed*1.3))+.16*smoothstep(.2,1.,abs(q.x-.5)*2.4);float esp=smoothstep(um,um+.42,t+.3*exp(-ed*3.4)*exp(-pow(x/.42,2.)*2.))*lad*(.2+.8*vida)*(.38+.6*b2+.22*a);
+  float lad=(1.-smoothstep(.62,1.,abs(q.x-.5)*2.4))*smoothstep(0.,.16,ed+.05*n-.05*x);float um=.3+.42*(1.-exp(-ed*1.3))+.16*smoothstep(.2,1.,abs(q.x-.5)*2.4);float esp=smoothstep(um,um+.42,t+.3*exp(-ed*3.4)*exp(-pow(x/.42,2.)*2.))*lad*(.2+.8*vida)*(.38+.6*b2+.22*a);
   float bz=.3+ed*1.0,cr=exp(-pow((x-bz)/(.1+ed*.1),2.));esp=max(esp,cr*exp(-ed*1.0)*smoothstep(.1,.45,b2+a*.5));float cen=lad;
   float on=sin((x-ed*1.)*9.)*exp(-ed*.75)*smoothstep(an,an*.6,x)*.55+cr*1.2*exp(-ed*.7);
   gl_FragColor=vec4(sign(u)*on*k*.5,(n-.5)*cen*vida*k*1.6+on*k*.18,clamp(esp,0.,1.)*k,(cen*.22*vida+cr*.1)*k);}`});this.o=new T3.Mesh(this.g,this.m);this.o.frustumCulled=false;mundoW.add(this.o)}
  pon(X,Z,t,k,dir){const l=this.p[0];if(!l||Math.hypot(l.X-X,l.Z-Z)>.22||l.k!==k){if(l)this.lg+=Math.min(1,Math.hypot(l.X-X,l.Z-Z));this.p.unshift({X,Z,t,k,dir,lg:this.lg})}else if(this.p.length>1){l.X=X;l.Z=Z;l.t=t;l.dir=dir}if(this.p.length>NT)this.p.pop()}
  limpia(){this.p.length=0}
  act(t){this.m.uniforms.T.value=t;const n=this.p.length;for(let i=0;i<NT;i++){const q=this.p[Math.min(i,n-1)]||{X:0,Z:0,t:-99,k:0,dir:0},ed=t-q.t,an=(this.anc+ed*1.35),k=(i>=n-1||ed>3.2?0:q.k)*(1-ss(2.2,3.2,ed)),c=Math.cos(q.dir),s=Math.sin(q.dir);for(let j=0;j<2;j++){const u=j?1:-1,o=i*2+j;this.a[o*3]=q.X+c*an*u;this.a[o*3+1]=0;this.a[o*3+2]=-(q.Z-s*an*u);this.b[o*4]=u;this.b[o*4+1]=ed;this.b[o*4+2]=k;this.b[o*4+3]=an;this.c[o]=(q.lg||0)%2000}}this.g.attributes.e.needsUpdate=this.g.attributes.position.needsUpdate=this.g.attributes.d.needsUpdate=true}}
-const es=new Estela(.62,1),ec=new Estela(1.15,.9);
-const sm=new T3.ShaderMaterial({...ADD,uniforms:{k:{value:1},e:{value:1},T:{value:0}},vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;varying vec2 u;uniform float k,e,T;${RU}void main(){float r=length(u*vec2(1.,.52)),s=exp(-r*r*5.5)*k*.78,a=length(u*vec2(1.,.42)-vec2(0.,.05));float n=fb(u*5.+vec2(0.,T*7.));float f=exp(-pow((a-.34)/.13,2.))*smoothstep(.32,.62,n)*e;gl_FragColor=vec4(normalize(u+1e-4)*f*.3,f*.95,s);}`});
+const es=new Estela(.36,1),ec=new Estela(1.15,.9);
+const sm=new T3.ShaderMaterial({...ADD,uniforms:{k:{value:1},e:{value:1},T:{value:0}},vertexShader:'varying vec2 u;void main(){u=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`precision highp float;varying vec2 u;uniform float k,e,T;${RU}void main(){float r=length(u*vec2(1.,.52)),s=(exp(-r*r*5.5)*.6+exp(-dot(u*vec2(2.7,.82),u*vec2(2.7,.82)))*.7)*k,a=length(u*vec2(1.,.42)-vec2(0.,.05));float n=fb(u*5.+vec2(0.,T*7.));float f=exp(-pow((a-.34)/.13,2.))*smoothstep(.32,.62,n)*e;gl_FragColor=vec4(normalize(u+1e-4)*f*.3,f*.95,s);}`});
 const som=new T3.Mesh(new T3.PlaneGeometry(4,5),sm);som.rotation.x=-Math.PI/2;som.position.y=.001;SW.add(som);const somC=new T3.Mesh(som.geometry,sm.clone());somC.rotation.x=-Math.PI/2;somC.scale.setScalar(1.9);SW.add(somC);
 const somO=ollas.map(q=>{const s=new T3.Mesh(som.geometry,sm.clone());s.rotation.x=-Math.PI/2;s.scale.setScalar(.75);s.position.set(q.position.x,.001,q.position.z);s.material.uniforms.e.value=.45;mundoW.add(s);return s});
 /* ondas en anillo de los chapuzones */
@@ -162,7 +162,7 @@ function salta(){if(est!=='juega'||p.y>.03||tj>0)return;p.vy=5.6;p.y=.04;tj=.3;a
 function aviso(t,d=1700){const a=$('aviso');a.textContent=t;a.classList.add('v');clearTimeout(a.k);a.k=setTimeout(()=>a.classList.remove('v'),d)}
 
 /* ---------- video: dos copias; la segunda espera quieta en el punto de control ---------- */
-const listo=async(v,t)=>{const a=performance.now();if(Math.abs(v.currentTime-t)>.005){v.currentTime=t;await Promise.race([espera(v,'seeked'),new Promise(r=>setTimeout(r,2500))])}v.li=t;M.salto.push(Math.round(performance.now()-a))};
+const listo=async(v,t)=>{const a=performance.now();if(Math.abs(v.currentTime-t)>.005){v.currentTime=t;await Promise.race([espera(v,'seeked'),new Promise(r=>setTimeout(r,2500))])}v.li=t;tx[V.indexOf(v)].needsUpdate=true;M.salto.push(Math.round(performance.now()-a))};
 let vf=[0,0];V.forEach((v,i)=>{if(v.requestVideoFrameCallback){const f=(n,m)=>{vf[i]=m.mediaTime;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}});
 const ahora=()=>{const v=V[va];return v.requestVideoFrameCallback&&!PASO?vf[va]:v.currentTime};
 let tp=0;async function desde(t,copia){tp=t;const v=V[va];v.playbackRate=1;if(copia){va^=1;if(V[va].li!==t){V[va].currentTime=t;vf[va]=t}else vf[va]=t;C.uniforms.tV.value=tx[va];v.pause();if(!PASO)V[va].play().catch(()=>{});V[va].li=null;listo(v,t)}else{v.currentTime=t;vf[va]=t;if(!PASO)v.play().catch(()=>{})}}
@@ -176,7 +176,7 @@ function fin(){est='fin';suena('victoria',.6);anim('win',.3);$('capa').classList
 function piloto(t,dt){const f=fr+cl((p.z)/(8.2)*24*.0+10,0,40),i=cl(Math.round(t*G.hz),0,D.guia.length-1),g=D.guia[Math.min(D.guia.length-1,i+2)];ob.z=lerp(ob.z,g[1],1-Math.exp(-dt*2.2));let gx=g[0];for(const q of ollas){const[a,b]=aCam(pose(fr),q.position.x,-q.position.z);if(b>p.z-1&&b<p.z+7.5&&Math.abs(a-gx)<1.05){const l=!agua(t,a+1.15,8)&&a<1?1:-1;gx=a+l*1.15}}ob.x=lerp(ob.x,gx,1-Math.exp(-dt*6));for(const s of D.saltos)if(!s.h&&t>=s[0]){s.h=1;salta()}mant=D.saltos.some(s=>s.h&&t<s[0]+s[1])}
 
 const _c=new T3.Color(),L=D.luz;const luz=(j,t)=>{const u=cl(t*L.hz,0,L.n-1.001),i=u|0,k=u-i,A=L[j];return _c.setRGB(lerp(A[i][0],A[i+1][0],k),lerp(A[i][1],A[i+1][1],k),lerp(A[i][2],A[i+1][2],k))};
-let T=0,ult=0;
+let T=0,ult=0,velo=0;
 function paso(dt){T+=dt;const t=ahora();fr=t*FPS;tV=t;const P=pose(fr),U=C.uniforms;
  if(est==='juega'){if(AUTO)piloto(t,dt);else{const k=(K.ArrowRight||K.d?1:0)-(K.ArrowLeft||K.a?1:0),j=(K.ArrowUp||K.w?1:0)-(K.ArrowDown||K.s?1:0);if(k)ob.x=cl(p.x+k*1.5,-xm(p.z),xm(p.z));if(j)ob.z=cl(p.z+j*1.4,ZMIN,ZMAX)}
   const XM=xm(p.z);ob.x=cl(ob.x,-XM,XM);const vol=p.y>.03,kk=vol?26:46,am=vol?9:11.5;
@@ -194,26 +194,28 @@ function paso(dt){T+=dt;const t=ahora();fr=t*FPS;tV=t;const P=pose(fr),U=C.unifo
   vel=lerp(vel,.88+.3*(p.z-ZMIN)/(ZMAX-ZMIN),1-Math.exp(-dt*3));const vq=Math.round(vel*20)/20;if(!PASO&&Math.abs(V[va].playbackRate-vq)>.04)V[va].playbackRate=vq;
   for(const a of D.avisos)if(t>a[0]&&!avisos[a[0]]){avisos[a[0]]=1;if(!AUTO||QS.has('txt'))aviso(a[1],a[2]||1900);if(a[3])suena(a[3],.6)}
   $('barra').firstChild.style.width=(t/D.fin*100)+'%';if(t>=D.fin)fin()}
- if(est==='cae'){caeT+=dt;p.vx*=.9;if(caeT>.55){$('neg').style.opacity=1;}if(caeT>.62){est='juega';reinicia();desde(D.control[pc][0],1);M.t_vuelta=Math.round(performance.now()-M.t_choque);setTimeout(()=>$('neg').style.opacity=0,30);aviso('Otra vez, desde aquí',900)}}
+ if(est==='cae'){caeT+=dt;p.vx*=.9;/* reloj real, sin negro: cambia de copia solo cuando la otra ya tiene su cuadro */const re=PASO?caeT:(performance.now()-M.t_choque)/1000,o2=V[va^1];if(re>.5&&(PASO||re>1.6||(o2.li===D.control[pc][0]&&o2.readyState>1&&!o2.seeking))){est='juega';tx[va^1].needsUpdate=true;velo=1;reinicia();desde(D.control[pc][0],1);M.t_vuelta=Math.round(performance.now()-M.t_choque);aviso('Otra vez, desde aquí',900)}}
+ velo=Math.max(0,velo-dt*4.5);U.osc.value=velo*.3;
  if(est==='fin'){ob.x=0;p.x=lerp(p.x,0,dt);if(V[va].currentTime>(N-3)/FPS)V[va].pause()}
  ch.forEach((q,i)=>{if(q.ya&&q.visible){q.tt+=dt;q.scale.setScalar(1+q.tt*2.5);if(q.tt>.22)q.visible=false}q.children[0].rotation.y=T*2.4+i;q.visible=!(q.ya&&q.tt>.22)&&q.f>fr+4&&q.f<fr+110});
  ollas.forEach((q,i)=>{q.visible=q.f>fr-10&&q.f<fr+80;somO[i].visible=q.visible;somO[i].material.uniforms.T.value=T%20;const k=ss(fr+78,fr+66,q.f);q.position.y=Math.sin(T*2.2+i)*.05+.1+(1-k)*1.5;q.rotation.z=Math.sin(T*1.7+i*2)*.13;q.rotation.x=Math.cos(T*1.4+i)*.1});
  /* cámara: sigue un poco a Colmillín */
- cxs=lerp(cxs,p.x*.17,1-Math.exp(-dt*3.2));const mg=Math.max(0,WV-an_)*.5;pan=lerp(pan,cl(p.x*FF/p.z*.55,-mg,mg),1-Math.exp(-dt*3));rol=lerp(rol,cl(-p.vx*.0045,-.018,.018),1-Math.exp(-dt*4));trem=Math.max(0,trem-dt*2.2);
+ cxs=lerp(cxs,p.x*.14,1-Math.exp(-dt*3.2));const mg=Math.max(0,WV-an_)*.5;pan=lerp(pan,cl(p.x*FF/p.z*.55,-mg,mg),1-Math.exp(-dt*3));rol=lerp(rol,cl(-p.vx*.0045,-.018,.018),1-Math.exp(-dt*4));trem=Math.max(0,trem-dt*2.2);
  const tb=trem*trem*.006,yh=at(D.yh,fr);const ox=-pan+Math.sin(T*61)*tb,oy=Math.cos(T*53)*tb;R.domElement.style.transform=`rotate(${rol.toFixed(4)}rad) scale(${(1.004+Math.abs(rol)*1.15).toFixed(4)}) translateY(${(oy*100).toFixed(2)}%)`;
  cam.position.set(cxs,HC,0);cam.updateMatrixWorld();const E=cam.projectionMatrix.elements,n=.5,f=90,zr=6.5;const offx=(ox+FF*cxs/zr)*2/an_;E.fill(0);E[0]=2*FF/an_;E[5]=2*FF;E[8]=-offx;E[9]=-(1-2*yh);E[10]=-(f+n)/(f-n);E[11]=-1;E[14]=-2*f*n/(f-n);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
  U.o.value.set(ox,0);U.cx.value=cxs;U.yh.value=yh;U.an.value=an_;U.T.value=T%50;U.P.value.set(P.x%500,P.z%500,0,0);
  /* luz del lugar, sacada del propio video */
- const cie=luz('cielo',t).clone(),sue=luz('suelo',t).clone(),fon=luz('fondo',t).clone(),la=luz('lados',t).clone();const br=.2126*cie.r+.7152*cie.g+.0722*cie.b;hemi.color.copy(cie).lerp(la,.35).multiplyScalar(2.9).addScalar(.1);hemi.groundColor.copy(sue).multiplyScalar(2.2).addScalar(.015);hemi.intensity=1.15;sol.color.copy(cie).multiplyScalar(3.2);sol.intensity=1;contra.color.copy(fon).multiplyScalar(4.5);contra.intensity=1;S.environmentIntensity=.12+br*.75;U.niebla.value.copy(fon).multiplyScalar(.75);const es_=cie.clone().lerp(fon,.4).multiplyScalar(1.5).addScalar(.05);U.luz.value.copy(es_);gM.uniforms.c.value.copy(es_).multiplyScalar(1.1);
+ const cie=luz('cielo',t).clone(),sue=luz('suelo',t).clone(),fon=luz('fondo',t).clone(),la=luz('lados',t).clone();const br=.2126*cie.r+.7152*cie.g+.0722*cie.b;hemi.color.copy(cie).lerp(la,.35).multiplyScalar(2.9).addScalar(.055);hemi.groundColor.copy(sue).multiplyScalar(2.2).addScalar(.015);hemi.intensity=1.15;sol.color.copy(cie).multiplyScalar(3.2);sol.intensity=1;contra.color.copy(fon).multiplyScalar(4.5);contra.intensity=1;S.environmentIntensity=.12+br*.75;U.niebla.value.copy(fon).multiplyScalar(.75);const es_=cie.clone().lerp(fon,.4).multiplyScalar(1.5).addScalar(.05);U.luz.value.copy(es_).lerp(new T3.Color(1,1,1).multiplyScalar(es_.r*.33+es_.g*.34+es_.b*.33),.6);gM.uniforms.c.value.copy(es_).multiplyScalar(1.1);
+ {const m=la.clone().multiplyScalar(.45).add(cie.clone().multiplyScalar(.3)).add(sue.clone().multiplyScalar(.25)),l=.21*m.r+.72*m.g+.07*m.b+1e-4;m.multiplyScalar(1/l);U.tono.value.setRGB(lerp(1,m.r,.38),lerp(1,m.g,.38),lerp(1,m.b,.38)).multiplyScalar(1.24)}
  /* héroe */
  const ol=p.y>.03?0:Math.sin(T*3.1)*.022+Math.sin(T*5.3+1)*.012;H.position.set(p.x,p.y+ol,-p.z);p.inc=lerp(p.inc,cl(-p.vx*.105,-.5,.5),1-Math.exp(-dt*9));p.cab=lerp(p.cab,cl(-p.vx*.1,-.42,.42),1-Math.exp(-dt*7));HI.rotation.set(p.y>.03?cl(p.vy*.05,-.16,.2):.03+Math.sin(T*3.1+.8)*.018,p.cab-Math.atan2(p.x,p.z)*.55,p.inc);
  if(est==='juega'&&p.y<=.03&&(act===AC.surf_idle||act===AC.surf_left||act===AC.surf_right))anim(p.vx<-1.1?'surf_left':p.vx>1.1?'surf_right':'surf_idle',.22);
- mx.update(dt);H.visible=!(est==='cae'&&caeT>.6);
+ mx.update(dt);H.visible=true;
  /* la Chatarra de Don Guazalo adelante */
  const gi=D.guazalo[cl(Math.round(t*G.hz),0,D.guazalo.length-1)];chm.x=lerp(chm.x,gi[0],1-Math.exp(-dt*2.5));chm.z=gi[1];CH.position.set(chm.x,Math.sin(T*2.6)*.05-.08,-chm.z);CH.rotation.set(Math.sin(T*2.1)*.02,(chm.x-gi[0])*.12,Math.sin(T*1.7)*.035);CH.visible=t<D.fin+1;mc.update(dt);mg_.update(dt);faro.material.opacity=.7+.25*Math.sin(T*5);
  matriz(mundo,P);matriz(mundoW,P);
  const tr=t+T*1e-9;{const[X,Z]=aMundo(P,p.x,p.z-.7);es.pon(X,Z,tw(),est==='juega'&&p.y<=.03?.75+vel*.25:0,P.a+Math.atan2(p.vx,8));const[a,b]=aMundo(P,chm.x,chm.z-1.6);ec.pon(a,b,tw(),1,P.a)}es.act(tw());ec.act(tw());
- som.position.set(p.x,.001,-p.z);const ks=1/(1+p.y*1.1);som.scale.setScalar(.62*(1+p.y*.35));sm.uniforms.k.value=ks*(est==='cae'?0:1);sm.uniforms.e.value=est==='juega'&&p.y<=.03?.8+Math.abs(p.vx)*.12:0;sm.uniforms.T.value=T%20;somC.position.set(chm.x,.001,-chm.z);somC.material.uniforms.e.value=.8;somC.material.uniforms.T.value=T%20;somC.visible=CH.visible;an.forEach(o=>{o.e+=dt;o.visible=o.e<2.2;o.material.uniforms.e.value=o.e});
+ som.position.set(p.x,.001,-p.z);const ks=1/(1+p.y*1.1);som.scale.setScalar(.5*(1+p.y*.35));sm.uniforms.k.value=ks*(est==='cae'?0:1);sm.uniforms.e.value=est==='juega'&&p.y<=.03?.8+Math.abs(p.vx)*.12:0;sm.uniforms.T.value=T%20;somC.position.set(chm.x,.001,-chm.z);somC.material.uniforms.e.value=.8;somC.material.uniforms.T.value=T%20;somC.visible=CH.visible;an.forEach(o=>{o.e+=dt;o.visible=o.e<2.2;o.material.uniforms.e.value=o.e});
  /* gotas: rocío de la tabla */
  if(est==='juega'&&p.y<=.03&&Math.random()<dt*(16+Math.abs(p.vx)*13)){const l=Math.abs(p.vx)>.8?Math.sign(p.vx):Math.random()<.5?1:-1;gota(p.x-l*.05+l*.28,.05,p.z+rn(-.8,.7),l*rn(.6,1.7)+p.vx*.35,rn(.7,1.9)*(1+Math.abs(p.vx)*.12),-rn(1,3),rn(.13,.36),rn(.3,.6),Math.random()<.7)}
  go.forEach((g,i)=>{if(g.v>0){g.v-=dt;g.vy-=9.8*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.z+=(g.vz-(g.y>.02?1.2:5))*dt;if(g.y<0){g.y=0;g.vy=0;g.vx*=.8}g.s*=1+dt*1.3}gA4.setXYZW(i,g.s||0,g.v>0?Math.min(1,g.v/g.v0*1.7)*.85:0,g.k||0,g.a||0);_m.makeTranslation(g.x||0,g.y||0,-(g.z||5));gI.setMatrixAt(i,_m)});gA4.needsUpdate=true;gI.instanceMatrix.needsUpdate=true;
@@ -230,7 +232,7 @@ let cz=0,lentos=0;function ciclo(a){requestAnimationFrame(ciclo);const dt=Math.m
  if(est==='juega'&&++cz>90){if(M.fps<42&&!M.lento){if(++lentos>60){M.lento=1;mide()}}else lentos=0}
  if(QS.has('med')){$('dbg').hidden=false;const q=V[va].getVideoPlaybackQuality?V[va].getVideoPlaybackQuality():{};$('dbg').textContent=`${M.fps.toFixed(0)} cps  js ${M.ms_js.toFixed(1)} ms\nvideo ${M.video.calidad} ${M.video.mb} MB en ${M.video.ms} ms\nperdidos ${q.droppedVideoFrames}/${q.totalVideoFrames}\nsaltos ${M.salto.slice(-6)} ms  vuelta ${M.t_vuelta||'-'} ms`}}
 /* modo de captura: un cuadro exacto a la vez */
-window.PRUEBA={avanza:async dt=>{await PRUEBA.ir(tp+.001,dt);if(est==='juega')tp+=dt;else if(est==='cae')tp+=dt*.5;return est},ir:async(t,dt)=>{const v=V[va];if(Math.abs(v.currentTime-t)>.002){v.currentTime=t;await espera(v,'seeked')}tx[va].needsUpdate=true;tic(dt)},empieza,D,M,get est(){return est},get p(){return p},V,S,CH,H,mide};
+window.PRUEBA={choca,reten:(x,z)=>{gana=9;p.x=ob.x=x;p.z=ob.z=z;p.vx=p.vz=0},avanza:async dt=>{await PRUEBA.ir(tp+.001,dt);if(est==='juega')tp+=dt;else if(est==='cae')tp+=dt*.5;return est},ir:async(t,dt)=>{const v=V[va];if(Math.abs(v.currentTime-t)>.002){v.currentTime=t;await espera(v,'seeked')}tx[va].needsUpdate=true;tic(dt)},empieza,D,M,get est(){return est},get p(){return p},V,S,CH,H,mide};
 await video();for(const v of V)await listo(v,0);if(!PASO)tx.forEach(t=>t.needsUpdate=true);est='calienta';paso(0);est='portada';$('ir').disabled=false;$('ir').textContent='Entrar al manglar';M.listo=Math.round(performance.now()-M.t0);window.LISTO=1;requestAnimationFrame(ciclo.bind?a=>{ult=a;if(!PASO)ciclo(a)}:0);
 </script>
 </body></html>
