@@ -12,7 +12,7 @@ TOMAS, W = sys.argv[1], sys.argv[2]; os.makedirs(W, exist_ok=True); os.makedirs(
 RE = os.path.abspath(os.environ.get('EDL', AQUI + '/edl.json')); EDL = json.load(open(RE))
 VOC = {**(json.load(open(COP + 'voces.json')) if os.path.exists(COP + 'voces.json') else {}), **json.load(open(SND + 'voces.json'))}
 def busca(*c): return next((x for x in c if os.path.exists(x)), c[0])
-def fvoz(i, l): return f'{SND}{i}_{l}.mp3'
+def fvoz(i, l): return busca(f'{SND}{i}_{l}.mp3', f"{os.environ.get('VOCES', SND)}/{i}_{l}.mp3")     # VOCES: carpeta de voces nuevas, aún sin publicar
 def fmus(n): return busca(f'{SND}mus/{n}.mp3', f'{COP}mus/{n}.mp3')
 # Etalonaje común, suave: sombras hacia verde azulado, luces hacia ámbar. En RGB con matriz bt709 explícita para no torcer los rojos.
 GRADO = ("scale=in_color_matrix=bt709:out_color_matrix=bt709,format=gbrp,curves=master='0/0 0.25/0.245 0.75/0.765 1/1',"

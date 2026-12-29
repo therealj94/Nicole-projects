@@ -16,7 +16,7 @@ for cid, c in EDL.items():
         x = lee(f); cs = np.concatenate([[0], np.cumsum(x * x)])
         for v in c['voces']:
             if v.get('mudo'): continue
-            y = lee(f"{SND}{v['id']}_{l}.mp3"); t = v.get('t_' + l, v['t'])
+            g = f"{v['id']}_{l}.mp3"; y = lee(SND + g if os.path.exists(SND + g) else os.environ.get('VOCES', SND) + '/' + g); t = v.get('t_' + l, v['t'])
             if 'corte' in v: a, b = v['corte'][l]; P = [(t, 0, a), (v.get('t2_' + l, v['t2']), b, 99)]
             else: P = [(t, v.get('ini', 0), v['solo'][l] if 'solo' in v else 99)]
             for t0, a, b in P:
