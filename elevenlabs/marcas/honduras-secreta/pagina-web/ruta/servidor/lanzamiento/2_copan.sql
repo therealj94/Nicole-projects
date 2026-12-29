@@ -1,5 +1,5 @@
 -- LANZAMIENTO 2 · Copán Ruinas (el juego de ?ruta=4) como misión propia: 2-1, capítulo 2.
--- NO ESTÁ APLICADA. Va después de 1_oak_ridge_real.sql, con permiso de la dueña (LANZAMIENTO.md). Solo datos; se puede repetir. Se deshace con volver_2.sql.
+-- APLICADA el 29 de diciembre de 2026. Va después de 1_oak_ridge_real.sql, con permiso de la dueña (LANZAMIENTO.md). Solo datos; se puede repetir. Se deshace con volver_2.sql.
 -- Queda cerrada hasta poner "Capítulos abiertos" en 2 en el panel. Mismas reglas de boleto, cacao, cofre y tokens por medalla que Oak Ridge.
 insert into public.ruta_missions (id, chapter, n, es, en, min_s) values ('2-1', 2, 1, 'La frase', 'The Phrase', 60)
   on conflict (id) do update set es=excluded.es, en=excluded.en, min_s=excluded.min_s, active=true;

@@ -1,9 +1,6 @@
 -- LANZAMIENTO 3 · La Mosquitia (?ruta=5) como misión propia: 3-1, capítulo 3.
--- NO ESTÁ APLICADA. Va después de 2_copan.sql, con permiso de la dueña (LANZAMIENTO.md). Solo datos; se puede repetir. Se deshace con volver_3.sql.
+-- APLICADA el 29 de diciembre de 2026. Va después de 2_copan.sql, con permiso de la dueña (LANZAMIENTO.md). Solo datos; se puede repetir. Se deshace con volver_3.sql.
 -- Queda cerrada hasta poner "Capítulos abiertos" en 3 en el panel. Mismas reglas de boleto, cacao, cofre y tokens que los otros lugares.
--- SEGURO: los números ya están medidos. Quitar este bloque solo cuando la dueña haya probado el lugar y esté resuelta la frase en miskito (LANZAMIENTO.md).
-do $$ begin raise exception 'La Mosquitia espera la prueba de la dueña: no se aplica'; end $$;
--- FIN DEL SEGURO
 insert into public.ruta_missions (id, chapter, n, es, en, min_s) values ('3-1', 3, 1, 'El que repite', 'The One Who Repeats', 60)
   on conflict (id) do update set es=excluded.es, en=excluded.en, min_s=excluded.min_s, active=true;
 -- Medido con 72 carreras simuladas: 137–146 s, 122–150 s y 110–130 s. El estilo se ajustó por cálculo al valor final de los silbidos.

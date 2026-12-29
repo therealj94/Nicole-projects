@@ -1,11 +1,21 @@
 # Ruta Catracha · Lanzamiento de los tres lugares
-**Nada de esto está aplicado.** Producción sigue con `ruta_cfg.on = false`. Todos los cambios y sus reversiones se probaron juntos en transacciones deshechas. La dueña pidió terminar los tres lugares, probarlos ella y después lanzar: **falta su prueba y su orden de lanzar** antes del paso 1.
+**Lanzado el 29 de diciembre de 2026.** La dueña dio la orden: "Subirlo ya para todos".
+
+| Paso | Estado (hora UTC) |
+|---|---|
+| Archivos 1, 2 y 3 | Aplicados antes de las 21:57 |
+| App | v16 en vivo (`hs-v83`) |
+| "Capítulos abiertos" en 3 e interruptor encendido | Hecho antes de las 21:57 |
+| Prueba del servidor en vivo con cuenta temporal | Bien, 22:04 a 22:12. Los tres lugares pagaron una vez y salieron en el ranking; repetir pagó 0; abrieron los tres cofres. Cuenta borrada, sin rastro |
+| Primera persona real | Terminó Oak Ridge a las 22:07 y salió en el ranking |
+| Partida completa en el navegador | Pendiente, sobre la v17 |
+| Archivo 4 (corte del ranking) | Pendiente |
 
 | Lugar | Misión | Enlace oculto | Archivo | Estado al 29 de diciembre |
 |---|---|---|---|---|
 | Oak Ridge | 1-1 | `?ruta=3` | `1_oak_ridge_real.sql` | Listo y medido |
 | Copán | 2-1 | `?ruta=4` | `2_copan.sql` | Listo y medido |
-| La Mosquitia | 3-1 | `?ruta=5` | `3_mosquitia.sql` | Listo y medido, pero **bloqueado a propósito** hasta la prueba de la dueña y la decisión 6 |
+| La Mosquitia | 3-1 | `?ruta=5` | `3_mosquitia.sql` | Listo y medido |
 
 `?ruta=3` reemplaza a `?ruta=2`. `?ruta=todo` es "Iniciar desde el principio".
 
@@ -18,8 +28,8 @@ Lo hace el equipo del juego; sin esto no se aplica nada.
 - [x] Números de `medido` copiados de `CONTRATO_V2.md`.
 - [x] Dificultad de los tres lugares fija y medida con 219 carreras simuladas. Los mismos números están en los archivos y en `medido`. Si el juego cambia tramos, velocidad o escondites, hay que volver a medir.
 - [x] La Mosquitia se juega de punta a punta, con `mis:'3-1'`, objetivos y escondites confirmados.
-- [ ] Publicar en los enlaces ocultos la versión que trae La Mosquitia.
-- [ ] Quitar el bloque SEGURO de `3_mosquitia.sql`, después de la prueba de la dueña y de la decisión 6. Mientras esté, el archivo se detiene solo.
+- [x] Versión con La Mosquitia publicada (v16).
+- [x] Bloque SEGURO quitado del archivo 3.
 - [ ] La dueña probó los tres lugares con los enlaces ocultos, y una partida completa de cada uno se jugó en un teléfono de verdad.
 
 La conexión se probó en el navegador con respuestas simuladas. No se ha jugado contra el servidor real.
@@ -58,7 +68,7 @@ Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corr
 
 1. Correr `1_oak_ridge_real.sql`.
 2. Correr `2_copan.sql`. Copán queda cerrado.
-3. Correr `3_mosquitia.sql`, sin el bloque SEGURO. La Mosquitia queda cerrada.
+3. Correr `3_mosquitia.sql`. La Mosquitia queda cerrada.
 4. Publicar la app con las casillas de arriba. **Primero la base y después la app**: al revés, el juego nuevo se calificaría con los valores viejos.
 5. Panel → Ruta Catracha → "Capítulos abiertos" en **3**, con el interruptor todavía apagado.
 6. Con permiso de la dueña, panel → **encender** el interruptor. Desde aquí lo ve todo el mundo. No hay prueba con cuenta antes de encender, porque con el interruptor apagado el juego no crea partidas.
@@ -67,7 +77,7 @@ Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corr
    - Aparecen medalla, tokens una sola vez y, si toca, el cofre.
    - Copán no debe abrir a quien no terminó Oak Ridge, ni La Mosquitia a quien no terminó Copán.
    - **Si algo falla, apagar el interruptor** y seguir la sección "Si algo sale mal".
-8. Correr `4_corte_ranking.sql`, **una sola vez**, apenas pase la prueba del paso 7. Quita las marcas viejas de Oak Ridge, y también las que se hayan hecho en esos minutos.
+8. Correr `4_corte_ranking.sql`, **una sola vez**, apenas pase la prueba del paso 7. Quita solo las marcas anteriores al lanzamiento; las del juego nuevo se quedan.
 9. Las primeras horas, mirar en el panel "¿Dónde pierden en este nivel?", las rechazadas y las carreras sin ranking. Los límites se midieron con un jugador simulado; medallas y tiempos se pueden ajustar ahí mismo.
 
 ## Si algo sale mal

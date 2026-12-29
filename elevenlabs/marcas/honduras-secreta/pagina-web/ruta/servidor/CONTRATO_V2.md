@@ -136,8 +136,8 @@ Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `le
 - **Pieza `ptabla_oak_ridge`:** ahora se llama "Tabla cayuco / Cayuco board".
 - `extra.el` (`"jade" | "olla"`): se puede mandar sin error, pero todavía no se guarda.
 
-## Lanzamiento: Oak Ridge real (1-1), Copán (2-1) y La Mosquitia (3-1), SIN APLICAR
-`?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Hasta ese día el juego no abre partidas (`mis` solo se usa con `on:true`), y la 1-1 de producción conserva los valores de la V3.
+## Lanzamiento: Oak Ridge real (1-1), Copán (2-1) y La Mosquitia (3-1), EN VIVO desde el 29 de diciembre
+`?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Si el interruptor se apaga, el juego deja de abrir partidas (`mis` solo se usa con `on:true`).
 
 ### Números para `medido` y para el servidor
 **Medición final** con la dificultad fija: 72 carreras simuladas en Oak Ridge, 75 en Copán y 72 en La Mosquitia. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `est` (`style_max`) es 3000, 4500 y 6000 en Oak Ridge y Copán, y 5500, 6500 y 8000 en La Mosquitia. `max_ms` 600000. En La Mosquitia el estilo se ajustó por cálculo al valor final de los silbidos (`eco:40`), y no se volvió a correr con la cura final de aventurero. Falta confirmarlo todo con personas.
