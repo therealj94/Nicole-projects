@@ -37,13 +37,30 @@ F={
 "victoria":("Short joyful victory fanfare with marimba, guitar strum and hand drums, tropical",4,3.8,.7,0,0),
 "derrota":("Short gentle funny fail sting, marimba notes going down, soft and friendly",2.2,2.0,.6,0,0),
 "chatarra_loop":("Funny homemade junk vehicle engine putt-putt running steadily, ceiling fan whirring, pots and pans rattling rhythmically",10,6,.45,2,1),
+"madera_cruje":("Old wooden dock plank creaking under weight, single slow creak",1.4,1.2,.55,0,0),
+"olla_rebota":("Metal cooking pot dropping on wooden planks and bouncing three times, bounces getting smaller, then settling",2,1.9,.6,0,0),
+"olla_rueda":("Metal cooking pot rolling on wooden planks, steady hollow rolling rattle",8,4,.4,0,1),
+"llanta_rebota":("Rubber car tire dropping and bouncing three times on wood, dull rubbery thuds getting smaller",2,1.8,.7,2,0),
+"llanta_rueda":("Rubber car tire rolling on wooden planks, steady soft rumble, rhythmic plank bumps",8,4,.4,1,1),
+"paso_madera_1":("One single light bird footstep tap with small claws on wooden plank",.5,.2,.5,0,0),
+"paso_madera_2":("One single light footstep on hollow wooden dock board, claw tick",.5,.2,.5,0,0),
+"paso_madera_3":("One single soft wooden plank footstep, small animal",.5,.2,.5,0,0),
+"paso_arena_1":("One single light footstep on dry beach sand, soft crunch",.5,.24,.5,0,0),
+"paso_arena_2":("One single small animal footstep in sand, short soft scrunch",.5,.24,.5,0,0),
+"paso_arena_3":("One single quick step in loose sand, gentle",.5,.24,.5,0,0),
+"paso_agua_1":("One single light footstep in shallow water, small splash",.5,.34,.5,0,0),
+"paso_agua_2":("One single small splashy step in a beach puddle",.5,.34,.5,0,0),
+"paso_agua_3":("One single quick step in ankle deep sea water, tiny splash",.5,.34,.5,0,0),
+"salpica":("Medium object falling in water, one plop with short splash and droplets",1.2,1.1,.6,0,0),
+"mar_loop":("Caribbean wooden pier ambience at sunset, small waves lapping on wooden posts, moored boats gently knocking, distant seabirds",14,10,.35,0,1),
+"pueblo_loop":("Small Caribbean fishing village ambience at evening, distant indistinct happy chatter and children playing far away, chickens, dishes in a kitchen, sea breeze",14,10,.35,0,1),
 "olla":("Metal cooking pot falling on wood and bouncing, comic clang and wobble",1.4,1.3,.6,0,0),
 }
 # sonoridad objetivo por efecto (LUFS); lo que no está usa -19
-N={"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
+N={**{f"paso_{m}_{k}":-24 for m in ("madera","arena","agua") for k in (1,2,3)},"madera_cruje":-22,"olla_rebota":-18,"llanta_rebota":-17,"salpica":-19,"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
 # umbral de recorte: los que responden a un toque arrancan de inmediato
-U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade")}
-ARM={"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
+U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade","olla_rebota","llanta_rebota","salpica",*(f"paso_{m}_{k}" for m in ("madera","arena","agua") for k in (1,2,3)))}
+ARM={"llanta_rebota":.3,"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
 def mezcla(x,y,t,g):
     a=int(t*SR); z=np.zeros(max(len(x),a+len(y))); z[:len(x)]+=x/np.abs(x).max(); z[a:a+len(y)]+=y/np.abs(y).max()*g; return z
 def bucle(x,cruce=.6):
@@ -86,6 +103,6 @@ if __name__=="__main__":
     with cf.ThreadPoolExecutor(4) as e:
         for r in e.map(hacer,q): print(*r,flush=True)
     combos()
-    B=[k for k in F if F[k][5]]
-    J={p.stem:({"dur":round(dur(p)-2*MARGEN,2),"loop":True,"loop_start":MARGEN,"loop_end":round(dur(p)-MARGEN,2)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
+    B=[k for k in F if F[k][5]]+["tambores_loop"]
+    J={p.stem:({"dur":round(len(leer(p))/SR-2*MARGEN,5),"loop":True,"loop_start":MARGEN,"loop_end":round(len(leer(p))/SR-MARGEN,5)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
     (SND/"fx.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))

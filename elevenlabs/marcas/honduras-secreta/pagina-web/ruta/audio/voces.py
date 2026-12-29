@@ -68,7 +68,8 @@ def hacer(a):
     escribir(x,SND/f"{i}_{l}.mp3",64)
     return i,l,round(s,2),round(d,2),t,"" if s>=.93 and d<=mx else "REVISAR: "+" ".join(re.sub(r"\d\d:\d\d:\d\d,\d+ -->.*","",tr).split())
 if __name__=="__main__":
-    ids=[i for i in L if not sys.argv[1:] or any(i.startswith(p) for p in sys.argv[1:])]
+    # Don Guazalo se graba con guazalo.py (una sola toma por idioma)
+    ids=[i for i in L if L[i][0]=="C" and (not sys.argv[1:] or any(i.startswith(p) for p in sys.argv[1:]))]
     with cf.ThreadPoolExecutor(5) as e:
         for r in e.map(hacer,[(i,l) for i in ids for l in ("es","en")]): print(*r,sep=" | ",flush=True)
     J={}

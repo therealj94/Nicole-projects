@@ -10,8 +10,8 @@
   "who": "G",
   "es": "¡Todo fríamente calculado! Ups.",
   "en": "It's all coldly calculated! Oops.",
-  "dur_es": 4.24,
-  "dur_en": 4.94
+  "dur_es": 2.82,
+  "dur_en": 2.63
  },
  "c1_ap_3": {
   "who": "C",
@@ -24,8 +24,8 @@
   "who": "G",
   "es": "¡Alcanzame si podés, plumero con sombrero!",
   "en": "Catch me if you can, you feather duster in a hat!",
-  "dur_es": 3.25,
-  "dur_en": 3.39
+  "dur_es": 2.49,
+  "dur_en": 2.84
  },
  "c1_ri_2": {
   "who": "C",
@@ -52,14 +52,14 @@
   "who": "G",
   "es": "No entendés, pajarito… yo lo estaba escondiendo.",
   "en": "You don't understand, little bird… I was hiding it.",
-  "dur_es": 2.78,
-  "dur_en": 3.44
+  "dur_es": 2.9,
+  "dur_en": 2.9
  },
  "c1_fi_3": {
   "who": "C",
   "es": "¿Escondiendo… de quién?",
   "en": "Hiding it… from who?",
-  "dur_es": 1.9,
+  "dur_es": 1.98,
   "dur_en": 2.25
  },
  "m1_ini": {
@@ -87,7 +87,7 @@
   "who": "C",
   "es": "¿Vieron ese animalón? ¡Casi soy ceviche!",
   "en": "Did you see the size of that thing? I was almost ceviche!",
-  "dur_es": 2.27,
+  "dur_es": 2.36,
   "dur_en": 4.22
  },
  "m3_ini": {
@@ -129,15 +129,15 @@
   "who": "G",
   "es": "¡Fase dos! ¡Bueno… la inventé ahorita!",
   "en": "Phase two! Well… I just made it up!",
-  "dur_es": 3.12,
-  "dur_en": 3.43
+  "dur_es": 2.64,
+  "dur_en": 2.82
  },
  "m5_f3": {
   "who": "G",
   "es": "¡La olla de mi mamá no!",
   "en": "Not my mama's cooking pot!",
-  "dur_es": 2.13,
-  "dur_en": 1.73
+  "dur_es": 1.95,
+  "dur_en": 1.91
  },
  "m5_fin": {
   "who": "C",
@@ -150,7 +150,7 @@
   "who": "C",
   "es": "¡Púúúchicaaa… un tiburóóóón!",
   "en": "Hoooly smokes… a shaaaark!",
-  "dur_es": 3.18,
+  "dur_es": 3.25,
   "dur_en": 3.06
  },
  "cohetes": {
@@ -164,7 +164,7 @@
   "who": "C",
   "es": "¡Ay, mis plumas!",
   "en": "Yikes, my feathers!",
-  "dur_es": 1.49,
+  "dur_es": 1.5,
   "dur_en": 1.41
  },
  "ola": {
@@ -200,14 +200,14 @@
   "es": "¡Ni me despeinó!",
   "en": "Missed me by a feather!",
   "dur_es": 1.68,
-  "dur_en": 1.41
+  "dur_en": 1.4
  },
  "choque_1": {
   "who": "C",
   "es": "¡Ay, mi pico!",
   "en": "Ow, my beak!",
   "dur_es": 1.35,
-  "dur_en": 1.51
+  "dur_en": 1.5
  },
  "choque_2": {
   "who": "C",
@@ -221,14 +221,14 @@
   "es": "¿Quién puso eso ahí?",
   "en": "Who put that there?",
   "dur_es": 1.28,
-  "dur_en": 1.21
+  "dur_en": 1.27
  },
  "combo_1": {
   "who": "C",
   "es": "¡Macizo!",
   "en": "Smooth moves!",
-  "dur_es": 1.12,
-  "dur_en": 1.36
+  "dur_es": 1.18,
+  "dur_en": 1.39
  },
  "combo_2": {
   "who": "C",
@@ -276,7 +276,7 @@
   "who": "C",
   "es": "¡Fuego en las patas!",
   "en": "My feet are on fire!",
-  "dur_es": 1.84,
+  "dur_es": 1.91,
   "dur_en": 1.8
  },
  "turbo_3": {
@@ -305,7 +305,7 @@
   "es": "¡Duro como coco!",
   "en": "Tough as a coconut!",
   "dur_es": 1.43,
-  "dur_en": 1.54
+  "dur_en": 1.59
  },
  "lento_1": {
   "who": "C",
@@ -395,21 +395,21 @@
   "who": "G",
   "es": "¡Soy un genio! ¡Un genio!",
   "en": "I'm a genius! A genius!",
-  "dur_es": 1.98,
-  "dur_en": 1.95
+  "dur_es": 2.35,
+  "dur_en": 2.11
  },
  "burla_2": {
   "who": "G",
   "es": "¡Comé polvo, emplumado!",
   "en": "Eat my dust, feathers!",
-  "dur_es": 1.84,
-  "dur_en": 1.56
+  "dur_es": 1.97,
+  "dur_en": 1.69
  },
  "burla_3": {
   "who": "G",
   "es": "¡Qué lento, plumero!",
   "en": "Too slow, feather duster!",
-  "dur_es": 1.92,
-  "dur_en": 1.99
+  "dur_es": 1.74,
+  "dur_en": 1.48
  }
 }

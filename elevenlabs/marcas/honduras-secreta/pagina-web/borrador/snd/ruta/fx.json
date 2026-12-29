@@ -89,6 +89,26 @@
   "dur": 0.9,
   "loop": false
  },
+ "llanta_rebota": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "llanta_rueda": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
+ },
+ "madera_cruje": {
+  "dur": 1.2,
+  "loop": false
+ },
+ "mar_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
  "moneda": {
   "dur": 0.44,
   "loop": false
@@ -103,6 +123,52 @@
   "dur": 0.91,
   "loop": false
  },
+ "olla_rebota": {
+  "dur": 1.28,
+  "loop": false
+ },
+ "olla_rueda": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
+ },
+ "paso_agua_1": {
+  "dur": 0.34,
+  "loop": false
+ },
+ "paso_agua_2": {
+  "dur": 0.34,
+  "loop": false
+ },
+ "paso_agua_3": {
+  "dur": 0.34,
+  "loop": false
+ },
+ "paso_arena_1": {
+  "dur": 0.24,
+  "loop": false
+ },
+ "paso_arena_2": {
+  "dur": 0.24,
+  "loop": false
+ },
+ "paso_arena_3": {
+  "dur": 0.24,
+  "loop": false
+ },
+ "paso_madera_1": {
+  "dur": 0.2,
+  "loop": false
+ },
+ "paso_madera_2": {
+  "dur": 0.2,
+  "loop": false
+ },
+ "paso_madera_3": {
+  "dur": 0.2,
+  "loop": false
+ },
  "pelicano": {
   "dur": 0.68,
   "loop": false
@@ -115,6 +181,12 @@
   "dur": 1.18,
   "loop": false
  },
+ "pueblo_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
  "rayo": {
   "dur": 2.15,
   "loop": false
@@ -125,6 +197,10 @@
  },
  "roce": {
   "dur": 0.55,
+  "loop": false
+ },
+ "salpica": {
+  "dur": 0.8,
   "loop": false
  },
  "salto": {
@@ -144,6 +220,12 @@
  "slowmo_out": {
   "dur": 1.1,
   "loop": false
+ },
+ "tambores_loop": {
+  "dur": 14.99667,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 15.09667
  },
  "tiburon_salta": {
   "dur": 3.92,

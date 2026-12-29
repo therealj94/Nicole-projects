@@ -7,6 +7,7 @@ M={
 "tormenta":(140,"Flying through a Caribbean storm, epic and thrilling but child friendly. Driving Garifuna drums, urgent marimba ostinato, sweeping strings, heroic horns, plucked musical bow drone. 140 BPM, D minor."),
 "tortugas":(96,"Leading baby turtles to the sea at pink sunrise, tender, bouncy, funny step by step rhythm with a very clear beat on every quarter note. Marimba, pizzicato strings, soft hand drums, nylon guitar, turtle shell clicks. 96 BPM, F major."),
 "persecucion":(150,"High-speed final river chase in the jungle, comic and epic. Relentless Garifuna punta drums and percussion, punchy bass, fast rhythmic acoustic guitar, virtuosic marimba riff, bold brass and strings. 150 BPM, E minor."),
+"tambores":(112,"ONLY hand drums and shakers, no melody, no other instruments: traditional Garifuna drum ensemble playing a relaxed festive punta groove by the sea, segunda drum steady pattern, primera drum light improvisation, maracas. 112 BPM."),
 "mapa":(90,"Treasure map screen, mystery and wonder, calm. Marimba, plucked musical bow, nylon guitar, distant conch shell, gentle hand drums, soft shimmering pads. 90 BPM, A minor."),
 "infinito":(128,"Endless runner groove, joyful, addictive and sunny. Marimba hook, Garifuna punta drums, acoustic guitar, bouncy bass, maracas, light brass. 128 BPM, A major."),
 }
@@ -39,8 +40,8 @@ def corta(x,a,L,c=.06):
     k=int(c*SR); y=x[a:a+L].copy(); t=np.linspace(0,1,k)[:,None]; y[:k]=x[a:a+k]*np.sqrt(t)+x[a+L:a+L+k]*np.sqrt(1-t); return y
 def genera(i,t):
     o=TMP/f"mus/{i}_{t}.mp3"; bpm,p=M[i]
-    if not o.exists(): el("music",p+BASE,"-o",o,"--ms",64000,"--instrumental")
-    x=leer(o,2); return (*busca(x,bpm),t,x)
+    if not o.exists(): el("music",(p+BASE if i!="tambores" else p+" Steady tempo, no intro, no outro, no fade, seamless loop, instrumental, no vocals."),"-o",o,"--ms",64000,"--instrumental")
+    x=leer(o,2); return (*(busca(x,bpm,12,19) if i=="tambores" else busca(x,bpm)),t,x)
 def capas(o):
     d=TMP/"mus/capas"; 
     if d.exists() and list(d.glob("*.mp3")): return d
@@ -57,7 +58,9 @@ def hacer(i):
         if mejor is None or q[2]+.3*q[4]-.5*min(.2,abs(q[3]-round(q[3])))>mejor[0]: mejor=(q[2]+.3*q[4]-.5*min(.2,abs(q[3]-round(q[3]))),q)
         if q[2]>.86 and abs(q[3]-round(q[3]))<.06 and q[4]>.5: break
     a,L,sim,r,cor,t,x=mejor[1]; J={"bpm":M[i][0]}
-    if i!="persecucion":
+    if i=="tambores":   # va como ambiente en fx/
+        y=corta(x,a,L).mean(1); escribir(con_margen(nivela(y,-22,.6)),SND/"fx/tambores_loop.mp3",64); sal=[]
+    elif i!="persecucion":
         escribir(con_margen(pon(i,corta(x,a,L))),SND/f"mus/{i}.mp3",96); sal=[i]
     else:
         d=capas(TMP/f"mus/{i}_{t}.mp3"); S={p.stem.lower():leer(p,2) for p in d.rglob("*.mp3")}
