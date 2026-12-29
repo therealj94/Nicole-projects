@@ -1,0 +1,269 @@
+{
+ "mos_prologo_1": {
+  "who": "Nely",
+  "es": "Callate, Apawsa. Esa voz no es tuya.",
+  "en": "Hush, Apawsa. That voice isn't yours.",
+  "dur_es": 3.11,
+  "dur_en": 3.26,
+  "por_aprobar": true
+ },
+ "mos_prologo_2": {
+  "who": "Nely",
+  "es": "¡Apawsa… no era en serio!",
+  "en": "Apawsa… I didn't mean it!",
+  "dur_es": 2.8,
+  "dur_en": 2.79,
+  "por_aprobar": true
+ },
+ "mos_prologo_3": {
+  "who": "C",
+  "es": "Donde alguien deja de repetir, entra el Olvido.",
+  "en": "Where someone stops repeating, the Forgetting gets in.",
+  "dur_es": 3.03,
+  "dur_en": 4.0
+ },
+ "mos_encuentro_1": {
+  "who": "Dulce",
+  "es": "Se le están apagando las plumas.",
+  "en": "His feathers are fading.",
+  "dur_es": 2.0,
+  "dur_en": 1.65
+ },
+ "mos_encuentro_2": {
+  "who": "C",
+  "es": "¡Primo! ¿Qué te pasó?",
+  "en": "Cousin! What happened to you?",
+  "dur_es": 1.73,
+  "dur_en": 1.86
+ },
+ "mos_encuentro_3": {
+  "who": "G",
+  "es": "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
+  "en": "There's a dad in here. And if this one forgets him, there's no one left to repeat him.",
+  "dur_es": 5.0,
+  "dur_en": 5.17
+ },
+ "mos_encuentro_4": {
+  "who": "Dulce",
+  "es": "La casa de Nely está río abajo.",
+  "en": "Nely's house is downriver.",
+  "dur_es": 1.8,
+  "dur_en": 1.68
+ },
+ "mos_encuentro_5": {
+  "who": "C",
+  "es": "Entonces, ¡río abajo!",
+  "en": "Downriver, then!",
+  "dur_es": 1.5,
+  "dur_en": 1.18
+ },
+ "mos_capitan_1": {
+  "who": "G",
+  "es": "Yo capitaneo.",
+  "en": "I'm the captain.",
+  "dur_es": 1.26,
+  "dur_en": 1.19
+ },
+ "mos_capitan_2": {
+  "who": "Dulce",
+  "es": "Señor… vamos amarrados.",
+  "en": "Sir… we're still tied up.",
+  "dur_es": 2.06,
+  "dur_en": 2.16
+ },
+ "mos_capitan_3": {
+  "who": "Apawsa",
+  "es": "No puedo evitarlo. Así se baja este río.",
+  "en": "Can't help it. That's how you ride this river.",
+  "dur_es": 3.0,
+  "dur_en": 2.87
+ },
+ "mos_olla_1": {
+  "who": "G",
+  "es": "¡La olla de mi mamá SÍ!",
+  "en": "Use my mama's POT!",
+  "dur_es": 2.32,
+  "dur_en": 1.6
+ },
+ "mos_olla_2": {
+  "who": "C",
+  "es": "¿Y la olla no era sagrada?",
+  "en": "Wasn't that pot sacred?",
+  "dur_es": 1.46,
+  "dur_en": 1.66
+ },
+ "mos_olla_3": {
+  "who": "G",
+  "es": "Por eso.",
+  "en": "That's why.",
+  "dur_es": 0.72,
+  "dur_en": 0.9
+ },
+ "mos_piedras_1": {
+  "who": "Dulce",
+  "es": "Aquí se pasa calladito. Y no se toca.",
+  "en": "We pass quietly here. And we don't touch.",
+  "dur_es": 2.91,
+  "dur_en": 2.76
+ },
+ "mos_piedras_2": {
+  "who": "Apawsa",
+  "es": "Mirá… se repite.",
+  "en": "Look… it repeats.",
+  "dur_es": 2.11,
+  "dur_en": 2.0
+ },
+ "mos_muerto_1": {
+  "who": "Dulce",
+  "es": "Ya se le va a pasar.",
+  "en": "He'll get over it.",
+  "dur_es": 1.42,
+  "dur_en": 1.28
+ },
+ "mos_muerto_2": {
+  "who": "G",
+  "es": "Sigo desmayado.",
+  "en": "Still fainted.",
+  "dur_es": 1.5,
+  "dur_en": 1.34
+ },
+ "mos_miedo_1": {
+  "who": "Apawsa",
+  "es": "¿Y si un día la repito mal?",
+  "en": "What if one day I repeat it wrong?",
+  "dur_es": 2.06,
+  "dur_en": 2.29
+ },
+ "mos_miedo_2": {
+  "who": "C",
+  "es": "Mi abuela decía…",
+  "en": "My grandma used to say…",
+  "dur_es": 1.28,
+  "dur_en": 1.49
+ },
+ "mos_miedo_3": {
+  "who": "C",
+  "es": "…Algo decía.",
+  "en": "…She said something.",
+  "dur_es": 1.04,
+  "dur_en": 1.4
+ },
+ "mos_miedo_4": {
+  "who": "Apawsa",
+  "es": "¿Ves?",
+  "en": "See?",
+  "dur_es": 0.56,
+  "dur_en": 0.45
+ },
+ "mos_miedo_5": {
+  "who": "C",
+  "es": "Pero me acuerdo de cómo me lo decía.",
+  "en": "But I remember how she said it to me.",
+  "dur_es": 1.85,
+  "dur_en": 2.26
+ },
+ "mos_silencio_1": {
+  "who": "C",
+  "es": "Vos también lo venís oyendo desde arriba. Hacelo.",
+  "en": "You've been hearing it all the way down too. You do it.",
+  "dur_es": 3.13,
+  "dur_en": 2.73
+ },
+ "mos_contesta_1": {
+  "who": "Nely",
+  "es": "Ese silbido no es de Apawsa.",
+  "en": "That whistle isn't Apawsa's.",
+  "dur_es": 2.16,
+  "dur_en": 1.96,
+  "por_aprobar": true
+ },
+ "mos_contesta_2": {
+  "who": "Nely",
+  "es": "Es de mi papá. Así avisaba que ya iba llegando.",
+  "en": "It's my dad's. That's how he told us he was almost home.",
+  "dur_es": 3.63,
+  "dur_en": 3.19,
+  "por_aprobar": true
+ },
+ "mos_voz_1": {
+  "who": "Nely",
+  "es": "Otra vez.",
+  "en": "Again.",
+  "dur_es": 1.0,
+  "dur_en": 1.0,
+  "por_aprobar": true
+ },
+ "mos_voz_2": {
+  "who": "Nely",
+  "es": "Otra vez.",
+  "en": "Again.",
+  "dur_es": 0.78,
+  "dur_en": 0.6,
+  "por_aprobar": true
+ },
+ "mos_voz_3": {
+  "who": "G",
+  "es": "Yo tuve que andar una olla toda la vida pa' acordarme. Vos tenés una lora.",
+  "en": "I had to lug a pot around my whole life to remember. You've got a parrot.",
+  "dur_es": 4.7,
+  "dur_en": 5.0
+ },
+ "mos_voz_4": {
+  "who": "Apawsa",
+  "es": "Guacamaya.",
+  "en": "Macaw.",
+  "dur_es": 0.93,
+  "dur_en": 0.88
+ },
+ "mos_color_1": {
+  "who": "Nely",
+  "es": "Perdoname. No era que no quería oírla. Era que sí.",
+  "en": "I'm sorry. It wasn't that I didn't want to hear it. It's that I did.",
+  "dur_es": 3.89,
+  "dur_en": 4.0,
+  "por_aprobar": true
+ },
+ "mos_color_2": {
+  "who": "Apawsa",
+  "es": "Mañana a la misma hora.",
+  "en": "Same time tomorrow.",
+  "dur_es": 1.8,
+  "dur_en": 1.51
+ },
+ "mos_tercero_1": {
+  "who": "Apawsa",
+  "es": "¡Quitate, que no hay tiempo!",
+  "en": "Move! There's no time!",
+  "dur_es": 1.8,
+  "dur_en": 1.8
+ },
+ "mos_tercero_2": {
+  "who": "Nely",
+  "es": "Ya sos pana.",
+  "en": "You're pana now.",
+  "dur_es": 1.29,
+  "dur_en": 1.19,
+  "por_aprobar": true
+ },
+ "mos_enlace_1": {
+  "who": "C",
+  "es": "Eso no era el final de la canción.",
+  "en": "That wasn't the end of the song.",
+  "dur_es": 1.76,
+  "dur_en": 1.46
+ },
+ "mos_pierde_1": {
+  "who": "C",
+  "es": "Respirá, primo. Otra vez.",
+  "en": "Breathe, cousin. Again.",
+  "dur_es": 1.97,
+  "dur_en": 1.9
+ },
+ "mos_prologo_0": {
+  "who": "C",
+  "es": "Un día, su papá se fue a trabajar lejos.",
+  "en": "One day, her dad went away to work.",
+  "dur_es": 2.6,
+  "dur_en": 2.41
+ }
+}

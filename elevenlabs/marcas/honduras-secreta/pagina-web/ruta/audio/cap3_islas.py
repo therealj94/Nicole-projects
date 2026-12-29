@@ -1,5 +1,6 @@
 """Voces de La Mosquitia (mos_*) y de las cinemáticas de Islas (isl_*). uso: cap3_islas.py [prefijo ...]
 Apawsa, Dulce, abuelo Fermín, Yeyo y Samuel: voz y tono aprobados en series-2027 (REGLAS_PERSONAJES_Y_ESTILO.md, VOCES.md, wanaragua). Nely, Nora y Mr. Wes: nuevas, por aprobar.
+Samuel: su voz de catálogo (Ricky Morales, tono +26 % en inglés), NO el clon del niño: ese permiso se dio para Rutas Secretas, no para el juego.
 Nada en miskito ni en garífuna: la frase del papá de Nely y la del abuelo Fermín quedan vacías para una persona hablante."""
 import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"copan/audio"))
 import grabar_copan as K, guion_copan as GU; from comun import *; import concurrent.futures as cf, difflib, shutil, huella as hu; from voces import C,G,norm
@@ -9,11 +10,12 @@ VZ={"Colmillín":(C,1,1,"",None,0),"Don Guazalo":(G,1,1,"deep raspy low voice",N
 "Apawsa":("WOY6pnQ1WCg0mrOZ54lM",1.06,1.15,"slightly hoarse, proud",("Me llamo Apawsa. Llevo años esperando a alguien con ese mapa.",),0),
 "Dulce":("xYrwTY3IRh6VBodoZUNN",1.08,1,"young girl",("Aquí los animales casi nunca han visto personas.",),0),
 "Yeyo":("H2VB6CdqpxIvCmfeEgjO",1.12,1.04,"young boy",[W/"w04.wav",W/"w05a.wav"],0),"Abuelo Fermín":("YExhVa4bZONzeingloMX",1,1,"warm old man",[W/"w07b.wav",W/"w08a.wav"],0),
-"Samuel":("NcsYuFDomtPipTwqZ4Dc",1.10,1,"twelve year old boy, light youthful voice, "+IS,("Hi, my name is Samuel. I live on this island, right by the water.",),1),
+"Samuel":("NcsYuFDomtPipTwqZ4Dc",1.26,1,"twelve year old boy, light youthful voice, "+IS,sorted((PAG.parent/"series-2027/rutas-secretas/ep1-arrecife-roatan/parte3/voces/v2").glob("*_samuel_en.wav")),1),
 "Nely":("w5PKY7huSJMqJYezgUtI",1.06,1,"little girl, natural and simple",("Es de mi papá. Así avisaba que ya iba llegando.",),0),
 "Capitana Nora":("Mixqa5Edc5YiKtR1Z6NG",1,1,"fifty year old boat captain, "+IS,[D/"cas_nora_sheila_0.mp3"],1),"Mr. Wes":("SpRW2POSc7NSHo2Dtnex",1,1,"old man in his seventies, quiet, slow, "+IS,[D/"cas_wes_damion_0.mp3"],1),
 "Miss Ivy":("Q9Vh1SycNbxygVIup9vI",1,1,"warm elderly grandmother, unhurried, "+IS,[SND/"cor_ivy_1_en.mp3",SND/"isla_gracias_en.mp3"],1)}
 M=[[c.strip() for c in r.split("|")] for r in """
+mos_prologo_0|Colmillín|quiet storyteller, serious|2.6|Un día, su papá se fue a trabajar lejos.|One day, her dad went away to work.
 mos_prologo_1|Nely|hurt, upset, covering her ears|3.5|Callate, Apawsa. Esa voz no es tuya.|Hush, Apawsa. That voice isn't yours.
 mos_prologo_2|Nely|shouting to the sky, sorry, voice breaking|2.8|¡Apawsa… no era en serio!|Apawsa… I didn't mean it!
 mos_prologo_3|Colmillín|quiet storyteller, serious|4|Donde alguien deja de repetir, entra el Olvido.|Where someone stops repeating, the Forgetting gets in.
@@ -99,6 +101,7 @@ for r in json.loads((PAG/"ruta/islas/cine/voces_islas.json").read_text()): T[r["
 QUEDO={"mos_olla_3":-20,"mos_piedras_1":-20,"mos_piedras_2":-20,"mos_muerto_2":-20,"mos_miedo_1":-19,"mos_miedo_3":-19,"mos_miedo_4":-19,"mos_miedo_5":-18,"mos_voz_1":-19,"mos_voz_2":-21,"mos_voz_3":-18,"mos_color_1":-19,"mos_contesta_1":-18,"mos_encuentro_3":-18,"isl_gu_entra_5":-20,"isl_gu_entra_4":-19,"isl_gu_cierra_3":-19,"isl_mesa_2":-19,"isl_mesa_3":-19,"isl_ut_entra_4":-19,"isl_ut_cierra_1":-18,"isl_we_cierra_1":-18}
 ACENTO={"Callate":"Calláte","Perdoname":"Perdonáme","Hacelo":"Hacélo","contalo":"contálo","soltalas":"soltálas","Traeme":"Traéme","1797":"mil setecientos noventa y siete","el 12 de":"el doce de","SÍ!":"sí!","POT!":"pot!"}
 K.NU["es"].update({"1797":"mil setecientos noventa y siete","12 ":"doce "}); K.NU["en"].update({"1797":"seventeen ninety seven","12th":"twelfth","'98":"ninety eight","98":"ninety eight","3 ":"three "})
+TONO={"Samuel":175,"Apawsa":285,"Nely":315,"Dulce":225}   # para que un personaje no cambie de altura entre frases
 def dicho(t):
     t=GU.dicho(t)
     for a,b in ACENTO.items(): t=t.replace(a,b)
@@ -134,7 +137,7 @@ def toma(i,l,n):
         tr=Path(f"{z}.txt")
         if not tr.exists(): el("stt",z,"-o",tr,"--lang",l)
         x=recorta(leer(tuerce(z,v))); dd=len(x)/SR; s=difflib.SequenceMatcher(None,norm(K.letras(tr.read_text(),l)),norm(K.letras(t.replace("Apawsa","Apausa"),l))).ratio(); h=hu.pareja(hu.huella(x),REF[v]); f=hu.tono(x)
-        R.append(dict(x=x,s=s,h=h,f=f,d=dd,n=z.stem[-5:],t=" ".join(re.sub(r"\d\d:\d\d:\d\d,\d+ -->.*|\[speaker_\d\]","",tr.read_text()).split()[1:]),nota=h-3*max(0,.95-s)-.8*max(0,dd/mx-1)-(max(0,f-165)/300 if v=="Don Guazalo" else 0)))
+        R.append(dict(x=x,s=s,h=h,f=f,d=dd,n=z.stem[-5:],t=" ".join(re.sub(r"\d\d:\d\d:\d\d,\d+ -->.*|\[speaker_\d\]","",tr.read_text()).split()[1:]),nota=h-3*max(0,.95-s)-.8*max(0,dd/mx-1)-(max(0,f-165)/300 if v=="Don Guazalo" else 0)-(.6*abs(np.log2(f/TONO[v])) if v in TONO and f>0 else 0)))
     return R
 def loro(x):
     """la voz de Don Guazalo sacada por una guacamaya: más aguda, nasal y con aspereza"""
@@ -142,9 +145,9 @@ def loro(x):
     y=np.frombuffer(b,np.float32).astype(float); t=np.arange(len(y))/SR; y=y/np.abs(y).max(); return np.tanh(2.2*y*(1+.28*np.sin(2*np.pi*46*t)))
 def hacer(a):
     i,l=a; q,d,mx,es,en=T[i]; R=[]
-    for n in range(8):
+    for n in range(int(os.environ.get("TOMAS","8"))):
         R+=toma(i,l,n); m=max(R,key=lambda r:r["nota"])
-        if n>=3 and m["s"]>=.95 and m["d"]<=mx: break
+        if n>=int(os.environ.get("MIN","3")) and m["s"]>=.95 and m["d"]<=mx: break
     x=m["x"]
     if i=="mos_tercero_1": x=loro(x)
     if len(x)/SR>mx:

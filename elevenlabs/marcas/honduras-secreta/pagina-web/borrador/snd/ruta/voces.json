@@ -2707,5 +2707,599 @@
   "dur_es": 1.53,
   "dur_en": 1.41,
   "corta_de": "oak_regla_1"
+ },
+ "mos_prologo_1": {
+  "who": "Nely",
+  "es": "Callate, Apawsa. Esa voz no es tuya.",
+  "en": "Hush, Apawsa. That voice isn't yours.",
+  "dur_es": 3.11,
+  "dur_en": 3.26,
+  "por_aprobar": true
+ },
+ "mos_prologo_2": {
+  "who": "Nely",
+  "es": "¡Apawsa… no era en serio!",
+  "en": "Apawsa… I didn't mean it!",
+  "dur_es": 2.8,
+  "dur_en": 2.79,
+  "por_aprobar": true
+ },
+ "mos_prologo_3": {
+  "who": "C",
+  "es": "Donde alguien deja de repetir, entra el Olvido.",
+  "en": "Where someone stops repeating, the Forgetting gets in.",
+  "dur_es": 3.03,
+  "dur_en": 4.0
+ },
+ "mos_encuentro_1": {
+  "who": "Dulce",
+  "es": "Se le están apagando las plumas.",
+  "en": "His feathers are fading.",
+  "dur_es": 2.0,
+  "dur_en": 1.65
+ },
+ "mos_encuentro_2": {
+  "who": "C",
+  "es": "¡Primo! ¿Qué te pasó?",
+  "en": "Cousin! What happened to you?",
+  "dur_es": 1.73,
+  "dur_en": 1.86
+ },
+ "mos_encuentro_3": {
+  "who": "G",
+  "es": "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
+  "en": "There's a dad in here. And if this one forgets him, there's no one left to repeat him.",
+  "dur_es": 5.0,
+  "dur_en": 5.17
+ },
+ "mos_encuentro_4": {
+  "who": "Dulce",
+  "es": "La casa de Nely está río abajo.",
+  "en": "Nely's house is downriver.",
+  "dur_es": 1.8,
+  "dur_en": 1.68
+ },
+ "mos_encuentro_5": {
+  "who": "C",
+  "es": "Entonces, ¡río abajo!",
+  "en": "Downriver, then!",
+  "dur_es": 1.5,
+  "dur_en": 1.18
+ },
+ "mos_capitan_1": {
+  "who": "G",
+  "es": "Yo capitaneo.",
+  "en": "I'm the captain.",
+  "dur_es": 1.26,
+  "dur_en": 1.19
+ },
+ "mos_capitan_2": {
+  "who": "Dulce",
+  "es": "Señor… vamos amarrados.",
+  "en": "Sir… we're still tied up.",
+  "dur_es": 2.06,
+  "dur_en": 2.16
+ },
+ "mos_capitan_3": {
+  "who": "Apawsa",
+  "es": "No puedo evitarlo. Así se baja este río.",
+  "en": "Can't help it. That's how you ride this river.",
+  "dur_es": 3.0,
+  "dur_en": 2.87
+ },
+ "mos_olla_1": {
+  "who": "G",
+  "es": "¡La olla de mi mamá SÍ!",
+  "en": "Use my mama's POT!",
+  "dur_es": 2.32,
+  "dur_en": 1.6
+ },
+ "mos_olla_2": {
+  "who": "C",
+  "es": "¿Y la olla no era sagrada?",
+  "en": "Wasn't that pot sacred?",
+  "dur_es": 1.46,
+  "dur_en": 1.66
+ },
+ "mos_olla_3": {
+  "who": "G",
+  "es": "Por eso.",
+  "en": "That's why.",
+  "dur_es": 0.72,
+  "dur_en": 0.9
+ },
+ "mos_piedras_1": {
+  "who": "Dulce",
+  "es": "Aquí se pasa calladito. Y no se toca.",
+  "en": "We pass quietly here. And we don't touch.",
+  "dur_es": 2.91,
+  "dur_en": 2.76
+ },
+ "mos_piedras_2": {
+  "who": "Apawsa",
+  "es": "Mirá… se repite.",
+  "en": "Look… it repeats.",
+  "dur_es": 2.11,
+  "dur_en": 2.0
+ },
+ "mos_muerto_1": {
+  "who": "Dulce",
+  "es": "Ya se le va a pasar.",
+  "en": "He'll get over it.",
+  "dur_es": 1.42,
+  "dur_en": 1.28
+ },
+ "mos_muerto_2": {
+  "who": "G",
+  "es": "Sigo desmayado.",
+  "en": "Still fainted.",
+  "dur_es": 1.5,
+  "dur_en": 1.34
+ },
+ "mos_miedo_1": {
+  "who": "Apawsa",
+  "es": "¿Y si un día la repito mal?",
+  "en": "What if one day I repeat it wrong?",
+  "dur_es": 2.06,
+  "dur_en": 2.29
+ },
+ "mos_miedo_2": {
+  "who": "C",
+  "es": "Mi abuela decía…",
+  "en": "My grandma used to say…",
+  "dur_es": 1.28,
+  "dur_en": 1.49
+ },
+ "mos_miedo_3": {
+  "who": "C",
+  "es": "…Algo decía.",
+  "en": "…She said something.",
+  "dur_es": 1.04,
+  "dur_en": 1.4
+ },
+ "mos_miedo_4": {
+  "who": "Apawsa",
+  "es": "¿Ves?",
+  "en": "See?",
+  "dur_es": 0.56,
+  "dur_en": 0.45
+ },
+ "mos_miedo_5": {
+  "who": "C",
+  "es": "Pero me acuerdo de cómo me lo decía.",
+  "en": "But I remember how she said it to me.",
+  "dur_es": 1.85,
+  "dur_en": 2.26
+ },
+ "mos_silencio_1": {
+  "who": "C",
+  "es": "Vos también lo venís oyendo desde arriba. Hacelo.",
+  "en": "You've been hearing it all the way down too. You do it.",
+  "dur_es": 3.13,
+  "dur_en": 2.73
+ },
+ "mos_contesta_1": {
+  "who": "Nely",
+  "es": "Ese silbido no es de Apawsa.",
+  "en": "That whistle isn't Apawsa's.",
+  "dur_es": 2.16,
+  "dur_en": 1.96,
+  "por_aprobar": true
+ },
+ "mos_contesta_2": {
+  "who": "Nely",
+  "es": "Es de mi papá. Así avisaba que ya iba llegando.",
+  "en": "It's my dad's. That's how he told us he was almost home.",
+  "dur_es": 3.63,
+  "dur_en": 3.19,
+  "por_aprobar": true
+ },
+ "mos_voz_1": {
+  "who": "Nely",
+  "es": "Otra vez.",
+  "en": "Again.",
+  "dur_es": 1.0,
+  "dur_en": 1.0,
+  "por_aprobar": true
+ },
+ "mos_voz_2": {
+  "who": "Nely",
+  "es": "Otra vez.",
+  "en": "Again.",
+  "dur_es": 0.78,
+  "dur_en": 0.6,
+  "por_aprobar": true
+ },
+ "mos_voz_3": {
+  "who": "G",
+  "es": "Yo tuve que andar una olla toda la vida pa' acordarme. Vos tenés una lora.",
+  "en": "I had to lug a pot around my whole life to remember. You've got a parrot.",
+  "dur_es": 4.7,
+  "dur_en": 5.0
+ },
+ "mos_voz_4": {
+  "who": "Apawsa",
+  "es": "Guacamaya.",
+  "en": "Macaw.",
+  "dur_es": 0.93,
+  "dur_en": 0.88
+ },
+ "mos_color_1": {
+  "who": "Nely",
+  "es": "Perdoname. No era que no quería oírla. Era que sí.",
+  "en": "I'm sorry. It wasn't that I didn't want to hear it. It's that I did.",
+  "dur_es": 3.89,
+  "dur_en": 4.0,
+  "por_aprobar": true
+ },
+ "mos_color_2": {
+  "who": "Apawsa",
+  "es": "Mañana a la misma hora.",
+  "en": "Same time tomorrow.",
+  "dur_es": 1.8,
+  "dur_en": 1.51
+ },
+ "mos_tercero_1": {
+  "who": "Apawsa",
+  "es": "¡Quitate, que no hay tiempo!",
+  "en": "Move! There's no time!",
+  "dur_es": 1.8,
+  "dur_en": 1.8
+ },
+ "mos_tercero_2": {
+  "who": "Nely",
+  "es": "Ya sos pana.",
+  "en": "You're pana now.",
+  "dur_es": 1.29,
+  "dur_en": 1.19,
+  "por_aprobar": true
+ },
+ "mos_enlace_1": {
+  "who": "C",
+  "es": "Eso no era el final de la canción.",
+  "en": "That wasn't the end of the song.",
+  "dur_es": 1.76,
+  "dur_en": 1.46
+ },
+ "mos_pierde_1": {
+  "who": "C",
+  "es": "Respirá, primo. Otra vez.",
+  "en": "Breathe, cousin. Again.",
+  "dur_es": 1.97,
+  "dur_en": 1.9
+ },
+ "isl_olla_1": {
+  "who": "G",
+  "es": "Quería hacer una sopa. Para… ustedes saben. Para pedir perdón.",
+  "en": "I wanted to make a soup. To… you know. To say sorry.",
+  "dur_es": 5.58,
+  "dur_en": 5.55
+ },
+ "isl_olla_2": {
+  "who": "Miss Ivy",
+  "es": "¿Y qué tenés para echarle?",
+  "en": "And what you got to put in it?",
+  "dur_es": 1.7,
+  "dur_en": 1.7,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_olla_3": {
+  "who": "C",
+  "es": "Sopa de tuerca. Qué rico.",
+  "en": "Nut-and-bolt soup. Yummy.",
+  "dur_es": 1.97,
+  "dur_en": 2.0
+ },
+ "isl_olla_4": {
+  "who": "Miss Ivy",
+  "es": "Andá donde los vecinos. Traeme algo para cocinar… y algo para contar.",
+  "en": "Go ask the neighbours. Bring me something to cook… and something to tell.",
+  "dur_es": 7.07,
+  "dur_en": 7.07,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_we_entra_1": {
+  "who": "C",
+  "es": "¡Pará, pará! ¡El ancla no!",
+  "en": "Stop, stop! Not the anchor!",
+  "dur_es": 1.73,
+  "dur_en": 2.19
+ },
+ "isl_we_entra_2": {
+  "who": "Samuel",
+  "es": "¿Por qué no? Si abajo solo hay piedras.",
+  "en": "Why not? It's only rocks down there.",
+  "dur_es": 2.82,
+  "dur_en": 2.82,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_we_entra_3": {
+  "who": "C",
+  "es": "No son piedras. Es coral. Y está vivo.",
+  "en": "Those aren't rocks. That's coral. And it's alive.",
+  "dur_es": 3.04,
+  "dur_en": 3.92
+ },
+ "isl_we_entra_4": {
+  "who": "Samuel",
+  "es": "¿Vivo? Entonces, ¿dónde la amarro?",
+  "en": "…Alive? Then where do I tie her?",
+  "dur_es": 3.1,
+  "dur_en": 3.1,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_we_entra_5": {
+  "who": "C",
+  "es": "En una boya. Pero el gris las apagó todas.",
+  "en": "To a buoy. But the gray put them all out.",
+  "dur_es": 3.02,
+  "dur_en": 2.79
+ },
+ "isl_we_mision_1": {
+  "who": "C",
+  "es": "Encendé las boyas antes de que llegue la goleta. ¡Y al coral, ni tocarlo!",
+  "en": "Light the buoys before the schooner gets here. And never touch the coral!",
+  "dur_es": 3.74,
+  "dur_en": 3.86
+ },
+ "isl_we_cierra_1": {
+  "who": "Samuel",
+  "es": "Tanto tiempo… y nadie me lo contó.",
+  "en": "All this time… and nobody told me.",
+  "dur_es": 3.12,
+  "dur_en": 3.12,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_we_cierra_2": {
+  "who": "C",
+  "es": "Ahora contalo vos.",
+  "en": "Now you tell it.",
+  "dur_es": 0.98,
+  "dur_en": 1.01
+ },
+ "isl_we_cierra_3": {
+  "who": "G",
+  "es": "Yo ya amarré… creo.",
+  "en": "I tied it up… I think.",
+  "dur_es": 2.8,
+  "dur_en": 2.8
+ },
+ "isl_gu_entra_1": {
+  "who": "C",
+  "es": "¿Y esas semillas?",
+  "en": "What are those seeds?",
+  "dur_es": 1.25,
+  "dur_en": 1.25
+ },
+ "isl_gu_entra_2": {
+  "who": "Mr. Wes",
+  "es": "Cosas viejas.",
+  "en": "Old things.",
+  "dur_es": 1.32,
+  "dur_en": 1.32,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_gu_entra_3": {
+  "who": "Mr. Wes",
+  "es": "En el 98 un huracán se quedó sobre la isla. Después, ya no había pinos.",
+  "en": "In '98 a hurricane sat on this island. After, no more pines.",
+  "dur_es": 6.5,
+  "dur_en": 6.5,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_gu_entra_4": {
+  "who": "C",
+  "es": "¿Y por qué no lo cuenta?",
+  "en": "Why don't you tell it?",
+  "dur_es": 1.19,
+  "dur_en": 1.01
+ },
+ "isl_gu_entra_5": {
+  "who": "Mr. Wes",
+  "es": "Porque duele.",
+  "en": "Because it hurts.",
+  "dur_es": 1.49,
+  "dur_en": 1.49,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_gu_mision_1": {
+  "who": "C",
+  "es": "¡Juntá las semillas antes de que se las lleve el viento… y soltalas en los claros!",
+  "en": "Catch the seeds before the wind takes them… and drop them on the clearings!",
+  "dur_es": 4.43,
+  "dur_en": 5.08
+ },
+ "isl_gu_cierra_1": {
+  "who": "Mr. Wes",
+  "es": "Hay cosas que duele contar. Pero si no las contás, nadie sabe que volvimos a sembrar.",
+  "en": "Some things hurt to tell. But if you don't tell them, nobody knows we planted again.",
+  "dur_es": 7.34,
+  "dur_en": 7.34,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_gu_cierra_2": {
+  "who": "Mr. Wes",
+  "es": "¿Y con qué pensabas cocinar? ¿Con cariño?",
+  "en": "And what were you going to cook with? Love?",
+  "dur_es": 3.8,
+  "dur_en": 3.8,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_gu_cierra_3": {
+  "who": "G",
+  "es": "…También.",
+  "en": "…That too.",
+  "dur_es": 0.98,
+  "dur_en": 1.14
+ },
+ "isl_pg_entra_1": {
+  "who": "C",
+  "es": "Punta Gorda. Aquí llegó el pueblo garífuna el 12 de abril de 1797.",
+  "en": "Punta Gorda. The Garifuna people arrived here on April 12th, 1797.",
+  "dur_es": 5.0,
+  "dur_en": 5.0
+ },
+ "isl_pg_entra_2": {
+  "who": "Yeyo",
+  "es": "Mañana es la fiesta y faltan tres cayucos. ¿Por qué no toca, abuelo?",
+  "en": "The celebration's tomorrow, and three canoes are missing. Why won't you play, Grandpa?",
+  "dur_es": 4.21,
+  "dur_en": 4.77
+ },
+ "isl_pg_entra_3": {
+  "who": "Abuelo Fermín",
+  "es": "¿Para qué? Ya nadie se acerca a oír.",
+  "en": "What for? Nobody comes to listen anymore.",
+  "dur_es": 2.89,
+  "dur_en": 2.78
+ },
+ "isl_pg_entra_4": {
+  "who": "Yeyo",
+  "es": "Yo estoy aquí.",
+  "en": "I'm here.",
+  "dur_es": 0.81,
+  "dur_en": 0.76
+ },
+ "isl_pg_mision_1": {
+  "who": "C",
+  "es": "Seguí el tambor y juntá sus golpes. Si se queda callado, la bruma se cierra.",
+  "en": "Follow the drum and catch its beats. If it goes quiet, the mist closes in.",
+  "dur_es": 5.8,
+  "dur_en": 5.12
+ },
+ "isl_pg_cierra_1": {
+  "who": "Abuelo Fermín",
+  "es": "…y entonces mi abuelo me dijo lo mismo que te digo a vos…",
+  "en": "…and then my grandfather told me the same thing I'm telling you…",
+  "dur_es": 3.31,
+  "dur_en": 3.22
+ },
+ "isl_pg_cierra_2": {
+  "who": "Yeyo",
+  "es": "¿Y qué pasó después?",
+  "en": "And what happened next?",
+  "dur_es": 1.35,
+  "dur_en": 1.3
+ },
+ "isl_pg_cierra_3": {
+  "who": "Abuelo Fermín",
+  "es": "Después… mañana te cuento.",
+  "en": "Next… I'll tell you tomorrow.",
+  "dur_es": 2.34,
+  "dur_en": 2.48
+ },
+ "isl_pg_cierra_4": {
+  "who": "G",
+  "es": "¡No, no, no! ¿Cómo que mañana?",
+  "en": "No, no, no! What do you mean, tomorrow?",
+  "dur_es": 2.58,
+  "dur_en": 2.6
+ },
+ "isl_ut_entra_1": {
+  "who": "Capitana Nora",
+  "es": "Cada tiburón ballena tiene sus propias manchas. Como un nombre.",
+  "en": "Every whale shark has its own spots. Like a name.",
+  "dur_es": 3.76,
+  "dur_en": 3.76,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_ut_entra_2": {
+  "who": "C",
+  "es": "¿Y este quién es?",
+  "en": "And who is this one?",
+  "dur_es": 1.0,
+  "dur_en": 1.13
+ },
+ "isl_ut_entra_3": {
+  "who": "Capitana Nora",
+  "es": "Cuentan que es Old Tom.",
+  "en": "People say he's Old Tom.",
+  "dur_es": 1.76,
+  "dur_en": 1.76,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_ut_entra_4": {
+  "who": "Capitana Nora",
+  "es": "Dejé de anotarlos…",
+  "en": "I stopped writing them down…",
+  "dur_es": 1.68,
+  "dur_en": 1.68,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_ut_entra_5": {
+  "who": "C",
+  "es": "Pues agarrá el lápiz, capitana.",
+  "en": "Then grab your pencil, Captain.",
+  "dur_es": 2.08,
+  "dur_en": 1.93
+ },
+ "isl_ut_mision_1": {
+  "who": "C",
+  "es": "Juntá sus luces. Siempre a su lado, nunca enfrente… y sin tocarlo.",
+  "en": "Gather his lights. Always beside him, never in front… and no touching.",
+  "dur_es": 5.3,
+  "dur_en": 5.81
+ },
+ "isl_ut_cierra_1": {
+  "who": "Capitana Nora",
+  "es": "Es él… Este lo dibujó mi papá.",
+  "en": "It's him… My father drew this one.",
+  "dur_es": 6.36,
+  "dur_en": 6.36,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_ut_cierra_2": {
+  "who": "C",
+  "es": "¿Y ahora?",
+  "en": "And now?",
+  "dur_es": 0.66,
+  "dur_en": 0.59
+ },
+ "isl_ut_cierra_3": {
+  "who": "Capitana Nora",
+  "es": "Ahora paso la página.",
+  "en": "Now I turn the page.",
+  "dur_es": 1.44,
+  "dur_en": 1.44,
+  "lengua": "inglés isleño (acento caribeño)",
+  "por_aprobar": true
+ },
+ "isl_mesa_1": {
+  "who": "G",
+  "es": "¡Mijos… vengan, ya está la comida! ¡Se les va a enfriar!",
+  "en": "Kids… come on, food's ready! It's gonna get cold!",
+  "dur_es": 4.21,
+  "dur_en": 4.44
+ },
+ "isl_mesa_2": {
+  "who": "Miss Ivy",
+  "es": "Estaría orgullosa de esa sopa.",
+  "en": "She'd be proud of that soup.",
+  "dur_es": 2.8,
+  "dur_en": 2.8,
+  "lengua": "inglés isleño (acento caribeño)"
+ },
+ "isl_mesa_3": {
+  "who": "G",
+  "es": "Le falta sal.",
+  "en": "It needs salt.",
+  "dur_es": 1.56,
+  "dur_en": 1.55
+ },
+ "mos_prologo_0": {
+  "who": "C",
+  "es": "Un día, su papá se fue a trabajar lejos.",
+  "en": "One day, her dad went away to work.",
+  "dur_es": 2.6,
+  "dur_en": 2.41
  }
 }
