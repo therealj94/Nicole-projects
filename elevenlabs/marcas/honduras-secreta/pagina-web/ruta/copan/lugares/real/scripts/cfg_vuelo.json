@@ -1,0 +1,1 @@
+{"id": "cop_vuelo", "vel": [6, 10], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "El vuelo entre las ceibas", "intro": "", "ambiente": ""}, "modo": "vuelo", "modos": [], "alto": [[0, 1.5, 2.5, 3.5, 5, 6, 7.5, 9, 9.5], [10, 9.5, 8.5, 6, 5, 4, 3.4, 2.6, 2.4]]}

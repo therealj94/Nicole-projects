@@ -49,6 +49,38 @@
     "a": 6884717,
     "b": 2483779
    },
+   "sigue": [
+    {
+     "id": "cop_cafetal"
+    }
+   ]
+  },
+  {
+   "id": "cop_cafetal",
+   "nombre": "El cafetal entre la niebla",
+   "json": "data/ruta_real/cop_cafetal.json",
+   "video": {
+    "a": "vid/ruta_real/cop_cafetal_a.mp4",
+    "b": "vid/ruta_real/cop_cafetal_b.mp4"
+   },
+   "peso": {
+    "a": 8722368,
+    "b": 3151661
+   },
+   "sigue": []
+  },
+  {
+   "id": "cop_vado",
+   "nombre": "El vado del río Copán",
+   "json": "data/ruta_real/cop_vado.json",
+   "video": {
+    "a": "vid/ruta_real/cop_vado_a.mp4",
+    "b": "vid/ruta_real/cop_vado_b.mp4"
+   },
+   "peso": {
+    "a": 5356851,
+    "b": 1936679
+   },
    "sigue": []
   }
  ]

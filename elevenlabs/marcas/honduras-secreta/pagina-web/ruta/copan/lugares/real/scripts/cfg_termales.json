@@ -1,1 +1,1 @@
-{"id": "cop_termales", "vel": [7.5, 10], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "Aguas termales", "intro": "", "ambiente": ""}}
+{"id": "cop_termales", "vel": [5, 7.5], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "Aguas termales", "intro": "", "ambiente": ""}}
