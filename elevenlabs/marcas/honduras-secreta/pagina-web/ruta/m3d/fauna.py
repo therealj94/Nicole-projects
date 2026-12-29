@@ -4,7 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from organico import *
 from colmillin_anim import Q, Rq, X_, Y_, Z_
 if os.path.basename(sys.argv[1]).split('.')[0] in ('pelicano', 'garza'): import aves; sys.exit()
-if os.path.basename(sys.argv[1]).split('.')[0] in ('gente_a', 'gente_b', 'pescador'): import gente; sys.exit()
+if os.path.basename(sys.argv[1]).split('.')[0] in ('gente_a', 'gente_b', 'pescador', 'gente_a_2', 'gente_b_2'): import gente; sys.exit()
 H = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; ID = os.path.basename(OUT).split('.')[0]; img = sheet(H+'/ref/mar.webp')
 # secciones: (px, arriba, abajo, medio ancho) · aletas: lista de (px, py, separación del centro)
 D = {
