@@ -40,6 +40,17 @@ for k in range(1,NT):
 g=[D[-1].argmin()]
 for k in range(NT-1,0,-1):g.append(B[k][g[-1]])
 gx=gf(xs[np.array(g[::-1])],2.2,mode='nearest');gz=6.4+.5*np.sin(np.arange(NT)/hz*.9)
+for _ in range(6): # la guia va por el centro del hueco cuando un lado queda a menos de 1.4 m
+    g2=gx.copy()
+    for k in range(NT):
+        f=~AG[max(0,k-1):k+2,kz].any(0);i=int(round((gx[k]-x0)/dx))
+        if not f[i]:continue
+        a=b=i
+        while a>0 and f[a-1]:a-=1
+        while b<nx-1 and f[b+1]:b+=1
+        l,r_=(i-a)*dx,(b-i)*dx
+        if min(l,r_)<1.4:g2[k]+=np.clip((r_-l)/2,-1.4+l if l<1.4 else 0,0) if r_<l else np.clip((r_-l)/2,0,1.4-l)
+    gx=gf(g2,1.2,mode='nearest')
 bloq=[k for k in range(NT) if AG[k,kz,int((gx[k]-x0)/dx)]];print('guía bloqueada en',[round(k/hz,2) for k in bloq])
 print('ancho libre',[round(float((~AG[k,kz]).sum()*dx),1) for k in range(0,NT,4)])
 cam=lambda i:(px[i],pz[i],np.cos(pa[i]),np.sin(pa[i]))
@@ -53,6 +64,26 @@ for k in range(NT):
     else: x=a[-1,0]*(zc/max(a[-1,1],1))
     gu.append([round(float(x),3),round(float(zc),2)])
 cfg=json.load(open('cfg.json'))
+# espacio libre a cada lado de la guia y sitios (anclas) donde cabe una pieza dejando paso
+lib=[]
+for k in range(NT):
+    f=~AG[max(0,k-1):k+2,kz].any(0);i=int(round((gx[k]-x0)/dx));a=b=i
+    while a>0 and f[a-1]:a-=1
+    while b<nx-1 and f[b+1]:b+=1
+    lib.append([round(max(0,(i-a)*dx),1),round(max(0,(b-i)*dx),1)])
+anc=[]
+for tipo,r in cfg['anclas']:
+    mejor=None
+    for k in range(int(2.5*hz),NT-int(2*hz)):
+        if any(abs(k/hz-q['t'])<1.4 for q in anc):continue
+        l=lib[k];lado=1 if l[1]>=l[0] else -1;esp=max(l)
+        paso_=esp+min(l)-2*r
+        if esp<2*r-.6 or paso_<2.4:continue
+        x=gx[k]+lado*(esp-r);v=esp+(.6 if tipo in('cofre','refugio') and k/hz>12 else 0)
+        if mejor is None or v>mejor[0]:mejor=(v,k,x)
+    if mejor is None:print('sin sitio para',tipo);continue
+    _,k,x=mejor;X,Z=mundo(min(k*3,N-1),x,6.4);anc.append(dict(tipo=tipo,t=round(k/hz,2),x=round(float(X),2),z=round(float(Z),2),r=r,lado=round(float(x-gx[k]),2)))
+anc.sort(key=lambda q:q['t']);print('anclas',[(q['tipo'],q['t'],q['lado']) for q in anc]);print('estrecho',[round(k/hz,1) for k in range(NT) if min(lib[k])<1.2])
 ch=[]
 for t0,n,y,am in cfg['chispas']:
     for j in range(n):
@@ -72,5 +103,5 @@ b64=lambda A:base64.b64encode(np.packbits(A.reshape(-1),bitorder='little').tobyt
 r3=lambda a:[round(float(v),4) for v in a]
 ct=[[t,round(float(np.interp(t*hz,range(NT),gx)),2),6.2] for t in cfg['control']]
 json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':'vid/ruta_real/manglar_a.mp4','b':'vid/ruta_real/manglar_b.mp4'},yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
- g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
+ g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id='manglar',t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
 np.save('AG.npy',AG);np.save('AI.npy',AI);np.save('gx.npy',gx);import os;print('datos KB',os.path.getsize(SAL)//1024,'chispas',len(ch))
