@@ -231,5 +231,260 @@
     "en": "No! The pot!"
    }
   ]
+ },
+ "cop_prologo": {
+  "dur": 31.6,
+  "subs": [
+   {
+    "t0": 4.05,
+    "t1": 5.71,
+    "es": "¿Y eso qué dice, abuela?",
+    "en": "What does that mean, Grandma?"
+   },
+   {
+    "t0": 5.85,
+    "t1": 10.6,
+    "es": "¡Ay, este cipote preguntón! Dice…",
+    "en": "Oh, you and your questions! It means…"
+   },
+   {
+    "t0": 14.35,
+    "t1": 16.95,
+    "es": "…Fijate que no sé.",
+    "en": "…You know what? I don't know."
+   },
+   {
+    "t0": 17.85,
+    "t1": 19.76,
+    "es": "Así me cantaba mi mamá.",
+    "en": "It's how my mama used to sing to me."
+   },
+   {
+    "t0": 20.65,
+    "t1": 25.4,
+    "es": "Mi abuela decía que las palabras… que las palabras…",
+    "en": "My grandma used to say that words… that words…"
+   }
+  ]
+ },
+ "cop_robo": {
+  "dur": 10.7,
+  "subs": [
+   {
+    "t0": 1.55,
+    "t1": 2.95,
+    "es": "¿Otra vez vos?",
+    "en": "You again?"
+   },
+   {
+    "t0": 5.05,
+    "t1": 7.03,
+    "es": "¡Quitate, que no hay tiempo!",
+    "en": "Move! There's no time!"
+   },
+   {
+    "t0": 8.5,
+    "t1": 10.35,
+    "es": "¡Pero si me lo habías devuelto!",
+    "en": "But you gave it back!"
+   }
+  ]
+ },
+ "cop_prestado": {
+  "dur": 12.4,
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 2.75,
+    "es": "¿Lo querés alcanzar así, a pie?",
+    "en": "You're gonna catch him on foot?"
+   },
+   {
+    "t0": 2.75,
+    "t1": 5.64,
+    "es": "Llevátelo pues, ¡pero me lo devolvés!",
+    "en": "Go on, take it. But you bring it back!"
+   },
+   {
+    "t0": 7.3,
+    "t1": 8.98,
+    "es": "¡Sin un rayón!",
+    "en": "Not a scratch!"
+   },
+   {
+    "t0": 10.65,
+    "t1": 12.4,
+    "es": "…Papi me va a matar.",
+    "en": "…Dad's gonna kill me."
+   }
+  ]
+ },
+ "cop_girasoles": {
+  "dur": 8.6,
+  "subs": [
+   {
+    "t0": 5.35,
+    "t1": 8.52,
+    "es": "Púchica… cuánto girasol.",
+    "en": "Wow… look at all those sunflowers."
+   }
+  ]
+ },
+ "cop_libro": {
+  "dur": 16.8,
+  "subs": [
+   {
+    "t0": 0.35,
+    "t1": 4.56,
+    "es": "Mirá esta escalinata. Es el texto maya más largo que se conoce.",
+    "en": "Look at this stairway. It's the longest Maya text known."
+   },
+   {
+    "t0": 5.0,
+    "t1": 9.24,
+    "es": "Cuando se cayó, la volvieron a armar sin poder leerla toda.",
+    "en": "When it fell, they put it back together without being able to read it all."
+   },
+   {
+    "t0": 9.6,
+    "t1": 15.28,
+    "es": "Imaginate escribir algo para que nadie lo olvide… y que un día nadie lo pueda leer.",
+    "en": "Imagine writing something so no one forgets… and one day, no one can read it."
+   }
+  ]
+ },
+ "cop_alcanza": {
+  "dur": 17.0,
+  "subs": [
+   {
+    "t0": 0,
+    "t1": 3.05,
+    "es": "¡Ya no tenés para dónde! ¡Dame ese jade!",
+    "en": "Nowhere left to run! Hand over that jade!"
+   },
+   {
+    "t0": 3.05,
+    "t1": 4.97,
+    "es": "No es para mí.",
+    "en": "It's not for me."
+   },
+   {
+    "t0": 5.35,
+    "t1": 10.37,
+    "es": "Se le está yendo la voz… y hay una señora que la conoce.",
+    "en": "Its voice is fading… and there's a lady who knows it."
+   },
+   {
+    "t0": 10.5,
+    "t1": 11.95,
+    "es": "…¿Y por qué no me dijiste?",
+    "en": "…Why didn't you just tell me?"
+   },
+   {
+    "t0": 11.95,
+    "t1": 14.76,
+    "es": "¡Te lo vengo gritando desde la bajada!",
+    "en": "I've been yelling it since the top of the hill!"
+   },
+   {
+    "t0": 15.75,
+    "t1": 16.89,
+    "es": "Subite.",
+    "en": "Get in."
+   }
+  ]
+ },
+ "cop_voz": {
+  "dur": 36.3,
+  "subs": [
+   {
+    "t0": 8.85,
+    "t1": 10.31,
+    "es": "Es mi mamá.",
+    "en": "That's my mama."
+   },
+   {
+    "t0": 11.5,
+    "t1": 12.5,
+    "es": "¿Qué dijo?",
+    "en": "What did she say?"
+   },
+   {
+    "t0": 14.1,
+    "t1": 19.47,
+    "es": "Yo le preguntaba… Y ella se reía. \"Mañana te digo\", me decía.",
+    "en": "I used to ask her… And she'd laugh. \"I'll tell you tomorrow,\" she'd say."
+   },
+   {
+    "t0": 20.45,
+    "t1": 23.02,
+    "es": "Yo tampoco sé qué dice.",
+    "en": "I don't know what it says either."
+   },
+   {
+    "t0": 25.6,
+    "t1": 31.53,
+    "es": "Pero así no se habla de cosas. Así se le habla a alguien que uno quiere.",
+    "en": "But that's not how you talk about things. That's how you talk to someone you love."
+   },
+   {
+    "t0": 34.0,
+    "t1": 36.07,
+    "es": "…Entonces sí le entendí.",
+    "en": "…Then I did understand her."
+   }
+  ]
+ },
+ "cop_color": {
+  "dur": 38.0,
+  "subs": [
+   {
+    "t0": 1.5,
+    "t1": 4.44,
+    "es": "No, no. Así, oí:",
+    "en": "No, no. Listen, like this:"
+   },
+   {
+    "t0": 16.0,
+    "t1": 16.9,
+    "es": "¿Puedo yo?",
+    "en": "Can I try?"
+   },
+   {
+    "t0": 19.2,
+    "t1": 24.06,
+    "es": "¡Ay, Dios! Comé y después practicás.",
+    "en": "Oh, Lord! Eat first, practice later."
+   },
+   {
+    "t0": 26.75,
+    "t1": 28.78,
+    "es": "Aquí va segura.",
+    "en": "She'll be safe in here."
+   },
+   {
+    "t0": 30.5,
+    "t1": 31.95,
+    "es": "¿Y el mototaxi?",
+    "en": "And the mototaxi?"
+   },
+   {
+    "t0": 33.35,
+    "t1": 37.4,
+    "es": "Eh… ¿cuánto es sin un rayón?",
+    "en": "Uh… how many scratches is \"not a scratch\"?"
+   }
+  ]
+ },
+ "cop_pierde": {
+  "dur": 5.6,
+  "subs": [
+   {
+    "t0": 2.9,
+    "t1": 5.09,
+    "es": "No, no… Aguantá. ¡Otra vez!",
+    "en": "No, no… Hang on. Again!"
+   }
+  ]
  }
 }

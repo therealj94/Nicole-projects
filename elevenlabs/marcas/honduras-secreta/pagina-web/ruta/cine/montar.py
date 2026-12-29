@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Montaje y mezcla de las cinemáticas de Ruta Catracha, capítulo 1.
+"""Montaje y mezcla de las cinemáticas de Ruta Catracha, capítulos 1 y 2.
 uso: python3 montar.py CARPETA_TOMAS CARPETA_TRABAJO [id ...]
-CARPETA_TOMAS contiene ap_1.mp4 … fi_4.mp4 (1080p de Seedance). Los tiempos están en edl.json."""
+CARPETA_TOMAS contiene ap_1.mp4 … fi_4.mp4 (1080p de Seedance). Los tiempos están en edl.json.
+EDL=ruta/al/edl.json usa otro guion de montaje; los sonidos y voces de Copán se buscan también en ruta/copan/audio/."""
 import json, os, re, subprocess as sp, sys
 from onda import onda
 AQUI = os.path.dirname(os.path.abspath(__file__)); PW = os.path.abspath(AQUI + '/../..')
-CIN = AQUI + '/snd/'; SND = PW + '/borrador/snd/ruta/'; OUT = PW + '/borrador/vid/ruta/'
+CIN = AQUI + '/snd/'; SND = PW + '/borrador/snd/ruta/'; OUT = PW + '/borrador/vid/ruta/'; COP = PW + '/ruta/copan/audio/'
 TOMAS, W = sys.argv[1], sys.argv[2]; os.makedirs(W, exist_ok=True); os.makedirs(OUT, exist_ok=True)
-EDL = json.load(open(AQUI + '/edl.json')); VOC = json.load(open(SND + 'voces.json'))
+RE = os.path.abspath(os.environ.get('EDL', AQUI + '/edl.json')); EDL = json.load(open(RE))
+VOC = {**(json.load(open(COP + 'voces.json')) if os.path.exists(COP + 'voces.json') else {}), **json.load(open(SND + 'voces.json'))}
+def busca(*c): return next((x for x in c if os.path.exists(x)), c[0])
+def fvoz(i, l): return f'{SND}{i}_{l}.mp3'
+def fmus(n): return busca(f'{SND}mus/{n}.mp3', f'{COP}mus/{n}.mp3')
 # Etalonaje común, suave: sombras hacia verde azulado, luces hacia ámbar. En RGB con matriz bt709 explícita para no torcer los rojos.
 GRADO = ("scale=in_color_matrix=bt709:out_color_matrix=bt709,format=gbrp,curves=master='0/0 0.25/0.245 0.75/0.765 1/1',"
          "colorbalance=rs=-0.015:bs=0.02:rh=0.015:bh=-0.015,vignette=PI/11,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,"
@@ -27,14 +32,16 @@ def imagen(cid, c):
         elif v == 1.25: vf = [f"trim=start={s['ini']}", 'setpts=N/30/TB', 'fps=30', 'scale=720:1280:flags=lanczos', 'setsar=1']
         else: vf = [f"trim=start={s['ini']}", f"setpts=(PTS-STARTPTS)/{v}", 'scale=720:1280:flags=lanczos', 'setsar=1',
                     'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
-        if s.get('zoom'): vf += [f"crop=iw/{s['zoom']}:ih/{s['zoom']}", 'scale=720:1280:flags=lanczos', 'setsar=1']
+        # zoom: recorte sobre la toma de 1080p, antes de reducir; foco = centro del recorte (0 a 1)
+        if s.get('zoom'):
+            z = s['zoom']; cx, cy = s.get('foco', [.5, .5]); x, y = (min(max(q - .5 / z, 0), 1 - 1 / z) for q in (cx, cy)); vf.insert(1, f'crop=iw/{z}:ih/{z}:iw*{x}:ih*{y}')
         vf += ['tpad=stop_mode=clone:stop=-1']
         if s.get('color'): vf += [s['color']]
         if s.get('onda'): vf += ['setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709']   # el color del pueblo se trabaja antes del etalonaje
         else: vf += [GRADO]
         ff('-i', f"{TOMAS}/{s['f']}.mp4", *(['-r', F] if F != 30 else []), '-vf', ','.join(vf), '-frames:v', n, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', '-pix_fmt', 'yuv420p', o)
         if s.get('onda'):
-            onda(o, o + '.o.mp4', dict(s['onda'], fps=F, **({'voz': SND + s['onda']['voz']} if 'voz' in s['onda'] else {})))
+            onda(o, o + '.o.mp4', dict(s['onda'], fps=F, **({'voz': fmus(s['onda']['voz'][4:]) if s['onda']['voz'].startswith('mus/') else SND + s['onda']['voz']} if 'voz' in s['onda'] else {})))
             ff('-i', o + '.o.mp4', '-vf', GRADO, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', o)
         segs.append((o, s))
     inp = sum((['-i', o] for o, _ in segs), []); t = segs[0][1]['dur']
@@ -56,7 +63,7 @@ def voces(c, l):
     """'corte' separa una voz en dos partes para calzar la pausa con el gesto; 'solo' usa nada más el principio de la frase."""
     o = []
     for v in c['voces']:
-        f = f"{SND}{v['id']}_{l}.mp3"
+        f = fvoz(v['id'], l)
         if not os.path.exists(f): print('falta la voz', v['id'], l); continue
         t = v.get('t_' + l, v['t']); g = v.get('g', 1); q = grupo(v['id'])
         if 'corte' in v:
@@ -66,7 +73,7 @@ def voces(c, l):
 
 def audio(cid, c, l):
     """Mezcla y además deja pistas sueltas: cama (ambiente y música), resto (Colmillín y Don Guazalo), isla (Miss Ivy y Junior) y mama."""
-    D = c['dur']; inp = []; fc = []; k = 0; vl = {'isla': [], 'mama': [], 'resto': []}; sl = []; ml = []
+    D = c['dur']; inp = []; fc = []; k = 0; vl = {'isla': [], 'mama': [], 'resto': []}; sl = []; ml = []; fl = []
     for f, t, a, b, g, q in voces(c, l):
         inp += ['-i', f]; ms = int(t * 1000); fin = min(b, dur(f))
         fc.append(f"[{k}]atrim={a}:{fin},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.01,"
@@ -75,7 +82,7 @@ def audio(cid, c, l):
         fc.append((''.join(x) + f'amix=inputs={len(x)}:normalize=0,' if x else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D},asplit=2[p_{q}][q_{q}]')
     fc.append('[q_isla][q_mama][q_resto]amix=inputs=3:normalize=0,asplit=2[vo][sc]')
     for x in c['fx']:
-        p = f"{CIN}{x['f']}.mp3"; p = p if os.path.exists(p) else f"{SND}fx/{x['f']}.mp3"
+        p = busca(f"{CIN}{x['f']}.mp3", f"{SND}fx/{x['f']}.mp3", f"{COP}fx/{x['f']}.mp3")
         inp += (['-stream_loop', '-1'] if x.get('hasta') else []) + ['-i', p]
         ms = int(x['t'] * 1000); i0 = x.get('ini', 0); L = (x['hasta'] - x['t']) if x.get('hasta') else dur(p) - i0
         L = min(L, D - x['t']); e = min(x.get('cola', .25), L / 2)
@@ -85,21 +92,23 @@ def audio(cid, c, l):
                   f"afade=t=out:st={L - e}:d={e},volume={x['v']},adelay={ms}|{ms}[f{k}]"); sl.append(f'[f{k}]'); k += 1
     fc.append(''.join(sl) + f'amix=inputs={len(sl)}:normalize=0,apad=whole_dur={D}[fx]')
     for m in c['musica']:
-        inp += ['-i', f"{SND}mus/{m['f']}.mp3"]; ms = int(m['t'] * 1000); L = m['hasta'] - m['t']; a = m.get('ini', .1)
-        fc.append(f"[{k}]atrim={a}:{a + L},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                  f"{m.get('filtro', 'anull')},afade=t=in:d={m.get('sube', .2)},afade=t=out:st={L - m.get('cola', .4)}:d={m.get('cola', .4)},volume={m['v']},adelay={ms}|{ms}[m{k}]"); ml.append(f'[m{k}]'); k += 1
+        inp += ['-i', fmus(m['f'])]; ms = int(m['t'] * 1000); L = m['hasta'] - m['t']; a = m.get('ini', .1)
+        fc.append(f"[{k}]atrim={a}:{a + L * m.get('tono', 1)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
+                  f"{(f"asetrate=48000*{m['tono']},aresample=48000,atrim=0:{L}," if m.get('tono') else '') + m.get('filtro', 'anull')},afade=t=in:d={m.get('sube', .2)},afade=t=out:st={L - m.get('cola', .4)}:d={m.get('cola', .4)},volume={m['v']},adelay={ms}|{ms}[m{k}]"); (fl if m.get('frase') else ml).append(f'[m{k}]'); k += 1
     fc.append((''.join(ml) + f'amix=inputs={len(ml)}:normalize=0,' if ml else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D}[mu]')
+    # la frase va aparte: ahí se cambia el tarareo provisional por la grabación de quien habla ch'orti'
+    fc.append((''.join(fl) + f'amix=inputs={len(fl)}:normalize=0,' if fl else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D},asplit=2[fr][p_frase]')
     fc.append(f'[mu][fx]amix=inputs=2:normalize=0[cama];[cama][sc]sidechaincompress=threshold=0.07:ratio=2.2:attack=15:release=280,atrim=0:{D},asplit=2[duck][p_cama]')
-    fc.append(f"[duck][vo]amix=inputs=2:normalize=0,atrim=0:{D},afade=t=out:st={D - c.get('cola', .25)}:d={c.get('cola', .25)}[o]")
-    pre = f'{W}/{cid}_{l}_pre.wav'; P = ('cama', 'resto', 'isla', 'mama')
+    fc.append(f"[duck][vo][fr]amix=inputs=3:normalize=0,atrim=0:{D},afade=t=out:st={D - c.get('cola', .25)}:d={c.get('cola', .25)}[o]")
+    pre = f'{W}/{cid}_{l}_pre.wav'; P = ('cama', 'resto', 'isla', 'mama', 'frase')
     ff(*inp, '-filter_complex', ';'.join(fc), '-map', '[o]', '-ar', 48000, pre, *sum((['-map', f'[p_{q}]', '-ar', 48000, f'{W}/{cid}_{l}_{q}.wav'] for q in P), []))
     r = sp.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     g = c.get('lufs', -16) - float(json.loads(re.search(r'\{[^{}]*\}\s*$', r).group())['input_i'])
     ff('-i', pre, '-af', f'volume={g}dB,alimiter=limit=0.82:level=disabled:attack=3:release=60', '-ar', 48000, f'{W}/{cid}_{l}.wav')
     if c.get('pistas'):
-        os.makedirs(AQUI + '/pistas', exist_ok=True)
+        DP = os.path.dirname(RE) + '/pistas'; os.makedirs(DP, exist_ok=True)
         for q in P:
-            if q == 'cama' or vl[q]: ff('-i', f'{W}/{cid}_{l}_{q}.wav', '-af', f'volume={g}dB', '-c:a', 'aac', '-b:a', '128k', f'{AQUI}/pistas/{cid}_{l}_{q}.m4a')
+            if q == 'cama' or (fl if q == 'frase' else vl[q]): ff('-i', f'{W}/{cid}_{l}_{q}.wav', '-af', f'volume={g}dB', '-c:a', 'aac', '-b:a', '128k', f'{DP}/{cid}_{l}_{q}.m4a')
 
 def main():
     cines = json.load(open(OUT + 'cines.json')) if os.path.exists(OUT + 'cines.json') else {}

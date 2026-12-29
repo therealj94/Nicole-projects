@@ -4,6 +4,7 @@ onda(entrada, salida, cfg) con cfg:
   modo   'vuelve' (gris -> color), 'quita' (color -> gris) o 'limpia' (deja en gris lo que ya casi no tiene color)
          'pared' (solo la pared verde se apaga, de arriba hacia abajo; no toca a los personajes; fuera = zonas [x0,y0,x1,y1] que se respetan)
          'late' (la luz cálida del jade sube y baja con la voz: voz = archivo, tv = segundo en que empieza, zona = [x0,y0,x1,y1])
+         'apaga' (el verde del jade se va apagando: k = [[segundo, fuerza 0-1], ...], zona = [x0,y0,x1,y1])
   forma  'radial' desde (cx, cy) o 'baja' (de arriba hacia abajo, como pintura que escurre)
   t0, t1 inicio y fin del recorrido; r0, r1 radio inicial y final (en alturas de cuadro; aplana = achatado por la perspectiva)
   luz    color de la cresta en BGR (por defecto verde y oro)
@@ -42,7 +43,7 @@ def onda(ent, sal, c):
                     '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv',
                     '-c:v', 'libx264', '-crf', '8', '-preset', 'fast', sal], stdin=sp.PIPE)
     y, x = np.mgrid[0:H, 0:W].astype(np.float32); rn = ruido()
-    if c['modo'] not in ('limpia', 'late'):
+    if c['modo'] not in ('limpia', 'late', 'apaga'):
         if c['modo'] == 'pared' or c.get('forma') == 'baja': d = y / H + rn * .028
         else: d = np.hypot((x - c['cx'] * W) / H, (y - c['cy'] * H) / H / c.get('aplana', 1.)) + rn * .012
         borde = c.get('borde', .06)
@@ -53,6 +54,12 @@ def onda(ent, sal, c):
         b = lee.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
         f = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32) / 255; g = gris(f); t = n / FPS; n += 1
+        if c['modo'] == 'apaga':
+            k = float(np.interp(t, *zip(*c['k']))); x0, y0, x1, y1 = c['zona']; v = f[..., 1] - np.maximum(f[..., 0], f[..., 2])
+            q = np.zeros((H, W), np.float32); q[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1; q = cv2.GaussianBlur(q, (0, 0), 25)
+            m = (cv2.GaussianBlur(suave(.05, .22, v) * suave(.42, .7, f[..., 1]), (0, 0), 5) * q * k)[..., None]
+            f = f * (1 - m) + (f @ np.array([.0722, .7152, .2126], np.float32))[..., None] * np.array([.42, .58, .40], np.float32) * m
+            esc.stdin.write((np.clip(f, 0, 1) * 255 + .5).astype(np.uint8).tobytes()); continue
         if c['modo'] == 'late':
             i = int((t - c['tv']) * FPS); v = env[i] if 0 <= i < len(env) else 0; x0, y0, x1, y1 = c['zona']
             w = suave(.12, .5, f[..., 2] - f[..., 0]) * suave(.45, .85, f[..., 2]); q = np.zeros_like(w); q[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = 1
@@ -68,7 +75,7 @@ def onda(ent, sal, c):
             dentro = 1 - suave(r - borde, r + borde, d); m = dentro if c['modo'] == 'vuelve' else 1 - dentro
             if c['modo'] == 'pared':
                 h = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 0]
-                pared = cv2.GaussianBlur((suave(70, 95, h) * (1 - suave(182, 198, h))) * suave(.07, .16, sat), (0, 0), 2) * zona
+                h0, h1, h2, h3 = c.get('tonos', [70, 95, 182, 198]); pared = cv2.GaussianBlur((suave(h0, h1, h) * (1 - suave(h2, h3, h))) * suave(.07, .16, sat), (0, 0), 2) * zona
                 m = 1 - dentro * pared * c.get('fuerza', .92)
             viva = suave(0, .06, p) * (1 - suave(.93, 1, p))
             brillo = np.exp(-((d - r) / (borde * .8)) ** 2) * viva
