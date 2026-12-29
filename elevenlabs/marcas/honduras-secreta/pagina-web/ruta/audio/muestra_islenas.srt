@@ -1,0 +1,77 @@
+1
+00:00:00,000 --> 00:00:00,840
+[Antes.]
+
+2
+00:00:01,240 --> 00:00:06,480
+Miss Ivy: …and that night the whole sea was shinin', Junior. You hearin' me, child?
+…y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño?
+
+3
+00:00:06,930 --> 00:00:08,370
+Junior: Mm-hm, Granny.
+Ajá, abuela.
+
+4
+00:00:08,820 --> 00:00:10,040
+Miss Ivy: …Never mind.
+…No importa.
+
+5
+00:00:10,490 --> 00:00:12,390
+Junior: Granny… tell me it again?
+Abuela… ¿me la contás otra vez?
+
+6
+00:00:12,840 --> 00:00:14,310
+Miss Ivy: From the start?
+¿Desde el principio?
+
+7
+00:00:14,760 --> 00:00:16,320
+Junior: From the start.
+Desde el principio.
+
+8
+00:00:16,770 --> 00:00:18,970
+Junior: He gone that way, by the mangrove!
+¡Se fue por allá, por el manglar!
+
+9
+00:00:19,419 --> 00:00:21,299
+[Ahora, con acento caribeño.]
+
+10
+00:00:21,699 --> 00:00:28,339
+Miss Ivy: …and that night the whole sea was shinin', Junior. You hearin' me, child?
+…y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño?
+
+11
+00:00:28,789 --> 00:00:30,779
+Junior: Mm-hm, Granny.
+Ajá, abuela.
+
+12
+00:00:31,229 --> 00:00:33,549
+Miss Ivy: …Never mind.
+…No importa.
+
+13
+00:00:33,999 --> 00:00:36,179
+Junior: Granny… tell me it again?
+Abuela… ¿me la contás otra vez?
+
+14
+00:00:36,629 --> 00:00:38,629
+Miss Ivy: From the start?
+¿Desde el principio?
+
+15
+00:00:39,080 --> 00:00:40,541
+Junior: From the start.
+Desde el principio.
+
+16
+00:00:40,991 --> 00:00:43,571
+Un lanchero: He gone that way, by the mangrove!
+¡Se fue por allá, por el manglar!
