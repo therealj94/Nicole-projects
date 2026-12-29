@@ -48,3 +48,12 @@ Más grave, ronca y malvada, con gracia; la misma siempre. La elige la usuaria e
 - **Tablas y sombreros** para Colmillín (4 y 3), que se ganan en cofres, medallas y álbum.
 - **Reto de la semana** en la misma misión, con su ranking.
 Primero 1–6; de lo demás, turbo, gente que reacciona y tablas/sombreros. El resto, si no retrasa.
+
+## 8. Agregado por la usuaria: "armar bien el propósito, encontrar cacao, que es algo raro también pero no tanto como el boleto, agregar explosión y cosas, dificultades"
+- **Voz elegida para Don Guazalo: opción 1** (diseñada, `Qhbp8SQ9mTHPRWTDOvBm`, hay que guardarla en la biblioteca).
+- **Cacao dorado escondido:** una mazorca que brilla en un lugar con algo de riesgo. Sale en ~1 de cada 6 carreras (el boleto, 1 de cada 25), da 3 a 6 de cacao y hasta 4 al día por persona. Lo decide y lo paga el servidor; ajustable en el panel. Nunca en la misma carrera que un boleto.
+- **Explosiones** espectaculares, sin armas ni heridos, y que cambian el camino:
+  - Canales: revienta un muelle viejo con barriles de aire y caen tablas; hay que pasar por debajo de una casa.
+  - Manglar: una nube de gas de pantano hace ¡puf! verde y se cierra una salida.
+  - Bahía: los cohetes de feria que lleva La Chatarra se encienden solos y pintan el cielo; columnas de agua; al final la máquina se desarma pieza por pieza en cámara lenta y Don Guazalo sale volando y cae sentado en la olla flotando.
+- **Dificultades nuevas**, una o dos por tramo y siempre con aviso: remolinos, corriente que empuja, puente levadizo que se cierra, troncos que ruedan, redes que caen, lancha que se cruza, ráfagas de viento en el vuelo, rayo que cae en un mástil, el tiburón que ronda y deja ver la aleta. En Leyenda se combinan.
