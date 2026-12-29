@@ -1,5 +1,5 @@
 # Capítulo 3 · Lugares de La Mosquitia
-Manda `BIBLIA_CAP3.md`. Cuadros: `cuadros_cap3_v2.jpg` (18 a 27); sueltos en `lugares/cuadros/`. **Solo cuadros fijos: nada animado.**
+Manda `BIBLIA_CAP3.md`. Cuadros: `cuadros_cap3_v2.jpg` (18 a 27); sueltos en `lugares/cuadros/`. Los diez tramos ya están animados: ver la sección 6 y las hojas `lugares/tramos_1_3.jpg`, `tramos_4_6.jpg` y `tramos_7_10.jpg`.
 Consultado el 29/12/2026. **[E]** = solo vi el extracto del buscador: no se graba sin releer. Lo que no aparece aquí no se afirma en el juego.
 
 ## 1. Un dato por tramo
@@ -59,6 +59,26 @@ Hechos en el modelo pedido, 9:16, 1530×2720, sin gente, animales ni letreros. S
 - **6, 7, 8, 10 y 14**: parche del logo en el morral de Dulce. **14**: alas de Colmillín con azul y amarillo, como en su hoja.
 - **1, 3, 4, 5, 6, 7, 8, 10, 12 y 14**: el logo pequeño salía con letras falsas; se puso encima el logo real de la marca, con la inclinación de cada parche. Al animar hay que cuidarlo igual: el video suele deformarlo.
 La laguna (26) y la casa (27) están en color: el gris se pone encima en vivo. Moski y Apawsa quedan sin logo, como en su diseño aprobado.
+
+## 6. Tramos animados
+Medido en los datos de cada tramo. Ancho = paso libre a la altura del jugador.
+| Tramo | Dura (s) | Modo | Velocidad (m/s) | Cuidado al poner cosas |
+|---|---|---|---|---|
+| `mos_rio` | 9,0 | agua | 5 a 6 | Libre de 5 m o más; agua despejada de 5 a 9 s |
+| `mos_garganta` | 16,2 | agua | 5 a 9 | Oscuro de 6 a 11 s: peligros con borde claro. Bruma y contraluz de 14,2 a 15,8 s: nada ahí. Al salir, 2,8 a 3,6 m |
+| `mos_rapidos` | 9,3 | agua | 8 a 9, baja a 5 | Libre de 5 m o más; la luz va de mediodía a tarde de 4,3 a 8,5 s |
+| `mos_petroglifos` | 19,9 | agua; vuelo desde 15,5 s | 1,5 a 6 | **Piedras grabadas a los lados de 0 a 3,5 s: nada de choques, premios ni texto.** Despega entre bruma de 16 a 18,3 s |
+| `mos_copas` | 14,0 | vuelo; agua desde 11,5 s | 10 | Aguacero cerrado de 4,3 a 7,7 s; anochece de 7,6 a 11 s |
+| `mos_noche` | 10,3 | agua; tierra desde 8,9 s | 5 a 6 | 4 m libres hacia 6 s, entre raíces; niebla de 7,3 a 9,9 s |
+| `mos_sabana` | 20,7 | tierra; vuelo desde 19,3 s | 13 a 29 | El más rápido: avisar los peligros con más distancia. Libre de 6 m o más; 2,6 m entre las dunas hacia 19 s |
+| `mos_barra` | 13,0 | vuelo; agua desde 11,9 s | 8 a 11 | Curva a la derecha de 5 a 7 s, con ola a la izquierda. Bruma de 7 a 10,8 s |
+| `mos_laguna` | 16,9 | agua | 9, baja a 5 | Libre de 5 m o más; neblina baja al fondo hasta 1,8 s; anochece hacia 11 s |
+| `mos_casa` | 10,8 | agua | 4,6, llega a 2,8 | Sin peligros; el muelle queda al frente desde 7 s |
+| **Total** | **140** | | | |
+
+**Uniones.** Todas empalman, menos rápidos > piedras grabadas: ahí se vuelve unos metros atrás en el mismo río y va la cinemática `mos_piedras`. Cambian de velocidad garganta > rápidos y noche > sabana.
+
+**Licencias del video.** De los rápidos al mar se baja en dos minutos lo que toma días. La sabana se cruza por un camino de arena y sale directo a la playa; la playa da a la laguna tras unas palmeras. En el vuelo, el que mira va mucho más rápido que las cosas que flotan.
 
 ## Fuentes
 1. Ficha del sitio Río Plátano (WCMC/UNESCO): http://www.yichuans.me/datasheet/output/site/rio-platano-biosphere-reserve — copia; la página de whc.unesco.org no me abrió (403).
