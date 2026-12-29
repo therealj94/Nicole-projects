@@ -3,6 +3,7 @@
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 B = os.path.dirname(os.path.abspath(__file__)); SAL = sys.argv[1]
+CAMBIO = set('p1 p2 p3 r1 r2 r3 r4 r5 r7 n2 n4 l05 l06'.split())  # corregidos en la versión 2
 fu = lambda n, t: ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf', t)
 SEC = [
  ('La historia', 'Llevar a Apawsa río abajo antes de que se le olvide la voz del papá de Nely.', 'cine', [
@@ -45,7 +46,7 @@ def parte(t, f, an):
         else: l = (l + ' ' + p).strip()
     return o + [l]
 d.text((M, y), 'Ruta Catracha · Capítulo 3: La Mosquitia', CRE, fu('Bold', 62)); y += 86
-d.text((M, y), '“El que repite” · Cuadros fijos para aprobar. Nada está animado todavía.', SUA, fu('Regular', 38)); y += 100
+d.text((M, y), '“El que repite” · Cuadros fijos para aprobar. Versión 2: los corregidos llevan etiqueta. Nada está animado.', SUA, fu('Regular', 38)); y += 100
 for tit, sub, car, cs in SEC:
     d.text((M, y), tit, ORO, fu('Bold', 50)); y += 68
     d.text((M, y), sub, SUA, fu('Regular', 34)); y += 66
@@ -55,6 +56,8 @@ for tit, sub, car, cs in SEC:
             n += 1; x = M + j * (w + G)
             hoja.paste(Image.open(f'{B}/{car}/cuadros/{k}.jpg').convert('RGB').resize((w, h), Image.LANCZOS), (x, y))
             d.rounded_rectangle((x + 14, y + 14, x + 88, y + 74), 14, FON); d.text((x + 51, y + 44), str(n), CRE, fu('Bold', 38), anchor='mm')
+            if k in CAMBIO:
+                d.rounded_rectangle((x + 100, y + 18, x + 288, y + 70), 12, ORO); d.text((x + 194, y + 44), 'corregido', FON, fu('Bold', 30), anchor='mm')
             ty = y + h + 18
             for l in parte(t, fu('SemiBold', 33), w - 10): d.text((x, ty), l, CRE, fu('SemiBold', 33)); ty += 43
             bajo = max(bajo, ty)

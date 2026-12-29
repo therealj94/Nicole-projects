@@ -1,5 +1,5 @@
 # Ruta Catracha · Capítulo 3: La Mosquitia · "El que repite"
-Mandan también: `../AUDITORIA_HISTORIA.md` (primero), `../HISTORIA_CORAZON.md`, `../REAL_FORMATO.md`, `../PLAN_V3_OAKRIDGE.md`. Datos y fuentes: `LUGARES_CAP3.md`. Cuadros: `cuadros_cap3.jpg`.
+Mandan también: `../AUDITORIA_HISTORIA.md` (primero), `../HISTORIA_CORAZON.md`, `../REAL_FORMATO.md`, `../PLAN_V3_OAKRIDGE.md`. Datos y fuentes: `LUGARES_CAP3.md`. Cuadros: `cuadros_cap3_v2.jpg` (corregidos; misma numeración que `cuadros_cap3.jpg`).
 **Estado: PROPUESTA. Historia y cuadros fijos por aprobar. Nada animado, grabado ni publicado.**
 
 ## 1. En 20 segundos: qué busco, por qué y qué pasa si pierdo
@@ -68,7 +68,7 @@ Se siembra: el papá silba en la primera imagen; "así se baja este río"; Dulce
 | 1 `mos_rio` | Río alto, amanecer con neblina | Pipante; aprender a repetir | Piedras sueltas, ramas bajas | Primer eco: a Apawsa se le enciende una pluma | 1/5 |
 | 2 `mos_garganta` | Piedras gigantes sobre el río; rayos de luz | Agacharse; el eco de la piedra repite el silbido por su cuenta | Techos bajos, pasos angostos | Todo se oscurece y el silbido vuelve multiplicado | 2/5 |
 | 3 `mos_rapidos` | Raudales a mediodía | Series de dos y tres | Olas, piedras, troncos, remolinos | El jade salta al agua y Don Guazalo lo atrapa **con la olla** | 4/5 |
-| 4 `mos_petroglifos` | Remanso, tarde dorada | **Se juega en silencio:** Colmillín traza en el agua la espiral que ve en la piedra | Ninguno cerca de las piedras; solo la corriente en el centro | Nadie habla. Alguien repitió ese dibujo hace mucho | 2/5 |
+| 4 `mos_petroglifos` | Remanso, tarde dorada | **Se juega en silencio:** Colmillín traza en el agua la espiral que ve en la piedra | Ninguno cerca de las piedras; solo la corriente en el centro | Nadie habla. La misma espiral aparece en una piedra y en la otra | 2/5 |
 | 5 `mos_copas` | Vuelo sobre la selva, aguacero de tarde | Volar entre copas; el aviso suena una sola vez | Ráfagas, lluvia que tapa la vista, ramas | Salir de la nube y ver selva hasta el horizonte | 3/5 |
 | 6 `mos_noche` | Caño de noche | Casi a oscuras: se juega de oído; Moski alumbra por momentos | Raíces, ramas, curvas ciegas | Apagan el farol y solo queda el silbido | 4/5 |
 | 7 `mos_sabana` | Pinos en sabana, amanecer | A tierra, corriendo con Moski; falta una nota y se completa | Troncos, zanjas de agua, zacate alto | Una bandada de guacamayas rojas pasa por encima | 3/5 |
@@ -89,7 +89,7 @@ Todas se pueden saltar. Los números son los de la hoja. "Señal" indica lo que 
 | `mos_encuentro` · 4 | Río arriba. **Dulce:** "Se le están apagando las plumas." **Colmillín:** "¡Primo! ¿Qué te pasó?" Apawsa abre el pico: no sale nada. Solo un silbido. **Don Guazalo**, oyendo el jade: "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita." **Dulce:** "La casa de Nely está río abajo." **Colmillín:** "Entonces, ¡río abajo!" | 15 |
 | `mos_capitan` · 5 | **Don Guazalo:** "Yo capitaneo." Mete la palanca al revés. **Dulce**, sin moverse: "Señor, vamos amarrados." Apawsa silba por primera vez y todos se agachan de una rama. "No puedo evitarlo. Así se baja este río." *(Entra el tutorial.)* | 8 |
 | `mos_olla` · 6 | En pleno raudal se suelta el jade. **Don Guazalo:** "¡La olla de mi mamá SÍ!" Se tira de panza y lo atrapa. Queda sentado en el agua, abrazándola. **Colmillín:** "¿Y la olla no era sagrada?" "Por eso." | 7 |
-| `mos_piedras` · 7 | Don Guazalo se quita el sombrero. **Dulce**, bajito: "No sabemos quién las hizo. Ni qué dicen." Apawsa las mira: "Pero lo dijeron más de una vez." La espiral está en una piedra y en la otra. | 10 |
+| `mos_piedras` · 7 | Don Guazalo se quita el sombrero. **Dulce**, bajito: "Aquí se pasa calladito. Y no se toca." Apawsa mira una espiral. Mira la otra piedra: la misma. Otra más allá. "Mirá… se repite." Nadie agrega nada. | 10 |
 | `mos_muerto` · 8 | De noche, dos ojos brillan. Don Guazalo cae tieso. Era Moski. **Dulce:** "Ya se le va a pasar." **Don Guazalo**, sin abrir la boca: "Sigo desmayado." | 6 |
 | `mos_miedo` · 9 | **Apawsa:** "¿Y si un día la repito mal?" Colmillín: "Mi abuela decía…" No le sale. Se queda viendo el río. "…Algo decía." Silencio. **Apawsa:** "¿Ves?" **Colmillín:** "Pero me acuerdo de cómo me lo decía." Apawsa le arrima el ala. | 15 |
 | `mos_silencio` · 10 | La laguna, gris. Apawsa ya no tiene ni un color ni un silbido. Colmillín intenta hacerlo él y le sale una trompetilla. *(Se ríe Dulce. Nadie más.)* Mira al jugador: "Vos también lo venís oyendo desde arriba. Hacelo." *(Se juega el tramo 9.)* | 8 |
@@ -109,13 +109,13 @@ Nely no olvidó: le dolía. El que repite no reemplaza al papá, le guarda el lu
 - La frase del papá la da y la graba **una persona hablante de miskito**. Hasta entonces va `[FRASE EN MISKITO]`. **Prohibido** inventarla, traducirla o generarla con IA; tampoco sonidos parecidos.
 - A esa persona se le pide algo cotidiano: *cómo le diría un papá a su niña que ya llegó a la casa*. Ella decide la forma.
 - Mientras tanto, en montaje: el silbido de cuatro notas y el subtítulo "(la voz de su papá, en miskito)".
-- Única palabra en diálogo: **pana** (amigo). Respaldo: diccionario de Matamoros (CIDCA, 1996), citado en la investigación de la serie. No hallé segunda fuente: la confirma la persona hablante.
+- Única palabra en diálogo: **pana** (amigo). Respaldo: diccionario de Matamoros (CIDCA, 1996), y, aparte, la *Gramática escolar del Miskito* de Danilo Salamanca (enlaces en `LUGARES_CAP3.md`). La línea se queda. La persona hablante confirma si así se le diría a alguien.
 - La melodía de cuatro notas es **inventada para el juego**: se dice en la ficha. No se presenta como tradición miskita.
 
 ## 9. Respeto y verdad
 - Personas miskitas de hoy, con ropa de hoy. Ni pobreza como decorado ni "tribu perdida".
 - La Mosquitia es de varios pueblos: miskito, pech, tawahka y garífuna.
-- No se dice que la Ciudad Blanca esté en este río, ni la edad ni los autores de las piedras grabadas.
+- No se dice que la Ciudad Blanca esté en este río, ni nada sobre la edad, los autores o el significado de las piedras grabadas: ni siquiera "no se sabe". Solo se miran.
 - El trabajo en el mar tiene una historia dura y real en la zona. Aquí **no** se usa ni se insinúa. Si la revisión comunitaria prefiere otro trabajo lejano, se cambia solo el cuadro 13.
 - Antes de animar: leer la historia con una o dos personas miskitas, con pago por su tiempo.
 **Licencias que dice la ficha:** el viaje real toma muchos días; las distancias y el orden se comprimen; la garganta se ensancha; las piedras grabadas son una ambientación y no copian ninguna real; un pipante es de río, no de laguna abierta ni de mar.

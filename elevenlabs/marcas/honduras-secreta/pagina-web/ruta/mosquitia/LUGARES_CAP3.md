@@ -1,5 +1,5 @@
 # Capítulo 3 · Lugares de La Mosquitia
-Manda `BIBLIA_CAP3.md`. Cuadros: `cuadros_cap3.jpg` (18 a 27); sueltos en `lugares/cuadros/`. **Solo cuadros fijos: nada animado.**
+Manda `BIBLIA_CAP3.md`. Cuadros: `cuadros_cap3_v2.jpg` (18 a 27); sueltos en `lugares/cuadros/`. **Solo cuadros fijos: nada animado.**
 Consultado el 29/12/2026. **[E]** = solo vi el extracto del buscador: no se graba sin releer. Lo que no aparece aquí no se afirma en el juego.
 
 ## 1. Un dato por tramo
@@ -8,7 +8,7 @@ Consultado el 29/12/2026. **[E]** = solo vi el extracto del buscador: no se grab
 | 1 `mos_rio` | "El río Plátano mide unos 115 kilómetros. ¡Y nosotros en pipante!" | Ficha del Patrimonio Mundial [1] |
 | 2 `mos_garganta` | "Hay un punto donde este río se pierde debajo de piedras gigantes." | [1]: una catarata en un cañón boscoso "desaparece bajo enormes peñascos" |
 | 3 `mos_rapidos` | "En los raudales todos se callan. Solo se oye al que va en la proa, avisando." | Conzemius [2], p. 134-135: silencio "salvo por los cortos y agudos gritos" del botero de proa. Describe principios del siglo XX: decir "contaba un viajero hace casi cien años" en la ficha |
-| 4 `mos_petroglifos` | "Estas piedras las grabó alguien antes que nosotros. Todavía no se sabe bien quién." | [1]: petroglifos a la orilla del Plátano, "probablemente de una cultura precolombina desconocida" |
+| 4 `mos_petroglifos` | "A la orilla del río Plátano hay piedras con dibujos grabados. Se miran, no se tocan." | [1]: petroglifos en la ribera del Plátano. No se repite lo que la ficha supone sobre sus autores |
 | 5 `mos_copas` | "¡Todo esto es una reserva! Es Patrimonio de la Humanidad desde 1982." | [1]: inscrita en 1982; unas 350.000 hectáreas |
 | 6 `mos_noche` | "En esta selva encontraron un murciélago que no se veía en Honduras hacía más de 75 años." | Conservation International [3]. El hallazgo fue en **otro valle de La Mosquitia**, no en este río: la ficha lo aclara, sin ubicarlo |
 | 7 `mos_sabana` | "Aquí las guacamayas rojas hacen su nido en los pinos. Y hay gente que las cuida." | National Geographic [4] y Mongabay [5] |
@@ -45,7 +45,7 @@ Consultado el 29/12/2026. **[E]** = solo vi el extracto del buscador: no se grab
 ## 4. Palabras en miskito
 | Palabra | Significado | Respaldo |
 |---|---|---|
-| pana | amigo | Diccionario Matamoros (CIDCA, 1996), vía `historia_parte2_apawsa.md`. Sin segunda fuente |
+| pana | amigo | Diccionario Matamoros (CIDCA, 1996), también en línea [9]; y **segunda fuente independiente**, Salamanca [10]: "pana (amigo)" y "*Pana pain kum ba gul bara silbar wal kau purkara sa*: Un buen amigo vale más que el oro y la plata". Escriben *pana* o *pâna* |
 | li · tasba · limi · yu | agua · tierra · jaguar · sol | Matamoros y Conzemius [2] |
 | apawa · rauha | guacamaya · loro | Matamoros. Conzemius escribe otras formas y National Geographic usa "apu pauni" para la roja: **la grafía la decide la persona hablante** |
 
@@ -53,9 +53,12 @@ En la historia solo se dice *pana*. Todo lo demás es `[FRASE EN MISKITO]`.
 
 ## 5. Cuadros: revisión
 Hechos en el modelo pedido, 9:16, 1530×2720, sin gente, animales ni letreros. Se repitieron 4: garganta (paso muy angosto), rápidos (el agua venía hacia la cámara), piedras (no se veían los grabados) y noche (muy oscura).
-**Flojo:** la noche sigue algo oscura para jugar en teléfono; en las copas (22) el río no queda centrado. La laguna (26) y la casa (27) están en color: el gris se pone encima en vivo, como en Copán.
-**Cine, repetidos o corregidos 5:** 1 (el papá parecía irse), 4 y 6 (el jade no era el mismo), 7 (Moski demasiado grande) y 16 (el tambor no era garífuna).
-**Cine, por afinar al animar:** el jade se ve más grande en el 2; Apawsa cambia de tamaño entre el 4 y el 5; Dulce lleva trenzas en el 5 y cola en los demás; su parche del logo falta en el 6, 7, 8, 10 y 14; Moski y Apawsa no llevan logo porque su diseño oficial no lo trae.
+**Versión 2 (`cuadros_cap3_v2.jpg`, misma numeración).** Cambiaron 13:
+- **22** copas: río centrado, de abajo al horizonte. **23** caño de noche: más claro, se ve el agua y las dos orillas.
+- **2**: jade a su tamaño (menor que el pico de Apawsa). **4 y 5**: Apawsa del mismo tamaño que Colmillín. **5 y 6**: Dulce con una sola cola baja, como en su hoja.
+- **6, 7, 8, 10 y 14**: parche del logo en el morral de Dulce. **14**: alas de Colmillín con azul y amarillo, como en su hoja.
+- **1, 3, 4, 5, 6, 7, 8, 10, 12 y 14**: el logo pequeño salía con letras falsas; se puso encima el logo real de la marca, con la inclinación de cada parche. Al animar hay que cuidarlo igual: el video suele deformarlo.
+La laguna (26) y la casa (27) están en color: el gris se pone encima en vivo. Moski y Apawsa quedan sin logo, como en su diseño aprobado.
 
 ## Fuentes
 1. Ficha del sitio Río Plátano (WCMC/UNESCO): http://www.yichuans.me/datasheet/output/site/rio-platano-biosphere-reserve — copia; la página de whc.unesco.org no me abrió (403).
@@ -66,4 +69,6 @@ Hechos en el modelo pedido, 9:16, 1530×2720, sin gente, animales ni letreros. S
 6. UICN, 2020: https://www.iucn.org/es/news/mexico-america-central-y-el-caribe/202006/la-moskitia-hondurena-biodiversa-costera-y-entre-espejos-de-agua
 7. Dialectos de la lora de nuca amarilla: https://pmc.ncbi.nlm.nih.gov/articles/PMC2598431
 8. Mayan Whitewater: https://mayanwhitewater.com/rivers/honduras/RioPlatano.html
+9. Diccionario Matamoros (CIDCA, 1996) en línea: https://pueblosoriginarios.com/lenguas/miskito.php
+10. D. Salamanca, *Gramática escolar del Miskito*: http://tushik.org/wp-content/uploads/SAL-escolar.html — versión de trabajo, con revisiones pendientes según su propia portada.
 Para el tambor del enlace al capítulo 4 (tronco ahuecado, cuero, soga y clavijas) **[E]**: https://garinagu.gob.hn/2024/07/04/la-etnomusicologia-garifuna/ — releer y consultar a un tamborero garífuna.
