@@ -39,11 +39,38 @@ Don Guazalo sigue siendo ronco, malvado y gracioso hasta ese momento; así pega 
 - Datos reales separados de la fantasía, como siempre.
 - Toda escena se salta con un toque; al repetir la carrera solo salen las cortas.
 
-## Los 6 capítulos: 6 voces
-Cada pedazo guarda una voz y un lugar. Don Guazalo pasa de rival a compañero incómodo.
-1. Oak Ridge: una mamá que llama a comer.
-2. Copán: un tallador que dejó su nombre en la piedra y nadie sabe leerlo.
-3. La Mosquitia: una lengua que casi nadie habla.
-4–5. Por escoger con la usuaria.
-6. **Último giro:** el último pedazo está mudo. Falta una voz, la de la abuela de Colmillín, y a él le pasó lo mismo: por andar corriendo no se quedó a oír la última historia. El Corazón solo se enciende cuando él la cuenta como la recuerda, aunque le falten partes.
-Queda sin efecto el giro anterior ("lo robó para esconderlo de una sombra").
+## Estado
+**Historia aprobada por la usuaria.** Pidió además: "tomar en cuenta que hablan inglés caribeño; armar eso también, pero en toda la historia hasta el final".
+
+## Cada lugar habla como habla su gente
+- **Oak Ridge:** la abuela es **Miss Ivy** y el nieto es **Junior**, que ya existen en la serie (refs y voces en `series-2027/pueblos-honduras/afro-islas/`). Reemplazan a "la abuela y la niña". Entre ellos hablan **inglés isleño**; al hablar con otros cambian al español a media frase, como en su episodio.
+- La gente del pueblo saluda, avisa y anima en inglés isleño: "Mornin'!", "Watch the boat!", "Go on, child!".
+- **Siempre con subtítulos** en el idioma de la app. La lengua del lugar no se dobla ni se cambia al pasar la app a inglés.
+- Colmillín aprende una palabra por lugar y la usa después. En el final las usa todas.
+- La mamá de Don Guazalo habla español catracho.
+- **Nada de imitaciones.** Una lengua mal hecha contradice toda la historia. Cada frase la revisa una persona de esa comunidad antes de publicarse; si se puede, la graba ella. No inventar palabras en miskito, garífuna ni ch'orti'.
+
+**Borrador Oak Ridge, por revisar con una persona isleña:**
+| Escena | Quién | Inglés isleño (borrador) | Subtítulo |
+|---|---|---|---|
+| Prólogo | Miss Ivy | "…and that night the whole sea was shinin', Junior. You hearin' me, child?" | …y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño? |
+| Prólogo | Junior (sin ver) | "Mm-hm, Granny." | Ajá, abuela. |
+| Prólogo | Miss Ivy (bajito) | "…Never mind." | …No importa. |
+| El color | Junior | "Granny… tell me it again?" | Abuela… ¿me la contás otra vez? |
+| El color | Miss Ivy | "From the start?" / Junior: "From the start." | ¿Desde el principio? / Desde el principio. |
+
+## La historia completa: 6 lugares, 6 voces
+| Cap. | Lugar y vehículo | Lengua | La voz del jade | Lo que cambia |
+|---|---|---|---|---|
+| 1 | **Oak Ridge** · tabla | Inglés isleño y español | Una mamá: "Mijo… ya está la comida." | El ladrón solo quería oír a su mamá. |
+| 2 | **Copán Ruinas** · mototaxi | Español; memoria del maya ch'orti' | Una abuela dice una sola frase que nadie en el pueblo entiende ya. | No todo se puede traducir a tiempo. Don Guazalo, que oyó todas las voces, sabe el tono pero no el significado. |
+| 3 | **La Mosquitia** · pipante, con Dulce y Moski | Miskito | Un papá que se fue a trabajar lejos; la única que repite su voz es una lora, **Apawsa**. | Recordar también es repetir. Don Guazalo ayuda por primera vez. |
+| 4 | **Costa garífuna** · cayuco y tambor | Garífuna y español | Un mensaje de una mamá a su hijo que migró: "¿Ya comiste?" | La misma pregunta del capítulo 1, desde el otro lado. |
+| 5 | **Tegucigalpa** · bus por las cuestas | Español | Miles de voces a la vez y nadie levanta la vista. Entre ellas, una para Colmillín: "Cuando podás, me llamás." | Descubrimos que él también dejó a alguien esperando. Se quita la alegría de encima. |
+| 6 | **Isla del Tigre** (Don Amapo) · volando solo | Todas | **Silencio.** El último pedazo está mudo: es el de su abuela. | Ver abajo. |
+
+**Final:** el Olvido cubre el país. Colmillín intenta contar la última historia de su abuela y no puede: nunca se quedó a oír el final. "No me acuerdo… no me acuerdo cómo termina." Cada quien le ayuda desde su lugar, en su lengua: Miss Ivy y Junior, Dulce, la costa, la ciudad. Falta la última línea. **La dice Don Guazalo:** él cuidó el Corazón toda la vida y se la oyó a ella mil veces. El ladrón era el que había guardado el final. El Corazón se enciende, y no en la piedra: en cada ventana.
+**Última imagen:** Colmillín se sienta frente a alguien pequeño que no vemos: "¿Te cuento una?" La cámara queda donde está el jugador.
+
+**Hilos que se siembran:** la olla (1) guarda después los pedazos (2–6); la tonada suena en cada capítulo con el instrumento del lugar; "Mi abuela decía…" se corta cada vez un poco antes; el gris avanza hacia el siguiente lugar.
+**Cuidado con los datos:** según FILAC (2026) el ch'orti' ya no tiene hablantes en Honduras; otras fuentes hablan de menos de 10 y de esfuerzos por revivirlo. Decir "casi nadie la habla ya", nunca "desapareció". Los lugares 4 y 5 son propuesta hasta que la usuaria los confirme.
