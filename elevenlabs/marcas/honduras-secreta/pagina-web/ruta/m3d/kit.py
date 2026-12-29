@@ -211,7 +211,9 @@ def mix(A, B, t):
             return (r[0], np.zeros(3) if r[1] is None else np.asarray(r[1], float)) if isinstance(r, tuple) else (r, np.zeros(3))
         (q1, t1), (q2, t2) = g(A), g(B)
         if q1 @ q2 < 0: q2 = -q2
-        q = q1*(1-t) + q2*t; q = q/np.linalg.norm(q); out[b] = (q, t1*(1-t)+t2*t) if isinstance(A.get(b), tuple) or isinstance(B.get(b), tuple) else q
+        q = q1*(1-t) + q2*t; q = q/np.linalg.norm(q); s1, s2 = (P[b][2] if isinstance(P.get(b), tuple) and len(P[b]) > 2 else None for P in (A, B))
+        if s1 is not None or s2 is not None: out[b] = (q, t1*(1-t)+t2*t, (1 if s1 is None else s1)*(1-t)+(1 if s2 is None else s2)*t); continue
+        out[b] = (q, t1*(1-t)+t2*t) if isinstance(A.get(b), tuple) or isinstance(B.get(b), tuple) else q
     return out
 
 # ---------- texturas ----------
