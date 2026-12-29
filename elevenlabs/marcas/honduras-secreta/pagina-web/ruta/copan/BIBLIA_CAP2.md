@@ -1,7 +1,7 @@
 # Ruta Catracha · Capítulo 2: Copán Ruinas · "La frase"
 Pedido de la usuaria: "Arma otro con agente que vaya haciendo la parte dos, del otro lugar, igual como estás haciendo este: animación, cinemáticas, algo top, bien hecho." Se hace en paralelo; **Oak Ridge tiene prioridad** en motor y publicación.
 Mandan también: `../HISTORIA_CORAZON.md` (reglas de emoción y lenguas), `../REAL_FORMATO.md`, `../PLAN_V3_OAKRIDGE.md`. Datos: `series-2027/transformacion-maya/investigacion_historias_copan.md`.
-**Estado: propuesta del arquitecto. La usuaria aprueba historia y cuadros ANTES de animar.**
+**Estado: HISTORIA APROBADA por la usuaria ("Si, me gusta la historia"). Los cuadros se aprueban ANTES de animar.**
 
 ## De qué trata
 En Oak Ridge se perdía una voz. Aquí la voz está, pero **ya nadie sabe qué dice**. Copán es el lugar perfecto: tiene una escalinata que es un libro de piedra, y cuando se cayó, la armaron de nuevo sin saber leerla (VERIFICAR con fuente antes de decirlo).
@@ -51,3 +51,16 @@ Escalinata = texto maya más largo conocido; Rosalila la enterraron con cuidado 
 
 ## Ids y carpetas
 Prefijo `cop_`. Lugares: `ruta/copan/lugares/`; cine: `ruta/copan/cine/`; audio: `ruta/copan/audio/`; juego: `borrador/{vid,snd,img}/ruta/`. Cada equipo hace commit solo de sus rutas. Quedan ~3,6 GB de disco: borrar las propias tomas intermedias.
+
+## Agregado por la usuaria (manda sobre el recorrido de arriba)
+"Que el mototaxi se vea mejor, la guara bien manejando, los lugares con bases históricas, y hay un campo de girasoles en Copán muy famoso, las aguas termales, y más."
+**Recorrido nuevo, 10 tramos:** 1 calles empedradas · 2 mercado y parque · 3 **Paseo de los Girasoles** · 4 cafetal con niebla · 5 **aguas termales** · 6 vado del río · 7 vuelo entre ceibas y guacamayas · 8 túnel de Rosalila · 9 plaza, cancha y Escalinata · 10 regreso a la cocina.
+- **Girasoles** (comprobado: La Prensa, El Heraldo, E&N): Paseo de los Girasoles, comunidad La Estanzuela, a unos 4 km de Copán Ruinas; nació en la pandemia; siembran por turnos para tener flor casi siempre; floraciones de unas 30.000 a 35.000 flores que duran unos 13 días. En el juego: camino de tierra entre girasoles altos, sol abierto entre dos tramos nublados: el momento más alegre. No arrollar flores: salirse del camino frena. Con el gris detrás, los girasoles pierden color fila por fila. Imagen fuerte posible: los girasoles voltean hacia el jade.
+- **Aguas termales** (Luna Jaguar, comunidad Agua Caliente, a unos 20-22 km por camino de tierra, según fuentes): vapor que tapa la vista, pozas de piedra, puente colgante SOLO si se comprueba. El mototaxi va por el camino, no dentro de las pozas. Las esculturas de ahí son modernas, inspiradas en lo maya: no presentarlas como ruinas. Verificar.
+- La distancia real entre lugares es mayor que en el juego: se dice en la ficha del lugar.
+- **"Y más" para escondidos, atajos o álbum**, solo si se comprueba: Las Sepulturas (barrio de la élite maya, ~1 km de las ruinas), Macaw Mountain (reserva de aves; las guacamayas que vuelan libres en el parque), Altar Q, Los Sapos, museo de esculturas con la réplica de Rosalila.
+- **Bases históricas:** cada tramo lleva UN dato comprobado, corto, dicho por Colmillín mientras se juega, y su ficha con fuente en el álbum.
+- Negocios reales: solo el nombre del lugar, sin logos ni promesas; antes de publicar se les avisa.
+
+## Mototaxi y manejo (exigencia alta)
+Calidad de foto: metal con brillo y raspones, toldo de lona, vidrio con gotas, lodo que se acumula, luces que alumbran el piso mojado. Colmillín **sentado al frente, en el asiento del conductor**, no atrás ni encima; garras en los pedales o piso y puntas de las alas sobre el manubrio, sin dedos ni manos; se inclina en las curvas, mira por el espejo, suena la bocina, se le vuela el sombrero y lo agarra. El toldo no debe taparlo en cámara: trasera abierta o cámara un poco de lado. Las ruedas nunca flotan ni se hunden.
