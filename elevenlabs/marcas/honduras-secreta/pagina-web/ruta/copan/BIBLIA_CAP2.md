@@ -73,3 +73,33 @@ Calidad de foto: metal con brillo y raspones, toldo de lona, vidrio con gotas, l
 - `cop_voz` y `cop_color` se montan con el hueco `[FRASE CH'ORTI']` cubierto por el tarareo y listos para recibir la grabación real.
 - El final puede contar que ocho personas la aprendieron de nuevo y se quiere enseñar en la escuela (FILAC), si la fuente se relee.
 - **Nada se lanza al público** ni se cambian premios, probabilidades o interruptores: eso lo decide ella.
+
+# VERSIÓN 2 DE LA HISTORIA (manda sobre todo lo anterior)
+La usuaria jugó en su teléfono (Samsung SM-S942B, 68 cps, sin cuadros perdidos). Le gustó mucho, pero: **no entendió la parte de la abuela ni por qué se pierde el color** en los girasoles; no perdió ni una vez en Aventurero; las termales no contaron nada; y al volver a abrir, el juego empezó sin el principio.
+Y mandó una grabación suya: **Rosa, de La Pintada (Copán), canta el Himno Nacional en maya ch'orti'.** Es la voz real que faltaba. El hueco `[FRASE CH'ORTI']` se llena con ella.
+
+## Regla que el jugador tiene que entender en los primeros 20 segundos
+**En Copán, las palabras le dan color a las cosas. Cuando ya nadie las canta, el color se apaga.** Se VE: alguien canta, hay color; se calla, se va el color. El jade guarda la voz; si se apaga antes de llegar, Copán queda gris.
+
+## Escenas
+1. `cop_prologo`. Doña Mina tararea el Himno mientras muele: teja roja, flores vivas. Beto: "Abuela, ¿y la letra?" Ella: "Mi mamá la cantaba en ch'orti', la lengua de nosotros. A mí me daba pena que me oyeran… y dejé de hablarla." Pausa. "Ya se me olvidó." Se calla, y la teja, la olla y las flores se ponen grises delante de ellos. Beto: "¡Abuela… los colores!" Colmillín: "Cuando una lengua se calla, Copán se apaga. ¡Pero el jade guarda las voces!"
+2. `cop_robo`. En la Escalinata, el jade canta bajito (Rosa, un segundo, lejos). Don Guazalo lo agarra: "¡Quitate, que no hay tiempo!"
+3. `cop_girasoles`. Los girasoles se apagan fila por fila cuando el canto baja, y se encienden cuando sube. Colmillín lo dice: "¡Mirá! Donde se deja de oír, se va el color."
+4. `cop_libro`. Se queda, más corta: la Escalinata también guarda palabras que por mucho tiempo nadie pudo leer.
+5. `cop_alcanza`. Don Guazalo: "¡No es para mí! Es para la señora que ya no se acuerda." Y suben juntos.
+6. `cop_voz` (el corazón). El jade se abre y **canta Rosa**, clara, sin música encima. Beto: "¡Abuela… es el Himno!" Doña Mina deja de moler: "Así la cantaba mi mamá." No recuerda la letra; mueve los labios, tararea encima. Beto: "¿Y todavía hay quien la hable?" Colmillín: "Sí. Se llama Rosa, y vive aquí, en La Pintada."
+7. `cop_color`. Beto intenta cantar con ella; Doña Mina: "No te dé pena, mijo. A mí me dio… y mirá." Con cada verso vuelve un color: teja, flores, girasoles, guacamayas. Se queda el chiste del mototaxi rayado.
+8. **Cierre real, sin animación:** el video original de Rosa cantando y "La voz del jade es de Rosa. Canta el Himno Nacional en maya ch'orti'. La Pintada, Copán." Después, la pregunta: "¿Qué palabra de tu abuela ya no dice nadie en tu casa?"
+
+## Reglas con Rosa (persona real)
+- Su voz se usa tal cual: se limpia, no se clona, no se cambia ni se completa con IA. No se genera su imagen ni un personaje que se le parezca; solo su video original.
+- **Nada con su voz o su imagen se publica en `borrador/` hasta que la usuaria confirme que Rosa dio permiso para la app.** Mientras, las pruebas van fuera de `borrador/`.
+- No inventar traducción ni subtítulos de la letra. Subtítulo: "(Rosa canta el Himno Nacional en maya ch'orti')".
+- Es ch'orti' de Copán; los pech son otro pueblo (Olancho y Colón).
+- No afirmar que el Himno se cantaba en ch'orti' en una época determinada: es la historia de Doña Mina, un personaje.
+
+## Juego
+- **Que se pueda perder** en Aventurero (una persona hábil pierde 1 o 2 veces) y Leyenda (varias). Oak Ridge también. Explorador sigue amable.
+- **El color es la mecánica:** con el jade cerca hay color y canto; lejos, el lugar se va a gris y el canto se aleja. Sin letreros.
+- **Termales:** el tramo dura 6 s y no alcanza a contar nada: alargarlo a unos 14 s, con vapor que tapa la vista y su dato comprobado dicho por Colmillín. Los 10 tramos cuentan su dato con voz, no solo texto.
+- **El principio siempre se cuenta** la primera vez que se abre cada lugar en la sesión; con botón Saltar. Si el video no baja, póster + voz + subtítulos.
