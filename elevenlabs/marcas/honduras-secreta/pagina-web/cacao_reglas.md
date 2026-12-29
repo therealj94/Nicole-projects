@@ -155,8 +155,8 @@ Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios,
 - **Honduras en fotos** (`23_fotos_boletos_dorados.sql`): cada foto aprobada de comida o de un lugar de Honduras da **20 cacao** y 1 sello 📸; cada 5 sellos dan 1 boleto directo al sorteo de Roatán (máximo 4, aparte de los 20). Máximo 3 fotos por día. Se ajusta en el panel → 📸 Fotos de usuarios.
 
 ### Boleto dorado escondido
-- En Vuelo, Atrapa, Memoria, Trivia, Modo Reto y ¡Cruzá! el servidor decide al empezar cada partida si aparece un boleto dorado (por defecto 1 de cada 120 partidas). Se reclama solo si el servidor validó la partida (en ¡Cruzá!, al llegar a la casilla del boleto; en Trivia, acertando la pregunta bonus dorada).
-- En la caja misteriosa hay una rareza nueva, **Boleto dorado** (por defecto 1 de cada 150 cajas). La caja se abre con los mismos tokens de siempre, ganados gratis; nunca con dinero.
+- En Vuelo, Atrapa, Memoria, Trivia, Modo Reto y ¡Cruzá! el servidor decide al empezar cada partida si aparece un boleto dorado (por defecto 1 de cada 25 partidas). Se reclama solo si el servidor validó la partida (en ¡Cruzá!, al llegar a la casilla del boleto; en Trivia, acertando la pregunta bonus dorada).
+- En la caja misteriosa hay una rareza nueva, **Boleto dorado** (por defecto 1 de cada 30 cajas). La caja se abre con los mismos tokens de siempre, ganados gratis; nunca con dinero.
 - Máximo 1 boleto dorado al día y 5 en total por persona, directo al sorteo, aparte de los 20. Se ajusta en el panel → 📸 Fotos de usuarios → Boleto dorado.
 
 ## 6. En qué se gasta

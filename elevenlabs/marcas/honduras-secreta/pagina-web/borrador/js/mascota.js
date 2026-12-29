@@ -717,9 +717,9 @@ function odds(){let o={comun:70,raro:22,epico:7,legendario:1};try{o=Object.assig
 const boxCost=()=>parseInt(H.SET.box_cost||'40',10)||40;
 function drawBox(){tabs([],'',()=>{});const o=odds(),c=boxCost(),b=H.bal(),left=P?P.boxes_left:0;
  $('pwBody').innerHTML=`<div class="pw-boxw"><div class="pw-box idle" id="pwBox"><span class="rays"></span><img src="${IMG}box.webp" alt="Caja misteriosa"></div>
-  <p class="pw-note" style="margin:0 0 4px">Sale un objeto para Colmillín o, muy rara vez, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.</p>
+  <p class="pw-note" style="margin:0 0 4px">Sale un objeto para Colmillín o, a veces, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.</p>
   <div class="pw-odds">${Object.keys(RAR).map(k=>`<div class="r-${k}">${RAR[k]}<b>${o[k]}%</b></div>`).join('')}</div>
-  <div class="pw-gold notr">🎟️ ${EN()?'<b>Golden ticket</b>: very rare, goes straight into the Roatán draw':'<b>Boleto dorado</b>: muy poco común, entra directo al sorteo de Roatán'}</div>
+  <div class="pw-gold notr">🎟️ ${EN()?'<b>Golden ticket</b>: goes straight into the Roatán draw':'<b>Boleto dorado</b>: entra directo al sorteo de Roatán'}</div>
   <div class="pw-bbtn">${P&&P.free_box?`<button class="pw-big g" id="pwFree" type="button">🎁 Abrir gratis</button>`:''}<button class="pw-big" id="pwOpen" type="button" ${guest?'':left<=0?'disabled':''}>Abrir · <img src="img/coin.png" alt="">${c}</button></div>
   <p class="pw-note" style="margin-top:10px">${guest?'Crea tu cuenta para abrir cajas.':`Te quedan ${left} ${left===1?'caja':'cajas'} hoy.`} ${'Con una racha de '+(H.SET.box_free_streak||3)+' días cuidándolo, tienes una caja gratis cada día.'}<br>Las cajas se abren solo con tokens ganados gratis jugando, nunca con dinero.</p></div>`;
  const go=async free=>{if(guest)return needAcc();if(!free&&b<c){H.toast(`Te faltan ${c-b} tokens. Gánalos viendo episodios ▶ y con misiones 📋`);return}openBox(free)};

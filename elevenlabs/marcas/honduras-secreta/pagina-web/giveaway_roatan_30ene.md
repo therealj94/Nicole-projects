@@ -52,7 +52,7 @@
 - De vez en cuando aparece un **boleto dorado** brillante: en **Vuelo** y **Atrapa** pasa como un objeto que hay que tocar o atrapar; en **¡Cruzá!** está en una casilla; en **Memoria** es una carta dorada especial; en **Trivia** es una pregunta bonus dorada (si aciertas, ganas el boleto; tienes una sola oportunidad). Si lo consigues en esa partida, ganas 1 boleto directo al sorteo.
 - En la **caja misteriosa** hay una rareza nueva y muy poco común: **Boleto dorado**. Las cajas solo se abren con tokens ganados gratis jugando, nunca con dinero.
 - **Lo decide el servidor:** al empezar cada partida el servidor decide en secreto si ese juego trae boleto dorado (y en qué momento, casilla o pregunta), y al reclamarlo revisa que la partida sea de esa persona, que el servidor la haya validado y que no se haya reclamado antes. Nadie puede inventarse boletos desde el navegador.
-- Valores por defecto: **1 de cada 120 partidas validadas** y **1 de cada 150 cajas**, **máximo 1 boleto dorado al día** y **5 en total** por persona. Se cambian en el panel → 📸 Fotos de usuarios → Boleto dorado.
+- Valores por defecto: **1 de cada 25 partidas validadas** y **1 de cada 30 cajas**, **máximo 1 boleto dorado al día** y **5 en total** por persona. Se cambian en el panel → 📸 Fotos de usuarios → Boleto dorado.
 - Al encontrarlo: animación del boleto dorado girando, confeti, fanfarria y Colmillín grita "¡BOLETO DORADO! ¡Te acercas a Roatán!". Luego aparece "Mis boletos" con el número nuevo.
 
 ## Números de boleto

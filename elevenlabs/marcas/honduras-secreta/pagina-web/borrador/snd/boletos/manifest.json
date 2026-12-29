@@ -1,8 +1,8 @@
 {
  "foto": {
-  "es": "snd/boletos/foto_es.mp3",
+  "es": "snd/boletos/foto_es.mp3?v=2",
   "en": "snd/boletos/foto_en.mp3",
-  "es_txt": "¡Púchica, qué foto más chiva! Tu foto fue aprobada. ¡Ganaste un sello!",
+  "es_txt": "¡Púchica, qué foto más bonita! Tu foto fue aprobada. ¡Ganaste un sello!",
   "en_txt": "Wow, what an awesome photo! Your photo was approved. You got a stamp!"
  },
  "dorado": {

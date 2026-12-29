@@ -180,7 +180,7 @@ async function gift(){pop();const g=$('lvGift');if(g)g.disabled=true;sx('box_dru
 function levelUp(from,to){const tr=document.getElementById('tour');if(tr&&tr.classList.contains('on')){setTimeout(()=>levelUp(from,to),1500);return}shown=to;const l=LV.find(x=>x.lvl===to)||{lvl:to,name:'',icon:'⭐'};const span=LV.filter(x=>x.lvl>from&&x.lvl<=to);
  const tokens=span.reduce((a,x)=>a+x.coins,0),tk=span.reduce((a,x)=>a+x.tickets,0),gb=span.reduce((a,x)=>a+x.gift_boxes,0);
  const un=ITEMS.filter(i=>i.min_level>from&&i.min_level<=to&&i.min_level>1);
- const PH=['¡Qué chivo! ¡Estoy más fuerte!','¡Vamos por más aventuras, maje!','¡Puchica, qué nivelazo!','¡Honduras nos espera!','¡Gracias por cuidarme tanto!'];
+ const PH=['¡Qué macizo! ¡Estoy más fuerte!','¡Vamos por más aventuras, maje!','¡Puchica, qué nivelazo!','¡Honduras nos espera!','¡Gracias por cuidarme tanto!'];
  const o=document.createElement('div');o.className='lv-up';o.setAttribute('role','dialog');o.setAttribute('aria-label','Subiste de nivel');
  o.innerHTML=`<div class="lv-rays"></div><div class="lv-uc"><span class="lv-uk">¡Subiste de nivel!</span>
   <div class="lv-medal big t-${tier(to)}"><span class="lv-ico">${esc(l.icon)}</span><b>${to}</b></div><h2>${esc(nm(l))}</h2>

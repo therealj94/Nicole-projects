@@ -267,11 +267,11 @@ def seg_cierre():
 
 def seg_nuevas():
     return dict(name='nuevas', beats=[('n17', .15, .3), ('n18', .1, .45)], bgblur=('C_hotel', 3.5), tint=COL['o'], step=('¡MÁS BOLETOS!', 'Fotos y boleto dorado'),
-        phone=[('fotos', 0.4, 'fit', 0), ('dorado', 0.6, 'fit', 1)],
-        bchips={0: '📸 5 fotos aprobadas = 1 🎟️ (máx. 4)', 1: '🎟️ Boleto dorado: muy raro · máx. 5'},
+        phone=[('fotos', 0.4, 'fit', 0), ('oro2', 0.0, 'fit', 1)],
+        bchips={0: '📸 5 fotos aprobadas = 1 🎟️ (máx. 4)', 1: '🎟️ ¡Boletos dorados en los juegos!'},
         chips=[('m1', 99, '🏁 Máximo 35 boletos por persona', COL['m'], 1345, 46, 'chip')],
         rects=[('fotos', 64, 128, 195, 160, 356, 62)],
-        arrows=[('fotos', 150), ('dorado', 60)], sfx_cap=[('fotos', 190, APPSND + 'fanfare.mp3', .55), ('dorado', 60, APPSND + 'pet/sparkle1.mp3', .6), ('dorado', 205, 'au/tickets.mp3', .6)], tin='pop')
+        arrows=[('fotos', 150)], sfx_cap=[('fotos', 190, APPSND + 'fanfare.mp3', .55), ('oro2', 36, APPSND + 'pet/sparkle1.mp3', .6), ('oro2', 82, APPSND + 'pet/sparkle1.mp3', .6), ('oro2', 227, 'au/tickets.mp3', .6)], tin='pop')
 # ORDEN DEL VIDEO. 'nuevas' (fotos y boleto dorado) va justo antes de 'premio'; otro segmento nuevo se agrega igual.
 SEGS = [seg_gancho(), seg_trans(1), seg_paso1(), seg_trans(2), seg_paso2(), seg_trans(3), seg_paso3(), seg_paso4(), seg_boletos(),
         seg_trans(4), seg_paso5(), seg_nuevas(), seg_premio(), seg_cierre()]

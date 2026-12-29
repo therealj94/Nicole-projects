@@ -188,7 +188,7 @@ Object.assign(window.HS_EN,{
 "El premio lo reclama un adulto responsable (mamá, papá o tutor). Te contactaremos por teléfono para coordinar la entrega con el aliado.":"The prize is claimed by a responsible adult (mom, dad or guardian). We will call to arrange delivery with the partner.",
 "Nombre completo del adulto":"Adult's full name","Teléfono del adulto":"Adult's phone","Soy el adulto responsable y acepto las bases del sorteo":"I am the responsible adult and accept the official rules",
 "📜 Leer las bases":"📜 Read the rules","Enviar":"Send","Abriendo…":"Opening…","¡Genial!":"Awesome!","¡Subiste de nivel!":"Level up!","Desbloqueaste":"You unlocked","Ver mi camino":"See my path",
-"¡Qué chivo! ¡Estoy más fuerte!":"So cool! I'm stronger!","¡Vamos por más aventuras, maje!":"Let's go for more adventures, buddy!","¡Puchica, qué nivelazo!":"Wow, what a level!","¡Honduras nos espera!":"Honduras awaits us!","¡Gracias por cuidarme tanto!":"Thanks for taking such good care of me!",
+"¡Qué macizo! ¡Estoy más fuerte!":"So cool! I'm stronger!","¡Vamos por más aventuras, maje!":"Let's go for more adventures, buddy!","¡Puchica, qué nivelazo!":"Wow, what a level!","¡Honduras nos espera!":"Honduras awaits us!","¡Gracias por cuidarme tanto!":"Thanks for taking such good care of me!",
 "Común":"Common","Raro":"Rare","Épico":"Epic","Legendario":"Legendary","Volver":"Back","Mi nivel: ver el camino de niveles":"My level: see the level path","Mis boletos ":"My tickets"
 });
 window.HS_EN_RX.push(
@@ -380,5 +380,5 @@ window.HS_EN_RX.unshift(
 /* más formas de ganar boletos (23_fotos_boletos_dorados.sql): el resto del texto nuevo va en js/boletos.js con T(es,en) */
 Object.assign(window.HS_EN,{
 "Las cajas se abren solo con tokens ganados gratis jugando, nunca con dinero.":"Boxes are opened only with tokens earned for free by playing, never with money.",
-"Sale un objeto para Colmillín o, muy rara vez, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.":"You get an item for Colmillín or, very rarely, a golden ticket. If you already had the item, it turns into tokens."
+"Sale un objeto para Colmillín o, a veces, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.":"You get an item for Colmillín or, sometimes, a golden ticket. If you already had the item, it turns into tokens."
 });

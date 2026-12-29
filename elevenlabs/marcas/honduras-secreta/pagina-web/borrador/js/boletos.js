@@ -201,7 +201,7 @@ function celebrateFoto(n){document.body.classList.add('boOn');const o=document.c
   <p class="bo-sub" data-prog></p>
   <div class="bo-row"><button type="button" class="bo-go sec" data-more>📸 ${T('Subir otra','Upload another')}</button><button type="button" class="bo-go" data-ok>${T('¡Genial!','Awesome!')}</button></div></div>`;
  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));const bub=o.querySelector('.bo-bub');
- bub.textContent=T('¡Púchica, qué foto más chiva! ¡Ganaste un sello!','Wow, what an awesome photo! You got a stamp!');
+ bub.textContent=T('¡Púchica, qué foto más bonita! ¡Ganaste un sello!','Wow, what an awesome photo! You got a stamp!');
  setTimeout(()=>say('foto',bub),500);fanfare();try{window.HSCacao&&HSCacao.load&&HSCacao.load()}catch(e){}buzz([30,40,60]);conf(o,90);
  rpc('bol_state').then(s=>{ST=s;const f=s&&s.fotos;if(!f)return;const el=o.querySelector('[data-prog]');
   el.textContent=f.n>=f.max?T(`¡Ya tienes el máximo de ${f.max} boletos por fotos! Gracias por mostrar Honduras.`,`You already have the maximum of ${f.max} photo tickets! Thanks for showing Honduras.`):T(`${f.prog}/${f.per} para tu próximo boleto · Boletos por fotos: ${f.n}/${f.max}`,`${f.prog}/${f.per} for your next ticket · Photo tickets: ${f.n}/${f.max}`);refreshWays();
