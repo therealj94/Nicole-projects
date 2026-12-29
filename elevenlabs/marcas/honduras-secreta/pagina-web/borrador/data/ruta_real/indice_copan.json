@@ -13,7 +13,29 @@
     "a": 4670723,
     "b": 1648487
    },
-   "sigue": []
+   "sigue": [
+    {
+     "id": "cop_parque"
+    }
+   ]
+  },
+  {
+   "id": "cop_parque",
+   "nombre": "Mercado y parque central",
+   "json": "data/ruta_real/cop_parque.json",
+   "video": {
+    "a": "vid/ruta_real/cop_parque_a.mp4",
+    "b": "vid/ruta_real/cop_parque_b.mp4"
+   },
+   "peso": {
+    "a": 7836264,
+    "b": 2824625
+   },
+   "sigue": [
+    {
+     "id": "cop_girasoles"
+    }
+   ]
   },
   {
    "id": "cop_girasoles",

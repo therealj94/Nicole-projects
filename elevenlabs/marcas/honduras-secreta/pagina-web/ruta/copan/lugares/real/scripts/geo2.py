@@ -2,10 +2,17 @@
 import numpy as np,cv2,json,base64,sys
 from scipy.ndimage import median_filter,gaussian_filter1d as gf,binary_erosion,distance_transform_edt
 W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4;FPS=24;SAL=sys.argv[1];cfg=json.load(open('cfg.json'));ID=cfg['id'];PISO=cfg.get('alto_libre',.3)
-Pn=np.load('plano.npy');R=np.load('mov.npy');N=len(R)+1;malo=(R[:,5]>3)|(R[:,4]<40)
-def lis(v,a,b):
+Pn=np.load('plano.npy');R=np.load('mov.npy');N=len(R)+1;import os;HZ=np.load('hz.npy') if os.path.exists('hz.npy') else np.full(N,HC)
+def modo(i):
+    m=cfg.get('modo','tierra')
+    for a,b in cfg.get('modos',[]):
+        if i/FPS>=a:m=b
+    return m
+malo=(R[:,5]>3)|(R[:,4]<40)
+mv=malo&~np.load('suelo_ok.npy') if os.path.exists('suelo_ok.npy') else malo  # donde se midio en el piso, la velocidad vale aunque el flujo sea malo
+def lis(v,a,b,malo=malo):
     v=v.copy();i=np.arange(len(v));v[malo]=np.interp(i[malo],i[~malo],v[~malo]);return gf(median_filter(v,a,mode='nearest'),b,mode='nearest')
-Tz=lis(R[:,2],9,2.5);w=lis(R[:,0],7,2);tx=lis(R[:,3],9,3);print('malos',malo.sum(),'recorrido m',Tz.sum(),'vel',(Tz[::24]*24).round(1))
+Tz=lis(R[:,2],9,2.5,mv);w=lis(R[:,0],7,2);tx=lis(R[:,3],9,3);print('malos',malo.sum(),'recorrido m',Tz.sum(),'vel',(Tz[::24]*24).round(1))
 pa=np.r_[0,np.cumsum(-w)];px=[0];pz=[0]
 for i in range(N-1):
     a=(pa[i]+pa[i+1])/2;px.append(px[-1]+Tz[i]*np.sin(a)+tx[i]*np.cos(a));pz.append(pz[-1]+Tz[i]*np.cos(a)-tx[i]*np.sin(a))
@@ -14,20 +21,23 @@ hz=8;NT=(N-1)//3+1;x0,dx,nx=-5,.2,50;z0,dz,nz=3.4,.4,25
 cache={}
 def nube(i):
     if i in cache:return cache[i]
-    d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;q=np.clip(d/Pn[i,0]/(F*HC),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
-    k=(z<16)&(np.abs(x)<9)&(al<3.4);cl=np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
+    d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;HC=HZ[i];q=np.clip(d/Pn[i,0]/(F*HC),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
+    k=(z<16)&(np.abs(x)<9)&(al<HC+1);cl=np.where(np.abs(al-HC+1.1)<1.9,1,3) if modo(i)=='vuelo' else np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
     for j in [j for j in cache if j<i-30]:del cache[j]
     return r
 AG=np.zeros((NT,nz,nx),bool);AI=AG.copy()
 for k in range(NT):
-    i=k*3;V=np.zeros((3,nz,nx))
+    i=k*3;V=np.zeros((4,nz,nx));vu=modo(i)=='vuelo'
     for j in range(max(0,i-12),min(N,i+7),3):
         if j<0:continue
-        x,z,c=nube(j);cx,sx=np.cos(pa[j]),np.sin(pa[j]);X=px[j]+cx*x+sx*z;Z=pz[j]-sx*x+cx*z
+        x,z,c=nube(j)
+        if (modo(j)=='vuelo')!=vu:continue
+        cx,sx=np.cos(pa[j]),np.sin(pa[j]);X=px[j]+cx*x+sx*z;Z=pz[j]-sx*x+cx*z
         a=X-px[i];b=Z-pz[i];ca,sa=np.cos(pa[i]),np.sin(pa[i]);x2=ca*a-sa*b;z2=sa*a+ca*b
         u=((x2-x0)/dx).astype(int);v=((z2-z0)/dz).astype(int);o=(u>=0)&(u<nx)&(v>=0)&(v<nz);wt=(z[o]/6)**2
         np.add.at(V,(c[o],v[o],u[o]),wt)
     lib=(V[0]>4)&(V[1]<np.maximum(6,V[0]*.35));AG[k]=~lib;AI[k]=V[2]>45
+    if vu:AG[k]=AI[k]=V[1]>30
 for a,b,ancho in cfg.get('piso',[]): # muelle: ahi el piso es la madera, transitable en su ancho
     for k in range(int(a*hz),min(NT,int(b*hz)+1)):
         xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:,np.abs(xs_)<ancho]=0;AI[k][:,np.abs(xs_)<ancho]=0
@@ -105,5 +115,5 @@ b64=lambda A:base64.b64encode(np.packbits(A.reshape(-1),bitorder='little').tobyt
 r3=lambda a:[round(float(v),4) for v in a]
 ct=[[t,round(float(np.interp(t*hz,range(NT),gx)),2),6.2] for t in cfg['control']]
 json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':f'vid/ruta_real/{ID}_a.mp4','b':f'vid/ruta_real/{ID}_b.mp4'},yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
- g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id=ID,modo=cfg.get('modo','tierra'),modos=cfg.get('modos',[]),**({'texto':cfg['texto']} if 'texto' in cfg else {}),t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
+ g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id=ID,modo=cfg.get('modo','tierra'),modos=cfg.get('modos',[]),**({'texto':cfg['texto']} if 'texto' in cfg else {}),t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz,**({'Hz':r3(HZ)} if os.path.exists('hz.npy') else {})),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
 np.save('AG.npy',AG);np.save('AI.npy',AI);np.save('gx.npy',gx);import os;print('datos KB',os.path.getsize(SAL)//1024,'chispas',len(ch))
