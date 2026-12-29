@@ -75,3 +75,6 @@ Referencia: `<scratchpad>/referencia_tierra.jpg` (carrito entre piedras mojadas;
 ## 12. DECIDIDO: fondo realista en video (camino B)
 La usuaria jugó la versión 3D: "Mejoró, pero seguimos teniendo lugar 3D y no real. Te envié videos para mejorar eso; se tomará lugar real, cristalinos y Oak Ridge." → Todo Oak Ridge pasa al fondo realista de `ruta-real.html`: agua **cristalina** (fondo de arena, corales y peces a la vista), pueblo real de madera sobre pilotes, luz natural de mañana, sin filtro de bruma. El motor 3D de `ruta2.js` aporta reglas, dificultad, historia, servidor y personajes.
 **Por mejorar de la prueba del manglar:** Colmillín se ve pegado encima (falta que reciba la luz y el color del lugar, sombra y reflejo), Don Guazalo sale medio transparente, Colmillín puede ir un poco más pequeño, pantalla negra larga al caer.
+
+## 13. Capítulo 2 en paralelo
+Copán Ruinas arranca con su propio equipo: `copan/BIBLIA_CAP2.md`. Oak Ridge tiene prioridad en motor y publicación.
