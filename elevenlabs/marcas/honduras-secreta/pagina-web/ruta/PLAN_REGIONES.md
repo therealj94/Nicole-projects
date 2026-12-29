@@ -32,3 +32,8 @@ Enlaces ocultos: `?ruta=5` Mosquitia, `?ruta=6` West End, `?ruta=7` Guanaja, `?r
 ## Voces nuevas aprobadas por la usuaria (29 dic)
 "Si termina apruebo": Nely, capitana Nora y Mr. Wes, tal como suenan en `ruta/mosquitia/audio/muestra_mosquitia_islas.mp3`.
 Pendiente antes de publicar: licencia de las voces de catálogo. Samuel sigue con la voz de catálogo (el clon del niño necesita permiso de su mamá para el juego). Frases en miskito y garífuna: vacías hasta tener hablantes.
+
+## Orden pedido por la usuaria (29 dic, después de la v14)
+1. Oak Ridge pulido y las escenas nuevas de Oak Ridge y Copán (v15).
+2. Botón "Iniciar desde el principio": historia seguida con todas las escenas, sin borrar avance (`?ruta=todo`).
+3. La Mosquitia completa, sumada a esa secuencia. Después West End, Guanaja, Punta Gorda y Utila.
