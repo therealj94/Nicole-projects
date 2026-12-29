@@ -245,6 +245,24 @@
   "dur": 1.33,
   "loop": false
  },
+ "isl_boya_enciende": {
+  "dur": 0.94,
+  "loop": false
+ },
+ "isl_burbuja_loop": {
+  "dur": 9.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 9.1
+ },
+ "isl_semillas": {
+  "dur": 1.4,
+  "loop": false
+ },
+ "isl_tambor_golpe": {
+  "dur": 0.73,
+  "loop": false
+ },
  "jade": {
   "dur": 1.11,
   "loop": false
@@ -299,6 +317,10 @@
   "dur": 0.44,
   "loop": false
  },
+ "mos_boca": {
+  "dur": 1.0,
+  "loop": false
+ },
  "mos_eco_abajo": {
   "dur": 2.11,
   "loop": false
@@ -317,6 +339,28 @@
  },
  "mos_eco_izq": {
   "dur": 1.55,
+  "loop": false
+ },
+ "mos_laguna_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_mar_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_noche_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_risas": {
+  "dur": 2.25,
   "loop": false
  },
  "mos_silbo_abajo": {
@@ -472,6 +516,14 @@
     "dur": 0.96
    }
   ]
+ },
+ "mos_tambor_corta": {
+  "dur": 3.37,
+  "loop": false
+ },
+ "mos_trompetilla": {
+  "dur": 1.52,
+  "loop": false
  },
  "mototaxi_arranca": {
   "dur": 2.8,

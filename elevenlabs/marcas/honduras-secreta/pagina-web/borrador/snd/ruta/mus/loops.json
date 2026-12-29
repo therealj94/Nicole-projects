@@ -53,6 +53,17 @@
   "loop_end": 32.08907,
   "dur": 31.98907
  },
+ "mos_cama": {
+  "bpm": 60,
+  "loop_start": 0.1,
+  "loop_end": 40.1,
+  "dur": 40.0
+ },
+ "mos_melodia": {
+  "bpm": 60,
+  "loop": false,
+  "dur": 37.0
+ },
  "oakridge_1": {
   "bpm": 100,
   "loop_start": 0.1,
