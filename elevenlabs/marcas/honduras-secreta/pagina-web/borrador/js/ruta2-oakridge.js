@@ -19,7 +19,7 @@ export default {id:'m1_oak_ridge',lugar:'oak_ridge.json',vehiculo:'tabla',aire:'
     Para meter uno en medio (el manglar de los piratas) se agrega aquí con su zona en la guía */
  tramos:[{id:'canales',tipo:'nasas',es:'Canales',en:'Channels',l:'Alcanzá a Don Guazalo antes del arrecife',le:'Catch Don Guazalo before the reef',voz:'oak_meta',tip:'oak_tip_canal'},{id:'manglar',tipo:'raices',desde:['mangle',-4],es:'Manglar',en:'Mangroves',l:'¡Al manglar! Seguí su luz',le:'Into the mangroves! Follow his light',voz:'oak_ruta_manglar_1',escena:'cortina',tip:'oak_tip_manglar'},{id:'ola',tipo:'ola',desde:['mar',-10],es:'La ola',en:'The wave',l:'¡La ola! Deslizá hacia arriba en la cresta',le:'The wave! Swipe up at the crest',tip:'oak_tip_ola'},{id:'bahia',tipo:'final',desde:['agua',4],es:'Bahía',en:'The bay',l:'Cuando eche humo, embestilo. Son tres',le:'When he smokes, ram him. Three times',voz:'oak_ruta_bahia_1',tip:'oak_tip_bahia'}],
  /* escenas en video por momento. Cada renglón usa la primera que exista en vid/ruta/cines.json; si no hay ninguna, el juego sigue solo */
- cines:{inicio:[['oak_prologo'],['oak_robo','oak_intro','c1_apertura']],cortina:[['oak_cortina','oak_manglar']],naufrago:[['oak_naufrago']],final:[['oak_voz'],['oak_color','oak_final_gana']],pierde:[['oak_pierde','oak_final_pierde']]},
+ cines:{inicio:[['oak_prologo'],['oak_robo','oak_intro']],cortina:[['oak_cortina','oak_manglar']],naufrago:[['oak_naufrago']],final:[['oak_voz'],['oak_color','oak_final_gana']],pierde:[['oak_pierde','oak_final_pierde']]},
  /* el muelle viejo que revienta: tapa de l0 a l1 y deja libre el otro lado */
  bloqueos:[{s:246,l0:-11,l1:1.2}],
  /* lanchas que cruzan el canal: [s, sentido] */
