@@ -3,20 +3,20 @@ Se modela en píxeles de la hoja de vistas (y=672 es el suelo) y se escala a met
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 import cv2
-from scipy.ndimage import gaussian_filter, gaussian_filter1d, binary_erosion, binary_fill_holes
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, binary_erosion, binary_dilation, binary_fill_holes
 H = os.path.dirname(os.path.abspath(__file__)); S = 1.25 / 640; OUT = sys.argv[1] if len(sys.argv) > 1 else 'colmillin.glb'
 img = np.array(Image.open(H + '/ref/colmillin.webp').convert('RGB')).astype(float)
 def P(x, y, zside): return V(x, 672 - y, 690 - zside)          # x lateral (+ = derecha del ave), y de la hoja, x de la vista lateral
 AT = 1024; atlas = np.zeros((AT, AT, 3)) + 128
 def R(x0, y0, x1, y1, m=1.5): return ((x0+m)/AT, (y0+m)/AT, (x1-m)/AT, (y1-m)/AT)
-UB = R(0, 0, 640, 512); M = Mesh(); rig = Rig(); WK = 1.62       # WK: tamaño de las alas
+UB = R(0, 0, 640, 512); SB = Mesh(); M = Mesh(); rig = Rig(); WK = 1.62       # WK: tamaño de las alas
 
 # ---------------- esqueleto ----------------
 B = rig.bone
 B('root', (0, 0, 0)); B('board', (0, -.07/S, 0), 'root'); B('hips', P(0, 545, 650), 'root'); B('chest', P(0, 440, 680), 'hips'); B('neck', P(0, 325, 692), 'chest'); B('head', P(0, 275, 694), 'neck')
 B('jaw', P(0, 225, 778), 'head'); B('hat', P(0, 118, 698), 'head')
-EY = {s: P(66*s, 180, 757) for s in (1, -1)}; nm = {1: 'r', -1: 'l'}
-for s in (1, -1): B('lid_' + nm[s], EY[s], 'head'); B('lidb_' + nm[s], EY[s], 'head'); B('eye_' + nm[s], EY[s], 'head'); B('pupil_' + nm[s], EY[s] + 33.*nrm(V(.36*s, 0, -.93)), 'eye_' + nm[s])
+R0 = 39.; EY = {s: P(68*s, 180, 756) for s in (1, -1)}; nm = {1: 'r', -1: 'l'}
+for s in (1, -1): B('lid_' + nm[s], EY[s], 'head'); B('lidb_' + nm[s], EY[s], 'head'); B('eye_' + nm[s], EY[s], 'head'); B('pupil_' + nm[s], EY[s] + R0*nrm(V(.36*s, 0, -.93)), 'eye_' + nm[s])
 SH = V(100, 322, 22); AR = [SH, SH + V(88, 6, 16)*WK, SH + V(186, 4, -6)*WK, SH + V(262, 0, 10)*WK]
 mir = lambda p, s: V(p[0]*s, p[1], p[2])
 for s in (1, -1):
@@ -38,13 +38,14 @@ def ext(y, x0, x1): c = np.where(mask[y, x0:x1])[0]; return (x0+c[0], x0+c[-1]) 
 ys_ = np.arange(97, 588); hwf = np.array([(ext(y, 100, 440)[1]-ext(y, 100, 440)[0])/2 for y in ys_]); hwf = gaussian_filter1d(hwf, 5)
 YK = [93, 100, 115, 130, 150, 180, 210, 240, 270, 290, 310, 325, 350, 400, 450, 500, 540, 560, 575, 590]
 bk = (YK, [728, 690, 655, 640, 620, 605, 600, 598, 597, 596, 597, 600, 592, 578, 560, 545, 528, 535, 565, 640])
-fr = (YK, [745, 775, 803, 812, 806, 788, 774, 766, 768, 782, 790, 788, 802, 806, 800, 775, 742, 722, 700, 650])
+fr = (YK, [745, 775, 803, 815, 816, 800, 789, 781, 779, 785, 790, 788, 802, 806, 800, 775, 742, 722, 700, 650])
 def hw(y): return float(np.interp(y, [92, 97, 104], [4, 30, 62])) if y < 104 else (float(np.interp(y, ys_, hwf)) if y < 540 else float(cr([539, 560, 575, 590], [np.interp(539, ys_, hwf), 98, 74, 6], y)))
-NA = 28; rows = np.array([93, 97, 104, 115, 130, 150, 170, 190, 210, 230, 250, 268, 284, 298, 311, 318, 328, 342, 360, 385, 412, 440, 468, 495, 520, 542, 560, 575, 585, 590])
+NA = 28; YS = 298; HR = np.array([93, 97, 104, 115, 130, 145, 160, 175, 190, 205, 220, 235, 250, 266, 282, 298]); rows = np.array([298, 311, 318, 328, 342, 360, 385, 412, 440, 468, 495, 520, 542, 560, 575, 585, 590])
 def perfil(y): return float(cr([90, 262, 296, 322, 352, 385, 430, 490, 540, 590], [1, 1, .84, .86, 1.04, 1.10, 1.02, .93, .92, .95], y))   # cuello marcado, hombros anchos, cintura
 def surf(th, y, out=0.):
     """th=0 atrás, pi=frente; punto de la superficie"""
     b, f, w = cr(*bk, y), cr(*fr, y), hw(y)*perfil(y); b += float(cr([90, 268, 300, 325, 365, 410, 480, 590], [0, 0, 26, 20, -8, -10, 4, 0], y)); e = .86; c, sn_ = np.cos(th), np.sin(th)
+    q = abs(abs((th % (2*pi)) - pi)); out = out + 7.5*np.exp(-((y-243)/24)**2 - ((q-.82)/.36)**2) - 5*np.exp(-((y-181)/26)**2 - ((q-.80)/.30)**2)      # cachete lleno y cuenca del ojo
     x = (w + out) * np.sign(sn_) * abs(sn_)**e; z = ((f-b)/2 + out) * np.sign(c) * abs(c)**e; return P(x, y, (b+f)/2 - z)
 def buv(th, y): return V(UB[0] + (UB[2]-UB[0]) * (th/(2*pi)), UB[1] + (UB[3]-UB[1]) * (y-93)/497)
 def bw(y):
@@ -56,6 +57,9 @@ def bw(y):
     return {'hips': 1.}
 ths = np.linspace(0, 2*pi, NA + 1); Pg = [[surf(t, y) for t in ths] for y in rows]; v, _, f = grid(Pg); uv = np.array([buv(t, y) for y in rows for t in ths])
 f = orient(v, f, np.array([P(0, y, (cr(*bk, y)+cr(*fr, y))/2) for y in rows])); M.add(v, uv, f, [bw(y) for y in rows for _ in ths])
+def hu(th): a = np.clip(np.asarray(th, float), 0, 2*pi)-pi; q = np.abs(a)/(pi/2); return .5 + np.sign(a)*np.where(q < 1, .375*q, .375+.125*(q-1))
+def huv(th, y): return V(float(hu(th))*.997+.0015, (2 + (y-93)/(YS-93)*570)/AT)                                                 # la cabeza lleva su propia textura
+tH = np.concatenate([np.linspace(0, pi/2, 7)[:-1], np.linspace(pi/2, 1.5*pi, 25), np.linspace(1.5*pi, 2*pi, 7)[1:]]); v, _, f = grid([[surf(t, y) for t in tH] for y in HR]); f = orient(v, f, np.array([P(0, y, (cr(*bk, y)+cr(*fr, y))/2) for y in HR])); M.add(v, np.array([huv(t, y) for y in HR for t in tH]), f, [bw(y) for y in HR for _ in tH], mat=1)
 # textura del cuerpo: mezcla de frente, lado y espalda según hacia dónde mira cada punto
 def prep(x0, x1, er=4):
     m = np.zeros(mask.shape, bool); m[:, x0:x1] = mask[:, x0:x1]; m = binary_erosion(m, iterations=er); return bleed(img, m)
@@ -77,15 +81,15 @@ def place(vv, pos, grow, up):
     g = nrm(grow); u = nrm(np.asarray(up, float) - g*(np.asarray(up, float) @ g)); s = np.cross(u, g); return np.asarray(pos) + vv @ np.array([s, u, g])
 # plumitas sueltas sobre el cuerpo (gola, pecho, espalda): rompen la silueta y toman el color de debajo
 rng = np.random.default_rng(3)
-def tuft(th0, y0, L, W, lift, seg=3):
+def tuft(th0, y0, L, W, lift, seg=3, tile=None):
     p, q = surf(th0, y0), surf(th0, y0 + 6); n = nrm(surf(th0, y0, 8) - p); g = nrm(nrm(q - p) + n*lift); vv, _, ff = leaf(L, W, seg, bend=.12, cup=.25, tip=.2, base=.75); r = max(60., hw(y0))
-    uvv = [buv(np.clip(th0 + lv[0]/r, 0, 2*pi), min(y0 + 4 + lv[2]*.9, 588)) for lv in leaf(L, W, seg)[0]]; M.add(place(vv, p + n, g, n), uvv, ff, bw(y0 + 8))
-for r_, (y0, n, L, W, lift) in enumerate([(272, 15, 46, 21, .30), (292, 17, 40, 20, .42), (345, 13, 38, 22, .16), (382, 13, 40, 23, .14), (425, 13, 42, 24, .13), (470, 12, 42, 24, .14), (512, 11, 44, 24, .2)]):
+    uvv = [buv(np.clip(th0 + lv[0]/r, 0, 2*pi), min(y0 + 4 + lv[2]*.9, 588)) for lv in leaf(L, W, seg)[0]]; uvv = uvv if tile is None else leaf(L, W, seg, uv0=tile)[1]; M.add(place(vv, p + n, g, n), uvv, ff, bw(y0 + 8))
+for r_, (y0, n, L, W, lift) in enumerate([(272, 17, 44, 23, .26), (292, 19, 42, 22, .32), (345, 13, 38, 22, .16), (382, 13, 40, 23, .14), (425, 13, 42, 24, .13), (470, 12, 42, 24, .14), (512, 11, 44, 24, .2)]):
     for i in range(n):
         a = 2*pi*(i + .5*(r_ % 2))/n
         if y0 < 280 and abs(a-pi) < .75: continue          # deja libre la barbilla
         if y0 > 280 and min(a, 2*pi-a) < 1.75: continue      # la espalda lleva plumas enteras, más abajo
-        tuft(a, y0 + rng.uniform(-4, 4), L*rng.uniform(.9, 1.1), W, lift)
+        tuft(a, y0 + rng.uniform(-4, 4), L*rng.uniform(.9, 1.1), W, lift, 5 if y0 < 350 else 4, None if y0 > 300 else R(576 if (i*7 + r_) % 3 else 512, 868, 640 if (i*7 + r_) % 3 else 576, 1024, 2.5))
 
 # ---------------- pico ----------------
 def loft(st, k, uv0, bone):
@@ -94,38 +98,40 @@ def loft(st, k, uv0, bone):
     for x1, y1, x2, y2, h in st:
         c = P(0, (y1+y2)/2, (x1+x2)/2); u = P(0, y1, x1) - c; G.append([c + u*np.cos(a) + V(h*np.sin(a), 0, 0) for a in np.linspace(-pi, pi, k+1)])
     v, uv, f = grid(G, uv0); M.add(v, uv, orient(v, f, np.array([np.mean(g[:-1], 0) for g in G])), bone)
-loft([((785, 143), (775, 212), 43), ((826, 150), (806, 210), 42), ((848, 174), (820, 214), 36), ((860, 204), (828, 226), 26), ((858, 235), (833, 246), 16), ((847, 264), (834, 268), 8), ((835, 285), (834, 284), 1)], 12, R(640, 256, 832, 384), 'head')
-loft([((772, 196), (762, 262), 47), ((790, 206), (776, 284), 48), ((806, 215), (795, 289), 43), ((819, 226), (813, 281), 32), ((828, 240), (825, 261), 17), ((831, 250), (830, 252), 2)], 12, R(832, 256, 1024, 384), 'jaw')
-v, uv, f = ball(P(0, 222, 800), (22, 9, 26), 8, 5, R(996, 484, 1020, 508)); M.add(v, uv, f, 'jaw')
-X, Y = np.meshgrid(np.linspace(0, 1, 192), np.linspace(0, 1, 128)); ridge = 1 - np.abs(X-.5)*2                # u=.5 es el lomo
+PU = [((806, 147), (790, 200), 37), ((826, 147), (797, 214), 44), ((846, 151), (806, 228), 45), ((864, 164), (820, 240), 42), ((878, 188), (836, 250), 36), ((884, 217), (846, 259), 28), ((881, 248), (850, 270), 18), ((869, 276), (852, 283), 8.5), ((855, 291), (853, 290), 1)]
+PJ = [((772, 208), (770, 284), 50), ((790, 216), (781, 294), 57), ((808, 228), (799, 297), 57), ((824, 240), (817, 294), 50), ((838, 250), (834, 285), 37), ((848, 257), (846, 272), 21), ((852, 262), (852, 265), 3)]
+def pico(st, lift, nt, na):
+    st = np.array([[*a, *b, h] for a, b, h in st], float); st = cr(np.arange(len(st)), st, np.linspace(0, len(st)-1, nt)); G = []
+    for x1, y1, x2, y2, h in st:
+        c = P(0, (y1+y2)/2, (x1+x2)/2); u = P(0, y1, x1) - c; G.append([c + u*(np.cos(a) if not lift else (np.cos(a) if np.cos(a) < 0 else np.cos(a)**1.6)) + V(h*np.sign(np.sin(a))*abs(np.sin(a))**.86, lift*h/57*abs(np.sin(a))**3, 0) for a in np.linspace(-pi, pi, na)])
+    return np.array(G)
+UP, UJ = (0, 580, 500, 850), (512, 580, 1012, 850)                                      # pico de arriba y de abajo en la textura de la cara
+for st, lf_, box, bn, nt in ((PU, 0, UP, 'head', 17), (PJ, 30, UJ, 'jaw', 13)):
+    G = pico(st, lf_, nt, 19); v, uv, f = grid(G, R(*box)); M.add(v, uv, orient(v, f, np.array([np.mean(g[:-1], 0) for g in G])), bn, mat=1)
+v, uv, f = ball(P(0, 246, 796), (25, 9, 30), 8, 5, R(996, 484, 1020, 508)); M.add(v, uv, f, 'jaw')
 nz = gaussian_filter(rng.normal(size=(128, 192)), (9, 1.5)); nz /= nz.std()
-cream = V(232, 214, 182)*(1-Y[..., None]*.10) + (nz*4)[..., None]; cream = cream*(.72 + .28*np.clip(ridge*1.7, 0, 1))[..., None]; edge = np.clip((.30-ridge)/.2, 0, 1)*np.clip((Y-.1)/.2, 0, 1); cream = cream*(1-edge[..., None]*.8) + V(70, 66, 66)*edge[..., None]*.8
-cere = np.clip((.13-Y)/.07, 0, 1)[..., None]; cream = cream*(1-cere) + V(240, 214, 205)*cere
-for sx in (.40, .60): cream *= 1 - .75*np.exp(-(((X-sx)/.022)**2 + ((Y-.07)/.035)**2))[..., None]
-cream *= 1-.45*np.clip((Y-.86)/.14, 0, 1)[..., None]; atlas[256:384, 640:832] = cream
-atlas[256:384, 832:1024] = V(62, 60, 62) + (nz*3)[..., None] + (np.exp(-((ridge-.35)/.2)**2)*26)[..., None]
 atlas[480:512, 992:1024] = V(226, 120, 118)
 
 # ---------------- ojos ----------------
 e = np.mgrid[0:128, 0:128]; rr = np.hypot(e[0]-63.5, e[1]-63.5)/64; aa = np.arctan2(e[0]-63.5, e[1]-63.5)   # vista plana: radio = ángulo/90°
 eye = np.zeros((128, 128, 3)) + V(250, 246, 240); eye *= (1-.25*np.clip((rr-.55)/.45, 0, 1))[..., None]
-fib = gaussian_filter(rng.normal(size=128*3), 1.2)[((aa+pi)/(2*pi)*383).astype(int)]; ir = rr < .50; iris = V(196, 124, 28) + (fib*40)[..., None] + (np.clip((e[0]-64)/40, -.4, 1)*34)[..., None]
-eye = np.where(ir[..., None], iris*(1-.6*np.clip((rr-.38)/.12, 0, 1))[..., None], eye); pup_ = np.where((rr < .90)[..., None], V(14, 10, 9), V(120, 74, 22))
-hl = np.exp(-(((e[1]-38)/21)**2 + ((e[0]-36)/21)**2)**2)[..., None]; h2 = .55*np.exp(-(((e[1]-88)/11)**2 + ((e[0]-90)/11)**2)**2)[..., None]; pup_ = pup_*(1-hl) + 255*hl; pup_ = pup_*(1-h2) + 255*h2
-atlas[384:512, 640:768] = eye; atlas[384:512, 768:800] = V(214, 178, 172); atlas[384:512, 768:800] *= (1-.10*np.clip(np.sin(np.arange(128)/128*2*pi*5), 0, 1))[:, None, None]; atlas[496:512, 768:800] = V(96, 58, 56)
+fib = gaussian_filter(rng.normal(size=128*3), 1.2)[((aa+pi)/(2*pi)*383).astype(int)]; ir = rr < .50; iris = V(188, 104, 20) + (fib*40)[..., None] + (np.clip((e[0]-64)/40, -.4, 1)*34)[..., None]
+eye = np.where(ir[..., None], iris*(1-.62*np.clip((rr-.41)/.09, 0, 1))[..., None], eye); pup_ = np.where((rr < .90)[..., None], V(14, 10, 9), V(120, 74, 22))
+hl = np.exp(-(((e[1]-40)/21)**2 + ((e[0]-38)/21)**2)**4)[..., None]; h2 = .55*np.exp(-(((e[1]-88)/11)**2 + ((e[0]-90)/11)**2)**2)[..., None]; pup_ = pup_*(1-hl) + 255*hl; pup_ = pup_*(1-h2) + 255*h2
+EYT = eye; atlas[384:512, 768:800] = V(214, 178, 172); atlas[384:512, 768:800] *= (1-.10*np.clip(np.sin(np.arange(128)/128*2*pi*5), 0, 1))[:, None, None]; atlas[496:512, 768:800] = V(96, 58, 56)
 for s in (1, -1):
-    d = nrm(V(.36*s, .0, -.93)); r0 = 33.; Zc = d; Xc = nrm(np.cross((0, 1, 0), Zc)); Yc = np.cross(Zc, Xc); G = []; U = []
+    d = nrm(V(.36*s, .0, -.93)); r0 = R0; Zc = d; Xc = nrm(np.cross((0, 1, 0), Zc)); Yc = np.cross(Zc, Xc); G = []; U = []
     for a in np.linspace(0, 1, 9)*pi*.62:
-        for b in np.linspace(0, 2*pi, 17): G.append(EY[s] + r0*(Zc*np.cos(a) + np.sin(a)*(Xc*np.cos(b) + Yc*np.sin(b)))); q = min(a/(pi/2), .98); U.append((704/AT - np.cos(b)*q*62/AT, 448/AT - np.sin(b)*q*62/AT))
-    G = np.array(G); _, _, f = grid(G.reshape(9, 17, 3)); M.add(G, U, orient(G, f, EY[s][None]), 'eye_'+nm[s], n=nrm(G-EY[s]))
-    G = [EY[s] + d*(r0+1.0)]; U = [(736/AT, 900/AT)]                               # pupila: casquete propio, crece y se encoge con la emoción
-    for a_ in (.17, .33, .50):
-        for b in np.linspace(0, 2*pi, 15)[:-1]: G.append(EY[s] + d*.8 + (r0+.1)*(d*np.cos(a_) + np.sin(a_)*(Xc*np.cos(b) + Yc*np.sin(b)))); U.append(((736 - np.cos(b)*30*a_/.5)/AT, (900 - np.sin(b)*30*a_/.5)/AT))
-    G = np.array(G); f = [(0, 1+i, 1+(i+1) % 14) for i in range(14)] + [t for q in (0, 1) for i in range(14) for t in ((1+q*14+i, 15+q*14+i, 15+q*14+(i+1) % 14), (1+q*14+i, 15+q*14+(i+1) % 14, 1+q*14+(i+1) % 14))]; M.add(G, U, orient(G, np.array(f), EY[s][None]), 'pupil_'+nm[s], n=nrm(G-EY[s]))
+        for b in np.linspace(0, 2*pi, 17): G.append(EY[s] + r0*(Zc*np.cos(a) + np.sin(a)*(Xc*np.cos(b) + Yc*np.sin(b)))); q = min(a/(pi/2), .98); U.append(((82 - np.cos(b)*q*78)/AT, (938 - np.sin(b)*q*78)/AT))
+    G = np.array(G); _, _, f = grid(G.reshape(9, 17, 3)); M.add(G, U, orient(G, f, EY[s][None]), 'eye_'+nm[s], n=nrm(G-EY[s]), mat=1)
+    G = [EY[s] + d*(r0+1.0)]; U = [(246/AT, 938/AT)]                               # pupila: casquete propio, crece y se encoge con la emoción
+    for a_ in (.18, .35, .52):
+        for b in np.linspace(0, 2*pi, 15)[:-1]: G.append(EY[s] + d*.8 + (r0+.1)*(d*np.cos(a_) + np.sin(a_)*(Xc*np.cos(b) + Yc*np.sin(b)))); U.append(((246 - np.cos(b)*76*a_/.52)/AT, (938 - np.sin(b)*76*a_/.52)/AT))
+    G = np.array(G); f = [(0, 1+i, 1+(i+1) % 14) for i in range(14)] + [t for q in (0, 1) for i in range(14) for t in ((1+q*14+i, 15+q*14+i, 15+q*14+(i+1) % 14), (1+q*14+i, 15+q*14+(i+1) % 14, 1+q*14+(i+1) % 14))]; M.add(G, U, orient(G, np.array(f), EY[s][None]), 'pupil_'+nm[s], n=nrm(G-EY[s]), mat=1)
     # párpado: media cáscara que descansa arriba y atrás; al girar en -X cierra
-    pole = nrm(V(.2*s, .42, .9)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.8)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 15)] for a in np.linspace(.35, 1, 5)*pi*.53])
-    v, uv, f = grid(G, R(768, 384, 800, 512, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lid_'+nm[s])
-    pole = nrm(V(.2*s, -.42, .9)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.2)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 13)] for a in np.linspace(.5, 1, 4)*pi*.53]); v, uv, f = grid(G, R(768, 384, 800, 512, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lidb_'+nm[s])
+    pole = nrm(V(.25*s, .30, .92)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.8)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 15)] for a in np.linspace(.35, 1, 5)*pi*.53])
+    v, uv, f = grid(G, R(332, 860, 416, 1020, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lid_'+nm[s], mat=1)
+    pole = nrm(V(.25*s, -.20, .95)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.2)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 13)] for a in np.linspace(.5, 1, 4)*pi*.53]); v, uv, f = grid(G, R(332, 860, 416, 985, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lidb_'+nm[s], mat=1)
 
 # ---------------- plumas del atlas ----------------
 pl = np.array(Image.open(H + '/ref/plumas.webp').convert('RGB')).astype(float)
@@ -155,8 +161,8 @@ for r_, (y0, n_, L, W, lift) in enumerate([(298, 9, 40, 19, .46), (320, 9, 46, 2
 # ---------------- cejas de pluma ----------------
 BN = {}
 for s in (1, -1):
-    y0 = 149; th_ = min(np.linspace(pi*.5, pi, 200), key=lambda a: abs(abs(surf(a, y0)[0])-60)); th_ = th_ if surf(th_, y0)[0]*s > 0 else 2*pi-th_; p0 = surf(th_, y0); n0 = nrm(surf(th_, y0, 8)-p0); BN[s] = n0; tg = nrm(np.cross(n0, V(0, 1, 0))); tg = tg*(1 if tg[0]*s > 0 else -1); B('brow_'+nm[s], p0, 'head')
-    for L, W, an_, off in ((66, 11, 6, 13), (52, 10, 22, 11), (48, 9, -8, 10)):
+    y0 = 134; th_ = min(np.linspace(pi*.5, pi, 200), key=lambda a: abs(abs(surf(a, y0)[0])-66)); th_ = th_ if surf(th_, y0)[0]*s > 0 else 2*pi-th_; p0 = surf(th_, y0); n0 = nrm(surf(th_, y0, 8)-p0); BN[s] = n0; tg = nrm(np.cross(n0, V(0, 1, 0))); tg = tg*(1 if tg[0]*s > 0 else -1); B('brow_'+nm[s], p0, 'head')
+    for L, W, an_, off in ((46, 6.5, -4, 7), (36, 5.5, 9, 6.5), (34, 5, -13, 6)):
         g = nrm(tg*np.cos(np.radians(an_)) + V(0, 1, 0)*np.sin(np.radians(an_)) - n0*.05); vv, uu, ff = leaf(L, W, 4, bend=.16, cup=.3, tip=.5, base=.8, uv0=FT['ceja']); M.add(place(vv, p0 - tg*27 + n0*off, g, n0), uu, ff, 'brow_'+nm[s])
 # ---------------- alas ----------------
 def arm(t):
@@ -219,7 +225,7 @@ for s in (1, -1):
 
 # ---------------- sombrero ----------------
 HK = 32; HC = rig.pos['hat']; tilt = rx(np.radians(7)); yy, xx = np.mgrid[0:512, 0:1024]
-wv = gaussian_filter(rng.normal(size=(512, 1024)), .7)*9 + np.sin(xx*pi/1.5)*2.2 + np.sin(yy*pi/1.5)*2.2 + gaussian_filter(rng.normal(size=(512, 1024)), 26)*150; cl = V(203, 186, 150) + wv[..., None]
+wv = gaussian_filter(rng.normal(size=(512, 1024)), .7)*9 + np.sin(xx*pi/1.5)*2.2 + np.sin(yy*pi/1.5)*2.2 + gaussian_filter(rng.normal(size=(512, 1024)), 26)*150; cl = V(208, 184, 142) + wv[..., None]
 hat = cl.copy()
 def stitch(y, x0=0, x1=768):
     hat[y+2:y+4, x0:x1] *= .82; hat[y, x0:x1] *= .80; d = (np.arange(x0, x1) % 9) < 6; hat[y-1:y+1, x0:x1][:, d] = hat[y-1:y+1, x0:x1][:, d]*.4 + V(236, 224, 196)*.6
@@ -232,30 +238,67 @@ for q in (192, 576):                                                            
 hat[0:256, 768:1024] = cl[0:256, 768:1024]*(1.02-.10*(np.hypot(xx[0:256, 768:1024]-896, yy[0:256, 768:1024]-128)/128)[..., None]**2); hat[126:128, 768:1024] *= .8
 hat[340:352, 0:768] = cl[340:352, 0:768]*.9; hat[256:512, 768:1024] = cl[256:512, 768:1024]*.66                                                   # forro bajo el ala
 # parche con el logo oficial
-PW, PH = 440, 156; pt = np.zeros((PH, PW, 3)) + V(244, 238, 224) + gaussian_filter(rng.normal(size=(PH, PW)), .8)[..., None]*5; lg = Image.open(H + '/../../../logo_honduras_secreta_oficial.png').convert('RGBA'); sc = min((PW-34)/lg.width, (PH-20)/lg.height); lg = np.array(lg.resize((int(lg.width*sc), int(lg.height*sc)), Image.LANCZOS)).astype(float); a = lg[..., 3:]/255; lg[..., :3] = bleed(lg[..., :3], a[..., 0] > .5); a = np.clip(np.maximum(a, gaussian_filter(a, (1.0, 1.0, 0))*1.9), 0, 1); lm = lg[..., :3].mean(-1, keepdims=True); lg[..., :3] = (lm+(lg[..., :3]-lm)*1.25)*np.clip(1.25-lm/330, .55, 1); x0, y0 = (PW-lg.shape[1])//2, (PH-lg.shape[0])//2; pt[y0:y0+lg.shape[0], x0:x0+lg.shape[1]] = pt[y0:y0+lg.shape[0], x0:x0+lg.shape[1]]*(1-a) + lg[..., :3]*a
+PW, PH = 476, 156; pt = np.zeros((PH, PW, 3)) + V(240, 230, 206) + gaussian_filter(rng.normal(size=(PH, PW)), .8)[..., None]*5; lg = Image.open(H + '/../../../logo_honduras_secreta_oficial.png').convert('RGBA'); sc = min((PW-26)/lg.width, (PH-18)/lg.height); lg = np.array(lg.resize((int(lg.width*sc), int(lg.height*sc)), Image.LANCZOS)).astype(float); a = lg[..., 3:]/255; lg[..., :3] = bleed(lg[..., :3], a[..., 0] > .5); a = np.clip(np.maximum(a, gaussian_filter(a, (1.0, 1.0, 0))*1.9), 0, 1); lm = lg[..., :3].mean(-1, keepdims=True); lg[..., :3] = (lm+(lg[..., :3]-lm)*1.25)*np.clip(1.25-lm/330, .55, 1); x0, y0 = (PW-lg.shape[1])//2, (PH-lg.shape[0])//2; pt[y0:y0+lg.shape[0], x0:x0+lg.shape[1]] = pt[y0:y0+lg.shape[0], x0:x0+lg.shape[1]]*(1-a) + lg[..., :3]*a
 for i in (5, 6): pt[i, ::1] *= .8; pt[-i-1] *= .8; pt[:, i] *= .8; pt[:, -i-1] *= .8
-pt[:3] *= .8; pt[-3:] *= .7; pt[:, :3] *= .8; pt[:, -3:] *= .8; hat[356:356+PH, 0:PW] = pt; atlas[512:1024] = np.clip(hat, 0, 255)
+pt[:3] *= .8; pt[-3:] *= .7; pt[:, :3] *= .8; pt[:, -3:] *= .8; PT = pt; atlas[512:1024] = np.clip(hat, 0, 255)
 for n_, x_, y_, a_ in atlas_f: atlas[y_:y_+156, x_:x_+64] = a_
-atlas[936:1024, 704:768] = cv2.resize(np.clip(rd*V(.34, .26, .34)+V(10, 6, 10), 0, 255).astype(np.uint8), (64, 88), interpolation=cv2.INTER_AREA); atlas[868:932, 704:768] = cv2.resize(np.clip(pup_, 0, 255).astype(np.uint8), (64, 64), interpolation=cv2.INTER_AREA)
+atlas[936:1024, 704:768] = cv2.resize(np.clip(rd*V(.72, .5, .5), 0, 255).astype(np.uint8), (64, 88), interpolation=cv2.INTER_AREA); PUT = pup_
 ripple = lambda a: 1 + .018*np.sin(3*a+1) + .012*np.sin(5*a+2)
 def hp(r, y, a, fz=1.05): return HC + tilt @ V(r*np.sin(a)*ripple(a), y, r*np.cos(a)*fz*ripple(a))
 def up_(v, f, s): return f if np.median(np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]])[:, 1])*s > 0 else f[:, ::-1]
 an = np.linspace(0, 2*pi, HK+1)
-crown = [(62, 95), (76, 89.5), (85, 78), (90.5, 58), (95, 30), (98, 4)]; G = np.array([[hp(r, y, a) for a in an] for r, y in crown]); v, uv, f = grid(G, R(0, 512, 768, 704)); M.add(v, uv, orient(v, f, np.array([HC+tilt@V(0, y*.6, 0) for _, y in crown])), 'hat')
-top = [(0, 99.5), (36, 98.5), (62, 95)]; G = np.array([[hp(r, y, a) for a in an] for r, y in top]); v, _, f = grid(G); uv = np.array([((896+r/62*122*np.sin(a))/AT, (640+r/62*122*np.cos(a))/AT) for r, _ in top for a in an]); M.add(v, uv, up_(v, f, 1), 'hat')
+crown = [(62, 95), (76, 89.5), (85, 78), (90.5, 58), (95, 30), (98, 4)]; G = np.array([[hp(r, y, a) for a in an] for r, y in crown]); v, uv, f = grid(G, R(0, 512, 768, 704)); SB.add(v, uv, orient(v, f, np.array([HC+tilt@V(0, y*.6, 0) for _, y in crown])), 'hat')
+top = [(0, 99.5), (36, 98.5), (62, 95)]; G = np.array([[hp(r, y, a) for a in an] for r, y in top]); v, _, f = grid(G); uv = np.array([((896+r/62*122*np.sin(a))/AT, (640+r/62*122*np.cos(a))/AT) for r, _ in top for a in an]); SB.add(v, uv, up_(v, f, 1), 'hat')
 def brim(r, u, a):                                                                       # menos caída al frente
     fr_ = max(0, -np.cos(a)); drop = 38*(1-.72*fr_**1.5) + 4*np.sin(2*a+.6); return hp(98+(r-98)*(1+.03*fr_), 4 - drop*u**1.25, a)
-br = [(98, 0), (112, .25), (128, .56), (143, .84), (152, 1.)]; G = np.array([[brim(r, u, a) for a in an] for r, u in br]); v, uv, f = grid(G, R(0, 704, 768, 852)); M.add(v, uv, up_(v, f, 1), 'hat')
-G = np.array([[brim(r, u, a)-V(0, d, 0) for a in an] for r, u, d in ((152, 1, 0), (153, 1, 2), (152, 1, 4), (92, -.1, 3))]) if False else np.array([[brim(r, u, a)-V(0, d, 0) for a in an] for r, u, d in ((152, 1, 0), (153, 1, 2), (152, 1, 4), (98, 0, 4))]); v, uv, f = grid(G, R(770, 770, 1022, 1022)); M.add(v, uv, up_(v, f, -1), 'hat')
-pa = np.linspace(-.62, .62, 9); G = np.array([[hp(np.interp(y, [4, 30, 58, 78], [98, 95, 90.5, 85])+2.2, y, pi+q) for q in pa] for y in np.linspace(69, 21, 4)]); v, uv, f = grid(G, R(0, 868, PW, 868+PH, .5)); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[2] < 0 else f[:, ::-1]; M.add(v, uv, f, 'hat')
-G = np.array([[hp(np.interp(y, [4, 30, 58, 78], [98, 95, 90.5, 85])+2.2, y, q*1.28) for q in pa] for y in np.linspace(80, 13, 4)]); v, uv, f = grid(G, R(0, 868, PW, 868+PH, .5)); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[2] > 0 else f[:, ::-1]; M.add(v, uv, f, 'hat')     # logo atrás: casi siempre se le ve de espalda
+br = [(98, 0), (112, .25), (128, .56), (143, .84), (152, 1.)]; G = np.array([[brim(r, u, a) for a in an] for r, u in br]); v, uv, f = grid(G, R(0, 704, 768, 852)); SB.add(v, uv, up_(v, f, 1), 'hat')
+G = np.array([[brim(r, u, a)-V(0, d, 0) for a in an] for r, u, d in ((152, 1, 0), (153, 1, 2), (152, 1, 4), (92, -.1, 3))]) if False else np.array([[brim(r, u, a)-V(0, d, 0) for a in an] for r, u, d in ((152, 1, 0), (153, 1, 2), (152, 1, 4), (98, 0, 4))]); v, uv, f = grid(G, R(770, 770, 1022, 1022)); SB.add(v, uv, up_(v, f, -1), 'hat')
+pa = np.linspace(-.56, .56, 9); G = np.array([[hp(np.interp(y, [4, 30, 58, 78], [98, 95, 90.5, 85])+2.2, y, pi+q) for q in pa] for y in np.linspace(69, 21, 4)]); v, uv, f = grid(G, R(424, 862, 900, 1018, .5)); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[2] < 0 else f[:, ::-1]; SB.add(v, uv, f, 'hat', mat=1)
+G = np.array([[hp(np.interp(y, [4, 30, 58, 78], [98, 95, 90.5, 85])+2.2, y, q*1.4) for q in pa] for y in np.linspace(80, 13, 4)]); v, uv, f = grid(G, R(424, 862, 900, 1018, .5)); f = f if np.cross(v[f[0][1]]-v[f[0][0]], v[f[0][2]]-v[f[0][0]])[2] > 0 else f[:, ::-1]; SB.add(v, uv, f, 'hat', mat=1)     # logo atrás: casi siempre se le ve de espalda
 
+SB.v = list(np.array(SB.v)*S)
 M.v = list(np.array(M.v)*S)
 for b in rig.pos: rig.pos[b] = rig.pos[b]*S
 rig.brow = BN
+def cabeza():
+    """textura propia de la cabeza (1024): piel, plumas y pico proyectados desde ref/cabeza.webp; ojos, pupilas, párpados y logo a mayor tamaño"""
+    im = np.array(Image.open(H + '/ref/cabeza.webp').convert('RGB')).astype(float); E = 1.5; ox, oy = 90, 60; k = .557              # E: píxeles por unidad del dibujo a media resolución
+    ox, oy = 90*1., 60*1.; HH, WW = im.shape[:2]; yi, xi = np.mgrid[0:HH, 0:WW]; dx, dy = xi/E+ox, yi/E+oy                        # coordenadas del dibujo (1360×765)
+    def poly(p): m = np.zeros((HH, WW), np.uint8); cv2.fillPoly(m, [np.round((np.array(p, float)-[ox, oy])*E).astype(np.int32)], 1); return m > 0
+    bgm = np.abs(im - np.median(im[:40, :40].reshape(-1, 3), 0)).max(-1) > 24; bgm = binary_erosion(binary_fill_holes(bgm), iterations=4)
+    lum = im.mean(-1); st = im.max(-1)-im.min(-1); redm = np.clip((st-95)/50, 0, 1)[..., None]
+    crown = V(*np.median(im[(dy > 120) & (dy < 200) & (dx > 300) & (dx < 450)], 0)); bod = V(*np.median(atlas[20:200, 200:440].reshape(-1, 3), 0)) if 0 else V(176, 34, 28); im = im*(1-redm) + im*np.clip(V(198, 40, 30)/crown, .5, 1.1)*redm
+    bf = poly([(285, 262), (318, 226), (432, 226), (466, 262), (484, 370), (480, 430), (444, 486), (375, 512), (306, 486), (268, 430), (266, 360)]); bs = poly([(1108, 262), (1140, 226), (1190, 228), (1256, 300), (1256, 420), (1192, 508), (1056, 504), (1040, 460), (1052, 376), (1086, 315)])
+    ey = (np.hypot((dx-235)/52, (dy-291)/66) < 1) | (np.hypot((dx-512)/52, (dy-291)/66) < 1) | (np.hypot((dx-1015)/66, (dy-287)/66) < 1)
+    hol = bf | bs | ey; skin = bleed(im, bgm & ~binary_dilation(hol, iterations=5)); hm = gaussian_filter(hol.astype(float), 5)[..., None]; skin = skin*(1-.8*hm) + V(240, 208, 198)*.8*hm; dark = (bf | bs) & (lum < 100) & (st < 34); jaw = bleed(im, binary_erosion(dark, iterations=3)); bk_ = bleed(im, (bf | bs) & bgm & ~binary_erosion(np.zeros_like(bf)))
+    fro = lambda A, p: sample(A, (375 - np.abs(p[..., 0])/k - ox)*E, (293 + (672-p[..., 1]-180)/k - oy)*E); lad = lambda A, p: sample(A, (1015 + (690-p[..., 2]-757)/k - ox)*E, (293 + (672-p[..., 1]-180)/k - oy)*E)
+    out = np.zeros((AT, AT, 3)) + 128
+    # piel y plumas de la cabeza
+    U_ = ((np.arange(AT)+.5)/AT-.0015)/.997; tg = np.linspace(0, 2*pi, 2001); tt = np.interp(U_, hu(tg), tg); yy_ = 93 + (np.arange(578)+.5-2)/570*(YS-93); g1 = np.linspace(-.02, 2*pi+.02, 181); g2 = np.linspace(85, 306, 90)
+    G = np.array([[surf(a, b) for a in g1] for b in g2]); N_ = nrm(np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1))); N_ = -N_ if N_[45, 0, 2] < 0 else N_; TT, YY = np.meshgrid(tt, yy_); mp = lambda A: sample(A, (TT-g1[0])/(g1[-1]-g1[0])*180, (YY-85)/221*89); p, n = mp(G), nrm(mp(N_))
+    a_ = np.abs(TT-pi); wf = np.clip((1.02-a_)/.30, 0, 1); wf = wf*wf*(3-2*wf); wk = np.clip((a_-2.0)/.6, 0, 1); old = sample(atlas, TT/(2*pi)*639, np.clip((YY-93)/497*511, 0, 510)); c = fro(skin, p)*wf[..., None] + lad(skin, p)*(1-wf)[..., None]
+    c = c*(1-wk)[..., None] + old*wk[..., None]; q = np.clip((YY-276)/20, 0, 1)[..., None]; c = c*(1-q) + old*q
+    bl_ = .30*np.exp(-((YY-236)/15)**2 - ((a_-.98)/.24)**2)[..., None]; c = c*(1-bl_) + V(240, 120, 104)*bl_                       # rubor
+    for s in (1, -1):                                                                       # sombra suave alrededor del ojo
+        d = np.linalg.norm(p-EY[s], axis=-1)/R0; c = c*(1-.34*np.exp(-((d-1.0)/.13)**2))[..., None]
+    out[:578] = c
+    for st_, lf_, (x0, y0, x1, y1), A, up in ((PU, 0, UP, bk_, 1), (PJ, 30, UJ, jaw, 0)):
+        w_, h_ = x1-x0, y1-y0; G = pico(st_, lf_, h_, w_); C_ = G[:, :-1].mean(1)[:, None]; N_ = nrm(np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1))); N_ = N_*np.sign(np.sum(N_*(G-C_), -1).mean()); wf = np.clip(-N_[..., 2]+.10, 0, 1)**3; ws = np.clip(np.abs(N_[..., 0]), 0, 1)**3+1e-4
+        c = (fro(A, G)*wf[..., None] + lad(A, G)*ws[..., None])/(wf+ws)[..., None]; a = np.linspace(-pi, pi, w_)[None]; ins = np.clip(((-np.cos(a) if up else np.cos(a))-.45)/.2, 0, 1)[..., None]; c = c*(1-ins) + (V(96, 52, 50) if up else V(74, 40, 42))*ins
+        if up: c = c*V(1.0, .955, .87)
+        if up:                                                                              # cera rosada con sus narices
+            Xq, Yq = np.meshgrid(np.linspace(0, 1, w_), np.linspace(0, 1, h_)); ce = np.clip((.175-.05*np.cos((Xq-.5)*2*pi*2)-Yq)/.035, 0, 1)[..., None]*(1-ins); c = c*(1-ce) + V(238, 200, 190)*(1-.10*np.clip((Yq-.06)/.1, 0, 1))[..., None]*ce
+            for sx in (.425, .575): q = ((Xq-sx)/.022)**2 + ((Yq-.115)/.034)**2; c = c*(1-.80*np.exp(-q**2))[..., None] + V(255, 226, 218)*(.35*np.exp(-(np.sqrt(q)-1.7)**2/.12))[..., None]
+        else: l_ = c.mean(-1, keepdims=True); c = np.where(ins > .5, c, V(78, 75, 80)*np.clip(l_/np.median(l_), .72, 1.7))
+        out[y0:y1, x0:x1] = c
+    out[856:1024, 0:166] = cv2.resize(np.clip(EYT, 0, 255).astype(np.uint8), (166, 168), interpolation=cv2.INTER_CUBIC); out[856:1024, 164:330] = cv2.resize(np.clip(PUT, 0, 255).astype(np.uint8), (166, 168), interpolation=cv2.INTER_CUBIC)
+    t = np.linspace(0, 1, 168)[:, None, None]; out[856:1024, 330:420] = V(240, 208, 200)*(1-.07*np.clip((np.sin(t*2*pi*4))-.3, 0, 1)); out[1008:1024, 330:420] = V(112, 76, 70); out[856:, 424:] = PT[1, 1]; out[862:862+PH, 424:424+PW] = PT
+    r = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); r.save(OUT.replace('.glb', '_cara.png')); return r
 if __name__ == '__main__':
     import colmillin_anim as A
     lu = atlas[:512].mean(-1, keepdims=True); rn = np.random.default_rng(9); lo = sum(gaussian_filter(rn.normal(size=(AT, AT)), s_, mode='wrap')*s_*k_ for s_, k_ in ((22, 1.6), (6, .9), (1.4, .35))); lo = np.clip(1+lo*.055, .78, 1.2)[..., None]; atlas[:512] = (lu+(atlas[:512]-lu)*.86)*V(.95, .97, .97)*np.where(np.mgrid[0:512, 0:AT][1][..., None] < 1024, lo[:512], 1)
     msk = (atlas[384:512, 640:800]*0+1); atlas[868:, 448:704] = (atlas[868:, 448:704]*.9+8)*lo[868:, 448:704]
+    cara = cabeza()
     im = Image.fromarray(np.clip(atlas, 0, 255).astype(np.uint8)); im.save(OUT.replace('.glb', '_atlas.png'))
-    print({**glb(OUT, [('colmillin', M, 0)], [im], rig, A.clips(rig), 90, [{'name': 'colmillin', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .96}, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [.15, .105, .08], 'sheenRoughnessFactor': .45}}}]), 'nota': 'Colgar tabla.glb del hueso board (posición 0): se inclina y cae con la animación. En vuelo la lleva en las patas; ocultarla si no se quiere. Una sola vez: jump 1.0 s, land .8, take_off 1.4 (termina donde empieza fly), fall_water 1.4 (termina bajo el agua), climb_board 2.4 (empieza en el agua), look_back 2.4, win 3.0. fall_water y climb_board traen su propio arco y su hundimiento: el motor debe dejar p.y en el nivel del agua.'})
+    MT = [{'name': 'colmillin', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .96}, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [.15, .105, .08], 'sheenRoughnessFactor': .45}}}]; MT.append({**MT[0], 'name': 'colmillin_cara', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 1}, 'metallicFactor': 0, 'roughnessFactor': .62}, 'extensions': {}})
+    print({**glb(OUT, [('colmillin', M, 0), ('sombrero', SB, 0)], [im, cara], rig, A.clips(rig), 90, MT), 'nota': 'El sombrero es una malla aparte llamada sombrero: ocultarla (visible=false) para poner otro sombrero_*.glb colgado del hueso hat en la posición 0. Colgar tabla.glb del hueso board (posición 0): se inclina y cae con la animación. En vuelo la lleva en las patas; ocultarla si no se quiere. Una sola vez: jump 1.0 s, land .8, take_off 1.4 (termina donde empieza fly), fall_water 1.4 (termina bajo el agua), climb_board 2.4 (empieza en el agua), look_back 2.4, win 3.0. fall_water y climb_board traen su propio arco y su hundimiento: el motor debe dejar p.y en el nivel del agua.'})

@@ -30,13 +30,13 @@ def tail(P, up=0, side=0, fan=0, wag=0, p=0., ph=0., k=1):
     for s in (1, -1): P['tail_f'+N[s]] = Q(Rq(X_, -up*.5), Rq(Y_, fan*s + side*.4))
 def lids(P, c, d=None):
     """0 abierto, 1 cerrado"""
-    for s, v in ((1, c), (-1, c if d is None else d)): P['lid_'+N[s]] = Rq(X_, -118*v)
+    for s, v in ((1, c), (-1, c if d is None else d)): P['lid_'+N[s]] = Rq(X_, -125*v)
 PX = 1.25/640
 def face(P, br=0, ang=0, up=0, lo=0, gaze=(0, 0), pup=1., n=None):
     """br: ceja arriba (px) · ang: + enojo, - pena · up/lo: párpado de arriba/abajo 0..1 · gaze: (izquierda+, arriba+) · pup: tamaño de pupila. Un par (derecha, izquierda) hace gestos de un solo lado"""
     two = lambda v, i: v[i] if isinstance(v, (tuple, list)) else v
     for i, s in enumerate((1, -1)):
-        k = N[s]; P['brow_'+k] = (Rq(FACE_N[s], -two(ang, i)*s), V(0, two(br, i)*PX, -.004)); P['lid_'+k] = Rq(X_, -118*two(up, i)); P['lidb_'+k] = Rq(X_, 62*two(lo, i)); P['eye_'+k] = Q(Rq(Y_, gaze[0]), Rq(X_, gaze[1])); P['pupil_'+k] = (V(0, 0, 0, 1), None, two(pup, i))
+        k = N[s]; P['brow_'+k] = (Rq(FACE_N[s], -two(ang, i)*s), V(0, (two(br, i)-1.1*max(0, two(ang, i)-9))*PX, -.006)); P['lid_'+k] = Rq(X_, -125*two(up, i)); P['lidb_'+k] = Rq(X_, 74*two(lo, i)); P['eye_'+k] = Q(Rq(Y_, gaze[0]), Rq(X_, gaze[1])); P['pupil_'+k] = (V(0, 0, 0, 1), None, two(pup, i))
     return P
 FACE_N = {1: V(.4, 0, -.9), -1: V(-.4, 0, -.9)}
 def blink(p, at, w=.035): return float(np.exp(-((p-at)/w)**4))
@@ -80,9 +80,9 @@ def clips(rig):
         for s in (1, -1):
             e = k*s; al = sn(p, .05 + (.0 if s > 0 else .42)); a2 = sn(p, .30 if s > 0 else .06, 2)                       # e>0: ala de adentro de la curva; cada ala busca el equilibrio por su cuenta
             wing(P, s, roll=(4 + 13*al*amp + 4*a2*amp + (5 if s > 0 else -3))*o - 6*e*o + 22*max(0, -e)*o - 78*cr_, lag=(4 + 13*sn(p, .05 + (.0 if s > 0 else .42) - .10)*amp + (5 if s > 0 else -3))*o + 22*max(0, -e)*o - 6*e*o - 78*cr_, sweep=-4 + 8*a2*amp - 6*max(0, e), fold=(.40 + .11*sn(p, .2 + .37*s)*amp + .07*a2*amp + .10*max(0, e) - .30*max(0, -e))*o + .92*cr_, pitch=40 + 9*al*amp + 5*k*s + 4*cr_, tip=10 + 9*sn(p, .55+.2*s)*amp + 5*abs(k), fan=6*abs(k), flut=2.6*(1-.6*cr_), ph=.3*s, p=p, k=9)
-        tail(P, up=30 + 6*b2*amp + 6*abs(k) - 2*cr_, side=15*k - 8, fan=2 + 5*abs(k), wag=4, p=p, k=2); face(P, br=-1.5*abs(k)-4*cr_+1.2*b2*amp*(1-cr_), ang=5+8*abs(k)+9*cr_, up=.06+.14*abs(k)+.18*cr_, lo=.10+.10*abs(k)+.2*cr_, gaze=(-15*k, 0)); return P
+        tail(P, up=30 + 6*b2*amp + 6*abs(k) - 2*cr_, side=15*k - 8, fan=2 + 5*abs(k), wag=4, p=p, k=2); face(P, br=6-2*abs(k)-4*cr_+1.2*b2*amp*(1-cr_), ang=-7+3*abs(k)+6*cr_, up=-.10+.04*abs(k)+.14*cr_, lo=.24+.06*abs(k)+.12*cr_, gaze=(-15*k, 0)); return P
     def sid(p):
-        P = surf(p); bl = blink(p, .62); g = kf(p, (0, 0), (.2, 0), (.27, 16), (.42, 16), (.48, 0), (.70, 0), (.76, -14), (.88, -14), (.95, 0), (1, 0)); face(P, br=3*bl*-1+1.2*sn(p, .2, 2), ang=5, up=max(.06, bl), lo=.10, gaze=(g, 0)); return P
+        P = surf(p); bl = blink(p, .62); g = kf(p, (0, 0), (.2, 0), (.27, 16), (.42, 16), (.48, 0), (.70, 0), (.76, -14), (.88, -14), (.95, 0), (1, 0)); face(P, br=6-4*bl+1.2*sn(p, .2, 2), ang=-7, up=max(-.10, bl), lo=.24, gaze=(g, 0)); return P
     add('surf_idle', 3.0, sid); add('surf_left', 2.0, lambda p: surf(p, -1)); add('surf_right', 2.0, lambda p: surf(p, 1)); add('crouch', 1.2, lambda p: surf(p, 0, 1, .7))
     # ---------- salto y aterrizaje ----------
     def ease(a, b, t): t = np.clip(t, 0, 1); t = t*t*(3-2*t); return mix(a, b, t)
@@ -95,7 +95,7 @@ def clips(rig):
         elif p < .5:
             up = surf(0); 
             for s in (1, -1): wing(up, s, roll=-38, sweep=2, fold=.0, pitch=8, tip=-14, fan=10)
-            up['hips'] = (up['hips'][0], up['hips'][1] + V(0, .055, 0)); tail(up, up=-12); face(up, br=9, ang=2, up=-.15); P = ease(surf(0, 0, 1), up, (p-.24)/.14)
+            up['hips'] = (up['hips'][0], up['hips'][1] + V(0, .055, 0)); tail(up, up=-12); face(up, br=10, ang=-8, up=-.18); P = ease(surf(0, 0, 1), up, (p-.24)/.14)
             if p > .38: P = ease(up, hang(0), (p-.38)/.12)
         else: P = hang((p-.5)/.5)
         return P
@@ -119,15 +119,15 @@ def clips(rig):
         a = 2*pi*p; ro = 15 + 44*np.cos(a) + 5*np.cos(2*a+.6); lag = 15 + 44*np.cos(a-.85) + 5*np.cos(2*a-.4); dn = np.sin(a)                  # dn>0 bajando
         P = fly_base(p, pt=-38 + 4*np.sin(a+.5), look=28 - 5*np.sin(a+.2), bob=-.055*np.cos(a-.5)*-1*.9, bz=5*np.sin(a-.6)); P['chest'] = E(-6 + 5*np.sin(a), 0, 0)
         for s in (1, -1): wing(P, s, roll=ro, lag=lag, sweep=8*dn, fold=.20*max(0, -dn)**1.3, pitch=58 - 14*dn, tip=9 + 12*dn, fan=9*dn, flut=1.2, ph=.2*s, p=p, k=4)
-        tail(P, up=-16 + 9*np.sin(a-.9), fan=4 + 4*dn, wag=2, p=p); P['hat'] = Rq(X_, -3*np.sin(a-.3)); return face(P, br=2+3*dn, ang=6+4*dn, up=.05, lo=.30)
+        tail(P, up=-16 + 9*np.sin(a-.9), fan=4 + 4*dn, wag=2, p=p); P['hat'] = Rq(X_, -3*np.sin(a-.3)); return face(P, br=6+2*dn, ang=-5+2*dn, up=-.06, lo=.28)
     add('fly', .84, fly)
     def glide(p, k=0., dive=0.):
         b = sn(p); P = fly_base(p, pt=-42 - 20*dive + 1.5*b, look=28 + 14*dive, lean=-27*k + 1.2*sn(p, .3), yw=-4*k, bob=.012*b, bz=3*sn(p, .2)); P['neck'] = E(12, -8*k, 5*k); P['head'] = E(28 + 14*dive, -12*k, 13*k)
         for s in (1, -1):
             e = k*s; wing(P, s, roll=6 + 5*sn(p, .1) + 1.5*sn(p, .3*s, 2) - 9*e - 5*dive, sweep=2 - 7*max(0, e) - 16*dive, fold=.0 + .07*max(0, e) + .20*dive, pitch=68 + 14*dive + 3*e + 1.5*sn(p, .2, 2), tip=21 + 7*sn(p, .15) + 4*abs(k) - 8*dive, fan=8 + 3*sn(p, .4) + 4*max(0, -e) - 9*dive, flut=1.9 + 1.4*dive, ph=.37*s, p=p, k=13 if not dive else 9)
-        tail(P, up=-3 - 14*dive + 3*sn(p, .1), side=13*k, fan=9 + 5*abs(k) - 9*dive, wag=2.2, p=p, k=3); return face(P, br=5-9*dive, ang=-3+20*dive+6*abs(k), up=.05+.33*dive+.08*abs(k), lo=.42, gaze=(-12*k, 0), pup=1.08-.15*dive)
+        tail(P, up=-3 - 14*dive + 3*sn(p, .1), side=13*k, fan=9 + 5*abs(k) - 9*dive, wag=2.2, p=p, k=3); return face(P, br=7-7*dive, ang=-6+8*dive+2*abs(k), up=-.06+.22*dive+.06*abs(k), lo=.42, gaze=(-12*k, 0), pup=1.08-.15*dive)
     def gl(p):
-        P = glide(p); bl = blink(p, .5, .02); face(P, br=5-3*bl, ang=-3, up=max(.05, bl), lo=.42, gaze=(float(kf(p, (0, 0), (.1, 0), (.16, 18), (.34, 18), (.42, 0), (.62, 0), (.68, -18), (.86, -18), (.93, 0), (1, 0))), -4), pup=1.08); return P
+        P = glide(p); bl = blink(p, .5, .02); face(P, br=7-4*bl, ang=-6, up=max(-.06, bl), lo=.42, gaze=(float(kf(p, (0, 0), (.1, 0), (.16, 18), (.34, 18), (.42, 0), (.62, 0), (.68, -18), (.86, -18), (.93, 0), (1, 0))), -4), pup=1.08); return P
     add('glide', 4.0, gl); add('bank_left', 3.0, lambda p: glide(p, -1)); add('bank_right', 3.0, lambda p: glide(p, 1)); add('dive', 1.6, lambda p: glide(p, 0, 1))
     # ---------- actuación: poses clave con retraso por partes ----------
     def lagof(b):
@@ -171,11 +171,11 @@ def clips(rig):
 
     def take_off(p):
         """mira arriba decidido, se encoge del todo, estira el cuerpo y da un primer aletazo enorme"""
-        up_ = K_((30, 10, .30, 40, 8, 4), h=-.05, pitch=2, chest=(4, -8, 0), neck=(10, -8, 0), head=(26, -10, 0), tl=(26, -4, 4), fc=dict(br=7, ang=4, up=-.1, gaze=(0, 22)))
-        cr_ = K_((-34, -26, .46, 66, 18, -4), h=-.165, hz=.02, pitch=-46, chest=(-26, -8, 0), neck=(24, -8, 0), head=(42, -12, 0), tl=(52, -4, 14), fc=dict(br=-7, ang=20, up=.42, lo=.35, pup=.8), hat=-4)
-        cr2 = K_((-46, -34, .34, 70, 22, -6), h=-.178, hz=.03, pitch=-52, chest=(-28, -8, 0), neck=(26, -8, 0), head=(46, -12, 0), tl=(58, -4, 16), fc=dict(br=-9, ang=24, up=.62, lo=.5, pup=.8), hat=-6)
-        st = fly_base(0, pt=8, look=4, h=.20, gr=-14); wing(st, 1, roll=74, sweep=6, fold=0, pitch=16, tip=26, fan=14); wing(st, -1, roll=74, sweep=6, fold=0, pitch=16, tip=26, fan=14); tail(st, up=-14, fan=-3); face(st, br=9, ang=4, up=-.15, gaze=(0, 14)); st['chest'] = E(8, 0, 0); st['hat'] = E(9, 0, 0)
-        dn = fly_base(0, pt=-24, look=20, h=.27, gr=10); wing(dn, 1, roll=-52, sweep=20, fold=0, pitch=44, tip=-26, fan=16); wing(dn, -1, roll=-52, sweep=20, fold=0, pitch=44, tip=-26, fan=16); tail(dn, up=16, fan=14); dn['chest'] = E(-16, 0, 0); dn['jaw'] = Rq(X_, 20); face(dn, br=6, ang=8, lo=.4)
+        up_ = K_((30, 10, .30, 40, 8, 4), h=-.05, pitch=2, chest=(4, -8, 0), neck=(10, -8, 0), head=(26, -10, 0), tl=(26, -4, 4), fc=dict(br=8, ang=-5, up=-.12, gaze=(0, 22)))
+        cr_ = K_((-34, -26, .46, 66, 18, -4), h=-.165, hz=.02, pitch=-46, chest=(-26, -8, 0), neck=(24, -8, 0), head=(42, -12, 0), tl=(52, -4, 14), fc=dict(br=-1, ang=6, up=.30, lo=.35, pup=.8), hat=-4)
+        cr2 = K_((-46, -34, .34, 70, 22, -6), h=-.178, hz=.03, pitch=-52, chest=(-28, -8, 0), neck=(26, -8, 0), head=(46, -12, 0), tl=(58, -4, 16), fc=dict(br=-2, ang=6, up=.55, lo=.5, pup=.8), hat=-6)
+        st = fly_base(0, pt=8, look=4, h=.20, gr=-14); wing(st, 1, roll=74, sweep=6, fold=0, pitch=16, tip=26, fan=14); wing(st, -1, roll=74, sweep=6, fold=0, pitch=16, tip=26, fan=14); tail(st, up=-14, fan=-3); face(st, br=10, ang=-6, up=-.18, gaze=(0, 14)); st['chest'] = E(8, 0, 0); st['hat'] = E(9, 0, 0)
+        dn = fly_base(0, pt=-24, look=20, h=.27, gr=10); wing(dn, 1, roll=-52, sweep=20, fold=0, pitch=44, tip=-26, fan=16); wing(dn, -1, roll=-52, sweep=20, fold=0, pitch=44, tip=-26, fan=16); tail(dn, up=16, fan=14); dn['chest'] = E(-16, 0, 0); dn['jaw'] = Rq(X_, 20); face(dn, br=8, ang=-4, lo=.4)
         if p < .60: return seq(p, [(0, surf(0), 'io'), (.11, up_, 'out'), (.23, cr_, 'io'), (.31, cr2, 'lin'), (.42, st, 'out'), (.57, dn, 'in'), (.60, dn, 'lin')])
         q = (p-.60)/.40; f = fly((.45 + .55*q) % 1); hq, ht = f['hips']; w = 1-ez(q/.7, 'io'); D_ = V(0, .20*w, 0); f['hips'] = (hq, ht+D_); f['board'] = (f['board'][0], f['board'][1]+D_); a = seq(.60, [(0, dn, 'lin'), (.5, dn, 'lin'), (.60, dn, 'lin')]); return mix(a, f, ez(q/.42, 'io'))
     add('take_off', 1.4, take_off)
@@ -259,6 +259,6 @@ def clips(rig):
     def idle(p):
         b = sn(p); P = B.pose(p, None, (0, 0, 0), h=.004*b-.006, stance=0, pitch=1.5*b, chest=(1.5*b, 0, 0), neck=(-1*b, 6*sn(p, .1), 0), head=(3+1.5*sn(p, .2), 9*sn(p, .1), 4*sn(p, .3)))
         for s in (1, -1): wing(P, s, roll=-83 + 1.5*b, sweep=0, fold=1, pitch=52 + 2*b, tip=0)
-        tail(P, up=8+3*sn(p, .2, 2), fan=0, wag=2, p=p); bl = max(blink(p, .3, .02), blink(p, .72, .02)); return face(P, br=2+3*sn(p, .1)-3*bl, ang=-2, up=max(.04, bl), lo=.22, gaze=(9*sn(p, .16), 0))
+        tail(P, up=8+3*sn(p, .2, 2), fan=0, wag=2, p=p); bl = max(blink(p, .3, .02), blink(p, .72, .02)); return face(P, br=6+2*sn(p, .1)-3*bl, ang=-8, up=max(-.10, bl), lo=.26, gaze=(9*sn(p, .16), 0))
     add('idle', 4.0, idle)
     return C
