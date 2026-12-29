@@ -11,6 +11,16 @@ def plano(d):
 P=np.array([plano(np.load(f'd/{i+1:04d}.npy').astype('f4')) for i in range(N)]);np.save('plano_crudo.npy',P)
 from scipy.ndimage import median_filter,gaussian_filter1d
 m=gaussian_filter1d(median_filter(P[:,0],5,mode='nearest'),1.5,mode='nearest');yh=gaussian_filter1d(median_filter(P[:,1],15,mode='nearest'),6,mode='nearest')
+
+# horizonte puesto a mano donde la profundidad se confunde (hojas pegadas a la camara, muros): cfg "yh":[[segundos],[px]]
+import json,os
+cfg=json.load(open('cfg.json')) if os.path.exists('cfg.json') else {}
+if 'yh' in cfg:
+    if not os.path.exists('yhf.npy'):np.save('yhf.npy',np.interp(np.arange(N)/24,*cfg['yh']))
+    yh=np.load('yhf.npy');m=[]
+    for i in range(N):
+        d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,w=d.shape;y=(np.arange(h)+.5)*H/h;k=y>1080;m.append(np.median(np.median(d[:,int(w*.35):int(w*.65)],1)[k]/(y[k]-yh[i])))
+    m=gaussian_filter1d(median_filter(np.array(m),35 if N>60 else 5,mode='nearest'),3,mode='nearest')
 np.save('plano.npy',np.c_[m,yh]);print('horizonte',yh[::24].round(),'crudo',P[::24,1].round())
 def iz(i):
     d=cv2.resize(np.load(f'd/{i+1:04d}.npy').astype('f4'),(W//2,H//2));return np.clip(d/m[i]/(F*HC),1e-4,2)  # 1/z en 1/m

@@ -22,10 +22,10 @@ cache={}
 def nube(i):
     if i in cache:return cache[i]
     d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;HC=HZ[i];q=np.clip(d/Pn[i,0]/(F*HC),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
-    k=(z<16)&(np.abs(x)<9)&(al<HC+1);cl=np.where(np.abs(al-HC+1.1)<1.9,1,3) if modo(i)=='vuelo' else np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
+    k=(z<16)&(np.abs(x)<9)&(al<HC+1);cl=np.where((al>max(.4,HC-2.9))&(al<HC-.2),1,3) if modo(i)=='vuelo' else np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
     for j in [j for j in cache if j<i-30]:del cache[j]
     return r
-AG=np.zeros((NT,nz,nx),bool);AI=AG.copy()
+xs_=x0+(np.arange(nx)+.5)*dx;AG=np.zeros((NT,nz,nx),bool);AI=AG.copy()
 for k in range(NT):
     i=k*3;V=np.zeros((4,nz,nx));vu=modo(i)=='vuelo'
     for j in range(max(0,i-12),min(N,i+7),3):
@@ -43,6 +43,13 @@ for a,b,ancho in cfg.get('piso',[]): # muelle: ahi el piso es la madera, transit
         xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:,np.abs(xs_)<ancho]=0;AI[k][:,np.abs(xs_)<ancho]=0
 # limpia: huecos de un cuadro
 AG=median_filter(AG.astype('u1'),(3,3,3))>0;AI=median_filter(AI.astype('u1'),(3,1,3))>0
+# volando: por donde paso la camara cabe el que vuela (puertas, tunel); se abre un corredor alrededor de su camino
+for k in range(NT):
+    i=k*3
+    if modo(i)!='vuelo':continue
+    j=np.arange(i,min(N,i+140));ca,sa=np.cos(pa[i]),np.sin(pa[i]);a_,b_=px[j]-px[i],pz[j]-pz[i];xl=ca*a_-sa*b_;zl=sa*a_+ca*b_
+    if zl.max()<1:continue
+    o=np.maximum.accumulate(zl);zc=z0+(np.arange(nz)+.5)*dz;xc=np.interp(zc,o,xl);AG[k]&=np.abs(xs_[None]-xc[:,None])>.95;AI[k]&=np.abs(xs_[None]-xc[:,None])>.95
 # guía por programación dinámica en z=6.4
 kz=int((6.4-z0)/dz);xs=x0+(np.arange(nx)+.5)*dx;co=np.zeros((NT,nx))
 for k in range(NT):

@@ -67,7 +67,29 @@
     "a": 8722368,
     "b": 3151661
    },
-   "sigue": []
+   "sigue": [
+    {
+     "id": "cop_termales"
+    }
+   ]
+  },
+  {
+   "id": "cop_termales",
+   "nombre": "Las aguas termales",
+   "json": "data/ruta_real/cop_termales.json",
+   "video": {
+    "a": "vid/ruta_real/cop_termales_a.mp4",
+    "b": "vid/ruta_real/cop_termales_b.mp4"
+   },
+   "peso": {
+    "a": 3401844,
+    "b": 1234173
+   },
+   "sigue": [
+    {
+     "id": "cop_vado"
+    }
+   ]
   },
   {
    "id": "cop_vado",
@@ -80,6 +102,24 @@
    "peso": {
     "a": 5356851,
     "b": 1936679
+   },
+   "sigue": [
+    {
+     "id": "cop_vuelo"
+    }
+   ]
+  },
+  {
+   "id": "cop_vuelo",
+   "nombre": "El vuelo entre las ceibas",
+   "json": "data/ruta_real/cop_vuelo.json",
+   "video": {
+    "a": "vid/ruta_real/cop_vuelo_a.mp4",
+    "b": "vid/ruta_real/cop_vuelo_b.mp4"
+   },
+   "peso": {
+    "a": 5134711,
+    "b": 1843188
    },
    "sigue": []
   }
