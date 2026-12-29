@@ -103,13 +103,19 @@
   ]
  },
  "oak_robo": {
-  "dur": 12.0,
+  "dur": 17.0,
   "subs": [
    {
-    "t0": 6.55,
-    "t1": 8.44,
+    "t0": 5.45,
+    "t1": 7.34,
     "es": "(risa)",
     "en": "(laugh)"
+   },
+   {
+    "t0": 7.5,
+    "t1": 9.55,
+    "es": "¡La olla de mi mamá no!",
+    "en": "Not my mama's cooking pot!"
    }
   ]
  },
@@ -212,6 +218,17 @@
     "t1": 2.91,
     "es": "…y esa noche, todo el mar…",
     "en": "…and that night, the whole sea was—"
+   }
+  ]
+ },
+ "oak_olla": {
+  "dur": 9.1,
+  "subs": [
+   {
+    "t0": 5.25,
+    "t1": 8.16,
+    "es": "¡No! ¡La olla!",
+    "en": "No! The pot!"
    }
   ]
  }

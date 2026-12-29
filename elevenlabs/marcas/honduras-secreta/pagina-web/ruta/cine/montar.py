@@ -34,7 +34,7 @@ def imagen(cid, c):
         else: vf += [GRADO]
         ff('-i', f"{TOMAS}/{s['f']}.mp4", *(['-r', F] if F != 30 else []), '-vf', ','.join(vf), '-frames:v', n, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', '-pix_fmt', 'yuv420p', o)
         if s.get('onda'):
-            onda(o, o + '.o.mp4', dict(s['onda'], fps=F))
+            onda(o, o + '.o.mp4', dict(s['onda'], fps=F, **({'voz': SND + s['onda']['voz']} if 'voz' in s['onda'] else {})))
             ff('-i', o + '.o.mp4', '-vf', GRADO, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', o)
         segs.append((o, s))
     inp = sum((['-i', o] for o, _ in segs), []); t = segs[0][1]['dur']

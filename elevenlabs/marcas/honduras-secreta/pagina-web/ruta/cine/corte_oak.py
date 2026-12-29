@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Video seguido de Oak Ridge para mostrar (6 escenas, subtítulos en español, tarjeta final) y hoja de revisión.
+"""Video seguido de Oak Ridge para mostrar (7 escenas, subtítulos en español, tarjeta final) y hoja de revisión.
 uso: python3 corte_oak.py CARPETA_TRABAJO (la misma de montar.py)"""
 import json, os, subprocess as sp, sys
 from PIL import Image, ImageDraw, ImageFont
 A = os.path.dirname(os.path.abspath(__file__)); W = sys.argv[1]; OUT = A + '/../../borrador/vid/ruta/'
 EDL = json.load(open(A + '/edl.json')); CIN = json.load(open(OUT + 'cines.json'))
-E = ['oak_prologo', 'oak_robo', 'oak_cortina', 'oak_naufrago', 'oak_voz', 'oak_color']; N = .5; FIN = 6.0; MB = 23
+E = ['oak_prologo', 'oak_robo', 'oak_cortina', 'oak_naufrago', 'oak_olla', 'oak_voz', 'oak_color']; N = .5; FIN = 6.0; MB = 23.5
 hms = lambda t: f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
 t0 = 0; ev = []; inp = []; fc = []
 for n, c in enumerate(E):
