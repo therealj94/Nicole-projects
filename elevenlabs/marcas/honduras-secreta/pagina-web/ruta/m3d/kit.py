@@ -141,6 +141,8 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
             while len(B) % 4: B.append(0)
             raw = bio.getvalue(); bv.append({'buffer': 0, 'byteOffset': len(B), 'byteLength': len(raw)}); B.extend(raw)
             g['images'].append({'bufferView': len(bv)-1, 'mimeType': 'image/webp'}); g['textures'].append({'sampler': 0, 'extensions': {'EXT_texture_webp': {'source': len(g['images'])-1}}})
+    ex = sorted({e for m in (mats or []) for e in m.get('extensions', {})})
+    if ex: g['extensionsUsed'] = g.get('extensionsUsed', [])+ex
     g['materials'] = mats or [{'name': 'm', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .8}}]
     idx = {}
     if rig:
