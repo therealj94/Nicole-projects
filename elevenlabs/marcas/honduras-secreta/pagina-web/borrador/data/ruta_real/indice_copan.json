@@ -1,0 +1,19 @@
+{
+ "lugar": "copan",
+ "tramos": [
+  {
+   "id": "cop_calle",
+   "nombre": "Las calles de Copán Ruinas",
+   "json": "data/ruta_real/cop_calle.json",
+   "video": {
+    "a": "vid/ruta_real/cop_calle_a.mp4",
+    "b": "vid/ruta_real/cop_calle_b.mp4"
+   },
+   "peso": {
+    "a": 4670723,
+    "b": 1648487
+   },
+   "sigue": []
+  }
+ ]
+}

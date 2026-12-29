@@ -1,0 +1,25 @@
+<!doctype html><canvas id=c width=540 height=960></canvas><script type=module>
+import * as T from '/borrador/js/vendor/three-r188-full.min.js';
+const Q=new URLSearchParams(location.search),D=await fetch(Q.get('json')).then(r=>r.json()),c=document.getElementById('c');
+const R=new T.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false});R.setClearColor(0,0);R.setSize(540,960,false);R.toneMapping=T.NoToneMapping;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(2*Math.atan(D.Hp/2/D.f)*57.29578,D.W/D.Hp,.3,120);cam.position.y=D.H;
+S.add(new T.HemisphereLight(0xe8eef5,0x6d5b48,2.6));const l=new T.DirectionalLight(0xfff4e0,1.6);l.position.set(2,6,2);S.add(l);
+const G=new T.GLTFLoader();G.setMeshoptDecoder(T.MeshoptDecoder);const trae=n=>new Promise((o,e)=>G.load('/borrador/m3d/ruta/'+n+'.glb',o,undefined,e));
+const [m,h,ca,na]=await Promise.all(['cop_mototaxi','cop_colmillin','cop_carreta','cop_rampa'].map(trae));
+const k=document.createElement('canvas');k.width=k.height=128;const x=k.getContext('2d'),g=x.createRadialGradient(64,64,4,64,64,64);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.45,'rgba(0,0,0,.6)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const tx=new T.CanvasTexture(k);
+const som=(w,p,a)=>{const s=new T.Mesh(new T.PlaneGeometry(w,p),new T.MeshBasicMaterial({map:tx,transparent:true,opacity:a,depthWrite:false}));s.rotation.x=-Math.PI/2;s.position.y=.012;return s};
+const M=new T.Group();M.add(m.scene,som(2.1,3.4,.62));S.add(M);m.scene.updateMatrixWorld(true);
+['rueda_f','rueda_r','rueda_l'].forEach(n=>{const o=m.scene.getObjectByName(n);if(!o)return;const p=o.getWorldPosition(new T.Vector3()),s=som(.42,.62,.85);s.position.set(p.x,.014,p.z);M.add(s)});
+m.scene.traverse(o=>{if(/lodo|gota/i.test(o.name))o.visible=false;if(o.isMesh)o.frustumCulled=false});
+const as=m.scene.getObjectByName('asiento');as.add(h.scene);h.scene.traverse(o=>o.frustumCulled=false);
+const a1=new T.AnimationMixer(m.scene),a2=new T.AnimationMixer(h.scene);a1.clipAction(m.animations.find(a=>a.name=='manejar')).play();a2.clipAction(h.animations.find(a=>a.name=='manejar')).play();
+const at=(A,f)=>A[Math.max(0,Math.min(D.n-1,Math.round(f)))],pose=f=>({x:at(D.px,f),z:at(D.pz,f),a:at(D.pa,f)});
+const mun=(p,x,z)=>[p.x+Math.cos(p.a)*x+Math.sin(p.a)*z,p.z-Math.sin(p.a)*x+Math.cos(p.a)*z],aC=(p,X,Z)=>{const c=Math.cos(p.a),s=Math.sin(p.a),a=X-p.x,b=Z-p.z;return[c*a-s*b,s*a+c*b]};
+const gu=f=>{const t=f/3,i=Math.min(D.guia.length-2,t|0),u=Math.min(1,t-i);return[D.guia[i][0]*(1-u)+D.guia[i+1][0]*u,D.guia[i][1]*(1-u)+D.guia[i+1][1]*u]},pm=f=>{f=Math.min(f,D.n-1);return mun(pose(f),...gu(f))};
+// objetos clavados en el suelo cada 14 m, a 1.7 m de la guia: si resbalan contra las piedras, la pose esta mal
+const F=[];let ac=0,u=pm(0);for(let f=1;f<D.n;f++){const q=pm(f);ac+=Math.hypot(q[0]-u[0],q[1]-u[1]);if(ac>14){ac=0;const lado=F.length%2?1:-1,b=Math.atan2(q[0]-u[0],q[1]-u[1]),o=(F.length%3==2?na:ca).scene.clone(true),e=new T.Group();e.add(o,som(1.7,2.3,.6));S.add(e);F.push({e,X:q[0]+Math.cos(b)*lado*1.7,Z:q[1]-Math.sin(b)*lado*1.7,b})}u=q}
+window.ir=f=>{const p=pose(f);cam.updateProjectionMatrix();cam.projectionMatrix.elements[9]=2*at(D.yh,f)-1;cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+ const g=gu(f),A=pm(Math.max(0,f-3)),B=pm(f+3);M.position.set(g[0],0,-g[1]);M.rotation.y=-(Math.atan2(B[0]-A[0],B[1]-A[1])-p.a);a1.setTime(f/24*3);a2.setTime(f/24);
+ for(const o of F){const q=aC(p,o.X,o.Z);o.e.visible=q[1]>1.5&&q[1]<45;o.e.position.set(q[0],0,-q[1]);o.e.rotation.y=-(o.b-p.a)}
+ R.render(S,cam);return c.toDataURL('image/png')};window.LISTO=1;
+</script>
