@@ -54,6 +54,40 @@ También durante la carrera y después de `at`. 1 por misión y día; el conteni
 {"pos": 3, "above": {"av": "hero", "ms": 118000, "gap": 931, "pos": 2, "nick": "Explorador", "score": 6384}, "total": 3}
 ```
 
+## Ronda 3: perder, cacao dorado y nombres (`supabase/30_ruta_cacao.sql`)
+Todo es aditivo: lo anterior sigue igual.
+
+### Cacao dorado escondido
+`ruta_race_start` trae además `cacao` (casi siempre `null`):
+```json
+{"run":"…","m":"1-1","nivel":"aventurero","chest":null,"gold":null,"cacao":{"spot":1,"at":31,"list":"chest"}}
+```
+- `list` = en qué lista de escondites está: `"chest"` (los del cofre) o `"cacao"` (lista propia `cacao_at`, si se llena en el panel). Nunca coincide con el escondite del cofre de esa carrera ni sale junto a un boleto.
+- Al tocarlo, con la carrera abierta: `ruta_cacao({run})`. Esperar la respuesta antes de `ruta_race_end`.
+```json
+{"ok":true,"amount":5,"cacao":46,"left":3}
+```
+`cacao` = saldo · `left` = cuántos más puede encontrar hoy. Errores: `El cacao dorado solo se agarra durante la carrera` · `No hay cacao dorado en esta carrera` · `Ya agarraste este cacao dorado` · `Ya encontraste todo el cacao dorado de hoy`.
+- 1 de cada 6 carreras, 3 a 6 de cacao, hasta 4 al día. Después de 40 carreras empezadas en el día ya no sale.
+
+### Perder
+Llamar **una vez por cada derrota**:
+```js
+rpc('ruta_race_end',{run,ms,style:0,disc:0,extra:{lost:{seg:2,why:'escapo',keep:true}}})
+```
+```json
+{"ok":true,"lost":true,"open":true,"ranked":false,"seg":2,"fails":3,"score":0,"medal":0,"tokens":0,"cacao":0,"state":{}}
+```
+- `keep:true` = la carrera **sigue abierta** para repetir desde el punto de control. Úsenlo siempre al mostrar la derrota: si la persona vuelve a empezar, `ruta_race_start` cierra la anterior sola. Sin `keep` se cierra (`"open":false`).
+- `seg` = tramo donde perdió, desde 1 (1-1: 1 Canales, 2 Manglar, 3 La ola, 4 Bahía). `why` = palabra corta en minúsculas (`escapo`, `caidas`, `ola`, `tiempo`, `tiburon`…).
+- No entra al ranking, no da medallas ni objetivos y no avanza la historia. Lo que ya agarró (boleto, cofre, cacao) se queda.
+- **El tiempo no se reinicia:** al ganar tras repetir desde un punto de control, `ms` y la trayectoria incluyen todos los intentos de esa carrera. El tiempo en la pantalla de derrota es pausa: no se cuenta ni se graba. Cada derrota avisada suma un salto permitido a la trayectoria. Volver a empezar desde el inicio es otra carrera, con el reloj en cero.
+- Las postales se mandan al ganar.
+- Al ganar, `ruta_race_end` trae `fails` = derrotas en esa carrera.
+
+### Nombres de las carreras
+`ruta_race_state().names` = `{"1-1":{"es":"Oak Ridge","en":"Oak Ridge","segs":["Canales","Manglar","La ola","Bahía"]}}` y `ruta_race_board` trae `"name":{"es":"Oak Ridge","en":"Oak Ridge"}`. `ruta_state().missions` conserva los nombres de la V1. `ruta_race_state().cacao_gold` = `{"on":true,"left":4,"max":4}`.
+
 ## Trayectoria (`track`)
 ```json
 {"v":1,"dt":250,"d":[0,0,40,0,0,0, 31,12,40,-610,2,0]}
