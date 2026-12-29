@@ -411,5 +411,47 @@
   "en": "Too slow, feather duster!",
   "dur_es": 1.74,
   "dur_en": 1.48
+ },
+ "lug_m1_llegada": {
+  "who": "C",
+  "es": "Oak Ridge, Roatán. Aquí la calle principal… ¡es el agua!",
+  "en": "Oak Ridge, Roatán. Around here, Main Street is made of water!",
+  "dur_es": 3.87,
+  "dur_en": 4.0
+ },
+ "lug_m1_canales": {
+  "who": "C",
+  "es": "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
+  "en": "Houses with legs! The water goes right under them, and so do I!",
+  "dur_es": 4.74,
+  "dur_en": 4.96
+ },
+ "lug_m1_familias": {
+  "who": "C",
+  "es": "Muchas familias de aquí vinieron de las Islas Caimán hace casi doscientos años. ¡Y todavía hablan su inglés isleño!",
+  "en": "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
+  "dur_es": 6.3,
+  "dur_en": 6.66
+ },
+ "lug_m1_manglar": {
+  "who": "C",
+  "es": "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
+  "en": "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",
+  "dur_es": 5.94,
+  "dur_en": 6.16
+ },
+ "lug_m1_vuelo": {
+  "who": "C",
+  "es": "¡Mirá esa línea turquesa! Es parte del segundo arrecife de barrera más grande del mundo.",
+  "en": "See that turquoise line? It's part of the second-largest barrier reef in the world!",
+  "dur_es": 5.41,
+  "dur_en": 5.83
+ },
+ "lug_m1_bahia": {
+  "who": "C",
+  "es": "En Honduras los tiburones están protegidos. ¡Pero a mí avísenme antes de saltar!",
+  "en": "Sharks are protected in Honduras. But could somebody warn me before they jump?",
+  "dur_es": 4.97,
+  "dur_en": 5.36
  }
 }

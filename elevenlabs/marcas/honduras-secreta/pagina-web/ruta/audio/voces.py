@@ -72,7 +72,7 @@ if __name__=="__main__":
     ids=[i for i in L if L[i][0]=="C" and (not sys.argv[1:] or any(i.startswith(p) for p in sys.argv[1:]))]
     with cf.ThreadPoolExecutor(5) as e:
         for r in e.map(hacer,[(i,l) for i in ids for l in ("es","en")]): print(*r,sep=" | ",flush=True)
-    J={}
+    vj=SND/'voces.json'; J={k:v for k,v in (json.loads(vj.read_text()) if vj.exists() else {}).items() if k.startswith('lug_')}
     for i,(w,es,en,_) in L.items():
         f=[SND/f"{i}_{l}.mp3" for l in ("es","en")]
         if all(p.exists() for p in f): J[i]={"who":w,"es":limpio(es),"en":limpio(en),"dur_es":dur(f[0]),"dur_en":dur(f[1])}

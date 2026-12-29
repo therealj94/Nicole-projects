@@ -12,9 +12,9 @@ def M(k,entra,sale=62):
     x=trozo(leer(SND/f"mus/oakridge_{k}.mp3",2),J[f"oakridge_{k}"]); x=np.concatenate([x]*4)[:N]; t=np.arange(N)/SR
     B["mus"]+=x*(np.clip((t-entra)/2.5,0,1)*np.clip((sale-t)/2,0,1))[:,None]
 M(1,-1); M(2,11); M(3,29.5)
-A("pueblo_loop",0,18); X("gaviotas",1,.6); A("tabla_loop",2,10); V("m3_ini",3.5); X("pelicano_vuela",9); A("tabla_rapida_loop",11.5,9); X("giro",13); X("giro",15.6); X("muelle_golpe",18); A("muelle_loop",18.1,1.2,.8,.05); X("techo_golpe",19.4); A("techo_lamina_loop",19.5,1.6,.8,.05); X("chapuzon",21.6)
-A("manglar_loop",22,7.5); A("tabla_loop",22.4,6.6); X("garza",24.5); X("tunel_sale",28.6,.8)
-X("despegue",30.2,.8); X("alas_abre",31.4,.8); A("planeo_suave_loop",31.4,8); X("alas_bate",33.5); X("alas_bate",34.6); A("planeo_rapido_loop",38,4); X("roce_agua",40); X("roce_agua",41)
+A("pueblo_loop",0,18); X("gaviotas",1,.6); A("tabla_loop",2,10); V("lug_m1_llegada",3); X("pelicano_vuela",9); A("tabla_rapida_loop",11.5,9); X("giro",12.6); V("lug_m1_canales",13); X("giro",15.6); X("muelle_golpe",18); A("muelle_loop",18.1,1.2,.8,.05); X("techo_golpe",19.4); A("techo_lamina_loop",19.5,1.6,.8,.05); X("chapuzon",21.6)
+A("manglar_loop",22,7.5); A("tabla_loop",22.4,6.6); X("garza",23); V("lug_m1_manglar",23.2); X("tunel_sale",28.6,.8)
+X("despegue",30.2,.8); X("alas_abre",31.4,.8); A("planeo_suave_loop",31.4,8); X("alas_bate",33.5); X("alas_bate",34.6); V("lug_m1_vuelo",32.6); A("planeo_rapido_loop",38,4); X("roce_agua",40); X("roce_agua",41)
 A("chatarra_loop",43,8,.6); V("c1_ri_1",43.6); V("c1_ri_2",46.4); X("lancha_pasa",45,.4)
 X("slowmo_in",50.6,.7); X("tiburon_salta",51.4,.85); V("tiburon",51.8); X("slowmo_out",55.2,.7); X("salpicon_grande",56.2,.8); V("m2_fin",58.8)
 e=np.convolve(np.abs(B["voz"]).max(1),np.ones(8820)/8820,"same"); d=(1-.5*np.clip(e/.05,0,1))[:,None]
