@@ -121,9 +121,17 @@ Los errores se lanzan como en `CONTRATO.md` (`Primero termina la misión 1-1`, `
 - **Postales:** los `id` de `descubre` en `borrador/data/ruta_lugares.json`. 1-1: `m1_lancha`, `m1_pilotes`, `m1_iglesia`, `m1_mangle`, `m1_arrecife`.
 - **Piezas:** `ptabla_oak_ridge` (álbum 1-1), `ptabla_pintada`, `psombrero_pescador`, `pestela_jade`.
 
-## Pedidos del motor (ronda 3, sin aplicar)
-Medidos con jugadores simulados sobre el recorrido nuevo (100–130 s sin perder). Son propuestas; el juego usa lo que diga `levels`.
-- **Medallas:** en Explorador todos llegan a jade (9 400–11 300 puntos contra 9 200). Propuesta: `guazalo_ms` 115000 y medallas `[4500, 7500, 9500, 11500]`. En Leyenda, quien gana puede quedar sin medalla (menos de 6 000): bajar el bronce para que ganar siempre dé una.
-- **Escondites:** los segundos mínimos de `ruta_race_spots` deben compararse con los de `boletos` y `cofres` en `borrador/js/ruta2-oakridge.js`.
-- **Final:** opcional, `extra.el` = `"jade" | "olla"` (solo para saber qué escoge la gente; no da premio).
-- **Pieza `ptabla_oak_ridge`:** la tabla de Oak Ridge ahora es la de siempre; al ganarla se muestra el modelo `tabla_cayuco`. Conviene cambiarle el nombre a "Tabla cayuco / Cayuco board".
+## Oak Ridge V3: valores vigentes (`supabase/31_oak_ridge_v3.sql`)
+Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `levels`.
+
+| Nivel | `guazalo_ms` | `jade_ms` | Bronce, plata, oro, jade |
+|---|---|---|---|
+| explorador | 115000 | 110000 | 0, 7500, 8800, 9800 |
+| aventurero | 120000 | 112000 | 0, 6500, 8000, 10000 |
+| leyenda | 112000 | 110000 | 0, 6500, 8000, 10500 |
+
+- **Ganar siempre da bronce** (su puntaje es 0). `min_ms` = 75000.
+- Los 9 400–11 300 puntos de Explorador se midieron con `gz:150000`, el valor local de `LV` en `ruta2.js`. Con los 115000 pedidos bajan unos 1 600 puntos y el jade en 11 500 no se podía alcanzar; por eso cambian las medallas propuestas. Conviene copiar esta tabla a `LV` (`gz`, `jade`, `med`), que se usa cuando no hay servidor.
+- **Escondites:** mismo orden y cantidad que `boletos` y `cofres`. `gold_at` = `[5,8,27,38,49,57]`, `chest_at` = `[9,30,54,58]`, `cacao_at` vacío (usa los del cofre). Si cambia el recorrido, hay que volver a medir.
+- **Pieza `ptabla_oak_ridge`:** ahora se llama "Tabla cayuco / Cayuco board".
+- `extra.el` (`"jade" | "olla"`): se puede mandar sin error, pero todavía no se guarda.
