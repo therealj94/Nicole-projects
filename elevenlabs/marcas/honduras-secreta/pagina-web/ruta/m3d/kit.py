@@ -157,6 +157,7 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
     tris = 0; lo = np.full(3, 9e9); hi = -lo
     for part in parts:
         name, M, mat = part[:3]; piv = np.asarray(part[3], float) if len(part) > 3 else np.zeros(3)
+        if not len(M.v): g['nodes'].append({'name': name, 'translation': piv.tolist()}); g['scenes'][0]['nodes'].append(len(g['nodes'])-1); continue   # nodo vacío: punto de anclaje
         v = np.array(M.v, np.float32); lo = np.minimum(lo, v.min(0)); hi = np.maximum(hi, v.max(0)); pr = []; mt = np.array(M.mat)
         for sub in sorted(set(M.mat)):
             f = np.array(M.f, np.uint32)[mt == sub]; use, inv = np.unique(f, return_inverse=True); f = inv.reshape(-1, 3); tris += len(f)
