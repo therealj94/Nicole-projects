@@ -3,6 +3,7 @@
 uso: python3 montar.py CARPETA_TOMAS CARPETA_TRABAJO [id ...]
 CARPETA_TOMAS contiene ap_1.mp4 … fi_4.mp4 (1080p de Seedance). Los tiempos están en edl.json."""
 import json, os, re, subprocess as sp, sys
+from onda import onda
 AQUI = os.path.dirname(os.path.abspath(__file__)); PW = os.path.abspath(AQUI + '/../..')
 SND = PW + '/borrador/snd/ruta/'; OUT = PW + '/borrador/vid/ruta/'
 TOMAS, W = sys.argv[1], sys.argv[2]; os.makedirs(W, exist_ok=True); os.makedirs(OUT, exist_ok=True)
@@ -24,10 +25,15 @@ def imagen(cid, c):
         if v == 1.25: vf = [f"trim=start={s['ini']}", 'setpts=N/30/TB', 'fps=30', 'scale=720:1280:flags=lanczos', 'setsar=1']
         else: vf = [f"trim=start={s['ini']}", f"setpts=(PTS-STARTPTS)/{v}", 'scale=720:1280:flags=lanczos', 'setsar=1',
                     'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1']
+        if s.get('zoom'): vf += [f"crop=iw/{s['zoom']}:ih/{s['zoom']}", 'scale=720:1280:flags=lanczos', 'setsar=1']
         vf += ['tpad=stop_mode=clone:stop=-1']
         if s.get('color'): vf += [s['color']]
-        vf += [GRADO]
+        if s.get('onda'): vf += ['setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709']   # el color del pueblo se trabaja antes del etalonaje
+        else: vf += [GRADO]
         ff('-i', f"{TOMAS}/{s['f']}.mp4", '-vf', ','.join(vf), '-frames:v', n, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', '-pix_fmt', 'yuv420p', o)
+        if s.get('onda'):
+            onda(o, o + '.o.mp4', s['onda'])
+            ff('-i', o + '.o.mp4', '-vf', GRADO, '-an', '-c:v', 'libx264', '-crf', 8, '-preset', 'fast', o)
         segs.append((o, s))
     inp = sum((['-i', o] for o, _ in segs), []); t = segs[0][1]['dur']
     fc = [f'[{i}]settb=1/30,fps=30[s{i}]' for i in range(len(segs))]; cur = '[s0]'
@@ -46,6 +52,7 @@ def voces(c, l):
     """'corte' separa una voz en dos partes para calzar la pausa con el gesto."""
     o = []
     for v in c['voces']:
+        if not os.path.exists(f"{SND}{v['id']}_{l}.mp3"): print('falta la voz', v['id'], l); continue
         f = f"{SND}{v['id']}_{l}.mp3"; t = v.get('t_' + l, v['t']); g = v.get('g', 1)
         if 'corte' in v:
             a, b = v['corte'][l]; o += [(f, t, 0, a, g), (f, v['t2'], b, 99, g)]
@@ -58,6 +65,7 @@ def audio(cid, c, l):
         inp += ['-i', f]; ms = int(t * 1000); fin = min(b, dur(f))
         fc.append(f"[{k}]atrim={a}:{fin},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.01,"
                   f"afade=t=out:st={fin - a - .04}:d=0.04,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,volume={g},adelay={ms}|{ms}[v{k}]"); vl.append(f'[v{k}]'); k += 1
+    if not vl: fc.append(f'anullsrc=r=48000:cl=stereo,atrim=0:{D}[v_]'); vl = ['[v_]']
     fc.append(''.join(vl) + f'amix=inputs={len(vl)}:normalize=0,apad=whole_dur={D},asplit=2[vo][sc]')
     for x in c['fx']:
         p = f"{SND}fx/{x['f']}.mp3"; inp += (['-stream_loop', '-1'] if x.get('hasta') else []) + ['-i', p]
@@ -85,7 +93,7 @@ def main():
     for cid, c in EDL.items():
         subs = []                                               # el mismo tramo cubre la voz en español y en inglés
         for i, v in enumerate(c['voces']):
-            ini = min(v['t'], v.get('t_en', v['t'])); x = VOC[v['id']]
+            ini = min(v['t'], v.get('t_en', v['t'])); x = VOC.get(v['id']) or v['prov']
             fin = v['fin'] if 'corte' in v else max(v['t'] + x['dur_es'], v.get('t_en', v['t']) + x['dur_en']) + .15
             sig = min(c['voces'][i + 1]['t'], c['voces'][i + 1].get('t_en', 99)) if i + 1 < len(c['voces']) else c['dur']
             subs.append({'t0': round(ini, 2), 't1': round(min(fin, sig, c['dur']), 2), 'es': x['es'], 'en': x['en']})
