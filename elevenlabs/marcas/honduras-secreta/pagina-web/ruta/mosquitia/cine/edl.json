@@ -1,0 +1,1298 @@
+{
+ "mos_prologo": {
+  "dur": 28.5,
+  "mb": 2.9,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "p1",
+    "ini": 0,
+    "dur": 7,
+    "vel": 1
+   },
+   {
+    "f": "l10",
+    "ini": 0,
+    "dur": 3.6,
+    "vel": 1
+   },
+   {
+    "f": "p2",
+    "ini": 0,
+    "dur": 6,
+    "vel": 1
+   },
+   {
+    "f": "p2",
+    "ini": 3.9,
+    "dur": 2.1,
+    "vel": 1,
+    "onda": {
+     "modo": "quita",
+     "cx": 0.45,
+     "cy": 0.5,
+     "r0": 0,
+     "r1": 1.3,
+     "t0": 0.3,
+     "t1": 1.9,
+     "borde": 0.12,
+     "gente": [
+      [
+       0.33,
+       0.62,
+       0.37,
+       0.36
+      ],
+      [
+       0.78,
+       0.45,
+       0.26,
+       0.28
+      ]
+     ]
+    },
+    "zoom": 1.3,
+    "foco": [
+     0.4,
+     0.6
+    ]
+   },
+   {
+    "f": "p3",
+    "ini": 0,
+    "dur": 5,
+    "vel": 1
+   },
+   {
+    "f": "l10",
+    "ini": 3.6,
+    "dur": 4.8,
+    "vel": 1,
+    "color": "hue=s=0.05,eq=brightness=-0.03:contrast=0.94"
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_silbo_p",
+    "t": 0.6,
+    "fin": 3.9,
+    "mudo": 1,
+    "prov": {
+     "es": "(el silbido de su papá)",
+     "en": "(her dad's whistle)",
+     "dur_es": 0,
+     "dur_en": 0
+    }
+   },
+   {
+    "id": "mos_prologo_0",
+    "t": 7.3,
+    "prov": {
+     "es": "Un día, su papá se fue a trabajar lejos.",
+     "en": "One day, her dad went away to work.",
+     "dur_es": 2.6,
+     "dur_en": 2.4
+    }
+   },
+   {
+    "id": "mos_prologo_1",
+    "t": 14.9
+   },
+   {
+    "id": "mos_prologo_2",
+    "t": 19.2
+   },
+   {
+    "id": "mos_prologo_3",
+    "t": 23.7
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 28.5,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_silbo_apawsa",
+    "t": 11.8,
+    "v": 0.8
+   },
+   {
+    "f": "gris_avanza_loop",
+    "t": 16.8,
+    "v": 0.3,
+    "hasta": 19.6,
+    "sube": 0.6,
+    "cola": 1
+   },
+   {
+    "f": "pueblo_apaga",
+    "t": 17,
+    "v": 0.4
+   },
+   {
+    "f": "aleteo",
+    "t": 18.8,
+    "v": 0.6
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_silbo_papa",
+    "t": 0.6,
+    "hasta": 3.94,
+    "v": 1,
+    "ini": 0,
+    "sube": 0.01,
+    "cola": 0.1,
+    "frase": 1
+   },
+   {
+    "f": "mos_cama",
+    "t": 7,
+    "hasta": 28.4,
+    "v": 0.35,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ],
+  "entra": 0.5,
+  "negro": [
+   27.8,
+   0.7
+  ]
+ },
+ "mos_encuentro": {
+  "dur": 15.4,
+  "mb": 2.4,
+  "poster": 1.5,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r1",
+    "ini": 0,
+    "dur": 4.9,
+    "vel": 1
+   },
+   {
+    "f": "r1",
+    "ini": 4,
+    "dur": 5,
+    "vel": 1,
+    "zoom": 1.45,
+    "foco": [
+     0.7,
+     0.7
+    ]
+   },
+   {
+    "f": "r1",
+    "ini": 0.9,
+    "dur": 2.6,
+    "vel": 1,
+    "zoom": 1.4,
+    "foco": [
+     0.5,
+     0.62
+    ]
+   },
+   {
+    "f": "r1",
+    "ini": 6,
+    "dur": 2.9,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_encuentro_1",
+    "t": 0.9
+   },
+   {
+    "id": "mos_encuentro_2",
+    "t": 3.1
+   },
+   {
+    "id": "mos_encuentro_3",
+    "t": 5.2
+   },
+   {
+    "id": "mos_encuentro_4",
+    "t": 10.6
+   },
+   {
+    "id": "mos_encuentro_5",
+    "t": 12.8
+   }
+  ],
+  "fx": [
+   {
+    "f": "rio_loop",
+    "t": 0,
+    "v": 0.25,
+    "hasta": 15.4,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "jade_debil",
+    "t": 5,
+    "v": 0.4
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_cama",
+    "t": 0.5,
+    "hasta": 15.4,
+    "v": 0.25,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "mos_capitan": {
+  "dur": 9.2,
+  "mb": 1.7,
+  "poster": 2,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r2",
+    "ini": 0,
+    "dur": 5.4,
+    "vel": 1
+   },
+   {
+    "f": "r2",
+    "ini": 2.2,
+    "dur": 3.8,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.42,
+     0.72
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_capitan_1",
+    "t": 0.8
+   },
+   {
+    "id": "mos_capitan_2",
+    "t": 3.2
+   },
+   {
+    "id": "mos_capitan_3",
+    "t": 6.1
+   }
+  ],
+  "fx": [
+   {
+    "f": "rio_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 9.2,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "remo",
+    "t": 0.9,
+    "v": 0.5
+   },
+   {
+    "f": "remo",
+    "t": 1.9,
+    "v": 0.5
+   },
+   {
+    "f": "mos_eco_izq",
+    "t": 5.5,
+    "v": 0.7
+   }
+  ],
+  "musica": []
+ },
+ "mos_olla": {
+  "dur": 6.9,
+  "mb": 1.4,
+  "poster": 2.5,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r3",
+    "ini": 0,
+    "dur": 4.4,
+    "vel": 1
+   },
+   {
+    "f": "r3",
+    "ini": 3.5,
+    "dur": 2.5,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.5,
+     0.55
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_olla_1",
+    "t": 0.2
+   },
+   {
+    "id": "mos_olla_2",
+    "t": 2.6
+   },
+   {
+    "id": "mos_olla_3",
+    "t": 5.1
+   }
+  ],
+  "fx": [
+   {
+    "f": "corriente_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 6.9,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "salpicon_grande",
+    "t": 1.2,
+    "v": 0.4
+   },
+   {
+    "f": "olla",
+    "t": 2.3,
+    "v": 0.4
+   }
+  ],
+  "musica": []
+ },
+ "mos_piedras": {
+  "dur": 13.35,
+  "mb": 2.3,
+  "poster": 6,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "b3",
+    "ini": 0,
+    "dur": 4.95,
+    "vel": 1
+   },
+   {
+    "f": "r4",
+    "ini": 0,
+    "dur": 4.6,
+    "vel": 1
+   },
+   {
+    "f": "r4",
+    "ini": 2.2,
+    "dur": 3.8,
+    "vel": 1,
+    "zoom": 1.4,
+    "foco": [
+     0.36,
+     0.62
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_piedras_1",
+    "t": 5.6
+   },
+   {
+    "id": "mos_piedras_2",
+    "t": 10.9
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 13.35,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "remo",
+    "t": 5.25,
+    "v": 0.3
+   },
+   {
+    "f": "remo",
+    "t": 9.35,
+    "v": 0.3
+   },
+   {
+    "f": "corriente_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 4.5,
+    "sube": 0.01,
+    "cola": 3
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_cama",
+    "t": 0,
+    "hasta": 13.35,
+    "v": 0.3,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "mos_muerto": {
+  "dur": 5.4,
+  "mb": 1.2,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r5",
+    "ini": 0,
+    "dur": 3.3,
+    "vel": 1
+   },
+   {
+    "f": "r5",
+    "ini": 2.9,
+    "dur": 2.1,
+    "vel": 1,
+    "zoom": 1.4,
+    "foco": [
+     0.7,
+     0.8
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_muerto_1",
+    "t": 0.9
+   },
+   {
+    "id": "mos_muerto_2",
+    "t": 3.7
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.4,
+    "hasta": 5.4,
+    "sube": 0.5,
+    "cola": 0.8
+   }
+  ],
+  "musica": []
+ },
+ "mos_miedo": {
+  "dur": 13.4,
+  "mb": 2.2,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r6",
+    "ini": 0,
+    "dur": 5.2,
+    "vel": 1
+   },
+   {
+    "f": "r6",
+    "ini": 4.8,
+    "dur": 3.2,
+    "vel": 1,
+    "zoom": 1.3,
+    "foco": [
+     0.42,
+     0.45
+    ]
+   },
+   {
+    "f": "r6",
+    "ini": 0.4,
+    "dur": 1.4,
+    "vel": 1,
+    "zoom": 1.3,
+    "foco": [
+     0.68,
+     0.5
+    ]
+   },
+   {
+    "f": "r6",
+    "ini": 5.4,
+    "dur": 3.6,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_miedo_1",
+    "t": 0.6
+   },
+   {
+    "id": "mos_miedo_2",
+    "t": 3.5
+   },
+   {
+    "id": "mos_miedo_3",
+    "t": 6.4
+   },
+   {
+    "id": "mos_miedo_4",
+    "t": 8.7
+   },
+   {
+    "id": "mos_miedo_5",
+    "t": 10.1
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 13.4,
+    "sube": 0.5,
+    "cola": 0.8
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_cama",
+    "t": 0,
+    "hasta": 5.2,
+    "v": 0.25,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   },
+   {
+    "f": "mos_cama",
+    "t": 9.6,
+    "hasta": 13.4,
+    "v": 0.35,
+    "ini": 8,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "mos_silencio": {
+  "dur": 7.3,
+  "mb": 1.5,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "r7",
+    "ini": 0,
+    "dur": 3.9,
+    "vel": 1
+   },
+   {
+    "f": "r7",
+    "ini": 4,
+    "dur": 2,
+    "vel": 1,
+    "zoom": 1.2,
+    "foco": [
+     0.62,
+     0.65
+    ]
+   },
+   {
+    "f": "r7",
+    "ini": 4.6,
+    "dur": 1.4,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_silencio_1",
+    "t": 3.95
+   }
+  ],
+  "fx": [
+   {
+    "f": "gris_avanza_loop",
+    "t": 0,
+    "v": 0.2,
+    "hasta": 7.3,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.15,
+    "hasta": 7.3,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_trompetilla",
+    "t": 1.2,
+    "v": 0.8
+   }
+  ],
+  "musica": []
+ },
+ "mos_contesta": {
+  "dur": 16.6,
+  "mb": 2.3,
+  "poster": 9,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "l10",
+    "ini": 0,
+    "dur": 3.7,
+    "vel": 1,
+    "color": "hue=s=0.05,eq=brightness=-0.02:contrast=0.96"
+   },
+   {
+    "f": "l10",
+    "ini": 3.7,
+    "dur": 2.7,
+    "vel": 1,
+    "zoom": 1.25,
+    "foco": [
+     0.5,
+     0.5
+    ],
+    "color": "hue=s=0.05,eq=brightness=-0.02:contrast=0.96"
+   },
+   {
+    "f": "n1",
+    "ini": 0,
+    "dur": 5.6,
+    "vel": 1
+   },
+   {
+    "f": "n1",
+    "ini": 3.4,
+    "dur": 4.6,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.55,
+     0.4
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_contesta_1",
+    "t": 9.6
+   },
+   {
+    "id": "mos_contesta_2",
+    "t": 12.6
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 16.6,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_silbo_apawsa",
+    "t": 0.4,
+    "v": 0.8
+   },
+   {
+    "f": "mos_silbo_medio",
+    "t": 4,
+    "v": 0.7
+   },
+   {
+    "f": "mos_silbo_nely",
+    "t": 6.1,
+    "v": 0.6
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_cama",
+    "t": 9.4,
+    "hasta": 16.6,
+    "v": 0.3,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ],
+  "entra": 0.4
+ },
+ "mos_voz": {
+  "dur": 30.0,
+  "mb": 3,
+  "poster": 8,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "n2",
+    "ini": 0,
+    "dur": 3,
+    "vel": 1
+   },
+   {
+    "f": "n2",
+    "ini": 0.2,
+    "dur": 3.4,
+    "vel": 1,
+    "onda": {
+     "modo": "late",
+     "voz": "fx/mos_silbo_papa_jade.mp3",
+     "tv": 0,
+     "zona": [
+      0.3,
+      0.3,
+      0.7,
+      0.7
+     ]
+    },
+    "zoom": 1.4,
+    "foco": [
+     0.42,
+     0.68
+    ]
+   },
+   {
+    "f": "n2",
+    "ini": 3,
+    "dur": 3.9,
+    "vel": 1
+   },
+   {
+    "f": "n2",
+    "ini": 6.4,
+    "dur": 1.8,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.4,
+     0.55
+    ]
+   },
+   {
+    "f": "n2",
+    "ini": 8.1,
+    "dur": 2.9,
+    "vel": 1
+   },
+   {
+    "f": "n2",
+    "ini": 6.5,
+    "dur": 1.7,
+    "vel": 1,
+    "zoom": 1.35,
+    "foco": [
+     0.4,
+     0.55
+    ]
+   },
+   {
+    "f": "n2",
+    "ini": 1,
+    "dur": 5.3,
+    "vel": 1,
+    "zoom": 1.15,
+    "foco": [
+     0.565,
+     0.56
+    ]
+   },
+   {
+    "f": "n2",
+    "ini": 9,
+    "dur": 2,
+    "vel": 1,
+    "zoom": 1.3,
+    "foco": [
+     0.6,
+     0.62
+    ]
+   },
+   {
+    "f": "n3",
+    "ini": 0,
+    "dur": 6,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_silbo_v",
+    "t": 3,
+    "fin": 6.9,
+    "mudo": 1,
+    "prov": {
+     "es": "(el silbido de su papá)",
+     "en": "(her dad's whistle)",
+     "dur_es": 0,
+     "dur_en": 0
+    }
+   },
+   {
+    "id": "mos_voz_1",
+    "t": 10.5
+   },
+   {
+    "id": "mos_voz_2",
+    "t": 15.4
+   },
+   {
+    "id": "mos_voz_3",
+    "t": 16.9
+   },
+   {
+    "id": "mos_voz_4",
+    "t": 22.3
+   },
+   {
+    "id": "mos_silbo_b",
+    "t": 24.4,
+    "fin": 28.4,
+    "mudo": 1,
+    "prov": {
+     "es": "(el mismo silbido, muy lejos)",
+     "en": "(the same whistle, far away)",
+     "dur_es": 0,
+     "dur_en": 0
+    }
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_noche_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 24,
+    "sube": 0.5,
+    "cola": 0.3
+   },
+   {
+    "f": "mos_silbo_apawsa",
+    "t": 7,
+    "v": 0.8
+   },
+   {
+    "f": "mos_silbo_apawsa",
+    "t": 12.3,
+    "v": 0.8
+   },
+   {
+    "f": "mos_mar_loop",
+    "t": 24,
+    "v": 0.4,
+    "hasta": 30,
+    "sube": 0.1,
+    "cola": 1
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_silbo_papa_jade",
+    "t": 3,
+    "hasta": 6.94,
+    "v": 1,
+    "ini": 0,
+    "sube": 0.01,
+    "cola": 0.1,
+    "frase": 1
+   },
+   {
+    "f": "mos_cama",
+    "t": 7.2,
+    "hasta": 24,
+    "v": 0.25,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   },
+   {
+    "f": "mos_silbo_papa_lejos",
+    "t": 24.4,
+    "hasta": 28.45,
+    "v": 0.8,
+    "ini": 0,
+    "sube": 0.01,
+    "cola": 0.1,
+    "frase": 1
+   }
+  ],
+  "negro": [
+   29.2,
+   0.8
+  ]
+ },
+ "mos_color": {
+  "dur": 12.4,
+  "mb": 2.4,
+  "poster": 1.5,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "n4",
+    "ini": 0,
+    "dur": 4.2,
+    "vel": 1
+   },
+   {
+    "f": "n4",
+    "ini": 3.8,
+    "dur": 4.2,
+    "vel": 1,
+    "zoom": 1.6,
+    "foco": [
+     0.33,
+     0.72
+    ]
+   },
+   {
+    "f": "n4",
+    "ini": 4,
+    "dur": 4,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_color_1",
+    "t": 4.4
+   },
+   {
+    "id": "mos_color_2",
+    "t": 9.4
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 12.4,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "color_vuelve",
+    "t": 0.1,
+    "v": 0.6
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_melodia",
+    "t": 0.3,
+    "hasta": 12.4,
+    "v": 0.45,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "mos_tercero": {
+  "dur": 10.4,
+  "mb": 1.9,
+  "poster": 3.4,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "n5",
+    "ini": 0,
+    "dur": 3.9,
+    "vel": 1
+   },
+   {
+    "f": "n5",
+    "ini": 3.9,
+    "dur": 1,
+    "vel": 1,
+    "zoom": 1.45,
+    "foco": [
+     0.34,
+     0.55
+    ]
+   },
+   {
+    "f": "n5",
+    "ini": 4.9,
+    "dur": 3.1,
+    "vel": 1
+   },
+   {
+    "f": "n5",
+    "ini": 0.2,
+    "dur": 2.4,
+    "vel": 1,
+    "zoom": 1.4,
+    "foco": [
+     0.72,
+     0.5
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_tercero_1",
+    "t": 2.4
+   },
+   {
+    "id": "mos_tercero_2",
+    "t": 8.5,
+    "es": "Ya sos pana. (pana: amigo, en miskito)",
+    "en": "You're pana now. (pana: friend, in Miskito)",
+    "fin": 10.3
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 10.4,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_risas",
+    "t": 4.1,
+    "v": 0.8
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_melodia",
+    "t": 5,
+    "hasta": 10.4,
+    "v": 0.3,
+    "ini": 0,
+    "sube": 0.8,
+    "cola": 1.2
+   }
+  ]
+ },
+ "mos_enlace": {
+  "dur": 6.7,
+  "mb": 1.3,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "e1",
+    "ini": 0,
+    "dur": 5,
+    "vel": 1
+   },
+   {
+    "f": "e1",
+    "ini": 3.3,
+    "dur": 1.7,
+    "vel": 1,
+    "zoom": 1.25,
+    "foco": [
+     0.5,
+     0.55
+    ]
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_enlace_1",
+    "t": 4.4
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_mar_loop",
+    "t": 0,
+    "v": 0.35,
+    "hasta": 6.7,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_tambor_corta",
+    "t": 0.5,
+    "v": 0.9
+   }
+  ],
+  "musica": [],
+  "negro": [
+   6.2,
+   0.5
+  ]
+ },
+ "mos_pierde": {
+  "dur": 4,
+  "mb": 0.9,
+  "poster": 1,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "d1",
+    "ini": 0,
+    "dur": 4,
+    "vel": 1
+   }
+  ],
+  "voces": [
+   {
+    "id": "mos_pierde_1",
+    "t": 1.2
+   }
+  ],
+  "fx": [
+   {
+    "f": "mos_laguna_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 4,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "jade_debil",
+    "t": 0.2,
+    "v": 0.5
+   }
+  ],
+  "musica": []
+ },
+ "mos_paso": {
+  "dur": 10.4,
+  "mb": 2.2,
+  "poster": 1,
+  "entra": 0.3,
+  "cola": 0.6,
+  "fps": 24,
+  "pistas": 1,
+  "tomas": [
+   {
+    "f": "b1",
+    "ini": 0,
+    "dur": 5.4,
+    "vel": 1,
+    "funde": 0.5
+   },
+   {
+    "f": "b2",
+    "ini": 0,
+    "dur": 5,
+    "vel": 1,
+    "onda": {
+     "modo": "quita",
+     "cx": 0.5,
+     "cy": 0.36,
+     "r0": 0,
+     "r1": 1.1,
+     "t0": 1,
+     "t1": 4.4,
+     "borde": 0.14
+    }
+   }
+  ],
+  "voces": [],
+  "fx": [
+   {
+    "f": "viento_loop",
+    "t": 0,
+    "v": 0.3,
+    "hasta": 10.4,
+    "sube": 0.5,
+    "cola": 0.8
+   },
+   {
+    "f": "aleteo",
+    "t": 0.6,
+    "v": 0.35
+   },
+   {
+    "f": "gris_avanza_loop",
+    "t": 5.6,
+    "v": 0.35,
+    "hasta": 10.4,
+    "sube": 1,
+    "cola": 0.8
+   },
+   {
+    "f": "mos_silbo_medio",
+    "t": 7.9,
+    "v": 0.5
+   }
+  ],
+  "musica": [
+   {
+    "f": "mos_cama",
+    "t": 0,
+    "hasta": 10.4,
+    "v": 0.4,
+    "ini": 0,
+    "sube": 1,
+    "cola": 1.2
+   }
+  ]
+ }
+}

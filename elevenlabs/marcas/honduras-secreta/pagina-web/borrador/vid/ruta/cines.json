@@ -602,7 +602,7 @@
    },
    {
     "t0": 3.2,
-    "t1": 5.51,
+    "t1": 5.15,
     "es": "Señor… vamos amarrados.",
     "en": "Sir… we're still tied up."
    },
@@ -619,13 +619,13 @@
   "subs": [
    {
     "t0": 0.2,
-    "t1": 2.67,
+    "t1": 1.95,
     "es": "¡La olla de mi mamá SÍ!",
     "en": "Use my mama's POT!"
    },
    {
-    "t0": 2.8,
-    "t1": 4.61,
+    "t0": 2.6,
+    "t1": 4.41,
     "es": "¿Y la olla no era sagrada?",
     "en": "Wasn't that pot sacred?"
    },
@@ -638,17 +638,17 @@
   ]
  },
  "mos_piedras": {
-  "dur": 9.4,
+  "dur": 13.35,
   "subs": [
    {
-    "t0": 1,
-    "t1": 4.06,
+    "t0": 5.6,
+    "t1": 8.66,
     "es": "Aquí se pasa calladito. Y no se toca.",
     "en": "We pass quietly here. And we don't touch."
    },
    {
-    "t0": 6.6,
-    "t1": 8.86,
+    "t0": 10.9,
+    "t1": 13.16,
     "es": "Mirá… se repite.",
     "en": "Look… it repeats."
    }
@@ -721,14 +721,14 @@
   "dur": 16.6,
   "subs": [
    {
-    "t0": 10,
-    "t1": 12.31,
+    "t0": 9.6,
+    "t1": 12.54,
     "es": "Ese silbido no es de Apawsa.",
     "en": "That whistle isn't Apawsa's."
    },
    {
-    "t0": 12.5,
-    "t1": 16.28,
+    "t0": 12.6,
+    "t1": 16.38,
     "es": "Es de mi papá. Así avisaba que ya iba llegando.",
     "en": "It's my dad's. That's how he told us he was almost home."
    }
@@ -1158,5 +1158,9 @@
     "en": "It needs salt."
    }
   ]
+ },
+ "mos_paso": {
+  "dur": 10.4,
+  "subs": []
  }
 }

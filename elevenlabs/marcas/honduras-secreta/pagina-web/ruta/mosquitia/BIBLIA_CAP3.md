@@ -1,6 +1,6 @@
 # Ruta Catracha · Capítulo 3: La Mosquitia · "El que repite"
 Mandan también: `../AUDITORIA_HISTORIA.md` (primero), `../HISTORIA_CORAZON.md`, `../REAL_FORMATO.md`, `../PLAN_V3_OAKRIDGE.md`. Datos y fuentes: `LUGARES_CAP3.md`. Cuadros: `cuadros_cap3_v2.jpg` (corregidos; misma numeración que `cuadros_cap3.jpg`).
-**Estado: PROPUESTA. Historia y cuadros fijos por aprobar. Nada animado, grabado ni publicado.**
+**Estado: historia y cuadros aprobados por la usuaria. Cine (cuadros 1 a 17) animado y montado en español e inglés: `cine/edl.json`, `cine/montar_mos.py`, video completo `cine/mos_historia_es.mp4`. Falta la frase en miskito: por ahora suena el silbido. Los tramos jugables (18 a 27) van aparte.**
 
 ## 1. En 20 segundos: qué busco, por qué y qué pasa si pierdo
 | Pregunta | Respuesta que se ve y se oye en el prólogo |
@@ -85,11 +85,12 @@ Todas se pueden saltar. Los números son los de la hoja. "Señal" indica lo que 
 
 | id · cuadros | Qué pasa y diálogo | s |
 |---|---|---|
+| `mos_paso` · 12 de Copán y 22 | Puente desde Copán, sin voz. El color vuelve al valle detrás de las guacamayas; el gris se adelanta y llega al río de La Mosquitia. Se oye medio silbido, muy lejos. | 10 |
 | `mos_prologo` · 1, 2, 3 | Tarde dorada. El papá llega en pipante, **silba cuatro notas** y dice `[FRASE EN MISKITO]`. Nely corre. **Corte: el mismo muelle, vacío.** Apawsa repite la frase igualita. Nely se tapa los oídos: "Callate, Apawsa. Esa voz no es tuya." Apawsa cierra el pico. La casa, el muelle y las palmeras se ponen grises. Él se va río arriba con el jade amarrado al pañuelo. Nely: "¡Apawsa… no era en serio!" Colmillín, fuera de cuadro: "Donde alguien deja de repetir, entra el Olvido." | 25–30 |
 | `mos_encuentro` · 4 | Río arriba. **Dulce:** "Se le están apagando las plumas." **Colmillín:** "¡Primo! ¿Qué te pasó?" Apawsa abre el pico: no sale nada. Solo un silbido. **Don Guazalo**, oyendo el jade: "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita." **Dulce:** "La casa de Nely está río abajo." **Colmillín:** "Entonces, ¡río abajo!" | 15 |
 | `mos_capitan` · 5 | **Don Guazalo:** "Yo capitaneo." Mete la palanca al revés. **Dulce**, sin moverse: "Señor, vamos amarrados." Apawsa silba por primera vez y todos se agachan de una rama. "No puedo evitarlo. Así se baja este río." *(Entra el tutorial.)* | 8 |
 | `mos_olla` · 6 | En pleno raudal se suelta el jade. **Don Guazalo:** "¡La olla de mi mamá SÍ!" Se tira de panza y lo atrapa. Queda sentado en el agua, abrazándola. **Colmillín:** "¿Y la olla no era sagrada?" "Por eso." | 7 |
-| `mos_piedras` · 7 | Don Guazalo se quita el sombrero. **Dulce**, bajito: "Aquí se pasa calladito. Y no se toca." Apawsa mira una espiral. Mira la otra piedra: la misma. Otra más allá. "Mirá… se repite." Nadie agrega nada. | 10 |
+| `mos_piedras` · 7 | *(Entra avanzando desde el último cuadro de los rápidos hasta el lugar 21, con el que empieza el tramo de las piedras.)* Don Guazalo se quita el sombrero. **Dulce**, bajito: "Aquí se pasa calladito. Y no se toca." Apawsa mira una espiral. Mira la otra piedra: la misma. Otra más allá. "Mirá… se repite." Nadie agrega nada. | 10 |
 | `mos_muerto` · 8 | De noche, dos ojos brillan. Don Guazalo cae tieso. Era Moski. **Dulce:** "Ya se le va a pasar." **Don Guazalo**, sin abrir la boca: "Sigo desmayado." | 6 |
 | `mos_miedo` · 9 | **Apawsa:** "¿Y si un día la repito mal?" Colmillín: "Mi abuela decía…" No le sale. Se queda viendo el río. "…Algo decía." Silencio. **Apawsa:** "¿Ves?" **Colmillín:** "Pero me acuerdo de cómo me lo decía." Apawsa le arrima el ala. | 15 |
 | `mos_silencio` · 10 | La laguna, gris. Apawsa ya no tiene ni un color ni un silbido. Colmillín intenta hacerlo él y le sale una trompetilla. *(Se ríe Dulce. Nadie más.)* Mira al jugador: "Vos también lo venís oyendo desde arriba. Hacelo." *(Se juega el tramo 9.)* | 8 |
@@ -108,7 +109,7 @@ Nely no olvidó: le dolía. El que repite no reemplaza al papá, le guarda el lu
 ## 8. Lengua: regla dura
 - La frase del papá la da y la graba **una persona hablante de miskito**. Hasta entonces va `[FRASE EN MISKITO]`. **Prohibido** inventarla, traducirla o generarla con IA; tampoco sonidos parecidos.
 - A esa persona se le pide algo cotidiano: *cómo le diría un papá a su niña que ya llegó a la casa*. Ella decide la forma.
-- Mientras tanto, en montaje: el silbido de cuatro notas y el subtítulo "(la voz de su papá, en miskito)".
+- Mientras tanto, en montaje: el silbido de cuatro notas y el subtítulo "(el silbido de su papá)", porque todavía no hay voz. Al llegar la grabación: cambiar en `cine/edl.json` las pistas con `"frase": 1` y ese subtítulo, y correr `montar_mos.py` con `SOLO_AUDIO=1`.
 - Única palabra en diálogo: **pana** (amigo). Respaldo: diccionario de Matamoros (CIDCA, 1996), y, aparte, la *Gramática escolar del Miskito* de Danilo Salamanca (enlaces en `LUGARES_CAP3.md`). La línea se queda. La persona hablante confirma si así se le diría a alguien.
 - La melodía de cuatro notas es **inventada para el juego**: se dice en la ficha. No se presenta como tradición miskita.
 
@@ -123,8 +124,8 @@ Nely no olvidó: le dolía. El que repite no reemplaza al papá, le guarda el lu
 ## 10. Sonido
 La tonada del Corazón suena con agua, vara golpeando madera y silbido; ningún instrumento "indígena" de catálogo. Antes de `mos_voz` se calla todo, hasta los insectos. Voces del reparto: por elegir con la usuaria; las que ya existen en la serie se conservan.
 
-## 11. Pendiente antes de animar
-1. Que la usuaria apruebe historia y cuadros.
+## 11. Pendiente
+1. Hecho: la usuaria aprobó historia y cuadros. La voz de Nely también está aprobada.
 2. Persona hablante de miskito: frase del papá, *pana* y el nombre de Nely.
 3. Definir el trabajo del papá (hoy: "se fue a trabajar lejos", se ve un barco sin marca).
 4. Prototipo de la mecánica con un solo tramo, para probar si se entiende sin sonido.
