@@ -1,6 +1,6 @@
-# Oak Ridge V3 · Guion de voces (propuesta)
+# Oak Ridge V3 · Guion de voces 
 
-**Estado: propuesta, nada grabado.** Se graba cuando la usuaria elija la voz de Don Guazalo.
+**Estado: grabado.** Las frases y duraciones reales están en `snd/ruta/voces.json`.
 C = Colmillín · G = Don Guazalo. Archivos: `snd/ruta/<id>_<es|en>.mp3`. Los ids con `_1 _2 _3` son variantes: sonar una al azar y no repetir la última.
 Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C valiente y bromista; cuando avisa, frase corta y clara. El inglés adapta el chiste.
 
@@ -28,14 +28,14 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | id | Español | English | Cuándo |
 |---|---|---|---|
 | oak_ruta_canal_1 | ¡Seguí la luz verde! | Follow the green light! | inicio o desvío en canales |
-| oak_ruta_canal_2 | ¡Por aquí, entre las casas! | This way, between the houses! | desvío en canales |
-| oak_ruta_manglar_1 | ¡Por aquí, por el manglar! | This way, through the mangroves! | cambio de tramo o desvío |
-| oak_ruta_manglar_2 | ¡Oí su risa! ¡Es por allá! | I hear him laughing! Over there! | desvío a oscuras |
-| oak_ruta_ola_1 | ¡Esa ola es la nuestra! | That wave is ours! | cambio de tramo |
-| oak_ruta_ola_2 | ¡Ahora! ¡Arriba! | Now! Up! | momento justo de despegar |
-| oak_ruta_bahia_1 | ¡A la bahía! ¡Que no cruce! | To the bay! Don't let him cross! | cambio de tramo |
-| oak_ruta_vuelta_1 | ¡Para el otro lado! | Other way! | va en contra |
-| oak_ruta_vuelta_2 | ¡Seguí a la guacamaya de luz! | Follow the macaw made of light! | 3 s desviado |
+| oak_ruta_canal_2 | ¡Entre las casas! | Between the houses! | desvío en canales |
+| oak_ruta_manglar_1 | ¡Por el manglar! | Into the mangroves! | cambio de tramo o desvío |
+| oak_ruta_manglar_2 | ¡Se ríe por allá! | I hear him! There! | desvío a oscuras |
+| oak_ruta_ola_1 | ¡Agarrá esa ola! | Catch that wave! | cambio de tramo |
+| oak_ruta_ola_2 | ¡Ahora, arriba! | Now! Go up! | momento justo de despegar |
+| oak_ruta_bahia_1 | ¡A la bahía! | To the bay! | cambio de tramo |
+| oak_ruta_vuelta_1 | ¡Al otro lado! | Other way! | va en contra |
+| oak_ruta_vuelta_2 | ¡Seguí la guacamaya! | Follow the macaw! | 3 s desviado |
 
 ## 3. Peligros (C)
 | id | Español | English | Cuándo |
@@ -99,11 +99,37 @@ Tono: G ronco, vanidoso y amenazante con gracia; nunca insulta ni aterra. C vali
 | id | Español | English | Cuándo |
 |---|---|---|---|
 | oak_fin_oro | ¡Oro! ¡Qué bárbaro, vos! | Gold! You're unreal! | medalla de oro |
+| oak_fin_jade | ¡Jade! ¡Púchica, sos leyenda! | Jade! Wow, you're a legend! | medalla de jade (existe en el juego y faltaba; por grabar) |
 | oak_fin_plata | ¡Plata! El oro anda cerquita. | Silver! Gold's right around the corner. | medalla de plata |
 | oak_fin_bronce | ¡Bronce! Y el pueblo, a todo color. | Bronze! And the town's in full color. | medalla de bronce |
 | oak_fin_record | ¡Tu mejor tiempo! | Your best time! | récord propio |
 | oak_fin_cofre | ¿Y este cofre? ¡Abrilo, abrilo! | What's this chest? Open it, open it! | encuentra cofre |
 
+## 9. Explosiones, peligros nuevos y cacao
+| id | Quién | Español | English | Cuándo |
+|---|---|---|---|---|
+| oak_ojo_barril | C | ¡Barriles! ¡Agachate! | Barrels! Duck! | antes de que reviente el muelle |
+| oak_ojo_gas | C | ¡Gas de pantano! | Swamp gas! | burbujas en el manglar |
+| oak_ojo_remolino | C | ¡Remolino! | Whirlpool! | remolino |
+| oak_ojo_corriente | C | ¡Nos jala la corriente! | Strong current! | corriente |
+| oak_ojo_puente | C | ¡Se cierra el puente! | Bridge closing! | puente levadizo |
+| oak_ojo_tronco | C | ¡Tronco rodando! | Rolling log! | tronco |
+| oak_ojo_red | C | ¡Cae una red! | Falling net! | red |
+| oak_ojo_lancha | C | ¡Lancha cruzando! | Boat crossing! | lancha |
+| oak_ojo_rafaga | C | ¡Viene una ráfaga! | Big gust coming! | viento en el vuelo |
+| oak_ojo_rayo | C | ¡Ojo con el mástil! | Watch that mast! | rayo |
+| oak_bum_1 | C | ¡Mi madre, qué bombazo! | Whoa, what a blast! | revienta el muelle |
+| oak_bum_2 | C | ¡Ese muelle ya era viejo! | That dock was old anyway! | tras pasar |
+| oak_bum_3 | G | ¡Eso… también estaba calculado! | That was… also calculated! | tras el muelle |
+| oak_gas_1 | G | ¡Yo no fui! ¿O sí? | That wasn't me! Or was it? | ¡puf! verde |
+| oak_cohetes_1 | G | ¡Mis cohetes no! | Not my fireworks! | se encienden solos |
+| oak_cohetes_2 | C | ¡Fiesta en el cielo! | Party in the sky! | cohetes en la bahía |
+| oak_olla_1 | G | Al menos… la olla flota. | At least… the pot floats. | cae sentado en la olla |
+| oak_cacao_ve | C | Algo brilla por ahí… | Something's shining over there… | cacao cerca |
+| oak_cacao_1 | C | ¡Cacao dorado! ¡Qué suerte, vos! | Golden cacao! Lucky us! | lo agarra |
+| oak_cacao_2 | C | ¡Una mazorca que brilla! | A cacao pod that glows! | lo agarra |
+| oak_cacao_3 | C | ¡Esto no se halla todos los días! | You don't find this every day! | lo agarra |
+
 ## Por decidir
-- Los nombres de medalla y tramos deben coincidir con los del Juego; si cambian allá, cambian aquí.
+- Revisado por Juego: los tramos son **Canales, Manglar, La ola y Bahía** y las medallas **bronce, plata, oro y jade**. Todo lo grabado coincide; solo falta `oak_fin_jade`.
 - Las frases viejas de G (`c1_ap_2`, `c1_ri_1`, `c1_fi_2`, `m5_*`, `burla_*`) se regraban con la voz elegida para que siga siendo una sola persona, y Cine vuelve a mezclar sus videos.
