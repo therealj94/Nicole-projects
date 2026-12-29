@@ -4,9 +4,9 @@ Flujo ElevenLabs `gTp0eagm71kCARoy9U9N`. Cuadros: `gemini-nano-banana-3` (9:16, 
 
 | Toma | Plano y cámara | Acción | Nodo cuadro | Nodo video |
 |---|---|---|---|---|
-| ap_1 | General, avance lento a ras del muelle | La feria al anochecer; el Corazón late en su pedestal | aYnWgpI7bZXA1V8qjkd2 | q4JZ8GGVkNu7NW8eydq6 |
+| ap_1 | General, avance lento a ras del muelle | La feria al anochecer; el Corazón late en su pedestal | PoCCjRNxC9Kx2FNm1l2z | YjcT5mD4mKxtYDe86fVc + `corazon.py` |
 | ap_2 | Primer plano | Don Guazalo presume, se le resbala, "Ups" | PGfHqtW4AhkdDZz5Udji | xvogvUtyeRHZ0rojJTlR |
-| ap_3 | General en contrapicado, sube con las luces | El Corazón estalla en 6 cometas | Bg4vFo1WNDp28Zurukks | WANvu5Jp1W0RrwQLFVly |
+| ap_3 | General en contrapicado, sube con las luces | El Corazón estalla en 6 cometas | J3A4nVewJD2bVBwvvYdR | P3Asxpmhj48ZlbQHbvjd |
 | ap_4 | Contraplano, primer plano | Colmillín grita, la luz verde le cruza la cara | ygO6sPqw2vO1JNFSs8oY | vok9sRt8dZr5jyiTpIwi |
 | ap_5 | Persecución desde atrás | Colmillín corre por el muelle (enlaza con la misión 1) | hSUIhh5Gl4HSTn6nEIX4 | 2gDp7ED7L98HWcRzMqnQ |
 | ri_1 | Bajo, a ras del agua | La Chatarra arranca; Don Guazalo se burla | CqoqPNxQEkTKUt9oh2Hq | hYCkodzxJTIUGTOc3MQA |
@@ -24,3 +24,4 @@ Flujo ElevenLabs `gTp0eagm71kCARoy9U9N`. Cuadros: `gemini-nano-banana-3` (9:16, 
 Montaje y mezcla: `montar.py` (tiempos, etalonaje, voces, efectos, música y subtítulos en un solo lugar).
 Tomas originales a 1080p: en los nodos de video del flujo (no se suben por peso). Referencias: `../ref/guazalo.png` (nodo ivWCRL9cAEJ2J0CPZhVR), `../ref/chatarra.png` (pUAFEOte5mD9SuTGJqtk), Corazón de Jade (nXnswWRArMhvEqkgT8cf).
 Rehacer solo el sonido: `SOLO_AUDIO=1 python3 montar.py TOMAS TRABAJO`. Corte para mostrar y hoja: `corte.py`.
+Corazón de Jade: siempre 6 piezas (2 columnas por 3 filas), grecas escalonadas y vetas de oro. En `ap_1` se fija con `corazon.py` y el cuadro `../ref/corazon_cuadro.jpg` (nodo ybPRVFfNQPRy4ZT8QxvD).
