@@ -1666,7 +1666,7 @@
   "who": "G",
   "es": "¡No me hagás parar!",
   "en": "Don't make me stop!",
-  "dur_es": 1.67,
+  "dur_es": 1.76,
   "dur_en": 1.76
  },
  "cop_gz_3": {
@@ -1687,8 +1687,8 @@
   "who": "G",
   "es": "¡Si me alcanzás, se acabó!",
   "en": "If you catch me, it's over!",
-  "dur_es": 1.82,
-  "dur_en": 2.19
+  "dur_es": 2.27,
+  "dur_en": 2.36
  },
  "cop_gz_6": {
   "who": "G",
@@ -1701,7 +1701,7 @@
   "who": "G",
   "es": "¡Vos no entendés nada!",
   "en": "You don't understand a thing!",
-  "dur_es": 1.93,
+  "dur_es": 1.79,
   "dur_en": 1.74
  },
  "cop_gz_8": {
@@ -1709,7 +1709,7 @@
   "es": "¡Ella me está esperando!",
   "en": "She's waiting for me!",
   "dur_es": 2.13,
-  "dur_en": 1.45
+  "dur_en": 1.36
  },
  "cop_gz_9": {
   "who": "G",
@@ -1786,7 +1786,7 @@
   "es": "¡Lo gris viene detrás! ¡Volá alto y no toqués nada!",
   "en": "The gray's right behind us! Fly high and don't touch a thing!",
   "dur_es": 3.98,
-  "dur_en": 3.61
+  "dur_en": 3.58
  },
  "cop_tr_10": {
   "who": "C",
@@ -1800,7 +1800,7 @@
   "es": "¡Charco!",
   "en": "Watch the puddle!",
   "dur_es": 1.12,
-  "dur_en": 0.68
+  "dur_en": 0.96
  },
  "cop_ojo_carreta": {
   "who": "C",
@@ -1827,7 +1827,7 @@
   "who": "C",
   "es": "¡Perrito!",
   "en": "Puppy!",
-  "dur_es": 0.66,
+  "dur_es": 0.89,
   "dur_en": 0.66
  },
  "cop_ojo_flor": {
@@ -1898,7 +1898,7 @@
   "es": "¡Alas pegadas!",
   "en": "Tuck your wings!",
   "dur_es": 1.03,
-  "dur_en": 1.13
+  "dur_en": 1.18
  },
  "cop_ojo_gris": {
   "who": "C",
@@ -2118,5 +2118,75 @@
   "dur_es": 1.2,
   "dur_en": 1.2,
   "lengua": "español catracho"
+ },
+ "cop_dato_1": {
+  "who": "C",
+  "es": "En mil ochocientos treinta y nueve, un viajero, John Lloyd Stephens, escribió que pagó cincuenta dólares por Copán. ¡Cincuenta!",
+  "en": "In eighteen thirty-nine, a traveler named John Lloyd Stephens wrote that he paid fifty dollars for Copán. Fifty!",
+  "dur_es": 8.1,
+  "dur_en": 7.99
+ },
+ "cop_dato_2": {
+  "who": "C",
+  "es": "La guara roja es el ave nacional de Honduras desde mil novecientos noventa y tres. ¡Pariente mía!",
+  "en": "The scarlet macaw has been Honduras's national bird since nineteen ninety-three. That's family!",
+  "dur_es": 5.7,
+  "dur_en": 5.71
+ },
+ "cop_dato_3": {
+  "who": "C",
+  "es": "Este campo nació en la pandemia: sembraron girasoles para darles de comer a las vacas.",
+  "en": "This field was born during the pandemic: they planted sunflowers to feed the cows.",
+  "dur_es": 4.75,
+  "dur_en": 5.58
+ },
+ "cop_dato_4": {
+  "who": "C",
+  "es": "Aquí el café crece a la sombra de otros árboles… y dicen que sabe a chocolate.",
+  "en": "Coffee grows here in the shade of other trees… and they say it tastes like chocolate.",
+  "dur_es": 4.6,
+  "dur_en": 5.66
+ },
+ "cop_dato_5": {
+  "who": "C",
+  "es": "El agua nace a unos noventa y ocho grados. Por eso las pozas más frescas quedan más lejos.",
+  "en": "The water comes out at about two hundred and eight degrees Fahrenheit. That's why the cooler pools are farther away.",
+  "dur_es": 6.13,
+  "dur_en": 6.08
+ },
+ "cop_dato_6": {
+  "who": "C",
+  "es": "Hace siglos, este río se llevó un pedazo de la Acrópolis.",
+  "en": "Centuries ago, this river carried away a piece of the Acropolis.",
+  "dur_es": 3.37,
+  "dur_en": 4.58
+ },
+ "cop_dato_7": {
+  "who": "C",
+  "es": "Desde el dos mil once sueltan guaras en Copán… y ya nacen libres.",
+  "en": "Since twenty eleven, macaws have been released in Copán… and now they're being born free.",
+  "dur_es": 4.46,
+  "dur_en": 5.19
+ },
+ "cop_dato_8": {
+  "who": "C",
+  "es": "A Rosalila no la botaron: la enterraron con cuidado. Ricardo Agurcia la encontró en mil novecientos ochenta y nueve.",
+  "en": "They didn't tear Rosalila down: they buried it with care. Ricardo Agurcia found it in nineteen eighty-nine.",
+  "dur_es": 6.64,
+  "dur_en": 6.75
+ },
+ "cop_dato_9": {
+  "who": "C",
+  "es": "Solo los primeros quince escalones estaban en su lugar.",
+  "en": "Only the first fifteen steps were still in place.",
+  "dur_es": 3.06,
+  "dur_en": 2.81
+ },
+ "cop_dato_10": {
+  "who": "C",
+  "es": "En Honduras, el maya ch'orti' casi nadie lo habla ya… Pero hay ocho personas que lo aprendieron de nuevo, y en la escuela lo están enseñando.",
+  "en": "In Honduras, almost no one speaks Maya Ch'orti' anymore… But eight people have learned it again, and they're teaching it at school.",
+  "dur_es": 7.36,
+  "dur_en": 7.5
  }
 }

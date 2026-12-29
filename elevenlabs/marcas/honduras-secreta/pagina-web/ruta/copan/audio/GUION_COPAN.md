@@ -171,9 +171,12 @@ Verificados en `../LUGARES_CAP2.md` (sección 4). Los años van en letras porque
 | tonada_mina_jade | la misma saliendo del jade; provisional en lugar de `[FRASE CH'ORTI']` |
 | tonada_mina_marimba | marimba sola: túnel, menú, prólogo |
 | tema_copan_marimba | tema completo con banda; `cop_color` y resultados |
+| copan_1, _2, _3 | música de carrera por capas, mismo inicio y largo: 1 marimba (siempre), 2 guitarra y bajo (velocidad), 3 tambores (peligro o cerca de alcanzarlo) |
+| copan_gris | la misma carrera sin color; al perder color bajar 3, 2 y 1 y dejarla sola |
+| carrera_gris | tramo 9, con el Olvido detrás |
 | tonada_mina.mid / .json | partitura para tocarla con otros instrumentos |
 
-Melodía original, con instrumentos de hoy. No imita música maya ni ch'orti'. **Termina abierta**, como el "mañana te digo"; solo el tema de `cop_color` le da su final. Falta la música de carrera por capas y la del gris.
+Los bucles usan `mus/loops.json`. Melodía original, con instrumentos de hoy. No imita música maya ni ch'orti'. **Termina abierta**, como el "mañana te digo"; solo el tema de `cop_color` le da su final.
 
 ## 9. Efectos (`fx/`, datos en `fx.json`)
 **Grabados.** Los `_loop` se usan con `loop_start`/`loop_end`, igual que en el capítulo 1.
@@ -186,7 +189,7 @@ Melodía original, con instrumentos de hoy. No imita música maya ni ch'orti'. *
 - **Historia:** `jade_debil`, `gris_avanza_loop`.
 
 **Del capítulo 1:** `chatarra_loop`, `chatarra_desarma`, `olla`, `tronco_rueda`, `perro`, `vaca`, `choque`, `alas_*`, `planeo_*`, `turbo`, `jade`, `cacao_*`, `cofre_abre`, `color_vuelve`, `pueblo_apaga`, `latido_loop`, `cohetes_cielo`, `slowmo_*`.
-**Por hacer:** sombrero que se vuela, carreta, puestos y tomates, teja que recupera color, girasoles que voltean, comal.
+- **Últimos:** `sombrero_vuela`, `carreta_pasa`, `carreta_esquiva`, `tomates_caen`, `teja_color`, `tejas_ola`, `girasoles_voltean`, `comal_loop`, `tortilla_palmea`.
 
 ## Por decidir
 - Voces elegidas por la usuaria: **Doña Mina 1** (`lAAMgdmSFDX9YjFySHvd`) y **Beto 1** (`zJtOCbdQjTZt7YZtkRDP`).
