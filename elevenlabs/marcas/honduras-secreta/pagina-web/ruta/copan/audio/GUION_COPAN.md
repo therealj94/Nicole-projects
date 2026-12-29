@@ -155,7 +155,7 @@ Verificados en `../LUGARES_CAP2.md` (sección 4). Los años van en letras porque
 | cop_dato_2 | 2 mercado | La guara roja es el ave nacional de Honduras desde mil novecientos noventa y tres. ¡Pariente mía! | The scarlet macaw has been Honduras's national bird since nineteen ninety-three. That's family! | tunota, decreto 36-93 |
 | cop_dato_3 | 3 girasoles | Este campo nació en la pandemia: sembraron girasoles para darles de comer a las vacas. | This field was born during the pandemic: they planted sunflowers to feed the cows. | El Heraldo, La Prensa |
 | cop_dato_4 | 4 cafetal | Aquí el café crece a la sombra de otros árboles… y dicen que sabe a chocolate. | Coffee grows here in the shade of other trees… and they say it tastes like chocolate. | El Heraldo |
-| cop_dato_5 | 5 termales | El agua nace a unos noventa y ocho grados. Por eso las pozas más frescas quedan más lejos. | The water comes out at about two hundred and eight degrees Fahrenheit. That's why the cooler pools are farther away. | Thoroughly Travel; una sola fuente |
+| cop_dato_5 | 5 termales | Esta agua sale de la tierra tan caliente… ¡que echa humo! | This water comes out of the ground so hot… it steams! | vapor comprobado en `LUGARES_CAP2.md`; sin el número de grados: solo lo da una fuente |
 | cop_dato_6 | 6 río | Hace siglos, este río se llevó un pedazo de la Acrópolis. | Centuries ago, this river carried away a piece of the Acropolis. | Ricardo Agurcia en El Heraldo |
 | cop_dato_7 | 7 vuelo | Desde el dos mil once sueltan guaras en Copán… y ya nacen libres. | Since twenty eleven, macaws have been released in Copán… and now they're being born free. | Mongabay |
 | cop_dato_8 | 8 túnel | A Rosalila no la botaron: la enterraron con cuidado. Ricardo Agurcia la encontró en mil novecientos ochenta y nueve. | They didn't tear Rosalila down: they buried it with care. Ricardo Agurcia found it in nineteen eighty-nine. | EFE/E&N |
@@ -165,6 +165,7 @@ Verificados en `../LUGARES_CAP2.md` (sección 4). Los años van en letras porque
 **Sobre la Escalinata.** No decir "sin saber leerla" ni "nadie la puede leer": algo ya se leía, y hoy se ha recuperado buena parte del orden. `cop_libro_3` dice "imaginate" y no lo afirma de la Escalinata. No dar cifras de escalones ni de glifos: las fuentes no coinciden.
 
 ## 8. Música
+Ya copiada con los efectos a `borrador/snd/ruta/mus/` y `fx/`, con sus datos en `mus/loops.json` y `fx.json`.
 | Archivo (`mus/`) | Uso |
 |---|---|
 | tonada_mina_tarareo | la tararea Doña Mina o su mamá; seca, para mezclar |

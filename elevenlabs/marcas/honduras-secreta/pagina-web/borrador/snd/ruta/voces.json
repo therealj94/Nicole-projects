@@ -1702,14 +1702,14 @@
   "es": "¡Vos no entendés nada!",
   "en": "You don't understand a thing!",
   "dur_es": 1.79,
-  "dur_en": 1.74
+  "dur_en": 2.25
  },
  "cop_gz_8": {
   "who": "G",
   "es": "¡Ella me está esperando!",
   "en": "She's waiting for me!",
   "dur_es": 2.13,
-  "dur_en": 1.36
+  "dur_en": 1.9
  },
  "cop_gz_9": {
   "who": "G",
@@ -1828,7 +1828,7 @@
   "es": "¡Perrito!",
   "en": "Puppy!",
   "dur_es": 0.89,
-  "dur_en": 0.66
+  "dur_en": 1.21
  },
  "cop_ojo_flor": {
   "who": "C",
@@ -2149,10 +2149,10 @@
  },
  "cop_dato_5": {
   "who": "C",
-  "es": "El agua nace a unos noventa y ocho grados. Por eso las pozas más frescas quedan más lejos.",
-  "en": "The water comes out at about two hundred and eight degrees Fahrenheit. That's why the cooler pools are farther away.",
-  "dur_es": 6.13,
-  "dur_en": 6.08
+  "es": "Esta agua sale de la tierra tan caliente… ¡que echa humo!",
+  "en": "This water comes out of the ground so hot… it steams!",
+  "dur_es": 4.19,
+  "dur_en": 4.56
  },
  "cop_dato_6": {
   "who": "C",

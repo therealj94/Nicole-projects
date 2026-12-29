@@ -5,6 +5,36 @@
   "loop_end": 28.9829,
   "dur": 28.8829
  },
+ "carrera_gris": {
+  "bpm": 144,
+  "loop_start": 0.1,
+  "loop_end": 28.4251,
+  "dur": 28.3251
+ },
+ "copan_1": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_2": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_3": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_gris": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
  "feria": {
   "bpm": 120,
   "loop_start": 0.1,

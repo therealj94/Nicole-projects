@@ -147,5 +147,6 @@ if __name__=="__main__":
         for r in e.map(hacer,q): print(*r,flush=True)
     combos(); latidos()
     B=[k for k in F if F[k][5]]+['latido_loop']
-    J={p.stem:({"dur":round(len(leer(p))/SR-2*MARGEN,5),"loop":True,"loop_start":MARGEN,"loop_end":round(len(leer(p))/SR-MARGEN,5)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
+    V=json.loads((SND/"fx.json").read_text()); FC=set(json.loads((PAG/"ruta/copan/audio/fx.json").read_text()))   # los de Copán traen sus propios datos
+    J={p.stem:V[p.stem] if p.stem in FC and p.stem in V else ({"dur":round(len(leer(p))/SR-2*MARGEN,5),"loop":True,"loop_start":MARGEN,"loop_end":round(len(leer(p))/SR-MARGEN,5)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
     (SND/"fx.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))
