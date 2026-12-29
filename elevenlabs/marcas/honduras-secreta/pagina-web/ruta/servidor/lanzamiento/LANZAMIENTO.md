@@ -10,6 +10,7 @@
 | Primera persona real | Terminó Oak Ridge a las 22:07 y salió en el ranking |
 | Partida completa en el navegador, v17 y cuenta temporal | Bien, 22:18 a 22:28. Los tres lugares seguidos, con pago, cofre y ranking. Cuenta borrada, sin rastro |
 | Archivo 4 (corte del ranking) | Corrido una vez a las 22:28. Guardó 3 marcas y 4 carreras viejas; las nuevas se quedaron |
+| Vigilancia hasta las 23:27 | 3 carreras de una sola persona, todas en el ranking; ninguna rechazada |
 
 | Lugar | Misión | Enlace oculto | Archivo | Estado al 29 de diciembre |
 |---|---|---|---|---|
