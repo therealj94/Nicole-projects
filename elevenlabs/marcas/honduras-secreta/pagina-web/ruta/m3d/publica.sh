@@ -5,7 +5,7 @@ for m in "$@"; do case $m in tabla_*|sombrero_*) s=accesorios;; *) [ -f $m.py ] 
 python3 - $m $TMP/$m.txt $OUT <<'P'
 import sys, json, ast, os
 m, t, o = sys.argv[1:]; d = ast.literal_eval(open(t).read().strip().splitlines()[-1]); p = o+'/m3d.json'; j = json.load(open(p)) if os.path.exists(p) else {}
-j[m] = {'file': m+'.glb', 'tris': d['tris'], 'kb': round(os.path.getsize(f'{o}/{m}.glb')/1024), 'anims': d['anims'], 'size': d['size'], 'foot': 0, **({'nota': d['nota']} if 'nota' in d else {})}
+j[m] = {'file': m+'.glb', 'tris': d['tris'], 'kb': round(os.path.getsize(f'{o}/{m}.glb')/1024), 'anims': d['anims'], 'size': d['size'], 'foot': 0, **{k: d[k] for k in ('mojado', 'nota') if k in d}}
 open(p, 'w').write('{\n'+',\n'.join(json.dumps(k)+':'+json.dumps(v, ensure_ascii=False, separators=(',', ':')) for k, v in j.items())+'\n}\n'); print(m, j[m]['kb'], 'KB')
 P
 done

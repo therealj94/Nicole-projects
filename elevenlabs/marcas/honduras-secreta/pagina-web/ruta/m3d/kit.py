@@ -164,6 +164,7 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
         for sub in sorted(set(M.mat)):
             f = np.array(M.f, np.uint32)[mt == sub]; use, inv = np.unique(f, return_inverse=True); f = inv.reshape(-1, 3); tris += len(f)
             at = {'POSITION': buf((v[use] - piv).astype(np.float32), 34962, ty='VEC3', mm=True), 'NORMAL': buf(np.array(M.n, np.float32)[use], 34962, ty='VEC3'), 'TEXCOORD_0': buf(np.array(M.uv, np.float32)[use], 34962, ty='VEC2')}
+            if getattr(M, 'c', None) is not None: at['COLOR_0'] = buf(np.concatenate([np.clip(np.array(M.c)[use], 0, 1)*255, np.full((len(use), 1), 255)], 1).round().astype(np.uint8), 34962, 5121, 'VEC4'); acc[-1]['normalized'] = True
             if rig:
                 jw = [clean_w(M.w[i], idx) for i in use]
                 at['JOINTS_0'] = buf(np.array([a for a, _ in jw], np.uint8), 34962, 5121, 'VEC4'); at['WEIGHTS_0'] = buf(np.array([b for _, b in jw], np.float32), 34962, ty='VEC4')

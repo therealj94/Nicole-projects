@@ -2,6 +2,7 @@
 Se modela en píxeles de la hoja de vistas (y=672 es el suelo) y se escala a metros."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
+import mapas as mp_
 import cv2
 from scipy.ndimage import gaussian_filter, gaussian_filter1d, binary_erosion, binary_dilation, binary_fill_holes
 H = os.path.dirname(os.path.abspath(__file__)); S = 1.25 / 640; OUT = sys.argv[1] if len(sys.argv) > 1 else 'colmillin.glb'
@@ -122,16 +123,16 @@ EYT = eye; atlas[384:512, 768:800] = V(214, 178, 172); atlas[384:512, 768:800] *
 for s in (1, -1):
     d = nrm(V(.36*s, .0, -.93)); r0 = R0; Zc = d; Xc = nrm(np.cross((0, 1, 0), Zc)); Yc = np.cross(Zc, Xc); G = []; U = []
     for a in np.linspace(0, 1, 9)*pi*.62:
-        for b in np.linspace(0, 2*pi, 17): G.append(EY[s] + r0*(Zc*np.cos(a) + np.sin(a)*(Xc*np.cos(b) + Yc*np.sin(b)))); q = min(a/(pi/2), .98); U.append(((82 - np.cos(b)*q*78)/AT, (938 - np.sin(b)*q*78)/AT))
-    G = np.array(G); _, _, f = grid(G.reshape(9, 17, 3)); M.add(G, U, orient(G, f, EY[s][None]), 'eye_'+nm[s], n=nrm(G-EY[s]), mat=1)
+        for b in np.linspace(0, 2*pi, 23): G.append(EY[s] + r0*(Zc*np.cos(a) + np.sin(a)*(Xc*np.cos(b) + Yc*np.sin(b)))); q = min(a/(pi/2), .98); U.append(((82 - np.cos(b)*q*78)/AT, (938 - np.sin(b)*q*78)/AT))
+    G = np.array(G); _, _, f = grid(G.reshape(9, 23, 3)); M.add(G, U, orient(G, f, EY[s][None]), 'eye_'+nm[s], n=nrm(G-EY[s]), mat=1)
     G = [EY[s] + d*(r0+1.0)]; U = [(246/AT, 938/AT)]                               # pupila: casquete propio, crece y se encoge con la emoción
     for a_ in (.18, .35, .52):
         for b in np.linspace(0, 2*pi, 15)[:-1]: G.append(EY[s] + d*.8 + (r0+.1)*(d*np.cos(a_) + np.sin(a_)*(Xc*np.cos(b) + Yc*np.sin(b)))); U.append(((246 - np.cos(b)*76*a_/.52)/AT, (938 - np.sin(b)*76*a_/.52)/AT))
     G = np.array(G); f = [(0, 1+i, 1+(i+1) % 14) for i in range(14)] + [t for q in (0, 1) for i in range(14) for t in ((1+q*14+i, 15+q*14+i, 15+q*14+(i+1) % 14), (1+q*14+i, 15+q*14+(i+1) % 14, 1+q*14+(i+1) % 14))]; M.add(G, U, orient(G, np.array(f), EY[s][None]), 'pupil_'+nm[s], n=nrm(G-EY[s]), mat=1)
     # párpado: media cáscara que descansa arriba y atrás; al girar en -X cierra
-    pole = nrm(V(.25*s, .30, .92)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.8)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 15)] for a in np.linspace(.35, 1, 5)*pi*.53])
+    pole = nrm(V(.25*s, .30, .92)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.8)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 23)] for a in np.linspace(.35, 1, 5)*pi*.53])
     v, uv, f = grid(G, R(332, 860, 416, 1020, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lid_'+nm[s], mat=1)
-    pole = nrm(V(.25*s, -.20, .95)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.2)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 13)] for a in np.linspace(.5, 1, 4)*pi*.53]); v, uv, f = grid(G, R(332, 860, 416, 985, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lidb_'+nm[s], mat=1)
+    pole = nrm(V(.25*s, -.20, .95)); Xc = nrm(np.cross((0, 1, 0), pole)); Yc = np.cross(pole, Xc); G = np.array([[EY[s] + (r0+3.2)*(pole*np.cos(a) + np.sin(a)*(Xc*np.cos(b)+Yc*np.sin(b))) for b in np.linspace(0, 2*pi, 23)] for a in np.linspace(.5, 1, 4)*pi*.53]); v, uv, f = grid(G, R(332, 860, 416, 985, 3)); M.add(v, uv, orient(v, f, EY[s][None]), 'lidb_'+nm[s], mat=1)
 
 # ---------------- plumas del atlas ----------------
 pl = np.array(Image.open(H + '/ref/plumas.webp').convert('RGB')).astype(float)
@@ -225,7 +226,7 @@ for s in (1, -1):
 
 # ---------------- sombrero ----------------
 HK = 32; HC = rig.pos['hat']; tilt = rx(np.radians(7)); yy, xx = np.mgrid[0:512, 0:1024]
-wv = gaussian_filter(rng.normal(size=(512, 1024)), .7)*9 + np.sin(xx*pi/1.5)*2.2 + np.sin(yy*pi/1.5)*2.2 + gaussian_filter(rng.normal(size=(512, 1024)), 26)*150; cl = V(208, 184, 142) + wv[..., None]
+wv = gaussian_filter(rng.normal(size=(512, 1024)), .7)*8 + (np.sin(xx*pi/2+.6)*np.sin(yy*pi/2+.6))*9 + gaussian_filter(rng.normal(size=(512, 1024)), (.6, 5))*22 + gaussian_filter(rng.normal(size=(512, 1024)), (5, .6))*22 + gaussian_filter(rng.normal(size=(512, 1024)), 26)*150; cl = V(208, 184, 142) + wv[..., None]
 hat = cl.copy()
 def stitch(y, x0=0, x1=768):
     hat[y+2:y+4, x0:x1] *= .82; hat[y, x0:x1] *= .80; d = (np.arange(x0, x1) % 9) < 6; hat[y-1:y+1, x0:x1][:, d] = hat[y-1:y+1, x0:x1][:, d]*.4 + V(236, 224, 196)*.6
@@ -298,7 +299,21 @@ if __name__ == '__main__':
     import colmillin_anim as A
     lu = atlas[:512].mean(-1, keepdims=True); rn = np.random.default_rng(9); lo = sum(gaussian_filter(rn.normal(size=(AT, AT)), s_, mode='wrap')*s_*k_ for s_, k_ in ((22, 1.6), (6, .9), (1.4, .35))); lo = np.clip(1+lo*.055, .78, 1.2)[..., None]; atlas[:512] = (lu+(atlas[:512]-lu)*.86)*V(.95, .97, .97)*np.where(np.mgrid[0:512, 0:AT][1][..., None] < 1024, lo[:512], 1)
     msk = (atlas[384:512, 640:800]*0+1); atlas[868:, 448:704] = (atlas[868:, 448:704]*.9+8)*lo[868:, 448:704]
-    cara = cabeza()
+    TILES = [(0, 640+64*i, 256) for i in range(6)]+[(868, 448+64*i, 156) for i in range(4)]
+    for y_, x_, h_ in TILES: atlas[y_:y_+h_, x_:x_+64] *= (1+.10*(mp_.barbas(h_, 64, 46*h_//256)-.35))[..., None]              # raquis y barbas también en el color
+    cara = cabeza(); ca = np.array(cara).astype(float)
+    # ---- relieve y rugosidad del cuerpo y del sombrero ----
+    h = mp_.alto(atlas, 6.); h[512:868] *= 1.0; h[0:512, 0:640] *= 1.5
+    for y_, x_, h_ in TILES: h[y_:y_+h_, x_:x_+64] = mp_.barbas(h_, 64, 46*h_//256)*1.1
+    gr = gaussian_filter(np.random.default_rng(4).normal(size=(AT, AT)), 9); gr /= gr.std(); rg = np.full((AT, AT), .60)+.05*gr
+    for y_, x_, h_ in TILES: b_ = mp_.barbas(h_, 64, 46*h_//256); rg[y_:y_+h_, x_:x_+64] = .50-.07*b_+.04*gr[y_:y_+h_, x_:x_+64]
+    rg[384:512, 800:1024] = .62; rg[448:480, 992:1024] = .30; rg[480:512, 992:1024] = .25; rg[512:868] = .93; rg[868:, 0:440] = .9; rg[936:1024, 704:768] = .7
+    # ---- cabeza: piel, pico con reflejo, ojo húmedo ----
+    hc = mp_.alto(ca, 6.); hc[:578] *= 1.5; hc[580:850] = gaussian_filter(np.random.default_rng(6).normal(size=(270, AT)), (14, 1.0))*1.3+mp_.alto(ca, 5)[580:850]*.35; hc[852:, :424] = 0; hc[852:, 424:] *= .8
+    st = ca.max(-1)-ca.min(-1); rc = np.where(st > 95, .52, .58)+.04*gr; rc = gaussian_filter(rc, 1.5); rc[580:850, :500] = .27+.05*gr[580:850, :500]; rc[580:850, 512:] = .34+.05*gr[580:850, 512:]; rc[852:, :330] = .05; rc[852:, 330:424] = .42; rc[852:, 424:] = .85
+    NB, NC = mp_.normal(h, 1.5), mp_.normal(hc, 1.5); OB, OC = mp_.orm(rg), mp_.orm(rc)
+    for m_, o_ in zip((M, SB), mp_.sombra([M, SB])): o_ = o_[:, None]; m_.c = o_ + (1-o_)*V(.16, .05, .03)*.6          # sombra propia cálida bajo el ala del sombrero, cuello y alas
     im = Image.fromarray(np.clip(atlas, 0, 255).astype(np.uint8)); im.save(OUT.replace('.glb', '_atlas.png'))
-    MT = [{'name': 'colmillin', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .96}, 'extensions': {'KHR_materials_sheen': {'sheenColorFactor': [.15, .105, .08], 'sheenRoughnessFactor': .45}}}]; MT.append({**MT[0], 'name': 'colmillin_cara', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 1}, 'metallicFactor': 0, 'roughnessFactor': .62}, 'extensions': {}})
-    print({**glb(OUT, [('colmillin', M, 0), ('sombrero', SB, 0)], [im, cara], rig, A.clips(rig), 90, MT), 'nota': 'El sombrero es una malla aparte llamada sombrero: ocultarla (visible=false) para poner otro sombrero_*.glb colgado del hueso hat en la posición 0. Colgar tabla.glb del hueso board (posición 0): se inclina y cae con la animación. En vuelo la lleva en las patas; ocultarla si no se quiere. Una sola vez: jump 1.0 s, land .8, take_off 1.4 (termina donde empieza fly), fall_water 1.4 (termina bajo el agua), climb_board 2.4 (empieza en el agua), look_back 2.4, win 3.0. fall_water y climb_board traen su propio arco y su hundimiento: el motor debe dejar p.y en el nivel del agua.'})
+    def mt_(n, i, k, sh): return {'name': n, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': i}, 'metallicRoughnessTexture': {'index': i+4}, 'metallicFactor': 0, 'roughnessFactor': 1}, 'normalTexture': {'index': i+2, 'scale': k}, **({'extensions': {'KHR_materials_sheen': {'sheenColorFactor': sh, 'sheenRoughnessFactor': .4}}} if sh else {})}
+    MT = [mt_('colmillin', 0, .9, [.10, .06, .045]), mt_('colmillin_cara', 1, .7, None)]
+    print({**glb(OUT, [('colmillin', M, 0), ('sombrero', SB, 0)], [im, cara, NB, NC, OB, OC], rig, A.clips(rig), 90, MT), 'mojado': {'color': .74, 'roughness': .45, 'normal': .6, 'sheen': 0, 'secar_s': 7}, 'nota': 'Mojado: al salir del agua poner en los materiales de colmillin color=.74 (gris), roughness=.45, normalScale x.6 y sheen=0, y volver a 1/1/1 en unos 7 s (los mapas hacen el resto; ver mojado). El sombrero es una malla aparte llamada sombrero: ocultarla (visible=false) para poner otro sombrero_*.glb colgado del hueso hat en la posición 0. Colgar tabla.glb del hueso board (posición 0): se inclina y cae con la animación. En vuelo la lleva en las patas; ocultarla si no se quiere. Una sola vez: jump 1.0 s, land .8, take_off 1.4 (termina donde empieza fly), fall_water 1.4 (termina bajo el agua), climb_board 2.4 (empieza en el agua), look_back 2.4, win 3.0. fall_water y climb_board traen su propio arco y su hundimiento: el motor debe dejar p.y en el nivel del agua.'})
