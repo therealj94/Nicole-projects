@@ -38,6 +38,7 @@ const M={t0:performance.now(),video:{},salto:[],cuadros:0,ms:[]};window.MED=M;
 /* ---------- carga: elige el peso según el internet y baja el video entero ---------- */
 const IX=await fetch('data/ruta_real/indice.json?v='+Date.now()).then(r=>r.json()),TR=IX.tramos.find(q=>q.id===QS.get('tramo'))||IX.tramos.find(q=>q.id==='manglar');
 const D=await fetch(TR.json+'?v='+Date.now()).then(r=>r.json()),TX=D.texto||{},AMB=TX.ambiente||'pirata_manglar_loop';if(TX.titulo){document.title='Prueba: '+TX.titulo;document.querySelector('h1').textContent=TX.titulo;$('tx').textContent=TX.intro;if(TX.portada)$('capa').style.backgroundImage=`linear-gradient(#0000 35%,#060a08e6 85%),url(${TX.portada})`}
+const modo=t=>{let m=D.modo||'agua';for(const q of D.modos||[])if(t>=q[0])m=q[1];return m},seco=t=>modo(t)==='tierra';/* agua, tierra (muelle) o vuelo */
 const N=D.n,FPS=D.fps,HC=D.H,WV=D.W/D.Hp,FF=D.f/D.Hp; // todo en alturas de pantalla
 const bits=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),GA=bits(D.agua),GV=bits(D.vuelo),G=D.g; // rejillas de agua libre y de estorbo en el aire
 const celda=(A,k,x,z)=>{const i=Math.floor((x-G.x0)/G.dx),j=Math.floor((z-G.z0)/G.dz);if(i<0||i>=G.nx)return 1;if(j<0||j>=G.nz)return 0;const b=((k*G.nz+j)*G.nx+i);return A[b>>3]>>(b&7)&1};
@@ -188,7 +189,7 @@ function paso(dt){T+=dt;const t=ahora();fr=t*FPS;tV=t;const P=pose(fr),U=C.unifo
   p.vx+=((ob.x-p.x)*kk-p.vx*am)*dt;p.vx=cl(p.vx,-5.2,5.2);p.vz+=((ob.z-p.z)*18-p.vz*8)*dt;
   let nx=p.x+p.vx*dt,nz=p.z+p.vz*dt;tj=Math.max(0,tj-dt);roce=Math.max(0,roce-dt);gana=Math.max(0,gana-dt);
   if(p.y>0||p.vy>0){aireT+=dt;const pl=mant&&p.vy<1.2&&aireT<2.6;p.vy-=(pl?2.2:11)*dt;if(pl)p.vy=Math.max(p.vy,-.75);p.y=Math.min(2.3,p.y+p.vy*dt);if(pl)anim('glide',.25);else if(aireT>.45&&act===AC.take_off)anim('glide',.3);
-   if(p.y<=0){p.y=0;p.vy=0;anim('surf_idle',.18);trem=.3;if(t>D.muelle)suena('muelle_golpe',.9);else{salpica(nx,nz,26,.9);const[X,Z]=aMundo(P,nx,nz);anillo(X,Z,1);suena('salpica',.7)}}}
+   if(p.y<=0){p.y=0;p.vy=0;anim('surf_idle',.18);trem=.3;if(seco(t))suena('muelle_golpe',.9);else{salpica(nx,nz,26,.9);const[X,Z]=aMundo(P,nx,nz);anillo(X,Z,1);suena('salpica',.7)}}}
   if(D.muelle&&t>=D.muelle-.32&&t<D.muelle&&!p.mu){p.mu=1;if(p.y<.03)salta()}
   if(!gana){const bl=(x,z)=>p.y>1.25?aire(t,x,z):(agua(t,x-SU,z)||agua(t,x+SU,z)||agua(t,x,z+.35));
    if(bl(nx,nz)){let ok=0;for(const d of[.12,-.12,.25,-.25,.4,-.4,.6,-.6])if(!bl(nx+d,nz)){nx+=d;p.vx=d*5;ob.x=nx+d*.6;ok=1;break}
@@ -209,7 +210,7 @@ function paso(dt){T+=dt;const t=ahora();fr=t*FPS;tV=t;const P=pose(fr),U=C.unifo
  cxs=lerp(cxs,p.x*.14,1-Math.exp(-dt*3.2));const mg=Math.max(0,WV-an_)*.5;pan=lerp(pan,cl(p.x*FF/p.z*.55,-mg,mg),1-Math.exp(-dt*3));rol=lerp(rol,cl(-p.vx*.0045,-.018,.018),1-Math.exp(-dt*4));trem=Math.max(0,trem-dt*2.2);
  const tb=trem*trem*.006,yh=at(D.yh,fr);const ox=-pan+Math.sin(T*61)*tb,oy=Math.cos(T*53)*tb;R.domElement.style.transform=`rotate(${rol.toFixed(4)}rad) scale(${(1.004+Math.abs(rol)*1.15).toFixed(4)}) translateY(${(oy*100).toFixed(2)}%)`;
  cam.position.set(cxs,HC,0);cam.updateMatrixWorld();const E=cam.projectionMatrix.elements,n=.5,f=90,zr=6.5;const offx=(ox+FF*cxs/zr)*2/an_;E.fill(0);E[0]=2*FF/an_;E[5]=2*FF;E[8]=-offx;E[9]=-(1-2*yh);E[10]=-(f+n)/(f-n);E[11]=-1;E[14]=-2*f*n/(f-n);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
- U.ag.value=D.muelle?1-ss(D.muelle-.06,D.muelle+.1,t):1;U.o.value.set(ox,0);U.cx.value=cxs;U.yh.value=yh;U.an.value=an_;U.T.value=T%50;U.P.value.set(P.x%500,P.z%500,0,0);
+ U.ag.value=lerp(U.ag.value,modo(t)==='agua'?1:0,1-Math.exp(-dt*22));U.o.value.set(ox,0);U.cx.value=cxs;U.yh.value=yh;U.an.value=an_;U.T.value=T%50;U.P.value.set(P.x%500,P.z%500,0,0);
  /* luz del lugar, sacada del propio video */
  const cie=luz('cielo',t).clone(),sue=luz('suelo',t).clone(),fon=luz('fondo',t).clone(),la=luz('lados',t).clone();const br=.2126*cie.r+.7152*cie.g+.0722*cie.b;hemi.color.copy(cie).lerp(la,.35).multiplyScalar(2.9).addScalar(.055);hemi.groundColor.copy(sue).multiplyScalar(2.2).addScalar(.015);hemi.intensity=1.15;sol.color.copy(cie).multiplyScalar(3.2);sol.intensity=1;contra.color.copy(fon).multiplyScalar(4.5);contra.intensity=1;S.environmentIntensity=.12+br*.75;U.niebla.value.copy(fon).multiplyScalar(.75);const es_=cie.clone().lerp(fon,.4).multiplyScalar(1.5).addScalar(.05);U.luz.value.copy(es_).lerp(new T3.Color(1,1,1).multiplyScalar(es_.r*.33+es_.g*.34+es_.b*.33),.6);gM.uniforms.c.value.copy(es_).multiplyScalar(1.1);
  {const m=la.clone().multiplyScalar(.45).add(cie.clone().multiplyScalar(.3)).add(sue.clone().multiplyScalar(.25)),l=.21*m.r+.72*m.g+.07*m.b+1e-4;m.multiplyScalar(1/l);U.tono.value.setRGB(lerp(1,m.r,.38),lerp(1,m.g,.38),lerp(1,m.b,.38)).multiplyScalar(1.24+.62*(1-ss(.03,.2,br0)))}
@@ -220,10 +221,10 @@ function paso(dt){T+=dt;const t=ahora();fr=t*FPS;tV=t;const P=pose(fr),U=C.unifo
  /* la Chatarra de Don Guazalo adelante */
  const gi=D.guazalo[cl(Math.round(t*G.hz),0,D.guazalo.length-1)];chm.x=lerp(chm.x,gi[0],1-Math.exp(-dt*2.5));chm.z=gi[1];CH.position.set(chm.x,Math.sin(T*2.6)*.05-.08,-chm.z);CH.rotation.set(Math.sin(T*2.1)*.02,(chm.x-gi[0])*.12,Math.sin(T*1.7)*.035);CH.visible=t<D.fin+1;mc.update(dt);mg_.update(dt);faro.material.opacity=.7+.25*Math.sin(T*5);
  matriz(mundo,P);matriz(mundoW,P);
- const tr=t+T*1e-9;{const[X,Z]=aMundo(P,p.x,p.z-.7);es.pon(X,Z,tw(),est==='juega'&&p.y<=.03&&!(t>D.muelle)?.75+vel*.25:0,P.a+Math.atan2(p.vx,8));const[a,b]=aMundo(P,chm.x,chm.z-1.6);ec.pon(a,b,tw(),t>D.muelle-.6?0:1,P.a)}es.act(tw());ec.act(tw());
+ const tr=t+T*1e-9;{const[X,Z]=aMundo(P,p.x,p.z-.7);es.pon(X,Z,tw(),est==='juega'&&p.y<=.03&&!seco(t)?.75+vel*.25:0,P.a+Math.atan2(p.vx,8));const[a,b]=aMundo(P,chm.x,chm.z-1.6);ec.pon(a,b,tw(),seco(t+.6)?0:1,P.a)}es.act(tw());ec.act(tw());
  som.position.set(p.x,.001,-p.z);const ks=1/(1+p.y*1.1);som.scale.setScalar(.5*(1+p.y*.35));sm.uniforms.k.value=ks*(est==='cae'?0:1);sm.uniforms.e.value=est==='juega'&&p.y<=.03?.8+Math.abs(p.vx)*.12:0;sm.uniforms.T.value=T%20;somC.position.set(chm.x,.001,-chm.z);somC.material.uniforms.e.value=.8;somC.material.uniforms.T.value=T%20;somC.visible=CH.visible;an.forEach(o=>{o.e+=dt;o.visible=o.e<2.2;o.material.uniforms.e.value=o.e});
  /* gotas: rocío de la tabla */
- if(est==='juega'&&p.y<=.03&&!(t>D.muelle)&&Math.random()<dt*(16+Math.abs(p.vx)*13)){const l=Math.abs(p.vx)>.8?Math.sign(p.vx):Math.random()<.5?1:-1;gota(p.x-l*.05+l*.28,.05,p.z+rn(-.8,.7),l*rn(.6,1.7)+p.vx*.35,rn(.7,1.9)*(1+Math.abs(p.vx)*.12),-rn(1,3),rn(.13,.36),rn(.3,.6),Math.random()<.7)}
+ if(est==='juega'&&p.y<=.03&&!seco(t)&&Math.random()<dt*(16+Math.abs(p.vx)*13)){const l=Math.abs(p.vx)>.8?Math.sign(p.vx):Math.random()<.5?1:-1;gota(p.x-l*.05+l*.28,.05,p.z+rn(-.8,.7),l*rn(.6,1.7)+p.vx*.35,rn(.7,1.9)*(1+Math.abs(p.vx)*.12),-rn(1,3),rn(.13,.36),rn(.3,.6),Math.random()<.7)}
  go.forEach((g,i)=>{if(g.v>0){g.v-=dt;g.vy-=9.8*dt;g.x+=g.vx*dt;g.y+=g.vy*dt;g.z+=(g.vz-(g.y>.02?1.2:5))*dt;if(g.y<0){g.y=0;g.vy=0;g.vx*=.8}g.s*=1+dt*1.3}gA4.setXYZW(i,g.s||0,g.v>0?Math.min(1,g.v/g.v0*1.7)*.85:0,g.k||0,g.a||0);_m.makeTranslation(g.x||0,g.y||0,-(g.z||5));gI.setMatrixAt(i,_m)});gA4.needsUpdate=true;gI.instanceMatrix.needsUpdate=true;
  sube('tabla_loop',est==='juega'&&p.y<=.03?.28+Math.abs(p.vx)*.05:0);sube('planeo_suave_loop',est==='juega'&&p.y>.3?.4:0);
  pinta()}
