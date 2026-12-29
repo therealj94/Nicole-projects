@@ -19,4 +19,8 @@ def guarda(c):
     json.dump(x, open(f + '.mos', 'w'), ensure_ascii=False, indent=1); os.replace(f + '.mos', f)
 g['guarda'] = guarda; exec(compile(s, C + '/montar.py', 'exec'), g)
 g['VOC'].update(json.load(open(A + '/../audio/voces.json'))); assert all(k.startswith('mos_') for k in g['EDL'])
+if os.environ.get('SOLO_AUDIO'):                       # sin intermedios: la imagen se toma del video ya publicado
+    for k in sys.argv[3:] or g['EDL']:
+        v = f"{g['W']}/{k}_v.mp4"
+        if not os.path.exists(v): g['ff']('-i', f"{g['OUT']}{k}_es.mp4", '-map', '0:v', '-c', 'copy', v)
 g['main']()
