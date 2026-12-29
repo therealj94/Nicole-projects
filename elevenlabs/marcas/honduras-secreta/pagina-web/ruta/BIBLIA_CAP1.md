@@ -3,6 +3,8 @@
 Este archivo manda. Si un equipo necesita cambiar un id o un nombre, lo cambia aquí y avisa.
 
 ## La historia
+> **Manda `HISTORIA_CORAZON.md`.** El giro y las escenas de abajo quedan reemplazados por ese archivo.
+
 **El Corazón de Jade** (fantasía) guarda la luz de Honduras. La noche de una feria en Roatán, **Don Guazalo** lo roba, se le resbala y el Corazón estalla en **6 pedazos** que cruzan el cielo hacia seis lugares. Los colores empiezan a apagarse. Colmillín sale tras ellos.
 
 **Colmillín:** valiente, bromista, algo presumido; habla catracho ("púchica", "macizo", "vos", "cipotes").
@@ -33,7 +35,7 @@ Archivos: `borrador/vid/ruta/<id>.mp4` + `<id>.jpg` (póster y respaldo) + audio
 - `c1_final` (10–12 s, después de M5): el primer pedazo encaja y vuelve el color; Don Guazalo, tirado haciéndose el muerto, abre un ojo y susurra; una sombra enorme pasa sobre la selva. Corte a negro.
 
 ## Voces: `borrador/snd/ruta/<id>_<es|en>.mp3` y `borrador/snd/ruta/voces.json` = `{id:{who,es,en,dur_es,dur_en}}`
-C = Colmillín (`5rpOswWClIYBLr0xKelj`). G = Don Guazalo (`pmbvTcigLSLJPZPWD6QD`, "Profesor Quirk": nasal, excéntrica y teatral, español latino; la misma en ES y EN).
+C = Colmillín (`5rpOswWClIYBLr0xKelj`). G = Don Guazalo (`Qhbp8SQ9mTHPRWTDOvBm`, voz diseñada "Don Guazalo - Ruta Catracha", ronca y malvada con gracia, elegida por la usuaria; la misma en ES y EN).
 
 **Cinemáticas**
 - `c1_ap_1` C: "Dicen que Honduras tiene un corazón… y que brilla más que el sol."
