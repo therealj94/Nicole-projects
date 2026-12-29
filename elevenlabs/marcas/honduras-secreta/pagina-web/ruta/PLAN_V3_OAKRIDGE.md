@@ -66,3 +66,6 @@ Referencia: anuncio de un juego de surf por un río de selva (`<scratchpad>/refe
 Hasta decidir, no gastar más tiempo en pulir geometría del pueblo.
 
 ## 10. Tramo nuevo de piratas: `ruta/PIRATAS_OAKRIDGE.md`
+
+## 11. Tierra con el mismo realismo (tercer video de la usuaria)
+Referencia: `<scratchpad>/referencia_tierra.jpg` (carrito entre piedras mojadas; cámara baja, rampas, túnel, huellas). Propuesta: **Copán Ruinas en mototaxi**, calles de piedra después de la lluvia. Cuadro meta: `ruta/lugares/muestra_real_copan.jpg` (imagen de ambiente, no una calle exacta). En el juego, el mototaxi va más pequeño para ver el camino. Se decide después de la prueba del manglar.
