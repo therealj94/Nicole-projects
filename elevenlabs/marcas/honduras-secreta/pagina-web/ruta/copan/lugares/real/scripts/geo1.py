@@ -9,6 +9,16 @@ def plano(d):
         m,b=np.polyfit(ya,ca,1);r=np.abs(ca-m*ya-b);k=r<max(np.percentile(r,75),.05);ya,ca=ya[k],ca[k]
     return m,-b/m
 P=np.array([plano(np.load(f'd/{i+1:04d}.npy').astype('f4')) for i in range(N)]);np.save('plano_crudo.npy',P)
+# velo: donde el vapor o la niebla tapan todo (cfg "velo": contraste minimo) la profundidad no sirve; se pone piso liso siguiendo el plano de los cuadros vecinos
+import json,os
+VEL=np.zeros(N,bool);CV=json.load(open('cfg.json')).get('velo') if os.path.exists('cfg.json') else None
+if CV:
+    q=[]
+    for i in range(N):g=cv2.resize(cv2.imread(f'f/{i+1:04d}.jpg',0),(216,384)).astype('f4');q.append((g-cv2.GaussianBlur(g,(0,0),6))[200:].std())
+    VEL=np.convolve(np.array(q)<CV,np.ones(5),'same')>0;j=np.arange(N);P=np.c_[[np.interp(j,j[~VEL],P[~VEL,c]) for c in(0,1)]].T
+    for i in j[VEL]:
+        s_=np.load(f'd/{i+1:04d}.npy').shape;y=(np.arange(s_[0])+.5)*H/s_[0];np.save(f'd/{i+1:04d}.npy',np.repeat((P[i,0]*np.maximum(y-P[i,1],1))[:,None],s_[1],1).astype('f2'))
+    print('velo',j[VEL])
 from scipy.ndimage import median_filter,gaussian_filter1d
 m=gaussian_filter1d(median_filter(P[:,0],5,mode='nearest'),1.5,mode='nearest');yh=gaussian_filter1d(median_filter(P[:,1],15,mode='nearest'),6,mode='nearest')
 
@@ -39,5 +49,5 @@ for i in range(1,N):
         for _ in range(12):
             s=np.linalg.lstsq(A*wt[:,None],Bv*wt,rcond=None)[0];r=np.abs(A@s-Bv);wt=1/np.sqrt(1+(r/1.0)**2)/np.sqrt(1+(r/1.0)**2)
     R.append([*s,len(x),np.median(r) if len(x)>12 else 99]);g0=g;Z0=iz(i)
-R=np.array(R);np.save('mov.npy',R)
+R=np.array(R);R[VEL[1:]|VEL[:-1],5]=99;np.save('mov.npy',R)
 for k in range(0,N-1,12):print(k,'vel m/s %.1f giro %.2f lat %.2f n %d err %.2f'%tuple(np.median(R[k:k+12]*[24*0+0,0,0,0,0,0]+0,0)[:0]) if 0 else (k,(np.median(R[k:k+12,2])*24).round(2),(np.median(R[k:k+12,0])*24*57).round(1),(np.median(R[k:k+12,3])*24).round(2),int(np.median(R[k:k+12,4])),np.median(R[k:k+12,5]).round(2)))

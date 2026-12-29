@@ -4,12 +4,15 @@ from scipy.ndimage import median_filter,gaussian_filter1d as gf
 R=np.load('mov.npy');P=np.load('plano.npy');F=1536/2/np.tan(np.radians(73.7/2));malo=(R[:,5]>3)|(R[:,4]<40);import os;malo=malo&~np.load('suelo_ok.npy') if os.path.exists('suelo_ok.npy') else malo;v=(np.hypot(R[:,2],R[:,3]) if json.load(open('cfg.json')).get('modo')=='vuelo' else R[:,2]).copy();i=np.arange(len(v));v[malo]=np.interp(i[malo],i[~malo],v[~malo]);v=gf(median_filter(v,9,mode='nearest'),2.5,mode='nearest')*24
 N=len(v)+1;print('vel',v[::12].round(1),'malos',i[malo])
 import json;CF=json.load(open('cfg.json'));LO,HI=CF.get('vel',[6.9,9.4]);TOPE=CF.get('tope',[[0,14,40,N-42,N-14,N-1],[7.1,7.1,HI,HI,7,7]]);TOPE[0]=[x if x>=0 else N-1+x for x in TOPE[0]]
+PASO=CF.get('paso')  # paso directo: [[cuadros],[cuantos avanza]] (negativos desde el final)
+if PASO:PASO[0]=[x if x>=0 else N-1+x for x in PASO[0]]
 FIN=int(os.environ.get('FIN',N-1));vo=gf(np.minimum(np.clip(v,LO,HI),np.interp(i,TOPE[0],TOPE[1])),10,mode='nearest');pos=[0.];
 while pos[-1]<FIN-1:
-    a=int(pos[-1]);s=float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.7));pos.append(pos[-1]+min(s,5))
+    a=int(pos[-1]);s=float(np.interp(pos[-1],*PASO)) if PASO else float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.7));pos.append(pos[-1]+min(s,5))
 pos=np.array(pos[:-1]);
 if os.path.exists('yhf.npy'):np.save('yhf.npy',np.interp(pos,np.arange(N),np.load('yhf.npy')))
 if os.path.exists('hz.npy'):np.save('hz.npy',np.interp(pos,np.arange(N),np.load('hz.npy')))
+if PASO:CF.pop('paso')
 if CF.get('modos'):CF['modos']=[[round(float(np.interp(a*24,pos,np.arange(len(pos)))/24),2),b] for a,b in CF['modos']];json.dump(CF,open('cfg.json','w'),ensure_ascii=False)
 print('cuadros',len(pos),len(pos)/24,'s; paso max',np.diff(pos).max());np.save('pos.npy',pos)
 os.makedirs('f2',exist_ok=True);os.makedirs('d2',exist_ok=True);dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM);gx,gy=np.meshgrid(np.arange(864,dtype='f4'),np.arange(1536,dtype='f4'));ca={}

@@ -80,19 +80,21 @@ Segundos y velocidades de la tabla son la propuesta original; **lo que duran de 
 ## 7. Tramos animados
 | Tramo | Dura (s) | Cuidado al poner cosas |
 |---|---|---|
-| `cop_calle` | 9.1 | Libre de 4 m o más |
+| `cop_calle` | 8.8 | Libre de 4 m o más |
 | `cop_parque` | 15.1 | Angosto (2 a 3,2 m) de 4 a 7 s y de 12 s al final (2,2 m) |
 | `cop_girasoles` | 14.3 | Todo angosto: 2 a 2,8 m |
-| `cop_cafetal` | 15.3 | Angosto: 2 a 2,6 m de 0 a 4,5 s; unos 3 m después |
-| `cop_termales` | 6.2 | Nada dentro de las pozas |
-| `cop_vado` | 9.9 | Agua a 0,3 s, tierra a 2,1 s, despega a 5,6 s (ahí, 1,6 m) |
+| `cop_cafetal` | 18.5 | Angosto: 2,2 a 2,8 m de 0 a 5,5 s; unos 3 a 4 m después. Neblina de 4,4 a 7,4 s (cerrada de 5,4 a 6,2): nada en el suelo ahí |
+| `cop_termales` | 15.0 | Vapor cerrado de 0,8 a 1,7 s y de 8,2 a 10,4 s; medio, de 4 a 5,4 s: nada ahí ni al salir. Muy angosto (1,2 a 1,8 m) de 2 a 4,2 s, entre pozas. Lo mejor para contar: 2 a 4 s y 6 a 8 s |
+| `cop_vado` | 9.9 | Neblina de 3,7 a 5,5 s. Agua a 0,3 s, tierra a 2,1 s, despega a 5,6 s (ahí, 1,6 m) |
 | `cop_vuelo` | 12.2 | Puerta de piedra de 8,2 a 10,5 s: nada ahí |
 | `cop_tunel` | 8.8 | Pasillo de unos 3 m; sale a la luz a 7,9 s |
 | `cop_plaza` | 8.3 | Callejón 0-3,3 s; césped 3,3-7,3 s; después, vacío |
-| `cop_regreso` | 14.5 | Solo mototaxi; curva hacia 5 s |
-| **Total** | **114** | |
+| `cop_regreso` | 9.2 | Solo mototaxi; libre de 5 m o más |
+| **Total** | **121** | |
 
-**Licencias del video.** La puerta en el montículo por la que se entra al túnel y la salida directa a la cancha son **ficción**: el túnel real no conecta así. La estela frente a la Escalinata se compuso para que sea la misma en todas las tomas. En el regreso, la calle pasa junto a una casa con leña y luz muy parecida a la de la cocina; no es la de Doña Mina.
+**Uniones (medidas cuadro a cuadro).** Los ocho pasos de calle a plaza empalman: el último cuadro de un tramo y el primero del siguiente son el mismo lugar, con la misma luz y altura. Plaza > regreso es un corte y lleva cinemática. Lo brusco estaba dentro: se quitó el frenón al final de la calle, se hizo una toma puente de girasoles a cafetal y se suavizó con neblina la salida del vado.
+
+**Licencias del video.** La puerta en el montículo por la que se entra al túnel y la salida directa a la cancha son **ficción**: el túnel real no conecta así. La estela frente a la Escalinata se compuso para que sea la misma en todas las tomas.
 
 ## Fuentes
 1. penn.museum/sites/expedition/the-excavation-of-the-hieroglyphic-stairway-at-copan
