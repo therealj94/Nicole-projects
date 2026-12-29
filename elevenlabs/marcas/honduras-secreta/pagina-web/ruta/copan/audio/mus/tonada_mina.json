@@ -1,0 +1,144 @@
+{
+ "compas": "3/4",
+ "bpm": 76,
+ "tono": "fa mayor; queda abierta sobre do",
+ "melodia": [
+  {
+   "t": 0,
+   "midi": 69,
+   "tiempos": 1
+  },
+  {
+   "t": 1,
+   "midi": 67,
+   "tiempos": 0.5
+  },
+  {
+   "t": 1.5,
+   "midi": 65,
+   "tiempos": 0.5
+  },
+  {
+   "t": 2.0,
+   "midi": 69,
+   "tiempos": 1
+  },
+  {
+   "t": 3.0,
+   "midi": 72,
+   "tiempos": 2
+  },
+  {
+   "t": 5.0,
+   "midi": 69,
+   "tiempos": 1
+  },
+  {
+   "t": 6.0,
+   "midi": 70,
+   "tiempos": 1
+  },
+  {
+   "t": 7.0,
+   "midi": 69,
+   "tiempos": 0.5
+  },
+  {
+   "t": 7.5,
+   "midi": 67,
+   "tiempos": 0.5
+  },
+  {
+   "t": 8.0,
+   "midi": 70,
+   "tiempos": 1
+  },
+  {
+   "t": 9.0,
+   "midi": 69,
+   "tiempos": 3
+  },
+  {
+   "t": 12.0,
+   "midi": 65,
+   "tiempos": 1
+  },
+  {
+   "t": 13.0,
+   "midi": 67,
+   "tiempos": 0.5
+  },
+  {
+   "t": 13.5,
+   "midi": 69,
+   "tiempos": 0.5
+  },
+  {
+   "t": 14.0,
+   "midi": 70,
+   "tiempos": 1
+  },
+  {
+   "t": 15.0,
+   "midi": 74,
+   "tiempos": 2
+  },
+  {
+   "t": 17.0,
+   "midi": 72,
+   "tiempos": 1
+  },
+  {
+   "t": 18.0,
+   "midi": 69,
+   "tiempos": 1
+  },
+  {
+   "t": 19.0,
+   "midi": 70,
+   "tiempos": 1
+  },
+  {
+   "t": 20.0,
+   "midi": 67,
+   "tiempos": 1
+  },
+  {
+   "t": 21.0,
+   "midi": 67,
+   "tiempos": 3
+  }
+ ],
+ "acordes": [
+  "F",
+  "F",
+  "Gm",
+  "F",
+  "Bb",
+  "Bb",
+  "F",
+  "C7"
+ ],
+ "final_que_resuelve": [
+  [
+   [
+    69,
+    1
+   ],
+   [
+    67,
+    1
+   ],
+   [
+    64,
+    1
+   ]
+  ],
+  [
+   [
+    65,
+    3
+   ]
+  ]
+ ]
+}

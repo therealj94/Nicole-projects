@@ -1,0 +1,180 @@
+{
+ "abejas_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "abejas_pasan": {
+  "dur": 1.48,
+  "loop": false
+ },
+ "cafetal_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "caldera_revienta": {
+  "dur": 3.4,
+  "loop": false
+ },
+ "cocina_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "empedrado_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "girasoles_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "girasoles_roza": {
+  "dur": 1.15,
+  "loop": false
+ },
+ "gris_avanza_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "guacamayas_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "guacamayas_vuelan": {
+  "dur": 1.33,
+  "loop": false
+ },
+ "jade_debil": {
+  "dur": 1.74,
+  "loop": false
+ },
+ "llanta_charco": {
+  "dur": 0.88,
+  "loop": false
+ },
+ "mercado_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mototaxi_arranca": {
+  "dur": 2.8,
+  "loop": false
+ },
+ "mototaxi_bocina": {
+  "dur": 0.78,
+  "loop": false
+ },
+ "mototaxi_cae": {
+  "dur": 1.08,
+  "loop": false
+ },
+ "mototaxi_derrape": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "mototaxi_dosruedas": {
+  "dur": 1.83,
+  "loop": false
+ },
+ "mototaxi_frena": {
+  "dur": 1.6,
+  "loop": false
+ },
+ "mototaxi_marcha_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "mototaxi_ralenti_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "mototaxi_rapido_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "mototaxi_salta": {
+  "dur": 1.39,
+  "loop": false
+ },
+ "piedra_golpe": {
+  "dur": 0.74,
+  "loop": false
+ },
+ "piedra_moler": {
+  "dur": 2.8,
+  "loop": false
+ },
+ "piedras_ruedan": {
+  "dur": 1.65,
+  "loop": false
+ },
+ "rama_azota": {
+  "dur": 0.7,
+  "loop": false
+ },
+ "rio_cruza": {
+  "dur": 2.76,
+  "loop": false
+ },
+ "rio_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
+ "termales_burbuja": {
+  "dur": 1.21,
+  "loop": false
+ },
+ "termales_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "tierra_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "toldo_rebota": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "tunel_entra": {
+  "dur": 1.6,
+  "loop": false
+ },
+ "tunel_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
+ "vapor_chorro": {
+  "dur": 1.4,
+  "loop": false
+ }
+}
