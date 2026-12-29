@@ -136,37 +136,43 @@ Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `le
 - **Pieza `ptabla_oak_ridge`:** ahora se llama "Tabla cayuco / Cayuco board".
 - `extra.el` (`"jade" | "olla"`): se puede mandar sin error, pero todavía no se guarda.
 
-## Oak Ridge con fondo real (`?ruta=3`): mediciones y propuesta, SIN APLICAR
-Medido el 29 de diciembre sobre 126ba00: 120 carreras simuladas (40 por nivel), sin cines, más 6 con trayectoria pasadas por el servidor en transacciones deshechas. El jugador simulado recoge casi todo el jade, así que su estilo siempre topa el máximo; hay que confirmar con personas. **La 1-1 en producción sigue con los valores de la V3 (`?ruta=2`).**
+## Lanzamiento: Oak Ridge real (1-1) y Copán (2-1), SIN APLICAR
+`?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Hasta ese día el juego sigue con `m:null`, y la 1-1 de producción conserva los valores de la V3.
 
-| Nivel | Tiempo del jugador simulado | Hoy en el servidor | Propuesta: `guazalo_ms` / `jade_ms` | Propuesta: bronce, plata, oro, jade |
-|---|---|---|---|---|
-| explorador | 133–150 s | todos bronce, jade imposible | 150000 / 140000 | 0, 8000, 8300, 8500 |
-| aventurero | 124–161 s | todos oro, jade imposible | 140000 / 128000 | 0, 9300, 9700, 10050 |
-| leyenda | 116–157 s | todos oro, jade imposible | 130000 / 120000 | 0, 10500, 11100, 11450 |
+### Números para `medido` y para el servidor
+Medidos con 192 carreras simuladas del juego con postales y escondites (96 por lugar), más las 240 anteriores sin ellos. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `style_max` 3000, 4500 y 6000. `max_ms` 600000. Falta confirmarlos con personas.
 
-- **Límites:** `min_ms` 75000 y `max_ms` 600000 no rechazan a nadie. Propuesta: `min_ms` 90000. `style_max` (3000, 4500, 6000) queda igual.
-- **Los 10663 puntos** de la prueba (2:35.0) salen del `gz` local (237534): el servidor de hoy daría 6709, bronce. Con los valores locales de `ruta3.js` (`Z(...)`) las 120 carreras sacan jade. Al llegar `levels`, esos valores se reemplazan solos; conviene igualarlos a esta tabla.
-- **`?ruta=2` y `?ruta=3` no pueden compartir la 1-1 a la vez:** mezclarían ranking, medallas y tramos. Los valores se cambian el día que la 3 reemplace a la 2.
+| Lugar | Nivel | Tiempo simulado | `gz` / `jade` | `med` | `min_ms` |
+|---|---|---|---|---|---|
+| Oak Ridge | explorador | 132–150 s | 150000 / 140000 | 0, 8400, 8900, 9500 | 90000 |
+| Oak Ridge | aventurero | 124–161 s | 140000 / 128000 | 0, 9700, 10300, 11050 | 90000 |
+| Oak Ridge | leyenda | 116–158 s | 130000 / 120000 | 0, 10900, 11700, 12450 | 90000 |
+| Copán | explorador | 105–122 s | 130000 / 108000 | 0, 8400, 9700, 10050 | 68000 |
+| Copán | aventurero | 96–120 s | 118000 / 99000 | 0, 9700, 11200, 11500 | 68000 |
+| Copán | leyenda | 88–105 s | 106000 / 90000 | 0, 11100, 12550, 12900 | 68000 |
 
-### Escondites propuestos
-Mismo orden que las listas del servidor. `t` = segundo del video del tramo. Mínimo = 85 % de la llegada más rápida medida en cualquier nivel. No se ponen en la bahía porque su video se repite.
+El jugador simulado principiante saca casi siempre plata, el bueno oro, y el jade pide ir rápido y juntar casi todas las postales.
 
-| Boleto | Tramo, `t` | Llegada más rápida | Mínimo | | Cofre | Tramo, `t` | Llegada más rápida | Mínimo |
-|---|---|---|---|---|---|---|---|---|
-| 0 | canales 6 | 11,3 s | 9 | | 0 | canales 13 | 16,7 s | 14 |
-| 1 | canales 21 | 22,8 s | 19 | | 1 | manglar 17 | 54,9 s | 46 |
-| 2 | boca 8 | 33,2 s | 28 | | 2 | arrecife 17 | 71,2 s | 60 |
-| 3 | manglar 11 | 50,3 s | 42 | | 3 | vuelo 20 | 89,7 s | 76 |
-| 4 | arrecife 14 | 68,9 s | 58 | | | | | |
-| 5 | vuelo 13 | 83,4 s | 70 | | | | | |
+### Escondites (orden de `esconde`)
+Mínimo = 85 % de la llegada más rápida medida. Si el juego cambia un tramo o un segundo, hay que volver a medir.
 
-`gold_at` = `[9,19,28,42,58,70]`, `chest_at` = `[14,46,60,76]`, `cacao_at` vacío. Los mínimos vigentes no bloquean a nadie en este recorrido, solo quedan flojos. Falta que el equipo del juego ponga lado y altura (`x`, `h`) sin chocar con los peligros.
+| Lugar | Boleto: tramo y segundo → mínimo | Cofre → mínimo |
+|---|---|---|
+| Oak Ridge | canales 6 → 9, canales 21 → 19, boca 8 → 28, manglar 11 → 42, arrecife 14 → 58, vuelo 13 → 70 | canales 13 → 14, manglar 17 → 46, arrecife 17 → 60, vuelo 20 → 76 |
+| Copán | parque 4,6 → 8, girasoles 7,3 → 19, cafetal 8,4 → 30, vado 5,6 → 43, vuelo 5,6 → 49, regreso 9,5 → 71 | parque 10,6 → 12, girasoles 5,3 → 18, cafetal 5,2 → 28, regreso 11,6 → 73 |
 
-### Lo que falta en `ruta3` para conectarse
-1. `m:'1-1'` en `ruta3-oakridge.js`.
-2. `traza(ms)`: hoy no existe, y sin trayectoria la victoria **no entra al ranking ni paga medallas ni objetivos**. Las coordenadas del mundo vuelven a cero en cada tramo y contarían como saltos. Sirve usar el recorrido: `p = s / s final × 10000`, `x` = lado, `y` = alto, `z` = −`s` (en cm), giro 0. Así probadas, las 6 trayectorias entraron al ranking.
-3. `sorpresas(x)`: hoy no existe, así que no se dibuja boleto, cofre ni cacao.
-4. `metas()`: devuelve vacío; ninguno de los 4 objetivos se puede cumplir. Casas, vuelo rasante y gato son del recorrido anterior: decir cuáles quedan o cuáles se cambian.
-5. Postales: `descubre:/^$/` las apaga; así no se completa el álbum ni se gana la Tabla cayuco.
-6. `lost.seg` llega de 1 a 13 y el servidor tiene 4 nombres. Al cambiar: `segs` = La llegada, Los canales, Las casas, El muelle, La boca, El manglar, El laberinto, El barco hundido, El arrecife, La ola, El vuelo, La vuelta, La bahía.
+`cacao_at` va vacío: el cacao dorado usa los escondites del cofre.
+
+### Objetivos y postales
+Los ids de objetivo empiezan con `o` y los de postal con `m`; la base rechaza otros.
+
+| Lugar | Objetivos (tokens, una vez) | Postales |
+|---|---|---|
+| Oak Ridge | `o11_sin_caer` 4, `o11_aros` 3, `o11_rayo` 3, `o11_marcas` 5 (secreto) | `m1_lancha`, `m1_pilotes`, `m1_corredor`, `m1_mangle`, `m1_arrecife` |
+| Copán | `o21_sin_caer` 4, `o21_aros` 3, `o21_rampas` 3, `o21_flores` 5 (secreto) | `m21_girasoles`, `m21_cafe`, `m21_rio`, `m21_guaras`, `m21_escalinata` |
+
+### Derrotas
+`lost.seg` va de 1 a 13 en Oak Ridge y de 1 a 11 en Copán (la Escalinata cuenta como tramo propio, el 10). El servidor ya tendrá esos nombres para el panel.
+
+### Orden y capítulos
+Copán pide haber terminado Oak Ridge y "Capítulos abiertos" en 2; si no, responde "Primero termina la misión 1-1" o "Ese capítulo todavía no está abierto". Ranking del lugar: `ruta_race_board('2-1', nivel)`; del capítulo: `ruta_race_board('c2', 'todos')`.
