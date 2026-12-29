@@ -124,7 +124,7 @@ def clean_w(w, idx):
     it = sorted(w.items(), key=lambda k: -k[1])[:4]; t = sum(x for _, x in it) or 1
     j = [idx[k] for k, _ in it]; x = [v / t for _, v in it]
     return j + [0]*(4-len(j)), x + [0.]*(4-len(x))
-def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
+def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None, padres=None):
     """parts: (nombre, Mesh, material[, pivote]); con rig van en piel; sin rig, un nodo por pieza"""
     B = bytearray(); bv = []; acc = []
     def buf(a, tgt=None, ct=5126, ty='SCALAR', mm=False):
@@ -164,7 +164,7 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
         for sub in sorted(set(M.mat)):
             f = np.array(M.f, np.uint32)[mt == sub]; use, inv = np.unique(f, return_inverse=True); f = inv.reshape(-1, 3); tris += len(f)
             at = {'POSITION': buf((v[use] - piv).astype(np.float32), 34962, ty='VEC3', mm=True), 'NORMAL': buf(np.array(M.n, np.float32)[use], 34962, ty='VEC3'), 'TEXCOORD_0': buf(np.array(M.uv, np.float32)[use], 34962, ty='VEC2')}
-            if getattr(M, 'c', None) is not None: at['COLOR_0'] = buf(np.concatenate([np.clip(np.array(M.c)[use], 0, 1)*255, np.full((len(use), 1), 255)], 1).round().astype(np.uint8), 34962, 5121, 'VEC4'); acc[-1]['normalized'] = True
+            if getattr(M, 'c', None) is not None: at['COLOR_0'] = buf(np.concatenate([np.clip(np.array(M.c)[use][:, :4], 0, 1)*255, np.full((len(use), 4-min(4, np.shape(M.c)[1])), 255)], 1).round().astype(np.uint8), 34962, 5121, 'VEC4'); acc[-1]['normalized'] = True
             if rig:
                 jw = [clean_w(M.w[i], idx) for i in use]
                 at['JOINTS_0'] = buf(np.array([a for a, _ in jw], np.uint8), 34962, 5121, 'VEC4'); at['WEIGHTS_0'] = buf(np.array([b for _, b in jw], np.float32), 34962, ty='VEC4')
@@ -173,13 +173,16 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
         if rig: nd['skin'] = 0
         elif piv.any(): nd['translation'] = piv.tolist()
         g['nodes'].append(nd); g['scenes'][0]['nodes'].append(len(g['nodes'])-1)
+    if padres and not rig:                                                    # {pieza: pieza madre}: cuelga unas piezas de otras sin moverlas
+        nm = {p[0]: (i, np.asarray(p[3], float) if len(p) > 3 else np.zeros(3)) for i, p in enumerate(parts)}; rs = {i: nm[n][1]-(nm[padres[n]][1] if n in padres else 0) for n, (i, _) in nm.items()}
+        for h, m_ in padres.items(): i, k = nm[h][0], nm[m_][0]; g['nodes'][i]['translation'] = rs[i].tolist(); g['nodes'][k].setdefault('children', []).append(i); g['scenes'][0]['nodes'].remove(i)
     if clips:
         g['animations'] = []
         for c in clips:
             n = max(2, int(round(c.dur * c.fps)) + 1); ts = np.linspace(0, c.dur, n).astype(np.float32); fr = [c.fn(k / (n-1)) for k in range(n)]
             an = {'name': c.name, 'samplers': [], 'channels': []}; ti = buf(ts, mm=True)
             for bi, b in enumerate(rig.names if rig else [p[0] for p in parts]):
-                rest = (rig.pos[b] - (rig.pos[rig.par[b]] if rig.par[b] else 0)) if rig else np.asarray(parts[bi][3] if len(parts[bi]) > 3 else (0, 0, 0), float)
+                rest = (rig.pos[b] - (rig.pos[rig.par[b]] if rig.par[b] else 0)) if rig else rs[bi] if padres else np.asarray(parts[bi][3] if len(parts[bi]) > 3 else (0, 0, 0), float)
                 R = [f.get(b) for f in fr]
                 Q = np.array([(r[0] if isinstance(r, tuple) else r) if r is not None else V(0, 0, 0, 1) for r in R], np.float32)
                 Tn = np.array([rest + (r[1] if isinstance(r, tuple) and r[1] is not None else 0) for r in R], np.float32)
