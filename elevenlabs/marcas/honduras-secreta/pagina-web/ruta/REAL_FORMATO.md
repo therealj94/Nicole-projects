@@ -71,5 +71,13 @@ Versión liviana para el celular: `vid/ruta_n/*.mp4` (576 de ancho, `lig.sh id b
 Mismo formato. Ids `isl_we_1..3` (West End), `isl_gu_1..3` (Guanaja), `isl_pg_1..3` (Punta Gorda), `isl_ut_1..3` (Utila). Cada parada es una sola toma continua: el paso de un tramo a otro ocurre dentro de la imagen (rama, loma, bruma o burbujas), sin velo aparte.
 - Punta Gorda: la bruma ya viene en la toma al final de 1, al inicio de 2 y a la mitad de 2. El agua cercana siempre se ve. Ahí no van peligros.
 - Utila: la zambullida ocupa el final de 2 y el inicio de 3. Bajo el agua no hay fondo ni choques: la profundidad es un plano vacío y todo lo que se esquiva lo pone Juego.
+- **Estado: los doce tramos están hechos y en git, en pausa hasta cerrar los tres primeros capítulos.** No están montados en el juego.
+
+| Parada | Dura (s) | Modo | Cuidado |
+|---|---|---|---|
+| West End 1 · 2 · 3 | 11,1 · 7,9 · 9,9 | agua | 1: muelle a la derecha de 2,1 a 2,8 s, 4,6 m libres |
+| Guanaja 1 · 2 · 3 | 10,9 · 22,6 · 11,0 | vuelo | 2: se pasa entre pinos de 8,5 a 9 s y de 11,1 a 12,2 s |
+| Punta Gorda 1 · 2 · 3 | 8,6 · 10,9 · 7,0 | agua | bruma: 1 desde 6,6 s; 2 de 0 a 1,2 s y de 6,3 a 8,2 s |
+| Utila 1 · 2 · 3 | 11,4 · 19,9 · 25,3 | agua; 3 vuelo (bajo el agua) | 2: burbujas desde 19,1 s, conviene pasar ahí al 3. 3: vacío, hay que ponerle vida |
 
 Cómo se hace un tramo: `ruta/lugares/real/scripts/` (orden: `junta`, `prof_todo` o `prof_rapido`, `geo1`, `ritmo`, `arma.sh`).
