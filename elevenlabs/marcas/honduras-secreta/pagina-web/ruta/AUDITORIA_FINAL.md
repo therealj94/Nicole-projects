@@ -15,6 +15,7 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 | Bloquea | Durante la carrera | Si el teléfono quita el dibujo 3D y no lo devuelve en 7 s, saca del juego | C: `ruta-reglas.js` 226 | Juego | Avisado |
 | Bloquea | Durante la carrera | Si el video del lugar muere, la carrera queda congelada sin aviso | C: `ruta3.js` 253 | Juego | Avisado |
 | Bloquea | "Otra vez" | Si falla al reabrir el tramo puede quedar quieto sin mensaje | C: `ruta3.js` 225 | Juego | Avisado |
+| Bloquea | Oak Ridge, final (`oak_color`), español e inglés | Las voces de Miss Ivy, Junior y los vecinos suenan 7,2 s antes de su imagen y su subtítulo, encima de Don Guazalo | Medido comparando cada grabación con la mezcla: Junior suena en 9,87 s y su subtítulo e imagen van en 17,05 s | Audio | Avisado |
 | Importante | Al abrir | Una descarga colgada deja "Preparando el viaje…" sin límite | C: `baja()` en `ruta3-fondo.js` | Juego | Avisado |
 | Importante | Historia seguida | Los tramos bajados se guardan en memoria y hay varios videos abiertos a la vez; riesgo de que Chrome cierre la pestaña | C: falta medirlo en un teléfono | Juego | Avisado |
 | Importante | Botón atrás del teléfono | No pausa: en una corrida la carrera siguió y en otra salió de la página | R, más código: el juego no escucha ese botón | Juego | Avisado |
@@ -40,12 +41,13 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 - Obstáculos de Oak Ridge y Copán: en los tres niveles, los que cierran el paso se pueden saltar; los demás dejan hueco. Es cálculo, no juego con dedo.
 - Oak Ridge 360x640 en español y Copán 740x360 en inglés: menú, objetivos, el viaje, mandar la app al fondo, perder, reintentar y pantalla final. El botón de pausa funcionó en Copán; en Oak Ridge el toque no entró en 4 s con el equipo cargado y hay que repetirlo.
 - No se encontró "chivo" en los textos.
+- Subtítulos contra audio de las 17 escenas de Oak Ridge y Copán, español e inglés: el texto coincide con lo que se oye. El único fallo de tiempo grave es `oak_color`. Los acentos del voseo ("aguantá", "llevátelo") hay que confirmarlos de oído: la transcripción no los distingue bien.
 
 ## A medias o sin comprobar
 - Ninguna carrera completa de principio a fin: el equipo se quedó sin memoria. La más larga llegó al arrecife de Oak Ridge.
 - Teléfono real, memoria real, fluidez y qué sacó del juego a la usuaria.
 - La Mosquitia dentro del juego y las voces nuevas de Nely y Apawsa.
-- Subtítulos contra audio: solo el prólogo y el robo de Oak Ridge.
+- Subtítulos contra audio de La Mosquitia.
 - Práctica con dedo, "Seguir donde iba", mala conexión a media carrera, 360x726, 390x844, sonido apagado, movimiento reducido y lector de pantalla.
 - El niño junto a Rosa en la portada y la versión liviana del cierre.
 - Las fuentes históricas están anotadas en los documentos; no se volvieron a abrir.
@@ -53,7 +55,7 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 
 ## Matriz de botones y gestos
 
-**Estado: preparada, sin correr.** Se corre en Oak Ridge, Copán y La Mosquitia, en español e inglés, a 360x640, 390x844 y 740x360. En todas las pantallas se revisa además: botones de 40 px o más, sin encimarse ni salirse, y un solo idioma.
+**Estado: preparada, sin correr.** Se corre en Oak Ridge, Copán y La Mosquitia, en español e inglés, a 360x640, 390x844 y 740x360. En todas las pantallas se revisa además: botones de 44 px o más, sin encimarse ni salirse, y un solo idioma.
 
 | Pantalla | Botón o gesto | Qué debe pasar | Prueba |
 |---|---|---|---|
@@ -83,7 +85,7 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 | Ganar | Otra vez, Nivel | Reinicia, va al menú | ganar; "Otra vez" a mano |
 | Ganar | Lo que descubrí, Ranking, Próximo lugar | Abre su hoja y se cierra | ganar |
 | El viaje | Tocar un lugar abierto | Abre ese lugar | a mano |
-| Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | a mano |
+| Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
 **Situaciones**
 
