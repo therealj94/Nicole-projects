@@ -299,6 +299,180 @@
   "dur": 0.44,
   "loop": false
  },
+ "mos_eco_abajo": {
+  "dur": 2.11,
+  "loop": false
+ },
+ "mos_eco_arriba": {
+  "dur": 1.51,
+  "loop": false
+ },
+ "mos_eco_arriba_1": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "mos_eco_der": {
+  "dur": 1.55,
+  "loop": false
+ },
+ "mos_eco_izq": {
+  "dur": 1.55,
+  "loop": false
+ },
+ "mos_silbo_abajo": {
+  "dur": 1.21,
+  "loop": false
+ },
+ "mos_silbo_apawsa": {
+  "dur": 2.9,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_arriba": {
+  "dur": 0.61,
+  "loop": false
+ },
+ "mos_silbo_arriba_1": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "mos_silbo_der": {
+  "dur": 0.65,
+  "loop": false
+ },
+ "mos_silbo_izq": {
+  "dur": 0.65,
+  "loop": false
+ },
+ "mos_silbo_medio": {
+  "dur": 1.7,
+  "loop": false
+ },
+ "mos_silbo_nely": {
+  "dur": 3.0,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa": {
+  "dur": 3.3,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa_jade": {
+  "dur": 3.9,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa_lejos": {
+  "dur": 4.0,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
  "mototaxi_arranca": {
   "dur": 2.8,
   "loop": false
