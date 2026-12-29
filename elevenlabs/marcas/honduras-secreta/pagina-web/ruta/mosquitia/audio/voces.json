@@ -68,8 +68,8 @@
   "who": "Dulce",
   "es": "Señor… vamos amarrados.",
   "en": "Sir… we're still tied up.",
-  "dur_es": 2.06,
-  "dur_en": 2.16
+  "dur_es": 1.8,
+  "dur_en": 1.8
  },
  "mos_capitan_3": {
   "who": "Apawsa",
@@ -82,7 +82,7 @@
   "who": "G",
   "es": "¡La olla de mi mamá SÍ!",
   "en": "Use my mama's POT!",
-  "dur_es": 2.32,
+  "dur_es": 1.6,
   "dur_en": 1.6
  },
  "mos_olla_2": {
@@ -173,7 +173,7 @@
   "who": "Nely",
   "es": "Ese silbido no es de Apawsa.",
   "en": "That whistle isn't Apawsa's.",
-  "dur_es": 2.16,
+  "dur_es": 2.79,
   "dur_en": 1.96,
   "por_aprobar": true
  },

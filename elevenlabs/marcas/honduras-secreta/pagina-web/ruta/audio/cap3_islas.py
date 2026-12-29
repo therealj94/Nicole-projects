@@ -25,9 +25,9 @@ mos_encuentro_3|Don Guazalo|serious, quiet, listening|5|Aquí adentro hay un pap
 mos_encuentro_4|Dulce|decided|1.8|La casa de Nely está río abajo.|Nely's house is downriver.
 mos_encuentro_5|Colmillín|excited, setting off|1.5|Entonces, ¡río abajo!|Downriver, then!
 mos_capitan_1|Don Guazalo|pompous, self-important|1.2|Yo capitaneo.|I'm the captain.
-mos_capitan_2|Dulce|dry, patient, deadpan|1.8|Señor… vamos amarrados.|Sir… we're still tied up.
+mos_capitan_2|Dulce|dry, deadpan, brisk|1.8|Señor… vamos amarrados.|Sir… we're still tied up.
 mos_capitan_3|Apawsa|proud, a little embarrassed|3|No puedo evitarlo. Así se baja este río.|Can't help it. That's how you ride this river.
-mos_olla_1|Don Guazalo|heroic ridiculous shout|1.6|¡La olla de mi mamá SÍ!|Use my mama's POT!
+mos_olla_1|Don Guazalo|very fast heroic shout, urgent, ridiculous|1.6|¡La olla de mi mamá SÍ!|Use my mama's POT!
 mos_olla_2|Colmillín|puzzled|1.8|¿Y la olla no era sagrada?|Wasn't that pot sacred?
 mos_olla_3|Don Guazalo|very quiet, tender, hugging it|0.9|Por eso.|That's why.
 mos_piedras_1|Dulce|whispers, respectful|2.8|Aquí se pasa calladito. Y no se toca.|We pass quietly here. And we don't touch.
@@ -99,7 +99,7 @@ isl_mesa_2|very soft, tender
 isl_mesa_3|holding back tears, tiny joke, quiet""".strip().splitlines())
 for r in json.loads((PAG/"ruta/islas/cine/voces_islas.json").read_text()): T[r["id"]]=(r["quien"],DI[r["id"]],float(r["max_s"]),r["es"],r["en"])
 QUEDO={"mos_olla_3":-20,"mos_piedras_1":-20,"mos_piedras_2":-20,"mos_muerto_2":-20,"mos_miedo_1":-19,"mos_miedo_3":-19,"mos_miedo_4":-19,"mos_miedo_5":-18,"mos_voz_1":-19,"mos_voz_2":-21,"mos_voz_3":-18,"mos_color_1":-19,"mos_contesta_1":-18,"mos_encuentro_3":-18,"isl_gu_entra_5":-20,"isl_gu_entra_4":-19,"isl_gu_cierra_3":-19,"isl_mesa_2":-19,"isl_mesa_3":-19,"isl_ut_entra_4":-19,"isl_ut_cierra_1":-18,"isl_we_cierra_1":-18}
-ACENTO={"Pues agarrá el":"Pues, agarrá… el","Callate":"Calláte","Perdoname":"Perdonáme","Hacelo":"Hacélo","contalo":"contálo","soltalas":"soltálas","Traeme":"Traéme","1797":"mil setecientos noventa y siete","el 12 de":"el doce de","SÍ!":"sí!","POT!":"pot!"}
+ACENTO={"no es de Apawsa":"no es… de Apáusa","Señor… vamos":"Señor, vamos","Sir… we":"Sir, we","Pues agarrá el":"Pues, agarrá… el","Callate":"Calláte","Perdoname":"Perdonáme","Hacelo":"Hacélo","contalo":"contálo","soltalas":"soltálas","Traeme":"Traéme","1797":"mil setecientos noventa y siete","el 12 de":"el doce de","SÍ!":"sí!","POT!":"pot!"}
 K.NU["es"].update({"1797":"mil setecientos noventa y siete","12 ":"doce "}); K.NU["en"].update({"1797":"seventeen ninety seven","12th":"twelfth","'98":"ninety eight","98":"ninety eight","3 ":"three "})
 TONO={"Samuel":175,"Apawsa":285,"Nely":315,"Dulce":225}   # para que un personaje no cambie de altura entre frases
 def dicho(t):
@@ -143,15 +143,28 @@ def loro(x):
     """la voz de Don Guazalo sacada por una guacamaya: más aguda, nasal y con aspereza"""
     b=subprocess.run(["ffmpeg","-v","error","-f","f32le","-ac","1","-ar",str(SR),"-i","-","-af","rubberband=pitch=1.42:formant=preserved,highpass=f=380,equalizer=f=1700:width_type=q:w=1.1:g=7,lowpass=f=6500","-f","f32le","-"],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout
     y=np.frombuffer(b,np.float32).astype(float); t=np.arange(len(y))/SR; y=y/np.abs(y).max(); return np.tanh(2.2*y*(1+.28*np.sin(2*np.pi*46*t)))
+def aprieta(x,mx=.14):
+    """recorta pausas internas largas"""
+    w=int(.01*SR); n=len(x)//w; r=np.sqrt((x[:n*w].reshape(n,w)**2).mean(1)); q=r<r.max()*.03; o=[]; i=0; k=int(mx/.01)
+    while i<n:
+        j=i
+        while j<n and q[j]==q[i]: j+=1
+        if q[i] and j-i>k: h=k//2; a=x[i*w:(i+h)*w].copy(); b=x[(j-h)*w:j*w].copy(); a*=np.linspace(1,0,len(a)); b*=np.linspace(0,1,len(b)); o+=[a,b]
+        else: o.append(x[i*w:j*w])
+        i=j
+    return np.concatenate(o)
+APRIETA=("mos_contesta_1_es",)   # toma 8 fija: es donde «de Apawsa» se oye separado
 def hacer(a):
     i,l=a; q,d,mx,es,en=T[i]; R=[]
+    ap=f"{a[0]}_{a[1]}" in APRIETA
     for n in range(int(os.environ.get("TOMAS","8"))):
-        R+=toma(i,l,n); m=max(R,key=lambda r:r["nota"])
+        R+=[r for r in toma(i,l,n) if not ap or n==8] or ([dict(nota=-9,s=0,d=99)] if not R else [])
+        m=max(R,key=lambda r:r["nota"])
         if n>=int(os.environ.get("MIN","3")) and m["s"]>=.95 and m["d"]<=mx: break
-    x=m["x"]
+    x=aprieta(m["x"]) if ap else m["x"]
     if i=="mos_tercero_1": x=loro(x)
     if len(x)/SR>mx:
-        k=min(1.18,len(x)/SR/mx); x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ac","1","-ar",str(SR),"-i","-","-af",f"rubberband=tempo={k:.4f}","-f","f32le","-"],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
+        k=min(1.12 if ap else 1.18,len(x)/SR/mx); x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ac","1","-ar",str(SR),"-i","-","-af",f"rubberband=tempo={k:.4f}","-f","f32le","-"],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
     x=recorta(x); escribir(nivela(fundido(x-x.mean()),QUEDO.get(i,-16),.82),SND/f"{i}_{l}.mp3",64)
     if VZ[q][5]: shutil.copy(SND/f"{i}_en.mp3",SND/f"{i}_es.mp3")
     return "%-18s %s %-13s %-5s stt %.2f voz %.2f tono %d %.2f/%.1fs %s| %s"%(i,l,q,m["n"],m["s"],m["h"],m["f"],len(x)/SR,mx,"LARGO " if len(x)/SR>mx+.05 else "",m["t"])
