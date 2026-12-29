@@ -45,7 +45,7 @@ def mov(x):
         if v: f.append(v)
     return 12*np.log2(np.percentile(f,90)/np.percentile(f,10)) if len(f)>5 else 0
 # tomas descartadas: «cállate/perdóname» (tú) en vez de voseo, o «pana» mal dicho
-# mos_tercero_2: toma 27, cortada de «Vení para acá. … Ya sos pana. … Ya sos de aquí.» porque suelta no se entendía
+# mos_tercero_2: toma 58, cortada de «No tengás pena. Ya sos pana. Ya sos de aquí.» porque suelta no se entendía. mos_tercero_1: toma 11. Voseo medido: en «callate/perdoname/quitate» el tono SUBE a la 2.a sílaba (en «cállate» baja)
 FUERA={*(f"mos_tercero_2_{n}" for n in (0,2,3,4,8,10,11,13,14,15,16)),"mos_prologo_1_1","mos_prologo_1_3","mos_prologo_1_6","mos_prologo_1_2","mos_color_1_0","mos_color_1_2","mos_color_1_3","mos_tercero_1_0","mos_tercero_1_6","mos_tercero_1_7","mos_piedras_2_3","mos_piedras_2_6"}
 def elige():
     A=json.loads(AC.read_text()) if AC.exists() else {}; J=json.loads((SND/"voces.json").read_text()); PR=json.loads((D/"prefijo.json").read_text()) if (D/"prefijo.json").exists() else {}
