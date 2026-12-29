@@ -50,3 +50,29 @@
 .r2-paso{position:absolute;inset:0;z-index:8;display:grid;align-content:center;justify-items:center;gap:8px;padding:28px;color:#fff;text-align:center;background:#1c2a2a center/cover;animation:r2in .45s}.r2-paso small{font-size:16px;opacity:.9}.r2-paso b{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}.r2-paso p{margin:0;font-size:16px}.r2-paso i{height:36px}.r2-paso h2{margin:0;color:#fff;font-size:32px;line-height:1.1;font-weight:680}
 .r2-lv.tres button.on{background:#ffffff2e;color:#fff;box-shadow:inset 0 0 0 2px #f3d9a4}
 .r2-menu{background:linear-gradient(#0d1a1a1a,#0d1a1a8c 20%,#0d1a1acc 60%,#0d1a1af2)}.r2-menu h2,.r2-menu p{text-shadow:0 1px 10px #0009}
+
+.r2-mom{position:absolute;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;padding:28px;text-align:center;color:#fff;font-size:20px;font-weight:700;background:#0c1818d9}
+.r2-roto{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35;padding:6px 6px 6px 14px;border-radius:14px;background:#0c1818a8}.r2-roto .r2-l{flex:none;min-height:44px;padding:0 12px}
+
+.r2-ps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.r2-ps i{aspect-ratio:4/3;border-radius:7px;background-color:#ffffff14;filter:grayscale(1) brightness(.45)}.r2-ps i.si{filter:none}
+.r2-paso{overflow:auto;align-content:safe center}.r2-alb{width:min(420px,100%);max-height:38vh;overflow:auto;text-align:left;background:#0c1818b8;border-radius:16px;padding:14px 16px;display:grid;gap:10px;touch-action:pan-y}.r2-alb h3{margin:0;font-size:17px}.r2-alb p{margin:0;font-size:14px}.r2-alb .r2-ob{font-size:14.5px;line-height:1.4;text-align:left}
+
+/* sonido, subtítulos e idioma: en el menú y en la pausa */
+.nosub .r2-sub{display:none}
+.r2-aj{display:flex;justify-content:center;gap:8px;width:100%}
+.r2-aj button{flex:1 1 0;min-width:0;min-height:52px;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px;border:0;border-radius:14px;background:#ffffff1c;color:#fff;font:600 13px/1.15 inherit;font-family:inherit;cursor:pointer}
+.r2-aj button[aria-pressed=false]{background:#ffffff0d;color:#ffffffb8}
+.r2-aj svg{width:22px;height:22px;fill:currentColor}.r2-aj .t{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r2-aj b{font-size:15px;line-height:22px}
+.r2w button{touch-action:manipulation}.r2-l:active,.r2-aj button:active,.r2-lv button:active,.r2-pz:active{opacity:1;background:#ffffff2e;border-radius:14px}
+/* al perder o al llegar no queda un texto viejo detrás de los botones */
+.r2-lose:not([hidden])~.r2-sub,.r2-end:not([hidden])~.r2-sub,.r2w:has(.r2-end:not([hidden])) .r2-sub{opacity:0}
+.r2-hoja>div>[data-a=cierra].r2-b{position:sticky;bottom:0;z-index:1;flex:none}
+.r2-l{min-height:46px;min-width:46px}
+.r2w:has(.r2-end:not([hidden])) .r2-pop,.r2w:has(.r2-end:not([hidden])) .r2-pt{opacity:0!important}
+.r2w:has(.r2-menu:not([hidden])) .r2-tu,.r2w:has(.r2-end:not([hidden])) .r2-tu{display:none}
+@keyframes r2ojo{0%,100%{transform:none}35%{transform:scale(1.14);background:#00000066}}.r2-l.ojo{animation:r2ojo .6s;border-radius:14px}
+.r2w:has(.r2-lose:not([hidden])) .r2-sub,.r2w:has(.r2-lose:not([hidden])) .r2-card{opacity:0!important}
+.r2-tb button{min-height:46px}
+.r2-paso{grid-auto-rows:max-content}
+@media(orientation:landscape) and (max-height:500px){.r2-paso{align-content:start;gap:6px;padding:16px 28px 0}.r2-alb{max-height:none;overflow:visible;width:min(560px,100%)}.r2-paso b{font-size:26px}.r2-paso h2{font-size:24px}.r2-paso .r2-b{position:sticky;bottom:10px;z-index:1;width:min(420px,100%)}.r3 .r2-av{top:60px;font-size:21px}.r2-card{left:12px;top:70px;max-width:220px;transform:translateY(-8px)}.r2-card.on{transform:none}.r3 .r2-si{top:44%}}

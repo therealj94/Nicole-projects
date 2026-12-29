@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2V='11',RUTA3V='15',RUTAQ=/[?&]ruta=([1-4]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':'oak';
+const RUTAV='3',RUTA2V='12',RUTA3V='16',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
 /* el juego que se abre para todos es el de fondo real (js/ruta3.js: Oak Ridge y Copán). La primera versión (js/ruta.js) solo queda en ?ruta=1 y mientras el interruptor esté apagado */
 const rutaVieja=()=>/[?&]ruta=1\b/.test(location.search)&&!(RUS&&RUS.on);
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
@@ -178,7 +178,8 @@ function close(){if(!root)return;stopGame();music(null);root.classList.remove('o
 function back(){if($('gmSheet').classList.contains('on')){sheet(false);return}if(cur){if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
 function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
 const MED=['','🥉','🥈','🥇'];
-function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
+let HP=0,HX=0,HL=0;/* HP: cuántas entradas de más hay en el historial para atajar el «atrás» del teléfono */
+function lobby(){stopGame();if(HP){const n=HP;HP=0;HX=1;try{history.go(-n)}catch(e){HX=0}}setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
  b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
   ${lg?`<p class="gm-note">${T('¡Cada partida suma tokens! Supera tu récord.','Every game adds tokens! Beat your record.')}</p>`
@@ -246,16 +247,20 @@ function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){ni
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia,ruta:Ruta})[g](p,G)}
 /* puente con js/ruta.js: carga el juego 3D al abrirlo y le presta sonido, servidor, resultado y boleto dorado */
 function Ruta(p,G){const VIEJA=rutaVieja();let real=null,dead=false;music(null);acx();document.body.classList.add('gmRuta');
+ /* el gesto «atrás» del teléfono abre la pausa en vez de sacar de la app */
+ if(!VIEJA){if(!HL){HL=1;addEventListener('popstate',()=>{if(HX){HX=0;return}if(!HP)return;HP--;if(cur&&cur.id==='ruta')back()})}/* tres de reserva, puestas con el toque: el teléfono salta las que se agregan sin tocar, y así varios «atrás» seguidos tampoco sacan */p.onpointerdown=()=>{if(cur&&cur.id==='ruta')try{while(HP<3){history.pushState({hsJuego:1},'');HP++}}catch(e){}}}
  const my={id:'ruta',stop(){dead=true;real&&real.stop();document.body.classList.remove('gmRuta')},pause(){real&&real.pause()},key(e){real&&real.key(e)},back(){return !!(real&&real.back())},get _g(){return real}};
- const fail=m=>{if(dead)return;dead=true;real&&real.stop();document.body.classList.remove('gmRuta');p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_dizzy_h.webp" alt=""><b>${m||T('Tu teléfono no pudo abrir este juego en 3D','Your phone could not open this 3D game')}</b><p>${T('Podés jugar los otros mientras tanto.','You can play the other games meanwhile.')}</p><button type="button" class="gm-cta">${t('Otros juegos')}</button></div>`;p.querySelector('button').onclick=()=>{pop();lobby()}};
- const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:g=>ranking(g,'week'),lobby:()=>lobby(),abierto:()=>!!(RUS&&RUS.on),capitulos:()=>(RUS&&RUS.chapters)||1,lugar:k=>{LUG=k;play('ruta')},toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),
+ const fail=m=>{if(dead)return;dead=true;real&&real.stop();document.body.classList.remove('gmRuta');p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_dizzy_h.webp" alt=""><b>${m||T('Tu teléfono no pudo abrir este juego en 3D','Your phone could not open this 3D game')}</b><p>${T('Podés jugar los otros mientras tanto.','You can play the other games meanwhile.')}</p><button type="button" class="gm-cta" data-r>${T('Reintentar','Try again')}</button><button type="button" class="gm-link" data-o>${t('Otros juegos')}</button></div>`;p.querySelector('[data-r]').onclick=()=>{pop();play('ruta')};p.querySelector('[data-o]').onclick=()=>{pop();lobby()}};
+ const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:g=>ranking(g,'week'),lobby:()=>lobby(),abierto:()=>!!(RUS&&RUS.on),capitulos:()=>(RUS&&RUS.chapters)||1,lugar:k=>{LUG=k;play('ruta')},toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),tap:()=>H().play&&H().play('tap'),sonido:()=>{const b=document.getElementById('sndBtn');b&&b.click();drawMus()},idioma:l=>H().setLang&&H().setLang(l),
   warm(){try{warmSnd()}catch(e){}acx()},track(m){try{H().track('ruta_mision',m)}catch(e){}},setPts(n){H().setPts(n)},refresh(){loadState()},goldDue(s){if(goldDue('ruta',s)){GOLD.spawned=true;return true}return false},goldGot,
   oro:d=>{if(BO())setTimeout(()=>BO().celebrate(d),1200)},
   result(G2,res,again,extra){if(dead)return;result(G,res,again,extra)}};
  if(!VIEJA&&!$('ruta2Css')){const l=document.createElement('link');l.id='ruta2Css';l.rel='stylesheet';l.href='css/ruta2.css?v='+RUTA2V;document.head.appendChild(l)}
  if(!$('rutaCss')){const l=document.createElement('link');l.id='rutaCss';l.rel='stylesheet';l.href='css/ruta.css?v='+RUTAV;document.head.appendChild(l)}
  p.innerHTML=`<div class="gm-rmsg"${!VIEJA?` style="position:absolute;inset:0;color:#fff;background:linear-gradient(#0c18184d,#0c18184d),url(img/ruta/inicio_${LUG}.webp?v=${RUTA3V}) center/cover"`:''}><img src="${P}c_happy_h.webp" alt=""><b>${T('Preparando el viaje…','Getting the trip ready…')}</b></div>`;
- (VIEJA?import('./ruta.js?v='+RUTAV):Promise.all([import('./ruta3.js?v='+RUTA3V+(LUG==='copan'?'&m=copan':'')),RUS||loadRuta()]).then(q=>q[0])).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(navigator.onLine===false?T('Necesitás conexión para abrir este juego','You need a connection to open this game'):null)});
+ /* la red del teléfono falla de a ratos: se insiste antes de darse por vencido */
+ const otra=(f,n)=>f(3-n).catch(e=>{if(dead||n<=0)throw e;return new Promise(r=>setTimeout(r,(4-n)*1500)).then(()=>otra(f,n-1))}),mod=(k,i)=>import('./ruta3.js?v='+RUTA3V+(k==='oak'?'':'&m='+k)+(i?'&i='+i:''));
+ (VIEJA?import('./ruta.js?v='+RUTAV):Promise.all([otra(i=>mod(LUG,i),3),RUS||loadRuta()]).then(q=>{/* el código de los otros lugares se trae ya: si sale una versión nueva a media historia, no se mezclan */if(RUTAQ)setTimeout(()=>['oak','copan','mosquitia'].forEach(k=>mod(k).catch(()=>{})),4000);return q[0]})).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(T('No se pudo cargar el juego: la conexión está fallando','The game could not load: the connection is failing'))});
  return my}
 
 

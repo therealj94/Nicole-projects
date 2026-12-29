@@ -3427,9 +3427,9 @@
  "mos_dato_1_c": {
   "who": "C",
   "es": "¡El río Plátano mide unos 115 kilómetros!",
-  "en": "The Plátano River is about 115 kilometres long!",
+  "en": "The Plátano River runs about 115 kilometres!",
   "dur_es": 2.98,
-  "dur_en": 3.63,
+  "dur_en": 3.45,
   "corta_de": "mos_dato_1"
  },
  "mos_dato_2": {
@@ -3472,9 +3472,9 @@
  "mos_dato_4_c": {
   "who": "C",
   "es": "Hay piedras grabadas de verdad. Las de este juego son inventadas.",
-  "en": "The real carved stones exist. The ones in this game are made up.",
+  "en": "Real carved stones exist. These ones are made up.",
   "dur_es": 3.18,
-  "dur_en": 3.65,
+  "dur_en": 2.93,
   "corta_de": "mos_dato_4"
  },
  "mos_dato_5": {
@@ -3501,10 +3501,10 @@
  },
  "mos_dato_6_c": {
   "who": "C",
-  "es": "En otro valle hallaron un murciélago que no se veía hacía 75 años.",
-  "en": "In another valley they found a bat not seen for 75 years.",
-  "dur_es": 4.3,
-  "dur_en": 3.85,
+  "es": "En otro valle reapareció un murciélago, tras 75 años.",
+  "en": "In another valley, a bat turned up after 75 years.",
+  "dur_es": 3.56,
+  "dur_en": 3.7,
   "corta_de": "mos_dato_6"
  },
  "mos_dato_7": {

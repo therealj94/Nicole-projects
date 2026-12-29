@@ -1491,14 +1491,15 @@ async function doInstall(){track('install_tap');if(deferredInstall){deferredInst
 $('instGo').onclick=doInstall;$('howBtn').onclick=doInstall;$('instX').onclick=()=>{ls.set('instX',Date.now());$('inst').hidden=true};
 if(!isStandalone()&&!ls.get('instX',0)&&/iphone|ipad|ipod|android/i.test(navigator.userAgent))$('inst').hidden=false;
 
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host)){let reloaded=false;const had=!!navigator.serviceWorker.controller;
- navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}});
- navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update()})}).catch(()=>{})}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.host)){/* versión nueva: nunca se recarga a la vista. Al abrir otra vez ya entra la nueva; si la app quedó abierta, se cambia cuando está escondida y sin nada a medias (juego, escena, formulario, chat o voz) */
+ let nueva=false,reloaded=false;const had=!!navigator.serviceWorker.controller,ocupado=()=>/On\b|\block\b|gm/.test(document.body.className)||[...document.querySelectorAll('input,textarea,select')].some(e=>e.type!=='hidden'&&(e===document.activeElement||(e.type==='checkbox'||e.type==='radio'?e.checked!==e.defaultChecked:e.tagName!=='SELECT'&&e.value!==e.defaultValue)))||[...document.querySelectorAll('audio,video')].some(e=>!e.paused&&!e.muted),cambia=()=>{if(nueva&&!reloaded&&document.hidden&&!ocupado()){reloaded=true;location.reload()}};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had){nueva=true;cambia()}});
+ navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ocupado())r.update()}else cambia()})}).catch(()=>{})}
 
 /* ---------- puente para Mi Colmillín (js/mascota.js) ---------- */
 window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI89ye3Kkf8bfd1fjfYx_L4V_myusse1NWH4',
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
- esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,
+ esc,ls,toast,play,confetti,track,loadAI,openAcc,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,setLang:l=>setLang(l),
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
 /* saldo de tokens siempre igual al del servidor: al volver a la app y cada minuto */
 async function syncPts(){if(!user||document.hidden)return;try{const {data,error}=await SB.rpc('my_points');if(!error&&typeof data==='number'&&data!==srvPts){srvPts=data;drawPts()}}catch(e){}}
@@ -1517,7 +1518,7 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 <script src="js/giveaway.js?v=4" defer></script>
 <script src="js/boletos.js?v=2" defer></script>
 <link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=7" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=6"><script src="js/juegos.js?v=36" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=6"><script src="js/juegos.js?v=37" defer></script>
 <link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=11" defer></script>
 <link rel="stylesheet" href="css/cruza.css?v=1"><script src="js/cruza.js?v=3" defer></script>
 <link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>

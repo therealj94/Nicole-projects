@@ -1,5 +1,5 @@
 // Service worker de la web app Honduras Secreta.
-const V = 'hs-v82';
+const V = 'hs-v83';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
@@ -7,7 +7,8 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.cs
   './img/ic_tienda.png', './img/ic_mas.png', './snd/tap.mp3', './snd/coin.mp3', './snd/whoosh.mp3', './snd/fanfare.mp3', './img/pet/avatar.webp'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()
-  .then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+  // Se conserva la versión anterior: si hay una partida abierta, sigue con lo que ya bajó.
+  .then(k => { const n = x => +(x.match(/\d+$/) || [0])[0], otras = k.filter(x => x !== V).sort((a, b) => n(b) - n(a)); return Promise.all(otras.slice(1).map(x => caches.delete(x))); }).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url);
   if (r.method !== 'GET') return;
@@ -23,7 +24,7 @@ self.addEventListener('fetch', e => {
   // El video de la intro va directo (las peticiones por rangos no se guardan bien).
   if (r.headers.has('range') || u.pathname.endsWith('.mp4')) return;
   // Imágenes, letras y sonidos: se muestran desde la caché y se actualizan por detrás.
-  e.respondWith(caches.open(V).then(c => c.match(r).then(hit => {
+  e.respondWith(caches.open(V).then(c => c.match(r).then(h => h || caches.match(r)).then(hit => {
     const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => hit);
     return hit || net;
   })));

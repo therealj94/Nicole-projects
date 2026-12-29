@@ -557,7 +557,7 @@
   ]
  },
  "mos_encuentro": {
-  "dur": 15.4,
+  "dur": 21.0,
   "subs": [
    {
     "t0": 0.9,
@@ -572,20 +572,26 @@
     "en": "Cousin! What happened to you?"
    },
    {
-    "t0": 5.2,
-    "t1": 10.52,
-    "es": "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
-    "en": "There's a dad in here. And if this one forgets him, there's no one left to repeat him."
+    "t0": 5.9,
+    "t1": 11.25,
+    "es": "Ahí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
+    "en": "There's a dad in there. And if this one forgets him, there's no one left to repeat him."
    },
    {
-    "t0": 10.6,
-    "t1": 12.55,
+    "t0": 12.5,
+    "t1": 15.25,
+    "es": "Y el tercer pedazo del Corazón… lo anda él.",
+    "en": "And the third piece of the Heart… he's carrying it."
+   },
+   {
+    "t0": 16.0,
+    "t1": 17.95,
     "es": "La casa de Nely está río abajo.",
     "en": "Nely's house is downriver."
    },
    {
-    "t0": 12.8,
-    "t1": 14.45,
+    "t0": 18.4,
+    "t1": 20.05,
     "es": "Entonces, ¡río abajo!",
     "en": "Downriver, then!"
    }
