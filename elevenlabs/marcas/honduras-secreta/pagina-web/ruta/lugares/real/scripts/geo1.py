@@ -1,7 +1,7 @@
 # 1) plano del agua por cuadro; 2) movimiento de cámara por flujo óptico. Unidades: px de 864x1536
 import numpy as np,cv2,glob,sys
 W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4
-N=len(sys.argv)>1 and int(sys.argv[1]) or 649
+N=len(glob.glob('f/*.jpg'))
 def plano(d):
     h,w=d.shape;s=H/h;c=np.median(d[:,int(w*.35):int(w*.65)],1);y=(np.arange(h)+.5)*s;best=None
     a=y>930;ya,ca=y[a],c[a]

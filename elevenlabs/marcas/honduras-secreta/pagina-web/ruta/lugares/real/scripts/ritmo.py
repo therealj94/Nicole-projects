@@ -3,7 +3,8 @@ import numpy as np,cv2,os
 from scipy.ndimage import median_filter,gaussian_filter1d as gf
 R=np.load('mov.npy');P=np.load('plano.npy');F=1536/2/np.tan(np.radians(73.7/2));malo=(R[:,5]>3)|(R[:,4]<40);v=R[:,2].copy();i=np.arange(len(v));v[malo]=np.interp(i[malo],i[~malo],v[~malo]);v=gf(median_filter(v,9,mode='nearest'),2.5,mode='nearest')*24
 N=len(v)+1;print('vel',v[::12].round(1),'malos',i[malo])
-FIN=int(os.environ.get('FIN',N-1));vo=gf(np.minimum(np.clip(v,6.9,9.4),np.interp(i,[585,640],[9.6,3.])),10,mode='nearest');pos=[0.];
+import json;CF=json.load(open('cfg.json'));LO,HI=CF.get('vel',[6.9,9.4]);TOPE=CF.get('tope',[[0,14,40,N-42,N-14,N-1],[7.1,7.1,HI,HI,7,7]])
+FIN=int(os.environ.get('FIN',N-1));vo=gf(np.minimum(np.clip(v,LO,HI),np.interp(i,TOPE[0],TOPE[1])),10,mode='nearest');pos=[0.];
 while pos[-1]<FIN-1:
     a=int(pos[-1]);s=float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.7));pos.append(pos[-1]+min(s,5))
 pos=np.array(pos[:-1]);print('cuadros',len(pos),len(pos)/24,'s; paso max',np.diff(pos).max());np.save('pos.npy',pos)

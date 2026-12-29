@@ -2,6 +2,20 @@
  "lugar": "oak_ridge",
  "tramos": [
   {
+   "id": "canales",
+   "nombre": "Los canales de Oak Ridge",
+   "json": "data/ruta_real/canales.json",
+   "video": {
+    "a": "vid/ruta_real/canales_a.mp4",
+    "b": "vid/ruta_real/canales_b.mp4"
+   },
+   "peso": {
+    "a": 12060376,
+    "b": 4137081
+   },
+   "sigue": []
+  },
+  {
    "id": "manglar",
    "nombre": "El manglar de los piratas",
    "json": "data/ruta_real.json",

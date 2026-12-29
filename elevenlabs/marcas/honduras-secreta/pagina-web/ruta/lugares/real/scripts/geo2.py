@@ -1,7 +1,7 @@
 # datos del juego: camino de cámara, rejillas de agua libre y estorbos, guía, luz
 import numpy as np,cv2,json,base64,sys
 from scipy.ndimage import median_filter,gaussian_filter1d as gf,binary_erosion,distance_transform_edt
-W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4;FPS=24;SAL=sys.argv[1]
+W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4;FPS=24;SAL=sys.argv[1];cfg=json.load(open('cfg.json'));ID=cfg.get('id','manglar')
 Pn=np.load('plano.npy');R=np.load('mov.npy');N=len(R)+1;malo=(R[:,5]>3)|(R[:,4]<40)
 def lis(v,a,b):
     v=v.copy();i=np.arange(len(v));v[malo]=np.interp(i[malo],i[~malo],v[~malo]);return gf(median_filter(v,a,mode='nearest'),b,mode='nearest')
@@ -28,12 +28,15 @@ for k in range(NT):
         u=((x2-x0)/dx).astype(int);v=((z2-z0)/dz).astype(int);o=(u>=0)&(u<nx)&(v>=0)&(v<nz);wt=(z[o]/6)**2
         np.add.at(V,(c[o],v[o],u[o]),wt)
     lib=(V[0]>4)&(V[1]<np.maximum(6,V[0]*.35));AG[k]=~lib;AI[k]=V[2]>45
+for a,b,ancho in cfg.get('piso',[]): # muelle: ahi el piso es la madera, transitable en su ancho
+    for k in range(int(a*hz),min(NT,int(b*hz)+1)):
+        xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:,np.abs(xs_)<ancho]=0;AI[k][:,np.abs(xs_)<ancho]=0
 # limpia: huecos de un cuadro
 AG=median_filter(AG.astype('u1'),(3,3,3))>0;AI=median_filter(AI.astype('u1'),(3,1,3))>0
 # guía por programación dinámica en z=6.4
 kz=int((6.4-z0)/dz);xs=x0+(np.arange(nx)+.5)*dx;co=np.zeros((NT,nx))
 for k in range(NT):
-    fr=~AG[k,max(0,kz-2):kz+4].any(0);dd=distance_transform_edt(np.r_[False,fr,False])[1:-1]*dx;co[k]=np.where(fr,3*np.exp(-dd*1.6),60)+(np.abs(xs)>2.1)*40+.12*xs**2
+    fr=~AG[k,max(0,kz-2):kz+4].any(0);dd=distance_transform_edt(np.r_[False,fr,False])[1:-1]*dx;co[k]=np.where(fr,3*np.exp(-dd*1.6),60)+(np.abs(xs)>cfg.get('ancho',2.1))*40+.12*xs**2
 D=np.zeros_like(co);B=np.zeros((NT,nx),int);D[0]=co[0];mv=np.abs(np.arange(nx)[:,None]-np.arange(nx))*dx;pen=np.where(mv>.45,1e3,mv**2*14)
 for k in range(1,NT):
     c=D[k-1][None]+pen;B[k]=c.argmin(1);D[k]=c.min(1)+co[k]
@@ -63,7 +66,6 @@ for k in range(NT):
     if a[:,1].max()>zc: x=np.interp(zc,a[:,1],a[:,0])
     else: x=a[-1,0]*(zc/max(a[-1,1],1))
     gu.append([round(float(x),3),round(float(zc),2)])
-cfg=json.load(open('cfg.json'))
 # espacio libre a cada lado de la guia y sitios (anclas) donde cabe una pieza dejando paso
 lib=[]
 for k in range(NT):
@@ -102,6 +104,6 @@ lz.update(hz=FPS/paso,n=len(lz['cielo']))
 b64=lambda A:base64.b64encode(np.packbits(A.reshape(-1),bitorder='little').tobytes()).decode()
 r3=lambda a:[round(float(v),4) for v in a]
 ct=[[t,round(float(np.interp(t*hz,range(NT),gx)),2),6.2] for t in cfg['control']]
-json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':'vid/ruta_real/manglar_a.mp4','b':'vid/ruta_real/manglar_b.mp4'},yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
- g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id='manglar',t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':f'vid/ruta_real/{ID}_a.mp4','b':f'vid/ruta_real/{ID}_b.mp4'},yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
+ g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id=ID,**({'texto':cfg['texto']} if 'texto' in cfg else {}),t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
 np.save('AG.npy',AG);np.save('AI.npy',AI);np.save('gx.npy',gx);import os;print('datos KB',os.path.getsize(SAL)//1024,'chispas',len(ch))
