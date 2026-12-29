@@ -1,0 +1,69 @@
+# Capítulo 3 · Lugares de La Mosquitia
+Manda `BIBLIA_CAP3.md`. Cuadros: `cuadros_cap3.jpg` (18 a 27); sueltos en `lugares/cuadros/`. **Solo cuadros fijos: nada animado.**
+Consultado el 29/12/2026. **[E]** = solo vi el extracto del buscador: no se graba sin releer. Lo que no aparece aquí no se afirma en el juego.
+
+## 1. Un dato por tramo
+| # · id | Lo que dice Colmillín | Respaldo |
+|---|---|---|
+| 1 `mos_rio` | "El río Plátano mide unos 115 kilómetros. ¡Y nosotros en pipante!" | Ficha del Patrimonio Mundial [1] |
+| 2 `mos_garganta` | "Hay un punto donde este río se pierde debajo de piedras gigantes." | [1]: una catarata en un cañón boscoso "desaparece bajo enormes peñascos" |
+| 3 `mos_rapidos` | "En los raudales todos se callan. Solo se oye al que va en la proa, avisando." | Conzemius [2], p. 134-135: silencio "salvo por los cortos y agudos gritos" del botero de proa. Describe principios del siglo XX: decir "contaba un viajero hace casi cien años" en la ficha |
+| 4 `mos_petroglifos` | "Estas piedras las grabó alguien antes que nosotros. Todavía no se sabe bien quién." | [1]: petroglifos a la orilla del Plátano, "probablemente de una cultura precolombina desconocida" |
+| 5 `mos_copas` | "¡Todo esto es una reserva! Es Patrimonio de la Humanidad desde 1982." | [1]: inscrita en 1982; unas 350.000 hectáreas |
+| 6 `mos_noche` | "En esta selva encontraron un murciélago que no se veía en Honduras hacía más de 75 años." | Conservation International [3]. El hallazgo fue en **otro valle de La Mosquitia**, no en este río: la ficha lo aclara, sin ubicarlo |
+| 7 `mos_sabana` | "Aquí las guacamayas rojas hacen su nido en los pinos. Y hay gente que las cuida." | National Geographic [4] y Mongabay [5] |
+| 8 `mos_barra` | "El pipante es de fondo plano: es de río. Para el mar se usa otra canoa." | [2], p. 129-131: pipante de fondo plano; para laguna y mar, canoa con quilla |
+| 9 `mos_laguna` | "La laguna de Ibans es de agua dulce, y el mar está ahí nomás." | [1]: Ibans, dulce, unas 6.300 hectáreas. El cuadro es una laguna típica, no una foto de Ibans |
+| 10 `mos_casa` | "La Mosquitia es tierra de los miskitos… y también de los pech, los tawahkas y los garífunas." | UICN [6] para el pueblo miskito; los otros tres, investigación de la serie (`series-2027/ciudad-blanca/`) |
+
+**Para el álbum**
+- *Repetir también es cosa de loros.* Las loras de nuca amarilla tienen "dialectos" que se aprenden y pueden durar años en una misma zona [7]. El estudio es de **Costa Rica** y de **otra especie**: no decir que se midió en guacamayas verdes ni en La Mosquitia.
+- *Los pech son expertos boteros y bajan este río desde hace generaciones* [8]. Sostiene que Dulce lleve la palanca.
+- *Cuentan que* algunas personas se entendían a puro silbido. Conzemius lo recoge como dicho ("también se dice que…", p. 231, nota 91) [2]. **Solo con "Cuentan que…"**; los avisos del juego son inventados.
+
+## 2. Cómo se ven los lugares
+| Lugar | Comprobado | Lo que ponemos nosotros |
+|---|---|---|
+| Río alto | Montañas empinadas de granito; dos tercios del río corren entre montañas, con aguas blancas [1]. El descenso comercial es de clase III+ y toma una semana o más [8] | Un punto típico, sin nombre |
+| Garganta | Peñascos sobre el río [1] | Ensanchada para poder jugar; forma exacta imaginada. No hallé una foto con licencia clara |
+| Rápidos | Pipante con plataforma en proa y popa; vara y canalete [2] | Se baja en minutos lo que toma días |
+| Piedras grabadas | Existen a la orilla del río [1] | **Los dibujos del cuadro no copian ninguno real.** Sin nombre ni ubicación |
+| Selva y aguacero | Montaña cubierta de bosque húmedo [1] | — |
+| Caño de noche | — | Luciérnagas: **no encontré fuente** para este río; son ambientación y no se dicen como dato |
+| Sabana | Sabana costera con pino caribeño, de 20 a 25 m [1] | — |
+| Boca del río | Franja costera entre lagunas y mar Caribe [1] | Punto típico |
+| Laguna y casa | Lagunas de Ibans y Brus [1]; la costa es de pueblos miskitos [6] | Casa de madera sobre pilotes, turquesa y techo de zinc: diseño nuestro, **por validar con la comunidad** |
+
+## 3. Lo que NO se dice
+- Que la Ciudad Blanca sea maya o esté en este río. La ficha [1] la llama maya: **es un error de esa fuente** y no se usa.
+- La edad, los autores o el significado de las piedras grabadas, ni dónde están.
+- Cifras de guacamaya verde: BirdLife habla de unas 400 en Honduras en 2020 y peligro crítico **[E]**; la página no abrió.
+- Que las guacamayas verdes del lugar repitan voces de personas: no hallé respaldo. En la historia lo hace Apawsa, que es un personaje.
+- Accidentes en el río o en el trabajo del mar.
+- El significado del nombre de la mamá de Apawsa, con una sola fuente.
+
+## 4. Palabras en miskito
+| Palabra | Significado | Respaldo |
+|---|---|---|
+| pana | amigo | Diccionario Matamoros (CIDCA, 1996), vía `historia_parte2_apawsa.md`. Sin segunda fuente |
+| li · tasba · limi · yu | agua · tierra · jaguar · sol | Matamoros y Conzemius [2] |
+| apawa · rauha | guacamaya · loro | Matamoros. Conzemius escribe otras formas y National Geographic usa "apu pauni" para la roja: **la grafía la decide la persona hablante** |
+
+En la historia solo se dice *pana*. Todo lo demás es `[FRASE EN MISKITO]`.
+
+## 5. Cuadros: revisión
+Hechos en el modelo pedido, 9:16, 1530×2720, sin gente, animales ni letreros. Se repitieron 4: garganta (paso muy angosto), rápidos (el agua venía hacia la cámara), piedras (no se veían los grabados) y noche (muy oscura).
+**Flojo:** la noche sigue algo oscura para jugar en teléfono; en las copas (22) el río no queda centrado. La laguna (26) y la casa (27) están en color: el gris se pone encima en vivo, como en Copán.
+**Cine, repetidos o corregidos 5:** 1 (el papá parecía irse), 4 y 6 (el jade no era el mismo), 7 (Moski demasiado grande) y 16 (el tambor no era garífuna).
+**Cine, por afinar al animar:** el jade se ve más grande en el 2; Apawsa cambia de tamaño entre el 4 y el 5; Dulce lleva trenzas en el 5 y cola en los demás; su parche del logo falta en el 6, 7, 8, 10 y 14; Moski y Apawsa no llevan logo porque su diseño oficial no lo trae.
+
+## Fuentes
+1. Ficha del sitio Río Plátano (WCMC/UNESCO): http://www.yichuans.me/datasheet/output/site/rio-platano-biosphere-reserve — copia; la página de whc.unesco.org no me abrió (403).
+2. E. Conzemius, *Estudio etnográfico sobre los indios miskitos y sumus* (1932; trad. 1984): https://sajurin.enriquebolanos.org/docs/LL_EstudioEtnograficoIndiosMiskitosSumusEduardConzemius.pdf — obra de su época, con lenguaje colonial: usar los datos, no el tono.
+3. Conservation International: https://www.conservation.org/stories/biological-treasures-of-the-lost-city-of-the-monkey-god-in-honduras
+4. National Geographic: https://www.nationalgeographic.com/animals/article/miskito-scarlet-macaw-conservation-honduras
+5. Mongabay, 2018: https://es.mongabay.com/2018/10/mosquitia-guacamayas-rojas-trafico-honduras/
+6. UICN, 2020: https://www.iucn.org/es/news/mexico-america-central-y-el-caribe/202006/la-moskitia-hondurena-biodiversa-costera-y-entre-espejos-de-agua
+7. Dialectos de la lora de nuca amarilla: https://pmc.ncbi.nlm.nih.gov/articles/PMC2598431
+8. Mayan Whitewater: https://mayanwhitewater.com/rivers/honduras/RioPlatano.html
+Para el tambor del enlace al capítulo 4 (tronco ahuecado, cuero, soga y clavijas) **[E]**: https://garinagu.gob.hn/2024/07/04/la-etnomusicologia-garifuna/ — releer y consultar a un tamborero garífuna.
