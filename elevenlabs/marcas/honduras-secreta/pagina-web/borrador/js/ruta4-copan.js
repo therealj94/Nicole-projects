@@ -10,6 +10,7 @@ export default {
  mus:{cop_calle:'copan_1',cop_parque:'copan_1',cop_girasoles:'copan_2',cop_cafetal:'copan_2',cop_termales:'copan_2',cop_vado:'copan_3',cop_vuelo:'copan_2',cop_tunel:'tonada_mina_marimba',cop_plaza:'carrera_gris',cop_regreso:'copan_1'},
  blando:{cop_girasoles:1,cop_cafetal:1,cop_regreso:1}, /* chocar con la orilla frena y no tumba */
  luzCerca:{cop_tunel:1},
+ juntos:{cop_regreso:1}, /* ya lo alcanzó: vuelven los dos a la cocina */
  mojado:{cop_calle:1,cop_parque:1,cop_termales:1,cop_vado:1},
  fx:['mototaxi_marcha_loop','mototaxi_rapido_loop','mototaxi_ralenti_loop','mototaxi_derrape','mototaxi_salta','mototaxi_cae','llanta_charco','carreta_esquiva','madera_cruje','madera_cae'],
  /* voz de las reglas (capítulo 1) y su par en Copán; las que no están se callan */
@@ -27,13 +28,17 @@ export default {
   cop_vado:[{t:0,id:'vado',es:'el vado del río',en:'the river ford',l:'¡A cruzar el río!',le:'Across the river!',tip:'cop_tip_rio',voz:'cop_tr_6',dato:[2,5],fx:[[.4,'rio_cruza',.7]]}],
   cop_vuelo:[{t:0,id:'vuelo',es:'el vuelo con las guaras',en:'the flight with the macaws',l:'¡Volá entre las ceibas!',le:'Fly between the ceibas!',tip:'cop_pierde_2',voz:null,voces:['cop_ojo_ceiba','cop_bien_4'],dice:[[5,'cop_bien_4',1]],dato:[2,6],fx:[[4.6,'guacamayas_vuelan',.6]]}],
   cop_tunel:[{t:0,id:'tunel',es:'el túnel',en:'the tunnel',l:'Seguí la luz del jade',le:'Follow the jade’s glow',tip:'cop_tip_tunel',voz:'cop_tr_8',dato:[3,7],fx:[[0,'tunel_entra',.7]]}],
-  cop_plaza:[{t:0,id:'plaza',escena:'libro',es:'la plaza',en:'the plaza',l:'¡Lo gris viene detrás! ¡Volá!',le:'The gray is right behind! Fly!',tip:'cop_pierde_2',voz:'cop_tr_9',voces:['cop_ojo_gris'],dice:[[5,'cop_ojo_gris',2]],dato:[7,8]}],
-  cop_regreso:[{t:0,id:'regreso',escena:'alcanza',es:'el regreso',en:'the way home',l:'¡A la cocina de Doña Mina!',le:'To Doña Mina’s kitchen!',tip:'cop_pierde_2',voz:'cop_tr_10',dato:[2,9],sale:'final'}]},
+  cop_plaza:[{t:0,id:'plaza',es:'la plaza',en:'the plaza',l:'¡Lo gris viene detrás! ¡Volá!',le:'The gray is right behind! Fly!',tip:'cop_pierde_2',voz:'cop_tr_9',voces:['cop_ojo_gris'],dice:[[4.4,'cop_ojo_gris',2]],dato:[2.4,8]},
+   {t:6.7,cierra:1,id:'escalinata',escena:'libro',es:'la Escalinata',en:'the Stairway',l:'La Escalinata, sin tocarla',le:'The Stairway: look, don’t touch',tip:'cop_pierde_2',voz:null}],
+  cop_regreso:[{t:0,id:'regreso',escena:'alcanza',es:'el regreso',en:'the way home',l:'¡A la cocina de Doña Mina!',le:'To Doña Mina’s kitchen!',tip:'cop_pierde_2',voz:'cop_tr_10',dato:[6.6,9],sale:'final'}]},
  auto:{cop_termales:{desde:2.4,cada:[3,2.3,1.8],tierra:['charco','bache','charco','rampa']},cop_vado:{desde:2.5,cada:[2.4,1.9,1.5],tierra:['charco','bache'],aire:['aro']},cop_vuelo:{desde:2.4,cada:[2.4,1.9,1.5],aire:['aro','rafaga','aro']},cop_tunel:{desde:2.4,cada:[2.6,2,1.6],aire:['aro']},cop_plaza:{desde:2.4,cada:[2.4,1.8,1.4],aire:['aro','rafaga']},cop_regreso:{desde:2,cada:[3,3,3],tierra:['charco']},cop_parque:{desde:2.2,cada:[3,2.3,1.8],tierra:['charco','naranjas','carreta','bache']},cop_girasoles:{desde:2.5,cada:[3,2.3,1.8],tierra:['bache','charco','rampa','bache']}},
  peligros:{
   /* la puerta de piedra (8,2 a 10,5 s) va libre, y en el túnel solo hay viento: nada toca la piedra */
   cop_vuelo:[{k:'aro',t:2.3,x:-.8,h:-.6,lv:0},{k:'rafaga',t:3.6,x:.8,lv:0},{k:'aro',t:4.9,x:1,h:-1.6,lv:0},{k:'rafaga',t:6.2,x:-.9,lv:1},{k:'aro',t:7.2,x:0,h:-1.1,lv:0}],
   cop_tunel:[{k:'aro',t:2.4,dx:-.3,h:-1,lv:0},{k:'aro',t:4.2,dx:.3,h:-1.4,lv:0},{k:'aro',t:6,dx:-.2,h:-.9,lv:0}],
+  cop_plaza:[{k:'aro',t:1.9,dx:0,h:-.7,lv:0},{k:'aro',t:3.7,dx:.4,h:-1.2,lv:0},{k:'rafaga',t:4.7,dx:1,lv:0},{k:'aro',t:5.6,dx:.7,h:-.9,lv:0},{k:'rafaga',t:6.4,dx:1.1,lv:1}],
+  /* de 4,5 a 5,7 s va la curva cerrada: libre */
+  cop_regreso:[{k:'charco',t:2.3,dx:.7,r:.9,lv:0},{k:'bache',t:3.5,dx:-.8,lv:1},{k:'charco',t:7,dx:-.6,r:1,lv:0},{k:'bache',t:8.6,dx:.8,lv:0},{k:'charco',t:10.4,dx:.5,r:.9,lv:0}],
   cop_cafetal:[
   {k:'bache',t:2.3,dx:-.7,lv:0},{k:'charco',t:4.2,dx:.7,r:.75,lv:0},{k:'rampa',t:6.2,dx:0,lv:0},{k:'bache',t:7.6,dx:.8,lv:0},{k:'charco',t:9.2,dx:-.8,r:.8,lv:0},{k:'carreta',t:11.3,x:1.9,lv:0},{k:'bache',t:13,dx:-.7,lv:0},{k:'bache',t:3.2,dx:.7,lv:1},{k:'bache',t:10.1,dx:.8,lv:1},{k:'bache',t:14,dx:.7,lv:2}],
   cop_parque:[
