@@ -19,6 +19,18 @@ Míralos: hojas `<scratchpad>/ref1.jpg` y `ref2.jpg`; videos `/root/.claude/uplo
 **Sin:** carriles, correr a pie, filas de monedas que tapan la vista, vaca, carreta, y obstáculos sueltos en medio.
 Las monedas son pocas y marcan rutas interesantes (la curva buena, el techo, el arco).
 
+**Vehículo según el lugar** (la usuaria: "puede ser tabla o está volando o un carro o mototaxi, depende del lugar"). El mismo control libre sirve para todos; cambia el peso, el agarre y el sonido. Se cambia de uno a otro sin cortar la acción.
+| Lugar | Vehículo |
+|---|---|
+| Oak Ridge / arrecife de Roatán | Tabla y alas |
+| Río Plátano, La Mosquitia | Cayuco con motor (pipante) y alas |
+| Tegucigalpa, cuestas y callejones | Mototaxi |
+| Copán y sus calles empedradas | Mototaxi, y alas sobre las ruinas |
+| Pico Bonito, río Cangrejal | Balsa y alas |
+| Lago de Yojoa | Lancha y alas |
+| Isla del Tigre (Amapala) | Carro viejo descapotable cuesta abajo y tabla |
+La muestra usa solo tabla y alas. El motor debe dejar `vehiculo` como dato (velocidad, giro, inercia, agarre, salto, flota/rueda/vuela, modelo, sonidos), para no reescribir nada después.
+
 ## Misión de muestra nueva: Oak Ridge, Roatán (75–100 s, un solo recorrido)
 Oak Ridge es un pueblo isleño de casas de madera sobre pilotes a la orilla del agua, con canales entre manglares: nuestro lugar ideal para esto. Lugares confirma con fuentes nombre, historia y rasgos.
 1. **Llegada aérea** al amanecer con bruma: se ve el pueblo sobre el agua, el arrecife y las colinas. La cámara baja hasta Colmillín en su tabla.
