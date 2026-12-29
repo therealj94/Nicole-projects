@@ -15,3 +15,16 @@ Falta investigar cada parada con fuentes. No se cambian premios: cómo pagan las
 
 ## Decisión de la usuaria
 "Ocuparíamos armar de la primera zona más, entonces, de la misión y cinemática para contar del lugar y cosas." → Se empieza por la **región 1, Islas de la Bahía**, con más misiones y cinemáticas que cuenten cada lugar. Carpeta `ruta/islas/`. Los cuadros se aprueban antes de animar.
+
+## Aprobado: animar Islas de la Bahía y La Mosquitia
+La usuaria: "Si, animar las dos". Los 27 cuadros de `islas/cuadros_islas.jpg` y los 27 de `mosquitia/cuadros_cap3_v2.jpg` van a animación. Los cuadros puente entre lugares ya aprobados se pueden animar sin volver a preguntar.
+| Trabajo | Equipo |
+|---|---|
+| Lugares jugables de Islas (orden: West End, Guanaja, Punta Gorda, Utila) | Lugares Oak Ridge |
+| Lugares jugables de La Mosquitia | Lugares Copán |
+| Cinemáticas de Islas | equipo Islas |
+| Cinemáticas de La Mosquitia | equipo Mosquitia |
+| Voces | Audio |
+| Mecánicas y enlaces ocultos | Juego, después de terminar Oak Ridge y Copán |
+Prioridad general: **Oak Ridge y Copán terminados primero.** Nada se publica para el público. La frase en miskito sigue pendiente de una persona hablante: se monta la escena con silbido y sin frase.
+Enlaces ocultos: `?ruta=5` Mosquitia, `?ruta=6` West End, `?ruta=7` Guanaja, `?ruta=8` Punta Gorda, `?ruta=9` Utila.
