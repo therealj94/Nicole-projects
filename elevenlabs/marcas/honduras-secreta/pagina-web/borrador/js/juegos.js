@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='2',RUTAQ=/[?&]ruta=1\b/.test(location.search);let RUS=null;
+const RUTAV='3',RUTAQ=/[?&]ruta=1\b/.test(location.search);let RUS=null;
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
 const rutaOn=()=>GAMES.includes(RUTA);if(RUTAQ)GAMES.unshift(RUTA);
 async function loadRuta(){try{RUS=await rpc('ruta_state');if(RUS&&RUS.on&&!rutaOn())GAMES.unshift(RUTA)}catch(e){}return RUS}
