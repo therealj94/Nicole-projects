@@ -22,16 +22,16 @@ CORTES = {
    (2.0, 'pr_b', 2.6, {'zoom': 1.5, 'foco': [.2, .5], 'empuje': .07, 'entra': .3}), (3.6, 'pr_b', 5.6, {'zoom': 1.6, 'foco': [.76, .52], 'empuje': .07}), (4.95, 'pr_c', 3.0, {'onda': ABUE, 'empuje': .08}),
    (7.5, 'o_1', QUIEBRE - .5, {}),
    (9.0, 'ga_3', 1.5, {'vel': 1.5}), (9.75, 'gm_a', .5, {'vel': 1.5}), (10.5, 'b2m', .5, {'vel': 1.8}),
-   (11.0, 't2', 1.1, {}), (12.0, 'tabla', 0, {'une': 'x+'}), (13.5, 'ga_1', 0, {}), (14.5, 'salto', 0, {'une': 'y-'}), (15.5, 'ol_a', .1, {'vel': 1.4, 'une': 'y+'}), (16.5, 't2', 2.9, {'une': 'agua'}),
-   (17.5, 'b_2', .1, {'une': 'x+'}), (18.5, 'moto', 0, {}), (20.0, 'g_2', .4, {'vel': 1.3}), (20.5, 'moto_agacha', 0, {}), (21.5, 't3', .9, {'une': 'y+'}),
-   (23.5, 'r3', 3.3, {'une': 'x+'}), (24.5, 'pipante', 0, {'une': 'agua'}), (26.0, 'r3', 1.0, {'zoom': 1.75, 'foco': [.28, .3], 'une': 'y-'}), (26.5, 'vuelo', 0, {'une': 'y-'}),
-   (27.5, 'tabla', 2.0, {'une': 'y+'}), (28.0, 'moto', 2.0, {'une': 'x+'}), (28.5, 'vuelo', 1.5, {'une': 'y-'}),
+   (11.0, 't2', 1.1, {'frio': 1}), (12.0, 'tabla', .1, {'une': 'x+'}), (13.5, 'ga_1', 0, {}), (14.5, 'ola', 2.3, {'une': 'y-'}), (15.5, 'ol_a', .1, {'vel': 1.4, 'une': 'y+'}), (16.5, 't2', 2.9, {'frio': 1, 'une': 'agua'}),
+   (17.5, 'b_2', .1, {'une': 'x+'}), (18.5, 'moto', 1.9, {}), (20.0, 'g_2', .4, {'vel': 1.3}), (20.5, 'girasoles', .55, {}), (21.5, 't3', .9, {'une': 'y+'}),
+   (23.5, 'r3', 3.3, {'une': 'x+'}), (24.5, 'pipante', .2, {'une': 'agua'}), (26.0, 'r3', 1.0, {'zoom': 1.75, 'foco': [.28, .3], 'une': 'y-'}), (26.5, 'vuelo', .4, {'une': 'y-'}),
+   (27.5, 'tabla', 2.6, {'une': 'y+'}), (28.0, 'girasoles', 2.6, {'une': 'x+'}), (28.5, 'vuelo', 3.3, {'une': 'y-'}),
    (29.0, 't1', .3, {'une': 'y+'}), (31.0, 't4', 3.3, {'une': 'agua'}), (32.5, 'negro', 0, {}),
    (33.0, 'n4', .2, {'zoom': 1.6, 'foco': [.33, .72], 'entra': .3}), (36.5, 't5', 4.3, {}), (41.0, 'cierre', 0, {}), (44.5, 'ro_c', .2, {'zoom': 1.5, 'foco': [.5, .42]})],
   'voces': [(FT + 'tr_col_olvido_b.mp3', 2.2, 0, 1.0, ['Cuando dejamos de contar nuestras historias,', 'los lugares pierden el color.'], 2.75),
    (JS + 'oak_golpe_2_es.mp3', 15.5, 0, 1.2, ['¡La olla de mi mamá no!'], 0),
    (JS + 'mos_color_1_es.mp3', 33.3, 1.2, 1.1, ['No era que no quería oírla. Era que sí.'], 0),
-   (FT + 'tr_col_sorteo_b.mp3', 36.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_b.mp3', 41.05, 0, 1.0, [], 0),
+   (FT + 'tr_col_sorteo_b.mp3', 36.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_ya_b.mp3', 41.05, 0, 1.0, [], 0),
    (FT + 'tr_guaz_olla.mp3', 44.6, .08, 1.35, ['…¿Y mi olla también puede ir?'], 0)],
   'fx': [(FT + 'tr_ola_gigante.mp3', 0, 1.6, .9), (CIN + 'lluvia.mp3', 2.0, 5.5, 1.6), (FJ + 'pueblo_apaga.mp3', 5.4, 1.8, .4), (FJ + 'jade.mp3', 7.98, 1.8, .4), (FJ + 'rafaga.mp3', 9.0, 1.6, .4),
    (FJ + 'lancha_pasa.mp3', 11.0, 1.0, .7), (FJ + 'tabla_rapida_loop.mp3', 12.0, 1.5, .5), (FJ + 'cohete_revienta.mp3', 13.5, 1.6, .7), (FJ + 'explosion.mp3', 13.5, 1.8, .5), (FJ + 'salto.mp3', 14.5, .9, .6), (FJ + 'salpicon_grande.mp3', 16.2, 1.2, .7),
@@ -41,15 +41,15 @@ CORTES = {
   'letras': [('grande', 9.0, 10.95, ['3 LUGARES REALES', 'DE HONDURAS', '-Oak Ridge · Copán · La Mosquitia'], 1290), ('palabra', 27.5, 28.0, ['SURFEÁ.'], 0), ('palabra', 28.0, 28.5, ['MANEJÁ.'], 0), ('palabra', 28.5, 29.0, ['VOLÁ.'], 0),
    ('grande', 36.7, 40.95, ['JUGÁ Y ENCONTRÁ', 'BOLETOS', '-para el sorteo de un viaje a Roatán'], 1290), ('chica', 36.7, 40.95, ['Sorteo 30 de enero de 2027. Gratis, sin compra. Aplican bases.'], 1665)]},
  '20': {'D': 20.0, 'mus': 'tr_musica20', 'tomas': [
-   (0, 't4', 1.18, {}), (1.5, 'negro', 0, {}), (2.0, 't2', 1.1, {}), (3.0, 'tabla', 0, {'une': 'x+'}), (4.0, 'moto', 0, {'une': 'x+'}), (5.0, 't3', .9, {'une': 'y+'}), (6.0, 'r3', 3.3, {'une': 'x+'}), (7.0, 'pipante', 0, {'une': 'agua'}),
-   (8.0, 'tabla', 2.0, {'une': 'x+'}), (8.5, 'moto', 2.0, {'une': 'x+'}), (9.0, 'vuelo', 1.5, {'une': 'y-'}), (9.5, 't1', .3, {'une': 'y+'}), (11.5, 't5', 4.3, {'une': 'y-'}), (16.0, 'cierre', 0, {})],
-  'voces': [(FT + 'tr_col_sorteo_b.mp3', 11.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_b.mp3', 16.05, 0, 1.0, [], 0)],
+   (0, 't4', 1.18, {}), (1.5, 'negro', 0, {}), (2.0, 't2', 1.1, {'frio': 1}), (3.0, 'tabla', .1, {'une': 'x+'}), (4.0, 'moto', 2.3, {'une': 'x+'}), (5.0, 't3', .9, {'une': 'y+'}), (6.0, 'r3', 3.3, {'une': 'x+'}), (7.0, 'pipante', .6, {'une': 'agua'}),
+   (8.0, 'ola', 2.8, {'une': 'x+'}), (8.5, 'girasoles', 2.6, {'une': 'x+'}), (9.0, 'vuelo', 3.3, {'une': 'y-'}), (9.5, 't1', .3, {'une': 'y+'}), (11.5, 't5', 4.3, {'une': 'y-'}), (16.0, 'cierre', 0, {})],
+  'voces': [(FT + 'tr_col_sorteo_b.mp3', 11.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_ya_b.mp3', 16.05, 0, 1.0, [], 0)],
   'fx': [(FT + 'tr_ola_gigante.mp3', 0, 1.6, .9), (FJ + 'lancha_pasa.mp3', 2.0, 1.0, .7), (FJ + 'tabla_rapida_loop.mp3', 3.0, 1.0, .5), (FJ + 'mototaxi_rapido_loop.mp3', 4.0, 1.0, .5), (FT + 'tr_mototaxi_aire.mp3', 5.0, 1.2, .9),
    (FJ + 'corriente_loop.mp3', 6.0, 2.0, .5), (FJ + 'salpicon_grande.mp3', 6.7, 1.2, .8), (FT + 'tr_tiburon_lento.mp3', 9.5, 2.1, .9), (FJ + 'planeo_suave_loop.mp3', 11.5, 4.5, .3)],
   'letras': [('grande', 2.1, 5.9, ['3 LUGARES REALES', 'DE HONDURAS', '-Oak Ridge · Copán · La Mosquitia'], 1290), ('palabra', 8.0, 8.5, ['SURFEÁ.'], 0), ('palabra', 8.5, 9.0, ['MANEJÁ.'], 0), ('palabra', 9.0, 9.5, ['VOLÁ.'], 0),
    ('grande', 11.7, 15.95, ['JUGÁ Y ENCONTRÁ', 'BOLETOS', '-para el sorteo de un viaje a Roatán'], 1290), ('chica', 11.7, 15.95, ['Sorteo 30 de enero de 2027. Gratis, sin compra. Aplican bases.'], 1665)]}}
 C = CORTES[os.environ.get('CORTE', '45')]; D = C['D']; TOMAS, VOCES, FX = C['tomas'], C['voces'], C['fx']
-JUEGO = {'tabla', 'salto', 'moto', 'moto_agacha', 'pipante', 'vuelo'}    # capturas reales: juego_NOMBRE.mp4, sin retoque de color ni efectos
+JUEGO = {'tabla', 'ola', 'moto', 'girasoles', 'pipante', 'vuelo'}    # capturas reales: juego_NOMBRE.mp4, sin retoque de color ni efectos
 GRADO = ("scale=in_color_matrix=bt709:out_color_matrix=bt709,format=gbrp,curves=master='0/0 0.25/0.235 0.75/0.772 1/1',colorbalance=rs=-0.02:bs=0.025:rh=0.02:bh=-0.02,"
          "vignette=PI/9,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv")
 def ff(*a): sp.run(['ffmpeg', '-y', '-v', 'error', *map(str, a)], check=True)
@@ -65,7 +65,7 @@ def cierre(o):
     L.putalpha(L.split()[3].point(lambda v: min(255, int(v * 2.2))))                     # bordes firmes: el color del logo sale pleno
     im.paste(L, (60, 330), L); d = ImageDraw.Draw(im); n = (14, 28, 46)
     espaciado(d, 540, 810, 'COLMILLÍN', let(136, 'Black'), n, 6); espaciado(d, 540, 968, 'RUTA CATRACHA', let(88, 'Black'), (200, 40, 34), 8)
-    espaciado(d, 540, 1118, 'PRÓXIMAMENTE', let(58, 'Bold'), n, 16); d.text((540, 1236), 'hondurassecreta.online', font=let(80, 'ExtraBold'), fill=n, anchor='ma')
+    espaciado(d, 540, 1110, 'YA DISPONIBLE', let(74, 'Black'), n, 10); d.text((540, 1222), 'Jugá gratis en', font=let(50, 'SemiBold'), fill=n, anchor='ma'); d.text((540, 1282), 'hondurassecreta.online', font=let(80, 'ExtraBold'), fill=n, anchor='ma')
     for y, t in ((1440, 'Sorteo 30 de enero de 2027.'), (1490, 'Gratis, sin compra. Aplican bases.')): d.text((540, y), t, font=let(38, 'SemiBold'), fill=(40, 56, 74), anchor='ma')
     im.save(o)
 def aviso(o, n):
@@ -73,10 +73,11 @@ def aviso(o, n):
     d.text((540, 990), n, font=let(50), fill=(240, 240, 235), anchor='ma'); im.save(o)
 
 # Solo para el avance: mientras no está la captura, su lugar lo ocupa una escena ya aprobada, rotulada.
-RELLENO = {'tabla': ('t2', 1.9), 'salto': ('t2', 3.9), 'moto': ('t3', 2.6), 'moto_agacha': ('t3', 0), 'pipante': ('r3', 4.3), 'vuelo': ('t5', 4.0)}
+RELLENO = {'tabla': ('t2', 1.9), 'ola': ('t2', 3.9), 'moto': ('t3', 2.6), 'girasoles': ('t3', 0), 'pipante': ('r3', 4.3), 'vuelo': ('t5', 4.0)}
 
 def toma(i):
     t, n, a, x = TOMAS[i]; fin = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else D; N = round(fin * F) - round(t * F); o = f'{W}/s{i:02d}.mp4'; v = x.get('vel', 1); src = f'{TOM}/juego_{n}.mp4' if n in JUEGO else f'{TOM}/{n}.mp4'
+    if os.environ.get('REUSA') and n != 'cierre' and os.path.exists(o): return o          # REUSA=1: solo rehace la tarjeta final, los letreros y el sonido
     falta = n in JUEGO and not os.path.exists(src) and BOR
     if falta: n, a = RELLENO[n]; src = f'{TOM}/{n}.mp4'; x = {k: q for k, q in x.items() if k == 'une'}; v = 1; a = min(a, dur(src) - N / F - .05)
     cod = ['-an', '-c:v', 'libx264', '-crf', 9, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', F]
@@ -88,6 +89,7 @@ def toma(i):
         vf += ['scale=1080:1920:flags=lanczos', 'setsar=1', 'tpad=stop_mode=clone:stop=-1']; ent = ['-i', src]
         if x.get('onda'):
             ff(*ent, '-vf', ','.join(vf + ['setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709']), '-frames:v', N, *cod, o + '.a.mp4'); O.onda(o + '.a.mp4', o + '.b.mp4', dict(x['onda'], fps=F)); ent = ['-i', o + '.b.mp4']; vf = []
+        if x.get('frio'): vf.append('colorbalance=rm=-0.05:bm=0.05:rh=-0.03:bh=0.03')   # acerca el atardecer a la luz de día del juego
         if n not in JUEGO: vf.append(GRADO)
     else:
         if n != 'cierre' and not BOR: raise SystemExit(f'falta la toma {n}')
@@ -116,6 +118,7 @@ def empalmes(S):
     def uno(i):                                # cada toma recibe el agua o el barrido de su entrada y de su salida
         ini = TOMAS[i][3].get('une'); sal = TOMAS[i + 1][3].get('une') if i + 1 < len(TOMAS) else None
         if not ini and not sal: return S[i]
+        if os.environ.get('REUSA') and os.path.exists(S[i].replace('.mp4', 'u.mp4')): return S[i].replace('.mp4', 'u.mp4')
         f = lee(S[i])
         if ini: f = U.unir(f[:1], f, ini)[1]
         if sal: f = U.unir(f, f[-1:], sal)[0]
@@ -139,7 +142,7 @@ def rotulos():
     for tipo, a, b, L, y in C['letras']:
         def g(d):
             if tipo == 'chica': d.text((540, y), L[0], font=let(29, 'SemiBold'), fill=(255, 255, 255, 255), anchor='ma'); return
-            if tipo == 'palabra': linea(d, 1290, L[0], let(190, 'Black'), 4); return
+            if tipo == 'palabra': linea(d, 1430, L[0], let(190, 'Black'), 4); return
             q = y
             for t in L:
                 if t[0] == '-': d.text((540, q + 14), t[1:], font=let(50, 'Bold'), fill=(255, 214, 92, 255), anchor='ma'); q += 70
