@@ -1,7 +1,13 @@
-# Ruta Catracha · Día del lanzamiento
-**Nada de esto está aplicado.** Producción sigue con `ruta_cfg.on = false`. Los tres cambios y sus reversiones se probaron juntos en transacciones deshechas. Se necesita el **sí de la dueña** antes del paso 1.
+# Ruta Catracha · Lanzamiento de los tres lugares
+**Nada de esto está aplicado.** Producción sigue con `ruta_cfg.on = false`. Todos los cambios y sus reversiones se probaron juntos en transacciones deshechas. La dueña pidió terminar los tres lugares, probarlos ella y después lanzar: **falta su prueba y su orden de lanzar** antes del paso 1.
 
-`?ruta=3` (Oak Ridge con fondo real) reemplaza a `?ruta=2` como misión 1-1. Copán (`?ruta=4`) entra como misión 2-1, capítulo 2.
+| Lugar | Misión | Enlace oculto | Archivo | Estado al 29 de diciembre |
+|---|---|---|---|---|
+| Oak Ridge | 1-1 | `?ruta=3` | `1_oak_ridge_real.sql` | Listo; medición final cuando el juego quede fijo |
+| Copán | 2-1 | `?ruta=4` | `2_copan.sql` | Listo; medición final cuando el juego quede fijo |
+| La Mosquitia | 3-1 | `?ruta=5` | `3_mosquitia.sql` | **Bloqueado a propósito**: el juego no existe todavía y sus números son estimados |
+
+`?ruta=3` reemplaza a `?ruta=2`. `?ruta=todo` es "Iniciar desde el principio".
 
 ## Antes: el juego tiene que estar listo
 Lo hace el equipo del juego; sin esto no se aplica nada.
@@ -10,33 +16,57 @@ Lo hace el equipo del juego; sin esto no se aplica nada.
 - [x] Paso de Oak Ridge a Copán: botón al terminar y mapa "El viaje", con los demás lugares como "Próximamente". Copán pide "Capítulos abiertos" en 2 y Oak Ridge terminado con la cuenta.
 - [x] No se ofrecen retos ni modo infinito.
 - [x] Números de `medido` copiados de `CONTRATO_V2.md`.
-- [ ] Una partida completa de cada lugar en un teléfono de verdad.
+- [ ] Dificultad de Oak Ridge y Copán fija y **vuelta a medir**; los números nuevos, en los archivos 1 y 2 y en `medido`. Copán ya se ajustó una vez a la versión 15, con pocas carreras.
+- [ ] **La Mosquitia jugable de punta a punta.** Faltan 7 de 10 videos, el mapa y la mecánica de repetir silbidos. Después: agregarla al viaje con `mis:'3-1'`, confirmar objetivos y escondites, medir y quitar el bloque SEGURO de `3_mosquitia.sql`. Mientras esté, el archivo se detiene solo.
+- [ ] La dueña probó los tres lugares con los enlaces ocultos, y una partida completa de cada uno se jugó en un teléfono de verdad.
 
-La conexión se probó en el navegador con respuestas simuladas: inicio, boleto, cofre, cacao, final con trayectoria, objetivos y postales de Oak Ridge, y el inicio de Copán. No se ha jugado contra el servidor real.
+La conexión se probó en el navegador con respuestas simuladas. No se ha jugado contra el servidor real.
+
+## "Iniciar desde el principio" no paga dos veces
+Cada lugar abre y cierra su propia partida normal. Probado con siete viajes completos seguidos en los tres niveles:
+
+| | Primera vez | Repetir el viaje |
+|---|---|---|
+| Terminar el lugar | 8 tokens y 20 de cacao | 0 |
+| Objetivos | hasta 15 tokens | 0 |
+| Medallas | hasta 7, 11 y 16 tokens según el nivel | 0; solo paga una medalla nueva |
+| Cofre | uno por lugar y por día | 0 ese día |
+| Boleto y cacao dorados | un sorteo por partida | mismo sorteo y mismos topes diarios que una partida suelta |
+
+Lo máximo por lugar, una sola vez, es 57 tokens y 20 de cacao; no cuenta el cofre ni el cacao dorado.
+- Si el final llega dos veces, el servidor responde "Esta partida ya terminó" y no paga de nuevo.
+- Una partida abandonada no se puede cobrar después.
+- No se puede saltar un lugar: Copán pide Oak Ridge y La Mosquitia pide Copán.
+- "Seguir donde iba" a mitad de un lugar no abre partida. Si ese lugar aún no está terminado en la cuenta, empieza desde el inicio y cuenta normal (hecho por Juego, sin probar contra el servidor).
 
 ## Decide la dueña
-1. **Abrir los dos lugares juntos o solo Oak Ridge.** Para solo Oak Ridge: saltar el archivo 2 y dejar capítulos en 1. Copán se agrega otro día con el archivo 2.
-2. **El capítulo 1 pasa a ser un solo lugar.** Las misiones 1-2 a 1-5 se retiran porque ya no se pueden jugar. Los 20 de cacao por completar capítulo, que antes pedían cinco misiones, se ganan al terminar Oak Ridge; Copán da otros 20. Es una sola vez por persona. Si parece mucho, bajar "cacao por capítulo" en el panel antes de encender.
-3. **Copán trae su propio cofre diario**, porque el cofre es uno por lugar y por día. Las probabilidades de cada cofre no cambian.
-4. **Poner el ranking de Oak Ridge en cero** (archivo 3).
+| | Decisión | Recomendación |
+|---|---|---|
+| 1 | Lanzar los tres juntos o empezar con Oak Ridge y Copán | **Los tres juntos, como ella pidió.** Pero La Mosquitia no tiene fecha: si se quiere salir antes, se puede abrir con dos y sumar el tercero otro día, sin rehacer nada. En ese caso se salta el archivo 3 y "Capítulos abiertos" queda en 2 |
+| 2 | Retirar las misiones 1-2 a 1-5 de la primera versión | **Sí.** Ya no se pueden jugar, y sin retirarlas Copán nunca abriría |
+| 3 | Cacao por completar capítulo: ahora cada capítulo es un solo lugar, así que son 20 por lugar, 60 en total. Antes se pedían cinco misiones por 20 | **Dejarlo en 20.** Es una vez por persona y da motivo para terminar los tres. Se baja en el panel antes de encender |
+| 4 | Un cofre diario por lugar: hasta tres al día en vez de uno | **Aceptarlo.** Es la regla de hoy, cada cofre conserva sus probabilidades y hay que jugar cada lugar para abrirlo |
+| 5 | Poner en cero el ranking de Oak Ridge | **Sí.** Los tiempos viejos son de un recorrido más corto |
+| 6 | La frase en miskito del papá de Nely y la revisión con la comunidad | **No lanzar La Mosquitia sin resolverlo.** La historia pide una voz real; mientras tanto suena el silbido |
 
-El boleto dorado y el cacao dorado no cambian: 1 de 25 y 1 de 6 por carrera, con los mismos topes diarios repartidos entre los dos lugares.
+El boleto dorado y el cacao dorado no cambian: 1 de 25 y 1 de 6 por carrera, con los mismos topes diarios repartidos entre los tres lugares.
 
 ## Pasos
 Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corre entero en una sola llamada: si algo falla, no queda a medias.
 
 1. Correr `1_oak_ridge_real.sql`.
 2. Correr `2_copan.sql`. Copán queda cerrado.
-3. Publicar la app con las casillas de arriba. **Primero la base y después la app**: al revés, el juego nuevo se calificaría con los valores viejos.
-4. Panel → Ruta Catracha → "Capítulos abiertos" en **2**, con el interruptor todavía apagado.
-5. Con permiso de la dueña, panel → **encender** el interruptor. Desde aquí lo ve todo el mundo. No hay prueba con cuenta antes de encender, porque con el interruptor apagado el juego no crea partidas.
-6. **Jugar enseguida una partida real** con una cuenta: terminar Oak Ridge y después Copán.
+3. Correr `3_mosquitia.sql`, ya medido y sin el bloque SEGURO. La Mosquitia queda cerrada.
+4. Publicar la app con las casillas de arriba. **Primero la base y después la app**: al revés, el juego nuevo se calificaría con los valores viejos.
+5. Panel → Ruta Catracha → "Capítulos abiertos" en **3**, con el interruptor todavía apagado.
+6. Con permiso de la dueña, panel → **encender** el interruptor. Desde aquí lo ve todo el mundo. No hay prueba con cuenta antes de encender, porque con el interruptor apagado el juego no crea partidas.
+7. **Jugar enseguida una partida real** con una cuenta: "Iniciar desde el principio" y terminar los tres lugares.
    - La carrera debe salir en el ranking. Si no sale, el juego no mandó la trayectoria.
    - Aparecen medalla, tokens una sola vez y, si toca, el cofre.
-   - Copán no debe abrir a quien no terminó Oak Ridge.
+   - Copán no debe abrir a quien no terminó Oak Ridge, ni La Mosquitia a quien no terminó Copán.
    - **Si algo falla, apagar el interruptor** y seguir la sección "Si algo sale mal".
-7. Correr `3_corte_ranking.sql`, **una sola vez**, apenas pase la prueba del paso 6. Quita las marcas viejas de Oak Ridge, y también las que se hayan hecho en esos minutos.
-8. Las primeras horas, mirar en el panel "¿Dónde pierden en este nivel?", las rechazadas y las carreras sin ranking. Los límites se midieron con un jugador simulado; medallas y tiempos se pueden ajustar ahí mismo.
+8. Correr `4_corte_ranking.sql`, **una sola vez**, apenas pase la prueba del paso 7. Quita las marcas viejas de Oak Ridge, y también las que se hayan hecho en esos minutos.
+9. Las primeras horas, mirar en el panel "¿Dónde pierden en este nivel?", las rechazadas y las carreras sin ranking. Los límites se midieron con un jugador simulado; medallas y tiempos se pueden ajustar ahí mismo.
 
 ## Si algo sale mal
 **Lo primero siempre: apagar el interruptor en el panel.** Quien ya tiene el juego abierto puede terminar su carrera.
@@ -44,11 +74,13 @@ Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corr
 Para volver al recorrido anterior, en este orden:
 1. "Capítulos abiertos" en 1 en el panel.
 2. Publicar la app anterior.
-3. `volver_3.sql` (solo si se corrió el 3), `volver_2.sql` y `volver_1.sql`.
+3. `volver_4.sql` (solo si se corrió el 4), `volver_3.sql`, `volver_2.sql` y `volver_1.sql`.
 
-Vuelven las marcas viejas y las del juego nuevo quedan guardadas aparte. Copán se apaga sin borrarse. Nadie pierde tokens, cacao ni boletos ganados. Se probó: misiones, niveles, escondites, objetivos, postales, marcas y pagos quedaron idénticos a los de hoy.
+**Si solo falla La Mosquitia:** "Capítulos abiertos" en 2 la cierra al instante y los otros dos siguen. Para retirarla del todo, después `volver_3.sql`.
 
-No volver a correr las migraciones 24 a 31 después del lanzamiento: devolverían los valores viejos. Si hiciera falta, repetir después los archivos 1 y 2.
+Vuelven las marcas viejas y las del juego nuevo quedan guardadas aparte. Copán y La Mosquitia se apagan sin borrarse. Nadie pierde tokens, cacao ni boletos ganados. Se probó: misiones, niveles, escondites, objetivos, postales, marcas y pagos quedaron idénticos a los de hoy.
+
+No volver a correr las migraciones 24 a 31 después del lanzamiento: devolverían los valores viejos. Si hiciera falta, repetir después los archivos 1, 2 y 3.
 
 ## Qué pasa con las partidas de prueba que ya existen
 Al 29 de diciembre hay una sola cuenta con partidas, "Papijose": 4 carreras de Oak Ridge, con marca en los tres niveles, y las cinco misiones de la primera versión.

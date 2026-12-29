@@ -1,5 +1,5 @@
--- LANZAMIENTO 3 · Ranking de Oak Ridge en cero: las marcas y repeticiones del recorrido anterior (?ruta=2) se guardan aparte, no se borran.
--- NO ESTÁ APLICADA. Correr UNA vez, en el lanzamiento, con permiso de la dueña (LANZAMIENTO.md). Se deshace con volver_3.sql.
+-- LANZAMIENTO 4 · Ranking de Oak Ridge en cero: las marcas y repeticiones del recorrido anterior (?ruta=2) se guardan aparte, no se borran.
+-- NO ESTÁ APLICADA. Correr UNA vez, en el lanzamiento, con permiso de la dueña (LANZAMIENTO.md). Se deshace con volver_4.sql.
 -- Nadie pierde tokens, cacao, medallas pagadas, objetivos ni postales.
 create table if not exists public.ruta_viejo_best   (tanda text not null, like public.ruta_race_best,   primary key (tanda, user_id, mission, lv), foreign key (user_id) references public.profiles(id) on delete cascade);
 create table if not exists public.ruta_viejo_ghosts (tanda text not null, like public.ruta_race_ghosts, primary key (tanda, user_id, mission, lv), foreign key (user_id) references public.profiles(id) on delete cascade);

@@ -136,20 +136,25 @@ Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `le
 - **Pieza `ptabla_oak_ridge`:** ahora se llama "Tabla cayuco / Cayuco board".
 - `extra.el` (`"jade" | "olla"`): se puede mandar sin error, pero todavía no se guarda.
 
-## Lanzamiento: Oak Ridge real (1-1) y Copán (2-1), SIN APLICAR
-`?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Hasta ese día el juego sigue con `m:null`, y la 1-1 de producción conserva los valores de la V3.
+## Lanzamiento: Oak Ridge real (1-1), Copán (2-1) y La Mosquitia (3-1), SIN APLICAR
+`?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Hasta ese día el juego no abre partidas (`mis` solo se usa con `on:true`), y la 1-1 de producción conserva los valores de la V3.
 
 ### Números para `medido` y para el servidor
-Medidos con 192 carreras simuladas del juego con postales y escondites (96 por lugar), más las 240 anteriores sin ellos. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `style_max` 3000, 4500 y 6000. `max_ms` 600000. Falta confirmarlos con personas.
+Medidos con 192 carreras simuladas del juego con postales y escondites (96 por lugar), más las 240 anteriores sin ellos. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `style_max` 3000, 4500 y 6000. `max_ms` 600000. Copán se ajustó después con 21 carreras de la versión 15, algo más larga; Oak Ridge se comprobó con 18 y no cambió. **Falta la medición final** cuando Juego avise que la dificultad quedó fija, y confirmarlos con personas.
 
 | Lugar | Nivel | Tiempo simulado | `gz` / `jade` | `med` | `min_ms` |
 |---|---|---|---|---|---|
 | Oak Ridge | explorador | 132–150 s | 150000 / 140000 | 0, 8400, 8900, 9500 | 90000 |
 | Oak Ridge | aventurero | 124–161 s | 140000 / 128000 | 0, 9700, 10300, 11050 | 90000 |
 | Oak Ridge | leyenda | 116–158 s | 130000 / 120000 | 0, 10900, 11700, 12450 | 90000 |
-| Copán | explorador | 105–122 s | 130000 / 108000 | 0, 8400, 9700, 10050 | 68000 |
-| Copán | aventurero | 96–120 s | 118000 / 99000 | 0, 9700, 11200, 11500 | 68000 |
-| Copán | leyenda | 88–105 s | 106000 / 90000 | 0, 11100, 12550, 12900 | 68000 |
+| Copán | explorador | 109–120 s | 133000 / 111000 | 0, 8400, 9700, 10050 | 68000 |
+| Copán | aventurero | 97–107 s | 119500 / 99500 | 0, 9700, 11200, 11500 | 68000 |
+| Copán | leyenda | 90–100 s | 109000 / 92500 | 0, 11100, 12550, 12900 | 68000 |
+| La Mosquitia | explorador | **estimado** | 140000 / 116000 | 0, 8400, 9700, 10050 | 72000 |
+| La Mosquitia | aventurero | **estimado** | 127000 / 106000 | 0, 9700, 11200, 11500 | 72000 |
+| La Mosquitia | leyenda | **estimado** | 114000 / 97000 | 0, 11100, 12550, 12900 | 72000 |
+
+En La Mosquitia no hay a quién alcanzar: `guazalo_ms` es solo el tiempo de referencia del puntaje. No mostrar "le ganaste a Don Guazalo" ni el fantasma `kind:'guazalo'`.
 
 El jugador simulado principiante saca casi siempre plata, el bueno oro, y el jade pide ir rápido y juntar casi todas las postales.
 
@@ -159,7 +164,10 @@ Mínimo = 85 % de la llegada más rápida medida. Si el juego cambia un tramo o 
 | Lugar | Boleto: tramo y segundo → mínimo | Cofre → mínimo |
 |---|---|---|
 | Oak Ridge | canales 6 → 9, canales 21 → 19, boca 8 → 28, manglar 11 → 42, arrecife 14 → 58, vuelo 13 → 70 | canales 13 → 14, manglar 17 → 46, arrecife 17 → 60, vuelo 20 → 76 |
-| Copán | parque 4,6 → 8, girasoles 7,3 → 19, cafetal 8,4 → 30, vado 5,6 → 43, vuelo 5,6 → 49, regreso 9,5 → 71 | parque 10,6 → 12, girasoles 5,3 → 18, cafetal 5,2 → 28, regreso 11,6 → 73 |
+| Copán | parque 4,6 → 8, girasoles 7,3 → 18, cafetal 11,25 → 30, vado 5,6 → 47, vuelo 5,6 → 54, regreso 4,1 → 72 | parque 10,6 → 11, girasoles 5,3 → 17, cafetal 8,16 → 28, regreso 6,2 → 74 |
+| La Mosquitia (**estimado**, segundos del tramo por definir) | rio → 3, garganta → 9, rapidos → 17, copas → 33, sabana → 52, barra → 60 | garganta → 11, rapidos → 19, copas → 35, sabana → 54 |
+
+En La Mosquitia no hay escondites en los petroglifos, la laguna ni la casa.
 
 `cacao_at` va vacío: el cacao dorado usa los escondites del cofre.
 
@@ -170,9 +178,15 @@ Los ids de objetivo empiezan con `o` y los de postal con `m`; la base rechaza ot
 |---|---|---|
 | Oak Ridge | `o11_sin_caer` 4, `o11_aros` 3, `o11_rayo` 3, `o11_marcas` 5 (secreto) | `m1_lancha`, `m1_pilotes`, `m1_corredor`, `m1_mangle`, `m1_arrecife` |
 | Copán | `o21_sin_caer` 4, `o21_aros` 3, `o21_rampas` 3, `o21_flores` 5 (secreto) | `m21_girasoles`, `m21_cafe`, `m21_rio`, `m21_guaras`, `m21_escalinata` |
+| La Mosquitia | `o31_sin_caer` 4, `o31_ecos` 3 (15 silbidos), `o31_seguidos` 3 (6 seguidos), `o31_melodia` 5 (secreto) | `m31_rio`, `m31_garganta`, `m31_reserva`, `m31_pinos`, `m31_pipante` |
+
+Ids de La Mosquitia confirmados con Juego: `lug:'mosquitia'`, `mis:'3-1'`, `clave:'hsg_ruta5'`. Las metas de silbidos se confirman al probar el primer tramo.
 
 ### Derrotas
-`lost.seg` va de 1 a 13 en Oak Ridge y de 1 a 11 en Copán (la Escalinata cuenta como tramo propio, el 10). El servidor ya tendrá esos nombres para el panel.
+`lost.seg` va de 1 a 13 en Oak Ridge y de 1 a 11 en Copán (la Escalinata cuenta como tramo propio, el 10). En La Mosquitia, de 1 a 10 en el orden de la biblia. El servidor ya tendrá esos nombres para el panel.
 
 ### Orden y capítulos
-Copán pide haber terminado Oak Ridge y "Capítulos abiertos" en 2; si no, responde "Primero termina la misión 1-1" o "Ese capítulo todavía no está abierto". Ranking del lugar: `ruta_race_board('2-1', nivel)`; del capítulo: `ruta_race_board('c2', 'todos')`.
+Copán pide haber terminado Oak Ridge y "Capítulos abiertos" en 2; La Mosquitia, Copán y 3. Si no, responde "Primero termina la misión 1-1" o "Ese capítulo todavía no está abierto". Ranking del lugar: `ruta_race_board('2-1', nivel)`; del capítulo: `ruta_race_board('c2', 'todos')`.
+
+### Viaje seguido (`?ruta=todo`)
+Cada lugar es una partida normal: `ruta_race_start` al empezar y `ruta_race_end` al terminar, antes de abrir el siguiente. Repetir el viaje no paga otra vez. Un `ruta_race_end` repetido **no devuelve el mismo resultado**: responde el error "Esta partida ya terminó"; tratarlo como ya registrado y seguir. Empezar una partida nueva cierra la que estaba abierta, que ya no se puede cobrar.
