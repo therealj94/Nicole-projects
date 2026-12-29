@@ -28,7 +28,10 @@ export default {
  vuelo:[{t:0,id:'vuelo',es:'el vuelo',en:'the flight',l:'¡Al aire! Subí y bajá',le:'Up in the air! Move up and down',tip:'oak_pierde_2',voz:null,voces:['oak_vuelo_1','oak_ojo_rafaga','oak_ruta_bahia_1'],dice:[[11.5,'oak_ruta_bahia_1',2]]}],
  bahia:[{t:0,id:'bahia',es:'la bahía',en:'the bay',l:'¡A la bahía! Quitale el jade',le:'To the bay! Get the jade back',tip:'oak_tip_bahia',voz:'oak_cohetes_1',voces:['oak_emb_1','oak_emb_2','oak_emb_3','oak_nervio_1','oak_nervio_2','oak_golpe_1','oak_golpe_2','cor_guaz_olla','oak_risa_1','oak_prov_5','oak_gana_2']}]},
  auto:{llegada:{desde:2.5,cada:[3,2.6,2.2],agua:['remolino'],aire:['aro']},canales:{desde:3,cada:[3.4,2.6,2],agua:['boya','red','columna','boya','tronco','remolino']},boca:{desde:2.5,cada:[3,2.3,1.8],agua:['remolino','boya','tronco']},arrecife:{desde:2.5,cada:[3.2,2.5,1.9],agua:['corriente','boya','aleta','remolino','columna'],aire:['aro']},vuelo:{desde:2.4,cada:[2.6,2,1.6],aire:['aro','pelicano','rafaga','aro','pelicano'],agua:['remolino']},bahia:{desde:99,cada:[9,9,9]}},
- peligros:{manglar:[
+ peligros:{boca:[
+  {k:'remolino',t:2.6,x:1,lv:0},{k:'red',t:4.3,x:-.7,lv:0},{k:'boya',t:5.7,x:.9,lv:1},{k:'boya',t:7.3,x:-.9,lv:0},{k:'tronco',t:9.1,x:0,w:9,lv:0},{k:'remolino',t:10.8,x:.9,lv:0},{k:'boya',t:12,x:-1,lv:1},
+  {k:'tronco',t:13.7,x:-1.5,w:3.4,lv:0},{k:'remolino',t:15.1,x:.9,lv:2},{k:'red',t:16.2,x:.8,lv:1},{k:'remolino',t:17.4,x:-1,lv:0}],
+ manglar:[
   {k:'remolino',t:4.2,x:.9,lv:0},{k:'tronco',t:7.2,x:-1.5,w:3.4,lv:0},{k:'remolino',t:9.6,x:-.4,lv:1},{k:'red',t:10.3,x:-.5,lv:1},{k:'marca',t:5.38,x:2.1,lv:0},{k:'marca',t:10.62,x:2.1,lv:0},{k:'marca',t:12.5,x:2.1,lv:0},{k:'tronco',t:13.2,x:0,w:9,lv:0},
   {k:'remolino',t:6,x:-1.6,lv:2},{k:'red',t:8.6,x:.9,lv:2},{k:'remolino',t:14.6,x:.5,lv:1},{k:'remolino',t:15.9,x:-.7,lv:2},{k:'barril',t:18.7,x:0,lv:0}]}
 };

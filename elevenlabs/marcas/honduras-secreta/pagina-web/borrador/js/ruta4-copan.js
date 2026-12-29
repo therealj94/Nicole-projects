@@ -20,7 +20,9 @@ export default {
   cop_parque:[{t:0,id:'parque',es:'el parque',en:'the park',l:'¡Con permiso, buenos días!',le:'Excuse me! Good morning!',tip:'cop_tip_calle',voz:'cop_tr_2',dato:[2.6,1]}],
   cop_girasoles:[{t:0,id:'girasoles',es:'los girasoles',en:'the sunflowers',l:'¡Por el camino, no por las flores!',le:'On the path, not the flowers!',tip:'cop_pierde_2',voz:'cop_tr_3',dato:[3,2]}]},
  auto:{cop_parque:{desde:2.2,cada:[3,2.3,1.8],tierra:['charco','naranjas','carreta','bache']},cop_girasoles:{desde:2.5,cada:[3,2.3,1.8],tierra:['bache','charco','rampa','bache']}},
- peligros:{cop_calle:[
+ peligros:{cop_parque:[
+  {k:'naranjas',t:2.4,x:.9,lv:0},{k:'charco',t:3.8,x:-.8,r:1.1,lv:0},{k:'bache',t:5,x:.5,lv:1},{k:'carreta',t:6.3,x:-1.4,lv:0},{k:'charco',t:7.8,x:.8,r:1,lv:0},{k:'naranjas',t:9.2,x:-.8,lv:0},{k:'rampa',t:10.6,x:.2,lv:0},{k:'bache',t:12,x:-.6,lv:1},{k:'bache',t:13.4,dx:.7,lv:0},{k:'bache',t:8.6,x:-1,lv:2}],
+  cop_calle:[
   {k:'charco',t:1.9,x:.5,r:1.05,lv:0},{k:'carreta',t:3.3,x:1.5,lv:0},{k:'bache',t:4.2,x:-.6,lv:0},{k:'rampa',t:5.35,x:.4,lv:0},{k:'charco',t:6.9,x:-.7,r:1.2,lv:0},{k:'naranjas',t:7.7,x:.9,lv:0},
   {k:'bache',t:2.7,x:-1.3,lv:1},{k:'bache',t:7.1,x:1.3,lv:2}],
   /* camino angosto: siempre queda el otro lado, o se brinca */

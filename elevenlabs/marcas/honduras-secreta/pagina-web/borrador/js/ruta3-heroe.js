@@ -4,7 +4,7 @@
    {hojas:["x.webp"], cols, filas, alto (metros que mide la celda), pie:[u,v] punto que toca el suelo (0-1 desde arriba a la izquierda),
     estados:{gira:{angulos:[-30,-15,0,15,30], cuadros:[[celdas del ángulo 1],[...]], fps}, salta:{cuadros:[...],fps,una:1}, vuela, golpe, festeja, susto}}
    celda = número corrido entre todas las hojas, de izquierda a derecha y de arriba abajo. Ángulo negativo = gira a la izquierda. */
-const DE={surf_idle:'gira',surf_left:'gira',surf_right:'gira',idle:'gira',crouch:'gira',land:'gira',climb_board:'gira',manejar:'gira',derrape_izq:'gira',derrape_der:'gira',planea:'salta',jump:'salta',take_off:'salta',salto:'salta',glide:'vuela',fly:'vuela',bank_left:'vuela',bank_right:'vuela',dive:'vuela',fall_water:'golpe',choque:'golpe',win:'festeja',festeja:'festeja',susto:'susto',look_back:'susto'},GIRA={gira:1,vuela:1};
+const DE={surf_idle:'gira',surf_left:'gira',surf_right:'gira',idle:'gira',crouch:'gira',land:'gira',climb_board:'gira',manejar:'gira',derrape_izq:'gira',derrape_der:'gira',planea:'salta',jump:'salta',take_off:'salta',salto:'salta',glide:'vuela',fly:'vuela',bank_left:'vuela',bank_right:'vuela',dive:'vuela',fall_water:'golpe',choque:'golpe',win:'festeja',festeja:'festeja',susto:'susto',despega:'despega',look_back:'susto'},GIRA={gira:1,vuela:1};
 export async function creaHeroe(T3,url,v,R){
  const d=await fetch(url+'?v='+v).then(r=>r.ok?r.json():Promise.reject(new Error('personaje')));const base=url.replace(/[^/]*$/,''),L=new T3.TextureLoader();
  /* cada hoja ocupa ~16 MB en la tarjeta: solo están las de los estados que usa el tramo */
