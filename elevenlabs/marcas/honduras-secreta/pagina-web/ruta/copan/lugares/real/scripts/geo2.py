@@ -22,7 +22,7 @@ cache={}
 def nube(i):
     if i in cache:return cache[i]
     d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;HC=HZ[i];q=np.clip(d/Pn[i,0]/(F*HC),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
-    k=(z<16)&(np.abs(x)<9)&(al<HC+1);cl=np.where((al>max(.4,HC-2.9))&(al<HC-.2),1,3) if modo(i)=='vuelo' else np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
+    k=(z<16)&(np.abs(x)<9)&(al<HC+1);cl=np.where((al>max(.4,HC-2.9))&(al<HC-.2),1,np.where(np.abs(al)<.35,0,3)) if modo(i)=='vuelo' else np.where(al<PISO,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
     for j in [j for j in cache if j<i-30]:del cache[j]
     return r
 xs_=x0+(np.arange(nx)+.5)*dx;AG=np.zeros((NT,nz,nx),bool);AI=AG.copy()
@@ -37,7 +37,7 @@ for k in range(NT):
         u=((x2-x0)/dx).astype(int);v=((z2-z0)/dz).astype(int);o=(u>=0)&(u<nx)&(v>=0)&(v<nz);wt=(z[o]/6)**2
         np.add.at(V,(c[o],v[o],u[o]),wt)
     lib=(V[0]>4)&(V[1]<np.maximum(6,V[0]*.35));AG[k]=~lib;AI[k]=V[2]>45
-    if vu:AG[k]=AI[k]=V[1]>30
+    if vu:AG[k]=AI[k]=(~lib if cfg.get('cerrado') and HZ[i]<2.6 else V[1]>30)  # cerrado: tunel, solo es libre donde se ve piso
 for a,b,ancho in cfg.get('piso',[]): # muelle: ahi el piso es la madera, transitable en su ancho
     for k in range(int(a*hz),min(NT,int(b*hz)+1)):
         xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:,np.abs(xs_)<ancho]=0;AI[k][:,np.abs(xs_)<ancho]=0

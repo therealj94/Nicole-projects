@@ -118,8 +118,26 @@
     "b": "vid/ruta_real/cop_vuelo_b.mp4"
    },
    "peso": {
-    "a": 5134711,
-    "b": 1843188
+    "a": 5134572,
+    "b": 1843090
+   },
+   "sigue": [
+    {
+     "id": "cop_tunel"
+    }
+   ]
+  },
+  {
+   "id": "cop_tunel",
+   "nombre": "El túnel de Rosalila",
+   "json": "data/ruta_real/cop_tunel.json",
+   "video": {
+    "a": "vid/ruta_real/cop_tunel_a.mp4",
+    "b": "vid/ruta_real/cop_tunel_b.mp4"
+   },
+   "peso": {
+    "a": 5170493,
+    "b": 1862577
    },
    "sigue": []
   }
