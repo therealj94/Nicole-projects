@@ -2,7 +2,13 @@
 import numpy as np,cv2,json,base64,sys
 from scipy.ndimage import median_filter,gaussian_filter1d as gf,binary_erosion,distance_transform_edt
 W,H=864,1536;F=1536/2/np.tan(np.radians(73.7/2));HC=2.4;FPS=24;SAL=sys.argv[1];cfg=json.load(open('cfg.json'));ID=cfg.get('id','manglar')
-Pn=np.load('plano.npy');R=np.load('mov.npy');N=len(R)+1;malo=(R[:,5]>3)|(R[:,4]<40)
+import os;Pn=np.load('plano.npy');HZ=np.load('Hz.npy') if os.path.exists('Hz.npy') else np.full(len(Pn),HC)
+def modo(t):
+    m=cfg.get('modo','agua')
+    for a,b in cfg.get('modos',[]):
+        if t>=a:m=b
+    return m
+R=np.load('mov.npy');N=len(R)+1;malo=(R[:,5]>3)|(R[:,4]<40)
 def lis(v,a,b):
     v=v.copy();i=np.arange(len(v));v[malo]=np.interp(i[malo],i[~malo],v[~malo]);return gf(median_filter(v,a,mode='nearest'),b,mode='nearest')
 Tz=lis(R[:,2],9,2.5);w=lis(R[:,0],7,2);tx=lis(R[:,3],9,3);print('malos',malo.sum(),'recorrido m',Tz.sum(),'vel',(Tz[::24]*24).round(1))
@@ -10,11 +16,13 @@ pa=np.r_[0,np.cumsum(-w)];px=[0];pz=[0]
 for i in range(N-1):
     a=(pa[i]+pa[i+1])/2;px.append(px[-1]+Tz[i]*np.sin(a)+tx[i]*np.cos(a));pz.append(pz[-1]+Tz[i]*np.cos(a)-tx[i]*np.sin(a))
 px,pz=np.array(px),np.array(pz)
+if cfg.get('lazo'):  # la vuelta cierra en el mismo punto
+    print('cierre m',round(px[-1]-px[0],2),round(pz[-1]-pz[0],2),'giro',np.degrees(pa[-1]).round(1));u=np.linspace(0,1,N);px=px-u*(px[-1]-px[0]);pz=pz-u*(pz[-1]-pz[0]);print('vel tras cierre',(np.hypot(np.diff(px),np.diff(pz))*24)[::24].round(1))
 hz=8;NT=(N-1)//3+1;x0,dx,nx=-5,.2,50;z0,dz,nz=3.4,.4,25
 cache={}
 def nube(i):
     if i in cache:return cache[i]
-    d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;q=np.clip(d/Pn[i,0]/(F*HC),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
+    d=np.load(f'd/{i+1:04d}.npy').astype('f4');h,wd=d.shape;s=H/h;q=np.clip(d/Pn[i,0]/(F*HZ[i]),1e-4,2);ys,xs=np.mgrid[0:h:2,0:wd:2];z=1/q[::2,::2];y=(ys+.5)*s-Pn[i,1];x=((xs+.5)*s-W/2)/F*z;al=HC-y/F*z
     k=(z<16)&(np.abs(x)<9)&(al<3.4);cl=np.where(al<.22,0,np.where(al<1.25,1,2));r=(x[k],z[k],cl[k]);cache[i]=r
     for j in [j for j in cache if j<i-30]:del cache[j]
     return r
@@ -27,10 +35,10 @@ for k in range(NT):
         a=X-px[i];b=Z-pz[i];ca,sa=np.cos(pa[i]),np.sin(pa[i]);x2=ca*a-sa*b;z2=sa*a+ca*b
         u=((x2-x0)/dx).astype(int);v=((z2-z0)/dz).astype(int);o=(u>=0)&(u<nx)&(v>=0)&(v<nz);wt=(z[o]/6)**2
         np.add.at(V,(c[o],v[o],u[o]),wt)
-    lib=(V[0]>4)&(V[1]<np.maximum(6,V[0]*.35));AG[k]=~lib;AI[k]=V[2]>45
+    lib=(V[0]>4)&(V[1]<np.maximum(6,V[0]*.35)) if modo(k/hz)!='vuelo' else V[1]+V[2]<30;AG[k]=~lib;AI[k]=V[2]>45
 for a,b,ancho in cfg.get('piso',[]): # muelle: ahi el piso es la madera, transitable en su ancho
     for k in range(int(a*hz),min(NT,int(b*hz)+1)):
-        xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:,np.abs(xs_)<ancho]=0;AI[k][:,np.abs(xs_)<ancho]=0
+        xs_=x0+(np.arange(nx)+.5)*dx;AG[k][:]=np.abs(xs_)>=ancho;AI[k][:,np.abs(xs_)<ancho]=0
 # limpia: huecos de un cuadro
 AG=median_filter(AG.astype('u1'),(3,3,3))>0;AI=median_filter(AI.astype('u1'),(3,1,3))>0
 # guía por programación dinámica en z=6.4
@@ -81,7 +89,7 @@ for tipo,r in cfg['anclas']:
         l=lib[k];lado=1 if l[1]>=l[0] else -1;esp=max(l)
         paso_=esp+min(l)-2*r
         if esp<2*r-.6 or paso_<2.4:continue
-        x=gx[k]+lado*(esp-r);v=esp+(.6 if tipo in('cofre','refugio') and k/hz>12 else 0)
+        x=float(np.clip(gx[k]+lado*min(esp-r,2.3),-2.6,2.6));v=esp+(.6 if tipo in('cofre','refugio') and k/hz>12 else 0)
         if mejor is None or v>mejor[0]:mejor=(v,k,x)
     if mejor is None:print('sin sitio para',tipo);continue
     _,k,x=mejor;X,Z=mundo(min(k*3,N-1),x,6.4);anc.append(dict(tipo=tipo,t=round(k/hz,2),x=round(float(X),2),z=round(float(Z),2),r=r,lado=round(float(x-gx[k]),2)))
@@ -91,7 +99,7 @@ for t0,n,y,am in cfg['chispas']:
     for j in range(n):
         t=t0+j*.2;k=t*hz;x=np.interp(k,range(NT),gx)+am*np.sin(j/(n-1)*np.pi);i=int(min(t*FPS,N-1));kk=min(int(k),NT-1)
         if y<1 and AG[kk,kz,int((x-x0)/dx)]:x=np.interp(k,range(NT),gx)
-        X,Z=mundo(i,x,6.4);h=.75 if y<1 else y+.55*np.sin(j/(n-1)*np.pi);ch.append([round(float(X),3),round(float(Z),3),round(h,2),i])
+        X,Z=mundo(i,x,6.4);h=.75 if y<1 else y+.55*np.sin(j/(n-1)*np.pi);ch.append([round(float(X),3),round(float(Z),3),round(h+float(HZ[i])-HC,2),i])
 ol=[]
 for t0,off in cfg['ollas']:
     k=int(t0*hz);x=float(gx[k])+off;X,Z=mundo(min(int(t0*FPS),N-1),x,6.4);ol.append([round(float(X),3),round(float(Z),3),int(t0*FPS)])
@@ -104,6 +112,6 @@ lz.update(hz=FPS/paso,n=len(lz['cielo']))
 b64=lambda A:base64.b64encode(np.packbits(A.reshape(-1),bitorder='little').tobytes()).decode()
 r3=lambda a:[round(float(v),4) for v in a]
 ct=[[t,round(float(np.interp(t*hz,range(NT),gx)),2),6.2] for t in cfg['control']]
-json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':f'vid/ruta_real/{ID}_a.mp4','b':f'vid/ruta_real/{ID}_b.mp4'},yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
- g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id=ID,**({'texto':cfg['texto']} if 'texto' in cfg else {}),t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-.35,luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
+json.dump(dict(n=N,fps=FPS,W=W,Hp=H,f=F,H=HC,vc=1536/1968,pu=768/864,pv=1.,video={'a':f'vid/ruta_real/{ID}_a.mp4','b':f'vid/ruta_real/{ID}_b.mp4'},**({'Hz':[round(float(v),2) for v in HZ]} if np.ptp(HZ)>.05 else {}),yh=r3(Pn[:,1]/H),px=r3(px),pz=r3(pz),pa=r3(pa),
+ g=dict(x0=x0,dx=dx,nx=nx,z0=z0,dz=dz,nz=nz,hz=hz,nt=NT),agua=b64(AG),vuelo=b64(AI),guia=[[round(float(a),3),round(float(b),2)] for a,b in zip(gx,gz)],guazalo=gu,chispas=ch,ollas=ol,id=ID,**{k:cfg[k] for k in('modo','modos','lazo','muelle','ola')if k in cfg},**({'texto':cfg['texto']} if 'texto' in cfg else {}),t0=0,libre=lib,estrecho=[int(min(q)<1.2) for q in lib],anclas=anc,control=ct,saltos=cfg['saltos'],avisos=cfg['avisos'],fin=(N-1)/FPS-(0 if cfg.get('lazo') else .35),luz=lz),open(SAL,'w'),ensure_ascii=False,separators=(',',':'))
 np.save('AG.npy',AG);np.save('AI.npy',AI);np.save('gx.npy',gx);import os;print('datos KB',os.path.getsize(SAL)//1024,'chispas',len(ch))

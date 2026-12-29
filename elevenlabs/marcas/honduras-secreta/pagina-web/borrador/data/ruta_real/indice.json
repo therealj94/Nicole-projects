@@ -49,6 +49,42 @@
     "a": 10243402,
     "b": 3632093
    },
+   "sigue": [
+    {
+     "id": "arrecife"
+    }
+   ]
+  },
+  {
+   "id": "arrecife",
+   "nombre": "El arrecife",
+   "json": "data/ruta_real/arrecife.json",
+   "video": {
+    "a": "vid/ruta_real/arrecife_a.mp4",
+    "b": "vid/ruta_real/arrecife_b.mp4"
+   },
+   "peso": {
+    "a": 12242322,
+    "b": 4018122
+   },
+   "sigue": [
+    {
+     "id": "vuelo"
+    }
+   ]
+  },
+  {
+   "id": "vuelo",
+   "nombre": "Sobre Oak Ridge",
+   "json": "data/ruta_real/vuelo.json",
+   "video": {
+    "a": "vid/ruta_real/vuelo_a.mp4",
+    "b": "vid/ruta_real/vuelo_b.mp4"
+   },
+   "peso": {
+    "a": 14876095,
+    "b": 4812328
+   },
    "sigue": []
   }
  ]
