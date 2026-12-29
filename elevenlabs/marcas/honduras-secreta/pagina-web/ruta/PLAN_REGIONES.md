@@ -37,3 +37,7 @@ Pendiente antes de publicar: licencia de las voces de catálogo. Samuel sigue co
 1. Oak Ridge pulido y las escenas nuevas de Oak Ridge y Copán (v15).
 2. Botón "Iniciar desde el principio": historia seguida con todas las escenas, sin borrar avance (`?ruta=todo`).
 3. La Mosquitia completa, sumada a esa secuencia. Después West End, Guanaja, Punta Gorda y Utila.
+
+## Acento (pedido de la usuaria, 29 dic)
+"asegurar no suene como argentino debe ser mas cono hondureño". Todas las voces en español: acento hondureño, "y/ll" suave (nunca "sh"), voseo hondureño, nada porteño. Se aprueba con una muestra antes de regrabar.
+Personajes de La Mosquitia aprobados, con Moski a bordo del pipante.
