@@ -28,3 +28,7 @@ La usuaria: "Si, animar las dos". Los 27 cuadros de `islas/cuadros_islas.jpg` y 
 | Mecánicas y enlaces ocultos | Juego, después de terminar Oak Ridge y Copán |
 Prioridad general: **Oak Ridge y Copán terminados primero.** Nada se publica para el público. La frase en miskito sigue pendiente de una persona hablante: se monta la escena con silbido y sin frase.
 Enlaces ocultos: `?ruta=5` Mosquitia, `?ruta=6` West End, `?ruta=7` Guanaja, `?ruta=8` Punta Gorda, `?ruta=9` Utila.
+
+## Voces nuevas aprobadas por la usuaria (29 dic)
+"Si termina apruebo": Nely, capitana Nora y Mr. Wes, tal como suenan en `ruta/mosquitia/audio/muestra_mosquitia_islas.mp3`.
+Pendiente antes de publicar: licencia de las voces de catálogo. Samuel sigue con la voz de catálogo (el clon del niño necesita permiso de su mamá para el juego). Frases en miskito y garífuna: vacías hasta tener hablantes.
