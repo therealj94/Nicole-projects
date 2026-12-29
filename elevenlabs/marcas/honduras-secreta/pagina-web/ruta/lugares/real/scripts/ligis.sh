@@ -1,0 +1,3 @@
+# ligis.sh : version liviana de cada tramo de Islas cuando ya esta armado
+cd $(dirname $(realpath $0)); declare -A L=([w1]="isl_we_1 2050000" [w2]="isl_we_2 2300000" [w3]="isl_we_3 2300000" [g1]="isl_gu_1 2400000" [g2]="isl_gu_2 4600000" [g3]="isl_gu_3 2400000" [p1]="isl_pg_1 2100000" [p2]="isl_pg_2 1900000" [p3]="isl_pg_3 2200000" [u1]="isl_ut_1 2700000" [u2]="isl_ut_2 2400000" [u3]="isl_ut_3 2800000")
+touch lig.ok; while :; do s=0; for X in $(cat armado.txt); do [ $X = nada ] && continue; grep -qx $X lig.ok && continue; bash lig.sh ${L[$X]}; echo $X >> lig.ok; s=1; done; [ $s = 0 ] && { [ -f fin.cola ] && exit; sleep 4; }; done

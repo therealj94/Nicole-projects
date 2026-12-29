@@ -36,7 +36,7 @@ const $=i=>document.getElementById(i),QS=new URLSearchParams(location.search),J=
 const M={t0:performance.now(),video:{},salto:[],cuadros:0,ms:[]};window.MED=M;
 
 /* ---------- carga: elige el peso según el internet y baja el video entero ---------- */
-const IX=await fetch('data/ruta_real/indice.json?v='+Date.now()).then(r=>r.json()),TR=IX.tramos.find(q=>q.id===QS.get('tramo'))||IX.tramos.find(q=>q.id==='manglar');
+const IX=await fetch('data/ruta_real/indice'+(QS.get('lugar')?'_'+QS.get('lugar'):'')+'.json?v='+Date.now()).then(r=>r.json()),TR=IX.tramos.find(q=>q.id===QS.get('tramo'))||IX.tramos.find(q=>q.id==='manglar');
 const D=await fetch(TR.json+'?v='+Date.now()).then(r=>r.json()),TX=D.texto||{},AMB=TX.ambiente||'pirata_manglar_loop';if(TX.titulo){document.title='Prueba: '+TX.titulo;document.querySelector('h1').textContent=TX.titulo;$('tx').textContent=TX.intro;if(TX.portada)$('capa').style.backgroundImage=`linear-gradient(#0000 35%,#060a08e6 85%),url(${TX.portada})`}
 const modo=t=>{let m=D.modo||'agua';for(const q of D.modos||[])if(t>=q[0])m=q[1];return m},seco=t=>modo(t)!=='agua';/* agua, tierra (muelle) o vuelo */
 const N=D.n,FPS=D.fps,HC=D.H,WV=D.W/D.Hp,FF=D.f/D.Hp; // todo en alturas de pantalla

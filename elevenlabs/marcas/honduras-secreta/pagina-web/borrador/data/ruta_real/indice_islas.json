@@ -1,0 +1,83 @@
+{
+ "lugar": "islas",
+ "tramos": [
+  {
+   "id": "isl_we_1",
+   "nombre": "Half Moon Bay",
+   "json": "data/ruta_real/isl_we_1.json",
+   "video": {
+    "a": "vid/ruta_real/isl_we_1_a.mp4",
+    "b": "vid/ruta_real/isl_we_1_b.mp4"
+   },
+   "peso": {
+    "a": 6431463,
+    "b": 2131728
+   },
+   "sigue": [
+    {
+     "id": "isl_we_2"
+    }
+   ]
+  },
+  {
+   "id": "isl_we_2",
+   "nombre": "El canal de arena",
+   "json": "data/ruta_real/isl_we_2.json",
+   "video": {
+    "a": "vid/ruta_real/isl_we_2_a.mp4",
+    "b": "vid/ruta_real/isl_we_2_b.mp4"
+   },
+   "peso": {
+    "a": 4632607,
+    "b": 1507588
+   },
+   "sigue": [
+    {
+     "id": "isl_we_3"
+    }
+   ]
+  },
+  {
+   "id": "isl_we_3",
+   "nombre": "El borde del arrecife",
+   "json": "data/ruta_real/isl_we_3.json",
+   "video": {
+    "a": "vid/ruta_real/isl_we_3_a.mp4",
+    "b": "vid/ruta_real/isl_we_3_b.mp4"
+   },
+   "peso": {
+    "a": 5359885,
+    "b": 1687435
+   },
+   "sigue": []
+  },
+  {
+   "id": "isl_gu_1",
+   "nombre": "Bonacca, casas sobre el agua",
+   "json": "data/ruta_real/isl_gu_1.json",
+   "video": {
+    "a": "vid/ruta_real/isl_gu_1_a.mp4",
+    "b": "vid/ruta_real/isl_gu_1_b.mp4"
+   },
+   "peso": {
+    "a": 6876107,
+    "b": 2314014
+   },
+   "sigue": []
+  },
+  {
+   "id": "isl_gu_3",
+   "nombre": "La cascada y la bahía",
+   "json": "data/ruta_real/isl_gu_3.json",
+   "video": {
+    "a": "vid/ruta_real/isl_gu_3_a.mp4",
+    "b": "vid/ruta_real/isl_gu_3_b.mp4"
+   },
+   "peso": {
+    "a": 7045855,
+    "b": 2343111
+   },
+   "sigue": []
+  }
+ ]
+}
