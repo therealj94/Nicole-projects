@@ -1,5 +1,5 @@
 """Voces de la historia nueva (HISTORIA_CORAZON.md). uso: corazon.py [prefijo]
-Mamá: opción 1, elegida por la usuaria (voz wAYEahsBfCwardPsJGC0), en cor_mama_1. cor_guaz_olla y cor_guaz_agua_es salen de retoma.py: no regrabarlas aquí.
+Mamá: opción 1, elegida por la usuaria (voz wAYEahsBfCwardPsJGC0), en cor_mama_1. cor_guaz_olla y cor_guaz_agua_es y cor_guaz_voz_1b salen de retoma.py: no regrabarlas aquí.
 La lengua del lugar no se dobla: Miss Ivy, Junior y la mamá suenan igual en _es y _en; en voces.json van `es` y `en` como subtítulos, `lengua` y `borrador`."""
 from comun import *; import concurrent.futures as cf, difflib, shutil, huella as hu; from voces import C,G,norm,limpio
 IVY,JUN="aYQAm4rWuigkeuRA5i92","H2VB6CdqpxIvCmfeEgjO"; S3=AQUI/"../../../series-2027/pueblos-honduras/afro-islas/voces"; D=TMP/"cor"; D.mkdir(exist_ok=True)
@@ -26,6 +26,7 @@ L={
 "cor_col_mornin":("C",("¡Mornin', Miss Ivy! ¿Así se dice?","Mornin', Miss Ivy! Did I say it right?"),0,"[cheerful, playful]",-16),
 "cor_guaz_olla":("G",("¡No! ¡La olla!","No! The pot!"),0,"[hoarse, suddenly frightened]",-17),
 "cor_guaz_voz_1":("G",("Así sonaba…","That's how she sounded…"),0,"[very quiet, hoarse, voice breaking slightly, almost to himself]",-22),
+"cor_guaz_voz_1b":("G",("Así sonaba mi mamá…","That's how my mama sounded…"),0,"[very quiet, hoarse, voice breaking slightly, almost to himself]",-22),
 "cor_guaz_voz_2":("G",("Ya se me estaba olvidando.","I was starting to forget."),0,"[very quiet, hoarse, voice breaking slightly, almost to himself]",-22),
 "cor_guaz_color":("G",("Guardala vos. Yo ya la oí.","You keep it. I already heard her."),0,"[quiet, hoarse, tender, at peace]",-20),
 "cor_guaz_agua":("G",("¿Llorando, yo? Me entró agua.","Crying? Me? I've got water in my eye."),0,"[hoarse, sniffling, pretending to be tough]",-17)}

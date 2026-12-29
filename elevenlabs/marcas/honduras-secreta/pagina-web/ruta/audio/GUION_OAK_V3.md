@@ -160,6 +160,7 @@ Manda `ruta/HISTORIA_CORAZON.md`. La mamá habla español catracho y suena igual
 | cor_col_mornin | C | ¡Mornin', Miss Ivy! ¿Así se dice? | Mornin', Miss Ivy! Did I say it right? | aprende su palabra del lugar |
 | cor_guaz_olla | G | ¡No! ¡La olla! | No! The pot! | 3.ª embestida: suelta el jade y se lanza |
 | cor_guaz_voz_1 | G | Así sonaba… | That's how she sounded… | La voz |
+| cor_guaz_voz_1b | G | Así sonaba mi mamá… | That's how my mama sounded… | La voz; deja claro de quién es la voz (en lugar de `cor_guaz_voz_1`) |
 | cor_guaz_voz_2 | G | Ya se me estaba olvidando. | I was starting to forget. | La voz, tras una pausa larga |
 | cor_guaz_color | G | Guardala vos. Yo ya la oí. | You keep it. I already heard her. | El color |
 | cor_guaz_agua | G | ¿Llorando, yo? Me entró agua. | Crying? Me? I've got water in my eye. | El color, vuelve el humor |

@@ -1367,6 +1367,13 @@
   "dur_es": 1.47,
   "dur_en": 1.64
  },
+ "cor_guaz_voz_1b": {
+  "who": "G",
+  "es": "Así sonaba mi mamá…",
+  "en": "That's how my mama sounded…",
+  "dur_es": 1.75,
+  "dur_en": 1.82
+ },
  "cor_guaz_voz_2": {
   "who": "G",
   "es": "Ya se me estaba olvidando.",
