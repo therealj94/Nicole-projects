@@ -2,7 +2,8 @@
    segs[t] = segundo del video donde empieza (y punto de control) · peligros: t = segundo en que Colmillín llega, x = metros a los lados,
    lv 0 en todos los niveles · 1 desde Aventurero · 2 solo Leyenda. auto: qué se reparte solo en un tramo sin lista propia y cada cuántos segundos por nivel */
 export default {
- clave:'hsg_ruta3',m:null,heroe:'colm_tabla',rival:'chat_bote',titulo:['Oak Ridge','Oak Ridge'],lugar:'Roatán, Honduras',rotulo:.3,
+ clave:'hsg_ruta3',portada:'img/ruta/inicio_oak.webp',
+ /* medido con 120 carreras simuladas (CONTRATO_V2.md); falta confirmarlo con personas */medido:{explorador:{gz:150000,jade:140000,med:[0,8000,8300,8500],est:3000},aventurero:{gz:140000,jade:128000,med:[0,9300,9700,10050],est:4500},leyenda:{gz:130000,jade:120000,med:[0,10500,11100,11450],est:6000}},m:null,heroe:'colm_tabla',rival:'chat_bote',titulo:['Oak Ridge','Oak Ridge'],lugar:'Roatán, Honduras',rotulo:.3,
  intro:['Don Guazalo se lleva el pedazo de jade. Sin él, Oak Ridge pierde sus colores. ¡Seguí la luz verde!','Don Guazalo is taking the piece of jade. Without it, Oak Ridge loses its colors. Follow the green light!'],
  logro:['Con tus chispas de jade, este lugar recuperó su color. Don Guazalo sigue adelante: lo lograste','Your jade sparks gave this place its colour back. Don Guazalo is still ahead: you did it'],
  entero:{logro:['Oak Ridge recuperó su color','Oak Ridge has its colour back']},

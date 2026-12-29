@@ -1,7 +1,7 @@
 /* Copán Ruinas con fondo real (?ruta=4, oculto): textos, voces y estorbos del capítulo 2. Los videos los da Lugares (indice_copan.json).
    Reglas de la historia en ruta/copan/BIBLIA_CAP2.md: nada choca ni explota en las ruinas y nadie las toca. */
 export default {
- clave:'hsg_ruta4',m:null,moto:1,heroe:'colm_moto',rival:'chat_ruedas',indice:'indice_copan',titulo:['Copán Ruinas','Copán Ruinas'],lugar:'Copán, Honduras',rotulo:.3,
+ clave:'hsg_ruta4',portada:'img/ruta/inicio_copan.webp',m:null,moto:1,heroe:'colm_moto',rival:'chat_ruedas',indice:'indice_copan',titulo:['Copán Ruinas','Copán Ruinas'],lugar:'Copán, Honduras',rotulo:.3,
  intro:['Don Guazalo va adelante con el jade, y lo gris viene detrás. Manejá el mototaxi por el empedrado mojado: ¡no le pierdas la luz!','Don Guazalo is ahead with the jade, and the gray is right behind. Drive the mototaxi over the wet cobbles: don’t lose the light!'],
  logro:['Las calles de Copán Ruinas siguen con color','The streets of Copán Ruinas keep their colour'],
  cines:{inicio:[['cop_prologo'],['cop_robo'],['cop_prestado']],girasoles:[['cop_girasoles']],libro:[['cop_libro']],alcanza:[['cop_alcanza']],final:[['cop_voz'],['cop_color']],pierde:[['cop_pierde']]},musica:'copan_1',descubre:/^$/,
