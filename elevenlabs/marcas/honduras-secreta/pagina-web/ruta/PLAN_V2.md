@@ -67,3 +67,23 @@ Recorrido por lugares reales de la isla, inspirado en ellos y sin copiar negocio
 
 ## Herramientas
 Blender 5.3 como módulo de Python: `<scratchpad>/bl/bin/python script.py` (probado: exporta GLB y renderiza con Cycles en CPU). three.js r188 en `borrador/js/vendor/`.
+
+---
+## Aprobado por la usuaria: estilo Oak Ridge. Pidió además:
+"que se vea más detallado, más limpio, y que tenga su dificultad, igual ranking en la historia; buscar cómo armar esto, que sea competencia dentro de la historia".
+
+### Competencia dentro de la historia: "La Gran Carrera del Corazón"
+En la historia, quien llegue primero a cada pedazo se lo queda. Don Guazalo corre por él, y los demás exploradores también. Así el ranking es parte del cuento.
+- **Cada misión es una carrera con tiempo y puntaje.** Puntaje = tiempo + estilo (roces, vueltas, vuelo rasante, rutas atrevidas) + descubrimientos. Se puede ganar yendo rápido o yendo con estilo.
+- **Fantasmas:** corres viendo la silueta transparente de otro jugador que quedó un poco arriba de ti, con su apodo; también tu mejor intento. No estorban ni chocan. Al pasarlo: "¡Rebasaste a [apodo]!". Son repeticiones guardadas, no juego en vivo, y se dice así.
+- **Rival de la historia:** Don Guazalo tiene un tiempo por vencer en cada nivel.
+- **Ranking por misión** (semanal e histórico) y **ranking del capítulo** (suma de tus mejores). Se ve tu puesto y a quién tienes justo arriba.
+- **Tres niveles por misión:** Explorador (para conocer la historia; cualquiera la termina), Aventurero, Leyenda (rápido, rutas estrechas, menos ayudas; difícil de verdad). Cada nivel con su ranking. La historia avanza con cualquiera de los tres.
+- **Medallas** bronce, plata, oro y jade por misión y nivel. La de jade exige ritmo casi perfecto.
+- **Final:** resumen corto con puntaje, puesto, medalla, a quién rebasaste y "Otra vez" en un toque.
+- Dificultad justa: siempre hay ruta visible con tiempo para reaccionar; caerse cuesta segundos, no la partida entera (en Leyenda, tres caídas y se repite desde el último punto de control).
+- Sin boletos del sorteo por ranking de historia. Solo apodos en pantalla.
+
+### Más detallado y más limpio
+- **Limpio:** nada en pantalla salvo tiempo pequeño y pausa; bordes suaves, sin parpadeo de texturas ni dientes, sombras estables, sin objetos que aparecen de golpe, espuma y agua sin manchas.
+- **Detallado:** cosas que se descubren de cerca (ventanas con cortinas y luz, redes, boyas, plantas en latas, gatos en el corredor, ropa que se mueve, peces bajo el agua, gente saludando), concentradas junto al recorrido.
