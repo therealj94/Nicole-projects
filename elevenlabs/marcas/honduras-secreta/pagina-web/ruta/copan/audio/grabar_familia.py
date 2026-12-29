@@ -17,7 +17,7 @@ def toma(i,q,t,n):
         p=lambda u,v:(np.sqrt((X[int(a[u]*SR):int(b[v]*SR)]**2).mean())*(b[v]-a[u]),hu.tono(np.tile(X[int(a[u]*SR):int(b[v]*SR)],6))); l,v=p(k+2,k+2),p(k+4,k+4); ac=(round(v[0]/l[0],2),int(l[1]),int(v[1]))
     return dict(x=x,s=s,h=h,n=n,ac=ac,t=" ".join(re.sub(r"\d\d:\d\d:\d\d,\d+ -->.*|\[speaker_\d\]","",tr.read_text()).split()),nota=h-3*max(0,.93-s)+(.15*min(2.5,ac[0]) if ac else 0))
 def hacer(a):
-    i,(q,es,_,_)=a; R=[toma(i,q,es,n) for n in range(10 if "Llevátelo" in es else 10 if i in ("cop_voz_1","cop_voz_2","cop_voz_6","cop_pro_4") else 6)]; m=max(R,key=lambda r:r["nota"]); x=m["x"]
+    i,(q,es,_,_)=a; R=[toma(i,q,es,n) for n in range(10 if "Llevátelo" in es else 10 if i in ("cop_voz_1","cop_voz_2","cop_voz_6","cop_pro_4","cop_v2_voz_2") else 6)]; m=max(R,key=lambda r:r["nota"]); x=m["x"]
     escribir(nivela(fundido(x-x.mean()),DI[i][1],.82),V/f"{i}_es.mp3",64); shutil.copy(V/f"{i}_es.mp3",V/f"{i}_en.mp3")
     return "%-13s %s toma %d stt %.2f voz %.2f tono %d %.2fs %s | %s"%(i,q,m["n"],m["s"],m["h"],hu.tono(x),len(x)/SR,[(r["n"],r["ac"],round(r["h"],2)) for r in R] if m["ac"] else "",m["t"])
 if __name__=="__main__":

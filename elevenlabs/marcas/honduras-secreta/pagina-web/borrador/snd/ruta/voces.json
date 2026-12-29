@@ -1409,6 +1409,7 @@
   "en": "What does that mean, Grandma?",
   "dur_es": 1.51,
   "dur_en": 1.51,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_pro_2": {
@@ -1417,6 +1418,7 @@
   "en": "Oh, you and your questions! It means…",
   "dur_es": 4.6,
   "dur_en": 4.6,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_pro_3": {
@@ -1425,6 +1427,7 @@
   "en": "…You know what? I don't know.",
   "dur_es": 2.45,
   "dur_en": 2.45,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_pro_4": {
@@ -1433,6 +1436,7 @@
   "en": "It's how my mama used to sing to me.",
   "dur_es": 1.76,
   "dur_en": 1.76,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_pro_5": {
@@ -1440,14 +1444,16 @@
   "es": "Mi abuela decía que las palabras… que las palabras…",
   "en": "My grandma used to say that words… that words…",
   "dur_es": 3.35,
-  "dur_en": 5.28
+  "dur_en": 5.28,
+  "retirada": "historia versión 2"
  },
  "cop_robo_1": {
   "who": "C",
   "es": "¿Otra vez vos?",
   "en": "You again?",
   "dur_es": 1.25,
-  "dur_en": 1.02
+  "dur_en": 1.02,
+  "retirada": "historia versión 2"
  },
  "cop_robo_2": {
   "who": "G",
@@ -1461,7 +1467,8 @@
   "es": "¡Pero si me lo habías devuelto!",
   "en": "But you gave it back!",
   "dur_es": 1.7,
-  "dur_en": 1.49
+  "dur_en": 1.49,
+  "retirada": "historia versión 2"
  },
  "cop_prest_1": {
   "who": "Beto",
@@ -1499,21 +1506,24 @@
   "es": "Mirá esta escalinata. Es el texto maya más largo que se conoce.",
   "en": "Look at this stairway. It's the longest Maya text known.",
   "dur_es": 4.06,
-  "dur_en": 3.9
+  "dur_en": 3.9,
+  "retirada": "historia versión 2"
  },
  "cop_libro_2": {
   "who": "C",
   "es": "Cuando se cayó, la volvieron a armar sin poder leerla toda.",
   "en": "When it fell, they put it back together without being able to read it all.",
   "dur_es": 3.55,
-  "dur_en": 4.09
+  "dur_en": 4.09,
+  "retirada": "historia versión 2"
  },
  "cop_libro_3": {
   "who": "C",
   "es": "Imaginate escribir algo para que nadie lo olvide… y que un día nadie lo pueda leer.",
   "en": "Imagine writing something so no one forgets… and one day, no one can read it.",
   "dur_es": 4.9,
-  "dur_en": 5.53
+  "dur_en": 5.53,
+  "retirada": "historia versión 2"
  },
  "cop_alc_1": {
   "who": "C",
@@ -1527,14 +1537,16 @@
   "es": "No es para mí.",
   "en": "It's not for me.",
   "dur_es": 1.3,
-  "dur_en": 1.67
+  "dur_en": 1.67,
+  "retirada": "historia versión 2"
  },
  "cop_alc_3": {
   "who": "G",
   "es": "Se le está yendo la voz… y hay una señora que la conoce.",
   "en": "Its voice is fading… and there's a lady who knows it.",
   "dur_es": 4.35,
-  "dur_en": 4.87
+  "dur_en": 4.87,
+  "retirada": "historia versión 2"
  },
  "cop_alc_4": {
   "who": "C",
@@ -1563,6 +1575,7 @@
   "en": "That's my mama.",
   "dur_es": 1.31,
   "dur_en": 1.31,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_voz_2": {
@@ -1571,6 +1584,7 @@
   "en": "What did she say?",
   "dur_es": 0.85,
   "dur_en": 0.85,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_voz_3": {
@@ -1579,6 +1593,7 @@
   "en": "I used to ask her… And she'd laugh. \"I'll tell you tomorrow,\" she'd say.",
   "dur_es": 5.22,
   "dur_en": 5.22,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_voz_4": {
@@ -1586,14 +1601,16 @@
   "es": "Yo tampoco sé qué dice.",
   "en": "I don't know what it says either.",
   "dur_es": 2.06,
-  "dur_en": 2.42
+  "dur_en": 2.42,
+  "retirada": "historia versión 2"
  },
  "cop_voz_5": {
   "who": "G",
   "es": "Pero así no se habla de cosas. Así se le habla a alguien que uno quiere.",
   "en": "But that's not how you talk about things. That's how you talk to someone you love.",
   "dur_es": 4.69,
-  "dur_en": 5.78
+  "dur_en": 5.78,
+  "retirada": "historia versión 2"
  },
  "cop_voz_6": {
   "who": "Doña Mina",
@@ -1601,6 +1618,7 @@
   "en": "…Then I did understand her.",
   "dur_es": 1.92,
   "dur_en": 1.92,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_color_2": {
@@ -1609,6 +1627,7 @@
   "en": "No, no. Listen, like this:",
   "dur_es": 2.79,
   "dur_en": 2.79,
+  "retirada": "historia versión 2",
   "lengua": "español catracho"
  },
  "cop_color_4": {
@@ -2149,10 +2168,10 @@
  },
  "cop_dato_5": {
   "who": "C",
-  "es": "Esta agua sale de la tierra tan caliente… ¡que echa humo!",
-  "en": "This water comes out of the ground so hot… it steams!",
-  "dur_es": 4.19,
-  "dur_en": 4.56
+  "es": "En Honduras no hay volcanes activos… y aun así, aquí el agua brota caliente de la tierra.",
+  "en": "Honduras has no active volcanoes… and even so, here the water comes out of the ground hot.",
+  "dur_es": 5.54,
+  "dur_en": 5.81
  },
  "cop_dato_6": {
   "who": "C",
@@ -2188,5 +2207,408 @@
   "en": "In Honduras, almost no one speaks Maya Ch'orti' anymore… But eight people have learned it again, and they're teaching it at school.",
   "dur_es": 7.36,
   "dur_en": 7.5
+ },
+ "cop_rosa_canto": {
+  "who": "Rosa",
+  "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+  "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')",
+  "dur_es": 10.26,
+  "dur_en": 10.26,
+  "lengua": "maya ch'orti'",
+  "credito": "Rosa, La Pintada, Copán",
+  "uso": "grabación completa, para el cierre y cop_voz",
+  "permiso": "solo la app; no anuncios ni otros productos sin preguntar"
+ },
+ "cop_rosa_jade": {
+  "who": "Rosa",
+  "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+  "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')",
+  "dur_es": 11.46,
+  "dur_en": 11.46,
+  "lengua": "maya ch'orti'",
+  "credito": "Rosa, La Pintada, Copán",
+  "uso": "la misma con aire al final, para repetir en la carrera",
+  "permiso": "solo la app; no anuncios ni otros productos sin preguntar"
+ },
+ "cop_rosa_lejos": {
+  "who": "Rosa",
+  "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+  "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')",
+  "dur_es": 2.65,
+  "dur_en": 2.65,
+  "lengua": "maya ch'orti'",
+  "credito": "Rosa, La Pintada, Copán",
+  "uso": "dos segundos, lejos: cop_robo",
+  "permiso": "solo la app; no anuncios ni otros productos sin preguntar"
+ },
+ "cop_rosa_corta": {
+  "who": "Rosa",
+  "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+  "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')",
+  "dur_es": 2.15,
+  "dur_en": 2.15,
+  "lengua": "maya ch'orti'",
+  "credito": "Rosa, La Pintada, Copán",
+  "uso": "dos segundos, clara",
+  "permiso": "solo la app; no anuncios ni otros productos sin preguntar"
+ },
+ "cop_dato_5b": {
+  "who": "C",
+  "es": "Eso que ves es vapor. Y las figuras mayas del camino son réplicas, hechas de piedra y cal.",
+  "en": "That's steam you're seeing. And the Maya figures along the path are replicas, made of stone and lime.",
+  "dur_es": 6.21,
+  "dur_en": 5.86
+ },
+ "cor_col_olvido": {
+  "who": "C",
+  "es": "Eso es el Olvido. Cuando dejamos de contar nuestras historias, los lugares pierden el color.",
+  "en": "That's the Forgetting. When we stop telling our stories, places lose their color.",
+  "dur_es": 5.53,
+  "dur_en": 5.88
+ },
+ "cor_col_jade_1": {
+  "who": "C",
+  "es": "Por eso existe el Corazón de Jade: guarda las voces de Honduras.",
+  "en": "That's why there's a Heart of Jade: it keeps the voices of Honduras.",
+  "dur_es": 3.5,
+  "dur_en": 4.19
+ },
+ "cor_col_jade_2": {
+  "who": "C",
+  "es": "Se quebró en seis pedazos… y uno está aquí, en Oak Ridge.",
+  "en": "It broke into six pieces… and one of them is right here, in Oak Ridge.",
+  "dur_es": 4.68,
+  "dur_en": 4.55
+ },
+ "cor_col_robo": {
+  "who": "C",
+  "es": "¡Si se lo lleva, Oak Ridge se apaga! ¡Vamos!",
+  "en": "If he takes it, Oak Ridge fades away! Come on!",
+  "dur_es": 3.45,
+  "dur_en": 3.88
+ },
+ "cor_guaz_copan": {
+  "who": "G",
+  "es": "Va para Copán.",
+  "en": "It's headed for Copán.",
+  "dur_es": 1.85,
+  "dur_en": 1.68
+ },
+ "cor_col_copan": {
+  "who": "C",
+  "es": "Allá hay otro pedazo.",
+  "en": "There's another piece up there.",
+  "dur_es": 1.43,
+  "dur_en": 1.74
+ },
+ "oak_regla_1": {
+  "who": "C",
+  "es": "¡Mirá! Donde no llega la luz del jade, se va el color.",
+  "en": "Look! Where the jade's light doesn't reach, the color goes.",
+  "dur_es": 3.69,
+  "dur_en": 3.94
+ },
+ "cop_v2_pro_1": {
+  "who": "Beto",
+  "es": "Abuela, ¿y la letra?",
+  "en": "Grandma, what about the words?",
+  "dur_es": 1.82,
+  "dur_en": 1.82,
+  "lengua": "español catracho"
+ },
+ "cop_v2_pro_2": {
+  "who": "Doña Mina",
+  "es": "Mi mamá la cantaba en ch'orti', la lengua de nosotros.",
+  "en": "My mama used to sing it in Ch'orti', our own language.",
+  "dur_es": 3.84,
+  "dur_en": 3.84,
+  "lengua": "español catracho"
+ },
+ "cop_v2_pro_3": {
+  "who": "Doña Mina",
+  "es": "A mí me daba pena que me oyeran… y dejé de hablarla.",
+  "en": "I was embarrassed to be heard… so I stopped speaking it.",
+  "dur_es": 3.94,
+  "dur_en": 3.94,
+  "lengua": "español catracho"
+ },
+ "cop_v2_pro_4": {
+  "who": "Doña Mina",
+  "es": "Ya se me olvidó.",
+  "en": "Now I've forgotten it.",
+  "dur_es": 2.25,
+  "dur_en": 2.25,
+  "lengua": "español catracho"
+ },
+ "cop_v2_pro_5": {
+  "who": "Beto",
+  "es": "¡Abuela… los colores!",
+  "en": "Grandma… the colors!",
+  "dur_es": 2.27,
+  "dur_en": 2.27,
+  "lengua": "español catracho"
+ },
+ "cop_v2_pro_6": {
+  "who": "C",
+  "es": "¡El Olvido! Cuando una lengua se calla, Copán se apaga. ¡Pero el jade guarda las voces!",
+  "en": "The Forgetting! When a language goes quiet, Copán fades. But the jade keeps the voices!",
+  "dur_es": 6.14,
+  "dur_en": 5.78
+ },
+ "cop_v2_robo_0": {
+  "who": "C",
+  "es": "¡Ahí está! El segundo pedazo.",
+  "en": "There it is! The second piece.",
+  "dur_es": 2.35,
+  "dur_en": 2.17
+ },
+ "cop_v2_robo_1": {
+  "who": "C",
+  "es": "¿Otra vez vos? ¡Yo creí que ya éramos amigos!",
+  "en": "You again? I thought we were friends by now!",
+  "dur_es": 3.1,
+  "dur_en": 3.34
+ },
+ "cop_regla_1": {
+  "who": "C",
+  "es": "Oí… Donde llega el canto del jade, hay color.",
+  "en": "Listen… Wherever the jade's song reaches, there's color.",
+  "dur_es": 4.31,
+  "dur_en": 4.12
+ },
+ "cop_regla_2": {
+  "who": "C",
+  "es": "¡Mirá! Donde se deja de oír, se va el color.",
+  "en": "Look! Where you can't hear it anymore, the color goes.",
+  "dur_es": 2.53,
+  "dur_en": 3.69
+ },
+ "cop_v2_libro": {
+  "who": "C",
+  "es": "Esta escalinata guarda palabras que, por mucho tiempo, nadie pudo leer.",
+  "en": "This stairway keeps words that, for a long time, no one could read.",
+  "dur_es": 4.16,
+  "dur_en": 5.27
+ },
+ "cop_v2_alc_2": {
+  "who": "G",
+  "es": "¡No es para mí! Es para la señora que ya no se acuerda.",
+  "en": "It's not for me! It's for the lady who can't remember anymore.",
+  "dur_es": 3.42,
+  "dur_en": 4.52
+ },
+ "cop_v2_alc_3": {
+  "who": "G",
+  "es": "La oí tararear por la ventana. No le salía la letra… y esta piedra todavía se la sabe.",
+  "en": "I heard her humming through the window. The words wouldn't come… and this stone still knows them.",
+  "dur_es": 7.67,
+  "dur_en": 8.34
+ },
+ "cop_v2_voz_1": {
+  "who": "Beto",
+  "es": "¡Abuela… es el Himno!",
+  "en": "Grandma… it's our anthem!",
+  "dur_es": 2.24,
+  "dur_en": 2.24,
+  "lengua": "español catracho"
+ },
+ "cop_v2_voz_2": {
+  "who": "Doña Mina",
+  "es": "Así la cantaba mi mamá.",
+  "en": "That's how my mama used to sing it.",
+  "dur_es": 1.65,
+  "dur_en": 1.65,
+  "lengua": "español catracho"
+ },
+ "cop_v2_voz_3": {
+  "who": "Beto",
+  "es": "¿Y todavía hay quien la cante?",
+  "en": "Does anyone still sing it?",
+  "dur_es": 2.05,
+  "dur_en": 2.05,
+  "lengua": "español catracho"
+ },
+ "cop_v2_voz_4": {
+  "who": "C",
+  "es": "Sí. Se llama Rosa, y vive aquí, en La Pintada.",
+  "en": "Yes. Her name is Rosa, and she lives right here, in La Pintada.",
+  "dur_es": 3.19,
+  "dur_en": 4.17
+ },
+ "cop_v2_color_1": {
+  "who": "Doña Mina",
+  "es": "No te dé pena, mijo. A mí me dio… y mirá.",
+  "en": "Don't be embarrassed, honey. I was… and look.",
+  "dur_es": 3.67,
+  "dur_en": 3.67,
+  "lengua": "español catracho"
+ },
+ "cop_v2_fin_1": {
+  "who": "C",
+  "es": "El Olvido va para La Mosquitia… ¡Allá está el tercer pedazo!",
+  "en": "The Forgetting is heading for La Mosquitia… That's where the third piece is!",
+  "dur_es": 3.75,
+  "dur_en": 5.36
+ },
+ "prac_0": {
+  "who": "C",
+  "es": "¿Practicamos un ratito?",
+  "en": "Want to practice for a bit?",
+  "dur_es": 1.48,
+  "dur_en": 1.32
+ },
+ "prac_1": {
+  "who": "C",
+  "es": "Poné el dedo y llevame a donde querás.",
+  "en": "Put your finger down and take me anywhere you like.",
+  "dur_es": 1.98,
+  "dur_en": 3.32
+ },
+ "prac_2": {
+  "who": "C",
+  "es": "Ahora tocá para saltar.",
+  "en": "Now tap to jump.",
+  "dur_es": 1.56,
+  "dur_en": 1.35
+ },
+ "prac_3": {
+  "who": "C",
+  "es": "Seguí la luz verde: es el jade.",
+  "en": "Follow the green light: that's the jade.",
+  "dur_es": 1.7,
+  "dur_en": 2.32
+ },
+ "prac_4": {
+  "who": "C",
+  "es": "¿Ves este rayo? Cuando se llene, tocalo y volamos.",
+  "en": "See this bolt? When it's full, tap it and off we fly.",
+  "dur_es": 3.36,
+  "dur_en": 3.34
+ },
+ "prac_5": {
+  "who": "C",
+  "es": "Si me quedo atrás, todo se pone gris. ¡No lo dejés ir!",
+  "en": "If I fall behind, everything turns gray. Don't let him get away!",
+  "dur_es": 3.62,
+  "dur_en": 3.75
+ },
+ "prac_bien_1": {
+  "who": "C",
+  "es": "¡Eso!",
+  "en": "That's it!",
+  "dur_es": 0.89,
+  "dur_en": 0.9
+ },
+ "prac_bien_2": {
+  "who": "C",
+  "es": "¡Qué bien, vos!",
+  "en": "Nice one!",
+  "dur_es": 1.36,
+  "dur_en": 1.16
+ },
+ "prac_otra": {
+  "who": "C",
+  "es": "Probá otra vez, sin prisa.",
+  "en": "Try again, no rush.",
+  "dur_es": 1.64,
+  "dur_en": 1.34
+ },
+ "prac_fin": {
+  "who": "C",
+  "es": "¡Listo! Ya sabés jugar.",
+  "en": "All set! You know how to play.",
+  "dur_es": 1.56,
+  "dur_en": 1.58
+ },
+ "prac_cop_1": {
+  "who": "C",
+  "es": "Poné el dedo y girá el mototaxi.",
+  "en": "Put your finger down and steer the mototaxi.",
+  "dur_es": 1.86,
+  "dur_en": 2.57
+ },
+ "prac_cop_2": {
+  "who": "C",
+  "es": "Tocá, ¡y saltamos el charco!",
+  "en": "Tap, and we'll hop over the puddle!",
+  "dur_es": 2.06,
+  "dur_en": 1.78
+ },
+ "prac_cop_3": {
+  "who": "C",
+  "es": "Si el río te jala, dejate llevar y salís.",
+  "en": "If the river pulls you, go with it, then steer out.",
+  "dur_es": 2.93,
+  "dur_en": 3.38
+ },
+ "prac_cop_4": {
+  "who": "C",
+  "es": "¡Y ahora, a volar! Mové el dedo para arriba y para abajo.",
+  "en": "And now, let's fly! Move your finger up and down.",
+  "dur_es": 3.47,
+  "dur_en": 3.09
+ },
+ "prac_cop_5": {
+  "who": "C",
+  "es": "Si el canto se aleja, todo se pone gris. ¡No lo dejés ir!",
+  "en": "If the song drifts away, everything turns gray. Don't let it go!",
+  "dur_es": 3.39,
+  "dur_en": 3.75
+ },
+ "cop_dato_1_c": {
+  "who": "C",
+  "es": "Un viajero escribió que pagó cincuenta dólares… ¡por Copán!",
+  "en": "A traveler wrote that he paid fifty dollars… for Copán!",
+  "dur_es": 4.69,
+  "dur_en": 4.35,
+  "corta_de": "cop_dato_1"
+ },
+ "cop_dato_2_c": {
+  "who": "C",
+  "es": "La guara roja es nuestra ave nacional.",
+  "en": "The scarlet macaw is our national bird.",
+  "dur_es": 2.27,
+  "dur_en": 2.31,
+  "corta_de": "cop_dato_2"
+ },
+ "cop_dato_3_c": {
+  "who": "C",
+  "es": "Sembraron girasoles para darles de comer a las vacas.",
+  "en": "They planted these sunflowers to feed the cows.",
+  "dur_es": 3.17,
+  "dur_en": 2.91,
+  "corta_de": "cop_dato_3"
+ },
+ "cop_dato_4_c": {
+  "who": "C",
+  "es": "Aquí el café crece a la sombra.",
+  "en": "Coffee grows in the shade here.",
+  "dur_es": 1.71,
+  "dur_en": 1.79,
+  "corta_de": "cop_dato_4"
+ },
+ "cop_dato_5_c": {
+  "who": "C",
+  "es": "¡Aquí el agua brota caliente de la tierra!",
+  "en": "Here the water comes out of the ground hot!",
+  "dur_es": 2.64,
+  "dur_en": 3.1,
+  "corta_de": "cop_dato_5"
+ },
+ "cop_dato_7_c": {
+  "who": "C",
+  "es": "En Copán, las guaras ya nacen libres.",
+  "en": "In Copán, macaws are being born free again.",
+  "dur_es": 2.1,
+  "dur_en": 2.5,
+  "corta_de": "cop_dato_7"
+ },
+ "cop_dato_10_c": {
+  "who": "C",
+  "es": "Ocho personas aprendieron de nuevo el ch'orti'.",
+  "en": "Eight people have learned Ch'orti' again.",
+  "dur_es": 2.86,
+  "dur_en": 2.55,
+  "corta_de": "cop_dato_10"
  }
 }

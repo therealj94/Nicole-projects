@@ -17,3 +17,5 @@ VOS={"Quitate":"Quitáte","Agarrate":"Agarráte","Imaginate":"Imagináte","Subit
 def dicho(t):
     for a,b in {**VOS,"ch'orti'":"chortí","Ch'orti'":"Chortí"}.items(): t=t.replace(a,b)
     return t
+# versión 2 de la historia: ya no se usan (los archivos siguen para no romper nada)
+RETIRADAS=("cop_pro_1","cop_pro_2","cop_pro_3","cop_pro_4","cop_pro_5","cop_robo_1","cop_robo_3","cop_libro_1","cop_libro_2","cop_libro_3","cop_alc_2","cop_alc_3","cop_voz_1","cop_voz_2","cop_voz_3","cop_voz_4","cop_voz_5","cop_voz_6","cop_color_2")

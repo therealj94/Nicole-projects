@@ -1,4 +1,21 @@
-# Copán Ruinas · Guion de voces del capítulo 2: "La frase"
+# Copán Ruinas · Guion de voces del capítulo 2
+
+> **Versión 2 de la historia.** Mandan `../BIBLIA_CAP2.md` (versión 2) y `../../AUDITORIA_HISTORIA.md`. Los textos nuevos (`cop_v2_*`, `cop_regla_*`, `prac_*`, frases cortas `*_c` y las nuevas de Oak Ridge) viven en `../../audio/auditoria.py`. Donde abajo dice `[FRASE CH'ORTI']`, ahora canta Rosa.
+
+## 0. Versión 2: orden de voces
+| Escena | Voces |
+|---|---|
+| Prólogo | `mus/himno_mina_tarareo` · cop_v2_pro_1 a _6 |
+| Robo | cop_rosa_lejos · cop_v2_robo_0 · cop_robo_2 (Don Guazalo) · cop_v2_robo_1 |
+| Girasoles y carrera | cop_regla_1 · cop_regla_2 · canto: cop_rosa_jade |
+| Libro | cop_v2_libro |
+| Alcanza | cop_alc_1 · cop_v2_alc_2 · cop_v2_alc_3 · cop_alc_4 · cop_alc_5 · cop_alc_6 |
+| Voz | cop_rosa_canto, sola y sin música · cop_v2_voz_1 a _4 |
+| Color | cop_v2_color_1 · cop_color_6 · cop_color_8 · cop_color_9 · cop_v2_fin_1 |
+| Cierre real | cop_rosa_canto |
+
+**Rosa:** voz real de Rosa, de La Pintada, con su permiso solo para la app. Limpia, nunca clonada, cambiada ni completada. Subtítulo: "(Rosa canta el Himno Nacional en maya ch'orti')", sin traducir la letra.
+**Retiradas por la versión 2:** cop_pro_1 a _5, cop_robo_1, cop_robo_3, cop_libro_1 a _3, cop_alc_2, cop_alc_3, cop_voz_1 a _6, cop_color_2. Los archivos siguen para no romper nada; en `voces.json` llevan `retirada`.
 
 **Estado: grabado**, menos `cop_tip_gris` (Juego confirma la mecánica) y todo lo que lleva la frase en ch'orti'. Archivos en `borrador/snd/ruta/`. Manda `../BIBLIA_CAP2.md`.
 C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>_<es|en>.mp3`.
@@ -155,7 +172,8 @@ Verificados en `../LUGARES_CAP2.md` (sección 4). Los años van en letras porque
 | cop_dato_2 | 2 mercado | La guara roja es el ave nacional de Honduras desde mil novecientos noventa y tres. ¡Pariente mía! | The scarlet macaw has been Honduras's national bird since nineteen ninety-three. That's family! | tunota, decreto 36-93 |
 | cop_dato_3 | 3 girasoles | Este campo nació en la pandemia: sembraron girasoles para darles de comer a las vacas. | This field was born during the pandemic: they planted sunflowers to feed the cows. | El Heraldo, La Prensa |
 | cop_dato_4 | 4 cafetal | Aquí el café crece a la sombra de otros árboles… y dicen que sabe a chocolate. | Coffee grows here in the shade of other trees… and they say it tastes like chocolate. | El Heraldo |
-| cop_dato_5 | 5 termales | Esta agua sale de la tierra tan caliente… ¡que echa humo! | This water comes out of the ground so hot… it steams! | vapor comprobado en `LUGARES_CAP2.md`; sin el número de grados: solo lo da una fuente |
+| cop_dato_5 | 5 termales | En Honduras no hay volcanes activos… y aun así, aquí el agua brota caliente de la tierra. | Honduras has no active volcanoes… and even so, here the water comes out of the ground hot. | El Heraldo, "Luna Jaguar, un lugar mítico"; La Prensa: "nacimiento de aguas termales" |
+| cop_dato_5b | 5 termales | Eso que ves es vapor. Y las figuras mayas del camino son réplicas, hechas de piedra y cal. | That's steam you're seeing. And the Maya figures along the path are replicas, made of stone and lime. | El Heraldo, misma nota: "Réplicas mayas, un trabajo tallado con piedra y cal" |
 | cop_dato_6 | 6 río | Hace siglos, este río se llevó un pedazo de la Acrópolis. | Centuries ago, this river carried away a piece of the Acropolis. | Ricardo Agurcia en El Heraldo |
 | cop_dato_7 | 7 vuelo | Desde el dos mil once sueltan guaras en Copán… y ya nacen libres. | Since twenty eleven, macaws have been released in Copán… and now they're being born free. | Mongabay |
 | cop_dato_8 | 8 túnel | A Rosalila no la botaron: la enterraron con cuidado. Ricardo Agurcia la encontró en mil novecientos ochenta y nueve. | They didn't tear Rosalila down: they buried it with care. Ricardo Agurcia found it in nineteen eighty-nine. | EFE/E&N |
@@ -169,7 +187,8 @@ Ya copiada con los efectos a `borrador/snd/ruta/mus/` y `fx/`, con sus datos en 
 | Archivo (`mus/`) | Uso |
 |---|---|
 | tonada_mina_tarareo | la tararea Doña Mina o su mamá; seca, para mezclar |
-| tonada_mina_jade | la misma saliendo del jade; provisional en lugar de `[FRASE CH'ORTI']` |
+| tonada_mina_jade | caja de música, el jade sin voz; donde se oye el canto va Rosa |
+| himno_mina_tarareo | primera frase entera, 7,7 s, para el prólogo |
 | tonada_mina_marimba | marimba sola: túnel, menú, prólogo |
 | tema_copan_marimba | tema completo con banda; `cop_color` y resultados |
 | copan_1, _2, _3 | música de carrera por capas, mismo inicio y largo: 1 marimba (siempre), 2 guitarra y bajo (velocidad), 3 tambores (peligro o cerca de alcanzarlo) |
@@ -177,7 +196,7 @@ Ya copiada con los efectos a `borrador/snd/ruta/mus/` y `fx/`, con sus datos en 
 | carrera_gris | tramo 9, con el Olvido detrás |
 | tonada_mina.mid / .json | partitura para tocarla con otros instrumentos |
 
-Los bucles usan `mus/loops.json`. Melodía original, con instrumentos de hoy. No imita música maya ni ch'orti'. **Termina abierta**, como el "mañana te digo"; solo el tema de `cop_color` le da su final.
+Los bucles usan `mus/loops.json`. Las `tonada_mina_*`, `himno_mina_tarareo` y `tema_copan_marimba` son el **coro del Himno Nacional**, 8 primeros compases (música de Carlos Hartling, 1869-1920, dominio público), en el tono en que canta Rosa: sol, 28 centésimas abajo. La melodía salió de dos grabaciones de banda que coinciden. La de carrera (`copan_*`) es original. No imita música maya ni ch'orti'.
 
 ## 9. Efectos (`fx/`, datos en `fx.json`)
 **Grabados.** Los `_loop` se usan con `loop_start`/`loop_end`, igual que en el capítulo 1.
@@ -194,4 +213,3 @@ Los bucles usan `mus/loops.json`. Melodía original, con instrumentos de hoy. No
 
 ## Por decidir
 - Voces elegidas por la usuaria: **Doña Mina 1** (`lAAMgdmSFDX9YjFySHvd`) y **Beto 1** (`zJtOCbdQjTZt7YZtkRDP`).
-- Quién da y graba `[FRASE CH'ORTI']`. Sin esa persona, `cop_voz` y `cop_color` no se pueden publicar terminadas.

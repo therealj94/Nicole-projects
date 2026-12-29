@@ -1,144 +1,193 @@
 {
- "compas": "3/4",
- "bpm": 76,
- "tono": "fa mayor; queda abierta sobre do",
+ "obra": "Himno Nacional de Honduras, coro, 8 primeros compases",
+ "musica": "Carlos Hartling (1869-1920), dominio público",
+ "compas": "4/4 con un tiempo de anacrusa",
+ "tono": "sol mayor, 28 centésimas abajo para calzar con Rosa",
  "melodia": [
   {
    "t": 0,
-   "midi": 69,
-   "tiempos": 1
+   "midi": 74,
+   "tiempos": 0.75
   },
   {
-   "t": 1,
-   "midi": 67,
-   "tiempos": 0.5
+   "t": 0.75,
+   "midi": 74,
+   "tiempos": 0.25
   },
   {
-   "t": 1.5,
-   "midi": 65,
-   "tiempos": 0.5
+   "t": 1.0,
+   "midi": 79,
+   "tiempos": 1.5
   },
   {
-   "t": 2.0,
-   "midi": 69,
-   "tiempos": 1
+   "t": 2.5,
+   "midi": 74,
+   "tiempos": 0.25
+  },
+  {
+   "t": 2.75,
+   "midi": 74,
+   "tiempos": 0.25
   },
   {
    "t": 3.0,
-   "midi": 72,
-   "tiempos": 2
+   "midi": 71,
+   "tiempos": 1
+  },
+  {
+   "t": 4.0,
+   "midi": 79,
+   "tiempos": 0.75
+  },
+  {
+   "t": 4.75,
+   "midi": 79,
+   "tiempos": 0.25
   },
   {
    "t": 5.0,
-   "midi": 69,
-   "tiempos": 1
+   "midi": 83,
+   "tiempos": 1.5
   },
   {
-   "t": 6.0,
-   "midi": 70,
-   "tiempos": 1
+   "t": 6.5,
+   "midi": 79,
+   "tiempos": 0.5
   },
   {
    "t": 7.0,
-   "midi": 69,
-   "tiempos": 0.5
-  },
-  {
-   "t": 7.5,
-   "midi": 67,
-   "tiempos": 0.5
-  },
-  {
-   "t": 8.0,
-   "midi": 70,
+   "midi": 74,
    "tiempos": 1
   },
   {
+   "t": 8.0,
+   "midi": 74,
+   "tiempos": 0.75
+  },
+  {
+   "t": 8.75,
+   "midi": 74,
+   "tiempos": 0.25
+  },
+  {
    "t": 9.0,
-   "midi": 69,
-   "tiempos": 3
+   "midi": 76,
+   "tiempos": 1
+  },
+  {
+   "t": 10.0,
+   "midi": 74,
+   "tiempos": 1
+  },
+  {
+   "t": 11.0,
+   "midi": 72,
+   "tiempos": 1
   },
   {
    "t": 12.0,
-   "midi": 65,
+   "midi": 71,
    "tiempos": 1
   },
   {
    "t": 13.0,
-   "midi": 67,
-   "tiempos": 0.5
-  },
-  {
-   "t": 13.5,
-   "midi": 69,
-   "tiempos": 0.5
-  },
-  {
-   "t": 14.0,
-   "midi": 70,
+   "midi": 74,
    "tiempos": 1
   },
   {
-   "t": 15.0,
-   "midi": 74,
-   "tiempos": 2
-  },
-  {
-   "t": 17.0,
+   "t": 14.0,
    "midi": 72,
    "tiempos": 1
   },
   {
-   "t": 18.0,
+   "t": 15.0,
    "midi": 69,
    "tiempos": 1
   },
   {
+   "t": 16.0,
+   "midi": 69,
+   "tiempos": 0.75
+  },
+  {
+   "t": 16.75,
+   "midi": 69,
+   "tiempos": 0.25
+  },
+  {
+   "t": 17.0,
+   "midi": 72,
+   "tiempos": 1.5
+  },
+  {
+   "t": 18.5,
+   "midi": 71,
+   "tiempos": 0.5
+  },
+  {
    "t": 19.0,
-   "midi": 70,
+   "midi": 69,
    "tiempos": 1
   },
   {
    "t": 20.0,
-   "midi": 67,
-   "tiempos": 1
+   "midi": 72,
+   "tiempos": 0.75
+  },
+  {
+   "t": 20.75,
+   "midi": 72,
+   "tiempos": 0.25
   },
   {
    "t": 21.0,
-   "midi": 67,
+   "midi": 76,
+   "tiempos": 1.5
+  },
+  {
+   "t": 22.5,
+   "midi": 74,
+   "tiempos": 0.5
+  },
+  {
+   "t": 23.0,
+   "midi": 72,
+   "tiempos": 1
+  },
+  {
+   "t": 24.0,
+   "midi": 81,
+   "tiempos": 0.5
+  },
+  {
+   "t": 24.5,
+   "midi": 79,
+   "tiempos": 0.5
+  },
+  {
+   "t": 25.0,
+   "midi": 78,
+   "tiempos": 1
+  },
+  {
+   "t": 26.0,
+   "midi": 74,
+   "tiempos": 1
+  },
+  {
+   "t": 27.0,
+   "midi": 76,
+   "tiempos": 1
+  },
+  {
+   "t": 28.0,
+   "midi": 78,
+   "tiempos": 1
+  },
+  {
+   "t": 29.0,
+   "midi": 79,
    "tiempos": 3
   }
- ],
- "acordes": [
-  "F",
-  "F",
-  "Gm",
-  "F",
-  "Bb",
-  "Bb",
-  "F",
-  "C7"
- ],
- "final_que_resuelve": [
-  [
-   [
-    69,
-    1
-   ],
-   [
-    67,
-    1
-   ],
-   [
-    64,
-    1
-   ]
-  ],
-  [
-   [
-    65,
-    3
-   ]
-  ]
  ]
 }
