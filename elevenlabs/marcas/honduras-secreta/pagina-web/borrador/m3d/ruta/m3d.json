@@ -40,5 +40,7 @@
 "chatarra":{"file":"chatarra.glb","tris":8101,"kb":196,"anims":["drive"],"size":[1.41,2.49,4.08],"foot":0,"nota":"Origen en la línea del agua, proa -Z. Cada pieza es un nodo con pivote propio para romperse. drive: gira el ventilador y se mecen las ollas. Nodo asiento: ahí va Guazalo. faro_luz es emisivo."},
 "tiburon":{"file":"tiburon.glb","tris":1512,"kb":49,"anims":["swim","jump"],"size":[1.25,0.97,2.93],"foot":0},
 "delfin":{"file":"delfin.glb","tris":1404,"kb":46,"anims":["swim","jump"],"size":[0.77,0.82,2.36],"foot":0},
-"tortuga":{"file":"tortuga.glb","tris":1368,"kb":63,"anims":["swim"],"size":[0.81,0.41,1.04],"foot":0}
+"tortuga":{"file":"tortuga.glb","tris":1368,"kb":63,"anims":["swim"],"size":[0.81,0.41,1.04],"foot":0},
+"pelicano":{"file":"pelicano.glb","tris":2148,"kb":119,"anims":["perch","take_off","fly"],"size":[2.06,0.89,0.71],"foot":0,"nota":"perch tiene las alas abiertas encogidas; take_off (una vez) termina donde empieza fly."},
+"garza":{"file":"garza.glb","tris":1980,"kb":82,"anims":["perch","take_off","fly"],"size":[1.45,1.01,0.72],"foot":0,"nota":"perch tiene las alas abiertas encogidas; take_off (una vez) termina donde empieza fly."}
 }
