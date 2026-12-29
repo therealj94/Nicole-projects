@@ -137,7 +137,7 @@ def glb(path, parts, tex=None, rig=None, clips=(), quality=88, mats=None):
     if tex:
         g['images'] = []; g['textures'] = []; g['samplers'] = [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}]; g['extensionsUsed'] = ['EXT_texture_webp']; g['extensionsRequired'] = ['EXT_texture_webp']
         for t in tex:
-            bio = io.BytesIO(); t.save(bio, 'WEBP', quality=quality, method=6)
+            bio = io.BytesIO(); t.save(bio, 'WEBP', quality=getattr(t, 'q', quality), method=6)
             while len(B) % 4: B.append(0)
             raw = bio.getvalue(); bv.append({'buffer': 0, 'byteOffset': len(B), 'byteLength': len(raw)}); B.extend(raw)
             g['images'].append({'bufferView': len(bv)-1, 'mimeType': 'image/webp'}); g['textures'].append({'sampler': 0, 'extensions': {'EXT_texture_webp': {'source': len(g['images'])-1}}})

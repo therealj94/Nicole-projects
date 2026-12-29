@@ -1,6 +1,7 @@
 """Don Guazalo: cuerpo por formas suaves, chaleco como prenda aparte, sombrero de junco con gafas. Unidades de modelado: píxeles de ref/guaz.webp (y=640 suelo)."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from organico import *
+import mapas as mp_
 H = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1]; S = 1.15/560; AT = 1024
 img = sheet(H+'/ref/guaz.webp')
 def P(x, y, z=690): return V(x, 640-y, 690-z)
@@ -19,6 +20,10 @@ def rayo(o, d):
     """primer punto de la piel desde o en dirección d (para pegar cejas y sonrisa)"""
     a, b, c = v[f[:, 0]], v[f[:, 1]], v[f[:, 2]]; e1, e2 = b-a, c-a; h = np.cross(d, e2); k = np.einsum('ij,ij->i', e1, h); k = np.where(np.abs(k) < 1e-9, 1e-9, k); q = o-a; u = np.einsum('ij,ij->i', q, h)/k; r = np.cross(q, e1); w = (r @ d)/k; t = np.einsum('ij,ij->i', e2, r)/k; ok = (u >= 0) & (w >= 0) & (u+w <= 1) & (t > 0); i = np.where(ok)[0][t[ok].argmin()]; return o+d*t[i], nrm(np.cross(e1[i], e2[i]))*(1 if np.cross(e1[i], e2[i]) @ d < 0 else -1)
 CB = {s: rayo(P(120*s, 257, 768), V(-1.*s, 0, 0))[0] for s in (1, -1)}                    # comisuras de la boca
+for i, p in enumerate(v):                                                  # dedos nítidos: tres se cierran y el índice queda señalando
+    for s in (1, -1):
+        d_, h_ = 'arm_%s_dedos' % nm[s], 'arm_%s_hand' % nm[s]
+        if W[i].get(d_, 0) > .3 and p[0]*s > 206: z_ = -(p[2]-(690-666)); k = np.clip((p[0]*s-206)/10, 0, 1)*(1 if z_ < 10.5 else 0); W[i] = {d_: k+1e-6, h_: 1-k}
 for i, p in enumerate(v):
     for s in (1, -1):
         g = np.exp(-(np.linalg.norm(p-CB[s])/19)**2)*W[i].get('head', 0)
@@ -106,4 +111,7 @@ for b in rig.pos: rig.pos[b] = rig.pos[b]*S
 if __name__ == '__main__':
     import guazalo_anim as A
     im = Image.fromarray(np.clip(atlas, 0, 255).astype(np.uint8)); im.save(OUT.replace('.glb', '_atlas.png'))
-    print({**glb(OUT, [('guazalo', M, 0)], [im], rig, A.clips(rig), 86, [{'name': 'guazalo', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .88}}]), 'nota': 'Villano, sentado como drive: smirk (sonrisa torcida mirando atrás, ciclo), point (señala atrás y se burla, una vez), belly_laugh (carcajada golpeándose la rodilla, ciclo), scare (susto cuando lo alcanzas, una vez y vuelve a drive). De pie: villain (sonrisa torcida frotándose las manos, ciclo). look_back, throw, trip y play_dead son de una vez. throw suelta el objeto al 52 % (hueso arm_r_hand). drive va sentado: poner el origen en el asiento de chatarra (ver su nota).'})
+    h = mp_.alto(atlas, 5., .5); h[:640, :640] *= 1.6; gr = gaussian_filter(np.random.default_rng(5).normal(size=(AT, AT)), 8); gr /= gr.std(); rg = np.full((AT, AT), .72)+.05*gr; rg[128:192, 704:768] = .05; h[128:192, 704:768] = 0; rg[320:384, 704:768] = .32; rg[384:448, 704:768] = .07; h[384:448, 704:768] = 0; rg[448:512, 704:768] = .45; rg[224:320, 704:768] = .25; rg[840:904, 706:898] = .2; rg[512:768, 640:1024] = .9; rg[0:256, 768:1024] = .85
+    o_ = mp_.sombra([M], .14, 36, .6)[0][:, None]; M.c = o_+(1-o_)*V(.10, .06, .05)*.6
+    MT = {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 0, 'roughnessFactor': 1}
+    print({**glb(OUT, [('guazalo', M, 0)], [im, mp_.normal(h, 1.5), mp_.orm(rg)], rig, A.clips(rig), 86, [{'name': 'guazalo', 'doubleSided': True, 'pbrMetallicRoughness': MT, 'normalTexture': {'index': 1, 'scale': .85}}]), 'nota': 'Villano, sentado como drive: smirk (sonrisa torcida mirando atrás, ciclo), point (señala atrás y se burla, una vez), belly_laugh (carcajada golpeándose la rodilla, ciclo), scare (susto cuando lo alcanzas, una vez y vuelve a drive). De pie: villain (sonrisa torcida frotándose las manos, ciclo). look_back, throw, trip y play_dead son de una vez. throw suelta el objeto al 52 % (hueso arm_r_hand). drive va sentado: poner el origen en el asiento de chatarra (ver su nota).'})

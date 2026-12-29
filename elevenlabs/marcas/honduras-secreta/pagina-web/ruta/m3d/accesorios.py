@@ -1,7 +1,7 @@
 """Tablas y sombreros de Colmillín. Las tablas cuelgan del hueso board (como tabla.glb) y los sombreros del hueso hat, en la posición 0 y sin giro."""
 import sys, os; H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from kit import *
-import cv2
+import cv2, mapas as mp_
 from PIL import ImageDraw, ImageFilter
 from scipy.ndimage import gaussian_filter
 OUT = sys.argv[1]; ID = os.path.basename(OUT)[:-4]; LG = Image.open(H+'/../../../logo_honduras_secreta_oficial.png').convert('RGBA'); LG = LG.crop(LG.getbbox())
@@ -70,7 +70,7 @@ def tablas():
         Bt[950:, 440:] = V(206, 178, 124)
     rail = np.clip((ax-.90)/.1, 0, 1)[..., None]; T_ = T_*(1-.30*rail)
     w_, h_ = 330, 118; T_[738:738+h_, 256-w_//2:256+w_//2] = np.array(logo(w_, h_, pf)); w_, h_ = 330, 116; Bt[430:430+h_, 256-w_//2:256+w_//2] = np.array(logo(w_, h_, pf, flip=True))
-    im = Image.fromarray(np.clip(np.concatenate([T_, Bt], 1), 0, 255).astype(np.uint8)); im = im if ro < .5 or 1 else im; print({**glb(OUT, [(ID, M, 0)], [im], None, (), 84, mat(ro)), 'nota': 'Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0).'})
+    im = Image.fromarray(np.clip(np.concatenate([T_, Bt], 1), 0, 255).astype(np.uint8)); TX, MT = mp_.barniz(im, *{'tabla_oakridge': (1.5, .55, .45, .25), 'tabla_guacamaya': (.5, .34, .9, .08), 'tabla_jade': (.35, .22, 1., .04), 'tabla_cayuco': (2.0, .66, .30, .35)}[ID]); print({**glb(OUT, [(ID, M, 0)], TX, None, (), 84, [{'name': ID, 'doubleSided': False, **MT}]), 'mojado': {'color': .78, 'roughness': .6}, 'nota': 'Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0).'})
 
 def sombreros():
     out = OUT; sys.argv[1] = '/tmp/_nada.glb'; import colmillin as c                                                    # usa la misma cabeza: medidas y ladeo del sombrero de siempre
@@ -126,5 +126,9 @@ def sombreros():
     if ID == 'sombrero_capitan':                                            # parche al frente sobre banda y copa; otro atrás
         for z, a_, r0 in ((-1, .50, 104), (1, .62, 101)): placa(lambda y, r0=r0, z=z: r0+max(0, y-30)*(.62 if z < 0 else .75), 6, 50 if z < 0 else 46, a_, LGP, z, 1.5)
     else: y0 = 27 if ID == 'sombrero_junco' else 25; placa(rad, y0, y0+44, .52, LGP); placa(rad, y0-1, y0+50, .66, LGP, 1)
-    M.v = list(np.array(M.v)*c.S); im = Image.fromarray(np.clip(tx, 0, 255).astype(np.uint8)); print({**glb(out, [(ID, M, 0)], [im], None, (), 86, mat(ro, dos=True)), 'nota': 'Accesorio: ocultar la malla sombrero de colmillin.glb y colgar este GLB del hueso hat, posición 0 y sin giro.'})
+    M.v = list(np.array(M.v)*c.S); im = Image.fromarray(np.clip(tx, 0, 255).astype(np.uint8)); h = mp_.alto(tx, 5., .5); rg = np.full((AT, AT), ro); rg[880:900, 0:240] = .35
+    if ID == 'sombrero_capitan': rg[240:640] = .22; h[240:640] *= .2
+    if ID == 'sombrero_junco': rg[196:236] = .55
+    M.c = (lambda o: o[:, None]+(1-o[:, None])*V(.10, .06, .04)*.6)(mp_.sombra([M], .10, 40, .5)[0])
+    print({**glb(out, [(ID, M, 0)], [im, mp_.normal(h, 1.5, 512), mp_.orm(rg)], None, (), 80, [{'name': ID, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 0, 'roughnessFactor': 1}, 'normalTexture': {'index': 1, 'scale': .9}}]), 'mojado': {'color': .74, 'roughness': .45}, 'nota': 'Accesorio: ocultar la malla sombrero de colmillin.glb y colgar este GLB del hueso hat, posición 0 y sin giro.'})
 tablas() if ID.startswith('tabla') else sombreros()

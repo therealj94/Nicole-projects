@@ -5,14 +5,18 @@ from scipy.ndimage import gaussian_filter
 def alto(rgb, s=7., fino=.6):
     """relieve fino sacado del color: lo claro sale, lo oscuro se hunde"""
     l = gaussian_filter(rgb.mean(-1), fino); d = l-gaussian_filter(l, s); return np.clip(d/26, -1, 1)
-def normal(h, k=2.2):
+def normal(h, k=2.2, lado=0):
     """mapa normal (convención glTF, verde hacia arriba)"""
-    gx = np.gradient(h, axis=1)*k; gy = np.gradient(h, axis=0)*k; n = np.stack([-gx, gy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); return Image.fromarray(np.clip((n*.5+.5)*255+.5, 0, 255).astype(np.uint8))
+    gx = np.gradient(h, axis=1)*k; gy = np.gradient(h, axis=0)*k; n = np.stack([-gx, gy, np.ones_like(h)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); r = Image.fromarray(np.clip((n*.5+.5)*255+.5, 0, 255).astype(np.uint8)); r = r.resize((lado, lado), Image.BOX) if lado else r; r.q = 76; return r
 def orm(rug, som=None, lado=512):
     o = np.zeros((*rug.shape, 3)); o[..., 0] = 1 if som is None else som; o[..., 1] = rug; return Image.fromarray(np.clip(o*255, 0, 255).astype(np.uint8)).resize((lado, lado), Image.BOX)
 def barbas(h, w, n=46, fz=1.):
     """relieve de una pluma: raquis al centro y barbas en diagonal hacia la punta (v crece hacia la punta)"""
     v, u = np.mgrid[0:h, 0:w]; v = v/h; u = np.abs(u/(w-1)*2-1); b = np.sin((v*n - u*n*.23)*2*np.pi); cr = np.sin(v*7.3+u*2.1)*np.sin(v*17+3); return (.30*b*np.clip(u/.12, 0, 1)*(1+.5*cr) + .95*np.exp(-(u/.055)**2) + .30*(1-u**2))*fz
+def barniz(im, k=1.1, rug=.42, capa=.75, pulido=.12, s=3.):
+    """tabla: veta con relieve y una capa de barniz encima (clearcoat). Devuelve las texturas y el material"""
+    a = np.array(im).astype(float); h = alto(a, s, .5); l = gaussian_filter(a.mean(-1), 2); r = np.clip(rug+.10*np.clip((120-l)/90, -1, 1)-.05*h, .08, .95)
+    return [im, normal(h, k), orm(r)], {'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 0, 'roughnessFactor': 1}, 'normalTexture': {'index': 1, 'scale': .8}, 'extensions': {'KHR_materials_clearcoat': {'clearcoatFactor': capa, 'clearcoatRoughnessFactor': pulido}}}
 BPY = os.environ.get('BPY', '/tmp/claude-0/-home-user-Nicole-projects/dd5b2fc2-184e-5514-b789-f8432119b327/scratchpad/bl/bin/python')
 def sombra(partes, dist=.16, rayos=40, fuerza=.62):
     """oclusión por vértice con el BVH de Blender; devuelve un arreglo por malla (1 = libre)"""

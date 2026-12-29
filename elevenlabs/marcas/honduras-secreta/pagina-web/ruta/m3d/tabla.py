@@ -22,4 +22,5 @@ for y0, y1, cc in ((.15, .20, (38, 118, 150)), (.205, .222, (232, 226, 210)), (.
 wx = gaussian_filter(rng.normal(size=(S, S//2)), 2.2); wx = np.clip(wx/wx.std()-1.1, 0, 1)*np.clip(1-np.hypot((x-.5)/.36, (y-.56)/.24), 0, 1)**.6; T_ = T_*(1-wx[..., None]*.45) + V(236, 230, 214)*wx[..., None]*.45
 rail = np.clip((ax-.90)/.1, 0, 1)[..., None]; T_ = T_*(1-.35*rail)
 im = Image.fromarray(np.clip(np.concatenate([T_, Bt], 1), 0, 255).astype(np.uint8)).resize((512, 512), Image.LANCZOS)
-print(glb(OUT, [('tabla', M, 0)], [im], None, (), 88, [{'name': 'tabla', 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .6}}]))
+import mapas as mp_
+TX, MT = mp_.barniz(im); print({**glb(OUT, [('tabla', M, 0)], TX, None, (), 88, [{'name': 'tabla', 'doubleSided': False, **MT}]), 'mojado': {'color': .78, 'roughness': .6}})
