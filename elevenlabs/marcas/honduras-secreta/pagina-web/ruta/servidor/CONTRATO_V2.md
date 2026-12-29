@@ -82,6 +82,7 @@ rpc('ruta_race_end',{run,ms,style:0,disc:0,extra:{lost:{seg:2,why:'escapo',keep:
 - `seg` = tramo donde perdió, desde 1 (1-1: 1 Canales, 2 Manglar, 3 La ola, 4 Bahía). `why` = palabra corta en minúsculas (`escapo`, `caidas`, `ola`, `tiempo`, `tiburon`…).
 - No entra al ranking, no da medallas ni objetivos y no avanza la historia. Lo que ya agarró (boleto, cofre, cacao) se queda.
 - **El tiempo no se reinicia:** al ganar tras repetir desde un punto de control, `ms` y la trayectoria incluyen todos los intentos de esa carrera. El tiempo en la pantalla de derrota es pausa: no se cuenta ni se graba. Cada derrota avisada suma un salto permitido a la trayectoria. Volver a empezar desde el inicio es otra carrera, con el reloj en cero.
+- El tiempo máximo del nivel se alarga una vez por cada derrota avisada (hasta 5), así la victoria siempre cuenta. La trayectoria sigue siendo de 450 muestras como mucho: si la carrera se alarga, suban `dt` (hasta 2000).
 - Las postales se mandan al ganar.
 - Al ganar, `ruta_race_end` trae `fails` = derrotas en esa carrera.
 
