@@ -103,3 +103,6 @@ Y mandó una grabación suya: **Rosa, de La Pintada (Copán), canta el Himno Nac
 - **El color es la mecánica:** con el jade cerca hay color y canto; lejos, el lugar se va a gris y el canto se aleja. Sin letreros.
 - **Termales:** el tramo dura 6 s y no alcanza a contar nada: alargarlo a unos 14 s, con vapor que tapa la vista y su dato comprobado dicho por Colmillín. Los 10 tramos cuentan su dato con voz, no solo texto.
 - **El principio siempre se cuenta** la primera vez que se abre cada lugar en la sesión; con botón Saltar. Si el video no baja, póster + voz + subtítulos.
+
+## Permiso de Rosa
+La usuaria confirmó: "Si, Rosa dio permiso", para que su voz y su video salgan en la app. Ya se pueden usar en `borrador/` los trozos limpios de su voz y su video original en el cierre, con su crédito. Sigue prohibido clonar su voz, completarla con IA o generar su imagen. No usarla en anuncios ni en otros productos sin volver a preguntar.
