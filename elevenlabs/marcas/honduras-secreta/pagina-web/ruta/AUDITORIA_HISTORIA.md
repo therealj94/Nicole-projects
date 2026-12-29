@@ -30,3 +30,7 @@ Pedido de la usuaria: "audita desde principio que cuenta la primera parte hasta 
 
 ## Aprobado por la usuaria
 "Si, animar los 13 cuadros y mejora ambos lugares y hacer la 3ra ciudad, otro agente empezar a armar." Los 13 cuadros van a animación (corrigiendo antes la "H" del cuadro 2). El Corazón tiene **6 pedazos**: Oak Ridge, Copán, La Mosquitia, costa garífuna, Tegucigalpa e Isla del Tigre (del 4 al 6 siguen siendo propuesta). El tercer lugar, **La Mosquitia**, lo arma un equipo aparte en `ruta/mosquitia/`; sus cuadros se aprueban antes de animar.
+
+## Voces isleñas (decisión de la usuaria)
+"Usa una voz caribeña, es parecido a jamaiquino, ya que no tenemos, y para avanzar." → Los personajes isleños (Miss Ivy, Junior, Samuel y nuevos) usan voces con **acento caribeño inglés**, ya no hace falta esperar a una persona de la isla para publicar. Inglés sencillo y natural, sin exagerar ni caricaturizar, sin "patois" inventado; subtítulos siempre. Si más adelante graba alguien de la isla, se reemplaza.
+Esto vale para el inglés isleño. **El garífuna, el miskito y el ch'orti' son otras lenguas:** siguen sin inventarse; esos personajes hablan español mientras no haya una persona hablante.
