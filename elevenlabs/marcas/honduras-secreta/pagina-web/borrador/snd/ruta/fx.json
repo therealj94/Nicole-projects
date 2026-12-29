@@ -1,4 +1,12 @@
 {
+ "alas_abre": {
+  "dur": 0.84,
+  "loop": false
+ },
+ "alas_bate": {
+  "dur": 0.7,
+  "loop": false
+ },
  "aleteo": {
   "dur": 0.88,
   "loop": false
@@ -73,6 +81,10 @@
   "dur": 0.8,
   "loop": false
  },
+ "despegue": {
+  "dur": 2.08,
+  "loop": false
+ },
  "estrella": {
   "dur": 1.28,
   "loop": false
@@ -81,37 +93,53 @@
   "dur": 2.61,
   "loop": false
  },
+ "garza": {
+  "dur": 1.48,
+  "loop": false
+ },
+ "gaviotas": {
+  "dur": 2.0,
+  "loop": false
+ },
+ "giro": {
+  "dur": 1.28,
+  "loop": false
+ },
  "jade": {
   "dur": 1.11,
+  "loop": false
+ },
+ "lancha_pasa": {
+  "dur": 3.6,
   "loop": false
  },
  "latido": {
   "dur": 0.9,
   "loop": false
  },
- "llanta_rebota": {
-  "dur": 1.45,
-  "loop": false
- },
- "llanta_rueda": {
-  "dur": 3.99998,
-  "loop": true,
-  "loop_start": 0.1,
-  "loop_end": 4.09998
- },
  "madera_cruje": {
   "dur": 1.2,
   "loop": false
  },
- "mar_loop": {
-  "dur": 10.0,
+ "manglar_loop": {
+  "dur": 11.0,
   "loop": true,
   "loop_start": 0.1,
-  "loop_end": 10.1
+  "loop_end": 11.1
  },
  "moneda": {
   "dur": 0.44,
   "loop": false
+ },
+ "muelle_golpe": {
+  "dur": 0.62,
+  "loop": false
+ },
+ "muelle_loop": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
  },
  "olas_loop": {
   "dur": 8.0,
@@ -123,69 +151,39 @@
   "dur": 0.91,
   "loop": false
  },
- "olla_rebota": {
-  "dur": 1.28,
-  "loop": false
- },
- "olla_rueda": {
-  "dur": 3.99998,
-  "loop": true,
-  "loop_start": 0.1,
-  "loop_end": 4.09998
- },
- "paso_agua_1": {
-  "dur": 0.34,
-  "loop": false
- },
- "paso_agua_2": {
-  "dur": 0.34,
-  "loop": false
- },
- "paso_agua_3": {
-  "dur": 0.34,
-  "loop": false
- },
- "paso_arena_1": {
-  "dur": 0.24,
-  "loop": false
- },
- "paso_arena_2": {
-  "dur": 0.24,
-  "loop": false
- },
- "paso_arena_3": {
-  "dur": 0.24,
-  "loop": false
- },
- "paso_madera_1": {
-  "dur": 0.2,
-  "loop": false
- },
- "paso_madera_2": {
-  "dur": 0.2,
-  "loop": false
- },
- "paso_madera_3": {
-  "dur": 0.2,
-  "loop": false
- },
  "pelicano": {
   "dur": 0.68,
+  "loop": false
+ },
+ "pelicano_vuela": {
+  "dur": 2.0,
   "loop": false
  },
  "perro": {
   "dur": 0.83,
   "loop": false
  },
+ "planeo_rapido_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "planeo_suave_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
  "poder": {
   "dur": 1.18,
   "loop": false
  },
  "pueblo_loop": {
-  "dur": 10.0,
+  "dur": 11.0,
   "loop": true,
   "loop_start": 0.1,
-  "loop_end": 10.1
+  "loop_end": 11.1
  },
  "rayo": {
   "dur": 2.15,
@@ -199,8 +197,16 @@
   "dur": 0.55,
   "loop": false
  },
+ "roce_agua": {
+  "dur": 0.81,
+  "loop": false
+ },
  "salpica": {
   "dur": 0.8,
+  "loop": false
+ },
+ "salpicon_grande": {
+  "dur": 2.71,
   "loop": false
  },
  "salto": {
@@ -221,11 +227,27 @@
   "dur": 1.1,
   "loop": false
  },
- "tambores_loop": {
-  "dur": 14.99667,
+ "tabla_loop": {
+  "dur": 8.0,
   "loop": true,
   "loop_start": 0.1,
-  "loop_end": 15.09667
+  "loop_end": 8.1
+ },
+ "tabla_rapida_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "techo_golpe": {
+  "dur": 1.1,
+  "loop": false
+ },
+ "techo_lamina_loop": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
  },
  "tiburon_salta": {
   "dur": 3.92,
@@ -233,6 +255,10 @@
  },
  "trueno": {
   "dur": 3.5,
+  "loop": false
+ },
+ "tunel_sale": {
+  "dur": 1.8,
   "loop": false
  },
  "vaca": {

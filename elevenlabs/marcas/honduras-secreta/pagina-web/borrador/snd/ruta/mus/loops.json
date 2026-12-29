@@ -23,6 +23,24 @@
   "loop_end": 32.08907,
   "dur": 31.98907
  },
+ "oakridge_1": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "oakridge_2": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "oakridge_3": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
  "persecucion_1": {
   "bpm": 150,
   "loop_start": 0.1,

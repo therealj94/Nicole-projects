@@ -38,29 +38,36 @@ F={
 "derrota":("Short gentle funny fail sting, marimba notes going down, soft and friendly",2.2,2.0,.6,0,0),
 "chatarra_loop":("Funny homemade junk vehicle engine putt-putt running steadily, ceiling fan whirring, pots and pans rattling rhythmically",10,6,.45,2,1),
 "madera_cruje":("Old wooden dock plank creaking under weight, single slow creak",1.4,1.2,.55,0,0),
-"olla_rebota":("Metal cooking pot dropping on wooden planks and bouncing three times, bounces getting smaller, then settling",2,1.9,.6,0,0),
-"olla_rueda":("Metal cooking pot rolling on wooden planks, steady hollow rolling rattle",8,4,.4,0,1),
-"llanta_rebota":("Rubber car tire dropping and bouncing three times on wood, dull rubbery thuds getting smaller",2,1.8,.7,2,0),
-"llanta_rueda":("Rubber car tire rolling on wooden planks, steady soft rumble, rhythmic plank bumps",8,4,.4,1,1),
-"paso_madera_1":("One single light bird footstep tap with small claws on wooden plank",.5,.2,.5,0,0),
-"paso_madera_2":("One single light footstep on hollow wooden dock board, claw tick",.5,.2,.5,0,0),
-"paso_madera_3":("One single soft wooden plank footstep, small animal",.5,.2,.5,0,0),
-"paso_arena_1":("One single light footstep on dry beach sand, soft crunch",.5,.24,.5,0,0),
-"paso_arena_2":("One single small animal footstep in sand, short soft scrunch",.5,.24,.5,0,0),
-"paso_arena_3":("One single quick step in loose sand, gentle",.5,.24,.5,0,0),
-"paso_agua_1":("One single light footstep in shallow water, small splash",.5,.34,.5,0,0),
-"paso_agua_2":("One single small splashy step in a beach puddle",.5,.34,.5,0,0),
-"paso_agua_3":("One single quick step in ankle deep sea water, tiny splash",.5,.34,.5,0,0),
 "salpica":("Medium object falling in water, one plop with short splash and droplets",1.2,1.1,.6,0,0),
-"mar_loop":("Caribbean wooden pier ambience at sunset, small waves lapping on wooden posts, moored boats gently knocking, distant seabirds",14,10,.35,0,1),
-"pueblo_loop":("Small Caribbean fishing village ambience at evening, distant indistinct happy chatter and children playing far away, chickens, dishes in a kitchen, sea breeze",14,10,.35,0,1),
+# --- Oak Ridge: surf y vuelo ---
+"tabla_loop":("Wooden surfboard gliding slowly over calm lagoon water, soft continuous water hiss and tiny ripples, steady",12,8,.35,0,1),
+"tabla_rapida_loop":("Wooden surfboard planing very fast over water, rushing spray and foam, continuous powerful water rush, steady",12,8,.45,2,1),
+"giro":("Hard surf carve turn, board edge slicing water and throwing a wide fan of spray",1.5,1.4,.6,1,0),
+"salpicon_grande":("Huge splash landing in the sea from great height, deep plunge, tall column of water, rain of droplets falling after",3.5,3.3,.85,4,0),
+"despegue":("Launching off a wave into the air, water spray ripping away then big rising airy whoosh opening into the sky",2.4,2.2,.75,3,0),
+"planeo_suave_loop":("Gentle high altitude air while gliding slowly, soft warm breeze, steady, no whistle",12,8,.35,0,1),
+"planeo_rapido_loop":("Fast gliding dive wind rushing past ears, strong deep air rush, steady, no whistle",12,8,.45,2,1),
+"alas_abre":("Large bird wings snapping open like a sail catching wind, feathers rustling, one deep soft whump",1.0,.9,.65,3,0),
+"alas_bate":("Single powerful slow wing beat of a very large bird, deep feathery whoosh",.9,.7,.6,2,0),
+"techo_lamina_loop":("Wooden board sliding fast over corrugated tin metal roof, rhythmic ridges rattle, steady",8,4,.45,1,1),
+"techo_golpe":("Wooden board landing on a corrugated tin roof, resonant metal bang, playful",1.2,1.1,.65,2,0),
+"muelle_loop":("Wooden board sliding fast over wooden dock planks, rhythmic clacking of planks, steady",8,4,.45,1,1),
+"muelle_golpe":("Wooden board landing on wooden dock planks, hollow thump, small creak",1.0,.9,.65,2,0),
+"roce_agua":("Wingtip skimming the water surface, light quick spray ripple",1.0,.9,.5,0,0),
+"manglar_loop":("Inside a dark mangrove tunnel over water, echoing water drips, soft insects, small ripples under roots, cool reverberant space, steady",15,11,.4,0,1),
+"tunel_sale":("Bursting out of a dark tunnel into wide open sea, muffled air opening into bright airy whoosh",2,1.8,.7,2,0),
+"pueblo_loop":("Distant small island fishing village over the water at dawn, faint far away dishes and hammering, a rooster far away, small boat engine far, gentle water under houses, no speech",15,11,.35,0,1),
+"gaviotas":("Three seagull calls passing overhead, open sea, distant and natural",2.4,2.2,.5,0,0),
+"pelicano_vuela":("Big pelican taking off from the water, heavy wing flaps and feet slapping water",2.2,2.0,.55,1,0),
+"garza":("Heron startled in mangrove, one short croak and soft wing flaps",1.6,1.5,.5,0,0),
+"lancha_pasa":("Small wooden motor boat passing by from left to right, soft outboard motor, wake splash",4,3.6,.5,0,0),
 "olla":("Metal cooking pot falling on wood and bouncing, comic clang and wobble",1.4,1.3,.6,0,0),
 }
 # sonoridad objetivo por efecto (LUFS); lo que no está usa -19
-N={**{f"paso_{m}_{k}":-24 for m in ("madera","arena","agua") for k in (1,2,3)},"madera_cruje":-22,"olla_rebota":-18,"llanta_rebota":-17,"salpica":-19,"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
+N={"tabla_rapida_loop":-21,"planeo_rapido_loop":-21,"tabla_loop":-26,"planeo_suave_loop":-26,"giro":-18,"salpicon_grande":-14,"despegue":-15,"alas_abre":-18,"alas_bate":-20,"techo_golpe":-18,"muelle_golpe":-18,"roce_agua":-23,"tunel_sale":-17,"gaviotas":-24,"garza":-23,"pelicano_vuela":-20,"lancha_pasa":-22,"madera_cruje":-22,"salpica":-19,"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
 # umbral de recorte: los que responden a un toque arrancan de inmediato
-U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade","olla_rebota","llanta_rebota","salpica",*(f"paso_{m}_{k}" for m in ("madera","arena","agua") for k in (1,2,3)))}
-ARM={"llanta_rebota":.3,"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
+U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade","salpica","giro","salpicon_grande","alas_abre","techo_golpe","muelle_golpe","roce_agua")}
+ARM={"alas_bate":.6,"tunel_sale":.5,"salpicon_grande":.4,"despegue":.35,"alas_abre":.3,"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
 def mezcla(x,y,t,g):
     a=int(t*SR); z=np.zeros(max(len(x),a+len(y))); z[:len(x)]+=x/np.abs(x).max(); z[a:a+len(y)]+=y/np.abs(y).max()*g; return z
 def bucle(x,cruce=.6):
@@ -77,7 +84,7 @@ def hacer(i):
     x=leer(o); x=x-x.mean()
     if lp:
         x=graves(x,g); x=x[int(.3*SR):int((.3+mx+.6)*SR)] if len(x)>(mx+1.2)*SR else x; x=bucle(x)
-        x=nivela(x,-24,pk)
+        x=nivela(x,N.get(i,-24),pk)
     else:
         x=graves(recorta(x,U.get(i,-42),.004,.1,-46),g)
         if i in ARM:   # armónicos de los graves: que el golpe también se sienta en el parlante de un teléfono
@@ -103,6 +110,6 @@ if __name__=="__main__":
     with cf.ThreadPoolExecutor(4) as e:
         for r in e.map(hacer,q): print(*r,flush=True)
     combos()
-    B=[k for k in F if F[k][5]]+["tambores_loop"]
+    B=[k for k in F if F[k][5]]
     J={p.stem:({"dur":round(len(leer(p))/SR-2*MARGEN,5),"loop":True,"loop_start":MARGEN,"loop_end":round(len(leer(p))/SR-MARGEN,5)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
     (SND/"fx.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))

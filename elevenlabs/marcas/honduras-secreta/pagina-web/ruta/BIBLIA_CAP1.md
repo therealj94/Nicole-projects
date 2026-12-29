@@ -65,6 +65,9 @@ música: feria (M1), arrecife (M2), tormenta (M3), tortugas (M4), persecucion (M
 - Reacciones: `<id>_<1|2|3>_<es|en>.mp3` (ej. `pelito_2_es.mp3`). Textos y duraciones en `voces.json`.
 - Bucles (`*_loop` y toda la música): cada archivo trae 0,1 s repetido antes y después. Usar Web Audio con `source.loop=true`, `loopStart=loop_start`, `loopEnd=loop_end` y arrancar en `start(0, loop_start)`. Datos en `mus/loops.json` y `fx.json` (este en `snd/ruta/fx.json`). No usar `<audio loop>`: repetiría el margen.
 - `persecucion_1` (marimba, metales, percusión ligera), `_2` (bajo y guitarra), `_3` (tambores): arrancar las tres a la vez con el mismo `start(t)` y subir el volumen de cada capa por fase. Sumadas dan el tema completo.
+- **Oak Ridge (V2):** `mus/oakridge_1` (agua en calma: guitarra y bajo), `_2` (agua rápida: tambores), `_3` (vuelo: cuerdas, cornos, marimba y steel pan). Las tres arrancan juntas; la 3 sube en 1–2 s al despegar y baja al tocar agua.
+- **Oak Ridge, bucles por velocidad:** mezclar `tabla_loop` ↔ `tabla_rapida_loop` y `planeo_suave_loop` ↔ `planeo_rapido_loop` según velocidad; `muelle_loop` y `techo_lamina_loop` mientras la tabla toca esa superficie; `manglar_loop` y `pueblo_loop` por zona.
+- **Oak Ridge, golpes:** `giro`, `salpicon_grande`, `salpica`, `despegue`, `alas_abre`, `alas_bate`, `techo_golpe`, `muelle_golpe`, `roce_agua`, `tunel_sale`, `gaviotas`, `pelicano_vuela`, `garza`, `lancha_pasa`, `madera_cruje`.
 
 ## Servidor (migración `supabase/24_ruta.sql`, aditiva)
 - `ruta_state()` → `{on, chapter_open, stars:{"1-1":3,…}, pieces:[1], best_inf, seen:[ids]}`; invitado → `{guest:true,on,…}`.
