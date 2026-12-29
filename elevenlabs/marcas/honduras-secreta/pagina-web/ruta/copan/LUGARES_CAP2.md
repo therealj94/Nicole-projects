@@ -1,5 +1,5 @@
 # Capítulo 2 · Lugares de Copán Ruinas
-Manda `BIBLIA_CAP2.md`. **Estado: cuadros para aprobar; nada animado.** Hoja: `lugares/copan_cuadros.jpg`. Sueltos en 2K (1530×2720): `lugares/cuadros/`.
+Manda `BIBLIA_CAP2.md`. **Estado: los 10 tramos están animados y publicados como `cop_*` en `borrador/vid/ruta_real/` y `borrador/data/ruta_real/`** (ver sección 7). Hoja: `lugares/copan_cuadros.jpg`. Sueltos en 2K (1530×2720): `lugares/cuadros/`.
 Fuentes leídas el 29/12/2026. **[E]** = solo vi el extracto del buscador, no la página: releer antes de grabar.
 
 ## 1. Lo más importante: la Escalinata
@@ -24,7 +24,7 @@ Fuentes leídas el 29/12/2026. **[E]** = solo vi el extracto del buscador, no la
 | Cancha | Piso de piedra, banquetas inclinadas y **tres cabezas de guacamaya por lado** [8]; fotos de FLAAR [20]. |
 
 ## 3. Tramos
-Segundos y velocidades son propuesta para probar. En total, unos 118 s. Boleto, cacao y cofre no se repiten en el mismo lado. Atajo = más corto, más difícil.
+Segundos y velocidades de la tabla son la propuesta original; **lo que duran de verdad está en la sección 7**. Boleto, cacao y cofre no se repiten en el mismo lado. Atajo = más corto, más difícil.
 
 | # y cuadro | s | Velocidad | Peligros del lugar | Escondidos | Atajo |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ Segundos y velocidades son propuesta para probar. En total, unos 118 s. Boleto, 
 
 - `c03_girasoles_gris`: color que se pierde fila por fila. Se hizo **sobre el mismo cuadro** con código, así que el juego puede hacerlo en vivo con `gris` y la profundidad, sin otro video.
 - En el 9, el vuelo pasa **sobre el callejón y el césped** y frena a unos 25 m de la Escalinata. El cuadro `c09b` es también la base de `cop_libro` y `cop_robo`.
-- Enlaces: niebla (3→4), vapor (4→5), copas de árboles (6→7), oscuridad y luz (7→8→9) esconden los cortes. **Los cuadros todavía no empalman solos**: al animar, cada tramo empieza con el último cuadro del anterior.
+- Enlaces: niebla (3→4), vapor (4→5), copas de árboles (6→7), oscuridad y luz (7→8→9) esconden los cortes. Del 1 al 9 van seguidos; el 10 entra con corte.
 - El juego pide 5 m libres. El túnel real es mucho más angosto; aquí se ensancha y la ficha debe decirlo.
 
 ## 4. Un dato por tramo, en boca de Colmillín
@@ -71,11 +71,28 @@ Segundos y velocidades son propuesta para probar. En total, unos 118 s. Boleto, 
 ## 6. Pendiente y licencias
 - Foto actual de la Escalinata y confirmar que el túnel de Rosalila está abierto. Un medio dijo en 2025 que seguiría abierto [E].
 - Los relieves de `c09a` y `c09b` son **ambientación, no glifos legibles**. Para un acercamiento, usar fotos reales con permiso.
-- `c07_ceibas` se pidió a 11 m de altura y se ve más bajo, unos pocos metros: al animar hay que subir la cámara.
+- `c07_ceibas` se rehízo a unos 10 m de altura (la primera versión se veía muy baja).
 - El cuadro 9b muestra una estela delante de la Escalinata: el vuelo frena antes y nadie la toca.
 - Los girasoles que voltean hacia el jade son fantasía.
 - Las fotos ajenas se usaron **solo para mirar**: no entraron al generador ni están en el repositorio.
 - Generados con Nano Banana 3, flujo `l2OiQ9o61FBYVbYgxLj4`.
+
+## 7. Tramos animados
+| Tramo | Dura (s) | Cuidado al poner cosas |
+|---|---|---|
+| `cop_calle` | 9.1 | Angosto, unos 2,4 m, al pasar la iglesia |
+| `cop_parque` | 15.1 | Angosto (2,4 m) de 8,5 a 11,4 s |
+| `cop_girasoles` | 14.3 | Camino de 2,2 a 3,2 m |
+| `cop_cafetal` | 15.3 | Angosto al final |
+| `cop_termales` | 6.2 | Nada dentro de las pozas |
+| `cop_vado` | 9.9 | Agua a 0,3 s, tierra a 2,1 s, despega a 5,6 s |
+| `cop_vuelo` | 12.2 | Puerta de piedra de 8,2 a 10,5 s: nada ahí |
+| `cop_tunel` | 8.8 | Pasillo de unos 3 m; sale a la luz a 7,9 s |
+| `cop_plaza` | 8.3 | Callejón 0-3,3 s; césped 3,3-7,3 s; después, vacío |
+| `cop_regreso` | 14.5 | Solo mototaxi; curva hacia 5 s |
+| **Total** | **114** | |
+
+**Licencias del video.** La puerta en el montículo por la que se entra al túnel y la salida directa a la cancha son **ficción**: el túnel real no conecta así. La estela frente a la Escalinata se compuso para que sea la misma en todas las tomas. En el regreso, la calle pasa junto a una casa con leña y luz muy parecida a la de la cocina; no es la de Doña Mina.
 
 ## Fuentes
 1. penn.museum/sites/expedition/the-excavation-of-the-hieroglyphic-stairway-at-copan

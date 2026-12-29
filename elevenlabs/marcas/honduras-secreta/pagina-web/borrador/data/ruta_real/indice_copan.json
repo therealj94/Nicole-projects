@@ -158,6 +158,20 @@
     "b": 1546538
    },
    "sigue": []
+  },
+  {
+   "id": "cop_regreso",
+   "nombre": "Regreso a la cocina",
+   "json": "data/ruta_real/cop_regreso.json",
+   "video": {
+    "a": "vid/ruta_real/cop_regreso_a.mp4",
+    "b": "vid/ruta_real/cop_regreso_b.mp4"
+   },
+   "peso": {
+    "a": 8017836,
+    "b": 2862512
+   },
+   "sigue": []
   }
  ]
 }
