@@ -706,7 +706,8 @@
   "es": "¡La olla de mi mamá no!",
   "en": "Not my mama's cooking pot!",
   "dur_es": 1.33,
-  "dur_en": 1.9
+  "dur_en": 1.9,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "oak_bien_1": {
   "who": "C",
@@ -2403,7 +2404,8 @@
   "en": "That's how my mama used to sing it.",
   "dur_es": 1.65,
   "dur_en": 1.65,
-  "lengua": "español catracho"
+  "lengua": "español catracho",
+  "modelo_es": "eleven_multilingual_v2"
  },
  "cop_v2_voz_3": {
   "who": "Beto",
@@ -2666,7 +2668,8 @@
   "en": "Get lost, little bird!",
   "dur_es": 1.26,
   "dur_en": 1.65,
-  "corta_de": "oak_pir_lab_2"
+  "corta_de": "oak_pir_lab_2",
+  "modelo_es": "eleven_multilingual_v2"
  },
  "oak_pir_barco_2_c": {
   "who": "C",

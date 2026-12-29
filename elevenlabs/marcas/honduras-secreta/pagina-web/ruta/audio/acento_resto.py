@@ -11,6 +11,7 @@ IDS="mos_capitan_2 mos_piedras_1 cop_v2_voz_2 cop_prest_1 cop_v2_voz_1 cop_v2_vo
 PRUEBA="prac_fin oak_manglar_2 perder_1 cop_dato_6 oak_bien_3 cop_alc_1".split()   # Colmillín: solo prueba, no se escribe
 VOS={"Perdete":"Perdéte","Quitate":"Quitáte","Comé":"Comé"}
 J=json.loads((SND/"voces.json").read_text())
+CORTADAS=('cor_guaz_agua',)   # el montaje de oak_color la parte en dos: no se le mueven las pausas
 def texto(i):
     t=J[i]["es"]
     for a,b in VOS.items(): t=t.replace(a,b)
@@ -38,8 +39,8 @@ def elige2():
         v=leer(p0); f0=hu.tono(v); hv=hu.pareja(hu.huella(v),H[q]); R=[]
         for o in sorted(D2.glob(f"{i}_[0-9]*.mp3")):
             x=recorta(leer(o)); f=hu.tono(x); d=len(x)/SR; r=difflib.SequenceMatcher(None,norm(Path(f"{o}.txt").read_text()),norm(J[i]["es"])).ratio(); w=f0/f if f and f0 else 1; h=hu.pareja(hu.huella(x),H[q]); a=A[o.stem]
-            R.append(dict(o=o.stem,x=x,s=r,d=d,p=float(np.clip(w,.88,1.12)),h=h,a=a,m=mov(x),nota=h+min(mov(x),8)/8*.3-1.2*a-3*max(0,.95-r)-1.5*max(0,d/mx-1.18)-.5*max(0,mx/d-1.4)))
-        m=max(R,key=lambda z:z["nota"]); ok=m["a"]<=min(.3,VIE[i]-.12) and m["s"]>=.94 and m["h"]>=min(.55,hv-.12) and m["d"]/mx<=1.2
+            R.append(dict(o=o.stem,x=x,s=r,d=d,w=w,p=float(np.clip(w,.88,1.12)),h=h,a=a,m=mov(x),nota=h+min(mov(x),8)/8*.3-1.2*a-3*max(0,.95-r)-1.5*max(0,d/mx-1.18)-.5*max(0,mx/d-1.4)))
+        m=max(R,key=lambda z:z["nota"]); ok=i not in CORTADAS and m["a"]<=min(.3,VIE[i]-.12) and m["s"]>=.94 and m["h"]>=max(.55,hv-.08) and .78<=m["d"]/mx<=1.2 and .85<=m["w"]<=1.17
         if ok:
             k=float(np.clip(m["d"]/mx,.88,1.2)); x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-f","f32le","-ac","1","-ar",str(SR),"-i","-","-af",f"rubberband=pitch={m['p']:.4f}:tempo={k:.4f}","-f","f32le","-"],input=m["x"].astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(float)
             from comun import lufs
