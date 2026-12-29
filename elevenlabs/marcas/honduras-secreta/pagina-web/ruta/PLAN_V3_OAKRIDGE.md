@@ -57,3 +57,12 @@ Primero 1–6; de lo demás, turbo, gente que reacciona y tablas/sombreros. El r
   - Manglar: una nube de gas de pantano hace ¡puf! verde y se cierra una salida.
   - Bahía: los cohetes de feria que lleva La Chatarra se encienden solos y pintan el cielo; columnas de agua; al final la máquina se desarma pieza por pieza en cámara lenta y Don Guazalo sale volando y cae sentado en la olla flotando.
 - **Dificultades nuevas**, una o dos por tramo y siempre con aviso: remolinos, corriente que empuja, puente levadizo que se cierra, troncos que ruedan, redes que caen, lancha que se cruza, ráfagas de viento en el vuelo, rayo que cae en un mástil, el tiburón que ronda y deja ver la aleta. En Leyenda se combinan.
+
+## 9. Realismo (segundo video de la usuaria): "ese realismo me gustaría tener, los lugares y el personaje y efectos, más realismo en el lugar"
+Referencia: anuncio de un juego de surf por un río de selva (`<scratchpad>/referencia_realismo.jpg`). Se ve como **video de cine**: selva fotográfica, luz gris suave, bruma, agua oscura con reflejo real y estela larga; troncos con bromelias encima, animales que casi se tocan, cascada que se sube volando. El personaje es pequeño, estilizado y nítido. No copiar su personaje, sus rampas ni su lugar.
+**Dos caminos a comparar con una prueba jugable:**
+- **A.** El motor 3D actual con materiales fotográficos y luz horneada.
+- **B.** Fondo fotográfico en video continuo (Seedance 2.6) con Colmillín, estela, reflejo, peligros y choques en 3D encima, y datos de profundidad por tramo.
+Hasta decidir, no gastar más tiempo en pulir geometría del pueblo.
+
+## 10. Tramo nuevo de piratas: `ruta/PIRATAS_OAKRIDGE.md`
