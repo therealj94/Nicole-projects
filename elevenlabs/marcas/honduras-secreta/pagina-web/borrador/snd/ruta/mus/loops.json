@@ -1,0 +1,56 @@
+{
+ "arrecife": {
+  "bpm": 108,
+  "loop_start": 0.1,
+  "loop_end": 28.9829,
+  "dur": 28.8829
+ },
+ "feria": {
+  "bpm": 120,
+  "loop_start": 0.1,
+  "loop_end": 28.09816,
+  "dur": 27.99816
+ },
+ "infinito": {
+  "bpm": 128,
+  "loop_start": 0.1,
+  "loop_end": 30.10569,
+  "dur": 30.00569
+ },
+ "mapa": {
+  "bpm": 90,
+  "loop_start": 0.1,
+  "loop_end": 32.08907,
+  "dur": 31.98907
+ },
+ "persecucion_1": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "persecucion_2": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "persecucion_3": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "tormenta": {
+  "bpm": 140,
+  "loop_start": 0.1,
+  "loop_end": 27.51351,
+  "dur": 27.41351
+ },
+ "tortugas": {
+  "bpm": 96,
+  "loop_start": 0.1,
+  "loop_end": 30.08923,
+  "dur": 29.98923
+ }
+}

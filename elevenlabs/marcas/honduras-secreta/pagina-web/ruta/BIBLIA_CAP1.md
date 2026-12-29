@@ -61,6 +61,11 @@ C = Colmillín (`5rpOswWClIYBLr0xKelj`). G = Don Guazalo (`pmbvTcigLSLJPZPWD6QD`
 fx: moneda, jade, salto, aterriza, desliza, aleteo, remo, olas_loop, viento_loop, selva_loop, trueno, rayo, cohete_sube, cohete_revienta, explosion, bum_grave, tiburon_salta, chapuzon, vaca, claxon, perro, cangrejos, pelicano, choque, roce, combo_1..5, poder, slowmo_in, slowmo_out, corazon, latido, estrella, victoria, derrota, chatarra_loop, olla.
 música: feria (M1), arrecife (M2), tormenta (M3), tortugas (M4), persecucion (M5, 3 capas de intensidad: persecucion_1.._3), mapa, infinito.
 
+**Cómo usar el audio (listo):**
+- Reacciones: `<id>_<1|2|3>_<es|en>.mp3` (ej. `pelito_2_es.mp3`). Textos y duraciones en `voces.json`.
+- Bucles (`*_loop` y toda la música): cada archivo trae 0,1 s repetido antes y después. Usar Web Audio con `source.loop=true`, `loopStart=loop_start`, `loopEnd=loop_end` y arrancar en `start(0, loop_start)`. Datos en `mus/loops.json` y `fx.json` (este en `snd/ruta/fx.json`). No usar `<audio loop>`: repetiría el margen.
+- `persecucion_1` (marimba, metales, percusión ligera), `_2` (bajo y guitarra), `_3` (tambores): arrancar las tres a la vez con el mismo `start(t)` y subir el volumen de cada capa por fase. Sumadas dan el tema completo.
+
 ## Servidor (migración `supabase/24_ruta.sql`, aditiva)
 - `ruta_state()` → `{on, chapter_open, stars:{"1-1":3,…}, pieces:[1], best_inf, seen:[ids]}`; invitado → `{guest:true,on,…}`.
 - `ruta_start(m text)` → `{run}`; `m` = `"1-1"`…`"1-5"` o `"inf"`. Si es `"inf"`, también sirve como juego `ruta` del ranking.
