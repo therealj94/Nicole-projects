@@ -12,7 +12,7 @@ export default {
  amb:{llegada:'viento_loop',canales:'muelle_loop',boca:'manglar_loop',manglar:'pirata_manglar_loop',arrecife:'olas_loop',vuelo:'viento_loop',bahia:'olas_loop'},
  mus:{llegada:'pueblo',canales:'pueblo',boca:'pueblo',arrecife:'arrecife',vuelo:'pueblo',bahia:'caza'},
  datos:[['El manglar cuida la costa de las tormentas y es guardería de peces.','Mangroves shelter the coast from storms and are a nursery for fish.'],['En 1723, Philip Ashton se escapó de los piratas y se escondió en Roatán. Lo contó él mismo en un libro.','In 1723, Philip Ashton escaped from pirates and hid on Roatán. He told the story himself in a book.'],['Oak Ridge: pueblo pescador de Roatán donde la lancha es el transporte de todos los días.','Oak Ridge: a fishing town in Roatán where boats are everyday transport.'],['Casa sobre pilotes: levantada para quedar arriba del agua… y de los jejenes.','House on stilts: raised above the water, and above the sandflies!']],
- segs:{llegada:[{t:0,id:'llegada',es:'la llegada',en:'the arrival',l:'¡Bajá al canal y seguí la luz verde!',le:'Fly down to the channel and follow the green light!',tip:'oak_pierde_2',voz:'oak_ruta_vuelta_2',dato:[2.6,2]}],
+ segs:{llegada:[{t:0,id:'llegada',es:'la llegada',en:'the arrival',l:'¡Bajá al canal y seguí la luz verde!',le:'Fly down to the channel and follow the green light!',tip:'oak_pierde_2',voz:'oak_ruta_vuelta_2'}],
  canales:[
   {t:0,id:'canales',es:'los canales',en:'the channels',l:'¡Entre las casas!',le:'Between the houses!',tip:'oak_pierde_2',voz:'oak_ruta_canal_2',voces:['oak_ruta_canal_1','isla_saludo_1','isla_aviso_2'],dice:[[4.5,'isla_saludo_1',0]],dato:[3,3]},
   {t:8,id:'casas',es:'las casas sobre el agua',en:'the houses over the water',l:'¡No le pierdas la luz!',le:'Don’t lose the light!',tip:'oak_pierde_2',voz:'oak_ruta_canal_1',voces:['isla_aviso_1','isla_animo_1'],dice:[[8.8,'isla_aviso_1',1]],avisa:[[10.4,'¡Por debajo de la casa!','Under the house!']]},
@@ -29,8 +29,10 @@ export default {
   {t:11.9,id:'mar',es:'la vuelta a la bahía',en:'the turn to the bay',l:'¡Hacia la bahía!',le:'On to the bay!',tip:'oak_pierde_2',voz:'oak_ruta_bahia_1'}],
  bahia:[{t:0,id:'bahia',es:'la bahía',en:'the bay',l:'¡A la bahía! Quitale el jade',le:'To the bay! Get the jade back',tip:'oak_tip_bahia',voz:'oak_cohetes_1',voces:['oak_emb_1','oak_emb_2','oak_emb_3','oak_nervio_1','oak_nervio_2','oak_golpe_1','oak_golpe_2','cor_guaz_olla','oak_risa_1','oak_prov_5','oak_gana_2']}]},
  auto:{llegada:{desde:2.5,cada:[3,2.6,2.2],agua:['remolino'],aire:['aro']},canales:{desde:3,cada:[3.4,2.6,2],agua:['boya','red','columna','boya','tronco','remolino']},boca:{desde:2.5,cada:[3,2.3,1.8],agua:['remolino','boya','tronco']},arrecife:{desde:2.5,cada:[3.2,2.5,1.9],agua:['corriente','boya','aleta','remolino','columna'],aire:['aro']},vuelo:{desde:2.4,cada:[2.6,2,1.6],aire:['aro','pelicano','rafaga','aro','pelicano'],agua:['remolino']},bahia:{desde:99,cada:[9,9,9]}},
- oculto:{vuelo:[[.7,2.3],[4.3,7],[9.3,11.9]]},
+ bajo:{llegada:-1.9},
+ oculto:{llegada:[[0,6.6]],vuelo:[[.7,2.3],[4.3,7],[9.3,11.9]]},
  peligros:{
+ llegada:[{k:'aro',t:2.4,x:-.6,h:-.8,lv:0},{k:'aro',t:4,x:.7,h:-.9,lv:0},{k:'aro',t:5.6,x:0,h:-1,lv:0},{k:'rafaga',t:3.3,x:.8,lv:1}],
  /* arrecife: de 13,5 s en adelante la ola manda y va libre */
  arrecife:[{k:'boya',t:3.3,x:1,lv:0},{k:'aleta',t:5,x:-.6,lv:0},{k:'remolino',t:6.7,x:1.1,lv:0},{k:'corriente',t:8.2,x:-.4,lv:0},{k:'boya',t:9.3,x:-1,lv:0},{k:'columna',t:10.7,x:.9,lv:0},{k:'aleta',t:12.7,x:.5,lv:0},
   {k:'boya',t:4.2,x:-1.3,lv:1},{k:'boya',t:7.5,x:-1.4,lv:1},{k:'remolino',t:11.6,x:1.2,lv:2}],
