@@ -62,3 +62,11 @@ Todas las de catálogo seguían publicadas el día de la revisión y ninguna ten
 ## Fuera de esta revisión
 - Los sonidos de `borrador/snd/` que no están en `ruta/` (mascota, tour, boletos, juegos): **sin confirmar**.
 - Las imágenes y los videos.
+
+## Acento hondureño: decisión de voces y modelo
+
+- **Nely y Apawsa, en español:** la usuaria escogió la "opción 2" de `muestra_acento.mp3`: la misma voz, grabada con `eleven_multilingual_v2`. Con `eleven_v3` la entonación salía rioplatense. Script: `acento_mos.py`. En inglés siguen con `eleven_v3`.
+- **Apawsa:** la voz no cambia respecto a la serie; el modelo cambia solo en el juego.
+- **No escribir "Honduran accent" en `eleven_v3`:** en la prueba con la voz de Nely, el parecido con el acento rioplatense subió de 0,46 a 0,65.
+- **Cómo se mide:** clasificador `Jzuluaga/accent-id-commonaccent_xlsr-es-spanish` (licencia MIT), que corre aquí sin mandar audio a nadie. No tiene clase de Centroamérica: dice si suena rioplatense, no si suena hondureño. En frases de menos de 2 s es solo una pista.
+- **Voces diseñadas y no usadas** (se pueden borrar de la cuenta): `YkNoRUrXvhGNbcQcohCE`, `692cJKY8yax0pymWUIVS`, `QOpGGBYktTTpzs6Cj4gf`.

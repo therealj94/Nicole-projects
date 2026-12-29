@@ -21,7 +21,8 @@ mos_prologo_2|Nely|shouting to the sky, sorry, voice breaking|2.8|¡Apawsa… no
 mos_prologo_3|Colmillín|quiet storyteller, serious|4|Donde alguien deja de repetir, entra el Olvido.|Where someone stops repeating, the Forgetting gets in.
 mos_encuentro_1|Dulce|worried, soft|2|Se le están apagando las plumas.|His feathers are fading.
 mos_encuentro_2|Colmillín|alarmed, affectionate|1.8|¡Primo! ¿Qué te pasó?|Cousin! What happened to you?
-mos_encuentro_3|Don Guazalo|serious, quiet, listening|5|Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.|There's a dad in here. And if this one forgets him, there's no one left to repeat him.
+mos_encuentro_3|Don Guazalo|quiet, respectful, it hurts him|5.2|Ahí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.|There's a dad in there. And if this one forgets him, there's no one left to repeat him.
+mos_encuentro_6|Dulce|surprised, talking fast, low voice|2.6|Y el tercer pedazo del Corazón… lo anda él.|And the third piece of the Heart… he's carrying it.
 mos_encuentro_4|Dulce|decided|1.8|La casa de Nely está río abajo.|Nely's house is downriver.
 mos_encuentro_5|Colmillín|excited, setting off|1.5|Entonces, ¡río abajo!|Downriver, then!
 mos_capitan_1|Don Guazalo|pompous, self-important|1.2|Yo capitaneo.|I'm the captain.
@@ -98,8 +99,8 @@ isl_mesa_1|calling everyone to the table, happy loud warm shout, singsong
 isl_mesa_2|very soft, tender
 isl_mesa_3|holding back tears, tiny joke, quiet""".strip().splitlines())
 for r in json.loads((PAG/"ruta/islas/cine/voces_islas.json").read_text()): T[r["id"]]=(r["quien"],DI[r["id"]],float(r["max_s"]),r["es"],r["en"])
-QUEDO={"mos_olla_3":-20,"mos_piedras_1":-20,"mos_piedras_2":-20,"mos_muerto_2":-20,"mos_miedo_1":-19,"mos_miedo_3":-19,"mos_miedo_4":-19,"mos_miedo_5":-18,"mos_voz_1":-19,"mos_voz_2":-21,"mos_voz_3":-18,"mos_color_1":-19,"mos_contesta_1":-18,"mos_encuentro_3":-18,"isl_gu_entra_5":-20,"isl_gu_entra_4":-19,"isl_gu_cierra_3":-19,"isl_mesa_2":-19,"isl_mesa_3":-19,"isl_ut_entra_4":-19,"isl_ut_cierra_1":-18,"isl_we_cierra_1":-18}
-ACENTO={"no es de Apawsa":"no es… de Apáusa","Señor… vamos":"Señor, vamos","Sir… we":"Sir, we","Pues agarrá el":"Pues, agarrá… el","Callate":"Calláte","Perdoname":"Perdonáme","Hacelo":"Hacélo","contalo":"contálo","soltalas":"soltálas","Traeme":"Traéme","1797":"mil setecientos noventa y siete","el 12 de":"el doce de","SÍ!":"sí!","POT!":"pot!"}
+QUEDO={"mos_olla_3":-20,"mos_encuentro_6":-19,"mos_piedras_1":-20,"mos_piedras_2":-20,"mos_muerto_2":-20,"mos_miedo_1":-19,"mos_miedo_3":-19,"mos_miedo_4":-19,"mos_miedo_5":-18,"mos_voz_1":-19,"mos_voz_2":-21,"mos_voz_3":-18,"mos_color_1":-19,"mos_contesta_1":-18,"mos_encuentro_3":-18,"isl_gu_entra_5":-20,"isl_gu_entra_4":-19,"isl_gu_cierra_3":-19,"isl_mesa_2":-19,"isl_mesa_3":-19,"isl_ut_entra_4":-19,"isl_ut_cierra_1":-18,"isl_we_cierra_1":-18}
+ACENTO={"tercer pedazo del Corazón… lo":"tercer pedazo del Corazón, lo","piece of the Heart… he":"piece of the Heart, he","no es de Apawsa":"no es… de Apáusa","Señor… vamos":"Señor, vamos","Sir… we":"Sir, we","Pues agarrá el":"Pues, agarrá… el","Callate":"Calláte","Perdoname":"Perdonáme","Hacelo":"Hacélo","contalo":"contálo","soltalas":"soltálas","Traeme":"Traéme","1797":"mil setecientos noventa y siete","el 12 de":"el doce de","SÍ!":"sí!","POT!":"pot!"}
 K.NU["es"].update({"1797":"mil setecientos noventa y siete","12 ":"doce "}); K.NU["en"].update({"1797":"seventeen ninety seven","12th":"twelfth","'98":"ninety eight","98":"ninety eight","3 ":"three "})
 TONO={"Samuel":175,"Apawsa":285,"Nely":315,"Dulce":225}   # para que un personaje no cambie de altura entre frases
 def dicho(t):

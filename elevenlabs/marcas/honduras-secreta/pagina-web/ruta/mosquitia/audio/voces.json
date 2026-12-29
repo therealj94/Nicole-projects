@@ -5,7 +5,7 @@
   "en": "Hush, Apawsa. That voice isn't yours.",
   "dur_es": 3.11,
   "dur_en": 3.26,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_prologo_2": {
   "who": "Nely",
@@ -13,7 +13,7 @@
   "en": "Apawsa… I didn't mean it!",
   "dur_es": 2.8,
   "dur_en": 2.79,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_prologo_3": {
   "who": "C",
@@ -38,10 +38,10 @@
  },
  "mos_encuentro_3": {
   "who": "G",
-  "es": "Aquí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
-  "en": "There's a dad in here. And if this one forgets him, there's no one left to repeat him.",
-  "dur_es": 5.0,
-  "dur_en": 5.17
+  "es": "Ahí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
+  "en": "There's a dad in there. And if this one forgets him, there's no one left to repeat him.",
+  "dur_es": 5.2,
+  "dur_en": 5.2
  },
  "mos_encuentro_4": {
   "who": "Dulce",
@@ -76,7 +76,8 @@
   "es": "No puedo evitarlo. Así se baja este río.",
   "en": "Can't help it. That's how you ride this river.",
   "dur_es": 3.0,
-  "dur_en": 2.87
+  "dur_en": 2.87,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_olla_1": {
   "who": "G",
@@ -111,7 +112,8 @@
   "es": "Mirá… se repite.",
   "en": "Look… it repeats.",
   "dur_es": 2.11,
-  "dur_en": 2.0
+  "dur_en": 2.0,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_muerto_1": {
   "who": "Dulce",
@@ -132,7 +134,8 @@
   "es": "¿Y si un día la repito mal?",
   "en": "What if one day I repeat it wrong?",
   "dur_es": 2.06,
-  "dur_en": 2.29
+  "dur_en": 2.29,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_miedo_2": {
   "who": "C",
@@ -153,7 +156,8 @@
   "es": "¿Ves?",
   "en": "See?",
   "dur_es": 0.56,
-  "dur_en": 0.45
+  "dur_en": 0.45,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_miedo_5": {
   "who": "C",
@@ -175,7 +179,7 @@
   "en": "That whistle isn't Apawsa's.",
   "dur_es": 2.79,
   "dur_en": 1.96,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_contesta_2": {
   "who": "Nely",
@@ -183,7 +187,7 @@
   "en": "It's my dad's. That's how he told us he was almost home.",
   "dur_es": 3.63,
   "dur_en": 3.19,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_voz_1": {
   "who": "Nely",
@@ -191,7 +195,7 @@
   "en": "Again.",
   "dur_es": 1.0,
   "dur_en": 1.0,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_voz_2": {
   "who": "Nely",
@@ -199,7 +203,7 @@
   "en": "Again.",
   "dur_es": 0.78,
   "dur_en": 0.6,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_voz_3": {
   "who": "G",
@@ -213,7 +217,8 @@
   "es": "Guacamaya.",
   "en": "Macaw.",
   "dur_es": 0.93,
-  "dur_en": 0.88
+  "dur_en": 0.88,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_color_1": {
   "who": "Nely",
@@ -221,21 +226,23 @@
   "en": "I'm sorry. It wasn't that I didn't want to hear it. It's that I did.",
   "dur_es": 3.89,
   "dur_en": 4.0,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_color_2": {
   "who": "Apawsa",
   "es": "Mañana a la misma hora.",
   "en": "Same time tomorrow.",
   "dur_es": 1.8,
-  "dur_en": 1.51
+  "dur_en": 1.51,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_tercero_1": {
   "who": "Apawsa",
   "es": "¡Quitate, que no hay tiempo!",
   "en": "Move! There's no time!",
   "dur_es": 1.8,
-  "dur_en": 1.8
+  "dur_en": 1.8,
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_tercero_2": {
   "who": "Nely",
@@ -243,7 +250,7 @@
   "en": "You're pana now.",
   "dur_es": 1.29,
   "dur_en": 1.19,
-  "por_aprobar": true
+  "modelo_es": "eleven_multilingual_v2"
  },
  "mos_enlace_1": {
   "who": "C",
@@ -265,5 +272,225 @@
   "en": "One day, her dad went away to work.",
   "dur_es": 2.6,
   "dur_en": 2.41
+ },
+ "mos_dato_1": {
+  "who": "C",
+  "es": "El río Plátano mide unos 115 kilómetros. ¡Y nosotros en pipante!",
+  "en": "The Plátano River is about 115 kilometres long. And we’re in a pipante!",
+  "dur_es": 5.2,
+  "dur_en": 5.75
+ },
+ "mos_dato_1_c": {
+  "who": "C",
+  "es": "¡El río Plátano mide unos 115 kilómetros!",
+  "en": "The Plátano River is about 115 kilometres long!",
+  "dur_es": 2.98,
+  "dur_en": 3.63,
+  "corta_de": "mos_dato_1"
+ },
+ "mos_dato_2": {
+  "who": "C",
+  "es": "Hay un punto donde este río se pierde debajo de piedras gigantes.",
+  "en": "There’s a spot where this river disappears under giant boulders.",
+  "dur_es": 3.82,
+  "dur_en": 3.62
+ },
+ "mos_dato_2_c": {
+  "who": "C",
+  "es": "En un punto, este río se pierde bajo piedras gigantes.",
+  "en": "At one spot, this river disappears under giant boulders.",
+  "dur_es": 2.95,
+  "dur_en": 3.31,
+  "corta_de": "mos_dato_2"
+ },
+ "mos_dato_3": {
+  "who": "C",
+  "es": "Contaba un viajero, hace casi cien años: en los raudales solo se oía al de la proa, avisando.",
+  "en": "A traveller wrote, almost a hundred years ago: in the rapids you only heard the man at the bow, calling out.",
+  "dur_es": 6.25,
+  "dur_en": 7.95
+ },
+ "mos_dato_3_c": {
+  "who": "C",
+  "es": "Contaba un viajero: en los raudales solo se oía al de la proa.",
+  "en": "A traveller wrote: in the rapids you only heard the man at the bow.",
+  "dur_es": 3.43,
+  "dur_en": 3.23,
+  "corta_de": "mos_dato_3"
+ },
+ "mos_dato_4": {
+  "who": "C",
+  "es": "A la orilla del río Plátano hay piedras con dibujos grabados. Se miran, no se tocan. Las de este juego son inventadas.",
+  "en": "On the banks of the Plátano River there are stones with carved drawings. You look, you don’t touch. The ones in this game are made up.",
+  "dur_es": 7.04,
+  "dur_en": 9.08
+ },
+ "mos_dato_4_c": {
+  "who": "C",
+  "es": "Hay piedras grabadas de verdad. Las de este juego son inventadas.",
+  "en": "The real carved stones exist. The ones in this game are made up.",
+  "dur_es": 3.18,
+  "dur_en": 3.65,
+  "corta_de": "mos_dato_4"
+ },
+ "mos_dato_5": {
+  "who": "C",
+  "es": "¡Todo esto es una reserva! Es Patrimonio de la Humanidad desde 1982.",
+  "en": "All of this is a reserve! It has been a World Heritage Site since 1982.",
+  "dur_es": 5.86,
+  "dur_en": 5.22
+ },
+ "mos_dato_5_c": {
+  "who": "C",
+  "es": "¡Es Patrimonio de la Humanidad desde 1982!",
+  "en": "It's been a World Heritage Site since 1982!",
+  "dur_es": 3.0,
+  "dur_en": 2.98,
+  "corta_de": "mos_dato_5"
+ },
+ "mos_dato_6": {
+  "who": "C",
+  "es": "En otro valle de La Mosquitia encontraron un murciélago que no se veía en Honduras hacía más de 75 años.",
+  "en": "In another valley of La Mosquitia they found a bat that hadn’t been seen in Honduras for over 75 years.",
+  "dur_es": 7.79,
+  "dur_en": 7.08
+ },
+ "mos_dato_6_c": {
+  "who": "C",
+  "es": "En otro valle hallaron un murciélago que no se veía hacía 75 años.",
+  "en": "In another valley they found a bat not seen for 75 years.",
+  "dur_es": 4.3,
+  "dur_en": 3.85,
+  "corta_de": "mos_dato_6"
+ },
+ "mos_dato_7": {
+  "who": "C",
+  "es": "Aquí las guacamayas rojas hacen su nido en los pinos. Y hay gente que las cuida.",
+  "en": "Here, scarlet macaws nest in the pine trees. And there are people who look after them.",
+  "dur_es": 4.37,
+  "dur_en": 5.03
+ },
+ "mos_dato_7_c": {
+  "who": "C",
+  "es": "Aquí las guacamayas rojas anidan en los pinos.",
+  "en": "Here, scarlet macaws nest in the pine trees.",
+  "dur_es": 2.91,
+  "dur_en": 3.0,
+  "corta_de": "mos_dato_7"
+ },
+ "mos_dato_8": {
+  "who": "C",
+  "es": "El pipante es de fondo plano: es de río. Para el mar se usa otra canoa.",
+  "en": "The pipante has a flat bottom: it’s for rivers. For the sea they use another canoe.",
+  "dur_es": 4.61,
+  "dur_en": 5.05
+ },
+ "mos_dato_8_c": {
+  "who": "C",
+  "es": "El pipante es de fondo plano: es de río, no de mar.",
+  "en": "The pipante is flat-bottomed: for rivers, not the sea.",
+  "dur_es": 2.77,
+  "dur_en": 2.82,
+  "corta_de": "mos_dato_8"
+ },
+ "mos_dato_9": {
+  "who": "C",
+  "es": "La laguna de Ibans es de agua dulce, y el mar está ahí nomás.",
+  "en": "Ibans Lagoon is fresh water, and the sea is right there.",
+  "dur_es": 4.22,
+  "dur_en": 3.59
+ },
+ "mos_dato_9_c": {
+  "who": "C",
+  "es": "La laguna de Ibans es de agua dulce, ¡y el mar está ahí nomás!",
+  "en": "Ibans Lagoon is fresh water, and the sea is right there!",
+  "dur_es": 3.22,
+  "dur_en": 3.2,
+  "corta_de": "mos_dato_9"
+ },
+ "mos_dato_10": {
+  "who": "C",
+  "es": "La Mosquitia es tierra de los miskitos… y también de los pech, los tawahkas y los garífunas. La melodía de cuatro notas es inventada para este juego.",
+  "en": "La Mosquitia is home to the Miskito… and also to the Pech, the Tawahka and the Garifuna. The four-note melody was made up for this game.",
+  "dur_es": 9.78,
+  "dur_en": 9.83
+ },
+ "mos_dato_10_c": {
+  "who": "C",
+  "es": "Tierra de miskitos, pech, tawahkas y garífunas.",
+  "en": "Home to the Miskito, Pech, Tawahka and Garifuna.",
+  "dur_es": 3.21,
+  "dur_en": 2.98,
+  "corta_de": "mos_dato_10"
+ },
+ "mos_prac_1": {
+  "who": "C",
+  "es": "Apawsa silba lo que viene. Deslizá el dedo a la izquierda.",
+  "en": "Apawsa whistles what’s coming. Swipe left.",
+  "dur_es": 3.08,
+  "dur_en": 2.78
+ },
+ "mos_prac_2": {
+  "who": "C",
+  "es": "Este es para saltar: deslizá hacia arriba.",
+  "en": "This one means jump: swipe up.",
+  "dur_es": 2.48,
+  "dur_en": 2.78
+ },
+ "mos_prac_3": {
+  "who": "C",
+  "es": "Grave y largo: agachate. Deslizá hacia abajo.",
+  "en": "Low and long: duck. Swipe down.",
+  "dur_es": 3.53,
+  "dur_en": 2.56
+ },
+ "mos_prac_4": {
+  "who": "C",
+  "es": "Ahora dos seguidos, en orden. ¡Repetilos!",
+  "en": "Now two in a row, in order. Repeat them!",
+  "dur_es": 2.79,
+  "dur_en": 2.82
+ },
+ "mos_tip_mira": {
+  "who": "C",
+  "es": "Mirá la pluma: te dice para dónde.",
+  "en": "Watch the feather: it shows you which way.",
+  "dur_es": 2.08,
+  "dur_en": 2.71
+ },
+ "mos_tip_serie": {
+  "who": "C",
+  "es": "Repetilos en el mismo orden en que los silba.",
+  "en": "Repeat them in the same order he whistles them.",
+  "dur_es": 2.67,
+  "dur_en": 3.12
+ },
+ "mos_tip_una": {
+  "who": "C",
+  "es": "Aquí los dice una sola vez. Guardalos en la cabeza.",
+  "en": "He only says them once here. Keep them in your head.",
+  "dur_es": 3.24,
+  "dur_en": 2.7
+ },
+ "mos_tip_falta": {
+  "who": "C",
+  "es": "Falta uno. Es siempre la misma melodía: izquierda, derecha, arriba, abajo.",
+  "en": "One is missing. It’s always the same melody: left, right, up, down.",
+  "dur_es": 5.5,
+  "dur_en": 6.48
+ },
+ "mos_tip_mel": {
+  "who": "C",
+  "es": "Es la melodía de todo el río: izquierda, derecha, arriba, abajo.",
+  "en": "It’s the melody of the whole river: left, right, up, down.",
+  "dur_es": 5.1,
+  "dur_en": 4.94
+ },
+ "mos_encuentro_6": {
+  "who": "Dulce",
+  "es": "Y el tercer pedazo del Corazón… lo anda él.",
+  "en": "And the third piece of the Heart… he's carrying it.",
+  "dur_es": 2.6,
+  "dur_en": 2.6
  }
 }
