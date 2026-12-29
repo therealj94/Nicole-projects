@@ -11,6 +11,7 @@ Q = {  # esquinas del parche en el cuadro fijo, a 720x1280: arriba izq, arriba d
  'r2': [(207, 811), (243, 812.5), (252, 832), (210, 832)],
  'r3': [(253, 318), (293, 323), (297, 343), (254, 339)],
  'r5': [(497, 565), (549, 570), (544, 592), (492, 586)],
+ 'g1': [(241.7, 653.7), (313.7, 685.1), (298.7, 719.3), (227.4, 687.9)],
  'n4': [(457, 270), (485, 270), (483, 284), (455, 285)],
  'n5': [(557, 652.2), (607, 655.5), (608.8, 682), (558.7, 677.4)]}
 MANO = {'n5'}                                      # tomas donde una mano pasa por delante del parche
@@ -51,12 +52,31 @@ def sigue(V, q):
     out = np.array(out); k = np.array([1, 2, 3, 2, 1.]); k /= k.sum(); pad = np.pad(out, ((2, 2), (0, 0), (0, 0)), 'edge')
     return sum(pad[i:i + len(out)] * k[i] for i in range(5)), cs
 
+def sigue_borde(V, q):
+    """Para un parche crema entero y visible (g1): sigue la silueta del parche, no el dibujo."""
+    def sil(f, x0, y0, x1, y1):
+        l = cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2LAB).astype(np.int16); m = ((l[..., 0] > 105) & (l[..., 1] > 122) & (l[..., 2] < 150)).astype(np.uint8)
+        return m
+    c0 = q.mean(0); x0, y0 = (crece(q, 1.35).min(0)).astype(int); x1, y1 = (crece(q, 1.35).max(0)).astype(int)
+    T = cv2.GaussianBlur(pol(q, (H, W))[y0:y1, x0:x1].astype(np.float32) / 255, (0, 0), 1.5); L0 = np.array([[1, 0, -x0], [0, 1, -y0], [0, 0, 1.]]); M = np.eye(3); out = []; cs = []
+    for f in V:
+        p = (M @ np.c_[crece(q, 1.5), np.ones(4)].T)[:2].T; X0, Y0 = np.maximum(p.min(0).astype(int), 0); X1, Y1 = p.max(0).astype(int)
+        m = sil(f, X0, Y0, X1, Y1); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
+        n, l, st, ce = cv2.connectedComponentsWithStats(m); d = np.hypot(*(ce[1:] + (X0, Y0) - (M @ np.r_[c0, 1])[:2]).T); i = 1 + int(np.argmin(d - st[1:, 4] / 100))
+        I = cv2.GaussianBlur((l == i).astype(np.float32), (0, 0), 1.5); K0 = np.array([[1, 0, -X0], [0, 1, -Y0], [0, 0, 1.]])
+        try: c, K = cv2.findTransformECC(T, I, (K0 @ M @ np.linalg.inv(L0))[:2].astype(np.float32), cv2.MOTION_AFFINE, (3, 80, 1e-6), None, 5); M = np.linalg.inv(K0) @ a33(K) @ L0
+        except cv2.error: c = 0
+        cs.append(c); out.append(M[:2].copy())
+    I0 = np.linalg.inv(a33(out[0])); out = [(a33(o) @ I0)[:2] for o in out]        # la silueta es curva: se mide contra el cuadro 0
+    out = np.array(out); k = np.array([1, 2, 3, 4, 3, 2, 1.]); k /= k.sum(); pad = np.pad(out, ((3, 3), (0, 0), (0, 0)), 'edge')
+    return sum(pad[i:i + len(out)] * k[i] for i in range(7)), cs
+
 def main():
     E, S = sys.argv[1:3]
     for n in sys.argv[3:]:
         V = lee(f'{E}/{n}.mp4'); q = np.array(Q[n], np.float64); fijo = cv2.imread(f'{A}/cuadros/{n}.jpg'); z = fijo.shape[1] / W
-        Ms, cs = sigue(V, q); print(n, len(V), 'coincidencia', round(min(cs), 2), round(float(np.median(cs)), 2), 'cuadros sin corregir', sum(c < .7 for c in cs), flush=True)
-        qi = crece(q, .9); mf = cv2.GaussianBlur(pol(qi, fijo.shape[:2], z), (0, 0), 1.6 * z / 2)
+        Ms, cs = (sigue_borde if n == 'g1' else sigue)(V, q); print(n, len(V), 'coincidencia', round(min(cs), 2), round(float(np.median(cs)), 2), 'cuadros sin corregir', sum(c < .7 for c in cs), flush=True)
+        qi = crece(q, 1.0 if n == 'g1' else .9); mf = cv2.GaussianBlur(pol(qi, fijo.shape[:2], z), (0, 0), 1.6 * z / 2)
         vis = np.convolve(np.pad(np.clip((np.array(cs) - .6) / .15, 0, 1), 3, 'edge'), np.ones(7) / 7, 'valid')   # si no se reconoce el parche, no se pega nada
         esc = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf',
                         'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '6', '-preset', 'fast', f'{S}/{n}.mp4'], stdin=sp.PIPE)

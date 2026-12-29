@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Montaje de las cinemáticas del capítulo 3 con el motor común (ruta/cine/montar.py), sin modificarlo.
+Toma g1h (Don Guazalo, mos_encuentro) = g1 ya pasada por logo.py: 1,70 a 2,75 s normal y desde 2,75 s a 0,605 de velocidad con minterpolate, para que hable lo que dura la voz.
 uso: python3 montar_mos.py CARPETA_TOMAS CARPETA_TRABAJO [id ...]      SOLO_AUDIO=1 rehace solo el sonido
 Cambios: voces de ruta/mosquitia/audio/voces.json; un silbido puede ir como 'frase'; cines.json se relee al final y solo recibe claves mos_*.
 Cuando llegue la frase en miskito: cambiar en edl.json las entradas de musica con "frase": 1 y el subtítulo del silbido, y correr con SOLO_AUDIO=1."""

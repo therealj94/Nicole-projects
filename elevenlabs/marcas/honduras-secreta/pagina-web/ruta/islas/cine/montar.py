@@ -84,7 +84,7 @@ def audio(cid, c, l):
     for f, t, a, b, g, q in voces(c, l):
         inp += ['-i', f]; ms = int(t * 1000); fin = min(b, dur(f))
         fc.append(f"[{k}]atrim={a}:{fin},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.01,"
-                  f"afade=t=out:st={fin - a - .04}:d=0.04,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,volume={g},adelay={ms}|{ms}[v{k}]"); vl[q].append(f'[v{k}]'); k += 1
+                  f"afade=t=out:st={fin - a - .04}:d=0.04,highpass=f=80,acompressor=threshold=0.1:ratio=3:attack=8:release=120:makeup=1.6,volume={g},adelay={ms}|{ms},asetpts=N/SR/TB[v{k}]"); vl[q].append(f'[v{k}]'); k += 1
     for q, x in vl.items():
         fc.append((''.join(x) + f'amix=inputs={len(x)}:normalize=0,' if x else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D},asplit=2[p_{q}][q_{q}]')
     fc.append('[q_isla][q_mama][q_resto]amix=inputs=3:normalize=0,asplit=2[vo][sc]')
@@ -96,12 +96,12 @@ def audio(cid, c, l):
         pit = f",asetrate=48000*{x['tono']},aresample=48000" if x.get('tono') else ''
         pit += ',' + x['filtro'] if x.get('filtro') else ''
         fc.append(f"[{k}]aresample=48000{pit},aformat=channel_layouts=stereo,atrim={i0}:{i0 + L},asetpts=PTS-STARTPTS,afade=t=in:d={x.get('sube', .005)},"
-                  f"afade=t=out:st={L - e}:d={e},volume={x['v']},adelay={ms}|{ms}[f{k}]"); sl.append(f'[f{k}]'); k += 1
+                  f"afade=t=out:st={L - e}:d={e},volume={x['v']},adelay={ms}|{ms},asetpts=N/SR/TB[f{k}]"); sl.append(f'[f{k}]'); k += 1
     fc.append(''.join(sl) + f'amix=inputs={len(sl)}:normalize=0,apad=whole_dur={D}[fx]')
     for m in c['musica']:
         inp += ['-i', fmus(m['f'])]; ms = int(m['t'] * 1000); L = m['hasta'] - m['t']; a = m.get('ini', .1)
         fc.append(f"[{k}]atrim={a}:{a + L * m.get('tono', 1)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,"
-                  f"{(f"asetrate=48000*{m['tono']},aresample=48000,atrim=0:{L}," if m.get('tono') else '') + m.get('filtro', 'anull')},afade=t=in:d={m.get('sube', .2)},afade=t=out:st={L - m.get('cola', .4)}:d={m.get('cola', .4)},volume={m['v']},adelay={ms}|{ms}[m{k}]"); (fl if m.get('frase') else ml).append(f'[m{k}]'); k += 1
+                  f"{(f"asetrate=48000*{m['tono']},aresample=48000,atrim=0:{L}," if m.get('tono') else '') + m.get('filtro', 'anull')},afade=t=in:d={m.get('sube', .2)},afade=t=out:st={L - m.get('cola', .4)}:d={m.get('cola', .4)},volume={m['v']},adelay={ms}|{ms},asetpts=N/SR/TB[m{k}]"); (fl if m.get('frase') else ml).append(f'[m{k}]'); k += 1
     fc.append((''.join(ml) + f'amix=inputs={len(ml)}:normalize=0,' if ml else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D}[mu]')
     # la frase va aparte: ahí se cambia el tarareo provisional por la grabación de quien habla ch'orti'
     fc.append((''.join(fl) + f'amix=inputs={len(fl)}:normalize=0,' if fl else 'anullsrc=r=48000:cl=stereo,') + f'apad=whole_dur={D},atrim=0:{D},asplit=2[fr][p_frase]')
