@@ -180,7 +180,7 @@ def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox
                 for a in(-.2,.2):
                     s.caja((a,.22,-.2),(.04,.45,.04),'liso',q);s.caja((a,.48,.22),(.04,.96,.04),'liso',q)
     if 'escalera' in extras: # escalera al agua
-        x=xm-1.0 if n%2 else px[n//2]+.9
+        x=w/2-1.05 # en el vano de la orilla: el paso central queda libre
         for a in(-.3,.3): s.viga((x+a,-.6,zc-.75),(x+a,Y+.05,zc-.1),(.07,.11),'tabla',MAD)
         for i in range(9): t=(i+.5)/9;s.caja((x,-.6+t*(Y+.6),zc-.75+.65*t),(.58,.04,.12),'tabla',MAD,caras='yYzZ')
     if 'hamaca' in extras: # hamaca tejida entre postes
