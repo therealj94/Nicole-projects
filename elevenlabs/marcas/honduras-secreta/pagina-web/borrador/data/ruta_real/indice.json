@@ -2,6 +2,24 @@
  "lugar": "oak_ridge",
  "tramos": [
   {
+   "id": "llegada",
+   "nombre": "Llegada a Oak Ridge",
+   "json": "data/ruta_real/llegada.json",
+   "video": {
+    "a": "vid/ruta_real/llegada_a.mp4",
+    "b": "vid/ruta_real/llegada_b.mp4"
+   },
+   "peso": {
+    "a": 7078193,
+    "b": 2377988
+   },
+   "sigue": [
+    {
+     "id": "canales"
+    }
+   ]
+  },
+  {
    "id": "canales",
    "nombre": "Los canales de Oak Ridge",
    "json": "data/ruta_real/canales.json",
@@ -84,6 +102,24 @@
    "peso": {
     "a": 14876095,
     "b": 4812328
+   },
+   "sigue": [
+    {
+     "id": "bahia"
+    }
+   ]
+  },
+  {
+   "id": "bahia",
+   "nombre": "La bahía de Oak Ridge",
+   "json": "data/ruta_real/bahia.json",
+   "video": {
+    "a": "vid/ruta_real/bahia_a.mp4",
+    "b": "vid/ruta_real/bahia_b.mp4"
+   },
+   "peso": {
+    "a": 9056852,
+    "b": 3020217
    },
    "sigue": []
   }
