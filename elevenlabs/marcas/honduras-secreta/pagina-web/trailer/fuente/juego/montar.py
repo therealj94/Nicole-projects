@@ -13,39 +13,39 @@ TOM, W, SAL = sys.argv[1:4]; BOR = 'borrador' in sys.argv; os.makedirs(W, exist_
 F = 30; SND = A + '/snd/'; JS = PW + '/borrador/snd/ruta/'; CIN = PW + '/ruta/cine/snd/'
 NUEVO = {'t1': '1_tiburon', 't2': '2_persecucion', 't3': '3_mototaxi', 't4': '4_ola', 't5': '5_roatan'}
 # Cada corte: tomas (entra, toma, segundo de la toma, extras), voces, efectos, letreros. A 120 pulsos por minuto todo cae en medios segundos.
-ABUE = {'modo': 'pared', 't0': -.4, 't1': 2.3, 'r0': -.1, 'r1': .8, 'borde': .09, 'curva': 1.0, 'fuera': [[0, .585, .2, .86], [.18, .585, .42, .7]]}
+ABUE = {'modo': 'pared', 't0': -.2, 't1': 1.9, 'r0': -.1, 'r1': .8, 'borde': .09, 'curva': 1.0, 'fuera': [[0, .585, .2, .86], [.18, .585, .42, .7]]}
 QUIEBRE = 5.45                                    # segundo de o_1 en que el corazón se abre
 FJ, FT = JS + 'fx/', SND
 CORTES = {
- '45': {'D': 46.5, 'mus': 'tr_musica46', 'tomas': [
+ '45': {'D': 47.5, 'mus': 'tr_musica46', 'tomas': [
    (0, 't4', 1.18, {}), (1.5, 'negro', 0, {}),
-   (2.0, 'pr_b', 4.2, {'entra': .3}), (4.95, 'pr_c', 3.0, {'onda': ABUE}),
+   (2.0, 'pr_b', 2.6, {'zoom': 1.5, 'foco': [.2, .5], 'empuje': .07, 'entra': .3}), (3.6, 'pr_b', 5.6, {'zoom': 1.6, 'foco': [.76, .52], 'empuje': .07}), (4.95, 'pr_c', 3.0, {'onda': ABUE, 'empuje': .08}),
    (7.5, 'o_1', QUIEBRE - .5, {}),
    (9.0, 'ga_3', 1.5, {'vel': 1.5}), (9.75, 'gm_a', .5, {'vel': 1.5}), (10.5, 'b2m', .5, {'vel': 1.8}),
-   (11.0, 't2', 1.1, {}), (12.0, 'tabla', 0, {}), (13.5, 'ga_1', 0, {}), (14.5, 'salto', 0, {}), (15.5, 'ol_a', .1, {}), (16.75, 't2', 2.9, {}),
-   (17.5, 'b_2', .1, {}), (18.5, 'moto', 0, {}), (20.0, 'g_2', .4, {'vel': 1.3}), (20.5, 'moto_agacha', 0, {}), (21.5, 't3', .9, {}),
-   (23.5, 'b2m', 2.0, {'vel': 1.8}), (24.0, 'r3', .1, {}), (25.0, 'pipante', 0, {}), (26.5, 'vuelo', 0, {}),
-   (27.5, 'tabla', 2.0, {}), (28.0, 'moto', 2.0, {}), (28.5, 'vuelo', 1.5, {}),
-   (29.0, 't1', .3, {}), (31.0, 't4', 3.3, {}), (32.5, 'negro', 0, {}),
+   (11.0, 't2', 1.1, {}), (12.0, 'tabla', 0, {'une': 'x+'}), (13.5, 'ga_1', 0, {}), (14.5, 'salto', 0, {'une': 'y-'}), (15.5, 'ol_a', .1, {'vel': 1.4, 'une': 'y+'}), (16.5, 't2', 2.9, {'une': 'agua'}),
+   (17.5, 'b_2', .1, {'une': 'x+'}), (18.5, 'moto', 0, {}), (20.0, 'g_2', .4, {'vel': 1.3}), (20.5, 'moto_agacha', 0, {}), (21.5, 't3', .9, {'une': 'y+'}),
+   (23.5, 'r3', 3.3, {'une': 'x+'}), (24.5, 'pipante', 0, {'une': 'agua'}), (26.0, 'r3', 1.0, {'zoom': 1.75, 'foco': [.28, .3], 'une': 'y-'}), (26.5, 'vuelo', 0, {'une': 'y-'}),
+   (27.5, 'tabla', 2.0, {'une': 'y+'}), (28.0, 'moto', 2.0, {'une': 'x+'}), (28.5, 'vuelo', 1.5, {'une': 'y-'}),
+   (29.0, 't1', .3, {'une': 'y+'}), (31.0, 't4', 3.3, {'une': 'agua'}), (32.5, 'negro', 0, {}),
    (33.0, 'n4', .2, {'zoom': 1.6, 'foco': [.33, .72], 'entra': .3}), (36.5, 't5', 4.3, {}), (41.0, 'cierre', 0, {}), (44.5, 'ro_c', .2, {'zoom': 1.5, 'foco': [.5, .42]})],
   'voces': [(FT + 'tr_col_olvido_b.mp3', 2.2, 0, 1.0, ['Cuando dejamos de contar nuestras historias,', 'los lugares pierden el color.'], 2.75),
    (JS + 'oak_golpe_2_es.mp3', 15.5, 0, 1.2, ['¡La olla de mi mamá no!'], 0),
    (JS + 'mos_color_1_es.mp3', 33.3, 1.2, 1.1, ['No era que no quería oírla. Era que sí.'], 0),
    (FT + 'tr_col_sorteo_b.mp3', 36.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_b.mp3', 41.05, 0, 1.0, [], 0),
-   (FT + 'tr_guaz_olla.mp3', 44.5, .08, 1.15, ['…¿Y mi olla también puede ir?'], 0)],
+   (FT + 'tr_guaz_olla.mp3', 44.6, .08, 1.35, ['…¿Y mi olla también puede ir?'], 0)],
   'fx': [(FT + 'tr_ola_gigante.mp3', 0, 1.6, .9), (CIN + 'lluvia.mp3', 2.0, 5.5, 1.6), (FJ + 'pueblo_apaga.mp3', 5.4, 1.8, .4), (FJ + 'jade.mp3', 7.98, 1.8, .4), (FJ + 'rafaga.mp3', 9.0, 1.6, .4),
-   (FJ + 'lancha_pasa.mp3', 11.0, 1.0, .7), (FJ + 'tabla_rapida_loop.mp3', 12.0, 1.5, .5), (FJ + 'cohete_revienta.mp3', 13.5, 1.6, .7), (FJ + 'explosion.mp3', 13.5, 1.8, .5), (FJ + 'salto.mp3', 14.5, .9, .6), (FJ + 'chapuzon.mp3', 15.9, 1.2, .5), (FJ + 'salpicon_grande.mp3', 16.75, 1, .5),
+   (FJ + 'lancha_pasa.mp3', 11.0, 1.0, .7), (FJ + 'tabla_rapida_loop.mp3', 12.0, 1.5, .5), (FJ + 'cohete_revienta.mp3', 13.5, 1.6, .7), (FJ + 'explosion.mp3', 13.5, 1.8, .5), (FJ + 'salto.mp3', 14.5, .9, .6), (FJ + 'salpicon_grande.mp3', 16.2, 1.2, .7),
    (FJ + 'llanta_charco.mp3', 17.7, 1.2, .9), (FJ + 'mototaxi_rapido_loop.mp3', 18.5, 3.0, .5), (FJ + 'mototaxi_bocina.mp3', 20.0, .5, .3), (FT + 'tr_mototaxi_aire.mp3', 21.5, 1.8, .9),
-   (FJ + 'corriente_loop.mp3', 24.0, 2.5, .5), (FJ + 'planeo_rapido_loop.mp3', 26.5, 1.0, .5), (FT + 'tr_tiburon_lento.mp3', 29.0, 2.1, .9), (FT + 'tr_ola_gigante.mp3', 30.9, 1.6, .9),
-   (FT + 'tr_respiro.mp3', 32.65, .9, .7), (FJ + 'mos_laguna_loop.mp3', 33.0, 3.5, .22), (FJ + 'planeo_suave_loop.mp3', 36.5, 4.5, .3), (FJ + 'muelle_loop.mp3', 44.5, 2.0, .3)],
+   (FJ + 'corriente_loop.mp3', 23.5, 2.6, .5), (FJ + 'salpicon_grande.mp3', 24.2, 1.2, .8), (FJ + 'rafaga.mp3', 25.9, 1.0, .5), (FJ + 'planeo_rapido_loop.mp3', 26.3, 1.2, .5), (FJ + 'salpicon_grande.mp3', 30.75, 1.0, .5), (FT + 'tr_tiburon_lento.mp3', 29.0, 2.1, .9), (FT + 'tr_ola_gigante.mp3', 30.9, 1.6, .9),
+   (FT + 'tr_respiro.mp3', 32.65, .9, .7), (FJ + 'mos_laguna_loop.mp3', 33.0, 3.5, .22), (FJ + 'planeo_suave_loop.mp3', 36.5, 4.5, .3), (FJ + 'muelle_loop.mp3', 44.5, 3.0, .3)],
   'letras': [('grande', 9.0, 10.95, ['3 LUGARES REALES', 'DE HONDURAS', '-Oak Ridge · Copán · La Mosquitia'], 1290), ('palabra', 27.5, 28.0, ['SURFEÁ.'], 0), ('palabra', 28.0, 28.5, ['MANEJÁ.'], 0), ('palabra', 28.5, 29.0, ['VOLÁ.'], 0),
    ('grande', 36.7, 40.95, ['JUGÁ Y ENCONTRÁ', 'BOLETOS', '-para el sorteo de un viaje a Roatán'], 1290), ('chica', 36.7, 40.95, ['Sorteo 30 de enero de 2027. Gratis, sin compra. Aplican bases.'], 1665)]},
  '20': {'D': 20.0, 'mus': 'tr_musica20', 'tomas': [
-   (0, 't4', 1.18, {}), (1.5, 'negro', 0, {}), (2.0, 't2', 1.1, {}), (3.0, 'tabla', 0, {}), (4.0, 'moto', 0, {}), (5.0, 't3', .9, {}), (6.0, 'r3', .1, {}), (7.0, 'pipante', 0, {}),
-   (8.0, 'tabla', 2.0, {}), (8.5, 'moto', 2.0, {}), (9.0, 'vuelo', 1.5, {}), (9.5, 't1', .3, {}), (11.5, 't5', 4.3, {}), (16.0, 'cierre', 0, {})],
+   (0, 't4', 1.18, {}), (1.5, 'negro', 0, {}), (2.0, 't2', 1.1, {}), (3.0, 'tabla', 0, {'une': 'x+'}), (4.0, 'moto', 0, {'une': 'x+'}), (5.0, 't3', .9, {'une': 'y+'}), (6.0, 'r3', 3.3, {'une': 'x+'}), (7.0, 'pipante', 0, {'une': 'agua'}),
+   (8.0, 'tabla', 2.0, {'une': 'x+'}), (8.5, 'moto', 2.0, {'une': 'x+'}), (9.0, 'vuelo', 1.5, {'une': 'y-'}), (9.5, 't1', .3, {'une': 'y+'}), (11.5, 't5', 4.3, {'une': 'y-'}), (16.0, 'cierre', 0, {})],
   'voces': [(FT + 'tr_col_sorteo_b.mp3', 11.65, 0, 1.0, [], 0), (FT + 'tr_col_titulo_b.mp3', 16.05, 0, 1.0, [], 0)],
   'fx': [(FT + 'tr_ola_gigante.mp3', 0, 1.6, .9), (FJ + 'lancha_pasa.mp3', 2.0, 1.0, .7), (FJ + 'tabla_rapida_loop.mp3', 3.0, 1.0, .5), (FJ + 'mototaxi_rapido_loop.mp3', 4.0, 1.0, .5), (FT + 'tr_mototaxi_aire.mp3', 5.0, 1.2, .9),
-   (FJ + 'corriente_loop.mp3', 6.0, 2.0, .5), (FT + 'tr_tiburon_lento.mp3', 9.5, 2.1, .9), (FJ + 'planeo_suave_loop.mp3', 11.5, 4.5, .3)],
+   (FJ + 'corriente_loop.mp3', 6.0, 2.0, .5), (FJ + 'salpicon_grande.mp3', 6.7, 1.2, .8), (FT + 'tr_tiburon_lento.mp3', 9.5, 2.1, .9), (FJ + 'planeo_suave_loop.mp3', 11.5, 4.5, .3)],
   'letras': [('grande', 2.1, 5.9, ['3 LUGARES REALES', 'DE HONDURAS', '-Oak Ridge · Copán · La Mosquitia'], 1290), ('palabra', 8.0, 8.5, ['SURFEÁ.'], 0), ('palabra', 8.5, 9.0, ['MANEJÁ.'], 0), ('palabra', 9.0, 9.5, ['VOLÁ.'], 0),
    ('grande', 11.7, 15.95, ['JUGÁ Y ENCONTRÁ', 'BOLETOS', '-para el sorteo de un viaje a Roatán'], 1290), ('chica', 11.7, 15.95, ['Sorteo 30 de enero de 2027. Gratis, sin compra. Aplican bases.'], 1665)]}}
 C = CORTES[os.environ.get('CORTE', '45')]; D = C['D']; TOMAS, VOCES, FX = C['tomas'], C['voces'], C['fx']
@@ -61,23 +61,24 @@ def espaciado(d, cx, y, t, f, fill, e):
 
 def cierre(o):
     im = Image.open(f'{A}/cuadros/5_roatan.jpg').convert('RGB').crop((0, 0, 1530, 700)).resize((1080, 1920)).filter(ImageFilter.GaussianBlur(70))
-    im = Image.blend(im, Image.new('RGB', im.size, (255, 252, 244)), .62); L = Image.open(PW + '/borrador/img/logo.png').convert('RGBA'); L = L.crop(L.getbbox()); L = L.resize((800, 800 * L.height // L.width), Image.LANCZOS)
-    im.paste(L, (140, 430), L); d = ImageDraw.Draw(im); n = (18, 34, 52)
-    espaciado(d, 540, 850, 'COLMILLÍN', let(118, 'Black'), n, 6); espaciado(d, 540, 990, 'RUTA CATRACHA', let(76, 'ExtraBold'), (200, 40, 34), 9)
-    espaciado(d, 540, 1130, 'PRÓXIMAMENTE', let(50, 'Bold'), n, 16); d.text((540, 1250), 'hondurassecreta.online', font=let(46, 'SemiBold'), fill=n, anchor='ma')
-    for y, t in ((1440, 'Sorteo 30 de enero de 2027.'), (1486, 'Gratis, sin compra. Aplican bases.')): d.text((540, y), t, font=let(34, 'Medium'), fill=(50, 66, 84), anchor='ma')
+    im = Image.blend(im, Image.new('RGB', im.size, (255, 253, 248)), .9); L = Image.open(PW + '/borrador/img/logo.png').convert('RGBA'); L = L.crop(L.getbbox()); L = L.resize((960, 960 * L.height // L.width), Image.LANCZOS)
+    L.putalpha(L.split()[3].point(lambda v: min(255, int(v * 2.2))))                     # bordes firmes: el color del logo sale pleno
+    im.paste(L, (60, 330), L); d = ImageDraw.Draw(im); n = (14, 28, 46)
+    espaciado(d, 540, 810, 'COLMILLÍN', let(136, 'Black'), n, 6); espaciado(d, 540, 968, 'RUTA CATRACHA', let(88, 'Black'), (200, 40, 34), 8)
+    espaciado(d, 540, 1118, 'PRÓXIMAMENTE', let(58, 'Bold'), n, 16); d.text((540, 1236), 'hondurassecreta.online', font=let(80, 'ExtraBold'), fill=n, anchor='ma')
+    for y, t in ((1440, 'Sorteo 30 de enero de 2027.'), (1490, 'Gratis, sin compra. Aplican bases.')): d.text((540, y), t, font=let(38, 'SemiBold'), fill=(40, 56, 74), anchor='ma')
     im.save(o)
 def aviso(o, n):
     im = Image.new('RGB', (1080, 1920), (16, 40, 46)); d = ImageDraw.Draw(im); d.text((540, 880), 'AQUÍ VA JUEGO REAL', font=let(78, 'Black'), fill=(245, 178, 40), anchor='ma')
     d.text((540, 990), n, font=let(50), fill=(240, 240, 235), anchor='ma'); im.save(o)
 
 # Solo para el avance: mientras no está la captura, su lugar lo ocupa una escena ya aprobada, rotulada.
-RELLENO = {'tabla': ('ga_3', 2.6), 'salto': ('t4', 3.4), 'moto': ('g_1', .8), 'moto_agacha': ('g_1', 3.4), 'pipante': ('r3', 1.6), 'vuelo': ('gm_a', 2.6)}
+RELLENO = {'tabla': ('t2', 1.9), 'salto': ('t2', 3.9), 'moto': ('t3', 2.6), 'moto_agacha': ('t3', 0), 'pipante': ('r3', 4.3), 'vuelo': ('t5', 4.0)}
 
 def toma(i):
     t, n, a, x = TOMAS[i]; fin = TOMAS[i + 1][0] if i + 1 < len(TOMAS) else D; N = round(fin * F) - round(t * F); o = f'{W}/s{i:02d}.mp4'; v = x.get('vel', 1); src = f'{TOM}/juego_{n}.mp4' if n in JUEGO else f'{TOM}/{n}.mp4'
     falta = n in JUEGO and not os.path.exists(src) and BOR
-    if falta: n, a = RELLENO[n]; src = f'{TOM}/{n}.mp4'; x = {}; v = 1
+    if falta: n, a = RELLENO[n]; src = f'{TOM}/{n}.mp4'; x = {k: q for k, q in x.items() if k == 'une'}; v = 1; a = min(a, dur(src) - N / F - .05)
     cod = ['-an', '-c:v', 'libx264', '-crf', 9, '-preset', 'fast', '-pix_fmt', 'yuv420p', '-r', F]
     if n == 'negro': ff('-f', 'lavfi', '-i', f'color=black:s=1080x1920:r={F}', '-frames:v', N, *cod, o); return o
     if os.path.exists(src):
@@ -96,10 +97,32 @@ def toma(i):
         ent = ['-i', img]; k = .10 if n in NUEVO else .03
         vf = [f"scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+{k}*on/{N}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={N}:s=1080x1920:fps={F}", 'setsar=1'] + ([] if n == 'cierre' else [GRADO])
         if n in NUEVO: vf.append("drawtext=text='cuadro fijo, falta animar':fontfile=/usr/share/fonts/opentype/inter/Inter-Medium.otf:fontsize=26:fontcolor=white@0.75:x=40:y=60")
+    if x.get('empuje'):                        # acercamiento lento
+        vf.append(f"scale=2160:3840:flags=lanczos,zoompan=z='1+{x['empuje']}*on/{N}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps={F},setsar=1")
     if falta: vf.append("drawtext=text='AVANCE · aquí va juego real':fontfile=/usr/share/fonts/opentype/inter/Inter-Bold.otf:fontsize=40:fontcolor=0xF5B228:borderw=4:bordercolor=black@0.7:x=(w-tw)/2:y=170")
     if x.get('entra'): vf.append(f"fade=t=in:d={x['entra']}")
     if n == 'cierre': vf.append('fade=t=in:d=0.35:color=white')
     ff(*ent, '-vf', ','.join(vf), '-frames:v', N, *cod, o); return o
+
+def empalmes(S):
+    """Une las tomas por movimiento (union.py): solo toca los cuadros pegados al corte."""
+    import cv2, union as U
+    def lee(p):
+        c = cv2.VideoCapture(p); o = []
+        while True:
+            ok, f = c.read()
+            if not ok: return o
+            o.append(f)
+    def uno(i):                                # cada toma recibe el agua o el barrido de su entrada y de su salida
+        ini = TOMAS[i][3].get('une'); sal = TOMAS[i + 1][3].get('une') if i + 1 < len(TOMAS) else None
+        if not ini and not sal: return S[i]
+        f = lee(S[i])
+        if ini: f = U.unir(f[:1], f, ini)[1]
+        if sal: f = U.unir(f, f[-1:], sal)[0]
+        o = S[i].replace('.mp4', 'u.mp4'); q = sp.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(F), '-i', '-', '-vf', 'scale=in_color_matrix=bt709:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv', '-c:v', 'libx264', '-crf', '9', '-preset', 'fast', '-r', str(F), o], stdin=sp.PIPE)
+        for z in f: q.stdin.write(z.tobytes())
+        q.stdin.close(); assert q.wait() == 0; return o
+    return [uno(i) for i in range(len(S))]
 
 def rotulos():
     """Cada letrero es un PNG transparente: subtítulos chicos abajo, el título y la letra chica del sorteo."""
@@ -144,6 +167,7 @@ def sonido():
 
 if __name__ == '__main__':
     with ThreadPoolExecutor(3) as e: S = list(e.map(toma, range(len(TOMAS))))
+    S = empalmes(S)
     open(f'{W}/l.txt', 'w').write(''.join(f"file '{os.path.abspath(s)}'\n" for s in S)); ff('-f', 'concat', '-safe', 0, '-i', f'{W}/l.txt', '-c', 'copy', f'{W}/v.mp4')
     sonido(); R = rotulos(); fc = []; c = '[0]'
     for i, (p, a, b, f) in enumerate(R):
