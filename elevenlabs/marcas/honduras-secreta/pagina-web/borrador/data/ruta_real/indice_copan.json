@@ -139,6 +139,24 @@
     "a": 5170493,
     "b": 1862577
    },
+   "sigue": [
+    {
+     "id": "cop_plaza"
+    }
+   ]
+  },
+  {
+   "id": "cop_plaza",
+   "nombre": "La cancha y la Escalinata",
+   "json": "data/ruta_real/cop_plaza.json",
+   "video": {
+    "a": "vid/ruta_real/cop_plaza_a.mp4",
+    "b": "vid/ruta_real/cop_plaza_b.mp4"
+   },
+   "peso": {
+    "a": 4303152,
+    "b": 1546538
+   },
    "sigue": []
   }
  ]
