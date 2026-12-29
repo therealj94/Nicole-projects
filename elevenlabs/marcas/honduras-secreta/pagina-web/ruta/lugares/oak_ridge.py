@@ -108,7 +108,7 @@ while s_<LT-24: p,t,n,_=sobre(tun,s_);pon('tunel_mangle',p[0],p[1],rumbo(t)+(pi 
 TSAL=[26.,round(LT-24,1)]
 # mangle de orilla, palmas y árboles
 cc=np.array(cas);cy=np.stack(np.meshgrid(np.arange(-300,420,6.6),np.arange(-440,125,6.6)),-1).reshape(-1,2)+(r.random((144*110 if 0 else len(np.arange(-300,420,6.6))*len(np.arange(-440,125,6.6)),2))-.5)*3.6
-e,dt=tierra(cy[:,0],cy[:,1]);dd=np.array([np.hypot(*(cc-q).T).min() for q in cy]);dcan,_=dp(cy,can);m=(((e>-2.2)&(e<4))|((dt<20)&(e<4)))&(dd>9)&(dt>12.5)&(dcan>15)
+e,dt=tierra(cy[:,0],cy[:,1]);dd=np.array([np.hypot(*(cc-q).T).min() for q in cy]);dcan,_=dp(cy,can);m=(((e>-2.2)&(e<4))|((dt<20)&(e<4)))&(dd>9)&(dt>14)&(dcan>15)
 for q in cy[m][:]: pon('mangle',q[0],q[1],r.random()*6.28,-.1,.95+.6*r.random())
 # islotes de mangle entre casas, para romper filas
 for q in cy[(e<-2.2)&(dcan>25)&(dcan<48)&(cy[:,1]<20)]:
@@ -138,7 +138,7 @@ J=dict(lugar='Oak Ridge, Roatán (inspirado; trazado de ficción)',unidades='met
   dict(id='vuelo',modo='vuelo',ola=[298,0,-100],linea=[[290,0,-200],[298,1,-110],*[list(v_) for v_ in vu]],ancho=40,alto=[1.5,46],voz='lug_m1_vuelo'),
   dict(id='bahia',modo='surf',linea=[[40,0,170],[60,0,200],[120,0,260],[200,0,330],[300,0,480]],ancho=45,chatarra=[75,0,232],tiburon=[205,0,338],voz='lug_m1_bahia')]),
  tintes=TIN,instancias=IN_,
-  lod={'muelle':dict(lejos='muelle_lod',m=32,oculta=240),'lancha':dict(lejos='lancha_lod',m=30,oculta=200),'lancha_b':dict(lejos='lancha_b_lod',m=30,oculta=200),**{'or_casa_'+k:dict(lejos='or_casa_'+k+'_lod',m=40) for k in COL},'mangle':dict(lejos='mangle_lod',m=34,oculta=430),'monte':dict(lejos='monte_lod',m=40,oculta=500,oculta_surf=260),'almendro':dict(oculta=230),'palma_a':dict(lejos='palma_lod',m=45),'palma_b':dict(lejos='palma_lod',m=45),**{k:dict(oculta=m_) for k,m_ in dict(cayuco=80,tendedero=100,pilotes=70,tunel_mangle=170).items()}},
+  lod={'muelle':dict(lejos='muelle_lod',m=32,oculta=240),'lancha':dict(lejos='lancha_lod',m=30,oculta=200),'lancha_b':dict(lejos='lancha_b_lod',m=30,oculta=200),**{'or_casa_'+k:dict(lejos='or_casa_'+k+'_lod',m=34) for k in COL},'mangle':dict(lejos='mangle_lod',m=34,oculta=430),'monte':dict(lejos='monte_lod',m=40,oculta=500,oculta_surf=260),'almendro':dict(oculta=230),'palma_a':dict(lejos='palma_lod',m=45),'palma_b':dict(lejos='palma_lod',m=45),**{k:dict(oculta=m_) for k,m_ in dict(cayuco=80,tendedero=100,pilotes=70,tunel_mangle=170).items()}},
  choques={k:v_['choques'] for k,v_ in K.items() if 'choques' in v_ and not k.endswith('_lod')},pistas={k:v_['pistas'] for k,v_ in K.items() if 'pistas' in v_ and not k.endswith('_lod')},
  nota_choques='choques: cajas {c:centro,t:tamaño,ry} en coordenadas de la pieza; pistas: rectángulos inclinados [4 puntos] donde se puede deslizar (muelles, varadero, techos). Aplicar giroY y escala de la instancia.',
  luz=dict(sol=[-.66,.40,-.42],sol_color='#ffd9a0',sol_fuerza=5.2,cielo='#c4d6e2',rebote='#5b5a44',ambiente=1.5,exposicion=1.0,tono='ACESFilmic',niebla='#c9cdc6',niebla_desde=70,niebla_hasta=620,niebla_final_desde=140,niebla_final_hasta=1100,manglar=dict(niebla='#5d7058',desde=6,hasta=95,ambiente=2.0,rayo='#ffe9b8')),
