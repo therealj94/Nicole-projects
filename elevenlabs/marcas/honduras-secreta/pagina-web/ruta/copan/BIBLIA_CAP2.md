@@ -4,7 +4,7 @@ Mandan también: `../HISTORIA_CORAZON.md` (reglas de emoción y lenguas), `../RE
 **Estado: HISTORIA APROBADA por la usuaria ("Si, me gusta la historia"). Los cuadros se aprueban ANTES de animar.**
 
 ## De qué trata
-En Oak Ridge se perdía una voz. Aquí la voz está, pero **ya nadie sabe qué dice**. Copán es el lugar perfecto: tiene una escalinata que es un libro de piedra, y cuando se cayó, la armaron de nuevo sin saber leerla (VERIFICAR con fuente antes de decirlo).
+En Oak Ridge se perdía una voz. Aquí la voz está, pero **ya nadie sabe qué dice**. Copán es el lugar perfecto: tiene una escalinata que es un libro de piedra, y más de la mitad de sus bloques quedó fuera de orden (Museo Peabody de Harvard: cerca del 65 %). NO decir que la armaron "sin saber leerla": no está comprobado.
 
 ## El giro
 Creemos que Don Guazalo volvió a robar el jade. **No lo está robando: se le está apagando la voz y corre a llevárselo a la única persona que la puede reconocer.** Toda la persecución era un malentendido. Se siembra: no provoca ni tira chatarra al principio, mira el jade cada rato, grita "¡Quitate, que no hay tiempo!" (parece amenaza), y va siempre HACIA una casa con humo de cocina.
