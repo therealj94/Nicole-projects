@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2=/[?&]ruta=2\b/.test(location.search),RUTA2V='6',RUTA3=/[?&]ruta=3\b/.test(location.search),RUTA3V='2',RUTAQ=RUTA2||RUTA3||/[?&]ruta=1\b/.test(location.search);let RUS=null; /* ?ruta=2: muestra nueva de Oak Ridge (js/ruta2.js) */
+const RUTAV='3',RUTA2=/[?&]ruta=2\b/.test(location.search),RUTA2V='6',RUTA4=/[?&]ruta=4\b/.test(location.search),RUTA3=RUTA4||/[?&]ruta=3\b/.test(location.search),RUTA3V='3',RUTAQ=RUTA2||RUTA3||/[?&]ruta=1\b/.test(location.search);let RUS=null; /* ?ruta=2: muestra nueva de Oak Ridge (js/ruta2.js) */
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
 const rutaOn=()=>GAMES.includes(RUTA);if(RUTAQ)GAMES.unshift(RUTA);
 async function loadRuta(){try{RUS=await rpc('ruta_state');if(RUS&&RUS.on&&!rutaOn())GAMES.unshift(RUTA)}catch(e){}return RUS}
@@ -253,7 +253,7 @@ function Ruta(p,G){let real=null,dead=false;music(null);acx();document.body.clas
  if((RUTA2||RUTA3)&&!$('ruta2Css')){const l=document.createElement('link');l.id='ruta2Css';l.rel='stylesheet';l.href='css/ruta2.css?v='+RUTA2V;document.head.appendChild(l)}
  if(!$('rutaCss')){const l=document.createElement('link');l.id='rutaCss';l.rel='stylesheet';l.href='css/ruta.css?v='+RUTAV;document.head.appendChild(l)}
  p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_happy_h.webp" alt=""><b>${T('Preparando el viaje…','Getting the trip ready…')}</b></div>`;
- (RUTA3?import('./ruta3.js?v='+RUTA3V):RUTA2?import('./ruta2.js?v='+RUTA2V):import('./ruta.js?v='+RUTAV)).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(navigator.onLine===false?T('Necesitás conexión para abrir este juego','You need a connection to open this game'):null)});
+ (RUTA3?import('./ruta3.js?v='+RUTA3V+(RUTA4?'&m=copan':'')):RUTA2?import('./ruta2.js?v='+RUTA2V):import('./ruta.js?v='+RUTAV)).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(navigator.onLine===false?T('Necesitás conexión para abrir este juego','You need a connection to open this game'):null)});
  return my}
 
 
