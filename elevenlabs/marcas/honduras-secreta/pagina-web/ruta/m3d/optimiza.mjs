@@ -1,0 +1,4 @@
+// Une, cuantiza y comprime (meshopt) un GLB. Uso: node optimiza.mjs entrada.glb salida.glb
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {resample,prune,dedup,weld,meshopt} from '@gltf-transform/functions';import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer';
+await MeshoptEncoder.ready;await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+const d=await io.read(process.argv[2]);await d.transform(resample({tolerance:4e-4}),prune({keepLeaves:true,keepAttributes:false}),dedup(),weld(),meshopt({encoder:MeshoptEncoder,level:'high',quantizePosition:14,quantizeNormal:10,quantizeTexcoord:12}));await io.write(process.argv[3],d);
