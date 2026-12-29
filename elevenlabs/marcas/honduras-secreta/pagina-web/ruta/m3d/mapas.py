@@ -13,7 +13,7 @@ def orm(rug, som=None, lado=512):
 def barbas(h, w, n=46, fz=1.):
     """relieve de una pluma: raquis al centro y barbas en diagonal hacia la punta (v crece hacia la punta)"""
     v, u = np.mgrid[0:h, 0:w]; v = v/h; u = np.abs(u/(w-1)*2-1); b = np.sin((v*n - u*n*.23)*2*np.pi); cr = np.sin(v*7.3+u*2.1)*np.sin(v*17+3); return (.30*b*np.clip(u/.12, 0, 1)*(1+.5*cr) + .95*np.exp(-(u/.055)**2) + .30*(1-u**2))*fz
-def barniz(im, k=1.1, rug=.42, capa=.75, pulido=.12, s=3.):
+def barniz(im, k=1.1, rug=.60, capa=.28, pulido=.28, s=3.):
     """tabla: veta con relieve y una capa de barniz encima (clearcoat). Devuelve las texturas y el material"""
     a = np.array(im).astype(float); h = alto(a, s, .5); l = gaussian_filter(a.mean(-1), 2); r = np.clip(rug+.10*np.clip((120-l)/90, -1, 1)-.05*h, .08, .95)
     return [im, normal(h, k), orm(r)], {'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicRoughnessTexture': {'index': 2}, 'metallicFactor': 0, 'roughnessFactor': 1}, 'normalTexture': {'index': 1, 'scale': .8}, 'extensions': {'KHR_materials_clearcoat': {'clearcoatFactor': capa, 'clearcoatRoughnessFactor': pulido}}}

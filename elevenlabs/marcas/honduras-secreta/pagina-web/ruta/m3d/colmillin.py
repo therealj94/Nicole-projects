@@ -46,7 +46,7 @@ def perfil(y): return float(cr([90, 262, 296, 322, 352, 385, 430, 490, 540, 590]
 def surf(th, y, out=0.):
     """th=0 atrás, pi=frente; punto de la superficie"""
     b, f, w = cr(*bk, y), cr(*fr, y), hw(y)*perfil(y); b += float(cr([90, 268, 300, 325, 365, 410, 480, 590], [0, 0, 26, 20, -8, -10, 4, 0], y)); e = .86; c, sn_ = np.cos(th), np.sin(th)
-    q = abs(abs((th % (2*pi)) - pi)); out = out + 7.5*np.exp(-((y-243)/24)**2 - ((q-.82)/.36)**2) - 5*np.exp(-((y-181)/26)**2 - ((q-.80)/.30)**2)      # cachete lleno y cuenca del ojo
+    q = abs(abs((th % (2*pi)) - pi)); out = out + 7.5*np.exp(-((y-243)/24)**2 - ((q-.82)/.36)**2) - 2*np.exp(-((y-181)/26)**2 - ((q-.80)/.30)**2)      # cachete lleno y cuenca del ojo
     x = (w + out) * np.sign(sn_) * abs(sn_)**e; z = ((f-b)/2 + out) * np.sign(c) * abs(c)**e; return P(x, y, (b+f)/2 - z)
 def buv(th, y): return V(UB[0] + (UB[2]-UB[0]) * (th/(2*pi)), UB[1] + (UB[3]-UB[1]) * (y-93)/497)
 def bw(y):
@@ -163,7 +163,7 @@ for r_, (y0, n_, L, W, lift) in enumerate([(298, 9, 40, 19, .46), (320, 9, 46, 2
 BN = {}
 for s in (1, -1):
     y0 = 134; th_ = min(np.linspace(pi*.5, pi, 200), key=lambda a: abs(abs(surf(a, y0)[0])-66)); th_ = th_ if surf(th_, y0)[0]*s > 0 else 2*pi-th_; p0 = surf(th_, y0); n0 = nrm(surf(th_, y0, 8)-p0); BN[s] = n0; tg = nrm(np.cross(n0, V(0, 1, 0))); tg = tg*(1 if tg[0]*s > 0 else -1); B('brow_'+nm[s], p0, 'head')
-    for L, W, an_, off in ((46, 6.5, -4, 7), (36, 5.5, 9, 6.5), (34, 5, -13, 6)):
+    for L, W, an_, off in ((38, 5.5, -4, 6), (30, 4.8, 9, 5.5), (28, 4.4, -13, 5)):
         g = nrm(tg*np.cos(np.radians(an_)) + V(0, 1, 0)*np.sin(np.radians(an_)) - n0*.05); vv, uu, ff = leaf(L, W, 4, bend=.16, cup=.3, tip=.5, base=.8, uv0=FT['ceja']); M.add(place(vv, p0 - tg*27 + n0*off, g, n0), uu, ff, 'brow_'+nm[s])
 # ---------------- alas ----------------
 def arm(t):
@@ -243,7 +243,7 @@ PW, PH = 476, 156; pt = np.zeros((PH, PW, 3)) + V(240, 230, 206) + gaussian_filt
 for i in (5, 6): pt[i, ::1] *= .8; pt[-i-1] *= .8; pt[:, i] *= .8; pt[:, -i-1] *= .8
 pt[:3] *= .8; pt[-3:] *= .7; pt[:, :3] *= .8; pt[:, -3:] *= .8; PT = pt; atlas[512:1024] = np.clip(hat, 0, 255)
 for n_, x_, y_, a_ in atlas_f: atlas[y_:y_+156, x_:x_+64] = a_
-atlas[936:1024, 704:768] = cv2.resize(np.clip(rd*V(.72, .5, .5), 0, 255).astype(np.uint8), (64, 88), interpolation=cv2.INTER_AREA); PUT = pup_
+atlas[936:1024, 704:768] = cv2.resize(np.clip(rd*V(.90, .62, .6), 0, 255).astype(np.uint8), (64, 88), interpolation=cv2.INTER_AREA); PUT = pup_
 ripple = lambda a: 1 + .018*np.sin(3*a+1) + .012*np.sin(5*a+2)
 def hp(r, y, a, fz=1.05): return HC + tilt @ V(r*np.sin(a)*ripple(a), y, r*np.cos(a)*fz*ripple(a))
 def up_(v, f, s): return f if np.median(np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]])[:, 1])*s > 0 else f[:, ::-1]
@@ -280,8 +280,11 @@ def cabeza():
     a_ = np.abs(TT-pi); wf = np.clip((1.02-a_)/.30, 0, 1); wf = wf*wf*(3-2*wf); wk = np.clip((a_-2.0)/.6, 0, 1); old = sample(atlas, TT/(2*pi)*639, np.clip((YY-93)/497*511, 0, 510)); c = fro(skin, p)*wf[..., None] + lad(skin, p)*(1-wf)[..., None]
     c = c*(1-wk)[..., None] + old*wk[..., None]; q = np.clip((YY-276)/20, 0, 1)[..., None]; c = c*(1-q) + old*q
     bl_ = .30*np.exp(-((YY-236)/15)**2 - ((a_-.98)/.24)**2)[..., None]; c = c*(1-bl_) + V(240, 120, 104)*bl_                       # rubor
+    skc = np.clip((c.min(-1)-78)/30, 0, 1)[..., None]                                       # solo piel, no plumas
+    for s in (1, -1):                                                                       # piel limpia y clara sobre el ojo: sin arrugas que parezcan ceño
+        e_ = p-EY[s]; ar = np.exp(-((e_[..., 0]*s-(-12))/50)**4 - ((e_[..., 1]-26)/34)**4)[..., None]; c = c*(1-.94*ar*skc) + V(246, 222, 212)*.94*ar*skc
     for s in (1, -1):                                                                       # sombra suave alrededor del ojo
-        d = np.linalg.norm(p-EY[s], axis=-1)/R0; c = c*(1-.34*np.exp(-((d-1.0)/.13)**2))[..., None]
+        d = np.linalg.norm(p-EY[s], axis=-1)/R0; c = c*(1-.15*np.exp(-((d-1.0)/.10)**2))[..., None]
     out[:578] = c
     for st_, lf_, (x0, y0, x1, y1), A, up in ((PU, 0, UP, bk_, 1), (PJ, 30, UJ, jaw, 0)):
         w_, h_ = x1-x0, y1-y0; G = pico(st_, lf_, h_, w_); C_ = G[:, :-1].mean(1)[:, None]; N_ = nrm(np.cross(np.gradient(G, axis=0), np.gradient(G, axis=1))); N_ = N_*np.sign(np.sum(N_*(G-C_), -1).mean()); wf = np.clip(-N_[..., 2]+.10, 0, 1)**3; ws = np.clip(np.abs(N_[..., 0]), 0, 1)**3+1e-4
@@ -309,10 +312,12 @@ if __name__ == '__main__':
     for y_, x_, h_ in TILES: b_ = mp_.barbas(h_, 64, 46*h_//256); rg[y_:y_+h_, x_:x_+64] = .50-.07*b_+.04*gr[y_:y_+h_, x_:x_+64]
     rg[384:512, 800:1024] = .62; rg[448:480, 992:1024] = .30; rg[480:512, 992:1024] = .25; rg[512:868] = .93; rg[868:, 0:440] = .9; rg[936:1024, 704:768] = .7
     # ---- cabeza: piel, pico con reflejo, ojo húmedo ----
-    hc = mp_.alto(ca, 6.); hc[:578] *= 1.5; hc[580:850] = gaussian_filter(np.random.default_rng(6).normal(size=(270, AT)), (14, 1.0))*1.3+mp_.alto(ca, 5)[580:850]*.35; hc[852:, :424] = 0; hc[852:, 424:] *= .8
+    hc = mp_.alto(ca, 6.); hc[:578] *= 1.5; hc[:578] *= np.where((ca[:578].min(-1) > 105), .35, 1); hc[580:850] = gaussian_filter(np.random.default_rng(6).normal(size=(270, AT)), (14, 1.0))*1.3+mp_.alto(ca, 5)[580:850]*.35; hc[852:, :424] = 0; hc[852:, 424:] *= .8
     st = ca.max(-1)-ca.min(-1); rc = np.where(st > 95, .52, .58)+.04*gr; rc = gaussian_filter(rc, 1.5); rc[580:850, :500] = .27+.05*gr[580:850, :500]; rc[580:850, 512:] = .34+.05*gr[580:850, 512:]; rc[852:, :330] = .05; rc[852:, 330:424] = .42; rc[852:, 424:] = .85
     NB, NC = mp_.normal(h, 1.5), mp_.normal(hc, 1.5); OB, OC = mp_.orm(rg), mp_.orm(rc)
-    for m_, o_ in zip((M, SB), mp_.sombra([M, SB])): o_ = o_[:, None]; m_.c = o_ + (1-o_)*V(.16, .05, .03)*.6          # sombra propia cálida bajo el ala del sombrero, cuello y alas
+    for m_, o_ in zip((M, SB), mp_.sombra([M, SB])):
+        if m_ is M: q_ = np.linalg.norm(np.array(M.v)-np.where(np.array(M.v)[:, :1] > 0, EY[1], EY[-1])*S, axis=1)/(R0*S); o_ = np.where(q_ < 1.9, 1-(1-o_)*.35, o_)        # alrededor del ojo, casi sin sombra: mirada despejada
+        o_ = o_[:, None]; m_.c = o_ + (1-o_)*V(.16, .05, .03)*.6          # sombra propia cálida bajo el ala del sombrero, cuello y alas
     im = Image.fromarray(np.clip(atlas, 0, 255).astype(np.uint8)); im.save(OUT.replace('.glb', '_atlas.png'))
     def mt_(n, i, k, sh): return {'name': n, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': i}, 'metallicRoughnessTexture': {'index': i+4}, 'metallicFactor': 0, 'roughnessFactor': 1}, 'normalTexture': {'index': i+2, 'scale': k}, **({'extensions': {'KHR_materials_sheen': {'sheenColorFactor': sh, 'sheenRoughnessFactor': .4}}} if sh else {})}
     MT = [mt_('colmillin', 0, .9, [.10, .06, .045]), mt_('colmillin_cara', 1, .7, None)]

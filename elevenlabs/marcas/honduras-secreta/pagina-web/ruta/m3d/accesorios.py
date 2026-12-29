@@ -70,7 +70,7 @@ def tablas():
         Bt[950:, 440:] = V(206, 178, 124)
     rail = np.clip((ax-.90)/.1, 0, 1)[..., None]; T_ = T_*(1-.30*rail)
     w_, h_ = 330, 118; T_[738:738+h_, 256-w_//2:256+w_//2] = np.array(logo(w_, h_, pf)); w_, h_ = 330, 116; Bt[430:430+h_, 256-w_//2:256+w_//2] = np.array(logo(w_, h_, pf, flip=True))
-    im = Image.fromarray(np.clip(np.concatenate([T_, Bt], 1), 0, 255).astype(np.uint8)); TX, MT = mp_.barniz(im, *{'tabla_oakridge': (1.5, .55, .45, .25), 'tabla_guacamaya': (.5, .34, .9, .08), 'tabla_jade': (.35, .22, 1., .04), 'tabla_cayuco': (2.0, .66, .30, .35)}[ID]); print({**glb(OUT, [(ID, M, 0)], TX, None, (), 84, [{'name': ID, 'doubleSided': False, **MT}]), 'mojado': {'color': .78, 'roughness': .6}, 'nota': 'Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0).'})
+    im = Image.fromarray(np.clip(np.concatenate([T_, Bt], 1), 0, 255).astype(np.uint8)); TX, MT = mp_.barniz(im, *{'tabla_oakridge': (1.5, .64, .22, .32), 'tabla_guacamaya': (.5, .46, .45, .16), 'tabla_jade': (.35, .34, .55, .10), 'tabla_cayuco': (2.0, .72, .15, .40)}[ID]); print({**glb(OUT, [(ID, M, 0)], TX, None, (), 84, [{'name': ID, 'doubleSided': False, **MT}]), 'mojado': {'color': .78, 'roughness': .6}, 'nota': 'Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0).'})
 
 def sombreros():
     out = OUT; sys.argv[1] = '/tmp/_nada.glb'; import colmillin as c                                                    # usa la misma cabeza: medidas y ladeo del sombrero de siempre
