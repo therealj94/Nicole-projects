@@ -87,3 +87,11 @@ En la historia, quien llegue primero a cada pedazo se lo queda. Don Guazalo corr
 ### Más detallado y más limpio
 - **Limpio:** nada en pantalla salvo tiempo pequeño y pausa; bordes suaves, sin parpadeo de texturas ni dientes, sombras estables, sin objetos que aparecen de golpe, espuma y agua sin manchas.
 - **Detallado:** cosas que se descubren de cerca (ventanas con cortinas y luz, redes, boyas, plantas en latas, gatos en el corredor, ropa que se mueve, peces bajo el agua, gente saludando), concentradas junto al recorrido.
+
+### Sorpresas y objetivos en la historia (pedido de la usuaria)
+"En la historia se pueden encontrar boletos sorpresa, objetivos o cosas así."
+- **Boleto dorado escondido:** puede aparecer en una carrera de historia, en un lugar al que cuesta llegar (bajo una casa, sobre un techo, tras el túnel, en la copa de una palma). Brilla y suena de lejos; hay que ir por él y agarrarlo. **Usa el sistema de boletos dorados que ya existe, con su misma probabilidad y sus mismos topes** (1 al día, 5 por persona, hasta el 29 de enero, un solo total para toda la app). El lugar cambia en cada partida. Si no lo agarra, puede volver a salir otro día. Cuando cierre el sorteo, deja de salir solo.
+- **Objetivos por misión** (3 visibles y 1 secreto): p. ej. "pasa bajo 3 casas", "vuela rozando el agua 5 segundos", "encuentra al gato", "llega sin caerte". Pagan una sola vez.
+- **Cofres sorpresa** (1 por misión y día): tokens, un poco de cacao o una pieza para Colmillín (tabla pintada, sombrero, estela de color).
+- **Piezas de colección:** postales del lugar para el álbum "Lo que descubrí"; completar el lugar da una tabla especial.
+- Ranking y medallas siguen sin dar boletos. Se dice claro que el boleto dorado es una sorpresa y puede no salir.
