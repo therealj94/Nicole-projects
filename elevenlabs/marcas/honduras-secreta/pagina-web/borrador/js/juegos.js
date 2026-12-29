@@ -248,7 +248,7 @@ function Ruta(p,G){let real=null,dead=false;music(null);acx();document.body.clas
  const fail=m=>{if(dead)return;dead=true;real&&real.stop();document.body.classList.remove('gmRuta');p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_dizzy_h.webp" alt=""><b>${m||T('Tu teléfono no pudo abrir este juego en 3D','Your phone could not open this 3D game')}</b><p>${T('Podés jugar los otros mientras tanto.','You can play the other games meanwhile.')}</p><button type="button" class="gm-cta">${t('Otros juegos')}</button></div>`;p.querySelector('button').onclick=()=>{pop();lobby()}};
  const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:g=>ranking(g,'week'),lobby:()=>lobby(),toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),
   warm(){try{warmSnd()}catch(e){}acx()},track(m){try{H().track('ruta_mision',m)}catch(e){}},setPts(n){H().setPts(n)},refresh(){loadState()},goldDue(s){if(goldDue('ruta',s)){GOLD.spawned=true;return true}return false},goldGot,
-  oro:{roll:rid=>BO()&&logged()?BO().roll(rid,'ruta').then(d=>{GOLD=d&&d.hit?Object.assign({run:rid,g:'ruta',got:false,spawned:true},d):null;return d}):Promise.resolve(null),claim(rid){if(GOLD&&GOLD.run===rid){GOLD.got=true;goldClaim(rid)}}},
+  oro:d=>{if(BO())setTimeout(()=>BO().celebrate(d),1200)},
   result(G2,res,again,extra){if(dead)return;result(G,res,again,extra)}};
  if(RUTA2&&!$('ruta2Css')){const l=document.createElement('link');l.id='ruta2Css';l.rel='stylesheet';l.href='css/ruta2.css?v='+RUTA2V;document.head.appendChild(l)}
  if(!$('rutaCss')){const l=document.createElement('link');l.id='rutaCss';l.rel='stylesheet';l.href='css/ruta.css?v='+RUTAV;document.head.appendChild(l)}

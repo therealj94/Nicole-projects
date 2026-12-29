@@ -17,6 +17,7 @@ export default {id:'m1_oak_ridge',lugar:'oak_ridge.json',vehiculo:'tabla',aire:'
  /* cosas ancladas en la bahía para zigzaguear: [id,x,z,rumbo] */
  bahia:[['barco_pesca',118,160,.5],['lancha',150,184,1.9],['lancha_b',196,166,1.2],['barco_pesca',236,198,2.4],['lancha',268,172,.3],['cayuco',300,186,1.1],['barco_pesca',352,164,1.2],['lancha_b',372,190,2.2],
   /* cayos de mangle */...[[60,214],[182,142],[282,224],[420,150],[455,226],[520,128],[560,240]].flatMap(([x,z],k)=>[...Array(9)].map((_,i)=>[i%4===3?'palma_a':'mangle',x+Math.cos(i*2.4+k)*i*1.5,z+Math.sin(i*2.4+k)*i*1.1,i+k]))],
- /* donde puede esconderse el boleto dorado [s, lado, alto]: se llega, pero hay que ir a buscarlo */
- escondites:[[124,-2.2,5.6],[195,-3.6,1],[152,8.4,1],[276,-8.5,1],[330,5.6,1.2],[806,-3,1],[862,-7,8.5],[915,16,1],[1130,-8,57],[1330,12,31],[1684,8,8.5],[1960,-13,1]],
- extra:[/* piezas añadidas al pueblo para tener dónde subirse: [id, punto s de la guía, lado, giro] */['muelle_rampa',108,-2.2,0],['galera',121.6,-2.2,0]]};
+ /* escondites [s, lado, alto, segundo mínimo]. El ORDEN y la cantidad deben coincidir con ruta_race_spots del servidor */
+ boletos:[[195,-3.6,1,5],[276,-8.5,1,9],[806,-3,1,27],[1230,-8,57,38],[1684,8,8.5,47],[1960,-13,1,54]],
+ cofres:[[300,8.5,0,10],[905,15,0,31],[1870,-14,0,51],[1990,13,0,56]],
+ extra:[/* piezas añadidas al pueblo para tener dónde subirse: [id, punto s de la guía, lado, giro] */['muelle_rampa',108,-2.2,0],['galera',121.6,-2.2,0],/* casas sobre el canal: se rodean o se pasa por debajo */['or_casa_c',246,4.8,0,1],['or_casa_a',308,-4.8,0,1]]};
