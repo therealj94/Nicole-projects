@@ -2994,8 +2994,8 @@
   "who": "Miss Ivy",
   "es": "Andá donde los vecinos. Traeme algo para cocinar… y algo para contar.",
   "en": "Go ask the neighbours. Bring me something to cook… and something to tell.",
-  "dur_es": 7.07,
-  "dur_en": 7.07,
+  "dur_es": 5.11,
+  "dur_en": 5.11,
   "lengua": "inglés isleño (acento caribeño)"
  },
  "isl_we_entra_1": {
@@ -3116,8 +3116,8 @@
   "who": "Mr. Wes",
   "es": "Hay cosas que duele contar. Pero si no las contás, nadie sabe que volvimos a sembrar.",
   "en": "Some things hurt to tell. But if you don't tell them, nobody knows we planted again.",
-  "dur_es": 7.34,
-  "dur_en": 7.34,
+  "dur_es": 7.5,
+  "dur_en": 7.5,
   "lengua": "inglés isleño (acento caribeño)",
   "por_aprobar": true
  },
@@ -3176,7 +3176,7 @@
   "who": "Abuelo Fermín",
   "es": "…y entonces mi abuelo me dijo lo mismo que te digo a vos…",
   "en": "…and then my grandfather told me the same thing I'm telling you…",
-  "dur_es": 3.31,
+  "dur_es": 3.26,
   "dur_en": 3.22
  },
  "isl_pg_cierra_2": {
@@ -3184,7 +3184,7 @@
   "es": "¿Y qué pasó después?",
   "en": "And what happened next?",
   "dur_es": 1.35,
-  "dur_en": 1.3
+  "dur_en": 1.39
  },
  "isl_pg_cierra_3": {
   "who": "Abuelo Fermín",
@@ -3238,7 +3238,7 @@
   "who": "C",
   "es": "Pues agarrá el lápiz, capitana.",
   "en": "Then grab your pencil, Captain.",
-  "dur_es": 2.08,
+  "dur_es": 2.3,
   "dur_en": 1.93
  },
  "isl_ut_mision_1": {
@@ -3252,8 +3252,8 @@
   "who": "Capitana Nora",
   "es": "Es él… Este lo dibujó mi papá.",
   "en": "It's him… My father drew this one.",
-  "dur_es": 6.36,
-  "dur_en": 6.36,
+  "dur_es": 2.99,
+  "dur_en": 2.99,
   "lengua": "inglés isleño (acento caribeño)",
   "por_aprobar": true
  },
