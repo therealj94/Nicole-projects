@@ -71,3 +71,7 @@ Hasta decidir, no gastar más tiempo en pulir geometría del pueblo.
 Referencia: `<scratchpad>/referencia_tierra.jpg` (carrito entre piedras mojadas; cámara baja, rampas, túnel, huellas). Propuesta: **Copán Ruinas en mototaxi**, calles de piedra después de la lluvia. Cuadro meta: `ruta/lugares/muestra_real_copan.jpg` (imagen de ambiente, no una calle exacta). En el juego, el mototaxi va más pequeño para ver el camino. Se decide después de la prueba del manglar.
 
 **Aprobado por la usuaria:** Copán Ruinas en mototaxi es el lugar de tierra. Empieza cuando ella elija la técnica con la prueba del manglar.
+
+## 12. DECIDIDO: fondo realista en video (camino B)
+La usuaria jugó la versión 3D: "Mejoró, pero seguimos teniendo lugar 3D y no real. Te envié videos para mejorar eso; se tomará lugar real, cristalinos y Oak Ridge." → Todo Oak Ridge pasa al fondo realista de `ruta-real.html`: agua **cristalina** (fondo de arena, corales y peces a la vista), pueblo real de madera sobre pilotes, luz natural de mañana, sin filtro de bruma. El motor 3D de `ruta2.js` aporta reglas, dificultad, historia, servidor y personajes.
+**Por mejorar de la prueba del manglar:** Colmillín se ve pegado encima (falta que reciba la luz y el color del lugar, sombra y reflejo), Don Guazalo sale medio transparente, Colmillín puede ir un poco más pequeño, pantalla negra larga al caer.
