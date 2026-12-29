@@ -120,3 +120,10 @@ Los errores se lanzan como en `CONTRATO.md` (`Primero termina la misión 1-1`, `
 - **Objetivos 1-1** (provisionales): `o11_casas`, `o11_rasante`, `o11_sin_caer`, `o11_gato` (secreto). Las demás misiones se agregan como filas en `ruta_objectives`.
 - **Postales:** los `id` de `descubre` en `borrador/data/ruta_lugares.json`. 1-1: `m1_lancha`, `m1_pilotes`, `m1_iglesia`, `m1_mangle`, `m1_arrecife`.
 - **Piezas:** `ptabla_oak_ridge` (álbum 1-1), `ptabla_pintada`, `psombrero_pescador`, `pestela_jade`.
+
+## Pedidos del motor (ronda 3, sin aplicar)
+Medidos con jugadores simulados sobre el recorrido nuevo (100–130 s sin perder). Son propuestas; el juego usa lo que diga `levels`.
+- **Medallas:** en Explorador todos llegan a jade (9 400–11 300 puntos contra 9 200). Propuesta: `guazalo_ms` 115000 y medallas `[4500, 7500, 9500, 11500]`. En Leyenda, quien gana puede quedar sin medalla (menos de 6 000): bajar el bronce para que ganar siempre dé una.
+- **Escondites:** los segundos mínimos de `ruta_race_spots` deben compararse con los de `boletos` y `cofres` en `borrador/js/ruta2-oakridge.js`.
+- **Final:** opcional, `extra.el` = `"jade" | "olla"` (solo para saber qué escoge la gente; no da premio).
+- **Pieza `ptabla_oak_ridge`:** la tabla de Oak Ridge ahora es la de siempre; al ganarla se muestra el modelo `tabla_cayuco`. Conviene cambiarle el nombre a "Tabla cayuco / Cayuco board".
