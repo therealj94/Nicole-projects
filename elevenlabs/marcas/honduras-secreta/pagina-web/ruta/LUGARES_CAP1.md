@@ -1,10 +1,24 @@
 # Ruta Catracha · Lugares del capítulo 1
 
-> **Audio: guion de M1 LISTO** en `borrador/data/ruta_lugares.json` (4 voces: `lug_m1_punta_gorda`, `lug_m1_oak_ridge`, `lug_m1_half_moon`, `lug_m1_west_bay`, ES y EN; campos `voz_es`/`voz_en`). El de M2–M5 también está escrito, pero espera a que la usuaria apruebe la muestra: no grabarlo todavía.
+> **AVISO PARA AUDIO · guion de M1 REESCRITO y LISTO** (Oak Ridge). Son 6 voces de Colmillín, ES y EN, en `borrador/data/ruta_lugares.json`: `lug_m1_llegada`, `lug_m1_canales`, `lug_m1_familias`, `lug_m1_manglar` (susurro), `lug_m1_vuelo`, `lug_m1_bahia`. Las cuatro anteriores (Punta Gorda, Oak Ridge, Half Moon Bay, West Bay) quedaron guardadas para después con `mision: "guardado"` e ids `lug_g_*`; no hacen falta ahora. M2–M5: escrito, esperar aprobación de la muestra.
 
 Estado de cada dato: **[C]** página abierta y comprobada · **[P]** ya comprobado en la investigación de la marca (`../../series-2027/`) · **[B]** leído solo en el extracto del buscador porque la página no dejó abrirse; revisar antes de imprimir o publicar aparte.
 
-## M1 · Noche de feria (Roatán): de oriente a poniente, siguiendo el sol
+## M1 · Oak Ridge, Roatán (misión de muestra)
+**¿Calza el lugar? Sí.** Oak Ridge, en el sureste de Roatán, es un pueblo pescador alrededor de una bahía, con casas de madera sobre pilotes y transporte en lancha [C: Thirdeyemom, Rough Guides]. Es cabecera del municipio José Santos Guardiola [B]. Los túneles de manglar quedan en los canales de al lado, hacia Jonesville [B: Frommer's y guías locales]; en el juego van seguidos. **Trazado, iglesia y rampas son ficción** inspirada en el lugar, no un plano del pueblo.
+
+| Momento | Qué se reconoce | Vida | Dato |
+|---|---|---|---|
+| 1. Llegada aérea | Pueblo sobre el agua, colinas verdes, línea del arrecife, bruma | Humo de cocinas, lanchas | La lancha es el transporte de todos los días [C] |
+| 2. Canales | Casas de colores pastel, madera gastada, lámina oxidada, pilotes con marca de marea, corredores | Ropa tendida, pelícano, pescadores | Pilotes: libran del agua y los jejenes [C, blog]. Familias llegadas de las Islas Caimán en las décadas de 1830 y 1840; inglés isleño [P] |
+| 3. Túnel de manglar | Mangle rojo con raíces en arco, agua oscura | Garzas, peces | Refugio de peces jóvenes y defensa de la costa [B: NOAA] |
+| 4. Vuelo | Todo el pueblo, techos, barrera turquesa | Aves, lanchas | Segundo arrecife de barrera más grande del mundo [B, varias fuentes] |
+| 5. Bahía | Mar abierto, barcos de pesca | La Chatarra, el tiburón | Santuario de tiburones desde 2011 [B: Pew] |
+
+- **Respeto:** gente adulta en sus oficios de hoy; nada de pobreza como decorado. Las casas se muestran gastadas por la sal, pero vividas y cuidadas.
+- Fuentes: [Thirdeyemom](https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/) · [Rough Guides](https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station) · [Fodor's](https://www.fodors.com/world/mexico-and-central-america/honduras/roatan-and-the-bay-islands/places/roatan/oak-ridge) · [Frommer's](https://www.frommers.com/destinations/roatan/regions-in-brief) · [Minority Rights Group](https://minorityrights.org/communities/bay-island-creoles/) · [NOAA, manglares](https://floridakeys.noaa.gov/plants/mangroves.html) · [Pew](https://www.pew.org/en/about/news-room/news/2011/06/24/honduras-creates-a-shark-sanctuary)
+
+## Guardado para después: otros lugares de Roatán
 Las distancias son de juego: Punta Gorda y Oak Ridge quedan a unos 5 km entre sí, en el oriente; West End y West Bay, en el poniente [C]. La feria, la bodega de cohetes y Don Guazalo son **ficción**.
 
 ### 1. Punta Gorda

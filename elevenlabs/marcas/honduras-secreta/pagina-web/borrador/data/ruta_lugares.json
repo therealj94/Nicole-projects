@@ -1,7 +1,133 @@
 [
  {
-  "id": "m1_punta_gorda",
+  "id": "m1_llegada",
   "mision": "1-1",
+  "nombre": "Oak Ridge, Roatán",
+  "nombre_en": "Oak Ridge, Roatán",
+  "fuente": [
+   "https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
+   "https://www.fodors.com/world/mexico-and-central-america/honduras/roatan-and-the-bay-islands/places/roatan/oak-ridge"
+  ],
+  "voz": "lug_m1_llegada",
+  "voz_es": "Oak Ridge, Roatán. Aquí la calle principal… ¡es el agua!",
+  "voz_en": "Oak Ridge, Roatán. Around here, Main Street is made of water!",
+  "tarjeta_es": "Oak Ridge: pueblo pescador de Roatán donde la lancha es el transporte de todos los días.",
+  "tarjeta_en": "Oak Ridge: a fishing town in Roatán where boats are everyday transport.",
+  "descubre": [
+   {
+    "id": "m1_lancha",
+    "es": "Lancha: en Oak Ridge se va en ella a trabajar, a comprar y a visitar.",
+    "en": "Skiff: in Oak Ridge it takes you to work, to shop and to visit."
+   }
+  ]
+ },
+ {
+  "id": "m1_canales",
+  "mision": "1-1",
+  "nombre": "Los canales",
+  "nombre_en": "The channels",
+  "fuente": [
+   "https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station"
+  ],
+  "voz": "lug_m1_canales",
+  "voz_es": "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
+  "voz_en": "Houses with legs! The water goes right under them, and so do I!",
+  "tarjeta_es": "Las casas se levantan sobre pilotes: quedan arriba del agua y de los jejenes.",
+  "tarjeta_en": "Houses stand on stilts, up above the water and the sandflies.",
+  "descubre": [
+   {
+    "id": "m1_pilotes",
+    "es": "Pilotes: mirá la marca verde, hasta ahí sube el agua.",
+    "en": "Stilts: see the green line? That is how high the water gets."
+   }
+  ]
+ },
+ {
+  "id": "m1_familias",
+  "mision": "1-1",
+  "nombre": "Familias isleñas",
+  "nombre_en": "Island families",
+  "fuente": [
+   "https://minorityrights.org/communities/bay-island-creoles/",
+   "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de"
+  ],
+  "voz": "lug_m1_familias",
+  "voz_es": "Muchas familias de aquí vinieron de las Islas Caimán hace casi doscientos años. ¡Y todavía hablan su inglés isleño!",
+  "voz_en": "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
+  "tarjeta_es": "Isleños: su lengua materna es el inglés de las Islas de la Bahía.",
+  "tarjeta_en": "Bay Islanders: their mother tongue is Bay Islands English.",
+  "descubre": [
+   {
+    "id": "m1_iglesia",
+    "es": "Iglesia de madera: en el pueblo se oye español e inglés isleño.",
+    "en": "Wooden church: around town you hear Spanish and island English."
+   }
+  ]
+ },
+ {
+  "id": "m1_manglar",
+  "mision": "1-1",
+  "nombre": "Túnel de manglar",
+  "nombre_en": "Mangrove tunnel",
+  "fuente": [
+   "https://floridakeys.noaa.gov/plants/mangroves.html",
+   "https://www.frommers.com/destinations/roatan/regions-in-brief"
+  ],
+  "voz": "lug_m1_manglar",
+  "voz_es": "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
+  "voz_en": "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",
+  "tarjeta_es": "Manglar: cría peces y cuida la costa de las tormentas.",
+  "tarjeta_en": "Mangroves raise young fish and shield the coast from storms.",
+  "descubre": [
+   {
+    "id": "m1_mangle",
+    "es": "Mangle: sus raíces salen al aire para sostenerlo y respirar.",
+    "en": "Mangrove: its roots rise into the air to hold it up and help it breathe."
+   }
+  ]
+ },
+ {
+  "id": "m1_vuelo",
+  "mision": "1-1",
+  "nombre": "El arrecife desde el aire",
+  "nombre_en": "The reef from the air",
+  "fuente": [
+   "https://reefresilience.org/?p=2805",
+   "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System"
+  ],
+  "voz": "lug_m1_vuelo",
+  "voz_es": "¡Mirá esa línea turquesa! Es parte del segundo arrecife de barrera más grande del mundo.",
+  "voz_en": "See that turquoise line? It's part of the second-largest barrier reef in the world!",
+  "tarjeta_es": "Arrecife Mesoamericano: pasa por México, Belice, Guatemala y Honduras.",
+  "tarjeta_en": "The Mesoamerican Reef runs past Mexico, Belize, Guatemala and Honduras.",
+  "descubre": [
+   {
+    "id": "m1_arrecife",
+    "es": "Arrecife: está vivo. Se mira, no se toca.",
+    "en": "Reef: it is alive. Look, don't touch."
+   }
+  ]
+ },
+ {
+  "id": "m1_bahia",
+  "mision": "1-1",
+  "nombre": "La bahía",
+  "nombre_en": "The bay",
+  "fuente": [
+   "https://www.pew.org/en/about/news-room/news/2011/06/24/honduras-creates-a-shark-sanctuary"
+  ],
+  "voz": "lug_m1_bahia",
+  "voz_es": "En Honduras los tiburones están protegidos. ¡Pero a mí avísenme antes de saltar!",
+  "voz_en": "Sharks are protected in Honduras. But could somebody warn me before they jump?",
+  "tarjeta_es": "Desde 2011, el mar de Honduras es santuario de tiburones: el primero de América.",
+  "tarjeta_en": "Since 2011, Honduran waters are a shark sanctuary, the first in the Americas.",
+  "descubre": []
+ },
+ {
+  "id": "g_punta_gorda",
+  "mision": "guardado",
   "nombre": "Punta Gorda, Roatán",
   "nombre_en": "Punta Gorda, Roatán",
   "fuente": [
@@ -9,27 +135,27 @@
    "https://www.laprensa.hn/honduras/satuye-garifunas-honduras-punta_gorda-FDLP1171127",
    "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station"
   ],
-  "voz": "lug_m1_punta_gorda",
+  "voz": "lug_g_punta_gorda",
   "voz_es": "¡Oí esos tambores! Aquí en Punta Gorda desembarcaron los garífunas en 1797… ¡y la música no ha parado!",
   "voz_en": "Hear those drums? The Garifuna people landed right here in Punta Gorda in 1797, and the music never stopped!",
   "tarjeta_es": "Punta Gorda: la comunidad garífuna más antigua de Honduras. Cada 12 de abril celebra su llegada.",
   "tarjeta_en": "Punta Gorda: the oldest Garifuna community in Honduras. Every April 12 it celebrates its arrival.",
   "descubre": [
    {
-    "id": "m1_tambor",
+    "id": "g_tambor",
     "es": "Tambores garífunas: su lengua, su danza y su música son patrimonio de la humanidad.",
     "en": "Garifuna drums: the language, dance and music are recognized heritage of humanity."
    },
    {
-    "id": "m1_cayuco",
+    "id": "g_cayuco",
     "es": "Cayuco: hacer canoas es un saber que los garífunas guardan hasta en sus canciones.",
     "en": "Cayuco: canoe-making is a skill the Garifuna keep alive even in their songs."
    }
   ]
  },
  {
-  "id": "m1_oak_ridge",
-  "mision": "1-1",
+  "id": "g_oak_ridge",
+  "mision": "guardado",
   "nombre": "Oak Ridge, Roatán",
   "nombre_en": "Oak Ridge, Roatán",
   "fuente": [
@@ -37,44 +163,44 @@
    "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
    "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de"
   ],
-  "voz": "lug_m1_oak_ridge",
+  "voz": "lug_g_oak_ridge",
   "voz_es": "¡Púchica, casas con patas! En Oak Ridge salís a la puerta… y ahí nomás está la lancha.",
   "voz_en": "Whoa, houses with legs! In Oak Ridge you step out the front door, and there's your boat!",
   "tarjeta_es": "Oak Ridge: pueblo pescador alrededor de una bahía, con casas de colores sobre pilotes.",
   "tarjeta_en": "Oak Ridge: a fishing town around a bay, with colorful houses standing on stilts.",
   "descubre": [
    {
-    "id": "m1_pilotes",
+    "id": "g_pilotes",
     "es": "Casa sobre pilotes: levantada para quedar arriba del agua… y de los jejenes.",
     "en": "House on stilts: raised above the water, and above the sandflies!"
    }
   ]
  },
  {
-  "id": "m1_half_moon",
-  "mision": "1-1",
+  "id": "g_half_moon",
+  "mision": "guardado",
   "nombre": "Half Moon Bay, West End",
   "nombre_en": "Half Moon Bay, West End",
   "fuente": [
    "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
    "https://www.internationalparks.org/honduras/Sandy%20Bay-West%20End"
   ],
-  "voz": "lug_m1_half_moon",
+  "voz": "lug_g_half_moon",
   "voz_es": "Esta es Half Moon Bay: media luna de agua mansita. ¡Mansita ella, porque yo voy hecho un cohete!",
   "voz_en": "This is Half Moon Bay: a half-moon of calm, calm water. Calm for her, anyway. I'm in a hurry!",
   "tarjeta_es": "Half Moon Bay: bahía resguardada de West End, junto a una reserva marina.",
   "tarjeta_en": "Half Moon Bay: a sheltered bay in West End, beside a marine reserve.",
   "descubre": [
    {
-    "id": "m1_lancha",
+    "id": "g_lancha",
     "es": "Lancha: por agua también se viaja entre West End y West Bay.",
     "en": "Lancha: small boats also carry people between West End and West Bay."
    }
   ]
  },
  {
-  "id": "m1_west_bay",
-  "mision": "1-1",
+  "id": "g_west_bay",
+  "mision": "guardado",
   "nombre": "West Bay, Roatán",
   "nombre_en": "West Bay, Roatán",
   "fuente": [
@@ -82,14 +208,14 @@
    "https://reefresilience.org/?p=2805",
    "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System"
   ],
-  "voz": "lug_m1_west_bay",
+  "voz": "lug_g_west_bay",
   "voz_es": "¿Ves esas manchas en el agua? ¡Es arrecife vivo! Parte del segundo arrecife de barrera más grande del mundo.",
   "voz_en": "See those dark patches in the water? That's living reef, part of the second-largest barrier reef on Earth!",
   "tarjeta_es": "West Bay: arena blanca y, a pocas brazadas, el Arrecife Mesoamericano.",
   "tarjeta_en": "West Bay: white sand and, just a short swim away, the Mesoamerican Reef.",
   "descubre": [
    {
-    "id": "m1_arrecife",
+    "id": "g_arrecife",
     "es": "El arrecife está vivo: miralo sin tocarlo ni pararte encima.",
     "en": "The reef is alive: look, but never touch it or stand on it."
    }
