@@ -67,7 +67,7 @@ def parte(d, t, f, an):
         if d.textlength((l + ' ' + p).strip(), f) > an: o.append(l); l = p
         else: l = (l + ' ' + p).strip()
     return o + [l]
-hoja = Image.new('RGB', (AN, 9000), FON); d = ImageDraw.Draw(hoja); y = M
+hoja = Image.new('RGB', (AN, 11000), FON); d = ImageDraw.Draw(hoja); y = M
 d.text((M, y), 'Ruta Catracha · Capítulo 2 · Copán Ruinas', CRE, fu('Bold', 62)); y += 84
 d.text((M, y), 'Cuadros para aprobar antes de animar. Se leen de izquierda a derecha.', SUA, fu('Regular', 34)); y += 90
 n = 0
