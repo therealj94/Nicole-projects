@@ -1357,8 +1357,8 @@
   "who": "G",
   "es": "¡No! ¡La olla!",
   "en": "No! The pot!",
-  "dur_es": 1.89,
-  "dur_en": 1.74
+  "dur_es": 2.76,
+  "dur_en": 2.29
  },
  "cor_guaz_voz_1": {
   "who": "G",
@@ -1385,7 +1385,7 @@
   "who": "G",
   "es": "¿Llorando, yo? Me entró agua.",
   "en": "Crying? Me? I've got water in my eye.",
-  "dur_es": 3.51,
+  "dur_es": 3.11,
   "dur_en": 3.95
  },
  "cor_mama_1": {
@@ -1394,28 +1394,6 @@
   "en": "Honey… come on, food's ready. It's gonna get cold.",
   "dur_es": 5.2,
   "dur_en": 5.2,
-  "lengua": "español catracho",
-  "borrador": true,
-  "nota": "Opción de voz; la elige la usuaria"
- },
- "cor_mama_2": {
-  "who": "Mamá",
-  "es": "Mijo… vení, ya está la comida. Se te va a enfriar.",
-  "en": "Honey… come on, food's ready. It's gonna get cold.",
-  "dur_es": 4.48,
-  "dur_en": 4.48,
-  "lengua": "español catracho",
-  "borrador": true,
-  "nota": "Opción de voz; la elige la usuaria"
- },
- "cor_mama_3": {
-  "who": "Mamá",
-  "es": "Mijo… vení, ya está la comida. Se te va a enfriar.",
-  "en": "Honey… come on, food's ready. It's gonna get cold.",
-  "dur_es": 4.27,
-  "dur_en": 4.27,
-  "lengua": "español catracho",
-  "borrador": true,
-  "nota": "Opción de voz; la elige la usuaria"
+  "lengua": "español catracho"
  }
 }

@@ -73,7 +73,7 @@ música: feria (M1), arrecife (M2), tormenta (M3), tortugas (M4), persecucion (M
 - **Oak Ridge (V3), color del pueblo:** `mus/oakridge_gris` arranca junto con `oakridge_1..3` y dura igual. Al perder color, bajar la capa 3, luego la 2 y luego la 1, y dejar sola la gris; al recuperarlo, al revés. `latido_loop` avisa peligro.
 - **Piratas:** `mus/piratas` y `pirata_manglar_loop` en el laberinto y el barco.
 - **Tonada** (`mus/tonada_*`, una sola pasada, sin bucle): `tarareo_manglar` en la cortina, `tarareo` seco para posicionarlo en 3D, `caja` o `guitarra` después de La voz, `completa` en El color. No poner música encima de la voz de la mamá.
-- **`voces.json`:** `borrador:true` = no publicar sin revisión de una persona isleña (o, en `cor_mama_*`, sin que la usuaria elija). `retirada:true` = no usar. `lengua` = se oye igual en ES y EN; `es` y `en` son los subtítulos.
+- **`voces.json`:** `borrador:true` = no publicar sin revisión de una persona isleña. `retirada:true` = no usar. `lengua` = se oye igual en ES y EN; `es` y `en` son los subtítulos.
 
 ## Servidor (migración `supabase/24_ruta.sql`, aditiva)
 - `ruta_state()` → `{on, chapter_open, stars:{"1-1":3,…}, pieces:[1], best_inf, seen:[ids]}`; invitado → `{guest:true,on,…}`.

@@ -154,7 +154,7 @@ Lo que tiene respaldo se dice como hecho; lo demás, con "cuentan que…". Fuent
 Manda `ruta/HISTORIA_CORAZON.md`. La mamá habla español catracho y suena igual en los dos idiomas.
 | id | Quién | Español (subtítulo) | Inglés | Cuándo |
 |---|---|---|---|---|
-| cor_mama_1, _2, _3 | Mamá | Mijo… vení, ya está la comida. Se te va a enfriar. | (subtítulo) Honey… come on, food's ready. It's gonna get cold. | La voz; la usuaria elige una |
+| cor_mama_1 | Mamá | Mijo… vení, ya está la comida. Se te va a enfriar. | (subtítulo) Honey… come on, food's ready. It's gonna get cold. | La voz (voz elegida por la usuaria) |
 | cor_col_prologo | C | Mi abuela decía que un lugar no se muere cuando se cae… se muere cuando nadie lo cuenta. | My grandma used to say a place doesn't die when it falls down… it dies when nobody tells its story. | prólogo, en la ventana |
 | cor_col_naufrago | C | Estuvo solo, aquí mismo. Y lo sabemos… porque él lo contó. | He was all alone, right here. And we know it… because he told the story. | El náufrago, después de `oak_desc_ashton` |
 | cor_col_mornin | C | ¡Mornin', Miss Ivy! ¿Así se dice? | Mornin', Miss Ivy! Did I say it right? | aprende su palabra del lugar |

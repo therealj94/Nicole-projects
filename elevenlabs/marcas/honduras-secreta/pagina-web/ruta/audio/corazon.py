@@ -1,4 +1,5 @@
 """Voces de la historia nueva (HISTORIA_CORAZON.md). uso: corazon.py [prefijo]
+Mamá: opción 1, elegida por la usuaria (voz wAYEahsBfCwardPsJGC0), en cor_mama_1. cor_guaz_olla y cor_guaz_agua_es salen de retoma.py: no regrabarlas aquí.
 La lengua del lugar no se dobla: Miss Ivy, Junior y la mamá suenan igual en _es y _en; en voces.json van `es` y `en` como subtítulos, `lengua` y `borrador`."""
 from comun import *; import concurrent.futures as cf, difflib, shutil, huella as hu; from voces import C,G,norm,limpio
 IVY,JUN="aYQAm4rWuigkeuRA5i92","H2VB6CdqpxIvCmfeEgjO"; S3=AQUI/"../../../series-2027/pueblos-honduras/afro-islas/voces"; D=TMP/"cor"; D.mkdir(exist_ok=True)
@@ -60,17 +61,11 @@ def filas_json():
         R[i]={"who":q,"es":sub if isinstance(tx,str) else tx[0],"en":tx if isinstance(tx,str) else tx[1],"dur_es":d[0],"dur_en":d[1]}
         if isinstance(tx,str): R[i].update(lengua="inglés isleño",borrador=True,nota="Falta revisión de una persona isleña antes de publicar")
     R["cor_ivy_corte"]["en"]="…and that night, the whole sea was—"
-    for n in (1,2,3):
-        d=dur(SND/f"cor_mama_{n}_es.mp3"); R[f"cor_mama_{n}"]={"who":"Mamá","es":"Mijo… vení, ya está la comida. Se te va a enfriar.","en":"Honey… come on, food's ready. It's gonna get cold.","dur_es":d,"dur_en":d,"lengua":"español catracho","borrador":True,"nota":"Opción de voz; la elige la usuaria"}
+    for n in (1,):
+        d=dur(SND/f"cor_mama_{n}_es.mp3"); R[f"cor_mama_{n}"]={"who":"Mamá","es":"Mijo… vení, ya está la comida. Se te va a enfriar.","en":"Honey… come on, food's ready. It's gonna get cold.","dur_es":d,"dur_en":d,"lengua":"español catracho"}
     return R
-def mamas():
-    M=TMP/"mama"; X=[recorta(leer(M/"amparo_0.mp3"))]
-    for i in (1,2):
-        w=[q for q in json.loads((M/f"d{i}.json").read_text())["words"] if q["text"].strip()]; f=[q["end"] for q in w if q["text"].lower().startswith("enfriar")][0]; X.append(recorta(leer(M/f"d{i}.mp3")[:int((f+.18)*SR)]))
-    for n,x in enumerate(X,1):
-        escribir(nivela(fundido(x),-18,.82),SND/f"cor_mama_{n}_es.mp3",64); shutil.copy(SND/f"cor_mama_{n}_es.mp3",SND/f"cor_mama_{n}_en.mp3")
 if __name__=="__main__":
-    mamas(); p=sys.argv[1] if len(sys.argv)>1 else ""
+    p=sys.argv[1] if len(sys.argv)>1 else ""
     for w in "CGIJ": ref(w)
     with cf.ThreadPoolExecutor(5) as e:
         for r in e.map(hacer,[(i,l) for i in L if i.startswith(p) for l in (("en",) if isinstance(L[i][1],str) else ("es","en"))]): print(r,flush=True)
