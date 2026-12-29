@@ -80,12 +80,12 @@ Segundos y velocidades de la tabla son la propuesta original; **lo que duran de 
 ## 7. Tramos animados
 | Tramo | Dura (s) | Cuidado al poner cosas |
 |---|---|---|
-| `cop_calle` | 9.1 | Angosto, unos 2,4 m, al pasar la iglesia |
-| `cop_parque` | 15.1 | Angosto (2,4 m) de 8,5 a 11,4 s |
-| `cop_girasoles` | 14.3 | Camino de 2,2 a 3,2 m |
-| `cop_cafetal` | 15.3 | Angosto al final |
+| `cop_calle` | 9.1 | Libre de 4 m o más |
+| `cop_parque` | 15.1 | Angosto (2 a 3,2 m) de 4 a 7 s y de 12 s al final (2,2 m) |
+| `cop_girasoles` | 14.3 | Todo angosto: 2 a 2,8 m |
+| `cop_cafetal` | 15.3 | Angosto: 2 a 2,6 m de 0 a 4,5 s; unos 3 m después |
 | `cop_termales` | 6.2 | Nada dentro de las pozas |
-| `cop_vado` | 9.9 | Agua a 0,3 s, tierra a 2,1 s, despega a 5,6 s |
+| `cop_vado` | 9.9 | Agua a 0,3 s, tierra a 2,1 s, despega a 5,6 s (ahí, 1,6 m) |
 | `cop_vuelo` | 12.2 | Puerta de piedra de 8,2 a 10,5 s: nada ahí |
 | `cop_tunel` | 8.8 | Pasillo de unos 3 m; sale a la luz a 7,9 s |
 | `cop_plaza` | 8.3 | Callejón 0-3,3 s; césped 3,3-7,3 s; después, vacío |
