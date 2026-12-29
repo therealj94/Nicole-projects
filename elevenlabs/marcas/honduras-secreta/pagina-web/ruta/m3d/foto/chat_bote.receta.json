@@ -1,0 +1,5 @@
+{"id":"chat_bote","mpp":0.0038,"cel":380,"cols":5,"filas":5,"calidad":80,"pie_px":[480,738],"corte":26,"tomas":{
+"gira":{"mp4":"bh/%03d.png","bucle":[0,1,2,3,4,5],"derecho":[0,0,0,0,0,0],"angulos":[-14,-7,0,7,14],"escala":2,"fps":18},
+"golpe":{"mp4":"bote2.mp4","cuadros":[94,96,99,102,106,111,117,125],"fps":11,"una":1},
+"susto":{"igual":"golpe"},
+"festeja":{"mp4":"br/%03d.png","cuadros":[0,1,2,3,4,5,6,7,8,9,10,11],"fps":12}}}

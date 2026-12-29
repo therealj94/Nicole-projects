@@ -1,0 +1,6 @@
+{"id":"colm_moto","mpp":0.00324,"cel":400,"cols":5,"filas":5,"pie_px":[479,800],"tomas":{
+"gira":{"mp4":"moto.mp4","n":21,"grados":28,"medio":48},
+"salta":{"mp4":"moto2.mp4","cuadros":[7,8,9,10,11],"fps":14,"una":1},
+"golpe":{"mp4":"moto2.mp4","cuadros":[13,16,19,22,25,28,32,36,40,45,50,56],"fps":12,"una":1},
+"susto":{"igual":"golpe"},
+"festeja":{"mp4":"moto2.mp4","cuadros":[70,73,75,77,79,82,87,93,100,107,114,120],"fps":10,"una":1}}}

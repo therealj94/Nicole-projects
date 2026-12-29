@@ -1,0 +1,7 @@
+{"id":"colm_tabla","mpp":0.00223,"cel":400,"cols":5,"filas":5,"hunde":20,"tomas":{
+"gira":{"mp4":"gira3.mp4","n":21,"grados":28,"medio":62},
+"salta":{"mp4":"salto.mp4","cuadros":[28,31,33,35,37,78,80],"fps":16,"una":1},
+"vuela":{"mp4":"vuela.mp4","cuadros":[31,35,38,41,44,48,51,54,58,61,64,68],"fps":14},
+"golpe":{"mp4":"salto.mp4","cuadros":[109,111,113,116,119,120,124,127,131,137],"fps":12,"una":1},
+"festeja":{"mp4":"fest.mp4","cuadros":[2,4,7,13,17,21,24,29,32,35,38,41,45,54],"fps":10,"una":1},
+"susto":{"mp4":"fest.mp4","cuadros":[101,103,107,110,114,119,125,133,143,149,155],"fps":12,"una":1}}}
