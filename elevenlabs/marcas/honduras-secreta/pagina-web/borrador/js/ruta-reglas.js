@@ -104,7 +104,7 @@ export async function start(p,G,api,o){const M=o.map.m||null,mt0=o.map;const EN=
  const cuenta=()=>srv&&!srv.guest;
  g=new o.Motor($('.r2h'),map,{base:'',EN,rm:api.rm,reduce:api.reduce,sndOk:api.sndOk,buzz:api.buzz,manual:api.manual,q:api.q,lv:rec.lv,prog:k=>{bar.style.width=Math.round(k*100)+'%'}});ult.g=g;g.S=S;g.VZ=vz;g.DZ=DZ;g.found=new Set(rec.d||[]);
  const flash=(e,s)=>{e.classList.add('on');const k=e._k=(e._k||0)+1;g.after(s,()=>{if(e._k===k)e.classList.remove('on')})};
- g.cap=(t,w)=>{const e=$('.r2-sub');if(!t){e.classList.remove('on');return}e.textContent=t;e.dataset.w=w||'C';e.classList.add('on')};g.card=t=>{const e=$('.r2-card');e.innerHTML='<i></i><span></span>';e.lastChild.textContent=t;flash(e,4.6)};g.place=()=>flash($('.r2-place'),4.6);
+ g.cap=(t,w)=>{const e=$('.r2-sub');if(!t){e.classList.remove('on');return}e.textContent=t;e.dataset.w=w||'C';e.classList.add('on')};g.card=t=>{const e=$('.r2-card');e.innerHTML='<i></i><span></span>';e.lastChild.textContent=t;flash(e,4.6);/* la ficha de tres renglones baja el aviso para que no lo tape */{const v=$('.r2-av');v.style.top='';const b=e.offsetTop+e.offsetHeight+4;if(b>v.offsetTop)v.style.top=b+'px'}};g.place=()=>flash($('.r2-place'),4.6);
  g.pop=(n,t,x)=>{const e=$('.r2-pop');e.innerHTML=`${n?`<b>${n}</b>`:''}<span>${es(t)}${x>1?` <em>×${x}</em>`:''}</span>`;e.classList.remove('on');void e.offsetWidth;flash(e,n?1.3:2.4)};
  /* línea grande de propósito: qué hay que hacer ahora */
  g.aviso=(t,s)=>{const e=$('.r2-av');e.textContent=t;flash(e,s||3)};
