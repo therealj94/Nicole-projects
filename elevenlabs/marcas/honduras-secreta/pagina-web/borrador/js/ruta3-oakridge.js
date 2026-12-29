@@ -25,10 +25,18 @@ export default {
  arrecife:[
   {t:0,id:'arrecife',es:'el arrecife',en:'the reef',escena:'naufrago',l:'¡Sobre el arrecife!',le:'Over the reef!',tip:'oak_pierde_2',voz:'oak_meta',voces:['oak_ojo_corriente','oak_ojo_boya','oak_ojo_tiburon']},
   {t:10,id:'ola',es:'la ola',en:'the wave',l:'¡Agarrá esa ola!',le:'Catch that wave!',tip:'oak_pierde_2',voz:'oak_ruta_ola_1',voces:['oak_ruta_ola_2','oak_ojo_tiburon'],dice:[[15.5,'oak_ruta_ola_2',2]]}],
- vuelo:[{t:0,id:'vuelo',es:'el vuelo',en:'the flight',l:'¡Al aire! Subí y bajá',le:'Up in the air! Move up and down',tip:'oak_pierde_2',voz:null,voces:['oak_vuelo_1','oak_ojo_rafaga','oak_ruta_bahia_1'],dice:[[11.5,'oak_ruta_bahia_1',2]]}],
+ vuelo:[{t:0,id:'vuelo',es:'el vuelo',en:'the flight',l:'¡Al aire! Subí y bajá',le:'Up in the air! Move up and down',tip:'oak_pierde_2',voz:null,voces:['oak_vuelo_1','oak_ojo_rafaga','oak_ruta_bahia_1']},
+  {t:11.9,id:'mar',es:'la vuelta a la bahía',en:'the turn to the bay',l:'¡Hacia la bahía!',le:'On to the bay!',tip:'oak_pierde_2',voz:'oak_ruta_bahia_1'}],
  bahia:[{t:0,id:'bahia',es:'la bahía',en:'the bay',l:'¡A la bahía! Quitale el jade',le:'To the bay! Get the jade back',tip:'oak_tip_bahia',voz:'oak_cohetes_1',voces:['oak_emb_1','oak_emb_2','oak_emb_3','oak_nervio_1','oak_nervio_2','oak_golpe_1','oak_golpe_2','cor_guaz_olla','oak_risa_1','oak_prov_5','oak_gana_2']}]},
  auto:{llegada:{desde:2.5,cada:[3,2.6,2.2],agua:['remolino'],aire:['aro']},canales:{desde:3,cada:[3.4,2.6,2],agua:['boya','red','columna','boya','tronco','remolino']},boca:{desde:2.5,cada:[3,2.3,1.8],agua:['remolino','boya','tronco']},arrecife:{desde:2.5,cada:[3.2,2.5,1.9],agua:['corriente','boya','aleta','remolino','columna'],aire:['aro']},vuelo:{desde:2.4,cada:[2.6,2,1.6],aire:['aro','pelicano','rafaga','aro','pelicano'],agua:['remolino']},bahia:{desde:99,cada:[9,9,9]}},
- peligros:{boca:[
+ oculto:{vuelo:[[.7,2.3],[4.3,7],[9.3,11.9]]},
+ peligros:{
+ /* arrecife: de 13,5 s en adelante la ola manda y va libre */
+ arrecife:[{k:'boya',t:3.3,x:1,lv:0},{k:'aleta',t:5,x:-.6,lv:0},{k:'remolino',t:6.7,x:1.1,lv:0},{k:'corriente',t:8.2,x:-.4,lv:0},{k:'boya',t:9.3,x:-1,lv:0},{k:'columna',t:10.7,x:.9,lv:0},{k:'aleta',t:12.7,x:.5,lv:0},
+  {k:'boya',t:4.2,x:-1.3,lv:1},{k:'boya',t:7.5,x:-1.4,lv:1},{k:'remolino',t:11.6,x:1.2,lv:2}],
+ vuelo:[{k:'aro',t:2.7,x:-.3,lv:0},{k:'pelicano',t:4.3,x:.7,lv:0},{k:'aro',t:5.5,x:-1.1,lv:0},{k:'rafaga',t:6.9,x:.8,lv:0},{k:'aro',t:8.2,x:.9,lv:0},{k:'pelicano',t:9.6,x:-.6,lv:0},{k:'aro',t:11,x:0,lv:0},{k:'rafaga',t:12.5,x:-.9,lv:0},{k:'pelicano',t:14,x:.5,lv:0},{k:'aro',t:15.3,x:-1.2,lv:0},{k:'rafaga',t:16.8,x:.9,lv:0},{k:'aro',t:18.2,x:.6,lv:0},
+  {k:'pelicano',t:7.6,x:-.8,lv:1},{k:'pelicano',t:12,x:1,lv:1},{k:'pelicano',t:17.6,x:-.9,lv:1}],
+ boca:[
   {k:'remolino',t:2.6,x:1,lv:0},{k:'red',t:4.3,x:-.7,lv:0},{k:'boya',t:5.7,x:.9,lv:1},{k:'boya',t:7.3,x:-.9,lv:0},{k:'tronco',t:9.1,x:0,w:9,lv:0},{k:'remolino',t:10.8,x:.9,lv:0},{k:'boya',t:12,x:-1,lv:1},
   {k:'tronco',t:13.7,x:-1.5,w:3.4,lv:0},{k:'remolino',t:15.1,x:.9,lv:2},{k:'red',t:16.2,x:.8,lv:1},{k:'remolino',t:17.4,x:-1,lv:0}],
  manglar:[
