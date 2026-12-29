@@ -21,7 +21,7 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 | Importante | Copán, final | No sale su pregunta de cierre | C en la v15 | Juego | Dice que va en la v16; sin verificar |
 | Importante | La Mosquitia, `mos_encuentro` 5,2 a 10,5 s | Habla Don Guazalo, que no está en escena, mientras Apawsa abre el pico: parece que habla Apawsa | V | Montaje y Audio | Avisado a Audio |
 | Importante | La Mosquitia, historia | Nadie dice que Apawsa lleva el tercer pedazo de jade; solo se ve | V, y guion de las escenas | Montaje y Audio | Abierto |
-| Importante | La Mosquitia, práctica y consejos | Sin voz en la primera revisión | `voces.json` contra `ruta5-mosquitia.js` | Audio | Avisado; volver a medir al integrar |
+| Importante | La Mosquitia, práctica y consejos | Faltan las voces de las 4 frases de práctica y los 5 consejos; los 10 datos curiosos ya la tienen | `voces.json` contra `ruta5-mosquitia.js` | Audio | Avisado; volver a medir al integrar |
 | Importante | Copán, vado del río | El índice tiene el peso viejo; quien ya lo guardó en alta o media puede ver el video anterior | Índice 5356851 y 1936679; archivos 5352792 y 1959075 | Copán (a87d5b9ef5c48a4df) | Avisado |
 | Detalle | `?ruta=todo`, menú | Dice "unos 39 MB", que es solo Oak Ridge | V | Juego | Dice que va en la v16; sin verificar |
 | Detalle | Copán, minuto 2:06 a 2:14 | Pasa de noche a día de golpe | V | Montaje | Abierto |
@@ -50,6 +50,55 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 - El niño junto a Rosa en la portada y la versión liviana del cierre.
 - Las fuentes históricas están anotadas en los documentos; no se volvieron a abrir.
 - Pendientes de los documentos: aprobación escrita de ElevenLabs para un producto infantil, pago atrasado de la cuenta, permisos de voz de Colmillín y de Rosa, revisión miskita y servidor de La Mosquitia.
+
+## Matriz de botones y gestos
+
+**Estado: preparada, sin correr.** Se corre en Oak Ridge, Copán y La Mosquitia, en español e inglés, a 360x640, 390x844 y 740x360. En todas las pantallas se revisa además: botones de 40 px o más, sin encimarse ni salirse, y un solo idioma.
+
+| Pantalla | Botón o gesto | Qué debe pasar | Prueba |
+|---|---|---|---|
+| Menú | Iniciar desde el principio | Prólogo de Oak Ridge y los tres lugares seguidos | historia completa |
+| Menú | Seguir donde iba | Solo sale si hay avance; vuelve al lugar y tramo guardados | a mano |
+| Menú | Explorador, Aventurero, Leyenda | Empieza ese nivel; en `?ruta=todo` solo lo elige | menu, carrera |
+| Menú | Objetivos, El viaje, Ranking | Abre una hoja; "Listo" la cierra; los lugares cerrados no responden | menu |
+| Menú | ¿Cómo se juega? | Abre la práctica | practica |
+| Menú | Ver la historia | Pasa las escenas y vuelve al menú | menu, escena |
+| Menú | Ver en alta / Usar menos datos | Cambia y recuerda la calidad | menu |
+| Menú | Volver a los juegos | Sale a la sala | menu |
+| Oferta de práctica | Practicar / Ya sé jugar | Abre la práctica / empieza la carrera | practica, carrera |
+| Práctica | Guiar, saltar, rayo o silbidos | Avanza un paso cuando se hace, no antes | practica |
+| Práctica | Saltar práctica, Salir, Empezar la carrera | Va a donde dice; un doble toque no se pasa de largo | practica; doble toque a mano |
+| Carrera | Dedo a los lados | Colmillín sigue el dedo | carrera |
+| Carrera | Toque, deslizar arriba, segundo dedo | Salta con cualquiera de los tres | carrera |
+| Carrera | Rayo | Listo: vuela. Apagado: el toque salta | carrera |
+| La Mosquitia | Izquierda, derecha, arriba, abajo | Contesta el silbido y mueve el pipante; el gesto equivocado no castiga dos veces | carrera y a mano |
+| La Mosquitia | Melodía de la laguna | Se repite completa y sigue la historia | historia completa |
+| Carrera | Pausa | Se detienen reloj, video y sonido | pausa |
+| Pausa | Seguir, Volver a empezar, Cambiar de nivel, Salir | Continúa, reinicia, va al menú, va a la sala | pausa |
+| Escena | Saltar | Pasa a la siguiente; doble toque no pausa la carrera | escena |
+| Escena | Tocar el video | No la rompe ni la detiene | escena |
+| Perder | Otra vez desde… | Reanuda en el mismo tramo, también con doble toque | perder |
+| Perder | Desde el inicio, Cambiar de nivel | Reinicia, va al menú | perder |
+| Ganar | Seguir a… | Abre el próximo lugar | ganar |
+| Ganar | Otra vez, Nivel | Reinicia, va al menú | ganar; "Otra vez" a mano |
+| Ganar | Lo que descubrí, Ranking, Próximo lugar | Abre su hoja y se cierra | ganar |
+| El viaje | Tocar un lugar abierto | Abre ese lugar | a mano |
+| Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | a mano |
+
+**Situaciones**
+
+| Situación | Qué debe pasar | Prueba |
+|---|---|---|
+| Tocar sin parar al cambiar de tramo | No pausa, no sale y sigue corriendo | transicion |
+| Botón atrás de Android | Pausa; un segundo toque no saca de la página | atras |
+| Ir a otra app y volver | Queda en pausa y espera | fondo |
+| 35 s sin conexión en carrera | No saca; sigue al volver la red | red |
+| Un pedido cortado al abrir | Reintenta | corte1 |
+| Dibujo 3D perdido, devuelto o no | Sigue, u ofrece reintentar | webgl |
+| Video del lugar muerto | Se recupera solo | video |
+| Versión nueva a media carrera | La carrera sobrevive | version |
+
+**Historia completa** (`?ruta=todo`): sin saltar escenas, guardando cuadros de cada unión, escena y subtítulo, para mirar cortes bruscos y texto sobre caras. Los subtítulos se comparan con el audio aparte.
 
 ## Prueba en el teléfono (cuando avisemos que está lista)
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo?
