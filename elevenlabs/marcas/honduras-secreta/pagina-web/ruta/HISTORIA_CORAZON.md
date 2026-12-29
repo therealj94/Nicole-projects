@@ -47,7 +47,7 @@ Don Guazalo sigue siendo ronco, malvado y gracioso hasta ese momento; así pega 
 - La gente del pueblo saluda, avisa y anima en inglés isleño: "Mornin'!", "Watch the boat!", "Go on, child!".
 - **Siempre con subtítulos** en el idioma de la app. La lengua del lugar no se dobla ni se cambia al pasar la app a inglés.
 - Colmillín aprende una palabra por lugar y la usa después. En el final las usa todas.
-- La mamá de Don Guazalo habla español catracho.
+- La mamá de Don Guazalo habla español catracho. **Voz elegida por la usuaria: mamá 1** (ver `audio/muestra_corazon.mp3`).
 - **Nada de imitaciones.** Una lengua mal hecha contradice toda la historia. Cada frase la revisa una persona de esa comunidad antes de publicarse; si se puede, la graba ella. No inventar palabras en miskito, garífuna ni ch'orti'.
 
 **Borrador Oak Ridge, por revisar con una persona isleña:**
