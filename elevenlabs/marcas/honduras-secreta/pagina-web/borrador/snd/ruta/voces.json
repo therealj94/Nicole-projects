@@ -3636,5 +3636,47 @@
   "en": "And the third piece of the Heart… he's carrying it.",
   "dur_es": 2.6,
   "dur_en": 2.6
+ },
+ "cop_prac_esquiva": {
+  "who": "C",
+  "es": "¡Ojo, un bache! Movete a un lado.",
+  "en": "Watch out, a pothole! Steer to one side.",
+  "dur_es": 2.12,
+  "dur_en": 2.63
+ },
+ "cop_prac_rampa": {
+  "who": "C",
+  "es": "Subite a la rampa, ¡y agarrate!",
+  "en": "Get on the ramp, and hold on!",
+  "dur_es": 2.17,
+  "dur_en": 1.65
+ },
+ "cop_prac_derrape": {
+  "who": "C",
+  "es": "Movelo rápido de un lado al otro, ¡y derrapa!",
+  "en": "Swing it fast from side to side, and it drifts!",
+  "dur_es": 2.63,
+  "dur_en": 2.76
+ },
+ "mos_prac_mueve": {
+  "who": "C",
+  "es": "Llevá el dedo despacio y el pipante te sigue.",
+  "en": "Move your finger slowly and the canoe follows.",
+  "dur_es": 2.48,
+  "dur_en": 2.62
+ },
+ "mos_prac_tronco": {
+  "who": "C",
+  "es": "¡Un tronco! Deslizá hacia arriba y lo saltamos.",
+  "en": "Watch out, a log! Swipe up to jump it.",
+  "dur_es": 2.89,
+  "dur_en": 2.8
+ },
+ "mos_prac_laguna": {
+  "who": "C",
+  "es": "Ya nadie silba aquí. Mirá las plumas y repetilas.",
+  "en": "No one whistles here. Watch the feathers, then repeat them.",
+  "dur_es": 2.98,
+  "dur_en": 2.98
  }
 }
