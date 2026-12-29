@@ -17,6 +17,7 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | "Seguir donde iba", tocar un lugar en El viaje, "Otra vez" al ganar | Pasa; también en la copia a 390x844 |
 | Horizontal 740x360: tarjeta y plumas | Corregido: se leen la tarjeta, los avisos y el dato |
 | Inicio nuevo y Oak Ridge hasta el arrecife (v17) | Pasa |
+| Partida con cuenta, tres lugares seguidos (v17) | La hizo Servidor, no esta auditoría: informa que terminó sin derrotas ni trabas y que borró las dos cuentas temporales y sus partidas |
 
 ## Fallos abiertos
 
@@ -63,7 +64,6 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 - Si las voces suenan hondureñas, y si la melodía se oye bien: solo se confirmó que cuenta y que los sonidos existen.
 - Oak Ridge y Copán con el dedo de principio a fin: esas carreras las llevó un piloto automático.
 - iPhone y Safari; la v17 completa, incluido el salto bajo del pipante.
-- Partidas con cuenta real: las probó Servidor, según `LANZAMIENTO.md`; aquí no.
 - 390x844 completo, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
 - Ranking con el servidor real: solo se probó con respuestas simuladas.
 - Las fuentes históricas están anotadas; no se volvieron a abrir.
