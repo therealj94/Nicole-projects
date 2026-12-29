@@ -409,6 +409,20 @@ nav.tabs button{flex:none;scroll-snap-align:start}
      <p class="note">Los tokens de juegos no tienen tope diario: <b>games_daily_coins</b> y <b>games_daily_plays</b> en 0 = sin límite. En cada juego: <b>min_s</b> duración mínima para dar tokens, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por token, <b>max</b> tokens por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
      <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
+    <div class="card" id="rutaCard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🗺️ Ruta Catracha</h2><span class="pill" id="rtOn">…</span></div>
+     <form id="rtF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
+      <label class="row"><input type="checkbox" name="on"> <b>Lanzado (visible para todos)</b></label>
+      <label>Capítulos abiertos<input name="chapters" type="number" min="1" max="99" step="1" required style="width:90px"></label>
+      <label>Tokens por misión nueva<input name="mission" type="number" min="0" max="100" step="1" required style="width:90px"></label>
+      <label>Tokens por estrella extra<input name="star" type="number" min="0" max="100" step="1" required style="width:90px"></label>
+      <label>Cacao por capítulo<input name="cacao" type="number" min="0" max="200" step="1" required style="width:90px"></label>
+      <label>Meta reto fácil<input name="facil" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label>Meta reto medio<input name="medio" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label>Meta reto hardcore<input name="hard" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label class="row"><input type="checkbox" name="boletos_juego"> Infinito: boleto por medalla de oro y primer lugar semanal</label>
+      <button class="btn pri">Guardar</button></form><p class="note" id="rtMsg"></p>
+     <div id="rtSt"></div>
+     <p class="note">Apagado = solo se ve entrando con <code>?ruta=1</code>. Cada misión y cada estrella paga una sola vez; repetir no paga. La historia nunca da boletos del sorteo.</p></div>
    </div>
   </section>
   <section class="view" id="v-cacao">
@@ -881,7 +895,7 @@ $('fXp').onsubmit=async e=>{e.preventDefault();const F=$('fXp').elements;try{JSO
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t=lvl]');if(b)loadLvl()});
 setTimeout(()=>{SB.auth.getSession().then(({data})=>{if(data.session)loadLvl().catch(()=>{})})},1500);
 /* ---------- juegos ---------- */
-const GMN={vuelo:'🦜 Vuelo',atrapa:'🫓 Atrapa',memoria:'🃏 Memoria',trivia:'❓ Trivia'};
+const GMN={vuelo:'🦜 Vuelo',atrapa:'🫓 Atrapa',memoria:'🃏 Memoria',trivia:'❓ Trivia',ruta:'🗺️ Ruta (infinito)'};
 async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(error){$('gmRk').textContent=error.message;return}const s=data.settings||{},t=data.today||{};
  $('gmK').innerHTML=[['Partidas hoy',t.plays],['Jugadores hoy',t.players],['Tokens hoy',t.coins],['Rechazadas hoy',t.rejected],['Boletos esta semana',data.awards]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${fmt(v||0)}</b></div>`).join('');
  $('fGm').innerHTML=Object.keys(s).filter(k=>k!=='games_week_reset').sort().map(k=>`<label>${esc(k)} <input name="${esc(k)}" value="${esc(s[k])}" maxlength="200" style="width:100%"></label>`).join('')+'<button class="btn pri">Guardar</button><span class="note" id="gmMsg"></span>';
@@ -889,6 +903,19 @@ async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(erro
  $('fGm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);let bad='';for(const [k,v] of fd){const {error}=await SB.rpc('admin_set_setting',{k,v:String(v)});if(error)bad=error.message}$('gmMsg').textContent=bad||'✓ Guardado';loadGames()}}
 $('gmReset').onclick=async()=>{if(!confirm('¿Cerrar la semana? El primer lugar de cada juego recibe 1 boleto y el ranking semanal vuelve a cero.'))return;const {data,error}=await SB.rpc('game_admin_reset_week');if(error)return alert(error.message);alert(`✓ Semana cerrada. Boletos entregados: ${data.winners}`);loadGames()};
 document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadGames()});
+/* ---------- 🗺️ Ruta Catracha (24_ruta.sql: ruta_admin, ruta_admin_save) ---------- */
+let RTC=null;
+function rutaPaint(d){RTC=d.cfg;const f=$('rtF').elements,c=d.cfg,I=d.inf||{};f.on.checked=c.on===true;f.boletos_juego.checked=c.boletos_juego===true;f.chapters.max=d.max_chapter;
+ ['chapters','mission','star','cacao'].forEach(k=>f[k].value=c[k]);['facil','medio','hard'].forEach(k=>f[k].value=c.reto?.[k]?.goal??'');
+ $('rtOn').textContent=c.on?'Lanzado':'Oculto';$('rtOn').className='pill '+(c.on?'g':'r');
+ $('rtSt').innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Misión</th><th>La probaron</th><th>La terminaron</th><th>Con 3 ⭐</th><th>Partidas</th><th>Rechazadas</th></tr></thead><tbody>${(d.missions||[]).map(m=>`<tr><td>${esc(m.id)} · ${esc(m.es)}</td><td>${fmt(m.tried)}</td><td><b>${fmt(m.done)}</b></td><td>${fmt(m.stars3)}</td><td>${fmt(m.runs)}</td><td>${fmt(m.rejected)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Jugadores: <b>${fmt(d.players)}</b> · Capítulos completos: ${Object.entries(d.done||{}).map(([k,v])=>`${esc(k)} → <b>${fmt(v)}</b>`).join(' · ')||'0'} · Entregado: ${fmt(d.tokens)} tokens y ${fmt(d.cacao)} cacao · Infinito: ${fmt(I.plays)} partidas, récord ${fmt(I.best)}</p>`}
+async function loadRuta(){const {data,error}=await SB.rpc('ruta_admin');if(error){$('rtMsg').textContent=error.message;return}rutaPaint(data)}
+$('rtF').onsubmit=async e=>{e.preventDefault();if(!RTC)return;const f=e.target.elements,on=f.on.checked;
+ if(on!==(RTC.on===true)&&!confirm(on?'¿Lanzar Ruta Catracha para todas las personas?':'¿Ocultar Ruta Catracha? El progreso se conserva.'))return;
+ const cfg={on,boletos_juego:f.boletos_juego.checked,reto:{}};['chapters','mission','star','cacao'].forEach(k=>cfg[k]=+f[k].value);['facil','medio','hard'].forEach(k=>cfg.reto[k]={goal:+f[k].value});
+ $('rtMsg').textContent='Guardando…';const {data,error}=await SB.rpc('ruta_admin_save',{cfg});$('rtMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)rutaPaint(data)};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadRuta()});
 /* ---------- Sorteo del Giveaway (supabase/17_referidos_boletos.sql: giveaway_admin, giveaway_draw) ---------- */
 const GVP=1;let GVD=null;
 const gvF=d=>d?new Date(d).toLocaleString('es-HN',{timeZone:'America/Tegucigalpa',dateStyle:'medium',timeStyle:'short'}):'';
@@ -1044,7 +1071,7 @@ async function publishAli(a,urls){const main=(a.photos||[]).find(p=>p.main);let 
  $('dOk').textContent='Publicar';$('dlg').addEventListener('close',()=>{$('dOk').textContent='Guardar'},{once:true})}
 /* ---------- 📸 Fotos de usuarios y 🎟️ boleto dorado (23_fotos_boletos_dorados.sql) ---------- */
 const FOT_DEF={fotos:{on:true,per:5,max:4,day:3,cacao:20},gold:{on:true,game_n:25,box_n:30,day:1,max:5}};
-const GKIND={vuelo:'Vuelo',atrapa:'Atrapa',memoria:'Memoria',trivia:'Trivia',cruza:'¡Cruzá!',caja:'Caja misteriosa'};
+const GKIND={vuelo:'Vuelo',atrapa:'Atrapa',memoria:'Memoria',trivia:'Trivia',cruza:'¡Cruzá!',caja:'Caja misteriosa',ruta:'Ruta Catracha'};
 function fotFill(c){const a=$('fotF').elements,b=$('golF').elements;['per','max','day','cacao'].forEach(k=>a[k].value=c.fotos[k]);a.on.checked=c.fotos.on!==false;
  ['game_n','box_n','day','max'].forEach(k=>b[k].value=c.gold[k]);b.on.checked=c.gold.on!==false}
 async function loadFot(){const {data:A,error}=await SB.rpc('bol_admin');if(error){$('fotK').innerHTML=`<p class="note">${esc(error.message)}</p>`;return}
