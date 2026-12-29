@@ -37,5 +37,8 @@
 "muelle_lod":{"file":"muelle_lod.glb","tris":72,"size":[2.8,2.75,8.05],"foot":0,"mat":"l_or","min":[-1.4,-1,-4.03],"kb":5.3,"anims":[],"eq":"lugares"},
 "lancha_lod":{"file":"lancha_lod.glb","tris":292,"size":[1.78,1.47,6.81],"foot":0,"mat":"l_or","min":[-0.88,-0.28,-3.22],"kb":9.6,"anims":[],"eq":"lugares"},
 "lancha_b_lod":{"file":"lancha_b_lod.glb","tris":292,"size":[1.78,1.47,6.81],"foot":0,"mat":"l_or","min":[-0.88,-0.28,-3.22],"kb":9.5,"anims":[],"eq":"lugares"},
-"chatarra":{"file":"chatarra.glb","tris":8101,"kb":196,"anims":["drive"],"size":[1.41,2.49,4.08],"foot":0,"nota":"Origen en la línea del agua, proa -Z. Cada pieza es un nodo con pivote propio para romperse. drive: gira el ventilador y se mecen las ollas. Nodo asiento: ahí va Guazalo. faro_luz es emisivo."}
+"chatarra":{"file":"chatarra.glb","tris":8101,"kb":196,"anims":["drive"],"size":[1.41,2.49,4.08],"foot":0,"nota":"Origen en la línea del agua, proa -Z. Cada pieza es un nodo con pivote propio para romperse. drive: gira el ventilador y se mecen las ollas. Nodo asiento: ahí va Guazalo. faro_luz es emisivo."},
+"tiburon":{"file":"tiburon.glb","tris":1512,"kb":49,"anims":["swim","jump"],"size":[1.25,0.97,2.93],"foot":0},
+"delfin":{"file":"delfin.glb","tris":1404,"kb":46,"anims":["swim","jump"],"size":[0.77,0.82,2.36],"foot":0},
+"tortuga":{"file":"tortuga.glb","tris":1368,"kb":63,"anims":["swim"],"size":[0.81,0.41,1.04],"foot":0}
 }

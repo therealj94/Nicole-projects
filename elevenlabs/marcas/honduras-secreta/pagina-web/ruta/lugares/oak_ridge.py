@@ -111,7 +111,7 @@ cc=np.array(cas);cy=np.stack(np.meshgrid(np.arange(-300,420,6.6),np.arange(-440,
 e,dt=tierra(cy[:,0],cy[:,1]);dd=np.array([np.hypot(*(cc-q).T).min() for q in cy]);dcan,_=dp(cy,can);m=(((e>-2.2)&(e<4))|((dt<20)&(e<4)))&(dd>9)&(dt>14)&(dcan>15)
 for q in cy[m][:]: pon('mangle',q[0],q[1],r.random()*6.28,-.1,.95+.6*r.random())
 # islotes de mangle entre casas, para romper filas
-for q in cy[(e<-2.2)&(dcan>25)&(dcan<48)&(cy[:,1]<20)]:
+for q in cy[(e<-2.2)&(dt>14)&(dcan>25)&(dcan<48)&(cy[:,1]<20)]:
     if np.hypot(*(np.array(cas)-q).T).min()>9.8 and r.random()<.3: pon('mangle',q[0],q[1],r.random()*6.28,-.25,.6+.35*r.random())
 m=(e>4)&(e<16)&(dt>14)&(r.random(len(e))<.13)
 for q in cy[m]: pon('palma_a' if r.random()<.6 else 'palma_b',q[0],q[1],r.random()*6.28,float(alto(q[:1],q[1:])[0])-.1,.95+.4*r.random())
