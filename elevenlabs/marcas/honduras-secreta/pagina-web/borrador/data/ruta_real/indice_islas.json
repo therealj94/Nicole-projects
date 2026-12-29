@@ -163,6 +163,42 @@
     "a": 6213055,
     "b": 2075792
    },
+   "sigue": [
+    {
+     "id": "isl_ut_2"
+    }
+   ]
+  },
+  {
+   "id": "isl_ut_2",
+   "nombre": "Salida al mar",
+   "json": "data/ruta_real/isl_ut_2.json",
+   "video": {
+    "a": "vid/ruta_real/isl_ut_2_a.mp4",
+    "b": "vid/ruta_real/isl_ut_2_b.mp4"
+   },
+   "peso": {
+    "a": 11406769,
+    "b": 3722044
+   },
+   "sigue": [
+    {
+     "id": "isl_ut_3"
+    }
+   ]
+  },
+  {
+   "id": "isl_ut_3",
+   "nombre": "Mar abierto, bajo el agua",
+   "json": "data/ruta_real/isl_ut_3.json",
+   "video": {
+    "a": "vid/ruta_real/isl_ut_3_a.mp4",
+    "b": "vid/ruta_real/isl_ut_3_b.mp4"
+   },
+   "peso": {
+    "a": 9290306,
+    "b": 3044116
+   },
    "sigue": []
   }
  ]
