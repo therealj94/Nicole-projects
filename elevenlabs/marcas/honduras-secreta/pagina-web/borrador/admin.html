@@ -422,7 +422,15 @@ nav.tabs button{flex:none;scroll-snap-align:start}
       <label class="row"><input type="checkbox" name="boletos_juego"> Infinito: boleto por medalla de oro y primer lugar semanal</label>
       <button class="btn pri">Guardar</button></form><p class="note" id="rtMsg"></p>
      <div id="rtSt"></div>
-     <p class="note">Apagado = solo se ve entrando con <code>?ruta=1</code>. Cada misión y cada estrella paga una sola vez; repetir no paga. La historia nunca da boletos del sorteo.</p></div>
+     <p class="note">Apagado = solo se ve entrando con <code>?ruta=1</code>. Cada misión y cada estrella paga una sola vez; repetir no paga. En la historia solo puede salir el boleto dorado, con las mismas reglas de los demás juegos.</p></div>
+    <div class="card" id="rcCard"><h2>🏁 La Gran Carrera del Corazón</h2>
+     <div class="row" style="flex-wrap:wrap;gap:8px"><select id="rcM" aria-label="Misión"></select>
+      <select id="rcL" aria-label="Nivel"><option value="explorador">Explorador</option><option value="aventurero">Aventurero</option><option value="leyenda">Leyenda</option></select>
+      <select id="rcP" aria-label="Periodo"><option value="week">Esta semana</option><option value="all">Histórico</option></select></div>
+     <p class="note" id="rcSt"></p><div id="rcTop" style="overflow-x:auto"></div><div id="rcHid"></div>
+     <h3>Tiempos y metas de este nivel</h3><form id="rcF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"></form>
+     <h3>Cofre, escondites y piezas</h3><form id="rcG" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"></form><p class="note" id="rcMsg"></p>
+     <p class="note"><b>Abierta de más</b> = segundos entre el tiempo enviado y el reloj del servidor: unas pausas son normales, mucho es sospechoso. Quitar a alguien del ranking no le borra nada y se puede deshacer. El boleto dorado se ajusta en "Fotos de usuarios".</p></div>
    </div>
   </section>
   <section class="view" id="v-cacao">
@@ -915,7 +923,29 @@ $('rtF').onsubmit=async e=>{e.preventDefault();if(!RTC)return;const f=e.target.e
  if(on!==(RTC.on===true)&&!confirm(on?'¿Lanzar Ruta Catracha para todas las personas?':'¿Ocultar Ruta Catracha? El progreso se conserva.'))return;
  const cfg={on,boletos_juego:f.boletos_juego.checked,reto:{}};['chapters','mission','star','cacao'].forEach(k=>cfg[k]=+f[k].value);['facil','medio','hard'].forEach(k=>cfg.reto[k]={goal:+f[k].value});
  $('rtMsg').textContent='Guardando…';const {data,error}=await SB.rpc('ruta_admin_save',{cfg});$('rtMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)rutaPaint(data)};
-document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadRuta()});
+/* Carrera, cofres y piezas (27_ruta_carrera.sql: ruta_race_admin, ruta_race_admin_hide, ruta_race_admin_save) */
+let RCD=null;const rcSeg=ms=>(ms/1000).toFixed(1)+' s';
+const RCF=[['guazalo_ms','Don Guazalo (s)',1000],['min_ms','Mínimo posible (s)',1000],['max_ms','Máximo (s)',1000],['jade_ms','Límite jade (s)',1000],['style_max','Estilo máximo',1],['disc_max','Descubrimientos',1]],RCN=['Bronce','Plata','Oro','Jade'];
+const rcNums=v=>String(v).split(/[ ,;]+/).filter(Boolean).map(Number);
+function rcPaint(d){RCD=d;const m=$('rcM'),cur=m.value||'1-1',ms=[...new Set(d.levels.map(l=>l.mission))];m.innerHTML=ms.map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('');
+ const T=d.stats||{},L=d.levels.find(l=>l.mission===m.value&&l.lv===$('rcL').value),P=(d.spots||[]).find(x=>x.mission===m.value)||{gold_at:[],chest_at:[]},C=d.cfg.chest;
+ $('rcSt').textContent=`${fmt(T.runs)} carreras de ${fmt(T.players)} personas · ${fmt(T.unranked)} sin ranking · ${fmt(T.rejected)} rechazadas · ${fmt(T.tokens)} tokens · ${fmt(T.chests)} cofres · ${fmt(T.gold)} boletos dorados · repeticiones: ${fmt(d.ghosts)} (${fmt(d.ghosts_kb)} KB)`;
+ $('rcTop').innerHTML=(d.top||[]).length?`<table><thead><tr><th>#</th><th>Apodo</th><th>Puntaje</th><th>Tiempo</th><th>Abierta de más</th><th>Intentos raros</th><th></th></tr></thead><tbody>${d.top.map(x=>`<tr><td>${x.pos}</td><td>${esc(x.nick)}</td><td><b>${fmt(x.score)}</b></td><td>${rcSeg(x.ms)}</td><td>${x.extra_s==null?'—':fmt(x.extra_s)+' s'}</td><td>${fmt(x.bad)}</td><td><button class="btn no" type="button" data-rch="${esc(x.user_id)}">Quitar</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Todavía no hay carreras aquí.</p>';
+ $('rcHid').innerHTML=(d.hidden||[]).map(x=>`<p class="note">Fuera del ranking: <b>${esc(x.nick)}</b> ${esc(x.why||'')} <button class="btn" type="button" data-rcs="${esc(x.user_id)}">Volver a mostrar</button></p>`).join('');
+ const num=(n,l,v)=>`<label>${l}<input name="${n}" type="number" min="0" step="any" value="${esc(v)}" required style="width:110px"></label>`,txt=(n,l,v)=>`<label>${l}<input name="${n}" value="${esc(v)}" style="width:190px"></label>`;
+ $('rcF').innerHTML=L?RCF.map(([k,l,q])=>num(k,l,L[k]/q)).join('')+RCN.map((l,i)=>num('m'+i,'Puntaje '+l,L.medals[i])).join('')+'<button class="btn pri">Guardar nivel</button>':'';
+ $('rcG').innerHTML=`<label class="row"><input type="checkbox" name="on" ${C.on?'checked':''}> Cofres encendidos</label>`+txt('tk','Tokens del cofre (de, a)',C.tokens.join(', '))+txt('ca','Cacao del cofre (de, a)',C.cacao.join(', '))+['tokens','cacao','pieza'].map(k=>num('o_'+k,'Peso: '+k,C.odds[k])).join('')
+  +txt('ga','Boleto dorado: segundo mínimo de cada escondite',P.gold_at.join(', '))+txt('cb','Cofre: segundo mínimo de cada escondite',P.chest_at.join(', '))
+  +(d.items||[]).map(i=>`<label class="row"><input type="checkbox" name="i_${esc(i.id)}" ${i.active?'checked':''}> ${esc(i.es)} (${fmt(i.got)} la tienen)</label>`).join('')+'<button class="btn pri">Guardar</button>'}
+async function loadRc(){const {data,error}=await SB.rpc('ruta_race_admin',{m:$('rcM').value||'1-1',nivel:$('rcL').value,per:$('rcP').value});if(error){$('rcMsg').textContent=error.message;return}rcPaint(data)}
+async function rcSave(a){$('rcMsg').textContent='Guardando…';const {error}=await SB.rpc('ruta_race_admin_save',a);$('rcMsg').textContent=error?error.message:'✓ Guardado. El juego ya lo usa.';if(!error)loadRc()}
+['rcM','rcL','rcP'].forEach(i=>$(i).onchange=loadRc);
+$('rcF').onsubmit=e=>{e.preventDefault();const f=e.target.elements,o={mission:$('rcM').value,lv:$('rcL').value,medals:RCN.map((_,i)=>Math.round(+f['m'+i].value))};RCF.forEach(([k,,q])=>o[k]=Math.round(+f[k].value*q));rcSave({lv:[o]})};
+$('rcG').onsubmit=e=>{e.preventDefault();const f=e.target.elements;rcSave({cfg:{chest:{on:f.on.checked,tokens:rcNums(f.tk.value),cacao:rcNums(f.ca.value),odds:{tokens:+f.o_tokens.value,cacao:+f.o_cacao.value,pieza:+f.o_pieza.value}}},
+ spots:[{mission:$('rcM').value,gold_at:rcNums(f.ga.value),chest_at:rcNums(f.cb.value)}],items:(RCD.items||[]).map(i=>({id:i.id,active:f['i_'+i.id].checked}))})};
+$('rcCard').addEventListener('click',async e=>{const h=e.target.closest('[data-rch]'),v=e.target.closest('[data-rcs]');if(!h&&!v)return;let why=null;if(h){why=prompt('¿Quitar a esta persona de los rankings de la carrera? Motivo (solo lo ve el panel):','Tiempo sospechoso');if(why===null)return}
+ const {error}=await SB.rpc('ruta_race_admin_hide',{uid:(h||v).dataset.rch||(h||v).dataset.rcs,hide:!!h,why});if(error)return alert(error.message);loadRc()});
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]')){loadRuta();loadRc()}});
 /* ---------- Sorteo del Giveaway (supabase/17_referidos_boletos.sql: giveaway_admin, giveaway_draw) ---------- */
 const GVP=1;let GVD=null;
 const gvF=d=>d?new Date(d).toLocaleString('es-HN',{timeZone:'America/Tegucigalpa',dateStyle:'medium',timeStyle:'short'}):'';
