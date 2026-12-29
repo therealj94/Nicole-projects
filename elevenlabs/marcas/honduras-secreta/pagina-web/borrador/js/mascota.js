@@ -717,10 +717,11 @@ function odds(){let o={comun:70,raro:22,epico:7,legendario:1};try{o=Object.assig
 const boxCost=()=>parseInt(H.SET.box_cost||'40',10)||40;
 function drawBox(){tabs([],'',()=>{});const o=odds(),c=boxCost(),b=H.bal(),left=P?P.boxes_left:0;
  $('pwBody').innerHTML=`<div class="pw-boxw"><div class="pw-box idle" id="pwBox"><span class="rays"></span><img src="${IMG}box.webp" alt="Caja misteriosa"></div>
-  <p class="pw-note" style="margin:0 0 4px">Siempre sale un objeto para Colmillín. Si ya lo tenías, se convierte en tokens.</p>
+  <p class="pw-note" style="margin:0 0 4px">Sale un objeto para Colmillín o, muy rara vez, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.</p>
   <div class="pw-odds">${Object.keys(RAR).map(k=>`<div class="r-${k}">${RAR[k]}<b>${o[k]}%</b></div>`).join('')}</div>
+  <div class="pw-gold notr">🎟️ ${EN()?'<b>Golden ticket</b>: very rare, goes straight into the Roatán draw':'<b>Boleto dorado</b>: muy poco común, entra directo al sorteo de Roatán'}</div>
   <div class="pw-bbtn">${P&&P.free_box?`<button class="pw-big g" id="pwFree" type="button">🎁 Abrir gratis</button>`:''}<button class="pw-big" id="pwOpen" type="button" ${guest?'':left<=0?'disabled':''}>Abrir · <img src="img/coin.png" alt="">${c}</button></div>
-  <p class="pw-note" style="margin-top:10px">${guest?'Crea tu cuenta para abrir cajas.':`Te quedan ${left} ${left===1?'caja':'cajas'} hoy.`} ${'Con una racha de '+(H.SET.box_free_streak||3)+' días cuidándolo, tienes una caja gratis cada día.'}<br>Las cajas solo se abren con tokens del juego, nunca con dinero.</p></div>`;
+  <p class="pw-note" style="margin-top:10px">${guest?'Crea tu cuenta para abrir cajas.':`Te quedan ${left} ${left===1?'caja':'cajas'} hoy.`} ${'Con una racha de '+(H.SET.box_free_streak||3)+' días cuidándolo, tienes una caja gratis cada día.'}<br>Las cajas se abren solo con tokens ganados gratis jugando, nunca con dinero.</p></div>`;
  const go=async free=>{if(guest)return needAcc();if(!free&&b<c){H.toast(`Te faltan ${c-b} tokens. Gánalos viendo episodios ▶ y con misiones 📋`);return}openBox(free)};
  $('pwOpen').onclick=()=>go(false);if($('pwFree'))$('pwFree').onclick=()=>go(true)}
 async function openBox(free){const bx=$('pwBox');bx.classList.remove('idle');bx.classList.add('shaking');$('pwBody').querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -728,7 +729,10 @@ async function openBox(free){const bx=$('pwBox');bx.classList.remove('idle');bx.
  try{d=await rpc('pet_box',{free:!!free})}catch(e){err=e}
  await new Promise(r=>setTimeout(r,Math.max(0,1700-(now()-t0))));clearInterval(roll);
  if(err){bx.classList.remove('shaking');bx.classList.add('idle');H.toast(ERR(err));drawBox();return}
- H.track('pet_box',d.prize&&d.prize.id);if(!reduce&&await boxVideo(d,bx))return;
+ H.track('pet_box',d.prize&&d.prize.id);
+ /* 🎟️ Boleto dorado (rareza aparte, la decide el servidor): celebración grande y directo al sorteo de Roatán */
+ if(d.golden){bx.classList.remove('shaking');bx.classList.add('boom');snd('s_chest',.9);buzz([30,40,60]);apply(d);setTimeout(()=>{if(window.HSBol)HSBol.celebrate(d.golden);else H.toast('🎟️ ¡Boleto dorado! '+d.golden.num);drawBox()},420);return}
+ if(!reduce&&await boxVideo(d,bx))return;
  bx.classList.remove('shaking');bx.classList.add('boom');snd('s_chest',.9);buzz([30,40,60]);
  setTimeout(()=>{apply(d);reveal(d)},420)}
 /* video de apertura según la rareza; la tapa se abre a los 3 s y el premio sale a los 3,5 s. Si falla, queda la animación CSS */

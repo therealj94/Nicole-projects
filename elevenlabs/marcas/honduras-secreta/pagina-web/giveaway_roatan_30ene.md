@@ -26,7 +26,9 @@
 | Medalla de oro en un juego, ruleta o primer lugar semanal | +1 (máximo 2 por semana) |
 | **Tope por persona (nivel, misiones, juegos y cacao)** | 20 |
 | **Referidos:** cada 10 amigos válidos | +1, directo al sorteo (máximo 6, aparte de los 20) |
-| **Máximo total por persona** | **26** |
+| **📸 Honduras en fotos:** cada 5 fotos aprobadas (5 sellos) | +1, directo al sorteo (máximo 4, aparte de los 20) |
+| **🎟️ Boleto dorado** escondido en los juegos o en la caja misteriosa | +1, directo al sorteo (máximo 5, aparte de los 20; máximo 1 al día) |
+| **Máximo total por persona** | **35** |
 
 ## Boletos por referidos
 - Un amigo es **válido** cuando: se registró con tu código, **no** usa un teléfono tuyo (el servidor lo revisa al registrarse y al jugar) y **terminó al menos 1 partida** de cualquier juego validada por el servidor (Vuelo, Atrapa, Memoria, Trivia, Modo Reto o ¡Cruzá!).
@@ -37,10 +39,26 @@
 - El tope de 2 amigos premiados por semana aplica solo a las fichas y el cacao por amigo; **no** frena el conteo para boletos. Las fichas y el cacao por amigo se siguen dando como antes.
 - En "Invita amigos" se ve la barra "7/10 para tu próximo boleto", "Boletos por referidos: 2/6", la lista de amigos (solo apodo y fecha) con "✅ Ya jugó" o "⏳ Le falta jugar", y el botón "🔔 Recordarle": manda un aviso push al amigo, 1 vez cada 24 h por amigo, máximo 10 al día, y nunca a quien no tiene avisos activados.
 
+## 📸 Honduras en fotos (`supabase/23_fotos_boletos_dorados.sql`)
+- La persona sube una foto de **comida hondureña** o de un **lugar de Honduras**, elige la categoría y, si quiere, el nombre del plato o del lugar y la ciudad. Hay retos sugeridos: una baleada, una catarata, un mercado, tu plato catracho favorito y un atardecer hondureño.
+- Aviso fijo en la pantalla: **"No subas fotos de personas ni de niños, ni datos personales; solo comida o lugares"**, y hay que marcar que la foto no tiene personas antes de enviarla.
+- El teléfono reduce la foto a 1600 px de lado como máximo y la guarda en JPG (así se borran también los datos de ubicación GPS). El servidor solo acepta JPG de hasta 3 MB en una carpeta privada de cada persona.
+- **Las fotos son privadas:** solo las ven la persona y la administración. Ninguna foto es pública. Si la persona acepta "permiso para mostrar" queda anotado para una galería futura, pero esa galería no existe todavía.
+- La administración revisa cada foto en el panel, pestaña **📸 Fotos de usuarios**: la ve grande con los datos de la persona y la aprueba o la rechaza con un motivo. Las fotos rechazadas se pueden borrar para siempre.
+- Cada foto aprobada da **1 sello 📸 y 20 cacao**. Cada **5 sellos = 1 boleto** automático, directo al sorteo, con aviso push y en la app ("¡Tu foto fue aprobada! 📸 +1 sello") y la felicitación de Colmillín.
+- Valores por defecto: 5 sellos por boleto, **máximo 4 boletos** por fotos, **máximo 3 fotos por día** y 20 cacao por foto. Se cambian en el panel → 📸 Fotos de usuarios → Ajustes de fotos.
+
+## 🎟️ Boleto dorado escondido (`supabase/23_fotos_boletos_dorados.sql`)
+- De vez en cuando aparece un **boleto dorado** brillante: en **Vuelo** y **Atrapa** pasa como un objeto que hay que tocar o atrapar; en **¡Cruzá!** está en una casilla; en **Memoria** es una carta dorada especial; en **Trivia** es una pregunta bonus dorada (si aciertas, ganas el boleto; tienes una sola oportunidad). Si lo consigues en esa partida, ganas 1 boleto directo al sorteo.
+- En la **caja misteriosa** hay una rareza nueva y muy poco común: **Boleto dorado**. Las cajas solo se abren con tokens ganados gratis jugando, nunca con dinero.
+- **Lo decide el servidor:** al empezar cada partida el servidor decide en secreto si ese juego trae boleto dorado (y en qué momento, casilla o pregunta), y al reclamarlo revisa que la partida sea de esa persona, que el servidor la haya validado y que no se haya reclamado antes. Nadie puede inventarse boletos desde el navegador.
+- Valores por defecto: **1 de cada 120 partidas validadas** y **1 de cada 150 cajas**, **máximo 1 boleto dorado al día** y **5 en total** por persona. Se cambian en el panel → 📸 Fotos de usuarios → Boleto dorado.
+- Al encontrarlo: animación del boleto dorado girando, confeti, fanfarria y Colmillín grita "¡BOLETO DORADO! ¡Te acercas a Roatán!". Luego aparece "Mis boletos" con el número nuevo.
+
 ## Números de boleto
-- Cada boleto (de nivel, misiones, juegos, cacao o referidos) tiene un **número único al azar** con formato `HS-482193`. Lo genera el servidor con aleatoriedad segura (`gen_random_bytes`), no se repite y nadie lo puede elegir ni adivinar.
+- Cada boleto (de nivel, misiones, juegos, cacao, referidos, fotos o boleto dorado) tiene un **número único al azar** con formato `HS-482193`. Lo genera el servidor con aleatoriedad segura (`gen_random_bytes`), no se repite y nadie lo puede elegir ni adivinar.
 - Los boletos que ya existían recibieron su número con una migración (`supabase/17_referidos_boletos.sql`).
-- En 🏆 Niveles → **Mis boletos** cada persona ve sus números y de dónde salió cada uno (nivel, misión, juegos, cacao o referidos) y si está en su bolsa o ya dentro del sorteo.
+- En 🏆 Niveles → **Mis boletos** cada persona ve sus números y de dónde salió cada uno (nivel, misión, juegos, cacao, referidos, fotos o boleto dorado, y en qué juego salió) y si está en su bolsa o ya dentro del sorteo.
 
 ## Cómo se hace el sorteo (30 de enero)
 1. En el panel (admin.html) → 🏆 Niveles y premios → **Sorteo del Giveaway de Roatán**. Solo una cuenta administradora, y solo después del cierre (29 de enero, 11:59 p. m. hora de Honduras).
@@ -63,6 +81,7 @@
 
 ## Reglas clave (para las bases)
 - Gratis, sin compra necesaria. Los boletos no se compran con dinero.
+- Las fotos deben ser de comida o lugares de Honduras, sin personas, sin niños y sin datos personales. La administración puede rechazar o borrar cualquier foto.
 - Solo residentes de Honduras (o la zona que se decida).
 - Si gana un menor, el premio lo reclama y lo acompaña su madre, padre o tutor (adulto responsable).
 - Una cuenta por persona. Se anulan cuentas falsas o con trampas.

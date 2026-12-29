@@ -21,6 +21,15 @@ const gById=id=>GAMES.find(g=>g.id===id);
 let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
 /* Modo Reto (js/cacao.js): RM = meta y dificultad fijadas por el servidor; RETO = partida abierta en reto_start */
 let RM=null,RETO=null,RMNEXT=null;
+/* 🎟️ Boleto dorado (js/boletos.js, 23_fotos_boletos_dorados.sql): el servidor decide al empezar la partida si aparece; GOLD = lo que dijo */
+let GOLD=null;
+const BO=()=>window.HSBol;
+function goldRoll(g,rid){GOLD=null;if(!rid||!BO()||!logged())return;const my={run:rid,g,got:false,spawned:false};BO().roll(rid,g).then(d=>{if(d&&d.hit&&run&&run.run===rid){Object.assign(my,d);GOLD=my;try{const p=$('gmPlay');BO().hint(p)}catch(e){}}}).catch(()=>{})}
+const goldFor=rid=>GOLD&&GOLD.run===rid?GOLD:null;
+function goldDue(g,secs){return GOLD&&GOLD.g===g&&!GOLD.spawned&&GOLD.at!=null&&secs>=GOLD.at}
+function goldGot(){if(!GOLD||GOLD.got)return;GOLD.got=true;try{BO().caught()}catch(e){}bubble(T('¡Un boleto dorado! Termina la partida para ganarlo 🎟️','A golden ticket! Finish the game to win it 🎟️'))}
+/* al terminar una partida validada se reclama y se celebra */
+function goldClaim(rid){const G0=goldFor(rid);GOLD=null;if(!G0||!G0.got||!BO())return;BO().claim(rid).then(d=>setTimeout(()=>BO().celebrate(d),900)).catch(e=>setTimeout(()=>H().toast(BO().err(e)),900))}
 
 /* ---------- sonido y voz (manifiestos existentes) ---------- */
 let SM=null,VZ=null;const POOL={};
@@ -121,13 +130,13 @@ async function loadState(){try{ST=await rpc('game_state')}catch(e){ST=ST||null}r
 async function loadRec(){try{REC=await rpc('game_record',{g:'vuelo'})}catch(e){}drawRecCards();return REC}
 const localBest=g=>+(localStorage.getItem('hsg_best_'+g)||0);
 const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best:0);
-function startRun(g){run=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);return}if(!logged()){runP=Promise.resolve(null);return}
- runP=rpc('game_start',{g}).then(r=>{run=r;return r}).catch(e=>{console.warn(e);return null})}
+function startRun(g){run=null;GOLD=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);goldRoll(g,RETO.run);return}if(!logged()){runP=Promise.resolve(null);return}
+ runP=rpc('game_start',{g}).then(r=>{run=r;if(r&&r.run)goldRoll(g,r.run);return r}).catch(e=>{console.warn(e);return null})}
 async function endRun(g,score,lvl){const best0=myBest(g);
- if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));return {ok:x.ok,score:x.score,best0,tokens:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,tokens:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
+ if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));if(x.ok&&g!=='trivia')goldClaim(R.run);else GOLD=null;return {ok:x.ok,score:x.score,best0,tokens:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,tokens:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
  if(!logged())return {ok:true,guest:true,score,tokens:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
- try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;try{document.dispatchEvent(new CustomEvent('hs-game',{detail:{g,ok:!!x.ok,score:x.score}}))}catch(e){}if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
+ try{const x=await rpc('game_end',{run:r.run,score,lvl});x.best0=best0;if(x.ok&&g!=='trivia')goldClaim(r.run);else if(g!=='trivia')GOLD=null;try{document.dispatchEvent(new CustomEvent('hs-game',{detail:{g,ok:!!x.ok,score:x.score}}))}catch(e){}if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
 
 /* ---------- entrada: botón en el cuarto, tarjeta en la pantalla principal ---------- */
@@ -173,11 +182,12 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
+  ${lg&&window.HSBol?`<button type="button" class="bo-hint notr" id="gmGoldHint"><i>🎟️</i><span>${T('Hay boletos dorados escondidos… ¡Búscalos mientras juegas!','There are golden tickets hidden… Look for them while you play!')}</span></button>`:''}
   <p class="gm-note c">${t('Cada partida suma tokens, sin tope diario. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
- const n=$('gmNick');if(n)n.onclick=()=>nick();$('gmSpinBtn').onclick=()=>{pop();spin()};drawRecCards()}
+ const n=$('gmNick');if(n)n.onclick=()=>nick();const gh=$('gmGoldHint');if(gh)gh.onclick=()=>{pop();const s=document.createElement('span');BO().say('pista',s);bubble(s.textContent||T('Hay boletos dorados escondidos…','There are golden tickets hidden…'))};$('gmSpinBtn').onclick=()=>{pop();spin()};drawRecCards()}
 
 /* ---------- hoja inferior (ranking, apodo, ruleta, resultado) ---------- */
 function sheet(html,cls){const m=$('gmSheet');if(html===false){m.classList.remove('on');m.innerHTML='';return}
@@ -220,7 +230,7 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} tokens!`,`You won ${r.coins} tokens!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
-function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
 function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
  if(RMNEXT){RM=RMNEXT.cfg;RETO={run:RMNEXT.run};RMNEXT=null}
  try{H().track('game_play',g)}catch(e){}
@@ -306,7 +316,8 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
  function again(){reset();state='ready';tap.classList.remove('off');flap()}
  function hit(ob){const r=13*S.u,bx=S.bx,by=S.y;if(bx+r<ob.x||bx-r>ob.x+ob.w)return false;
   let y1=ob.gy-ob.g/2,y2=ob.gy+ob.g/2;if(ob.bob!=null){const o=Math.sin(S.t*2+ob.bob)*ob.g*.18;y1+=o;y2+=o}return by-r<y1||by+r>y2}
- function step(dt){S.t+=dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
+ function step(dt){S.t+=dt;if(state==='play')S.pt=(S.pt||0)+dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
+  if(state==='play'&&goldDue('vuelo',S.pt||0)){GOLD.spawned=true;const ob=S.obs.filter(o=>o.x>S.bx+60*S.u).pop();S.items.push({x:ob?ob.x+ob.w/2:cv.W+40*S.u,y:ob?ob.gy:cv.H*.45,k:'gold',r:20*S.u,got:false})}
   for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}S.parts=S.parts.filter(q=>q.l>0);
   if(!S.pre){S.pre=ZONES.every(z=>bgTile(z.bg,cv.H))} /* prepara los fondos antes de que hagan falta: sin tirones al cambiar de zona */
   if(state==='ready'){S.y=cv.H*.42+Math.sin(S.t*3)*10*S.u;S.dist+=60*S.u*dt;return}
@@ -319,7 +330,8 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
    if(wbest()&&S.score===wbest()+1){bubble(T('¡Récord mundial!','World record!'));sx('reveal_epico',.7)}}
    if(hit(o))return die()}
   S.obs=S.obs.filter(o=>o.x+o.w>-40);
-  for(const it of S.items){it.x-=v;if(!it.got&&Math.hypot(it.x-S.bx,it.y-S.y)<it.r+16*S.u){it.got=true;S.score++;sEl.textContent=S.score;sx('coin',.8);buzz(8);
+  for(const it of S.items){it.x-=v;if(it.k==='gold'&&!it.got&&Math.hypot(it.x-S.bx,it.y-S.y)<it.r+22*S.u){it.got=true;goldGot();for(let i=0;i<16;i++)S.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*300,vy:(Math.random()-.5)*300,l:.7,c:i%2?'#ffd54a':'#fff'});continue}
+   if(!it.got&&Math.hypot(it.x-S.bx,it.y-S.y)<it.r+16*S.u){it.got=true;S.score++;sEl.textContent=S.score;sx('coin',.8);buzz(8);
    for(let i=0;i<8;i++)S.parts.push({x:it.x,y:it.y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,l:.5,c:it.k==='coin'?'#f4b10e':'#ff8a00'})}}
   S.items=S.items.filter(i=>i.x>-40&&!i.got);
   if(S.y>cv.H*.93||S.y<-30*S.u)die()}
@@ -350,7 +362,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   x.fillStyle='rgba(30,90,40,.55)';x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W+40;i+=40){x.lineTo(i,Hh*.86+Math.sin((i+S.dist*.5)/90)*14*u)}x.lineTo(W,Hh);x.fill();
   for(const o of S.obs)drawOb(o);
   ghost(best(),T('Tu récord','Your record'),'#2f7fd1');ghost(wbest()>best()?wbest():0,T('Récord mundial','World record'),'#cb194e');
-  for(const it of S.items){const im=img(it.k==='coin'?'img/coin.png':P+'f_mango.webp'),s=it.r*2.2,bob=Math.sin(S.t*4+it.x*.02)*3*u;if(ok(im))x.drawImage(im,it.x-s/2,it.y-s/2+bob,s,s)}
+  for(const it of S.items){if(it.k==='gold'){if(BO())BO().drawTicket(x,it.x,it.y+Math.sin(S.t*4)*4*u,it.r*1.6,S.t);continue}const im=img(it.k==='coin'?'img/coin.png':P+'f_mango.webp'),s=it.r*2.2,bob=Math.sin(S.t*4+it.x*.02)*3*u;if(ok(im))x.drawImage(im,it.x-s/2,it.y-s/2+bob,s,s)}
   for(const q of S.parts){x.globalAlpha=Math.max(0,q.l*2);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,3*u,0,6.3);x.fill()}x.globalAlpha=1;
   // suelo
   x.fillStyle='#3d7a2c';x.fillRect(0,Hh*.93,W,Hh*.07);x.fillStyle='#57a23c';for(let i=-((S.dist)%30);i<W;i+=30){x.fillRect(i,Hh*.93,16,5*u)}
@@ -389,15 +401,17 @@ function Atrapa(p,G){music('atrapa');vWarm(LVWARM);jxWarm(JXG.concat('gOuch'));c
    pass&&L<LVMAX.atrapa?T(`Nivel ${nx}`,`Level ${nx}`):T(`Repetir nivel ${L}`,`Replay level ${L}`))}
  function step(dt){if(state!=='play')return;S.t+=dt;S.time=(S.end-performance.now())/1000;tEl.style.width=Math.max(0,S.time/DUR*100)+'%';if(S.time<=0)return end();if(S.hurt>0)S.hurt-=dt;
   S.px+=(S.tx-S.px)*Math.min(1,dt*14);S.next-=dt;if(S.next<=0){spawn();S.next=Math.max(S.cf.every*.55,S.cf.every-S.t*.008)}
+  if(goldDue('atrapa',S.t)){GOLD.spawned=true;S.items.push({x:40*S.u+Math.random()*(cv.W-80*S.u),y:-40*S.u,vy:150*S.u,k:'gold',v:0,gold:true,r:26*S.u,rot:0,vr:0})}
   const py=cv.H*.84,u=S.u;
   for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
-   if(!it.got&&Math.abs(it.x-S.px)<46*u&&Math.abs(it.y-py)<36*u){it.got=true;
+   if(!it.got&&Math.abs(it.x-S.px)<(it.gold?56:46)*u&&Math.abs(it.y-py)<(it.gold?46:36)*u){it.got=true;
+    if(it.gold){goldGot();S.fx.push({x:it.x,y:py-40*u,txt:'🎟️',l:1.1});continue}
     if(it.bad){S.lives--;S.hurt=.5;lEl.textContent='❤️'.repeat(Math.max(0,S.lives))+'🤍'.repeat(3-Math.max(0,S.lives));sx('tail_ouch',.8);buzz([40,30,40]);if(S.lives<=0)return end();jx('gOuch',{p:.6,gap:5000})}
     else{S.score+=it.v;sEl.textContent=S.score;sx(it.v>=3?'yum':'munch',.6);buzz(8);S.fx.push({x:it.x,y:py-40*u,txt:'+'+it.v,l:.8});if(S.score>=S.cf.goal&&S.score-it.v<S.cf.goal){bubble(T('¡Meta lograda! Sigue sumando','Goal reached! Keep going'));sx('sparkle',.7)}}}}
   S.items=S.items.filter(i=>!i.got&&i.y<cv.H+50);for(const f of S.fx){f.y-=50*dt;f.l-=dt}S.fx=S.fx.filter(f=>f.l>0)}
  function draw(){const W=cv.W,Hh=cv.H,u=S.u;if(!cover(x,img('img/pet/bg_roatan.webp'),W,Hh,0)){x.fillStyle='#8fd3f4';x.fillRect(0,0,W,Hh)}x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,W,Hh);
   x.fillStyle='#e9d49a';x.fillRect(0,Hh*.9,W,Hh*.1);
-  for(const it of S.items){x.save();x.translate(it.x,it.y);x.rotate(it.rot*.3);if(it.bad){x.font=`${it.r*1.8}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.k,0,0)}else{const im=img(P+it.k+'.webp');if(ok(im))x.drawImage(im,-it.r,-it.r,it.r*2,it.r*2)}x.restore()}
+  for(const it of S.items){if(it.gold){if(BO())BO().drawTicket(x,it.x,it.y,it.r*1.2,S.t);continue}x.save();x.translate(it.x,it.y);x.rotate(it.rot*.3);if(it.bad){x.font=`${it.r*1.8}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.k,0,0)}else{const im=img(P+it.k+'.webp');if(ok(im))x.drawImage(im,-it.r,-it.r,it.r*2,it.r*2)}x.restore()}
   const im=img(P+(S.hurt>0?'c_dizzy_h':'c_happy_h')+'.webp'),s=100*u;if(ok(im))x.drawImage(im,S.px-s/2,Hh*.84-s*.6,s,s);
   x.font=`900 ${22*u+6}px Nunito,system-ui`;x.textAlign='center';for(const f of S.fx){x.globalAlpha=Math.min(1,f.l*2);x.fillStyle='#fff';x.strokeStyle='#cb194e';x.lineWidth=4;x.strokeText(f.txt,f.x,f.y);x.fillText(f.txt,f.x,f.y)}x.globalAlpha=1}
  function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
@@ -433,8 +447,12 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);jxWarm(JXG);let t0=0,iv=0,o
   const cols=NP<=8?4:NP<=10?5:6;w.style.setProperty('--cols',cols);w.style.maxWidth=cols*104+'px';
   w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}" style="animation-delay:${i*18}ms"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
   q('#gmL').textContent=L;q('#gmN').textContent=NP;q('#gmMM').textContent=MM;q('#gmF').textContent=0;q('#gmM').textContent=0;q('#gmT').textContent=TL;q('#gmFact').classList.remove('on');
-  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria');jx('gStart',{p:.7,gap:0})}
- w.onclick=e=>{const b=e.target.closest('.gm-mc');if(!b||lock||b.classList.contains('up')||state!=='play')return;b.classList.add('up');sx('wing',.4);open.push(b);
+  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria');goldCard();jx('gStart',{p:.7,gap:0})}
+ /* carta dorada: aparece cuando el servidor dice que en esta partida hay boleto dorado */
+ let goldIv=0;function goldCard(){clearInterval(goldIv);let n=0;goldIv=setInterval(()=>{if(++n>40||state!=='play')return clearInterval(goldIv);if(!(GOLD&&GOLD.g==='memoria'&&!GOLD.spawned))return;clearInterval(goldIv);GOLD.spawned=true;
+  const cs=w.querySelectorAll('.gm-mc'),ref=cs[Math.floor(Math.random()*cs.length)];const g=document.createElement('button');g.type='button';g.className='gm-mc gm-gold';g.dataset.gold='1';g.setAttribute('aria-label',T('Carta dorada','Golden card'));
+  g.innerHTML=`<span class="bk"><b>🎟️</b></span><span class="fr"><b>🎟️</b><b>${T('¡Boleto dorado!','Golden ticket!')}</b></span>`;ref.after(g);w.style.setProperty('--cols',getComputedStyle(w).getPropertyValue('--cols'))},150)}
+ w.onclick=e=>{const gb=e.target.closest('.gm-gold');if(gb){if(gb.classList.contains('up')||state!=='play')return;gb.classList.add('up','ok');goldGot();return}const b=e.target.closest('.gm-mc');if(!b||lock||b.classList.contains('up')||state!=='play')return;b.classList.add('up');sx('wing',.4);open.push(b);
   if(open.length<2)return;const [a,c]=open;open=[];moves++;q('#gmM').textContent=moves;
   if(a.dataset.c===c.dataset.c){found++;a.classList.add('ok');c.classList.add('ok');sx('coin',.8);buzz(10);q('#gmF').textContent=found;
    const k=CARDS.find(x=>x.id===a.dataset.c),f=q('#gmFact');f.innerHTML=`<b>${esc(EN()?k.en:k.es)}</b> ${esc(EN()?k.fen:k.fes)}<small>${t('Fuente')}: ${t('Base de datos verificada de Colmillín')}</small>`;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
@@ -450,7 +468,7 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);jxWarm(JXG);let t0=0,iv=0,o
    result(G,res,()=>deal(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):why==='time'?T(`⏱️ Se acabó el tiempo: repite el nivel ${L}`,`⏱️ Time is up: replay level ${L}`):T(`👆 Sin movimientos: repite el nivel ${L}`,`👆 Out of moves: replay level ${L}`)}</div>`,
     pass&&L<LVMAX.memoria?T(`Nivel ${nx}`,`Level ${nx}`):T(`Repetir nivel ${L}`,`Replay level ${L}`))},pass?700:900)}
  pickLevel(p,'memoria',l=>T(`${MEML[l][0]} parejas`,`${MEML[l][0]} pairs`),l=>deal(l));
- return {id,stop(){clearInterval(iv)},_state:()=>({state,L,NP,TL,MM,found,miss,moves}),_deal:deal}}
+ return {id,stop(){clearInterval(iv);clearInterval(goldIv)},_state:()=>({state,L,NP,TL,MM,found,miss,moves}),_deal:deal}}
 
 /* ===================== 4. TRIVIA HONDURAS ===================== */
 // Datos tomados solo de pagina-web/colmillin-ia/*.md (datos_generales y mas_destinos_fiestas_historia).
@@ -516,7 +534,17 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime
   const last=i+1>=TVN,fail=TVN-(i+1)<tvNeed(L)-okN;
   const a=$('gtA');a.innerHTML=`<b>${right?T('¡Correcto!','Correct!'):k<0?T('¡Se acabó el tiempo!','Time is up!'):T('¡Casi!','Almost!')}</b> ${esc(e?r.exp_en:r.exp_es)}${r.src?`<small>${t('Fuente')}: ${esc(r.src)}</small>`:''}<button class="gm-cta" type="button" id="gtN">${fail||(last&&L>=LVMAX.trivia)?t('Ver resultado'):last?T('Siguiente nivel','Next level'):t('Siguiente')} ›</button>`;a.classList.add('on');
   w.querySelector('.gm-tvs b').textContent=score;w.querySelector('.gm-tvok').textContent='●'.repeat(okN)+'○'.repeat(Math.max(0,tvNeed(L)-okN));
-  $('gtN').onclick=()=>{pop();if(fail)return endLevel(false);i++;if(i<TVN)ask();else endLevel(true)}}
+  $('gtN').onclick=()=>{pop();if(fail)return endLevel(false);i++;if(i<TVN){if(i===2&&GOLD&&GOLD.g==='trivia'&&GOLD.q&&!GOLD.spawned)return goldQ(ask);ask()}else endLevel(true)}}
+ /* pregunta bonus dorada: no cuenta para el nivel; si aciertas (lo revisa el servidor) ganas 1 boleto */
+ function goldQ(then){const G0=GOLD;G0.spawned=true;const e=EN()?1:0,q=G0.q,ops=(e?q.opts_en:q.opts)||q.opts||[],ord=ops.map((_,k)=>({k,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.k);state='gold';
+  w.innerHTML=`<div class="gm-goldq notr"><div class="gm-goldt">🎟️ ${T('¡PREGUNTA BONUS DORADA!','GOLDEN BONUS QUESTION!')}</div><p class="gm-goldh">${T('Si aciertas, ganas un boleto para el sorteo de Roatán. No cuenta para el nivel.','Get it right and win a Roatán draw ticket. It does not count for the level.')}</p>
+   <div class="gm-q"><img src="${P}c_surprised_h.webp" alt=""><p>${esc(e&&q.q_en?q.q_en:q.q)}</p></div><div class="gm-opts">${ord.map(k=>`<button type="button" class="gm-op" data-k="${k}">${esc(ops[k])}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div></div>`;
+  try{BO().caught()}catch(x){}
+  w.querySelectorAll('.gm-op').forEach(b=>b.onclick=async()=>{if(w.querySelector('.gm-op[disabled]'))return;w.querySelectorAll('.gm-op').forEach(z=>z.disabled=true);const k=+b.dataset.k;let d=null,err=null;
+   try{d=await BO().claim(G0.run,k)}catch(x){err=x}if(!(cur&&cur.id===id))return;GOLD=null;b.classList.add(d?'ok':'bad');
+   const a=$('gtA');a.innerHTML=`<b>${d?T('¡Correcto! ¡Boleto dorado!','Correct! Golden ticket!'):BO().err(err)}</b><button class="gm-cta" type="button" id="gtN">${t('Siguiente')} ›</button>`;a.classList.add('on');
+   if(d){sx('coin',.9);BO().celebrate(d)}else{sx('tail_ouch',.6)}
+   $('gtN').onclick=()=>{pop();state='play';then()}})}
  function endLevel(pass){if(RM){passed=pass?L:0;return finish(pass)}if(pass){passed=L;const nx=Math.min(LVMAX.trivia,L+1);const up=L>=myLvl('trivia');
    if(L>localLvl('trivia'))localStorage.setItem('hsg_lvl_trivia',L);
    if(L<LVMAX.trivia){state='lvup';lvlUp(T(`¡Nivel ${nx}!`,`Level ${nx}!`),up?T('Nivel nuevo desbloqueado · preguntas más difíciles','New level unlocked · harder questions'):T('Preguntas más difíciles','Harder questions'),lvKey(nx));
@@ -535,6 +563,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC}};
+window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
 boot();
 })();

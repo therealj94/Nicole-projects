@@ -39,7 +39,7 @@ function build(){
  a.innerHTML=`<div class="in"><div class="ic">🏝️</div><div class="tx"><span class="tag">🎁 GIVEAWAY</span>
  <b>${en?'Trip to Roatán':'Viaje a Roatán'}</b>
  <span class="sub">${en?'Round-trip ferry, 3 days and 2 nights at a hotel with breakfast, and round-trip airport transfer':'Ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto'}</span>
- <span class="sub how">${en?'Level 15 or invite friends · Draw on January 30':'Nivel 15 o invita amigos · Sorteo 30 de enero'}</span>
+ <span class="sub how">${en?'Level 15, friends, photos and golden tickets · Draw on January 30':'Nivel 15, amigos, fotos y boletos dorados · Sorteo 30 de enero'}</span>
  <div class="cd"></div></div></div><span class="fine">${en?'Free, no purchase. Rules apply.':'Gratis, sin compra. Aplican bases.'}</span>`;
  a.onclick=a.onkeydown=e=>{if(e.type==='keydown'&&e.key!=='Enter')return;try{window.HS&&HS.play&&HS.play('tap')}catch(x){}
   if(window.HSLvl)HSLvl.open('prizes');else location.hash='#premios'};

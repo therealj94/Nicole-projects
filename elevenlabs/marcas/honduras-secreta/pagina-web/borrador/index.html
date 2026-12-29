@@ -887,7 +887,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/i18n-en.js?v=9"></script>
+<script src="js/i18n-en.js?v=10"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1503,22 +1503,23 @@ window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI
 /* saldo de tokens siempre igual al del servidor: al volver a la app y cada minuto */
 async function syncPts(){if(!user||document.hidden)return;try{const {data,error}=await SB.rpc('my_points');if(!error&&typeof data==='number'&&data!==srvPts){srvPts=data;drawPts()}}catch(e){}}
 document.addEventListener('visibilitychange',syncPts);setInterval(syncPts,60000);
-let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=21';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
+let petJs=null;const openPet=()=>{closeAll();if(window.HSPet)return HSPet.open();if(!petJs)petJs=new Promise((ok,ko)=>{const t=document.createElement('script');t.src='js/mascota.js?v=22';t.onload=ok;t.onerror=()=>{petJs=null;ko()};document.head.appendChild(t)});
  return petJs.then(()=>HSPet.open()).catch(()=>toast('Revisa tu conexión e inténtalo otra vez'))};
 document.querySelectorAll('[data-pet]').forEach(b=>b.addEventListener('click',()=>{play('tap');openPet()}));
 if(location.hash==='#colmillin')setTimeout(openPet,300);
 addEventListener('hashchange',()=>{if(location.hash==='#colmillin'&&!window.HSPet)openPet()});
-setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=21';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
+setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=document.createElement('script');t.src='js/mascota.js?v=22';t.onload=ok;t.onerror=()=>{petJs=null};document.head.appendChild(t)})}},2500);
 }
 </script>
 <script src="js/voz.js?v=2" defer></script>
 <script src="js/respuestas.js?v=1" defer></script>
-<script src="js/tour.js?v=11" defer></script>
-<script src="js/giveaway.js?v=3" defer></script>
-<link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=4" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=11" defer></script>
-<link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=8" defer></script>
-<link rel="stylesheet" href="css/cruza.css?v=1"><script src="js/cruza.js?v=2" defer></script>
+<script src="js/tour.js?v=12" defer></script>
+<script src="js/giveaway.js?v=4" defer></script>
+<script src="js/boletos.js?v=1" defer></script>
+<link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=5" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=5"><script src="js/juegos.js?v=12" defer></script>
+<link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=9" defer></script>
+<link rel="stylesheet" href="css/cruza.css?v=1"><script src="js/cruza.js?v=3" defer></script>
 <link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>
 </body>
 </html>

@@ -100,6 +100,8 @@ function Game(root){
  let lvl=localStorage.getItem('cc_lvl')||'facil';if(!LV[lvl])lvl='facil';
  let bet=Math.max((LV[lvl]||{}).min||2,+(localStorage.getItem('cc_bet')||0)||((LV[lvl]||{}).min||2));
  let R=null,step=0,mode='setup',busy=false,lastStep=0,crashAt=0,result=null;
+ /* 🎟️ boleto dorado en una casilla: el servidor elige la casilla al azar (no depende de dónde está el peligro) y lo valida al llegar */
+ let GD=null;const BO=()=>window.HSBol;
  const N=()=>R?R.n:(LV[lvl]||{}).n||16;
  const mults=()=>R?R.mult:(LV[lvl]||{}).mult||[];
  const zOf=k=>Math.min(4,Math.max(0,Math.floor((Math.max(1,k)-1)*5/N())));
@@ -144,6 +146,8 @@ function Game(root){
   const s=10;for(let y=0;y<SH;y+=s)for(let i=0;i<2;i++){x.fillStyle=((y/s|0)+i)%2?'#fff':'#222';x.fillRect(L+4+i*s,y,s,s)}
   x.font=`800 ${Math.round(LW*.26)}px "Baloo 2",Nunito,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=5;x.strokeStyle='rgba(60,20,40,.85)';x.fillStyle='#ffd54a';
   const t=T('¡META!','FINISH!');x.strokeText(t,L+SW*.55,PY-PD*1.05);x.fillText(t,L+SW*.55,PY-PD*1.05)}
+ /* boleto dorado encima de los carros, sobre su casilla */
+ function drawGold(){if(!GD||GD.got||!BO()||mode!=='play')return;const cx=lx[GD.cell]+LW/2-cam;if(cx<-PD||cx>W+PD)return;BO().drawTicket(x,cx,PY+Math.sin(tt*4)*5,PD*.36,tt)}
  function drawPads(){const m=mults(),n=N();for(let k=1;k<=n;k++){const cx=lx[k]+LW/2-cam;if(cx<-PD||cx>W+PD)continue;const z=ZN[zOf(k)];
    const passed=k<=step&&!(crashAt===k),cur=mode==='play'&&k===step+1,boom=crashAt===k,safeR=rvl&&mode==='won'&&k>step&&k<crashAt&&(tt-rvT)>(k-step)*.28,boomR=boom&&(!rvl||(tt-rvT)>(crashAt-step)*.28),im=img(boom&&boomR?'p_warn':'p_'+z.id);
    if(passed||cur){const gs=cur?PD*(1.55+Math.sin(tt*5)*.08):PD*1.35;x.globalAlpha=cur?.9:.55;x.drawImage(GLOW,cx-gs/2,PY-gs/2,gs,gs);x.globalAlpha=1}
@@ -216,7 +220,7 @@ function Game(root){
   fps.n++;fps.t+=dt;if(fps.t>=1){fps.v=fps.n/fps.t;if(tt>2)fps.min=Math.min(fps.min,fps.v);fps.n=0;fps.t=0}
   camT=camFor();cam+=(camT-cam)*Math.min(1,dt*(RM?20:5.5));
   x.setTransform(dpr,0,0,dpr,0,0);if(shake>0){shake=Math.max(0,shake-dt*38);x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake)}
-  drawWorld();drawPads();drawBars(dt);drawLanes(dt);drawBird(dt);drawFx(dt);
+  drawWorld();drawPads();drawBars(dt);drawLanes(dt);drawGold();drawBird(dt);drawFx(dt);
   const z=zOf(Math.max(1,bird.t<1?bird.to:bird.k));if(z!==zoneShown&&mode==='play'){zoneShown=z;zoneBanner(z)}}
  function zoneBanner(i){const z=ZN[i],e=$('czZone');e.textContent='📍 '+(EN()?z.en:z.es);e.classList.remove('on');void e.offsetWidth;e.classList.add('on');try{G()&&G().music(z.mus)}catch(err){}if(i>0)sx('streak_up',.5);say(z.v,{gap:1200})}
  /* ---------------- premio arriba (contador animado) ---------------- */
@@ -248,7 +252,8 @@ function Game(root){
  /* ---------------- servidor ---------------- */
  async function start(){if(busy)return;busy=true;const b=$('czMain');if(b)b.disabled=true;
   rvl=0;if(result||step){R=null;step=0;crashAt=0;result=null;resetBird();$('czRes').hidden=true}
-  try{R=await rpc('cruza_start',{lvl,bet});const s=ST();s.fichas=R.fichas;pills();mode='play';step=0;crashAt=0;layout();mkLanes();resetBird();zoneShown=-1;prizeShown=0;
+  GD=null;try{R=await rpc('cruza_start',{lvl,bet});const s=ST();s.fichas=R.fichas;pills();mode='play';step=0;crashAt=0;layout();mkLanes();resetBird();zoneShown=-1;prizeShown=0;
+   if(logged()&&BO()&&R.run){const rid=R.run;BO().roll(rid,'cruza').then(d=>{if(d&&d.hit&&R&&R.run===rid&&mode==='play'){GD={run:rid,cell:d.cell,got:false};BO().hint($('czStage'));bubble(T('🎟️ ¡Hay un boleto dorado en el camino!','🎟️ There is a golden ticket on the way!'))}}).catch(()=>{})}
    say('start',{force:1});sx('streak_up',.5);buzz(15);prize(true,0,1);ui()}catch(e){toast(errTxt(e));if(b)b.disabled=false}busy=false}
  async function jump(){if(busy||mode!=='play'||bird.t<1)return;const now=performance.now();if(now-lastStep<380)return;busy=true;lastStep=now;const k=step+1;
   const bj=$('czMain'),bs=$('czSave');if(bj)bj.disabled=true;if(bs)bs.disabled=true;
@@ -261,6 +266,7 @@ function Game(root){
   if(!r.safe){crashAt=k;mode='lost';R.lost=r;if(l){l.hold=false;l.crash=true;l.objs=l.objs.filter(o=>o.y>PY);spawn(l,true)}busy=false;
    try{ST().fichas=r.fichas;pills()}catch(e){}(r.rewards||[]).forEach(rwToast);return}
   step=k;bars[k]={t:0};if(l)l.hold=false;sx('coin',.7);buzz(8);
+  if(GD&&!GD.got&&k===GD.cell){GD.got=true;const g0=GD;burst(cxk(k)-cam,PY-PD*.6,24,['#ffd54a','#fff','#f4b10e'],260);try{BO().caught()}catch(e){}BO().claim(g0.run).then(d=>{BO().celebrate(d)}).catch(e=>toast(BO().err(e)))}
   const m=r.mult||mults()[k-1];prize(true,Math.floor(bet*m),m);burst(cxk(k)-cam,PY,10,['#ffd54a','#fff'],180);
   if(r.done){busy=false;return winUI(r,true)}
   if(k>=3&&Math.random()<.35)say(Math.random()<.5?'uno':'guarda',{p:.8});busy=false;ui()}

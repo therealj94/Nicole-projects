@@ -196,6 +196,7 @@ async function shop(tab){if(!logged())return needAcc();if(!ST)await load();const
    <div class="cc-topf"><span>🎟️ ${T('Tienes','You have')} <b>${fmt(tkN())}</b> ${tkN()===1?T('boleto','ticket'):T('boletos','tickets')}</span><span>${fmt(r.cost)} ${CA} = 1 ${T('boleto','ticket')}</span></div>
    <div class="cc-pb"><i style="width:${pc}%"></i></div><small class="cc-topn">${fmt(Math.min(s.cacao||0,r.cost))} / ${fmt(r.cost)} ${CA} · ${T('máximo 20 boletos, hasta el 29 de enero','max 20 tickets, until January 29')}</small>
    <button type="button" class="cc-cta${can?' go':''}" data-rd="${esc(r.id)}" ${can?'':'disabled'}>${can?'🎟️ '+T('Comprar boleto','Buy ticket'):`${T('Llevas','You have')} ${pc}%`}</button></div>`})():''}
+  ${window.HSBol?'<div id="ccWays" style="margin:12px 0"></div>':''}
   <div class="cc-rw">${rw.map(r=>{const pc=Math.min(100,Math.round((s.cacao||0)/r.cost*100)),can=(s.cacao||0)>=r.cost&&s.real_on&&(r.stock==null||r.stock>0);
    return `<div class="cc-rwi"><img src="${esc(r.img||IMG+'cacao_big.webp')}" alt="" loading="lazy"><div><b>${esc(EN()?r.name_en||r.name:r.name)}</b><span>${esc(EN()?r.descr_en||r.descr:r.descr)}</span>
    <div class="cc-pb"><i style="width:${pc}%"></i></div><small>${fmt(Math.min(s.cacao||0,r.cost))} / ${fmt(r.cost)} ${CA}${r.stock!=null&&r.stock<=0?' · '+T('agotado','sold out'):''}</small></div>
@@ -215,7 +216,7 @@ async function shop(tab){if(!logged())return needAcc();if(!ST)await load();const
   body=os.length?`<ul class="cc-list ord">${os.map(o=>`<li class="${o.new?'new':''}"><span><b>${esc(rn(o.reward))}</b><small>${new Date(o.at).toLocaleDateString(EN()?'en-US':'es-HN')} · ${fmt(o.cost)} ${CA}${o.note?' · '+esc(o.note):''}</small></span><b class="ost ${o.status}">${(SN[o.status]||[o.status,o.status])[EN()?1:0]}</b></li>`).join('')}</ul>`
    :`<p class="cc-lead">${T('Todavía no tienes pedidos.','No orders yet.')}</p>`;
   if(os.some(o=>o.new))rpc('fichas_seen',{what:'orders'}).then(()=>{(ST.orders||[]).forEach(o=>o.new=false)}).catch(()=>{})}
- const sh=sheet(top+body,'shop');
+ const sh=sheet(top+body,'shop');try{const wy=document.getElementById('ccWays');if(wy&&window.HSBol)HSBol.ways(wy)}catch(e){}
  sh.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pop();shop(b.dataset.t)});const tcb=$('ccToC');if(tcb)tcb.onclick=()=>{pop();toCacao()};
  sh.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{pop();redeem((s.rewards||[]).find(r=>r.id===b.dataset.rd))});
  sh.querySelectorAll('[data-buy]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await rpc('fichas_buy',{item:b.dataset.buy});sx('buy');G()&&G().confetti();toast(T('¡Es tuyo! ✨','It\'s yours! ✨'),1);await load();try{window.HSPet&&HSPet.reload&&HSPet.reload()}catch(e){}shop('app')}catch(e){toast(errTxt(e));b.disabled=false}});

@@ -376,3 +376,9 @@ window.HS_EN_RX.unshift(
 [/^(\d+) cacao$/,(m,a)=>`${a} cacao`],
 [/^Te faltan (\d+) de cacao\. Junta tokens y cámbialos por cacao 🔄$/,(m,a)=>`You need ${a} more cacao. Collect tokens and exchange them for cacao 🔄`]
 );
+
+/* más formas de ganar boletos (23_fotos_boletos_dorados.sql): el resto del texto nuevo va en js/boletos.js con T(es,en) */
+Object.assign(window.HS_EN,{
+"Las cajas se abren solo con tokens ganados gratis jugando, nunca con dinero.":"Boxes are opened only with tokens earned for free by playing, never with money.",
+"Sale un objeto para Colmillín o, muy rara vez, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.":"You get an item for Colmillín or, very rarely, a golden ticket. If you already had the item, it turns into tokens."
+});

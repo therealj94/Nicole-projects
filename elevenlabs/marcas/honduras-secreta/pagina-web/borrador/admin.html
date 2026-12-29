@@ -147,6 +147,15 @@ nav.tabs button{flex:none;scroll-snap-align:start}
 .ph .ac{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}.ph .ac .btn{flex:1;min-height:38px;padding:0 10px;font-size:14px;justify-content:center}
 .btn.ok{background:#e3f3e5;color:#0b6a1a;box-shadow:none}.btn.no{background:#fde8e8;color:#b3262a;box-shadow:none}
 .pi-in{width:86px;min-height:36px;border-radius:10px;border:2px solid var(--grid);padding:0 8px}
+
+.fot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.fot{border:1px solid var(--grid);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.fot .im{aspect-ratio:4/3;background:#111 center/contain no-repeat;cursor:zoom-in;display:grid;place-items:center;color:#fff;font-size:13px}
+.fot .tx{padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:3px}.fot .tx span{color:var(--text-secondary);font-size:12.5px}
+.fot .ac{display:flex;gap:6px;padding:0 10px 12px;flex-wrap:wrap}.fot .ac .btn{flex:1;min-height:40px;justify-content:center}
+.fot .perm{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800}
+.fot-f .fot-ck{flex-direction:row;align-items:center;gap:8px;align-self:center}.fot-f .fot-ck input,.fot .perm input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.fot-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-items:end}.fot-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800}
 #phZoom{padding:0;border:0;background:#000;max-width:96vw;max-height:92vh}#phZoom img{display:block;max-width:96vw;max-height:92vh}
 
 /* solicitudes de aliados */
@@ -223,6 +232,7 @@ nav.tabs button{flex:none;scroll-snap-align:start}
    <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
    <button role="tab" data-t="games" aria-selected="false">🎮 Juegos</button>
    <button role="tab" data-t="cacao" aria-selected="false">🍫 Tokens y cacao <span class="pill r" id="ccBadge" hidden></span></button>
+   <button role="tab" data-t="fot" aria-selected="false">📸 Fotos de usuarios <span class="pill r" id="fotBadge" hidden></span></button>
    <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
    <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
   </nav>
@@ -435,6 +445,31 @@ nav.tabs button{flex:none;scroll-snap-align:start}
     <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div><p class="note">Válido = entró con el código, no está marcado 🚩 y terminó al menos 1 partida validada. Cada 10 válidos = 1 boleto directo al Giveaway (máximo 6, aparte de los 20). El tope de 2 amigos por semana solo aplica a tokens y cacao.</p></div>
     <div class="card"><h2>Referidos recientes</h2><div id="ccRefL" style="max-height:420px;overflow:auto"></div><p class="note">🚩 = marcado (mismo teléfono o sospechoso): no recibe premios.</p></div>
    </div>
+  </section>
+  <section class="view" id="v-fot">
+   <div class="kpis" id="fotK"></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📸 Honduras en fotos: por revisar</h2><select id="fotSt"><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option></select></div>
+    <div id="fotList" class="fot-list"></div>
+    <p class="note">Aprueba solo fotos de <b>comida hondureña</b> o de <b>lugares de Honduras</b>, <b>sin personas, sin niños y sin datos personales</b> (placas, direcciones, nombres). Cada foto aprobada da 1 sello 📸 y el cacao de abajo; cada 5 sellos el servidor entrega 1 boleto directo al sorteo de Roatán. Las fotos son privadas: solo las ve la persona y la administración. Las rechazadas se pueden borrar para siempre.</p></div>
+   <div class="grid">
+    <div class="card"><h2>📸 Ajustes de fotos</h2><form id="fotF" class="fot-f">
+     <label>Sellos por boleto<input name="per" type="number" min="1" max="50" required></label>
+     <label>Máximo de boletos por fotos<input name="max" type="number" min="0" max="20" required></label>
+     <label>Fotos por día y persona<input name="day" type="number" min="1" max="20" required></label>
+     <label>Cacao por foto aprobada<input name="cacao" type="number" min="0" max="500" required></label>
+     <label class="fot-ck"><input type="checkbox" name="on"> Subir fotos abierto</label></form>
+     <p class="note">Por defecto: 5 sellos = 1 boleto, máximo 4 boletos, 3 fotos por día, 20 cacao por foto.</p></div>
+    <div class="card"><h2>🎟️ Boleto dorado</h2><form id="golF" class="fot-f">
+     <label>1 de cada … partidas validadas<input name="game_n" type="number" min="1" max="100000" required></label>
+     <label>1 de cada … cajas misteriosas<input name="box_n" type="number" min="1" max="100000" required></label>
+     <label>Máximo por día y persona<input name="day" type="number" min="0" max="10" required></label>
+     <label>Máximo en total por persona<input name="max" type="number" min="0" max="20" required></label>
+     <label class="fot-ck"><input type="checkbox" name="on"> Boletos dorados activos</label></form>
+     <p class="note">Por defecto: 1 de cada 120 partidas (Vuelo, Atrapa, Memoria, Trivia, Modo Reto y ¡Cruzá!), 1 de cada 150 cajas, máximo 1 al día y 5 en total. El servidor decide al empezar cada partida si aparece y lo valida al reclamarlo. <b>1</b> = aparece siempre (solo para pruebas).</p>
+     <div id="golSt"></div></div>
+   </div>
+   <div class="card"><div class="row"><button class="btn" id="fotSave" type="button">Guardar ajustes</button><button class="btn" id="fotDef" type="button">Volver a los valores por defecto</button><span class="note" id="fotMsg"></span></div>
+    <p class="note">Los boletos de fotos (máx. 4) y dorados (máx. 5) van aparte del máximo de 20 (nivel, misiones, juegos y cacao) y de los 6 de referidos: máximo total por persona 35. Solo hasta el cierre del Giveaway (29 de enero, 11:59 p. m.).</p></div>
   </section>
   <section class="view" id="v-cup">
    <div class="card">
@@ -1007,6 +1042,40 @@ async function publishAli(a,urls){const main=(a.photos||[]).find(p=>p.main);let 
    const {data:fu,error:e2}=await SB.rpc('admin_ally_publish',{aid:a.id,oid});if(e2)throw e2;
    await loadAli();setTimeout(()=>alert(`✓ "${fd.name}" ya está visible en la app.${fu?`\nGratis hasta: ${new Date(fu+'T12:00:00').toLocaleDateString('es-HN',{day:'numeric',month:'long',year:'numeric'})}`:''}`),50)});
  $('dOk').textContent='Publicar';$('dlg').addEventListener('close',()=>{$('dOk').textContent='Guardar'},{once:true})}
+/* ---------- 📸 Fotos de usuarios y 🎟️ boleto dorado (23_fotos_boletos_dorados.sql) ---------- */
+const FOT_DEF={fotos:{on:true,per:5,max:4,day:3,cacao:20},gold:{on:true,game_n:120,box_n:150,day:1,max:5}};
+const GKIND={vuelo:'Vuelo',atrapa:'Atrapa',memoria:'Memoria',trivia:'Trivia',cruza:'¡Cruzá!',caja:'Caja misteriosa'};
+function fotFill(c){const a=$('fotF').elements,b=$('golF').elements;['per','max','day','cacao'].forEach(k=>a[k].value=c.fotos[k]);a.on.checked=c.fotos.on!==false;
+ ['game_n','box_n','day','max'].forEach(k=>b[k].value=c.gold[k]);b.on.checked=c.gold.on!==false}
+async function loadFot(){const {data:A,error}=await SB.rpc('bol_admin');if(error){$('fotK').innerHTML=`<p class="note">${esc(error.message)}</p>`;return}
+ const P=A.photos||{},K=A.tickets||{};$('fotBadge').hidden=!P.pending;$('fotBadge').textContent=P.pending||'';
+ $('fotK').innerHTML=[['Fotos por revisar',P.pending,'#ec7a0e'],['Aprobadas',P.approved,'#41924a'],['Rechazadas (sin borrar)',P.rejected,'#cb194e'],['Personas que subieron',P.people,'#2a9fd8'],['Boletos por fotos',K.fotos,'#8a3fa8'],['Boletos dorados',K.dorado,'#f4b10e'],['Dorados hoy',A.gold_today,'#1e589d']]
+  .map(([l,v,c])=>`<div class="kpi" style="--k:${c}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
+ fotFill({fotos:A.fotos,gold:A.gold});const gb=A.gold_by||{};$('golSt').innerHTML=Object.keys(gb).length?`<p class="note">Entregados: ${Object.entries(gb).map(([k,v])=>`${GKIND[k]||k} ${v}`).join(' · ')}</p>`:'<p class="note">Todavía no sale ningún boleto dorado.</p>';
+ loadFotList()}
+async function loadFotList(){const el=$('fotList');el.innerHTML='<p class="note">Cargando…</p>';const {data,error}=await SB.rpc('admin_photos',{st:$('fotSt').value});
+ if(error){el.innerHTML=`<p class="note">${esc(error.message)}</p>`;return}const L=data||[];if(!L.length){el.innerHTML='<p class="empty">No hay fotos aquí. 🎉</p>';return}
+ const paths=L.filter(x=>!x.deleted).map(x=>x.path);let urls={};if(paths.length){const {data:sg}=await SB.storage.from('fotos').createSignedUrls(paths,3600);(sg||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ el.innerHTML=L.map(x=>{const u=urls[x.path];return `<div class="fot"><div class="im" data-z="${esc(u||'')}" style="${u?`background-image:url('${esc(u)}')`:''}">${u?'':'Foto borrada'}</div>
+  <div class="tx"><b>${x.cat==='comida'?'🍽️ Comida':'🏞️ Lugar'}${x.title?' · '+esc(x.title):''}${x.city?' · '+esc(x.city):''}</b>${x.idea?`<span>🎯 Reto: ${esc(x.idea)}</span>`:''}
+   <span>👤 ${esc(x.nick||'—')} · ${esc(x.name||'Sin nombre')} · ${esc(x.email||'')}</span><span>Nivel ${x.lvl} · 📸 ${x.sellos} sellos · ❌ ${x.rech} rechazadas · 🎟️ ${x.tk} boletos por fotos</span><span>${dt(x.at)}</span>
+   <label class="perm"><input type="checkbox" disabled ${x.share_ok?'checked':''}> Permiso para mostrar (lo aceptó la persona; no hay galería todavía)</label>
+   ${x.status!=='pending'?`<span>${x.status==='approved'?`<span class="pill g">Aprobada · +${x.cacao} cacao</span>`:'<span class="pill r">Rechazada</span>'} ${esc(x.note||'')}</span>`:''}</div>
+  <div class="ac">${x.status==='pending'?`<button class="btn ok" data-fok="${x.id}">✓ Aprobar</button><button class="btn no" data-fno="${x.id}">✕ Rechazar</button>`:''}${x.status==='rejected'&&!x.deleted?`<button class="btn" data-fdel="${x.id}">🗑 Borrar foto</button>`:''}</div></div>`}).join('');
+ el.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{if(!d.dataset.z)return;$('phZoom').querySelector('img').src=d.dataset.z;$('phZoom').showModal()});
+ el.querySelectorAll('[data-fok],[data-fno]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.fok,id=+(b.dataset.fok||b.dataset.fno);let why=null;
+  if(!ok){why=prompt('Motivo del rechazo (lo verá la persona):','La foto debe mostrar solo comida o un lugar de Honduras, sin personas ni datos personales.');if(why===null||!why.trim())return}
+  b.disabled=true;const {data:r,error}=await SB.rpc('admin_photo_decide',{pid:id,ok,why});if(error){alert(error.message);b.disabled=false;return}
+  if(ok&&r&&r.tickets&&r.tickets.length)alert(`🎟️ Con esta foto la persona juntó ${r.info.per*r.info.n} sellos y ganó el boleto ${r.tickets.join(', ')}.`);loadFot()});
+ el.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar esta foto rechazada para siempre?'))return;b.disabled=true;
+  const {data:r,error}=await SB.rpc('admin_photo_delete',{pid:+b.dataset.fdel});if(error){alert(error.message);b.disabled=false;return}
+  const {error:e2}=await SB.storage.from('fotos').remove([r.path]);if(e2)alert(e2.message);loadFot()})}
+$('fotSt').onchange=loadFotList;
+async function fotSave(c){$('fotMsg').textContent='Guardando…';const {error}=await SB.rpc('bol_admin_save',{fotos:c.fotos,gold:c.gold});$('fotMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)loadFot()}
+$('fotSave').onclick=()=>{const a=$('fotF').elements,b=$('golF').elements;fotSave({fotos:{on:a.on.checked,per:+a.per.value,max:+a.max.value,day:+a.day.value,cacao:+a.cacao.value},gold:{on:b.on.checked,game_n:+b.game_n.value,box_n:+b.box_n.value,day:+b.day.value,max:+b.max.value}})};
+$('fotDef').onclick=()=>{if(confirm('¿Volver a los valores por defecto de fotos y boletos dorados?'))fotSave(FOT_DEF)};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t="fot"]'))loadFot()});
+SB.rpc('bol_admin').then(({data})=>{if(data&&data.photos){$('fotBadge').hidden=!data.photos.pending;$('fotBadge').textContent=data.photos.pending||''}}).catch(()=>{});
 new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
 document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
 }

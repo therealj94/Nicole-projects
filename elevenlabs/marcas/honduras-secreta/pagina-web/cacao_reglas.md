@@ -1,7 +1,7 @@
 # Tokens y cacao: cómo funciona, fórmulas y reglas oficiales
 
 Este documento cubre "¡Cruzá, Colmillín!", el Modo Reto, los tokens y el cacao de la web app de Honduras Secreta.
-El código está en `supabase/15_cacao.sql`, `16_referidos.sql`, `17_referidos_boletos.sql` y `18_tokens_cacao.sql` (aplicar en ese orden), `borrador/js/cacao.js` y `borrador/css/cacao.css`.
+El código está en `supabase/15_cacao.sql`, `16_referidos.sql`, `17_referidos_boletos.sql` y `18_tokens_cacao.sql` (aplicar en ese orden; después `19_sin_topes.sql`, `20_precios.sql`, `21_invitar.sql` y `23_fotos_boletos_dorados.sql`), `borrador/js/cacao.js` y `borrador/css/cacao.css`.
 
 ## 1. La idea en simple
 
@@ -152,13 +152,20 @@ Todo lo que antes daba monedas o fichas: premio del día, bienvenida, episodios,
 - **Boletos del Giveaway por referidos** (`17_referidos_boletos.sql`): cada 10 amigos válidos (entró con tu código, no comparte teléfono contigo y terminó al menos 1 partida validada por el servidor) dan 1 boleto que entra directo al sorteo de Roatán, hasta 6, aparte del máximo de 20 (total 26). El tope semanal de 2 amigos aplica solo a tokens y cacao, no a este conteo. Se entrega automático, una sola vez por tramo, hasta el 29 de enero a las 11:59 p. m. hora de Honduras, con aviso push y en la app.
 - **Recordatorio:** quien invita puede mandar un aviso push a un amigo que todavía no juega: 1 vez cada 24 h por amigo, máximo 10 al día, solo si el amigo tiene avisos activados.
 
+- **Honduras en fotos** (`23_fotos_boletos_dorados.sql`): cada foto aprobada de comida o de un lugar de Honduras da **20 cacao** y 1 sello 📸; cada 5 sellos dan 1 boleto directo al sorteo de Roatán (máximo 4, aparte de los 20). Máximo 3 fotos por día. Se ajusta en el panel → 📸 Fotos de usuarios.
+
+### Boleto dorado escondido
+- En Vuelo, Atrapa, Memoria, Trivia, Modo Reto y ¡Cruzá! el servidor decide al empezar cada partida si aparece un boleto dorado (por defecto 1 de cada 120 partidas). Se reclama solo si el servidor validó la partida (en ¡Cruzá!, al llegar a la casilla del boleto; en Trivia, acertando la pregunta bonus dorada).
+- En la caja misteriosa hay una rareza nueva, **Boleto dorado** (por defecto 1 de cada 150 cajas). La caja se abre con los mismos tokens de siempre, ganados gratis; nunca con dinero.
+- Máximo 1 boleto dorado al día y 5 en total por persona, directo al sorteo, aparte de los 20. Se ajusta en el panel → 📸 Fotos de usuarios → Boleto dorado.
+
 ## 6. En qué se gasta
 
 **Premios de verdad (cacao):**
 
 | Premio | Cacao | Existencias | Máximo por persona |
 |---|---|---|---|
-| **Boleto para el sorteo del viaje a Roatán (premio top)** | **3000** | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos: 26 en total), hasta el 29 de enero |
+| **Boleto para el sorteo del viaje a Roatán (premio top)** | **3000** | sin límite | hasta 20 boletos por persona (más hasta 6 por referidos, 4 por fotos y 5 dorados: 35 en total), hasta el 29 de enero |
 | Peluche de Colmillín | 1500 | 20 | 1 |
 | Llavero o pin | 800 | 50 | 2 |
 | Stickers de Colmillín | 300 | 100 | 5 |
@@ -210,8 +217,9 @@ Para pedir premios de verdad se exige un inicio de sesión hecho en los últimos
 1. **Sin compra.** Los tokens y el cacao no se venden ni se compran con dinero real. Se reciben gratis usando la app. No se necesita comprar nada para participar ni para ganar.
 2. **Naturaleza.** Los tokens sirven para jugar dentro de la app, cuidar a Colmillín y comprar premios digitales de la app. El cacao sirve para pedir premios físicos de bajo valor que Honduras Secreta regala y descuentos en la tienda. Ninguno tiene valor en dinero, no se reembolsa y no se puede transferir ni vender.
 3. **Cómo se gana el cacao.** Guardando en ¡Cruzá, Colmillín! (según las casillas avanzadas y con máximo por partida), cumpliendo retos de habilidad, viendo episodios, con misiones, racha diaria, niveles, logros, metas semanales, invitando amigos activos y **cambiando tokens por cacao** (en una sola dirección, con la tasa y el máximo semanal que muestra la app; hoy 10 tokens = 1 cacao, hasta 150 cacao por semana). En resumen: juntas tokens, los cambias por cacao y con 1500 cacao sacas un boleto para el viaje a Roatán. Las cantidades vigentes se muestran en la app y en este documento.
-4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona (contando los que tienes guardados y los que ya metiste al sorteo; los hasta 6 por referidos van aparte) y la fecha de cierre del Giveaway (29 de enero de 2027, 11:59 p. m. hora de Honduras). El viaje del Giveaway (sorteo de viaje a Roatán: ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto) también se puede ganar sin cacao, llegando al nivel 15 con Colmillín o invitando amigos.
-5. **Boletos por referidos.** Cada 10 amigos que se registran con tu código, no usan un teléfono tuyo y terminan al menos 1 partida validada por el servidor dan 1 boleto que entra automáticamente al sorteo de Roatán. Máximo 6 boletos por referidos, aparte del máximo de 20; en total, máximo 26 boletos por persona. Solo cuentan los amigos hasta el cierre (29 de enero de 2027, 11:59 p. m. hora de Honduras). Las cuentas repetidas, falsas o desde el mismo teléfono no cuentan y pueden anularse.
+4. **Premios.** Stickers, llavero o pin, boleto extra para el Giveaway y peluche, mientras haya existencias. Los precios en cacao pueden cambiar y se muestran antes de canjear. El boleto extra respeta el máximo de 20 boletos por persona (contando los que tienes guardados y los que ya metiste al sorteo; los hasta 6 por referidos, 4 por fotos y 5 dorados van aparte) y la fecha de cierre del Giveaway (29 de enero de 2027, 11:59 p. m. hora de Honduras). El viaje del Giveaway (sorteo de viaje a Roatán: ferry ida y vuelta, 3 días y 2 noches de hotel con desayuno incluido, y transporte ida y vuelta al aeropuerto) también se puede ganar sin cacao, llegando al nivel 15 con Colmillín o invitando amigos.
+5. **Boletos por referidos.** Cada 10 amigos que se registran con tu código, no usan un teléfono tuyo y terminan al menos 1 partida validada por el servidor dan 1 boleto que entra automáticamente al sorteo de Roatán. Máximo 6 boletos por referidos, aparte del máximo de 20; en total, contando fotos y boletos dorados, máximo 35 boletos por persona. Solo cuentan los amigos hasta el cierre (29 de enero de 2027, 11:59 p. m. hora de Honduras). Las cuentas repetidas, falsas o desde el mismo teléfono no cuentan y pueden anularse.
+5b. **Boletos por fotos y boletos dorados.** Cada foto aprobada de comida o de un lugar de Honduras (sin personas, sin niños y sin datos personales) da 1 sello; cada 5 sellos dan 1 boleto directo al sorteo, hasta 4. Los boletos dorados aparecen al azar en los juegos y en la caja misteriosa; el servidor decide si aparecen y valida cada uno; máximo 1 al día y 5 en total. Las fotos son privadas y la administración puede rechazarlas o borrarlas. Los valores vigentes se muestran en la app.
 6. **Números de boleto y sorteo.** Cada boleto tiene un número único al azar (por ejemplo HS-482193) generado por el servidor; nadie lo elige y no se repite. Cada persona ve sus números en "Mis boletos". El sorteo lo hace la administración en el servidor, con aleatoriedad segura, después del cierre: 1 ganador y 2 suplentes (personas distintas) entre todos los boletos del Giveaway, cada boleto con la misma oportunidad. El resultado (fecha, total de boletos y números ganadores) se guarda una sola vez; si hubiera que repetirlo, queda registrado con el motivo.
 7. **Edad y permiso de un adulto.** Los menores juegan con permiso de su madre, padre o tutor. Cada canje de un premio físico lo confirma un adulto con la contraseña de la cuenta, su nombre, teléfono y la dirección de entrega. El adulto declara ser mayor de edad y responsable de la cuenta. Estos datos solo los ve el equipo de Honduras Secreta para entregar el premio.
 8. **Verificación.** El equipo revisa cada pedido antes de enviarlo. Las partidas que el servidor no puede validar no cuentan. Ante trampas, cuentas repetidas o abuso, Honduras Secreta puede anular saldos y pedidos.
