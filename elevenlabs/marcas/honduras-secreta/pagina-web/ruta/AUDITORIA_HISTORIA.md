@@ -27,3 +27,6 @@ Pedido de la usuaria: "audita desde principio que cuenta la primera parte hasta 
 
 ## Rosa: segunda grabación
 `/root/.claude/uploads/dd5b2fc2-184e-5514-b789-f8432119b327/b4e49a67-212566.mp4`: 10,4 s, original, **sin música ni narrador**, volumen bajo (−32 dB). Es la fuente principal del jade y del cierre; la otra solo si hace falta más largo. **Aparece un niño junto a ella:** encuadrar solo a Rosa (recorte vertical) para que él no salga; el permiso es de Rosa. No usar ninguna imagen generada de ella.
+
+## Aprobado por la usuaria
+"Si, animar los 13 cuadros y mejora ambos lugares y hacer la 3ra ciudad, otro agente empezar a armar." Los 13 cuadros van a animación (corrigiendo antes la "H" del cuadro 2). El Corazón tiene **6 pedazos**: Oak Ridge, Copán, La Mosquitia, costa garífuna, Tegucigalpa e Isla del Tigre (del 4 al 6 siguen siendo propuesta). El tercer lugar, **La Mosquitia**, lo arma un equipo aparte en `ruta/mosquitia/`; sus cuadros se aprueban antes de animar.
