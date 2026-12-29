@@ -2,13 +2,17 @@
    segs[t] = segundo del video donde empieza (y punto de control) · peligros: t = segundo en que Colmillín llega, x = metros a los lados,
    lv 0 en todos los niveles · 1 desde Aventurero · 2 solo Leyenda. auto: qué se reparte solo en un tramo sin lista propia y cada cuántos segundos por nivel */
 export default {
- clave:'hsg_ruta3',portada:'img/ruta/inicio_oak.webp',
- /* medido con 120 carreras simuladas (CONTRATO_V2.md); falta confirmarlo con personas */medido:{explorador:{gz:150000,jade:140000,med:[0,8000,8300,8500],est:3000},aventurero:{gz:140000,jade:128000,med:[0,9300,9700,10050],est:4500},leyenda:{gz:130000,jade:120000,med:[0,10500,11100,11450],est:6000}},m:null,heroe:'colm_tabla',rival:'chat_bote',titulo:['Oak Ridge','Oak Ridge'],lugar:'Roatán, Honduras',rotulo:.3,
+ clave:'hsg_ruta3',lug:'oak',mis:'1-1',portada:'img/ruta/inicio_oak.webp',
+ /* medido con 192 carreras simuladas (CONTRATO_V2.md); las cinco postales suman 1000 puntos; falta confirmarlo con personas */medido:{explorador:{gz:150000,jade:140000,med:[0,8400,8900,9500],est:3000},aventurero:{gz:140000,jade:128000,med:[0,9700,10300,11050],est:4500},leyenda:{gz:130000,jade:120000,med:[0,10900,11700,12450],est:6000}},m:null,heroe:'colm_tabla',rival:'chat_bote',titulo:['Oak Ridge','Oak Ridge'],lugar:'Roatán, Honduras',rotulo:.3,
  intro:['Don Guazalo se lleva el pedazo de jade. Sin él, Oak Ridge pierde sus colores. ¡Seguí la luz verde!','Don Guazalo is taking the piece of jade. Without it, Oak Ridge loses its colors. Follow the green light!'],
  logro:['Con tus chispas de jade, este lugar recuperó su color. Don Guazalo sigue adelante: lo lograste','Your jade sparks gave this place its colour back. Don Guazalo is still ahead: you did it'],
  entero:{logro:['Oak Ridge recuperó su color','Oak Ridge has its colour back']},
  cines:{inicio:[['oak_prologo'],['oak_robo']],cortina:[['oak_cortina']],naufrago:[['oak_naufrago']],final:[['oak_olla'],['oak_voz'],['oak_color']],pierde:[['oak_pierde']]},
- musica:'piratas',descubre:/^$/,
+ musica:'piratas',descubre:/^m1_(lancha|pilotes|corredor|mangle|arrecife)$/,
+ /* escondites, en el mismo orden que las listas del servidor: tramo, segundo, lado (−1 izquierda, 1 derecha) y altura en el aire */
+ esconde:{oro:[['canales',6,-1],['canales',21,1],['boca',8,1],['manglar',11,-1],['arrecife',14,1],['vuelo',13,1,-.7]],cofre:[['canales',13,1],['manglar',17,-1],['arrecife',17,-1],['vuelo',20,-1,-1.5]]},
+ postales:{hoja:'postales_oak',n:5,L:[['m1_lancha','canales',4.6,1],['m1_pilotes','canales',11.9,-1],['m1_corredor','canales',19.8,-1],['m1_mangle','manglar',6.6,1],['m1_arrecife','arrecife',6,1]]},
+ metas:[{id:'o11_sin_caer',es:'Llegá sin caerte',en:'Finish without falling',f:R=>!R.cai&&!R.der},{id:'o11_aros',es:'Pasá por 6 aros de viento',en:'Fly through 6 wind rings',f:R=>(R.L.aro||[0])[0]>=6},{id:'o11_rayo',es:'Usá el rayo 3 veces',en:'Use the bolt 3 times',f:R=>R.tu>=3},{id:'o11_marcas',es:'Encontrá las tres marcas del náufrago',en:'Find all three castaway marks',secret:1,f:R=>(R.mar||0)>=3}],
  orden:['llegada','canales','boca','manglar','arrecife','vuelo','bahia'],jefe:{id:'bahia'},
  amb:{llegada:'viento_loop',canales:'muelle_loop',boca:'manglar_loop',manglar:'pirata_manglar_loop',arrecife:'olas_loop',vuelo:'viento_loop',bahia:'olas_loop'},
  mus:{llegada:'pueblo',canales:'pueblo',boca:'pueblo',arrecife:'arrecife',vuelo:'pueblo',bahia:'caza'},

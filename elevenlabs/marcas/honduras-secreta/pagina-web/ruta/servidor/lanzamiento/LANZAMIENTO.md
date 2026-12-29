@@ -5,12 +5,14 @@
 
 ## Antes: el juego tiene que estar listo
 Lo hace el equipo del juego; sin esto no se aplica nada.
-- [ ] `m:'1-1'` en `ruta3-oakridge.js` y `m:'2-1'` en `ruta4-copan.js` (hoy `null`), en una versión preparada pero sin publicar.
-- [ ] `juegos.js` abre el juego nuevo para todos. **Hoy, al encender, abriría la primera versión (`ruta.js`)**: solo la dirección con `?ruta=3` abre la nueva. `?ruta=2` debe abrir la nueva o quitarse.
-- [ ] Cómo se pasa de Oak Ridge a Copán dentro del juego, sin escribir direcciones.
-- [ ] El juego nuevo no tiene modo infinito. Los retos y el juego `ruta` del servidor eran de la primera versión: no ofrecerlos.
-- [ ] Copiar en `medido` los números de `CONTRATO_V2.md`.
+- [x] Misión real: los mapas traen `mis:'1-1'` y `mis:'2-1'`, que solo se usan cuando `ruta_state` responde `on: true`. Con el interruptor apagado, el enlace oculto no crea partidas ni entrega nada.
+- [x] `juegos.js` abre el juego nuevo. La primera versión solo queda en `?ruta=1` mientras el interruptor esté apagado.
+- [x] Paso de Oak Ridge a Copán: botón al terminar y mapa "El viaje", con los demás lugares como "Próximamente". Copán pide "Capítulos abiertos" en 2 y Oak Ridge terminado con la cuenta.
+- [x] No se ofrecen retos ni modo infinito.
+- [x] Números de `medido` copiados de `CONTRATO_V2.md`.
 - [ ] Una partida completa de cada lugar en un teléfono de verdad.
+
+La conexión se probó en el navegador con respuestas simuladas: inicio, boleto, cofre, cacao, final con trayectoria, objetivos y postales de Oak Ridge, y el inicio de Copán. No se ha jugado contra el servidor real.
 
 ## Decide la dueña
 1. **Abrir los dos lugares juntos o solo Oak Ridge.** Para solo Oak Ridge: saltar el archivo 2 y dejar capítulos en 1. Copán se agrega otro día con el archivo 2.
@@ -27,12 +29,13 @@ Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corr
 2. Correr `2_copan.sql`. Copán queda cerrado.
 3. Publicar la app con las casillas de arriba. **Primero la base y después la app**: al revés, el juego nuevo se calificaría con los valores viejos.
 4. Panel → Ruta Catracha → "Capítulos abiertos" en **2**, con el interruptor todavía apagado.
-5. Probar con una cuenta, entrando con `?ruta=3`: terminar Oak Ridge y después Copán.
+5. Con permiso de la dueña, panel → **encender** el interruptor. Desde aquí lo ve todo el mundo. No hay prueba con cuenta antes de encender, porque con el interruptor apagado el juego no crea partidas.
+6. **Jugar enseguida una partida real** con una cuenta: terminar Oak Ridge y después Copán.
    - La carrera debe salir en el ranking. Si no sale, el juego no mandó la trayectoria.
    - Aparecen medalla, tokens una sola vez y, si toca, el cofre.
    - Copán no debe abrir a quien no terminó Oak Ridge.
-6. Correr `3_corte_ranking.sql`, **una vez y al final**. Así también salen las pruebas de Oak Ridge del paso 5. Las de Copán quedan en su ranking: si estorban, usar "Quitar" en el panel, que esconde a esa persona de todos los rankings de carrera.
-7. Panel → **encender** el interruptor. Desde aquí lo ve todo el mundo.
+   - **Si algo falla, apagar el interruptor** y seguir la sección "Si algo sale mal".
+7. Correr `3_corte_ranking.sql`, **una sola vez**, apenas pase la prueba del paso 6. Quita las marcas viejas de Oak Ridge, y también las que se hayan hecho en esos minutos.
 8. Las primeras horas, mirar en el panel "¿Dónde pierden en este nivel?", las rechazadas y las carreras sin ranking. Los límites se midieron con un jugador simulado; medallas y tiempos se pueden ajustar ahí mismo.
 
 ## Si algo sale mal

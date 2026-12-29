@@ -19,7 +19,9 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2=/[?&]ruta=2\b/.test(location.search),RUTA2V='7',RUTA4=/[?&]ruta=4\b/.test(location.search),RUTA3=RUTA4||/[?&]ruta=3\b/.test(location.search),RUTA3V='11',RUTAQ=RUTA2||RUTA3||/[?&]ruta=1\b/.test(location.search);let RUS=null; /* ?ruta=2: muestra nueva de Oak Ridge (js/ruta2.js) */
+const RUTAV='3',RUTA2V='8',RUTA3V='12',RUTAQ=/[?&]ruta=[1-4]\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':'oak';
+/* el juego que se abre para todos es el de fondo real (js/ruta3.js: Oak Ridge y Copán). La primera versión (js/ruta.js) solo queda en ?ruta=1 y mientras el interruptor esté apagado */
+const rutaVieja=()=>/[?&]ruta=1\b/.test(location.search)&&!(RUS&&RUS.on);
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
 const rutaOn=()=>GAMES.includes(RUTA);if(RUTAQ)GAMES.unshift(RUTA);
 async function loadRuta(){try{RUS=await rpc('ruta_state');if(RUS&&RUS.on&&!rutaOn())GAMES.unshift(RUTA)}catch(e){}return RUS}
@@ -185,7 +187,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
   ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
   <div class="gm-list">${GAMES.map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id);return `<button class="gm-card${g.star?' star':''}" type="button" data-g="${g.id}" style="--k:${g.col}">
    <span class="gm-ci" style="background-image:url('${g.img}')"><span>${g.ic}</span></span><span class="gm-cb"><b>${esc(t(g.name))}</b><span>${esc(t(g.sub))}</span>
-   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b> · ${g.id==='ruta'?`★ <b>${rutaStars()}</b>/15`:`${T('Nivel','Level')} <b>${myLvl(g.id)}</b>/${LVMAX[g.id]}`}</span></span></span>
+   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b> · ${g.id==='ruta'?`★ <b>${rutaStars()}</b>`:`${T('Nivel','Level')} <b>${myLvl(g.id)}</b>/${LVMAX[g.id]}`}</span></span></span>
    ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
    <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
   <div class="gm-rowb"><button class="gm-link" type="button" data-rank="vuelo">📊 ${t('Rankings')}</button>${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
@@ -201,7 +203,7 @@ function sheet(html,cls){const m=$('gmSheet');if(html===false){m.classList.remov
  m.innerHTML=`<div class="gm-sh ${cls||''}">${html}</div>`;m.classList.add('on');m.onclick=e=>{if(e.target===m||e.target.closest('[data-x]')){pop();sheet(false)}}}
 async function ranking(g,per){const tabs=[['all','Histórico'],['week','Semana'],['day','Hoy']];
  const head=`<div class="gm-mh"><b>📊 ${t('Rankings')}</b><button type="button" class="gm-mx" data-x aria-label="${t('Cerrar')}">×</button></div>
-  <div class="gm-seg">${GAMES.map(x=>`<button type="button" data-rg="${x.id}" aria-pressed="${x.id===g}">${x.ic}</button>`).join('')}</div>
+  <div class="gm-seg">${GAMES.filter(x=>x!==RUTA/* tiene su propio ranking adentro */).map(x=>`<button type="button" data-rg="${x.id}" aria-pressed="${x.id===g}">${x.ic}</button>`).join('')}</div>
   <div class="gm-seg">${tabs.map(([k,l])=>`<button type="button" data-rp="${k}" aria-pressed="${k===per}">${t(l)}</button>`).join('')}</div>`;
  sheet(head+`<p class="gm-note c">${t('Cargando…')}</p>`,'rank');
  let d=null;try{d=await rpc('game_board',{g,per,n:50})}catch(e){}
@@ -243,17 +245,17 @@ function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){ni
  try{H().track('game_play',g)}catch(e){}
  cur=({vuelo:Vuelo,atrapa:Atrapa,memoria:Memoria,trivia:Trivia,ruta:Ruta})[g](p,G)}
 /* puente con js/ruta.js: carga el juego 3D al abrirlo y le presta sonido, servidor, resultado y boleto dorado */
-function Ruta(p,G){let real=null,dead=false;music(null);acx();document.body.classList.add('gmRuta');
+function Ruta(p,G){const VIEJA=rutaVieja();let real=null,dead=false;music(null);acx();document.body.classList.add('gmRuta');
  const my={id:'ruta',stop(){dead=true;real&&real.stop();document.body.classList.remove('gmRuta')},pause(){real&&real.pause()},key(e){real&&real.key(e)},back(){return !!(real&&real.back())},get _g(){return real}};
  const fail=m=>{if(dead)return;dead=true;real&&real.stop();document.body.classList.remove('gmRuta');p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_dizzy_h.webp" alt=""><b>${m||T('Tu teléfono no pudo abrir este juego en 3D','Your phone could not open this 3D game')}</b><p>${T('Podés jugar los otros mientras tanto.','You can play the other games meanwhile.')}</p><button type="button" class="gm-cta">${t('Otros juegos')}</button></div>`;p.querySelector('button').onclick=()=>{pop();lobby()}};
- const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:g=>ranking(g,'week'),lobby:()=>lobby(),toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),
+ const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:g=>ranking(g,'week'),lobby:()=>lobby(),abierto:()=>!!(RUS&&RUS.on),capitulos:()=>(RUS&&RUS.chapters)||1,lugar:k=>{LUG=k;play('ruta')},toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),
   warm(){try{warmSnd()}catch(e){}acx()},track(m){try{H().track('ruta_mision',m)}catch(e){}},setPts(n){H().setPts(n)},refresh(){loadState()},goldDue(s){if(goldDue('ruta',s)){GOLD.spawned=true;return true}return false},goldGot,
   oro:d=>{if(BO())setTimeout(()=>BO().celebrate(d),1200)},
   result(G2,res,again,extra){if(dead)return;result(G,res,again,extra)}};
- if((RUTA2||RUTA3)&&!$('ruta2Css')){const l=document.createElement('link');l.id='ruta2Css';l.rel='stylesheet';l.href='css/ruta2.css?v='+RUTA2V;document.head.appendChild(l)}
+ if(!VIEJA&&!$('ruta2Css')){const l=document.createElement('link');l.id='ruta2Css';l.rel='stylesheet';l.href='css/ruta2.css?v='+RUTA2V;document.head.appendChild(l)}
  if(!$('rutaCss')){const l=document.createElement('link');l.id='rutaCss';l.rel='stylesheet';l.href='css/ruta.css?v='+RUTAV;document.head.appendChild(l)}
- p.innerHTML=`<div class="gm-rmsg"${RUTA3?` style="position:absolute;inset:0;color:#fff;background:linear-gradient(#0c18184d,#0c18184d),url(img/ruta/inicio_${RUTA4?'copan':'oak'}.webp?v=${RUTA3V}) center/cover"`:''}><img src="${P}c_happy_h.webp" alt=""><b>${T('Preparando el viaje…','Getting the trip ready…')}</b></div>`;
- (RUTA3?import('./ruta3.js?v='+RUTA3V+(RUTA4?'&m=copan':'')):RUTA2?import('./ruta2.js?v='+RUTA2V):import('./ruta.js?v='+RUTAV)).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(navigator.onLine===false?T('Necesitás conexión para abrir este juego','You need a connection to open this game'):null)});
+ p.innerHTML=`<div class="gm-rmsg"${!VIEJA?` style="position:absolute;inset:0;color:#fff;background:linear-gradient(#0c18184d,#0c18184d),url(img/ruta/inicio_${LUG}.webp?v=${RUTA3V}) center/cover"`:''}><img src="${P}c_happy_h.webp" alt=""><b>${T('Preparando el viaje…','Getting the trip ready…')}</b></div>`;
+ (VIEJA?import('./ruta.js?v='+RUTAV):Promise.all([import('./ruta3.js?v='+RUTA3V+(LUG==='copan'?'&m=copan':'')),RUS||loadRuta()]).then(q=>q[0])).then(M=>{if(dead)return;if(!M.supported())return fail();p.innerHTML='';return M.start(p,G,api)}).then(o=>{if(!o)return;if(dead)o.stop();else{real=o;if(document.hidden)o.pause()}}).catch(e=>{console.warn(e);fail(navigator.onLine===false?T('Necesitás conexión para abrir este juego','You need a connection to open this game'):null)});
  return my}
 
 
@@ -584,6 +586,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(RUTAQ)setTimeout(()=>open('ruta'),900);else if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},get ruta(){return rutaOn()},get rutaReto(){return RUS&&RUS.reto},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
+window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
 boot();
 })();
