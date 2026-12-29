@@ -8,7 +8,7 @@ import json;CF=json.load(open('cfg.json'));LO,HI=CF.get('vel',[6.9,9.4]);TOPE=CF
 FIN=int(os.environ.get('FIN',N-1));kh=(np.load('Hz.npy')[:-1]/2.4)**.6 if os.path.exists('Hz.npy') else np.ones(len(v)) # mas alto = mas rapido en metros, igual a la vista
 vo=gf(np.minimum(np.clip(v,LO*kh,HI*kh),np.interp(i,TOPE[0],TOPE[1])*kh),10,mode='nearest');pos=[0.];
 while pos[-1]<FIN:
-    a=int(pos[-1]);s=float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.35));pos.append(pos[-1]+min(s,CF.get('salto',12) if not isinstance(CF.get('salto'),list) else float(np.interp(pos[-1],*zip(*CF['salto'])))))
+    a=int(pos[-1]);s=float(np.interp(pos[-1],i,vo)/max(np.interp(pos[-1],i,v),.35));pos.append(pos[-1]+min(s,CF.get('salto',12) if not isinstance(CF.get('salto'),list) else float(np.interp(pos[-1],*CF['salto']))))
 pos=np.array(pos);pos*=FIN/pos[-1]
 if 'meta' in CF:  # [[cuadro de origen, cuadro de salida],...]: las uniones caen donde caian en la version publicada
     from scipy.interpolate import PchipInterpolator as PI

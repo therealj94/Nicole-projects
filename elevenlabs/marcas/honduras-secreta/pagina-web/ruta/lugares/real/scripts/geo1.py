@@ -13,6 +13,7 @@ P=np.array([plano(np.load(f'd/{i+1:04d}.npy').astype('f4')) for i in range(N)]);
 from scipy.ndimage import median_filter,gaussian_filter1d
 import json;FJ=json.load(open('cfg.json')).get('fijar',[])
 for a,b in FJ:
+    if a<5 and b>=N-4:continue
     for c in(0,1):
         u,v=(np.median(P[max(0,a-5):a,c]) if a>4 else None),(np.median(P[b:b+5,c]) if b<N-4 else None);u=v if u is None else u;v=u if v is None else v;P[a:b,c]=np.interp(np.arange(a,b),[a-1,b],[u,v])
 m=gaussian_filter1d(median_filter(P[:,0],5,mode='nearest'),1.5,mode='nearest');yh=gaussian_filter1d(median_filter(P[:,1],15,mode='nearest'),6,mode='nearest')

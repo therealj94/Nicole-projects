@@ -63,7 +63,29 @@
     "a": 6876107,
     "b": 2314014
    },
-   "sigue": []
+   "sigue": [
+    {
+     "id": "isl_gu_2"
+    }
+   ]
+  },
+  {
+   "id": "isl_gu_2",
+   "nombre": "Las lomas de pino",
+   "json": "data/ruta_real/isl_gu_2.json",
+   "video": {
+    "a": "vid/ruta_real/isl_gu_2_a.mp4",
+    "b": "vid/ruta_real/isl_gu_2_b.mp4"
+   },
+   "peso": {
+    "a": 14502285,
+    "b": 4814797
+   },
+   "sigue": [
+    {
+     "id": "isl_gu_3"
+    }
+   ]
   },
   {
    "id": "isl_gu_3",
@@ -76,6 +98,70 @@
    "peso": {
     "a": 7045855,
     "b": 2343111
+   },
+   "sigue": []
+  },
+  {
+   "id": "isl_pg_1",
+   "nombre": "La orilla de Punta Gorda",
+   "json": "data/ruta_real/isl_pg_1.json",
+   "video": {
+    "a": "vid/ruta_real/isl_pg_1_a.mp4",
+    "b": "vid/ruta_real/isl_pg_1_b.mp4"
+   },
+   "peso": {
+    "a": 3896138,
+    "b": 1283778
+   },
+   "sigue": [
+    {
+     "id": "isl_pg_2"
+    }
+   ]
+  },
+  {
+   "id": "isl_pg_2",
+   "nombre": "La laguna con bruma",
+   "json": "data/ruta_real/isl_pg_2.json",
+   "video": {
+    "a": "vid/ruta_real/isl_pg_2_a.mp4",
+    "b": "vid/ruta_real/isl_pg_2_b.mp4"
+   },
+   "peso": {
+    "a": 5804461,
+    "b": 1874372
+   },
+   "sigue": [
+    {
+     "id": "isl_pg_3"
+    }
+   ]
+  },
+  {
+   "id": "isl_pg_3",
+   "nombre": "La fogata en la playa",
+   "json": "data/ruta_real/isl_pg_3.json",
+   "video": {
+    "a": "vid/ruta_real/isl_pg_3_a.mp4",
+    "b": "vid/ruta_real/isl_pg_3_b.mp4"
+   },
+   "peso": {
+    "a": 3798415,
+    "b": 1268821
+   },
+   "sigue": []
+  },
+  {
+   "id": "isl_ut_1",
+   "nombre": "El canal del manglar",
+   "json": "data/ruta_real/isl_ut_1.json",
+   "video": {
+    "a": "vid/ruta_real/isl_ut_1_a.mp4",
+    "b": "vid/ruta_real/isl_ut_1_b.mp4"
+   },
+   "peso": {
+    "a": 6213055,
+    "b": 2075792
    },
    "sigue": []
   }
