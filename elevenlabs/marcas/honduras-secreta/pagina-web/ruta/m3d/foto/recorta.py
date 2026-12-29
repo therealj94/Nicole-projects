@@ -8,7 +8,7 @@ def recorta(im, lo=.10, hi=.62):
     f = im.astype(np.float32)/255; h, w = f.shape[:2]; m = 10; b = np.concatenate([f[:m].reshape(-1, 3), f[-m:].reshape(-1, 3), f[:, :m].reshape(-1, 3), f[:, -m:].reshape(-1, 3)]); V = np.median(b, 0)
     ex = f[..., 1]-np.maximum(f[..., 0], f[..., 2]); e0 = V[1]-max(V[0], V[2]); a = 1-np.clip((ex/e0-lo)/(hi+.28-lo), 0, 1)
     # lo de adentro es macizo: el verde de las plumas no abre huecos salvo que sea verde de fondo de verdad
-    fondo = (ex/e0 > .80).astype(np.uint8); cerca = cv2.dilate(fondo, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))); a = np.where(cerca > 0, a, 1.)
+    fondo = (ex/e0 > .80).astype(np.uint8); cerca = cv2.dilate(fondo, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))); a = np.where((cerca > 0) | (ex/e0 > .32), a, 1.)
     n, lab, st, _ = cv2.connectedComponentsWithStats((a > .5).astype(np.uint8)); 
     if n > 1: g = 1+np.argmax(st[1:, 4]); ok = cv2.dilate((lab == g).astype(np.uint8), np.ones((7, 7))); a = a*ok
     c = (f-(1-a[..., None])*V)/np.maximum(a[..., None], .12); c = np.clip(c, 0, 1); tope = np.maximum(c[..., 0], c[..., 2]); borde = cv2.dilate((a < .98).astype(np.uint8), np.ones((5, 5))) > 0
