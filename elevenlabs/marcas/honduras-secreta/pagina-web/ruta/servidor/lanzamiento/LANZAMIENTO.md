@@ -4,12 +4,12 @@
 | Paso | Estado (hora UTC) |
 |---|---|
 | Archivos 1, 2 y 3 | Aplicados antes de las 21:57 |
-| App | v16 en vivo (`hs-v83`) |
+| App | v16 (`hs-v83`) al lanzar; v17 (`hs-v84`) desde las 22:16 |
 | "Capítulos abiertos" en 3 e interruptor encendido | Hecho antes de las 21:57 |
 | Prueba del servidor en vivo con cuenta temporal | Bien, 22:04 a 22:12. Los tres lugares pagaron una vez y salieron en el ranking; repetir pagó 0; abrieron los tres cofres. Cuenta borrada, sin rastro |
 | Primera persona real | Terminó Oak Ridge a las 22:07 y salió en el ranking |
-| Partida completa en el navegador | Pendiente, sobre la v17 |
-| Archivo 4 (corte del ranking) | Pendiente |
+| Partida completa en el navegador, v17 y cuenta temporal | Bien, 22:18 a 22:28. Los tres lugares seguidos, con pago, cofre y ranking. Cuenta borrada, sin rastro |
+| Archivo 4 (corte del ranking) | Corrido una vez a las 22:28. Guardó 3 marcas y 4 carreras viejas; las nuevas se quedaron |
 
 | Lugar | Misión | Enlace oculto | Archivo | Estado al 29 de diciembre |
 |---|---|---|---|---|
