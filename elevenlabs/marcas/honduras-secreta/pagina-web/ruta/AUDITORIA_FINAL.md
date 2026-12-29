@@ -1,19 +1,29 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-29 de diciembre de 2026. Revisada la v16 (hs-v83), rama local `ruta-trabajo-local`, copias `8b10218`, `e8df6b7` y `b2f00e0`. No está publicada.
+29 de diciembre de 2026. Revisado en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
-**Resultado: en lo que se probó ya no queda nada que bloquee.** Falta corregir tres puntos importantes y probarla en un teléfono real. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
+**Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
 Cómo se comprobó: **R** = reproducido en navegador; **C** = leído en el código; **V** = visto en captura o video; **M** = medido. Las pruebas son en Chromium con dibujo por software, no en un teléfono.
+
+## Pasada en vivo
+
+En https://hondurassecreta.online, español, 360x780, con piloto automático y bloqueando toda escritura al servidor. Cada nivel se corrió en dos partes, retomando en Copán con "Seguir donde iba".
+
+| Prueba | Resultado |
+|---|---|
+| Explorador, tres lugares sin saltar escenas (v16) | Llegó al final, cero pérdidas |
+| Aventurero, tres lugares saltando escenas | Llegó al final. Una pérdida en girasoles, 9,4 s, con dos navegadores a la vez; al repetir sin esa carga, ninguna. La repetición de Copán y La Mosquitia coincidió con la publicación de la v17: no se sabe qué versión le tocó |
+| "Seguir donde iba", tocar un lugar en El viaje, "Otra vez" al ganar | Pasa; también en la copia a 390x844 |
+| Horizontal 740x360: tarjeta y plumas | Corregido: se leen la tarjeta, los avisos y el dato |
+| Inicio nuevo y Oak Ridge hasta el arrecife (v17) | Pasa |
 
 ## Fallos abiertos
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
-| Importante | Tarjeta entre lugares, horizontal | "Lo que descubriste" queda aplastada: se ve el título y ningún dato | R, V: `?ruta=todo`, 740x360, al terminar Oak Ridge y Copán. En vertical se lee bien | Juego | Avisado |
-| Importante | La Mosquitia, horizontal | Las plumas de Apawsa tapan el aviso, y en `mos_rapidos` 4,8 s también un dato | R, V: `mos_rio` 2,1 s, `mos_garganta` 1,3 s, `mos_rapidos` 1,3 y 5,9 s. En 360x726 no pasó | Juego | Avisado |
-| Importante | Copán, Aventurero | Es muy fácil perder al empezar y al final del parque | R: sin tocar nada pierde a los 4,4 s; el piloto automático perdió 4 de 4 veces a los 14,8 s de `cop_parque` en la historia seguida, y en Copán solo lo pasó justo. El piloto no usa el rayo | Juego | Avisado |
-| Detalle | Ranking | Las pestañas miden 40 px de alto; se pidieron 44 | M | Juego | Avisado |
+| Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
+| Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
 | Detalle | El viaje | "Listo" tapa parte de la lista; se desliza y se llega a todo | V | Juego | Avisado |
 | Detalle | Horizontal | El lugar ocupa una franja de un tercio del ancho | V, 740x360 | Juego | Abierto |
 | Detalle | Copán, final | Pasa de noche a día de golpe | V en la v15; sin volver a mirar | Montaje | Abierto |
@@ -34,6 +44,9 @@ Cómo se comprobó: **R** = reproducido en navegador; **C** = leído en el códi
 | Subtítulo detrás de los botones al perder | V en La Mosquitia |
 | `oak_color`: voces 7,2 s antes de tiempo | M: Junior suena en 17,17 s, con su subtítulo |
 | `mos_encuentro`: hablaba alguien que no se veía, y nadie nombraba el tercer pedazo | V y M |
+| Horizontal: "Lo que descubriste" aplastada y plumas sobre los avisos | V en vivo |
+| Copán en Aventurero: se perdía a los 4,4 s sin tocar nada, y 4 de 4 veces en el parque | R en vivo: pasó el parque las dos veces. Los 9 s sin poder perder los informa Juego; esa prueba no se repitió |
+| Pestañas del Ranking de 40 px | Juego informa 46; sin volver a medir |
 | Faltaba la pregunta de cierre de Copán; práctica antes del prólogo; peso viejo del vado; voces de práctica y consejos | V, R y M |
 
 ## Bien comprobado
@@ -49,15 +62,16 @@ Cómo se comprobó: **R** = reproducido en navegador; **C** = leído en el códi
 - **Teléfono real**: memoria, fluidez, calor, sonido y el botón atrás de Android.
 - Si las voces suenan hondureñas, y si la melodía se oye bien: solo se confirmó que cuenta y que los sonidos existen.
 - Oak Ridge y Copán con el dedo de principio a fin: esas carreras las llevó un piloto automático.
-- "Seguir donde iba", tocar un lugar abierto en El viaje y "Otra vez" en la pantalla de ganar.
-- 390x844, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
+- iPhone y Safari; la v17 completa, incluido el salto bajo del pipante.
+- Partidas con cuenta real: las probó Servidor, según `LANZAMIENTO.md`; aquí no.
+- 390x844 completo, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
 - Ranking con el servidor real: solo se probó con respuestas simuladas.
 - Las fuentes históricas están anotadas; no se volvieron a abrir.
 - Pendientes de los documentos: aprobación escrita de ElevenLabs para un producto infantil, pago de la cuenta, permisos de voz de Colmillín y de Rosa, revisión miskita y servidor de La Mosquitia.
 
 ## Matriz de botones y gestos
 
-Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 740x360 (menú, práctica, pausa, escena, perder y ganar). Una parte de los lugares se corrió con `e8df6b7` y otra con `b2f00e0`. En Oak Ridge en español solo se repitió lo que cambió: perder, atrás y pedido cortado, más las situaciones de abajo con `8b10218`. Lo marcado "a mano" sigue sin probar.
+Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 740x360 (menú, práctica, pausa, escena, perder y ganar). Una parte de los lugares se corrió con `e8df6b7` y otra con `b2f00e0`. En Oak Ridge en español solo se repitió lo que cambió: perder, atrás y pedido cortado, más las situaciones de abajo con `8b10218`. De lo marcado "a mano" se probó "Seguir donde iba", tocar un lugar y "Otra vez"; el doble toque en la práctica no.
 
 | Grupo | Oak Ridge | Copán | La Mosquitia |
 |---|---|---|---|
@@ -99,7 +113,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 | El viaje | Tocar un lugar abierto | Abre ese lugar | a mano |
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
-## Prueba en el teléfono (cuando avisemos que está lista)
+## Prueba en el teléfono
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo?
 2. En la práctica, mové el dedo y tocá para saltar. ¿Salta siempre?
 3. Jugá los tres lugares seguidos. Si te saca, tomá captura y anotá el lugar.
