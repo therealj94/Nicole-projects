@@ -233,60 +233,72 @@
   ]
  },
  "cop_prologo": {
-  "dur": 31.6,
+  "dur": 31.2,
   "subs": [
    {
-    "t0": 4.05,
-    "t1": 5.71,
-    "es": "¿Y eso qué dice, abuela?",
-    "en": "What does that mean, Grandma?"
+    "t0": 4.7,
+    "t1": 6.67,
+    "es": "Abuela, ¿y la letra?",
+    "en": "Grandma, what about the words?"
    },
    {
-    "t0": 5.85,
-    "t1": 10.6,
-    "es": "¡Ay, este cipote preguntón! Dice…",
-    "en": "Oh, you and your questions! It means…"
+    "t0": 7.0,
+    "t1": 10.99,
+    "es": "Mi mamá la cantaba en ch'orti', la lengua de nosotros.",
+    "en": "My mama used to sing it in Ch'orti', our own language."
    },
    {
-    "t0": 14.35,
-    "t1": 16.95,
-    "es": "…Fijate que no sé.",
-    "en": "…You know what? I don't know."
+    "t0": 12.05,
+    "t1": 16.14,
+    "es": "A mí me daba pena que me oyeran… y dejé de hablarla.",
+    "en": "I was embarrassed to be heard… so I stopped speaking it."
    },
    {
-    "t0": 17.85,
-    "t1": 19.76,
-    "es": "Así me cantaba mi mamá.",
-    "en": "It's how my mama used to sing to me."
+    "t0": 16.75,
+    "t1": 19.15,
+    "es": "Ya se me olvidó.",
+    "en": "Now I've forgotten it."
    },
    {
-    "t0": 20.65,
-    "t1": 25.4,
-    "es": "Mi abuela decía que las palabras… que las palabras…",
-    "en": "My grandma used to say that words… that words…"
+    "t0": 20.95,
+    "t1": 23.37,
+    "es": "¡Abuela… los colores!",
+    "en": "Grandma… the colors!"
+   },
+   {
+    "t0": 23.5,
+    "t1": 29.79,
+    "es": "¡El Olvido! Cuando una lengua se calla, Copán se apaga. ¡Pero el jade guarda las voces!",
+    "en": "The Forgetting! When a language goes quiet, Copán fades. But the jade keeps the voices!"
    }
   ]
  },
  "cop_robo": {
-  "dur": 10.7,
+  "dur": 11.5,
   "subs": [
    {
-    "t0": 1.55,
-    "t1": 2.95,
-    "es": "¿Otra vez vos?",
-    "en": "You again?"
+    "t0": 0.15,
+    "t1": 2.5,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
    },
    {
-    "t0": 5.05,
-    "t1": 7.03,
+    "t0": 2.55,
+    "t1": 5.05,
+    "es": "¡Ahí está! El segundo pedazo.",
+    "en": "There it is! The second piece."
+   },
+   {
+    "t0": 5.35,
+    "t1": 7.33,
     "es": "¡Quitate, que no hay tiempo!",
     "en": "Move! There's no time!"
    },
    {
-    "t0": 8.5,
-    "t1": 10.35,
-    "es": "¡Pero si me lo habías devuelto!",
-    "en": "But you gave it back!"
+    "t0": 7.9,
+    "t1": 11.39,
+    "es": "¿Otra vez vos? ¡Yo creí que ya éramos amigos!",
+    "en": "You again? I thought we were friends by now!"
    }
   ]
  },
@@ -320,18 +332,24 @@
   ]
  },
  "cop_girasoles": {
-  "dur": 8.6,
+  "dur": 10.6,
   "subs": [
    {
-    "t0": 5.35,
-    "t1": 8.52,
-    "es": "Púchica… cuánto girasol.",
-    "en": "Wow… look at all those sunflowers."
+    "t0": 0.1,
+    "t1": 3.6,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
+   },
+   {
+    "t0": 6.7,
+    "t1": 10.54,
+    "es": "¡Mirá! Donde se deja de oír, se va el color.",
+    "en": "Look! Where you can't hear it anymore, the color goes."
    }
   ]
  },
  "cop_libro": {
-  "dur": 16.8,
+  "dur": 11.1,
   "subs": [
    {
     "t0": 0.35,
@@ -340,139 +358,121 @@
     "en": "Look at this stairway. It's the longest Maya text known."
    },
    {
-    "t0": 5.0,
-    "t1": 9.24,
-    "es": "Cuando se cayó, la volvieron a armar sin poder leerla toda.",
-    "en": "When it fell, they put it back together without being able to read it all."
-   },
-   {
-    "t0": 9.6,
-    "t1": 15.28,
-    "es": "Imaginate escribir algo para que nadie lo olvide… y que un día nadie lo pueda leer.",
-    "en": "Imagine writing something so no one forgets… and one day, no one can read it."
+    "t0": 4.6,
+    "t1": 10.02,
+    "es": "Esta escalinata guarda palabras que, por mucho tiempo, nadie pudo leer.",
+    "en": "This stairway keeps words that, for a long time, no one could read."
    }
   ]
  },
  "cop_alcanza": {
-  "dur": 17.0,
+  "dur": 23.0,
   "subs": [
    {
     "t0": 0,
-    "t1": 3.05,
+    "t1": 3.1,
     "es": "¡Ya no tenés para dónde! ¡Dame ese jade!",
     "en": "Nowhere left to run! Hand over that jade!"
    },
    {
-    "t0": 3.05,
-    "t1": 4.97,
-    "es": "No es para mí.",
-    "en": "It's not for me."
+    "t0": 3.1,
+    "t1": 7.4,
+    "es": "¡No es para mí! Es para la señora que ya no se acuerda.",
+    "en": "It's not for me! It's for the lady who can't remember anymore."
    },
    {
-    "t0": 5.35,
-    "t1": 10.37,
-    "es": "Se le está yendo la voz… y hay una señora que la conoce.",
-    "en": "Its voice is fading… and there's a lady who knows it."
+    "t0": 7.7,
+    "t1": 16.19,
+    "es": "La oí tararear por la ventana. No le salía la letra… y esta piedra todavía se la sabe.",
+    "en": "I heard her humming through the window. The words wouldn't come… and this stone still knows them."
    },
    {
-    "t0": 10.5,
-    "t1": 11.95,
+    "t0": 16.5,
+    "t1": 17.95,
     "es": "…¿Y por qué no me dijiste?",
     "en": "…Why didn't you just tell me?"
    },
    {
-    "t0": 11.95,
-    "t1": 14.76,
+    "t0": 17.95,
+    "t1": 20.76,
     "es": "¡Te lo vengo gritando desde la bajada!",
     "en": "I've been yelling it since the top of the hill!"
    },
    {
-    "t0": 15.75,
-    "t1": 16.89,
+    "t0": 21.75,
+    "t1": 22.89,
     "es": "Subite.",
     "en": "Get in."
    }
   ]
  },
  "cop_voz": {
-  "dur": 36.3,
+  "dur": 31.5,
   "subs": [
    {
-    "t0": 8.85,
-    "t1": 10.31,
-    "es": "Es mi mamá.",
-    "en": "That's my mama."
+    "t0": 0.5,
+    "t1": 10.7,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
    },
    {
-    "t0": 11.5,
-    "t1": 12.5,
-    "es": "¿Qué dijo?",
-    "en": "What did she say?"
+    "t0": 11.2,
+    "t1": 13.59,
+    "es": "¡Abuela… es el Himno!",
+    "en": "Grandma… it's our anthem!"
    },
    {
-    "t0": 14.1,
-    "t1": 19.47,
-    "es": "Yo le preguntaba… Y ella se reía. \"Mañana te digo\", me decía.",
-    "en": "I used to ask her… And she'd laugh. \"I'll tell you tomorrow,\" she'd say."
+    "t0": 14.55,
+    "t1": 16.35,
+    "es": "Así la cantaba mi mamá.",
+    "en": "That's how my mama used to sing it."
    },
    {
-    "t0": 20.45,
-    "t1": 23.02,
-    "es": "Yo tampoco sé qué dice.",
-    "en": "I don't know what it says either."
+    "t0": 22.85,
+    "t1": 25.05,
+    "es": "¿Y todavía hay quien la cante?",
+    "en": "Does anyone still sing it?"
    },
    {
-    "t0": 25.6,
-    "t1": 31.53,
-    "es": "Pero así no se habla de cosas. Así se le habla a alguien que uno quiere.",
-    "en": "But that's not how you talk about things. That's how you talk to someone you love."
-   },
-   {
-    "t0": 34.0,
-    "t1": 36.07,
-    "es": "…Entonces sí le entendí.",
-    "en": "…Then I did understand her."
+    "t0": 26.15,
+    "t1": 30.47,
+    "es": "Sí. Se llama Rosa, y vive aquí, en La Pintada.",
+    "en": "Yes. Her name is Rosa, and she lives right here, in La Pintada."
    }
   ]
  },
  "cop_color": {
-  "dur": 38.0,
+  "dur": 34.0,
   "subs": [
    {
-    "t0": 1.5,
-    "t1": 4.44,
-    "es": "No, no. Así, oí:",
-    "en": "No, no. Listen, like this:"
+    "t0": 2.45,
+    "t1": 6.27,
+    "es": "No te dé pena, mijo. A mí me dio… y mirá.",
+    "en": "Don't be embarrassed, honey. I was… and look."
    },
    {
-    "t0": 16.0,
-    "t1": 16.9,
-    "es": "¿Puedo yo?",
-    "en": "Can I try?"
+    "t0": 7.6,
+    "t1": 17.8,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
    },
    {
-    "t0": 19.2,
-    "t1": 24.06,
-    "es": "¡Ay, Dios! Comé y después practicás.",
-    "en": "Oh, Lord! Eat first, practice later."
-   },
-   {
-    "t0": 26.75,
-    "t1": 28.78,
-    "es": "Aquí va segura.",
-    "en": "She'll be safe in here."
-   },
-   {
-    "t0": 30.5,
-    "t1": 31.95,
+    "t0": 20.5,
+    "t1": 21.95,
     "es": "¿Y el mototaxi?",
     "en": "And the mototaxi?"
    },
    {
-    "t0": 33.35,
-    "t1": 37.4,
+    "t0": 23.35,
+    "t1": 27.4,
     "es": "Eh… ¿cuánto es sin un rayón?",
     "en": "Uh… how many scratches is \"not a scratch\"?"
+   },
+   {
+    "t0": 28.4,
+    "t1": 33.91,
+    "es": "El Olvido va para La Mosquitia… ¡Allá está el tercer pedazo!",
+    "en": "The Forgetting is heading for La Mosquitia… That's where the third piece is!"
    }
   ]
  },
