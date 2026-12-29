@@ -269,7 +269,7 @@ class Snd{constructor(api){this.api=api;this.b={};this.loops={};this.mus={};this
 /* ================= el juego ================= */
 export async function start(p,G,api){
  const EN=api.EN,T=api.T,RM=api.rm,CALM=api.reduce,id=Math.random();let dead=false,raf=0,E=null;const L2=a=>a?(EN()?a[1]:a[0]):'';
- const h=document.createElement('div');h.className='rt notr';h.innerHTML=`<div class="rt-load"><img src="img/pet/c_happy_h.webp" alt=""><b>Ruta Catracha</b><i><u></u></i><span>${T('Preparando el viaje…','Getting the trip ready…')}</span></div>
+ const h=document.createElement('div');h.className='rt notr';h.addEventListener('scroll',()=>{h.scrollTop=h.scrollLeft=0});h.innerHTML=`<div class="rt-load"><img src="img/pet/c_happy_h.webp" alt=""><b>Ruta Catracha</b><i><u></u></i><span>${T('Preparando el viaje…','Getting the trip ready…')}</span></div>
  <div class="rt-bars" aria-hidden="true"><i></i><i></i></div><div class="rt-dark" aria-hidden="true"></div>
  <div class="rt-hud" hidden><button type="button" class="rt-pz" aria-label="${T('Pausa','Pause')}">❚❚</button><div class="rt-mid"><div class="rt-bar"><u></u></div><div class="rt-goal"></div></div><div class="rt-side"><div class="rt-lv"></div><div class="rt-sc">0</div></div><div class="rt-pw"></div></div>
  <div class="rt-ban"><small></small><b></b><span></span></div><div class="rt-pop"></div><div class="rt-tut"><i></i><b></b></div><div class="rt-sub" aria-live="polite"><img alt=""><p><b></b><span></span></p></div>
@@ -314,7 +314,7 @@ export async function start(p,G,api){
  function check(quiet){const c={};KEEP.forEach(k=>{if(st[k]!==undefined)c[k]=Array.isArray(st[k])?st[k].slice():st[k]});c.place=curP;st.cpData=c;if(!quiet){pop(T('Punto de control','Checkpoint'),'k');S.fx('corazon',.6);flag()}}
  g.check=()=>check();
  function flag(){hud.classList.remove('cp');void hud.offsetWidth;hud.classList.add('cp')}
- function reset(cp){const old=st;st=blank();if(old)st.tries=old.tries;const pi=cp?cp.place:m?m.place:CAP.first;if(cp){Object.assign(st,JSON.parse(JSON.stringify(cp)));st.cpData=cp;st.tries=(old.tries||1)+1}
+ function reset(cp){const old=st;st=blank();if(old)st.tries=old.tries;const pi=cp?cp.place:m?m.place:CAP.first;if(cp){Object.assign(st,JSON.parse(JSON.stringify(cp)));st.cpData=cp;st.hitsN=old.hitsN;st.tries=(old.tries||1)+1}
   st.next=st.dist+(m&&!m.inf&&!cp?34:30);useP(pi);st.y=AIR()?2.4:0;st.ty=2.4;st.tstart=st.pt;g.first=!!m&&!tdone.all;
   g.riv=m&&m.riv?{k:m.riv,x:0,z:-15.5,y:0,tx:0,scare:0,thr:0,far:0,t:0}:null;
   if(m){if(m.init)m.init(g);if(m.jade){const n=m.jade-(m.jadeEnd||0);st.jq=Array.from({length:n},(_,i)=>m.len*(.09+.84*i/n)).filter(d=>d>st.dist+30)}st.cps=(m.cps||[]).map(f=>f*m.len).filter(d=>d>st.dist+5);if(!st.cpData)check(true)}
@@ -361,7 +361,7 @@ export async function start(p,G,api){
  const hard=()=>m.inf?clamp(st.pt/150+(RM?.3:0),0,1):lerp(m.hard[0],m.hard[1],st.prog);
  function obst(k,x,s,o){const K=KINDS[k];if(!K){console.warn('falta',k);return}const b=Object.assign({k,K,x,s,y:K.y||0,ph:Math.random()*6.28,re:0,hit:false,done:false,flip:!K.noflip&&Math.random()<.5,x0:x},o||{});st.obs.push(b);return b}
  const coin=(x,y,s)=>{if(st.ks.length<NCOIN)st.ks.push({x,y,s,ph:s*.35})};
- function gen(){const v=Math.max(11,speed()),hd=hard();let gap=v*lerp(1.68,.94,hd);if(m.boss)gap=v*lerp(1.5,1,hd);if(m.id==='1-4')gap=v*.625*(st.prog>.42?2:3)*1;const s=st.next;
+ function gen(){const v=Math.max(11,speed()),hd=hard();let gap=v*lerp(1.68,.8,hd);if(m.boss)gap=v*lerp(1.45,.84,hd);if(m.id==='1-4')gap=v*.625*(st.prog>.42?2:3)*1;const s=st.next;
   if(st.fkS)return false;if(st.bonus>0){bonusRow(s,v);st.next=s+v*.9;return true}
   if(m.len&&s>m.len*.985){st.next=1e9;return false}
   st.rowsN++;let done=m.row?m.row(g,s,v,gap):false;if(!done){if(AIR())air(s,v,gap,{ring:.36});else lane(s,v,gap)}
@@ -416,7 +416,7 @@ export async function start(p,G,api){
   else if(d==='down'){if(st.y>.05){st.vy=Math.min(st.vy,-13);st.dq=true}else duck()}}
  function jump(){st.vy=Tj()[0];st.y=Math.max(st.y,.02);st.jump=true;st.duck=0;st.squash=.25;st.jumpSpun=false;st.buf=null;S.fx('salto',.5);if(st.mode==='agua')splash(st.x,0,10);else dust(st.x,6)}
  function duck(){st.duck=st.mode==='agua'?.74:.66;st.squash=-.2;S.fx('desliza',.45);if(st.mode!=='agua')dust(st.x,5);else splash(st.x,0,5,.6)}
- function spin(){if(st.spin>0||st.spinCd>0)return;st.spin=.55;st.spinD=-st.spinD;st.spinCd=AIR()?2.2:.7;st.jumpSpun=true;st.spins++;pts(1);S.fx('aleteo',.6);if(st.spins%4===1)pop(T('¡Giro!','Spin!'),'g')}
+ function spin(){if(st.mom||st.spin>0||st.spinCd>0)return;st.spin=.55;st.spinD=-st.spinD;st.spinCd=AIR()?2.2:.7;st.jumpSpun=true;st.spins++;pts(1);S.fx('aleteo',.6);if(st.spins%4===1)pop(T('¡Giro!','Spin!'),'g')}
  const down=e=>{if(e.target.closest('button,.rt-ui>*,.gm-res,.rt-scene'))return;e.preventDefault();if(paused)return;if(st&&st.mom&&!st.mom.ctl){pd={x:e.clientX,y:e.clientY,t:performance.now(),m:false,id:e.pointerId,mom:1};return}pd={x:e.clientX,y:e.clientY,t:performance.now(),m:false,id:e.pointerId}};
  const move=e=>{if(!pd||e.pointerId!==pd.id||state!=='play')return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
   if(AIR()){const k=2*7*Math.tan(E.cam.fov*Math.PI/360)/E.H*1.45;if(Math.abs(dx)+Math.abs(dy)>6||pd.m){pd.m=true;st.tx=clamp(st.tx+dx*k,-2.35,2.35);st.ty=clamp(st.ty-dy*k,.75,4.35);pd.x=e.clientX;pd.y=e.clientY;tutDone('drag')}return}
@@ -687,7 +687,7 @@ export async function start(p,G,api){
  function frame(dt){if(!st||!(dt>0))return;const pl=state==='play';if(pl&&st.rt!=null)st.rt+=dt;if(st.slowT>0)st.slowT-=dt;momStep(dt);const k=pl?(st.pw.cafe>0?.6:1)*tutTick()*(st.mom?st.mom.slow||1:1)*(st.slowT>0?.4:1):1;st.slowK=damp(st.slowK||1,k,st.mom||st.slowT>0?16:10,dt);const d=dt*st.slowK;let n=Math.max(1,Math.ceil(d/.02));for(let i=0;i<n;i++)step(d/n);
   for(const a of st.act){a.t+=dt;if(a.upd)a.upd(a,a.t)}st.act=st.act.filter(a=>a.t<a.l);fxStep(st.mom?Math.max(d,dt*.6):d);view(d);E.draw();
   hud0+=dt;if(hud0>.12){hud0=0;if(pl){hudDraw();const p2=P().mus2;S.loop(m.boss&&g.riv&&!g.riv.boom?'chatarra_loop':p2,m.boss?.22:.26,clamp(st.v/14,.8,1.4))}}}
- Object.assign(out,{_frame:frame,_auto:o=>{auto=o===false?null:Object.assign({spin:true},o||{});return auto},_go:i=>launch(MISSIONS[i]),_inf:goInf,_g:g,_set:f=>f(st,{g,PLACES,KINDS,MISSIONS,goTo,check,lose,win,reset,useP}),_halt:()=>{cancelAnimationFrame(raf)},_run:()=>{last=0;raf=requestAnimationFrame(loop)},_act:act,_rs:()=>state,_m:()=>m,_ui:{menu,map,brief,gallery,winCard},_scene:scene,_skip:skipMom,_pr:()=>PR,_sv:()=>SV});
+ Object.assign(out,{_S:S,_frame:frame,_auto:o=>{auto=o===false?null:Object.assign({spin:true},o||{});return auto},_go:i=>launch(MISSIONS[i]),_inf:goInf,_g:g,_set:f=>f(st,{g,PLACES,KINDS,MISSIONS,goTo,check,lose,win,reset,useP}),_halt:()=>{cancelAnimationFrame(raf)},_run:()=>{last=0;raf=requestAnimationFrame(loop)},_act:act,_rs:()=>state,_m:()=>m,_ui:{menu,map,brief,gallery,winCard},_scene:scene,_skip:skipMom,_pr:()=>PR,_sv:()=>SV});
  reset();view(.016);tick();E.draw();$('.rt-load').classList.add('off');setTimeout(()=>{const l=$('.rt-load');l&&l.remove()},450);raf=requestAnimationFrame(loop);
  if(RM){goInf()}else{menu();loadState().then(()=>{if(!dead&&ui.dataset.v==='menu')menu()})}
  return out}

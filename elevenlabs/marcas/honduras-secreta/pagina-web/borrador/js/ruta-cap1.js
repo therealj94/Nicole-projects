@@ -63,7 +63,7 @@ export const PLACES={
   road:{t:'t_tabla',sc:.19,half:2.85,skirt:.55},water:{y:-.95,deep:[.05,.20,.27],shal:[.12,.42,.44],sun:[1,.72,.42],half:60,flow:.5,foam:0,ref:.45,spark:1},
   scn:[{k:'poste',n:8,fix:1,x:[3.05,3.05],h:[4.3,4.3],y:-.05,noflip:1,sway:0},{k:'puesto',n:5,x:[6.2,7],h:[3.1,3.4],y:-.2,side:-1,sway:0,noflip:1},{k:'carrusel',n:2,x:[10,11],h:[5.4,5.4],y:-.1,side:-1,sway:0,off:.4},{k:'palma',n:9,x:[8,15],h:[7,10],y:-.2,side:-1,tone:[.6,.85]},
    {k:'casa',n:3,x:[12,16],h:[5,6],y:-.95,side:1,sway:0},{k:'velero',n:4,x:[8,22],h:[5,7],y:-1,side:1,sway:0},{k:'islote',n:2,x:[26,38],h:[7,9],y:-1,side:1,sway:0}],
-  rays:{k:'halo',n:16,h:[1.9,2.4],x:2.9,x1:3.2,y:2.5,a:.85},ob:{block:['vaca','chompipe','baleadas','peli_t'],low:['perro','cangre'],high:['guir'],cross:['chompipe']},
+  rays:{k:'halo',n:16,h:[1.1,1.5],x:2.95,x1:3.15,y:2.2,a:.5},ob:{block:['vaca','chompipe','baleadas','peli_t'],low:['perro','cangre'],high:['guir'],cross:['chompipe']},
   fog:[.98,.72,.50],fogHi:[.80,.60,.62],fogN:.0085,mist:.30,night:{tint:[.58,.46,.62],fog:[.42,.24,.36],fogHi:[.22,.16,.36]},tint:[1.08,.96,.90],con:1.08,sat:1.12,skyS:420,dust:.85,by:-.00042,amb:{k:'chispa',add:1,n:9,s:[.08,.2],vy:.5,a:.8}},
  mar:{id:'mar',mode:'agua',veh:'tabla',es:'Arrecife de Roatán',en:'Roatán Reef',fes:'Parte del segundo arrecife de barrera más grande del mundo',fen:'Part of the second largest barrier reef in the world',mus:'arrecife',mus2:'olas_loop',
   sky:'sky_roatan',atlas:'a_sc_roatan',obs:'a_mar',sd:[1,0],side:{t:'t_sand',half:9.5,amp:1.1,h0:-.35,h1:.4,hill:1.2,sc:.13,wet:1.6},
@@ -75,7 +75,7 @@ export const PLACES={
   sky:'sky_torm',atlas:'a_torm',obs:'a_torm',water:{deep:[.02,.09,.14],shal:[.09,.24,.29],sun:[1,.85,.6],half:60,flow:2.2,foam:0,ref:.55,spark:.55},
   scn:[{k:'lanchon',n:2,x:[16,26],h:[2,2.6],y:-.2,sway:0},{k:'mastil',n:3,x:[9,18],h:[7,9],y:-.6,sway:0}],
   ob:{bird:['vacavuela','pelv','gavi','barrilete','barriles'],col:['mastil','tromba','rayo'],bar:null},
-  fog:[.40,.44,.50],fogHi:[.42,.47,.56],fogN:.0105,mist:.42,tint:[.96,1,1.08],con:1.1,sat:.98,skyS:430,obTone:.95,amb:{k:'raya',add:1,n:46,s:[.25,.5],vy:-15,a:.42}},
+  fog:[.29,.32,.36],fogHi:[.38,.42,.50],fogN:.0105,mist:.42,tint:[.96,1,1.08],con:1.1,sat:.98,skyS:430,obTone:.95,amb:{k:'raya',add:1,n:46,s:[.25,.5],vy:-15,a:.42}},
  playa:{id:'playa',mode:'tierra',es:'La Mosquitia',en:'La Mosquitia',fes:'Costa del Caribe, departamento de Gracias a Dios',fen:'Caribbean coast, department of Gracias a Dios',mus:'tortugas',mus2:'olas_loop',
   sky:'sky_moski',atlas:'a_sc_roatan',obs:'a_playa',sd:[1,0],side:{t:'t_sand',half:3.6,amp:.3,h0:-.02,h1:.12,hill:1.3,sc:.13,wet:.01},
   road:{t:'t_sand',sc:.13,half:4},water:{y:-.06,shore:3.5,deep:[.18,.42,.50],shal:[.50,.72,.72],sun:[1,.80,.72],half:60,flow:.4,foam:0,ref:.4,spark:.8},
@@ -108,7 +108,7 @@ const T=(g,a,b)=>g.EN()?b:a;
 export const MISSIONS=[
 {id:'1-1',es:'Noche de feria',en:'Fair Night',ic:'🎆',place:'feria',cin:'c1_apertura',cout:'c1_rival',ini:'m1_ini',fin:'m1_fin',mus:'feria',fx:['cohete_sube','cohete_revienta','explosion','vaca','perro','cangrejos','bum_grave'],vo:['cohetes','burla'],
  goal:['Alcanzá a Don Guazalo en la feria','Catch up with Don Guazalo at the fair'],st:[['Llegá al final del muelle','Reach the end of the pier'],['Chocá 2 veces o menos','Crash 2 times or fewer'],['Juntá las 8 monedas de jade','Collect all 8 jade coins']],
- len:900,spd:[11.2,15.8],hard:[0,.5],cps:[.36,.68],jade:8,riv:'g',
+ len:900,spd:[11.2,16],hard:[0,.58],cps:[.36,.68],jade:8,riv:'g',
  night:g=>{const p=g.st.prog;return p<.3?0:Math.min(1,(p-.3)/.34)},
  stars:g=>[true,g.st.hitsN<=2,g.st.jade>=8],
  hud:g=>`<i class="j"></i>${g.st.jade}/8`,
@@ -121,7 +121,7 @@ export const MISSIONS=[
 
 {id:'1-2',es:'¡Tiburón!',en:'Shark!',ic:'🦈',place:'mar',ini:'m2_ini',fin:'m2_fin',mus:'arrecife',fx:['tiburon_salta','chapuzon','pelicano','bum_grave','latido','slowmo_in','slowmo_out'],vo:['tiburon'],
  goal:['Juntá las 3 chispas de jade en orden','Collect the 3 jade sparks in order'],st:[['Juntá las 3 chispas','Collect the 3 sparks'],['Chocá 1 vez o menos','Crash once or not at all'],['Rozá 5 obstáculos sin chocar','Skim past 5 obstacles']],
- len:0,spd:[12.2,16.4],hard:[.2,.62],cps:[],riv:null,
+ len:0,spd:[12.2,16.8],hard:[.2,.72],cps:[],riv:null,
  init(g){g.st.gem=g.st.gem||0;g.st.gT=11;g.st.sh=0},
  stars:g=>[true,g.st.hitsN<=1,g.st.near>=5],
  hud:g=>[1,2,3].map(i=>`<i class="gem g${i}${g.st.gem>=i?' ok':g.st.gem===i-1?' on':''}">${i}</i>`).join('')+`<small>↯ ${Math.min(5,g.st.near)}/5</small>`,
@@ -136,7 +136,7 @@ export const MISSIONS=[
 
 {id:'1-3',es:'El cielo roto',en:'The Broken Sky',ic:'⛈️',place:'torm',ini:'m3_ini',fin:'m3_fin',mus:'tormenta',fx:['trueno','rayo','bum_grave','vaca','slowmo_in','slowmo_out'],vo:['rayo'],
  goal:['Cruzá la tormenta por los anillos antes de que se cierre','Cross the storm through the wind rings before it closes'],st:[['Cruzá la tormenta','Cross the storm'],['Salí con 8 segundos o más','Get out with 8+ seconds left'],['Juntá las 8 monedas de jade','Collect all 8 jade coins']],
- len:960,spd:[12.6,17],hard:[.18,.72],cps:[.4,.72],jade:8,jadeEnd:4,riv:null,
+ len:960,spd:[12.6,18],hard:[.2,.8],cps:[.4,.72],jade:8,jadeEnd:4,riv:null,
  init(g){g.st.left=Math.max(g.st.left||0,13)},
  stars:g=>[true,g.st.left>=8,g.st.jade>=8],
  hud:g=>`<span class="tm${g.st.left<5?' low':''}">🌀 ${Math.max(0,g.st.left).toFixed(0)}s</span><i class="j"></i>${g.st.jade}/8`,
@@ -160,13 +160,13 @@ export const MISSIONS=[
 
 {id:'1-5',es:'La Chatarra',en:'The Junk Machine',ic:'🛠️',place:'rio',cin:'c1_antes',cout:'c1_final',ini:'m5_ini',fin:'m5_fin',mus:'persecucion_1',boss:1,fx:['chatarra_loop','olla','explosion','bum_grave','slowmo_in','slowmo_out'],vo:['m5_f2','m5_f3','tronco','burla'],
  goal:['Chocá La Chatarra con el mango turbo hasta desarmarla','Ram the Junk Machine with the turbo mango until it falls apart'],st:[['Recuperá el primer pedazo','Recover the first piece'],['Chocá 3 veces o menos','Crash 3 times or fewer'],['Usá los tres caminos: agua, aire y tierra','Use all three routes: water, air and land']],
- len:0,spd:[13.2,17.6],hard:[.42,.85],cps:[],riv:'c',HP:[2,2,3],
+ len:0,spd:[13.4,18.8],hard:[.42,.92],cps:[],riv:'c',HP:[2,2,3],
  init(g){const st=g.st;st.ph=st.ph||0;st.hp=this.HP[st.ph];st.wn=0;st.ways=st.ways||['agua'];st.fk=0},
  stars:g=>[true,g.st.hitsN<=3,g.st.ways.length>=3],
  hud(g){const st=g.st;return `<span class="hp">${this.HP.map((n,p)=>`<u>${Array.from({length:n},(_,i)=>`<i class="${p<st.ph||(p===st.ph&&i>=st.hp)?'x':''}"></i>`).join('')}</u>`).join('')}</span><small>${st.ways.map(w=>({agua:'🌊',aire:'🌤️',tierra:'🥾'}[w])).join('')}</small>`},
  prog(g){const st=g.st,H=this.HP;let d=0,t=0;H.forEach((n,p)=>{t+=n;d+=p<st.ph?n:p===st.ph?n-st.hp:0});return d/t},
  row(g,s,v,gap){const st=g.st;if(st.done)return true;if(st.fk===1){st.fk=2;g.fork(s+v*.9,['agua','aire','tierra']);return true}if(st.fk)return true;
-  st.wn++;const N=3+st.ph;
+  st.wn++;const N=5+st.ph;
   if(st.wn>N){st.wn=st.ph?1:0;g.ram(s,v,gap);return true}
   bossRow(g,s,v,gap,st.ph,st.wn);return true},
  ram(g){const st=g.st;st.hp--;if(st.hp>0){if(st.ph===2&&st.hp===1)g.say('m5_f3');return}

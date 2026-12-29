@@ -1,5 +1,5 @@
 /* Colmillín: Ruta Catracha. Solo se usa al abrir el juego. */
-.rt{position:absolute;inset:0;overflow:hidden;background:#0b1a1c;color:#fff;font-family:Nunito,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;--o:#ffc93c;--j:#3df0a0;--b:var(--gm-bot,0px)}
+.rt{position:absolute;inset:0;overflow:hidden;overflow:clip;background:#0b1a1c;color:#fff;font-family:Nunito,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;--o:#ffc93c;--j:#3df0a0;--b:var(--gm-bot,0px)}
 .rt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rt [hidden]{display:none!important}
 .rt h1,.rt h2,.rt h3{margin:0;font-weight:900;text-wrap:balance}
@@ -33,7 +33,7 @@
 .rt-pop b{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:23px;white-space:nowrap;z-index:4;pointer-events:none;-webkit-text-stroke:5px #0b1a1ccc;paint-order:stroke fill;animation:rtPop .95s cubic-bezier(.2,1.4,.4,1) both}.rt-pop .n{color:#8ff6ff}.rt-pop .c{color:var(--o);font-size:27px}.rt-pop .h{color:#ffb09a}.rt-pop .p,.rt-pop .g,.rt-pop .j,.rt-pop .k{color:#aaffcf}
 @keyframes rtPop{0%{opacity:0;scale:.4}18%{opacity:1;scale:1.12}35%{scale:1}70%{opacity:1}100%{opacity:0;translate:0 -46px}}
 /* primera partida */
-.rt-tut{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);z-index:4;opacity:0;pointer-events:none;text-align:center;transition:opacity .15s}.rt-tut.on{opacity:1}.rt-tut b{display:block;margin-top:10px;font-size:21px;font-weight:900;white-space:nowrap;text-shadow:0 2px 8px #000,0 0 2px #000}
+.rt-tut{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);z-index:4;opacity:0;pointer-events:none;text-align:center;transition:opacity .15s}.rt-tut.on{opacity:1}.rt-tut b{display:block;margin-top:10px;font-size:21px;font-weight:900;white-space:nowrap;text-shadow:0 2px 8px #000,0 0 2px #000}
 .rt-tut i{display:block;width:56px;height:56px;margin:auto;border-radius:50%;background:#fffd;box-shadow:0 0 0 9px #fff4,0 6px 22px #0008}.rt-tut.left i{animation:tL .85s infinite}.rt-tut.right i{animation:tR .85s infinite}.rt-tut.up i{animation:tU .85s infinite}.rt-tut.down i{animation:tD .85s infinite}.rt-tut.drag i{animation:tG 2s infinite ease-in-out}
 @keyframes tL{0%{translate:46px 0;opacity:0}30%{opacity:1}100%{translate:-66px 0;opacity:0}}@keyframes tR{0%{translate:-46px 0;opacity:0}30%{opacity:1}100%{translate:66px 0;opacity:0}}@keyframes tU{0%{translate:0 46px;opacity:0}30%{opacity:1}100%{translate:0 -66px;opacity:0}}@keyframes tD{0%{translate:0 -46px;opacity:0}30%{opacity:1}100%{translate:0 56px;opacity:0}}@keyframes tG{0%,100%{translate:-52px 12px}25%{translate:0 -34px}50%{translate:52px 12px}75%{translate:0 34px}}
 /* subtítulos */
