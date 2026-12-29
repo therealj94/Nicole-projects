@@ -61,5 +61,12 @@
 "monte_lejos":{"file":"monte_lejos.glb","tris":96,"size":[52.55,20.59,42.85],"foot":0,"mat":"l_or_hojas","min":[-25.48,-9.07,-23.94],"kb":5.9,"anims":[],"eq":"lugares"},
 "cayo":{"file":"cayo.glb","tris":162,"size":[2.33,0.19,2.3],"foot":0,"mat":"l_or","min":[-1.12,-0.09,-1.16],"kb":6.1,"anims":[],"eq":"lugares"},
 "gente_a_2":{"file":"gente_a_2.glb","tris":2200,"kb":124,"anims":["idle","wave","walk"],"size":[0.59,1.62,0.4],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
-"gente_b_2":{"file":"gente_b_2.glb","tris":2152,"kb":115,"anims":["idle","wave","walk"],"size":[0.6,1.72,0.34],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."}
+"gente_b_2":{"file":"gente_b_2.glb","tris":2152,"kb":115,"anims":["idle","wave","walk"],"size":[0.6,1.72,0.34],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
+"tabla_oakridge":{"file":"tabla_oakridge.glb","tris":582,"kb":126,"anims":[],"size":[0.54,0.3,2.2],"foot":0,"nota":"Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0)."},
+"tabla_guacamaya":{"file":"tabla_guacamaya.glb","tris":582,"kb":68,"anims":[],"size":[0.54,0.3,2.2],"foot":0,"nota":"Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0)."},
+"tabla_jade":{"file":"tabla_jade.glb","tris":582,"kb":92,"anims":[],"size":[0.54,0.3,2.2],"foot":0,"nota":"Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0)."},
+"tabla_cayuco":{"file":"tabla_cayuco.glb","tris":1962,"kb":88,"anims":[],"size":[0.56,0.31,2.2],"foot":0,"nota":"Accesorio: se cuelga del hueso board en lugar de tabla.glb, misma posición (0)."},
+"sombrero_pescador":{"file":"sombrero_pescador.glb","tris":1292,"kb":170,"anims":[],"size":[0.54,0.31,0.56],"foot":0,"nota":"Accesorio: ocultar la malla sombrero de colmillin.glb y colgar este GLB del hueso hat, posición 0 y sin giro."},
+"sombrero_junco":{"file":"sombrero_junco.glb","tris":1216,"kb":279,"anims":[],"size":[0.61,0.27,0.64],"foot":0,"nota":"Accesorio: ocultar la malla sombrero de colmillin.glb y colgar este GLB del hueso hat, posición 0 y sin giro."},
+"sombrero_capitan":{"file":"sombrero_capitan.glb","tris":1092,"kb":53,"anims":[],"size":[0.46,0.19,0.54],"foot":0,"nota":"Accesorio: ocultar la malla sombrero de colmillin.glb y colgar este GLB del hueso hat, posición 0 y sin giro."}
 }
