@@ -136,13 +136,13 @@ function lobbyInject(b){if(!b||b.querySelector('.cc-lobby'))return;const s=ST||{
   <button type="button" class="cc-bx h" data-a="help">❓<span><b>${T('¿Cómo','How')}</b><small>${T('funciona?','it works')}</small></span></button></div>
  <button type="button" class="gm-card star cc-gcard" data-a="cruza" style="--k:#e0245e"><span class="gm-ci" style="background-image:url('img/cruza/cz_icono.webp')"></span><span class="gm-cb"><b>¡Cruzá, Colmillín!</b><span>${T('Cruza Honduras casilla por casilla. ¡Guarda a tiempo!','Cross Honduras tile by tile. Save in time!')}</span></span><span class="cc-new">${T('NUEVO','NEW')}</span><span class="gm-pl">▶</span></button>
  <div class="cc-rt"><b>🎯 ${T('Modo Reto','Challenge Mode')}</b><span>${T('Gana tokens y cacao con tu habilidad','Win tokens and cacao with your skill')}</span>
-  <div class="cc-rg">${[['vuelo','🦜'],['trivia','❓'],['memoria','🃏'],['atrapa','🫓']].map(([g,i])=>`<button type="button" data-rt="${g}">${i}<small>${esc(gName(g))}</small></button>`).join('')}</div></div>
+  <div class="cc-rg">${[['vuelo','🦜'],['trivia','❓'],['memoria','🃏'],['atrapa','🫓']].concat(window.HSGames&&HSGames.ruta?[['ruta','🗺️']]:[]).map(([g,i])=>`<button type="button" data-rt="${g}">${i}<small>${esc(gName(g))}</small></button>`).join('')}</div></div>
  ${lg?`<div class="cc-rowb"><button type="button" class="cc-link" data-a="shop">✨ ${T('Premios','Prizes')}</button><button type="button" class="cc-link" data-a="ex">🔄 ${T('Tokens → cacao','Tokens → cacao')}</button><button type="button" class="cc-link" data-a="inv">🤝 ${T('Invita amigos','Invite friends')}</button><button type="button" class="cc-link" data-a="rank">🏆 ${T('Ranking','Ranking')}</button></div>`:''}`;
  const hero=b.querySelector('.gm-hero');(hero||b.firstChild)&&(hero?hero.after(w):b.prepend(w));
  w.onclick=e=>{const a=e.target.closest('[data-a]'),r=e.target.closest('[data-rt]');if(r){pop();return retoPick(r.dataset.rt)}if(!a)return;pop();const k=a.dataset.a;
   if(k==='cruza')return openCruza();if(k==='help')return help();if(!lg)return needAcc();if(k==='daily')return daily();if(k==='shop')return shop('app');if(k==='real')return shop('real');if(k==='ex')return toCacao();if(k==='inv')return inviteSheet();if(k==='rank')return board('mult','medio')};
  pills();if(lg&&ST&&!ST.seen_help)setTimeout(help,500)}
-const GN={vuelo:['Vuelo','Flight'],trivia:['Trivia','Trivia'],memoria:['Memoria','Memory'],atrapa:['Atrapa','Catch']};
+const GN={vuelo:['Vuelo','Flight'],trivia:['Trivia','Trivia'],memoria:['Memoria','Memory'],atrapa:['Atrapa','Catch'],ruta:['Ruta','Route']};
 const gName=g=>GN[g]?(EN()?GN[g][1]:GN[g][0]):g;
 document.addEventListener('hs-lobby',e=>{lobbyInject(e.detail);if(!ST||Date.now()-(load.t||0)>15000){load.t=Date.now();load().then(()=>{const b=document.querySelector('#gmBody .cc-lobby');if(b){b.remove();lobbyInject(e.detail)}})}});
 document.addEventListener('hs-reto',()=>load());
@@ -313,6 +313,7 @@ function inviteSheet(){const sh=sheet(head('🤝 '+T('Invita amigos','Invite fri
 /* ===================== MODO RETO ===================== */
 const TIER=[['facil',T('Fácil','Easy'),'🟢'],['medio',T('Medio','Medium'),'🟠'],['hard','Hardcore','🔴']];
 function goalTxt(g,k,rc){const c=((rc.games||{})[g]||{})[k]||{};const MEML=[null,[4,45,12],[6,60,16],[8,80,20],[10,100,24],[12,120,28],[12,105,26],[12,95,25],[12,85,24]];
+ if(g==='ruta'){const r=((window.HSGames&&HSGames.rutaReto)||{})[k]||{goal:'…'};return T(`Haz ${r.goal} puntos en la Ruta Catracha, modo Infinito`,`Score ${r.goal} in Ruta Catracha, Endless mode`)}
  if(g==='vuelo')return T(`Haz ${c.goal} puntos empezando en la zona ${(c.zb||0)+1} (más rápido y más angosto)`,`Score ${c.goal} starting in zone ${(c.zb||0)+1} (faster and narrower)`);
  if(g==='atrapa')return T(`Junta ${18+(c.lv||1)*7} puntos en 40 s sin perder las 3 vidas (más rápido, más piedras)`,`Get ${18+(c.lv||1)*7} points in 40 s without losing all 3 lives (faster, more rocks)`);
  if(g==='memoria'){const m=MEML[c.lv||1];return T(`${m[0]} parejas en ${m[1]} s con máximo ${m[2]} movimientos`,`${m[0]} pairs in ${m[1]} s with max ${m[2]} moves`)}
