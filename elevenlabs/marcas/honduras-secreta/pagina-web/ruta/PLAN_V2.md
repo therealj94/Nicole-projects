@@ -1,5 +1,35 @@
 # Ruta Catracha V2 · Plan (manda sobre la biblia donde choquen)
 
+## ⚠️ CAMBIO DE RUMBO (esto manda sobre todo lo de abajo)
+La usuaria mandó dos videos de referencia y dijo: "eso es lo que busco, tal vez más libre el movimiento y no carriles o tutorial".
+Míralos: hojas `<scratchpad>/ref1.jpg` y `ref2.jpg`; videos `/root/.claude/uploads/dd5b2fc2-184e-5514-b789-f8432119b327/9be93648-212412.mp4` y `82b28de0-212411.mp4`.
+
+**Qué tienen y hay que lograr (nivel y sensación, no copia):**
+- Personaje pequeño en un lugar enorme y creíble. La escala y el lugar son los protagonistas.
+- **Movimiento libre y continuo** con el dedo: deriva, se inclina, traza curvas y estelas. Sin carriles, sin filas de obstáculos.
+- Surfea por el agua, sube por una rampa, techo o muelle, sale volando, planea entre edificios, baja y cae al agua con un gran salpicón. Todo seguido, sin cortes.
+- Luz natural, bruma, colores sobrios, materiales mojados. Parece foto, no caricatura saturada. El agua es lo mejor de la imagen: oscura, con reflejos, ondas y estela larga de espuma.
+- Pantalla casi limpia: sin letreros grandes, sin barras, sin tutorial.
+- Pocos obstáculos, grandes y propios del lugar: muros, troncos, arcos, túneles. Al chocar, el personaje se cae de la tabla al agua con gracia y vuelve a salir.
+- Sorpresas: columnas de agua, túnel oscuro que abre a la luz, vista de toda la ciudad desde arriba.
+
+**No copiar:** su personaje, el ala delta, los bloques rosados con flechas, los capibaras apilados, Venecia, el nombre ni sus niveles. Lo nuestro: Colmillín surfea en una tabla de madera y **vuela con sus propias alas**; lugares de Honduras; historia.
+
+**Control:** un dedo. Tocas y arrastras a cualquier lado y él va hacia allá, con peso e inercia; en el aire también subes y bajas. Soltar = sigue recto y suave. Salto al deslizar hacia arriba con fuerza. Se aprende solo en los primeros 5 segundos porque el lugar te guía; sin textos ni manos animadas.
+**Sin:** carriles, correr a pie, filas de monedas que tapan la vista, vaca, carreta, y obstáculos sueltos en medio.
+Las monedas son pocas y marcan rutas interesantes (la curva buena, el techo, el arco).
+
+## Misión de muestra nueva: Oak Ridge, Roatán (75–100 s, un solo recorrido)
+Oak Ridge es un pueblo isleño de casas de madera sobre pilotes a la orilla del agua, con canales entre manglares: nuestro lugar ideal para esto. Lugares confirma con fuentes nombre, historia y rasgos.
+1. **Llegada aérea** al amanecer con bruma: se ve el pueblo sobre el agua, el arrecife y las colinas. La cámara baja hasta Colmillín en su tabla.
+2. **Canales del pueblo:** surfea entre casas sobre pilotes, lanchas amarradas, ropa tendida, un pelícano que levanta vuelo; pasa por debajo de una casa, trepa por un muelle inclinado y un techo de lámina.
+3. **Túnel de manglar:** oscuro, raíces, rayos de luz, garzas; se abre de golpe al mar.
+4. **Vuelo:** una ola lo lanza y abre las alas; planea sobre todo el pueblo y el arrecife turquesa, esquiva mástiles y copas de palmera, roza el agua.
+5. **La Chatarra de Don Guazalo** aparece adelante y corta por la bahía; persecución corta; **el tiburón** salta en cámara lenta; caída al agua y horizonte abierto.
+Colmillín cuenta del lugar en 4–6 frases mientras pasa. La historia sigue siendo la misma.
+
+---
+
 ## Lo que dijo la usuaria al jugar la V1
 "No me gustó mucho lugares y físicas de cosas: una vaca en el aire o llantas y ollas en el aire; el slide derecha izquierda se pasa de un solo, a veces quiero en medio y se va de un solo; la guacamaya no se ve pro; los lugares tienen que ser más dinámicos; de La Mosquitia hable del lugar y educar con el juego; la voz de Don Guazalo parece que cambia; se siente muy básico, todo las imágenes; lugares que sean famosos, inspirados por los lugares que existen de verdad; siento que no es un juego cinemático, le hace falta mucho."
 

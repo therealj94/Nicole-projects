@@ -1,3 +1,10 @@
+# ⚠️ CAMBIO DE RUMBO: ver el inicio de PLAN_V2.md (Oak Ridge, movimiento libre, surf y vuelo)
+**Prioridad nueva**
+- **Personajes:** 1) `colmillin` con tabla (`tabla` como objeto aparte): surf_idle, surf_left, surf_right, crouch, jump, land, fall_water, climb_board, take_off, fly, glide, bank_left, bank_right, dive, win, look_back. Ya no corre a pie. 2) `guazalo` y `chatarra`. 3) `pelicano`, `garza`, `tiburon`, `delfin`, `tortuga`, gente adulta a lo lejos (`gente_a`, `gente_b`), `pescador` en cayuco.
+- **Lugares:** casas de Oak Ridge sobre pilotes con detalle de cerca y versión lejana (`or_casa_a…f`, `_lod`), muelles rectos e inclinados, techo de lámina transitable, lanchas y cayucos, mangle con raíces y túnel de mangle, palmeras, pilotes, ropa tendida, iglesia de madera, colinas, arrecife y fondo visible.
+- **Quedan fuera:** perro, gallina, cangrejo, barril, cocos, carreta, cayuco_tierra, red_tendida, puestos, bodega y casas de Punta Gorda (`pg_*`), salvo lo que ya esté hecho y sirva de fondo.
+
+---
 # Ids que carga el motor (borrador/m3d/ruta/<id>.glb)
 Sube cada GLB apenas esté, aunque falte m3d.json. Lo que falte se dibuja con formas simples. Estos ids mandan sobre el prefijo `l_` del plan.
 
