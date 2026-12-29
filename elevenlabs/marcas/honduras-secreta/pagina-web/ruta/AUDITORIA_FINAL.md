@@ -41,7 +41,7 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 - Obstáculos de Oak Ridge y Copán: en los tres niveles, los que cierran el paso se pueden saltar; los demás dejan hueco. Es cálculo, no juego con dedo.
 - Oak Ridge 360x640 en español y Copán 740x360 en inglés: menú, objetivos, el viaje, mandar la app al fondo, perder, reintentar y pantalla final. El botón de pausa funcionó en Copán; en Oak Ridge el toque no entró en 4 s con el equipo cargado y hay que repetirlo.
 - No se encontró "chivo" en los textos.
-- Subtítulos contra audio de las 17 escenas de Oak Ridge y Copán, español e inglés: el texto coincide con lo que se oye. El único fallo de tiempo grave es `oak_color`. Los acentos del voseo ("aguantá", "llevátelo") hay que confirmarlos de oído: la transcripción no los distingue bien.
+- Subtítulos contra audio de las 18 escenas de Oak Ridge y Copán, español e inglés: el texto coincide con lo que se oye. El único fallo de tiempo grave es `oak_color`. Los acentos del voseo ("aguantá", "llevátelo") hay que confirmarlos de oído: la transcripción no los distingue bien.
 
 ## A medias o sin comprobar
 - Ninguna carrera completa de principio a fin: el equipo se quedó sin memoria. La más larga llegó al arrecife de Oak Ridge.
