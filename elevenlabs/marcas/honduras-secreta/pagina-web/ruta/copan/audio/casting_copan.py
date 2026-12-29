@@ -3,7 +3,7 @@ import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resol
 from comun import *; import concurrent.futures as cf, huella as hu
 AQ=Path(__file__).resolve().parent; T=TMP/"copan"; T.mkdir(exist_ok=True)
 M="[remembering, moved, smiling a little] Es mi mamá… Yo le preguntaba: ¿y eso qué quiere decir? Y ella se reía. Mañana te digo, me decía. [long pause, very quiet] …Entonces sí le entendí."
-B="[curious] Abuela… ¿y eso qué dice? [cheeky] Llevátelo, pues. ¡Pero me lo devolvés!"
+B="[curious] Abuela… ¿y eso qué dice? [cheeky] Llevátelo pues, ¡pero me lo devolvés!"
 MINA={"lucia":"pPM4mM2SeUKR5pdrzgwS","luisa":"efcRUax7uSa9kpBwtDPe","maria":"HRi5Prm2B3PevwpDmVLP"}
 BETO={"betty":"iV6xDQ4wcM3ZcXDx30GB","natalia":"zJtOCbdQjTZt7YZtkRDP","blackie":"iFhPOZcajR7W3sDL39qJ","carito":"WtRYgQbAJ4i0AckgdVbq","kate":"U9tZtg3uJtVgXPkvosWR"}
 def f(a):

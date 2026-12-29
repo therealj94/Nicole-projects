@@ -1,6 +1,6 @@
 # Copán Ruinas · Guion de voces del capítulo 2: "La frase"
 
-**Estado: guion para revisar. Nada grabado todavía**, salvo pruebas de voz, tonada y efectos. Manda `../BIBLIA_CAP2.md`.
+**Estado: grabado**, menos `cop_tip_gris` (Juego confirma la mecánica) y todo lo que lleva la frase en ch'orti'. Archivos en `borrador/snd/ruta/`. Manda `../BIBLIA_CAP2.md`.
 C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>_<es|en>.mp3`.
 
 **Reglas**
@@ -18,16 +18,17 @@ C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>
 | cop_pro_2 | M | ¡Ay, este cipote preguntón! Dice… | Oh, you and your questions! It means… | se ríe, va a contestar |
 | cop_pro_3 | M | …Fijate que no sé. | …You know what? I don't know. | se le va la risa |
 | cop_pro_4 | M | Así me cantaba mi mamá. | It's how my mama used to sing to me. | vuelve a moler, más despacio |
+| cop_risa_m, cop_risa_b | M / B | (risa corta) | (laugh) | para Cine |
 | cop_pro_5 | C | Mi abuela decía que las palabras… que las palabras… | My grandma used to say that words… that words… | en la ventana; no se acuerda cómo sigue |
 | cop_robo_1 | C | ¿Otra vez vos? | You again? | `cop_robo` |
 | cop_robo_2 | G | ¡Quitate, que no hay tiempo! | Move! There's no time! | arranca el jade y corre |
 | cop_robo_3 | C | ¡Pero si me lo habías devuelto! | But you gave it back! | se queda con el ala estirada |
 | cop_prest_1 | B | ¿Lo querés alcanzar así, a pie? | You're gonna catch him on foot? | `cop_prestado`, trapo en mano |
-| cop_prest_2 | B | Llevátelo, pues. ¡Pero me lo devolvés! | Go on, take it. But you bring it back! | palmada al mototaxi |
+| cop_prest_2 | B | Llevátelo pues, ¡pero me lo devolvés! | Go on, take it. But you bring it back! | palmada al mototaxi |
 | cop_prest_3 | C | ¡Sin un rayón! | Not a scratch! | arranca y le raspa un macetero |
 | cop_prest_4 | B | …Papi me va a matar. | …Dad's gonna kill me. | mirando el macetero |
 | cop_libro_1 | C | Mirá esta escalinata. Es el texto maya más largo que se conoce. | Look at this stairway. It's the longest Maya text known. | `cop_libro`, sin tocarla |
-| cop_libro_2 | C | Se cayó. Y cuando la armaron, más de la mitad de las piedras quedó fuera de orden. | It fell. And when they rebuilt it, more than half the stones ended up out of order. | plano de los glifos |
+| cop_libro_2 | C | Cuando se cayó, la volvieron a armar sin poder leerla toda. | When it fell, they put it back together without being able to read it all. | plano de los glifos |
 | cop_libro_3 | C | Imaginate escribir algo para que nadie lo olvide… y que un día nadie lo pueda leer. | Imagine writing something so no one forgets… and one day, no one can read it. | se queda callado |
 | cop_alc_1 | C | ¡Ya no tenés para dónde! ¡Dame ese jade! | Nowhere left to run! Hand over that jade! | `cop_alcanza` |
 | cop_alc_2 | G | No es para mí. | It's not for me. | abre la pata: el jade casi apagado |
@@ -83,13 +84,13 @@ C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>
 | cop_tr_6 | El río viene crecido. ¡Despacito… o no! | River's running high. Nice and easy… or not! | 6 vado del río |
 | cop_tr_7 | Aquí el mototaxi no entra. ¡Pero yo sí! | No mototaxis past here. But I've got wings! | 7 vuelo con guacamayas |
 | cop_tr_8 | Está oscuro… Seguí la tonada. | It's dark… Follow the tune. | 8 túnel de Rosalila |
-| cop_tr_9 | ¡Lo gris viene detrás! ¡Volá alto y no toqués nada! | The gray's right behind us! Fly high, touch nothing! | 9 plaza y Escalinata |
+| cop_tr_9 | ¡Lo gris viene detrás! ¡Volá alto y no toqués nada! | The gray's right behind us! Fly high and don't touch a thing! | 9 plaza y Escalinata |
 | cop_tr_10 | ¡A la cocina! ¡Aguantá, chiquito! | To the kitchen! Hang in there, little one! | 10 regreso, al jade |
 
 ## 4. Peligros (C)
 | id | Español | English | Tramo |
 |---|---|---|---|
-| cop_ojo_charco | ¡Charco! | Puddle! | 1 |
+| cop_ojo_charco | ¡Charco! | Watch the puddle! | 1 |
 | cop_ojo_carreta | ¡Carreta! | Cart ahead! | 1, 2 |
 | cop_ojo_piedra | ¡Ojo, piedra! | Watch it, rock! | 1, 4 |
 | cop_ojo_puesto | ¡Los tomates no! | Not the tomatoes! | 2 |
@@ -103,7 +104,7 @@ C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>
 | cop_ojo_tronco | ¡Tronco en el agua! | Log in the water! | 6 |
 | cop_ojo_jala | ¡Nos jala el río! | The river's pulling us! | 6 |
 | cop_ojo_ceiba | ¡Arriba, arriba! | Up, up, up! | 7 |
-| cop_ojo_angosto | ¡Alas pegadas! | Wings in tight! | 8 |
+| cop_ojo_angosto | ¡Alas pegadas! | Tuck your wings! | 8 |
 | cop_ojo_gris | ¡No mirés atrás! | Don't look back! | 9 |
 | cop_ojo_jade_1 | ¡Se está apagando! | It's fading! | jade bajo |
 | cop_ojo_jade_2 | ¡Ya casi no se oye! | I can barely hear it! | jade crítico |
@@ -147,26 +148,21 @@ C = Colmillín · G = Don Guazalo · M = Doña Mina · B = Beto. Archivos: `<id>
 Del capítulo 1 se reusan sin regrabar: `oak_turbo_*`, `oak_cacao_ve`, `oak_bien_1`, `oak_fin_record`.
 
 ## 7. Un dato por tramo (C)
-**No grabar ninguno hasta que `../LUGARES_CAP2.md` lo marque verificado.** "Con fuente" = ya hay fuente, falta su visto bueno. "Falta" = no se escribe dato todavía.
-| id | Tramo | Español | English | Estado |
+Verificados en `../LUGARES_CAP2.md` (sección 4). Los años van en letras porque así se graban; el subtítulo puede usar cifras.
+| id | Tramo | Español | English | Fuente |
 |---|---|---|---|---|
-| cop_dato_1 | 1 calles | [DATO de LUGARES_CAP2] | | falta |
-| cop_dato_2 | 2 mercado | [DATO de LUGARES_CAP2] | | falta |
-| cop_dato_3 | 3 girasoles | Este campo nació en la pandemia. Lo siembran por turnos, para que casi siempre haya flor. | This field was born during the pandemic. They plant it in turns, so there's almost always something in bloom. | con fuente: La Prensa, El Heraldo, E&N (según la biblia) |
-| cop_dato_4 | 4 cafetal | [DATO de LUGARES_CAP2] | | falta |
-| cop_dato_5 | 5 termales | [DATO de LUGARES_CAP2; lo tallado ahí es moderno] | | falta |
-| cop_dato_6 | 6 río | [DATO de LUGARES_CAP2] | | falta |
-| cop_dato_7 | 7 vuelo | Aquí las guacamayas nacen protegidas… y las sueltan para que vuelen libres. | Here, macaws are raised in safety… then set free to fly. | con fuente: La Tribuna y Mongabay; sin cifras, porque no coinciden |
-| cop_dato_8 | 8 túnel | A Rosalila no la botaron: la enterraron con cuidado. En 1989 la encontró un hondureño, Ricardo Agurcia… y todavía tenía su pintura. | They didn't tear Rosalila down. They buried it with care. In 1989 a Honduran, Ricardo Agurcia, found it… with its paint still on. | con fuente |
-| cop_dato_9 | 9 cancha | La cancha de pelota está adornada con guacamayas de piedra. ¡Familia! | The ball court is decorated with stone macaws. Family! | con fuente |
-| cop_dato_10 | 10 regreso | Dieciséis reyes en una sola piedra: el Altar Q. | Sixteen kings on a single stone: Altar Q. | con fuente; quizá mejor en el álbum |
+| cop_dato_1 | 1 calles | En mil ochocientos treinta y nueve, un viajero, John Lloyd Stephens, escribió que pagó cincuenta dólares por Copán. ¡Cincuenta! | In eighteen thirty-nine, a traveler named John Lloyd Stephens wrote that he paid fifty dollars for Copán. Fifty! | PBS NOVA cita su libro. No decir que compró las ruinas |
+| cop_dato_2 | 2 mercado | La guara roja es el ave nacional de Honduras desde mil novecientos noventa y tres. ¡Pariente mía! | The scarlet macaw has been Honduras's national bird since nineteen ninety-three. That's family! | tunota, decreto 36-93 |
+| cop_dato_3 | 3 girasoles | Este campo nació en la pandemia: sembraron girasoles para darles de comer a las vacas. | This field was born during the pandemic: they planted sunflowers to feed the cows. | El Heraldo, La Prensa |
+| cop_dato_4 | 4 cafetal | Aquí el café crece a la sombra de otros árboles… y dicen que sabe a chocolate. | Coffee grows here in the shade of other trees… and they say it tastes like chocolate. | El Heraldo |
+| cop_dato_5 | 5 termales | El agua nace a unos noventa y ocho grados. Por eso las pozas más frescas quedan más lejos. | The water comes out at about two hundred and eight degrees Fahrenheit. That's why the cooler pools are farther away. | Thoroughly Travel; una sola fuente |
+| cop_dato_6 | 6 río | Hace siglos, este río se llevó un pedazo de la Acrópolis. | Centuries ago, this river carried away a piece of the Acropolis. | Ricardo Agurcia en El Heraldo |
+| cop_dato_7 | 7 vuelo | Desde el dos mil once sueltan guaras en Copán… y ya nacen libres. | Since twenty eleven, macaws have been released in Copán… and now they're being born free. | Mongabay |
+| cop_dato_8 | 8 túnel | A Rosalila no la botaron: la enterraron con cuidado. Ricardo Agurcia la encontró en mil novecientos ochenta y nueve. | They didn't tear Rosalila down: they buried it with care. Ricardo Agurcia found it in nineteen eighty-nine. | EFE/E&N |
+| cop_dato_9 | 9 plaza | Solo los primeros quince escalones estaban en su lugar. | Only the first fifteen steps were still in place. | Penn Museum, Roby et al., La Prensa |
+| cop_dato_10 | 10 regreso | En Honduras, el maya ch'orti' casi nadie lo habla ya… Pero hay ocho personas que lo aprendieron de nuevo, y en la escuela lo están enseñando. | In Honduras, almost no one speaks Maya Ch'orti' anymore… But eight people have learned it again, and they're teaching it at school. | FILAC |
 
-**Sobre la Escalinata.** Se cayó y la rearmó la Institución Carnegie entre fines de los años 30 y principios de los 40. Según el Museo Peabody de Harvard, cerca del 65 % quedó fuera de orden (otra nota suya habla del 71 %); por eso la frase dice "más de la mitad". No decir "sin saber leerla" ni "nadie la puede leer": hoy los especialistas han recuperado buena parte del orden. Por eso `cop_libro_3` dice "imaginate" y no lo afirma de la Escalinata.
-- https://peabody.harvard.edu/galleries/fragile-memories-hieroglyphic-stairway
-- https://penn.museum/sites/expedition/the-excavation-of-the-hieroglyphic-stairway-at-copan (2.200 glifos, el texto maya más largo conocido)
-- https://es.mongabay.com/2019/10/honduras-liberacion-guacamayas-rojas-valle-sagrado-video/
-- https://www.latribuna.hn/2026/12/22/macaw-mountain-festeja-25-anos-de-liberacion-de-guacamayas-rojas/
-- Resto: `series-2027/transformacion-maya/investigacion_historias_copan.md`
+**Sobre la Escalinata.** No decir "sin saber leerla" ni "nadie la puede leer": algo ya se leía, y hoy se ha recuperado buena parte del orden. `cop_libro_3` dice "imaginate" y no lo afirma de la Escalinata. No dar cifras de escalones ni de glifos: las fuentes no coinciden.
 
 ## 8. Música
 | Archivo (`mus/`) | Uso |
@@ -193,5 +189,5 @@ Melodía original, con instrumentos de hoy. No imita música maya ni ch'orti'. *
 **Por hacer:** sombrero que se vuela, carreta, puestos y tomates, teja que recupera color, girasoles que voltean, comal.
 
 ## Por decidir
-- Voz de Doña Mina y de Beto: `voces_mina.mp3` y `voces_beto.mp3`.
+- Voces elegidas por la usuaria: **Doña Mina 1** (`lAAMgdmSFDX9YjFySHvd`) y **Beto 1** (`zJtOCbdQjTZt7YZtkRDP`).
 - Quién da y graba `[FRASE CH'ORTI']`. Sin esa persona, `cop_voz` y `cop_color` no se pueden publicar terminadas.

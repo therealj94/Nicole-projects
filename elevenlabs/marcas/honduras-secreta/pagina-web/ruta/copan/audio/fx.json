@@ -19,11 +19,25 @@
   "dur": 3.4,
   "loop": false
  },
+ "carreta_esquiva": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "carreta_pasa": {
+  "dur": 2.8,
+  "loop": false
+ },
  "cocina_loop": {
   "dur": 11.0,
   "loop": true,
   "loop_start": 0.1,
   "loop_end": 11.1
+ },
+ "comal_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
  },
  "empedrado_loop": {
   "dur": 6.0,
@@ -39,6 +53,10 @@
  },
  "girasoles_roza": {
   "dur": 1.15,
+  "loop": false
+ },
+ "girasoles_voltean": {
+  "dur": 3.0,
   "loop": false
  },
  "gris_avanza_loop": {
@@ -143,6 +161,18 @@
   "loop_start": 0.1,
   "loop_end": 10.1
  },
+ "sombrero_vuela": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "teja_color": {
+  "dur": 1.06,
+  "loop": false
+ },
+ "tejas_ola": {
+  "dur": 2.48,
+  "loop": false
+ },
  "termales_burbuja": {
   "dur": 1.21,
   "loop": false
@@ -161,6 +191,14 @@
  },
  "toldo_rebota": {
   "dur": 0.8,
+  "loop": false
+ },
+ "tomates_caen": {
+  "dur": 1.19,
+  "loop": false
+ },
+ "tortilla_palmea": {
+  "dur": 2.4,
   "loop": false
  },
  "tunel_entra": {

@@ -1,0 +1,590 @@
+{
+ "cop_pro_5": {
+  "who": "C",
+  "es": "Mi abuela decía que las palabras… que las palabras…",
+  "en": "My grandma used to say that words… that words…",
+  "dur_es": 3.35,
+  "dur_en": 5.28
+ },
+ "cop_robo_1": {
+  "who": "C",
+  "es": "¿Otra vez vos?",
+  "en": "You again?",
+  "dur_es": 1.25,
+  "dur_en": 1.02
+ },
+ "cop_robo_2": {
+  "who": "G",
+  "es": "¡Quitate, que no hay tiempo!",
+  "en": "Move! There's no time!",
+  "dur_es": 1.57,
+  "dur_en": 2.22
+ },
+ "cop_robo_3": {
+  "who": "C",
+  "es": "¡Pero si me lo habías devuelto!",
+  "en": "But you gave it back!",
+  "dur_es": 1.7,
+  "dur_en": 1.49
+ },
+ "cop_prest_3": {
+  "who": "C",
+  "es": "¡Sin un rayón!",
+  "en": "Not a scratch!",
+  "dur_es": 1.53,
+  "dur_en": 1.47
+ },
+ "cop_libro_1": {
+  "who": "C",
+  "es": "Mirá esta escalinata. Es el texto maya más largo que se conoce.",
+  "en": "Look at this stairway. It's the longest Maya text known.",
+  "dur_es": 4.06,
+  "dur_en": 3.9
+ },
+ "cop_libro_2": {
+  "who": "C",
+  "es": "Se cayó. Y cuando la armaron, más de la mitad de las piedras quedó fuera de orden.",
+  "en": "It fell. And when they rebuilt it, more than half the stones ended up out of order.",
+  "dur_es": 4.43,
+  "dur_en": 5.04
+ },
+ "cop_libro_3": {
+  "who": "C",
+  "es": "Imaginate escribir algo para que nadie lo olvide… y que un día nadie lo pueda leer.",
+  "en": "Imagine writing something so no one forgets… and one day, no one can read it.",
+  "dur_es": 4.9,
+  "dur_en": 5.53
+ },
+ "cop_alc_1": {
+  "who": "C",
+  "es": "¡Ya no tenés para dónde! ¡Dame ese jade!",
+  "en": "Nowhere left to run! Hand over that jade!",
+  "dur_es": 2.59,
+  "dur_en": 3.09
+ },
+ "cop_alc_2": {
+  "who": "G",
+  "es": "No es para mí.",
+  "en": "It's not for me.",
+  "dur_es": 1.3,
+  "dur_en": 1.67
+ },
+ "cop_alc_3": {
+  "who": "G",
+  "es": "Se le está yendo la voz… y hay una señora que la conoce.",
+  "en": "Its voice is fading… and there's a lady who knows it.",
+  "dur_es": 4.35,
+  "dur_en": 4.87
+ },
+ "cop_alc_4": {
+  "who": "C",
+  "es": "…¿Y por qué no me dijiste?",
+  "en": "…Why didn't you just tell me?",
+  "dur_es": 1.56,
+  "dur_en": 1.52
+ },
+ "cop_alc_5": {
+  "who": "G",
+  "es": "¡Te lo vengo gritando desde la bajada!",
+  "en": "I've been yelling it since the top of the hill!",
+  "dur_es": 2.15,
+  "dur_en": 2.65
+ },
+ "cop_alc_6": {
+  "who": "C",
+  "es": "Subite.",
+  "en": "Get in.",
+  "dur_es": 0.73,
+  "dur_en": 0.99
+ },
+ "cop_voz_4": {
+  "who": "G",
+  "es": "Yo tampoco sé qué dice.",
+  "en": "I don't know what it says either.",
+  "dur_es": 2.06,
+  "dur_en": 2.42
+ },
+ "cop_voz_5": {
+  "who": "G",
+  "es": "Pero así no se habla de cosas. Así se le habla a alguien que uno quiere.",
+  "en": "But that's not how you talk about things. That's how you talk to someone you love.",
+  "dur_es": 4.25,
+  "dur_en": 5.76
+ },
+ "cop_color_4": {
+  "who": "C",
+  "es": "¿Puedo yo?",
+  "en": "Can I try?",
+  "dur_es": 0.68,
+  "dur_en": 0.75
+ },
+ "cop_color_7": {
+  "who": "G",
+  "es": "Aquí va segura.",
+  "en": "She'll be safe in here.",
+  "dur_es": 1.41,
+  "dur_en": 1.88
+ },
+ "cop_color_9": {
+  "who": "C",
+  "es": "Eh… ¿cuánto es sin un rayón?",
+  "en": "Uh… how many scratches is \"not a scratch\"?",
+  "dur_es": 2.5,
+  "dur_en": 3.9
+ },
+ "cop_pierde_2": {
+  "who": "C",
+  "es": "No, no… Aguantá. ¡Otra vez!",
+  "en": "No, no… Hang on. Again!",
+  "dur_es": 2.04,
+  "dur_en": 1.52
+ },
+ "cop_gz_1": {
+  "who": "G",
+  "es": "¡Quitate, plumero!",
+  "en": "Out of my way, feathers!",
+  "dur_es": 1.3,
+  "dur_en": 1.59
+ },
+ "cop_gz_2": {
+  "who": "G",
+  "es": "¡No me hagás parar!",
+  "en": "Don't make me stop!",
+  "dur_es": 1.67,
+  "dur_en": 1.76
+ },
+ "cop_gz_3": {
+  "who": "G",
+  "es": "¡Ya casi, ya casi…!",
+  "en": "Almost there, almost there…!",
+  "dur_es": 1.95,
+  "dur_en": 2.52
+ },
+ "cop_gz_4": {
+  "who": "G",
+  "es": "¡No te me apagués!",
+  "en": "Don't you quit on me!",
+  "dur_es": 1.12,
+  "dur_en": 1.47
+ },
+ "cop_gz_5": {
+  "who": "G",
+  "es": "¡Si me alcanzás, se acabó!",
+  "en": "If you catch me, it's over!",
+  "dur_es": 1.82,
+  "dur_en": 2.19
+ },
+ "cop_gz_6": {
+  "who": "G",
+  "es": "¡Esto no es un juego!",
+  "en": "This is not a game!",
+  "dur_es": 1.76,
+  "dur_en": 2.09
+ },
+ "cop_gz_7": {
+  "who": "G",
+  "es": "¡Vos no entendés nada!",
+  "en": "You don't understand a thing!",
+  "dur_es": 1.93,
+  "dur_en": 1.74
+ },
+ "cop_gz_8": {
+  "who": "G",
+  "es": "¡Ella me está esperando!",
+  "en": "She's waiting for me!",
+  "dur_es": 2.13,
+  "dur_en": 1.45
+ },
+ "cop_gz_9": {
+  "who": "G",
+  "es": "¡Cuidado con la olla!",
+  "en": "Mind the pot!",
+  "dur_es": 1.53,
+  "dur_en": 1.38
+ },
+ "cop_gz_10": {
+  "who": "G",
+  "es": "¡Seguime, pues… pero no me choqués!",
+  "en": "Follow me, then… just don't hit me!",
+  "dur_es": 2.22,
+  "dur_en": 3.16
+ },
+ "cop_tr_1": {
+  "who": "C",
+  "es": "¡Agarrate, que es bajada!",
+  "en": "Hold on, it's all downhill!",
+  "dur_es": 1.82,
+  "dur_en": 2.05
+ },
+ "cop_tr_2": {
+  "who": "C",
+  "es": "¡Con permiso, buenos días!",
+  "en": "Excuse me! Good morning!",
+  "dur_es": 2.14,
+  "dur_en": 2.12
+ },
+ "cop_tr_3": {
+  "who": "C",
+  "es": "Púchica… cuánto girasol.",
+  "en": "Wow… look at all those sunflowers.",
+  "dur_es": 2.38,
+  "dur_en": 3.02
+ },
+ "cop_tr_4": {
+  "who": "C",
+  "es": "No se ve nada… pero huele a café.",
+  "en": "Can't see a thing… but I smell coffee.",
+  "dur_es": 2.5,
+  "dur_en": 3.94
+ },
+ "cop_tr_5": {
+  "who": "C",
+  "es": "¿Es niebla? No… ¡está calientita!",
+  "en": "Is that fog? Nope… it's warm!",
+  "dur_es": 3.76,
+  "dur_en": 2.64
+ },
+ "cop_tr_6": {
+  "who": "C",
+  "es": "El río viene crecido. ¡Despacito… o no!",
+  "en": "River's running high. Nice and easy… or not!",
+  "dur_es": 3.94,
+  "dur_en": 3.59
+ },
+ "cop_tr_7": {
+  "who": "C",
+  "es": "Aquí el mototaxi no entra. ¡Pero yo sí!",
+  "en": "No mototaxis past here. But I've got wings!",
+  "dur_es": 2.69,
+  "dur_en": 3.04
+ },
+ "cop_tr_8": {
+  "who": "C",
+  "es": "Está oscuro… Seguí la tonada.",
+  "en": "It's dark… Follow the tune.",
+  "dur_es": 2.78,
+  "dur_en": 2.38
+ },
+ "cop_tr_9": {
+  "who": "C",
+  "es": "¡Lo gris viene detrás! ¡Volá alto y no toqués nada!",
+  "en": "The gray's right behind us! Fly high and don't touch a thing!",
+  "dur_es": 3.98,
+  "dur_en": 3.61
+ },
+ "cop_tr_10": {
+  "who": "C",
+  "es": "¡A la cocina! ¡Aguantá, chiquito!",
+  "en": "To the kitchen! Hang in there, little one!",
+  "dur_es": 2.38,
+  "dur_en": 2.73
+ },
+ "cop_ojo_charco": {
+  "who": "C",
+  "es": "¡Charco!",
+  "en": "Watch the puddle!",
+  "dur_es": 1.12,
+  "dur_en": 0.68
+ },
+ "cop_ojo_carreta": {
+  "who": "C",
+  "es": "¡Carreta!",
+  "en": "Cart ahead!",
+  "dur_es": 0.85,
+  "dur_en": 1.17
+ },
+ "cop_ojo_piedra": {
+  "who": "C",
+  "es": "¡Ojo, piedra!",
+  "en": "Watch it, rock!",
+  "dur_es": 0.84,
+  "dur_en": 0.98
+ },
+ "cop_ojo_puesto": {
+  "who": "C",
+  "es": "¡Los tomates no!",
+  "en": "Not the tomatoes!",
+  "dur_es": 1.33,
+  "dur_en": 1.28
+ },
+ "cop_ojo_perro": {
+  "who": "C",
+  "es": "¡Perrito!",
+  "en": "Puppy!",
+  "dur_es": 0.66,
+  "dur_en": 0.66
+ },
+ "cop_ojo_flor": {
+  "who": "C",
+  "es": "¡Por el camino, no por las flores!",
+  "en": "On the path, not the flowers!",
+  "dur_es": 1.78,
+  "dur_en": 1.91
+ },
+ "cop_ojo_abeja": {
+  "who": "C",
+  "es": "¡Abejas! Permiso, señoras…",
+  "en": "Bees! Pardon me, ladies…",
+  "dur_es": 2.08,
+  "dur_en": 2.31
+ },
+ "cop_ojo_curva": {
+  "who": "C",
+  "es": "¡Curva cerrada!",
+  "en": "Sharp turn!",
+  "dur_es": 1.11,
+  "dur_en": 0.97
+ },
+ "cop_ojo_rama": {
+  "who": "C",
+  "es": "¡Rama! ¡Agachate!",
+  "en": "Branch! Duck!",
+  "dur_es": 1.42,
+  "dur_en": 1.11
+ },
+ "cop_ojo_vapor": {
+  "who": "C",
+  "es": "¡No veo, no veo!",
+  "en": "Can't see, can't see!",
+  "dur_es": 1.06,
+  "dur_en": 1.2
+ },
+ "cop_ojo_chorro": {
+  "who": "C",
+  "es": "¡Chorro caliente!",
+  "en": "Hot steam!",
+  "dur_es": 1.18,
+  "dur_en": 1.16
+ },
+ "cop_ojo_tronco": {
+  "who": "C",
+  "es": "¡Tronco en el agua!",
+  "en": "Log in the water!",
+  "dur_es": 1.17,
+  "dur_en": 1.09
+ },
+ "cop_ojo_jala": {
+  "who": "C",
+  "es": "¡Nos jala el río!",
+  "en": "The river's pulling us!",
+  "dur_es": 1.09,
+  "dur_en": 1.24
+ },
+ "cop_ojo_ceiba": {
+  "who": "C",
+  "es": "¡Arriba, arriba!",
+  "en": "Up, up, up!",
+  "dur_es": 1.21,
+  "dur_en": 1.24
+ },
+ "cop_ojo_angosto": {
+  "who": "C",
+  "es": "¡Alas pegadas!",
+  "en": "Tuck your wings!",
+  "dur_es": 1.03,
+  "dur_en": 1.13
+ },
+ "cop_ojo_gris": {
+  "who": "C",
+  "es": "¡No mirés atrás!",
+  "en": "Don't look back!",
+  "dur_es": 1.08,
+  "dur_en": 1.41
+ },
+ "cop_ojo_jade_1": {
+  "who": "C",
+  "es": "¡Se está apagando!",
+  "en": "It's fading!",
+  "dur_es": 1.1,
+  "dur_en": 1.11
+ },
+ "cop_ojo_jade_2": {
+  "who": "C",
+  "es": "¡Ya casi no se oye!",
+  "en": "I can barely hear it!",
+  "dur_es": 1.49,
+  "dur_en": 1.48
+ },
+ "cop_man_1": {
+  "who": "C",
+  "es": "¡Pi, pi! ¡Que voy!",
+  "en": "Beep, beep! Coming through!",
+  "dur_es": 1.57,
+  "dur_en": 1.61
+ },
+ "cop_man_2": {
+  "who": "C",
+  "es": "¡Ay, mi sombrero! …Ya, ya lo tengo.",
+  "en": "My hat! …Okay, got it.",
+  "dur_es": 2.63,
+  "dur_en": 2.71
+ },
+ "cop_man_3": {
+  "who": "C",
+  "es": "¡En dos ruedas! ¡Beto, no mirés!",
+  "en": "On two wheels! Beto, don't look!",
+  "dur_es": 2.44,
+  "dur_en": 3.07
+ },
+ "cop_man_4": {
+  "who": "C",
+  "es": "¡Qué derrapada, vos!",
+  "en": "Oh, what a drift!",
+  "dur_es": 1.59,
+  "dur_en": 1.84
+ },
+ "cop_bien_1": {
+  "who": "C",
+  "es": "¡Eso! ¡Como si tuviera licencia!",
+  "en": "Yes! Almost like I've got a license!",
+  "dur_es": 2.31,
+  "dur_en": 2.97
+ },
+ "cop_bien_2": {
+  "who": "C",
+  "es": "¡Ya le veo la olla!",
+  "en": "I can see the pot!",
+  "dur_es": 1.3,
+  "dur_en": 1.39
+ },
+ "cop_bien_3": {
+  "who": "C",
+  "es": "¡Mirá, otra teja con color!",
+  "en": "Look, another roof's got its color!",
+  "dur_es": 2.13,
+  "dur_en": 2.46
+ },
+ "cop_bien_4": {
+  "who": "C",
+  "es": "¡Buenos días, colegas!",
+  "en": "Morning, coworkers!",
+  "dur_es": 1.81,
+  "dur_en": 1.27
+ },
+ "cop_control_1": {
+  "who": "C",
+  "es": "¡Aquí ya no se apaga nada!",
+  "en": "Nothing fades here anymore!",
+  "dur_es": 1.68,
+  "dur_en": 2.01
+ },
+ "cop_cae_1": {
+  "who": "C",
+  "es": "El mototaxi, bien. Yo… más o menos.",
+  "en": "Mototaxi's fine. Me… so-so.",
+  "dur_es": 3.19,
+  "dur_en": 2.74
+ },
+ "cop_cae_2": {
+  "who": "C",
+  "es": "Eso ya venía rayado.",
+  "en": "That scratch was already there.",
+  "dur_es": 1.59,
+  "dur_en": 2.21
+ },
+ "cop_cae_3": {
+  "who": "C",
+  "es": "¡Arriba, que Beto nos está esperando!",
+  "en": "Up we go, Beto's waiting!",
+  "dur_es": 2.17,
+  "dur_en": 2.12
+ },
+ "cop_cae_4": {
+  "who": "C",
+  "es": "¡Glu…! Con jabón, y quedaba lavado.",
+  "en": "Glub! Add soap and it's a car wash.",
+  "dur_es": 2.62,
+  "dur_en": 2.41
+ },
+ "cop_tip_calle": {
+  "who": "C",
+  "es": "En la piedra mojada, frená antes de la curva.",
+  "en": "On wet stone, brake before the turn.",
+  "dur_es": 2.63,
+  "dur_en": 2.26
+ },
+ "cop_tip_niebla": {
+  "who": "C",
+  "es": "Si no ves el camino, mirá los cercos.",
+  "en": "Can't see the road? Watch the fences.",
+  "dur_es": 2.32,
+  "dur_en": 2.49
+ },
+ "cop_tip_rio": {
+  "who": "C",
+  "es": "No peleés con el río. Dejate llevar y salís.",
+  "en": "Don't fight the river. Ride it, then steer out.",
+  "dur_es": 2.96,
+  "dur_en": 3.22
+ },
+ "cop_tip_tunel": {
+  "who": "C",
+  "es": "El jade alumbra más cuando te acercás.",
+  "en": "The jade glows brighter as you get closer.",
+  "dur_es": 2.3,
+  "dur_en": 2.69
+ },
+ "cop_cacao_1": {
+  "who": "C",
+  "es": "¡Cacao dorado entre los girasoles!",
+  "en": "Golden cacao, right in the sunflowers!",
+  "dur_es": 2.08,
+  "dur_en": 2.8
+ },
+ "cop_cacao_2": {
+  "who": "C",
+  "es": "¡Otro cacao! ¡Qué buen ojo, vos!",
+  "en": "Another cacao! Good eye!",
+  "dur_es": 2.67,
+  "dur_en": 2.63
+ },
+ "cop_boleto": {
+  "who": "C",
+  "es": "¡No puede ser! ¡Un boleto!",
+  "en": "No way! A ticket!",
+  "dur_es": 2.0,
+  "dur_en": 2.25
+ },
+ "cop_cofre": {
+  "who": "C",
+  "es": "Un cofre… ¿y quién lo dejó aquí?",
+  "en": "A chest… now who left this here?",
+  "dur_es": 2.16,
+  "dur_en": 2.5
+ },
+ "cop_atajo": {
+  "who": "C",
+  "es": "Este camino no sale en el mapa…",
+  "en": "This road's not on the map…",
+  "dur_es": 2.33,
+  "dur_en": 2.17
+ },
+ "cop_fin_bronce": {
+  "who": "C",
+  "es": "¡Bronce! Y Beto, contento.",
+  "en": "Bronze! And Beto's happy.",
+  "dur_es": 2.4,
+  "dur_en": 2.46
+ },
+ "cop_fin_plata": {
+  "who": "C",
+  "es": "¡Plata! El oro va una cuadra adelante.",
+  "en": "Silver! Gold's one block ahead.",
+  "dur_es": 2.61,
+  "dur_en": 2.91
+ },
+ "cop_fin_oro": {
+  "who": "C",
+  "es": "¡Oro! ¡Doña Mina, sirva otra!",
+  "en": "Gold! Doña Mina, seconds, please!",
+  "dur_es": 2.43,
+  "dur_en": 2.25
+ },
+ "cop_fin_jade": {
+  "who": "C",
+  "es": "¡Jade! ¡Púchica, ni el papá de Beto!",
+  "en": "Jade! Wow, not even Beto's dad drives like that!",
+  "dur_es": 2.76,
+  "dur_en": 3.36
+ }
+}

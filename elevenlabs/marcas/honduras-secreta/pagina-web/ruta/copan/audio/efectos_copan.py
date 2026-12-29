@@ -40,9 +40,18 @@ F={
 "termales_loop":("Natural hot springs in the forest, warm water trickling between stones, soft bubbling and gentle steam hiss, steady",15,11,.38,0,1),
 "vapor_chorro":("Burst of warm steam from hot spring rocks, soft rising hiss, playful",1.6,1.4,.55,0,0),
 "termales_burbuja":("Big hot spring bubbles rising and popping, warm gloopy, comic",1.8,1.6,.55,1,0),
+"sombrero_vuela":("Straw hat blown off by the wind, quick airy flutter whoosh, then caught with a soft pat",1.4,1.3,.55,0,0),
+"carreta_pasa":("Old wooden ox cart rolling slowly over cobblestones, wooden wheels creaking and knocking",3,2.8,.55,1,0),
+"carreta_esquiva":("Fast swerve past a wooden cart, whoosh, wooden rattle, a surprised hen flapping, comic",1.6,1.5,.6,1,0),
+"tomates_caen":("Many ripe tomatoes tumbling out of a crate and rolling on stone, soft little thuds, a couple of comic squishes",2.2,2.0,.6,1,0),
+"teja_color":("Clay roof tile regaining its color, warm ceramic clink blooming into a soft marimba-like sparkle",1.3,1.2,.55,0,0),
+"tejas_ola":("Many clay roof tiles clinking softly one after another in a wave across a town, warm magical shimmer rising",3.5,3.3,.65,1,0),
+"girasoles_voltean":("Hundreds of tall sunflowers slowly turning together, stems and leaves creaking gently, soft magical warm swell",3.2,3.0,.6,1,0),
+"comal_loop":("Corn tortillas cooking on a hot clay griddle over wood fire, soft sizzle and gentle crackle, steady",12,8,.35,0,1),
+"tortilla_palmea":("Hands patting a corn tortilla into shape, five quick soft claps, then laid on a hot griddle with a short sizzle",2.6,2.4,.55,0,0),
 "jade_debil":("Magical jade crystal losing its power, weak glassy flicker, three fading shimmers",2.2,2.0,.5,0,0),
 }
-N={"mototaxi_ralenti_loop":-26,"mototaxi_marcha_loop":-23,"mototaxi_rapido_loop":-21,"empedrado_loop":-25,"tierra_loop":-25,"mototaxi_derrape":-18,"mototaxi_bocina":-19,"mototaxi_cae":-17,"llanta_charco":-18,"piedra_golpe":-19,"rio_loop":-23,"rio_cruza":-16,"tunel_loop":-28,"guacamayas_vuelan":-20,"caldera_revienta":-14,"piedra_moler":-23,"rama_azota":-21,"jade_debil":-22,"girasoles_loop":-26,"abejas_loop":-28,"termales_loop":-25,"abejas_pasan":-21,"vapor_chorro":-21,"gris_avanza_loop":-23,"mercado_loop":-26,"cafetal_loop":-27,"cocina_loop":-25,"guacamayas_loop":-26}
+N={"mototaxi_ralenti_loop":-26,"mototaxi_marcha_loop":-23,"mototaxi_rapido_loop":-21,"empedrado_loop":-25,"tierra_loop":-25,"mototaxi_derrape":-18,"mototaxi_bocina":-19,"mototaxi_cae":-17,"llanta_charco":-18,"piedra_golpe":-19,"rio_loop":-23,"rio_cruza":-16,"tunel_loop":-28,"guacamayas_vuelan":-20,"caldera_revienta":-14,"piedra_moler":-23,"rama_azota":-21,"jade_debil":-22,"sombrero_vuela":-21,"carreta_pasa":-21,"tejas_ola":-19,"girasoles_voltean":-20,"comal_loop":-26,"tortilla_palmea":-21,"teja_color":-20,"girasoles_loop":-26,"abejas_loop":-28,"termales_loop":-25,"abejas_pasan":-21,"vapor_chorro":-21,"gris_avanza_loop":-23,"mercado_loop":-26,"cafetal_loop":-27,"cocina_loop":-25,"guacamayas_loop":-26}
 E.F=F; E.N=N; E.U={k:-20 for k in ("llanta_charco","mototaxi_bocina","mototaxi_cae","piedra_golpe","toldo_rebota","mototaxi_derrape","mototaxi_salta","rama_azota")}; E.ARM={"caldera_revienta":.4,"rio_cruza":.3,"mototaxi_cae":.35,"piedra_golpe":.4,"piedras_ruedan":.35,"toldo_rebota":.4,"gris_avanza_loop":.4}
 if __name__=="__main__":
     with cf.ThreadPoolExecutor(5) as e:
