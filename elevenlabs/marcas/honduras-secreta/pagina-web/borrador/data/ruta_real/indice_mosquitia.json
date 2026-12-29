@@ -1,0 +1,55 @@
+{
+ "lugar": "mosquitia",
+ "tramos": [
+  {
+   "id": "mos_rio",
+   "nombre": "El río de las mil vueltas",
+   "json": "data/ruta_real/mos_rio.json",
+   "video": {
+    "a": "vid/ruta_real/mos_rio_a.mp4",
+    "b": "vid/ruta_real/mos_rio_b.mp4"
+   },
+   "peso": {
+    "a": 4306465,
+    "b": 1559137
+   },
+   "sigue": [
+    {
+     "id": "mos_garganta"
+    }
+   ]
+  },
+  {
+   "id": "mos_garganta",
+   "nombre": "La garganta de piedra",
+   "json": "data/ruta_real/mos_garganta.json",
+   "video": {
+    "a": "vid/ruta_real/mos_garganta_a.mp4",
+    "b": "vid/ruta_real/mos_garganta_b.mp4"
+   },
+   "peso": {
+    "a": 8008950,
+    "b": 2892681
+   },
+   "sigue": [
+    {
+     "id": "mos_rapidos"
+    }
+   ]
+  },
+  {
+   "id": "mos_rapidos",
+   "nombre": "Los rápidos",
+   "json": "data/ruta_real/mos_rapidos.json",
+   "video": {
+    "a": "vid/ruta_real/mos_rapidos_a.mp4",
+    "b": "vid/ruta_real/mos_rapidos_b.mp4"
+   },
+   "peso": {
+    "a": 4215273,
+    "b": 1511148
+   },
+   "sigue": []
+  }
+ ]
+}

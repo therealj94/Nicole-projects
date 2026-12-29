@@ -1,0 +1,1 @@
+{"id": "mos_noche", "vel": [5, 6.5], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "El caño de noche", "intro": "", "ambiente": ""}, "modo": "agua", "modos": [[9.6, "tierra"]], "tope": [[0, 30, -60, -1], [5, 6.5, 6.5, 7.5]]}

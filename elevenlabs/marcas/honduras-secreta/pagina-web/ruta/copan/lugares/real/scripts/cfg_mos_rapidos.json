@@ -1,0 +1,1 @@
+{"id": "mos_rapidos", "vel": [6, 9], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "Los rápidos", "intro": "", "ambiente": ""}, "modo": "agua", "modos": [], "tope": [[0, 30, -55, -25, -1], [6, 9, 9, 6, 5]]}

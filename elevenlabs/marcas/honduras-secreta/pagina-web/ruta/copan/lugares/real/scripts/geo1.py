@@ -34,6 +34,11 @@ if 'yh' in cfg:
 np.save('plano.npy',np.c_[m,yh]);print('horizonte',yh[::24].round(),'crudo',P[::24,1].round())
 def iz(i):
     d=cv2.resize(np.load(f'd/{i+1:04d}.npy').astype('f4'),(W//2,H//2));return np.clip(d/m[i]/(F*HC),1e-4,2)  # 1/z en 1/m
+def _agua(i):
+    m=cfg.get('modo','tierra')
+    for a,b in cfg.get('modos',[]):
+        if i/24>=a:m=b
+    return m=='agua' and not cfg.get('con_agua')
 R=[];g0=cv2.imread('f/0001.jpg',0);g0=cv2.resize(g0,(W//2,H//2));Z0=iz(0)
 for i in range(1,N):
     g=cv2.resize(cv2.imread(f'f/{i+1:04d}.jpg',0),(W//2,H//2))
@@ -42,7 +47,9 @@ for i in range(1,N):
     ok=(st[:,0]>0)&(np.abs(b-p).max(2)[:,0]<.6);p=p[ok,0]*2;q=q[ok,0]*2
     xi=np.clip((p/2).astype(int),0,[W//2-1,H//2-1]);z=Z0[xi[:,1],xi[:,0]]
     x=p[:,0]-W/2;y=p[:,1]-yh[i-1];hg=HC-y/F/z  # en tierra el piso tambien sirve para medir el movimiento
-    k=z>1/40;x,y,z,D=x[k],y[k],z[k],(q-p)[k]
+    k=z>1/40
+    if _agua(i):k&=hg>.25  # en agua no sirven los reflejos: solo orillas y piedras
+    x,y,z,D=x[k],y[k],z[k],(q-p)[k]
     # dx=F*w + (x*T-F*tx)*iz ; dy=F*pt + y*T*iz + roll
     A=np.r_[np.c_[np.full_like(x,F)+x*x/F,np.zeros_like(x),x*z,-F*z],np.c_[x*y/F,np.full_like(x,F),y*z,0*x]];Bv=np.r_[D[:,0],D[:,1]];wt=np.ones(len(Bv));s=np.zeros(4)
     if len(x)>12:

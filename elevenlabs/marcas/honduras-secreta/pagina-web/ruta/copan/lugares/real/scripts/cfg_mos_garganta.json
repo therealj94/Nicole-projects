@@ -1,0 +1,1 @@
+{"id": "mos_garganta", "vel": [4.8, 8.5], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "La garganta de piedra", "intro": "", "ambiente": ""}, "modo": "agua", "modos": [], "tope": [[0, 60, -60, -1], [4.8, 7, 8.5, 6]]}

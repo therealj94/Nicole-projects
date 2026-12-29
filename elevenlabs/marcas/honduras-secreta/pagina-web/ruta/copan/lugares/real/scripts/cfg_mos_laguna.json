@@ -1,0 +1,1 @@
+{"id": "mos_laguna", "vel": [5, 6.5], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "La laguna", "intro": "", "ambiente": ""}, "modo": "agua", "modos": [], "tope": [[0, 30, -30, -1], [5, 6.5, 6, 4.5]]}

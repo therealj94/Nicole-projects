@@ -1,0 +1,1 @@
+{"id": "mos_rio", "vel": [4.6, 6], "ancho": 2.6, "control": [0, 4, 8], "chispas": [], "saltos": [], "avisos": [], "ollas": [], "anclas": [], "texto": {"titulo": "El río de las mil vueltas", "intro": "", "ambiente": ""}, "modo": "agua", "modos": [], "tope": [[0, 30, -40, -1], [4.6, 6, 6, 4.8]]}
