@@ -140,19 +140,19 @@ Medidos con carreras simuladas del juego publicado. El juego usa lo que diga `le
 `?ruta=3` reemplaza a `?ruta=2`. Los archivos, el orden y cómo volver atrás están en `lanzamiento/LANZAMIENTO.md`. Hasta ese día el juego no abre partidas (`mis` solo se usa con `on:true`), y la 1-1 de producción conserva los valores de la V3.
 
 ### Números para `medido` y para el servidor
-Medidos con 192 carreras simuladas del juego con postales y escondites (96 por lugar), más las 240 anteriores sin ellos. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `style_max` 3000, 4500 y 6000. `max_ms` 600000. Copán se ajustó después con 21 carreras de la versión 15, algo más larga; Oak Ridge se comprobó con 18 y no cambió. **Falta la medición final** cuando Juego avise que la dificultad quedó fija, y confirmarlos con personas.
+**Medición final** con la dificultad fija: 72 carreras simuladas en Oak Ridge, 75 en Copán y 72 en La Mosquitia. Las cinco postales suman 1000 puntos y están incluidas: `disc_max` es 5. `est` (`style_max`) es 3000, 4500 y 6000 en Oak Ridge y Copán, y 5500, 6500 y 8000 en La Mosquitia. `max_ms` 600000. En La Mosquitia el estilo se ajustó por cálculo al valor final de los silbidos (`eco:40`), y no se volvió a correr con la cura final de aventurero. Falta confirmarlo todo con personas.
 
 | Lugar | Nivel | Tiempo simulado | `gz` / `jade` | `med` | `min_ms` |
 |---|---|---|---|---|---|
-| Oak Ridge | explorador | 132–150 s | 150000 / 140000 | 0, 8400, 8900, 9500 | 90000 |
-| Oak Ridge | aventurero | 124–161 s | 140000 / 128000 | 0, 9700, 10300, 11050 | 90000 |
-| Oak Ridge | leyenda | 116–158 s | 130000 / 120000 | 0, 10900, 11700, 12450 | 90000 |
-| Copán | explorador | 109–120 s | 133000 / 111000 | 0, 8400, 9700, 10050 | 68000 |
-| Copán | aventurero | 97–107 s | 119500 / 99500 | 0, 9700, 11200, 11500 | 68000 |
-| Copán | leyenda | 90–100 s | 109000 / 92500 | 0, 11100, 12550, 12900 | 68000 |
-| La Mosquitia | explorador | **estimado** | 140000 / 116000 | 0, 8400, 9700, 10050 | 72000 |
-| La Mosquitia | aventurero | **estimado** | 127000 / 106000 | 0, 9700, 11200, 11500 | 72000 |
-| La Mosquitia | leyenda | **estimado** | 114000 / 97000 | 0, 11100, 12550, 12900 | 72000 |
+| Oak Ridge | explorador | 131–143 s | 150000 / 140000 | 0, 8400, 8900, 9500 | 90000 |
+| Oak Ridge | aventurero | 121–153 s | 140000 / 128000 | 0, 9700, 10300, 11050 | 90000 |
+| Oak Ridge | leyenda | 116–162 s | 130000 / 120000 | 0, 10900, 11700, 12450 | 90000 |
+| Copán | explorador | 108–120 s | 133000 / 111000 | 0, 8400, 9700, 10050 | 68000 |
+| Copán | aventurero | 97–139 s | 119500 / 99500 | 0, 9700, 11200, 11500 | 68000 |
+| Copán | leyenda | 90–116 s | 109000 / 92500 | 0, 11100, 12550, 12900 | 68000 |
+| La Mosquitia | explorador | 137–146 s | 170000 / 142000 | 0, 9800, 11500, 12500 | 82000 |
+| La Mosquitia | aventurero | 122–150 s | 158000 / 126000 | 0, 10800, 12400, 13500 | 82000 |
+| La Mosquitia | leyenda | 110–130 s | 142000 / 113000 | 0, 11500, 13500, 15000 | 82000 |
 
 En La Mosquitia no hay a quién alcanzar: `guazalo_ms` es solo el tiempo de referencia del puntaje. No mostrar "le ganaste a Don Guazalo" ni el fantasma `kind:'guazalo'`.
 
@@ -165,7 +165,7 @@ Mínimo = 85 % de la llegada más rápida medida. Si el juego cambia un tramo o 
 |---|---|---|
 | Oak Ridge | canales 6 → 9, canales 21 → 19, boca 8 → 28, manglar 11 → 42, arrecife 14 → 58, vuelo 13 → 70 | canales 13 → 14, manglar 17 → 46, arrecife 17 → 60, vuelo 20 → 76 |
 | Copán | parque 4,6 → 8, girasoles 7,3 → 18, cafetal 11,25 → 30, vado 5,6 → 47, vuelo 5,6 → 54, regreso 4,1 → 72 | parque 10,6 → 11, girasoles 5,3 → 17, cafetal 8,16 → 28, regreso 6,2 → 74 |
-| La Mosquitia (**estimado**, segundos del tramo por definir) | rio → 3, garganta → 9, rapidos → 17, copas → 33, sabana → 52, barra → 60 | garganta → 11, rapidos → 19, copas → 35, sabana → 54 |
+| La Mosquitia | rio 6,4 → 3, garganta 12,4 → 13, rapidos 2,2 → 17, copas 8,4 → 41, sabana 8,1 → 57, barra 1,6 → 66 | garganta 3,9 → 7, rapidos 5,9 → 19, copas 2,1 → 36, sabana 15 → 62 |
 
 En La Mosquitia no hay escondites en los petroglifos, la laguna ni la casa.
 
@@ -178,12 +178,12 @@ Los ids de objetivo empiezan con `o` y los de postal con `m`; la base rechaza ot
 |---|---|---|
 | Oak Ridge | `o11_sin_caer` 4, `o11_aros` 3, `o11_rayo` 3, `o11_marcas` 5 (secreto) | `m1_lancha`, `m1_pilotes`, `m1_corredor`, `m1_mangle`, `m1_arrecife` |
 | Copán | `o21_sin_caer` 4, `o21_aros` 3, `o21_rampas` 3, `o21_flores` 5 (secreto) | `m21_girasoles`, `m21_cafe`, `m21_rio`, `m21_guaras`, `m21_escalinata` |
-| La Mosquitia | `o31_sin_caer` 4, `o31_ecos` 3 (15 silbidos), `o31_seguidos` 3 (6 seguidos), `o31_melodia` 5 (secreto) | `m31_rio`, `m31_garganta`, `m31_reserva`, `m31_pinos`, `m31_pipante` |
+| La Mosquitia | `o31_sin_caer` 4, `o31_ecos` 3 (25 silbidos), `o31_seguidos` 3 (12 seguidos), `o31_melodia` 5 (secreto) | `m31_rio`, `m31_garganta`, `m31_reserva`, `m31_pinos`, `m31_pipante` |
 
-Ids de La Mosquitia confirmados con Juego: `lug:'mosquitia'`, `mis:'3-1'`, `clave:'hsg_ruta5'`. Las metas de silbidos se confirman al probar el primer tramo.
+Ids de La Mosquitia confirmados con Juego: `lug:'mosquitia'`, `mis:'3-1'`, `clave:'hsg_ruta5'`. Metas de silbidos acordadas con Juego: con 15 y 6 salían en casi todas las carreras. `o31_sin_caer` es llegar sin que Apawsa se apague ni una vez.
 
 ### Derrotas
-`lost.seg` va de 1 a 13 en Oak Ridge y de 1 a 11 en Copán (la Escalinata cuenta como tramo propio, el 10). En La Mosquitia, de 1 a 10 en el orden de la biblia. El servidor ya tendrá esos nombres para el panel.
+`lost.seg` va de 1 a 13 en Oak Ridge y de 1 a 11 en Copán (la Escalinata cuenta como tramo propio, el 10). En La Mosquitia, de 1 a 11: la olla es el 4, entre los rápidos y las piedras grabadas. El servidor ya tendrá esos nombres para el panel.
 
 ### Orden y capítulos
 Copán pide haber terminado Oak Ridge y "Capítulos abiertos" en 2; La Mosquitia, Copán y 3. Si no, responde "Primero termina la misión 1-1" o "Ese capítulo todavía no está abierto". Ranking del lugar: `ruta_race_board('2-1', nivel)`; del capítulo: `ruta_race_board('c2', 'todos')`.

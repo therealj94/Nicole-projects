@@ -3,8 +3,8 @@
 -- Queda cerrada hasta poner "Capítulos abiertos" en 2 en el panel. Mismas reglas de boleto, cacao, cofre y tokens por medalla que Oak Ridge.
 insert into public.ruta_missions (id, chapter, n, es, en, min_s) values ('2-1', 2, 1, 'La frase', 'The Phrase', 60)
   on conflict (id) do update set es=excluded.es, en=excluded.en, min_s=excluded.min_s, active=true;
--- Ajustado con 21 carreras de la versión 15, que es un poco más larga (109–120 s, 97–107 s, 90–100 s); falta la medición final con la dificultad fija.
--- Base: medido con 120 carreras simuladas sin postales y 96 con postales: 105–122 s, 96–120 s y 88–105 s (y una de 194 s con 7 derrotas). Las cinco postales suman 1000 puntos.
+-- Medición final con la dificultad fija, 75 carreras simuladas: 108–120 s, 97–139 s y 90–116 s (los más lentos perdieron de 1 a 4 veces). No hizo falta cambiar nada.
+-- Antes: medido con 120 carreras simuladas sin postales y 96 con postales: 105–122 s, 96–120 s y 88–105 s (y una de 194 s con 7 derrotas). Las cinco postales suman 1000 puntos.
 insert into public.ruta_race_levels (mission, lv, guazalo_ms, jade_ms, medals, style_max, disc_max, min_ms, max_ms) values
   ('2-1','explorador',133000,111000,'{0,8400,9700,10050}',  3000,5,68000,600000),
   ('2-1','aventurero',119500, 99500,'{0,9700,11200,11500}', 4500,5,68000,600000),

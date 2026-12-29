@@ -3,9 +3,9 @@
 
 | Lugar | Misión | Enlace oculto | Archivo | Estado al 29 de diciembre |
 |---|---|---|---|---|
-| Oak Ridge | 1-1 | `?ruta=3` | `1_oak_ridge_real.sql` | Listo; medición final cuando el juego quede fijo |
-| Copán | 2-1 | `?ruta=4` | `2_copan.sql` | Listo; medición final cuando el juego quede fijo |
-| La Mosquitia | 3-1 | `?ruta=5` | `3_mosquitia.sql` | **Bloqueado a propósito**: el juego no existe todavía y sus números son estimados |
+| Oak Ridge | 1-1 | `?ruta=3` | `1_oak_ridge_real.sql` | Listo y medido |
+| Copán | 2-1 | `?ruta=4` | `2_copan.sql` | Listo y medido |
+| La Mosquitia | 3-1 | `?ruta=5` | `3_mosquitia.sql` | Listo y medido, pero **bloqueado a propósito** hasta la prueba de la dueña y la decisión 6 |
 
 `?ruta=3` reemplaza a `?ruta=2`. `?ruta=todo` es "Iniciar desde el principio".
 
@@ -16,8 +16,10 @@ Lo hace el equipo del juego; sin esto no se aplica nada.
 - [x] Paso de Oak Ridge a Copán: botón al terminar y mapa "El viaje", con los demás lugares como "Próximamente". Copán pide "Capítulos abiertos" en 2 y Oak Ridge terminado con la cuenta.
 - [x] No se ofrecen retos ni modo infinito.
 - [x] Números de `medido` copiados de `CONTRATO_V2.md`.
-- [ ] Dificultad de Oak Ridge y Copán fija y **vuelta a medir**; los números nuevos, en los archivos 1 y 2 y en `medido`. Copán ya se ajustó una vez a la versión 15, con pocas carreras.
-- [ ] **La Mosquitia jugable de punta a punta.** Faltan 7 de 10 videos, el mapa y la mecánica de repetir silbidos. Después: agregarla al viaje con `mis:'3-1'`, confirmar objetivos y escondites, medir y quitar el bloque SEGURO de `3_mosquitia.sql`. Mientras esté, el archivo se detiene solo.
+- [x] Dificultad de los tres lugares fija y medida con 219 carreras simuladas. Los mismos números están en los archivos y en `medido`. Si el juego cambia tramos, velocidad o escondites, hay que volver a medir.
+- [x] La Mosquitia se juega de punta a punta, con `mis:'3-1'`, objetivos y escondites confirmados.
+- [ ] Publicar en los enlaces ocultos la versión que trae La Mosquitia.
+- [ ] Quitar el bloque SEGURO de `3_mosquitia.sql`, después de la prueba de la dueña y de la decisión 6. Mientras esté, el archivo se detiene solo.
 - [ ] La dueña probó los tres lugares con los enlaces ocultos, y una partida completa de cada uno se jugó en un teléfono de verdad.
 
 La conexión se probó en el navegador con respuestas simuladas. No se ha jugado contra el servidor real.
@@ -42,7 +44,7 @@ Lo máximo por lugar, una sola vez, es 57 tokens y 20 de cacao; no cuenta el cof
 ## Decide la dueña
 | | Decisión | Recomendación |
 |---|---|---|
-| 1 | Lanzar los tres juntos o empezar con Oak Ridge y Copán | **Los tres juntos, como ella pidió.** Pero La Mosquitia no tiene fecha: si se quiere salir antes, se puede abrir con dos y sumar el tercero otro día, sin rehacer nada. En ese caso se salta el archivo 3 y "Capítulos abiertos" queda en 2 |
+| 1 | Lanzar los tres juntos o empezar con Oak Ridge y Copán | **Los tres juntos, como ella pidió.** La Mosquitia ya se puede jugar; solo la frena la decisión 6. Si se quiere salir antes, se puede abrir con dos y sumar el tercero otro día, sin rehacer nada. En ese caso se salta el archivo 3 y "Capítulos abiertos" queda en 2 |
 | 2 | Retirar las misiones 1-2 a 1-5 de la primera versión | **Sí.** Ya no se pueden jugar, y sin retirarlas Copán nunca abriría |
 | 3 | Cacao por completar capítulo: ahora cada capítulo es un solo lugar, así que son 20 por lugar, 60 en total. Antes se pedían cinco misiones por 20 | **Dejarlo en 20.** Es una vez por persona y da motivo para terminar los tres. Se baja en el panel antes de encender |
 | 4 | Un cofre diario por lugar: hasta tres al día en vez de uno | **Aceptarlo.** Es la regla de hoy, cada cofre conserva sus probabilidades y hay que jugar cada lugar para abrirlo |
@@ -56,7 +58,7 @@ Los archivos están en `pagina-web/ruta/servidor/lanzamiento/`. Cada uno se corr
 
 1. Correr `1_oak_ridge_real.sql`.
 2. Correr `2_copan.sql`. Copán queda cerrado.
-3. Correr `3_mosquitia.sql`, ya medido y sin el bloque SEGURO. La Mosquitia queda cerrada.
+3. Correr `3_mosquitia.sql`, sin el bloque SEGURO. La Mosquitia queda cerrada.
 4. Publicar la app con las casillas de arriba. **Primero la base y después la app**: al revés, el juego nuevo se calificaría con los valores viejos.
 5. Panel → Ruta Catracha → "Capítulos abiertos" en **3**, con el interruptor todavía apagado.
 6. Con permiso de la dueña, panel → **encender** el interruptor. Desde aquí lo ve todo el mundo. No hay prueba con cuenta antes de encender, porque con el interruptor apagado el juego no crea partidas.

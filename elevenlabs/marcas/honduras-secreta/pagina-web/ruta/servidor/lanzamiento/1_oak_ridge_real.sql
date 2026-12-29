@@ -1,7 +1,7 @@
 -- LANZAMIENTO 1 · Oak Ridge con fondo real (el juego de ?ruta=3) ocupa la misión 1-1.
 -- NO ESTÁ APLICADA. Se corre el día del lanzamiento, con permiso de la dueña (LANZAMIENTO.md). Solo datos; se puede repetir. Se deshace con volver_1.sql.
 -- No toca probabilidades, premios, topes, dorado_cfg, ruta_cfg ni ruta_carrera.
--- Medido con 216 carreras simuladas: 132–150 s, 124–161 s y 116–158 s. Las cinco postales suman 1000 puntos (disc_max 5).
+-- Medido con 216 carreras simuladas: 132–150 s, 124–161 s y 116–158 s. Las cinco postales suman 1000 puntos (disc_max 5). Medición final con 72 más: 131–143 s, 121–153 s y 116–162 s; nada que cambiar.
 update public.ruta_race_levels set guazalo_ms=150000, jade_ms=140000, medals='{0,8400,8900,9500}',    min_ms=90000, disc_max=5 where mission='1-1' and lv='explorador';
 update public.ruta_race_levels set guazalo_ms=140000, jade_ms=128000, medals='{0,9700,10300,11050}',  min_ms=90000, disc_max=5 where mission='1-1' and lv='aventurero';
 update public.ruta_race_levels set guazalo_ms=130000, jade_ms=120000, medals='{0,10900,11700,12450}', min_ms=90000, disc_max=5 where mission='1-1' and lv='leyenda';
