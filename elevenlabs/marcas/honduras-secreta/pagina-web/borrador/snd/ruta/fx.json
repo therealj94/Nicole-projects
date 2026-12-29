@@ -1,0 +1,170 @@
+{
+ "aleteo": {
+  "dur": 0.88,
+  "loop": false
+ },
+ "aterriza": {
+  "dur": 0.32,
+  "loop": false
+ },
+ "bum_grave": {
+  "dur": 1.49,
+  "loop": false
+ },
+ "cangrejos": {
+  "dur": 1.32,
+  "loop": false
+ },
+ "chapuzon": {
+  "dur": 2.03,
+  "loop": false
+ },
+ "chatarra_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "choque": {
+  "dur": 1.09,
+  "loop": false
+ },
+ "claxon": {
+  "dur": 1.0,
+  "loop": false
+ },
+ "cohete_revienta": {
+  "dur": 1.7,
+  "loop": false
+ },
+ "cohete_sube": {
+  "dur": 1.29,
+  "loop": false
+ },
+ "combo_1": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_2": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_3": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_4": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_5": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "corazon": {
+  "dur": 2.79,
+  "loop": false
+ },
+ "derrota": {
+  "dur": 1.99,
+  "loop": false
+ },
+ "desliza": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "estrella": {
+  "dur": 1.28,
+  "loop": false
+ },
+ "explosion": {
+  "dur": 2.61,
+  "loop": false
+ },
+ "jade": {
+  "dur": 1.11,
+  "loop": false
+ },
+ "latido": {
+  "dur": 0.9,
+  "loop": false
+ },
+ "moneda": {
+  "dur": 0.44,
+  "loop": false
+ },
+ "olas_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "olla": {
+  "dur": 0.91,
+  "loop": false
+ },
+ "pelicano": {
+  "dur": 0.68,
+  "loop": false
+ },
+ "perro": {
+  "dur": 0.83,
+  "loop": false
+ },
+ "poder": {
+  "dur": 1.18,
+  "loop": false
+ },
+ "rayo": {
+  "dur": 2.15,
+  "loop": false
+ },
+ "remo": {
+  "dur": 1.0,
+  "loop": false
+ },
+ "roce": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "salto": {
+  "dur": 0.5,
+  "loop": false
+ },
+ "selva_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "slowmo_in": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "slowmo_out": {
+  "dur": 1.1,
+  "loop": false
+ },
+ "tiburon_salta": {
+  "dur": 3.92,
+  "loop": false
+ },
+ "trueno": {
+  "dur": 3.5,
+  "loop": false
+ },
+ "vaca": {
+  "dur": 1.2,
+  "loop": false
+ },
+ "victoria": {
+  "dur": 3.09,
+  "loop": false
+ },
+ "viento_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ }
+}

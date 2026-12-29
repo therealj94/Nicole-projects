@@ -1,0 +1,91 @@
+"""Genera y pule los efectos.  uso: efectos.py [id ...]"""
+from comun import *; import concurrent.futures as cf
+K=", high quality cinematic game sound effect, clean, no music, no voice"
+# id: (prompt, segundos de generación, máximo final, pico, graves dB, bucle)
+F={
+"moneda":("Single bright gold coin pickup, short sparkling two-note metallic chime",.8,.55,.55,0,0),
+"jade":("Magical jade crystal gem collected, warm glassy shimmering chime with soft sparkle tail",1.6,1.4,.6,0,0),
+"salto":("Cartoon character light jump, quick soft airy whoosh with feather flutter",.7,.5,.5,0,0),
+"aterriza":("Soft landing on wooden dock planks, small thump, light",.7,.45,.6,2,0),
+"desliza":("Quick slide on wooden boards and sand, short swish",1.0,.8,.5,0,0),
+"aleteo":("Large parrot wings flapping three times, soft feathery whoosh",1.2,1.0,.55,2,0),
+"remo":("Single canoe paddle stroke in water, gentle splash and swirl",1.2,1.0,.5,0,0),
+"olas_loop":("Calm tropical Caribbean ocean waves and gentle water lapping, steady ambience",12,8,.35,0,1),
+"viento_loop":("Strong steady airy wind while flying high, smooth ambience, no whistles",12,8,.35,0,1),
+"selva_loop":("Tropical rainforest ambience, distant birds, soft insects, calm river, steady",12,8,.35,0,1),
+"trueno":("Distant deep rolling thunder, warm low rumble, not scary",4,3.5,.7,3,0),
+"rayo":("Lightning bolt strike, bright electric crack followed by round deep boom, cinematic",2.5,2.2,.75,3,0),
+"cohete_sube":("Single firework rocket launching and rising with a playful whistle, no explosion",1.5,1.4,.5,0,0),
+"cohete_revienta":("Single firework bursting in the sky, warm pop and long crackling sparkles",2.5,2.3,.7,3,0),
+"explosion":("Huge cinematic fireworks warehouse explosion, deep clean bass boom, then colorful crackles and debris",4,3.6,.85,4,0),
+"bum_grave":("Deep cinematic sub bass impact boom, clean, round, long tail",2.5,2.3,.85,3,0),
+"tiburon_salta":("Gigantic shark breaching out of the ocean in slow motion, massive wall of water erupting, heavy water mass, deep whoosh overhead, cascading spray",4.5,4.2,.85,4,0),
+"chapuzon":("Very big body splash falling into the sea, deep plunge, bubbles and droplets",2.5,2.2,.75,3,0),
+"vaca":("Funny cow mooing once, friendly cartoon",1.6,1.5,.6,0,0),
+"claxon":("Old colorful bus horn, two short funny honks",1.2,1.0,.5,0,0),
+"perro":("Small friendly dog barking twice, playful",1.0,.9,.55,0,0),
+"cangrejos":("Many little crabs scuttling and clicking claws quickly on sand, comic",1.6,1.4,.5,0,0),
+"pelicano":("Pelican squawk once with wing flap, comic",1.3,1.2,.55,0,0),
+"choque":("Cartoon crash into wooden crates, soft bonk and wooden clatter, funny, not violent",1.2,1.1,.7,2,0),
+"roce":("Very fast near miss whoosh passing by the ear",.7,.55,.6,0,0),
+"poder":("Power-up collected, magical rising shimmer with warm energetic swell",1.4,1.3,.6,0,0),
+"slowmo_in":("Cinematic time slowing down, deep descending whoosh, pitch dropping into a low airy hum",1.6,1.5,.75,3,0),
+"slowmo_out":("Cinematic time speeding back up, rising reverse whoosh ending in a soft punch",1.2,1.1,.75,2,0),
+"corazon":("Magical glowing heart crystal, warm ethereal swell with soft bells and gentle shimmer",3,2.8,.6,0,0),
+"latido":("Single warm deep heartbeat, lub dub, soft and round",1.0,.9,.75,2,0),
+"estrella":("Golden star awarded, triumphant bright ding with sparkle burst",1.4,1.3,.6,0,0),
+"victoria":("Short joyful victory fanfare with marimba, guitar strum and hand drums, tropical",4,3.8,.7,0,0),
+"derrota":("Short gentle funny fail sting, marimba notes going down, soft and friendly",2.2,2.0,.6,0,0),
+"chatarra_loop":("Funny homemade junk vehicle engine putt-putt running steadily, ceiling fan whirring, pots and pans rattling rhythmically",10,6,.45,2,1),
+"olla":("Metal cooking pot falling on wood and bouncing, comic clang and wobble",1.4,1.3,.6,0,0),
+}
+# sonoridad objetivo por efecto (LUFS); lo que no está usa -19
+N={"moneda":-21,"salto":-23,"aterriza":-22,"desliza":-23,"aleteo":-23,"remo":-23,"cangrejos":-22,"roce":-20,"explosion":-13,"bum_grave":-14,"tiburon_salta":-13,"rayo":-15,"cohete_revienta":-18,"chapuzon":-16,"trueno":-18,"choque":-17,"slowmo_in":-16,"slowmo_out":-16,"victoria":-16,"vaca":-18,"cohete_sube":-20}
+# umbral de recorte: los que responden a un toque arrancan de inmediato
+U={k:-20 for k in ("moneda","salto","choque","roce","olla","explosion","rayo","bum_grave","perro","chapuzon","aterriza","vaca","jade")}
+ARM={"explosion":.55,"bum_grave":.5,"tiburon_salta":.35,"slowmo_in":.6,"slowmo_out":.6,"latido":.8,"trueno":.45,"salto":.2}
+def mezcla(x,y,t,g):
+    a=int(t*SR); z=np.zeros(max(len(x),a+len(y))); z[:len(x)]+=x/np.abs(x).max(); z[a:a+len(y)]+=y/np.abs(y).max()*g; return z
+def bucle(x,cruce=.6):
+    """Funde el final sobre el principio con igual potencia: empalme exacto."""
+    c=int(cruce*SR); t=np.linspace(0,np.pi/2,c); n=len(x)-c; y=x[:n].copy(); y[:c]=x[:c]*np.sin(t)+x[n:]*np.cos(t); return y
+def graves(x,db,fc=110):
+    X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); g=10**(db/20)
+    X*=(1+(g-1)/(1+(f/fc)**4))*(f**4/(f**4+28**4))   # realce suave y corte por debajo de 28 Hz
+    return np.fft.irfft(X,len(x))
+def envio(o,d): (SND/"fx").mkdir(parents=True,exist_ok=True)
+def hacer(i):
+    p,s,mx,pk,g,lp=F[i]; o=TMP/f"fx/{i}.mp3"
+    if not o.exists(): el("sfx",(p+K)[:445],"-o",o,"--dur",max(.5,s),*(["--loop"] if lp else []))
+    x=leer(o); x=x-x.mean()
+    if lp:
+        x=graves(x,g); x=x[int(.3*SR):int((.3+mx+.6)*SR)] if len(x)>(mx+1.2)*SR else x; x=bucle(x)
+        x=nivela(x,-24,pk)
+    else:
+        x=graves(recorta(x,U.get(i,-42),.004,.1,-46),g)
+        if i in ARM:   # armónicos de los graves: que el golpe también se sienta en el parlante de un teléfono
+            X=np.fft.rfft(x); f=np.fft.rfftfreq(len(x),1/SR); B=np.fft.irfft(X/(1+(f/160)**6),len(x)); A=x-B
+            h=np.tanh(B/np.abs(B).max()*4); H=np.fft.rfft(h); H*=(f/200)**4/(1+(f/200)**4)/(1+(f/900)**2); h=np.fft.irfft(H,len(x))
+            rb=np.sqrt((B**2).mean()); x=.62*B+A*1.5+h*rb*ARM[i]/max(1e-9,np.sqrt((h**2).mean()))
+        if i=="explosion": x=mezcla(x,recorta(leer(TMP/"fx/cohete_revienta.mp3"),-30,.004,.1,-50),.12,.35)
+        x=x[:int(mx*SR)]; x=fundido(x,.002,min(.35,mx*.3)); x=x/np.abs(x).max()
+        x=nivela(x,N.get(i,-19),pk)
+    escribir(con_margen(x) if lp else x,SND/f"fx/{i}.mp3",64)
+    b=np.abs(np.fft.rfft(x))**2; f=np.fft.rfftfreq(len(x),1/SR)
+    return i,round(len(x)/SR,2),"LUFS",lufs(x),"graves%",round(100*b[f<150].sum()/b.sum()),"tel dB",round(10*np.log10(b[f>300].sum()/b.sum()),1),"ataque ms",int(np.argmax(np.abs(x))/SR*1000)
+def combos():
+    """Cinco notas de marimba que suben (pentatónica), sintetizadas para que afinen entre sí."""
+    for n,m in enumerate([72,74,76,79,84],1):
+        t=np.arange(int(.55*SR))/SR; y=0
+        for k,(nota,ini) in enumerate([(m,0),(m+7 if n<5 else m+12,.07)]):
+            f=440*2**((nota-69)/12); u=np.maximum(0,t-ini); on=(t>=ini)
+            y=y+on*(np.sin(2*np.pi*f*u)*np.exp(-u*9)+.35*np.sin(2*np.pi*3.93*f*u)*np.exp(-u*26)+.12*np.sin(2*np.pi*9.2*f*u)*np.exp(-u*60))*(1-np.exp(-u*1500))
+        y=fundido(y,.001,.08); escribir(y*(.55+.03*n)/np.abs(y).max(),SND/f"fx/combo_{n}.mp3",64)
+if __name__=="__main__":
+    q=sys.argv[1:] or list(F)
+    with cf.ThreadPoolExecutor(4) as e:
+        for r in e.map(hacer,q): print(*r,flush=True)
+    combos()
+    B=[k for k in F if F[k][5]]
+    J={p.stem:({"dur":round(dur(p)-2*MARGEN,2),"loop":True,"loop_start":MARGEN,"loop_end":round(dur(p)-MARGEN,2)} if p.stem in B else {"dur":dur(p),"loop":False}) for p in sorted((SND/"fx").glob("*.mp3"))}
+    (SND/"fx.json").write_text(json.dumps(J,ensure_ascii=False,indent=1))

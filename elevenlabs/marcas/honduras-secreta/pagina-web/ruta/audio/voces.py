@@ -20,25 +20,25 @@ L={
 "m3_fin":("C","[relieved, joyful] ¡Tierra! [in awe] La Mosquitia… qué cosa más linda.","[relieved, joyful] Land! [in awe] La Mosquitia… would you look at that beauty.",9),
 "m4_ini":("C","[gentle, playful] Tortuguitas, síganme los buenos pasos. [cheerful] ¡Al mar!","[gentle, playful] Follow my moves, little turtles. [cheerful] To the sea!",8),
 "m4_fin":("C","[cheering] ¡Todas al agua! [sniffles, touched] Creo que tengo arena en el ojo…","[cheering] Everybody made it! [sniffles, touched] I think I've got sand in my eye…",8),
-"m5_ini":("C","[determined, shouting] ¡Se acabó el paseo, Don Guazalo!","[determined, shouting] Ride's over, Don Guazalo!",5),
+"m5_ini":("C","[determined, shouting] ¡Se acabó el paseo, Don Guazalo!","[determined, shouting] The ride is over, Don Guazalo!",5),
 "m5_f2":("G","[grandiose] ¡Fase dos! [hesitant] ¡Bueno… la inventé ahorita!","[grandiose] Phase two! [hesitant] Well… I just made it up!",7),
 "m5_f3":("G","[panicked, dramatic] ¡La olla de mi mamá no!","[panicked, dramatic] Not my mama's cooking pot!",4),
 "m5_fin":("C","[triumphant, shouting] ¡Ese pedazo vuelve a casa!","[triumphant, shouting] That piece is coming home!",5),
-"tiburon":("C","[screaming in terror, very stretched out] ¡Púúúúúchicaaaa… un tiburóóóóóóón!","[screaming in terror, very stretched out] Hoooooly smooookes… a shaaaaaaaark!",5.5),
+"tiburon":("C","[screaming in terror] ¡Púúúchicaaa… un tiburóóóón!","[screaming in terror] Hoooly smokes… a shaaaark!",3.7),
 "cohetes":("C","[amazed, shouting] ¡Mi madre, qué luces!","[amazed, shouting] Oh my, look at those lights!",3.5),
 "rayo":("C","[yelping] ¡Ay, mis plumas!","[yelping] Yikes, my feathers!",3),
 "ola":("C","[shouting, excited] ¡Agárrense, que ahí viene!","[shouting, excited] Hold on tight, here it comes!",3.5),
 "tronco":("C","[shouting] ¡Tronco va!","[shouting] Timber!",2.5),
 }
 R={"pelito":("C",[("[relieved] ¡Por un pelito!","[relieved] That was close!"),("[laughing] ¡Uy! ¡Casi, casi!","[laughing] Whoa! Almost!"),("[smug] ¡Ni me despeinó!","[smug] Missed me by a feather!")]),
-"choque":("C",[("[yelping] ¡Ay, mi pico!","[yelping] Ow, my beak!"),("[groaning, funny] ¡Púchica, eso dolió!","[groaning, funny] Okay, that one hurt!"),("[indignant] ¿Quién puso eso ahí?","[indignant] Who put that there?")]),
+"choque":("C",[("[yelping] ¡Ay, mi pico!","[yelping] Ow, my beak!"),("[yelping] ¡Púchica, qué golpe!","[groaning, funny] Okay, that one hurt!"),("[indignant] ¿Quién puso eso ahí?","[indignant] Who put that there?")]),
 "combo":("C",[("[excited] ¡Macizo!","[excited] Smooth moves!"),("[excited] ¡Qué bárbaro, vos!","[excited] Look at me go!"),("[cocky] ¡A mí nadie me para!","[cocky] Nobody stops this bird!")]),
 "iman":("C",[("[playful] ¡Vengan, moneditas!","[playful] Come here, little coins!"),("[gleeful] ¡Todo para acá!","[gleeful] Bring it all here!"),("[smug] ¡Soy irresistible!","[smug] I'm irresistible!")]),
-"turbo":("C",[("[shouting] ¡Agarrate, que voy!","[shouting] Hold on tight!"),("[excited] ¡Fuego en las patas!","[excited] My feet are on fire!"),("[shouting, laughing] ¡Quítense, no tengo frenos!","[shouting, laughing] Move it! No brakes!")]),
+"turbo":("C",[("[shouting] ¡Agarrate, que voy!","[shouting] Hold on tight!"),("[excited] ¡Fuego en las patas!","[excited] My feet are on fire!"),("[shouting] ¡Quítense, voy sin frenos!","[shouting, laughing] Move it! No brakes!")]),
 "escudo":("C",[("[cocky] ¡Ni cosquillas me hacen!","[cocky] That tickles!"),("[brave] ¡Escudo puesto!","[brave] Shield's up!"),("[proud] ¡Duro como coco!","[proud] Tough as a coconut!")]),
-"lento":("C",[("[dreamy, slow] Despacito… me veo mejor.","[dreamy, slow] Slow motion… my best angle."),("[impressed] ¡Hasta el tiempo me espera!","[impressed] Even time waits for me!"),("[relaxed] Tranquilos… hay tiempo.","[relaxed] Easy… plenty of time.")]),
+"lento":("C",[("[smug] ¡Qué galán me veo!","[smug] Ooh, my best angle!"),("[impressed] ¡Hasta el tiempo me espera!","[impressed] Even time waits for me!"),("[relaxed] Tranquilos… hay tiempo.","[relaxed] Easy… plenty of time.")]),
 "estrella":("C",[("[joyful] ¡Una estrella para mí!","[joyful] A star for me!"),("[proud] ¡Así brillamos, cipotes!","[proud] That's how we shine!"),("[excited] ¡Esa estrella es mía!","[excited] That star's all mine!")]),
-"perder":("C",[("[warm, encouraging] ¡Dale otra vez, vos podés!","[warm, encouraging] Try again, you've got this!"),("[cheerful] ¡Casi! ¡Ya la tenés!","[cheerful] So close! You've almost got it!"),("[encouraging] ¡Arriba! ¡Esto no se acaba!","[encouraging] Up we go! We're not done yet!")]),
+"perder":("C",[("[warm, encouraging] ¡Dale otra vez, vos podés!","[warm, encouraging] Try again, you've got this!"),("[cheerful] ¡Casi! ¡Ya la tenés!","[cheerful] So close! One more try!"),("[encouraging] ¡Arriba! ¡Esto no se acaba!","[encouraging] Up we go! We're not done yet!")]),
 "record":("C",[("[ecstatic] ¡Récord nuevo!","[ecstatic] New record!"),("[amazed] ¡Nadie había llegado tan lejos!","[amazed] Nobody's ever made it this far!"),("[ecstatic] ¡Púchica, qué recordazo!","[ecstatic] Wow, what a record!")]),
 "burla":("G",[("[grandiose] ¡Soy un genio! ¡Un genio!","[grandiose] I'm a genius! A genius!"),("[mocking] ¡Comé polvo, emplumado!","[mocking] Eat my dust, feathers!"),("[mocking, laughing] ¡Qué lento, plumero!","[mocking, laughing] Too slow, feather duster!")])}
 for k,(w,v) in R.items():
@@ -62,6 +62,8 @@ def hacer(a):
         if mejor is None or nota>mejor[0]: mejor=(nota,s,d,x,t,tr.read_text())
         if s>=.93 and d<=mx: break
     nota,s,d,x,t,tr=mejor
+    if mx<d<=mx*1.22:   # aprieta un poco el ritmo sin cambiar el tono
+        k=d/(mx-.03); x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ac','1','-ar',str(SR),'-i','-','-af',f'atempo={k:.4f}','-f','f32le','-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).astype(np.float64); d=len(x)/SR
     x=x-x.mean(); x=nivela(fundido(x),-16,.82)
     escribir(x,SND/f"{i}_{l}.mp3",64)
     return i,l,round(s,2),round(d,2),t,"" if s>=.93 and d<=mx else "REVISAR: "+" ".join(re.sub(r"\d\d:\d\d:\d\d,\d+ -->.*","",tr).split())

@@ -38,12 +38,13 @@ def lufs(x):
     v = re.findall(r"I:\s+(-?[\d.]+|-inf) LUFS", e)[-1]
     return float(v)
 
-def recorta(x, umbral=-45, antes=.02, despues=.08):
+def recorta(x, umbral=-45, antes=.02, despues=.08, umbral_fin=None):
     m = np.abs(x) if x.ndim == 1 else np.abs(x).max(1)
     w = int(.01 * SR); n = len(m) // w
     r = np.sqrt((m[:n * w].reshape(n, w) ** 2).mean(1))
     ok = np.where(r > r.max() * 10 ** (umbral / 20))[0]
-    a = max(0, int(ok[0] * w - antes * SR)); b = min(len(x), int((ok[-1] + 1) * w + despues * SR))
+    ok2 = ok if umbral_fin is None else np.where(r > r.max() * 10 ** (umbral_fin / 20))[0]
+    a = max(0, int(ok[0] * w - antes * SR)); b = min(len(x), int((ok2[-1] + 1) * w + despues * SR))
     return x[a:b].copy()
 
 def fundido(x, ini=.004, fin=.03):
@@ -75,3 +76,7 @@ def nivela(x, objetivo, techo=.80):
     return limita(x, techo)
 
 def dur(p): return round(len(leer(p)) / SR, 2)
+
+MARGEN = .1  # s de música repetida antes y después del bucle: el empalme no depende del relleno del mp3
+def con_margen(x):
+    k = int(MARGEN * SR); return np.concatenate([x[-k:], x, x[:k]])
