@@ -29,3 +29,11 @@ Sube cada GLB apenas esté, aunque falte m3d.json. Lo que falte se dibuja con fo
 - **Atributos por vértice:** `_tinte` (color *= mix(vec3(1), tinteInstancia, _tinte)) y `_viento` (cuánto se mece, 0–1).
 - **Agua:** `l_mapa_or.webp` (R profundidad, G arrecife, B distancia a la orilla) sobre `limites`. `l_fondo.webp` para el fondo.
 - **Ejemplo que ya lo arma todo:** `ruta/lugares/visor.html` (reparto por distancia, tinte, viento, agua y rayos de luz). Se regenera con `piezas.py` → `oak_ridge.py` → `empaca.mjs`.
+
+## Lugares: tanda de pulido de Oak Ridge (para el líder del motor)
+- **Sin cambios de forma:** los ids y claves de `oak_ridge.json` siguen igual. El motor actual lo carga tal cual. Las texturas cambiaron con el mismo nombre: hay que subir la versión de caché.
+- **Piezas nuevas** (entran solas por `instancias`): or_casa_g y h (techo a cuatro aguas), or_casa_p (corredor abierto de lado a lado), red_pesca, poste_luz (con cables), boya, gato, cayo, monte_lejos. `monte_lejos` cubre los cerros del fondo.
+- **`niveles`** (explorador, aventurero, leyenda): `ruta` = tramos en orden, `linea` = [x, y, z, medio ancho libre], más `velocidad` y `obstaculos`. Están comprobadas contra los choques. `opcional` = atajo; si se salta, se sigue por el canal. Hilera de tres corredores: entra por la `muelle_rampa` en x≈-25, z≈-205.
+- **`descubre_cerca`**: [{id, en:[x,y,z], radio, modo?}] para m1_gato, m1_red, m1_corredor, m1_boya y m1_barco. Los textos ya están en `ruta_lugares.json`; falta que el motor los dispare por cercanía. No tienen voz.
+- **`bajo_agua`** (corales y peces): aparte de `instancias`, porque el agua del motor es opaca. Para verlos: agua con `depthWrite:false` y estas piezas con `renderOrder` mayor que el del agua, `transparent`, opacidad 0.6 y sin sombra. Ejemplo en `ruta/lugares/visor.html`.
+- **Rehacer:** `atlas2.py` (parte de `ruta/lugares/fuente/`) → `piezas.py` → `oak_ridge.py` → `empaca.mjs`.

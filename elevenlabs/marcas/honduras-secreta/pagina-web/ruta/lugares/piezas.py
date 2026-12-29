@@ -5,18 +5,31 @@ from kit import *
 MAD='#cfc8bd';MOSC='#8f877c';BL='#f1ede2'
 def pil(s,x,z,top,r=.14,seg=7,cruz=None,c='#ffffff',f=-2.6): # pilote con marca de marea a la altura del agua
     dx,dz=(s.r.random(2)-.5)*.08;s.tubo([(x+dx,f,z+dz),(x+dx*.6,-.35,z+dz*.6),(x,1.75,z),(x,max(top,1.8),z)],[r*1.12,r*1.08,r,r*.96],seg,'pilote',[col(c)*.45,col(c)*.7,col(c),col(c)],v=[0,.02,.9,1.],tapa=(0,1))
-def lamina_techo(s,a,b,c,d,ox=.35,ancho=1.15,largo=2.5,lod=False,tono=(1,1,1),tint=0): # hojas de zinc sueltas: a-b alero, d-c cumbrera
-    a,b,c,d=[np.asarray(p,float) for p in(a,b,c,d)];n=np.cross(b-a,c-a);n/=np.linalg.norm(n)
-    nu=max(1,round(np.linalg.norm(b-a)/ancho/(2.2 if lod else 1)));nv=max(1,round(np.linalg.norm(d-a)/largo))
-    P_=lambda u,v:(a*(1-u)+b*u)*(1-v)+(d*(1-u)+c*u)*v
-    for j in range(nv):
-        for i in range(nu):
-            u0,u1=i/nu,(i+1)/nu;v0,v1=j/nv,(j+1)/nv;e=0 if lod else .03;j0=(s.r.random()*.012) if not lod else 0
-            q=[P_(u0,max(0,v0-e))+n*(j0+.03*(e>0)),P_(u1,max(0,v0-e))+n*(j0+.03*(e>0)),P_(u1,v1)+n*j0,P_(u0,v1)+n*j0]
-            cl='oxido' if s.r.random()<ox else 'zinc';k=.78+s.r.random()*.3;uv=[(0,0),(1,0),(1,1),(0,1)]
-            if s.r.random()<.5: uv=[(1,0),(0,0),(0,1),(1,1)]
-            s.quad(q,cl,np.array(tono)*k,uv,tint=tint)
-    if not lod: s.quad([d-n*.03,c-n*.03,b-n*.03,a-n*.03],'tabla','#6f675d')
+def lamina_techo(s,a,b,c,d,ox=.35,ancho=1.05,lod=False,tono=(1,1,1),tint=0): # hojas largas de zinc, de alero (a-b) a cumbrera (d-c); d=c si es triángulo
+    P_=[np.asarray(p,float) for p in(a,b,c,d)];a,b,c,d=P_
+    if np.linalg.norm(c-d)<1e-6: P_=P_[:3]
+    n=np.cross(b-a,c-a);n/=np.linalg.norm(n);U=(b-a)/np.linalg.norm(b-a);W=np.cross(n,U);L=np.array([[(p-a).dot(U),(p-a).dot(W)] for p in P_]);x0,x1=L[:,0].min(),L[:,0].max();h=L[:,1].max();nu=max(1,round((x1-x0)/(ancho*(2 if lod else 1))));nv=max(1,round(h/(4.5 if lod else 2.4)));w=(x1-x0)/nu;mh=h/nv;ox_=s.r.random()<ox;k=1.
+    def clip(P,ax,v,sg):
+        o=[]
+        for p,q in zip(P,P[1:]+P[:1]):
+            da,db=sg*(p[ax]-v),sg*(q[ax]-v)
+            if da>=-1e-9:o.append(p)
+            if da*db<-1e-15:o.append(p+(q-p)*(da/(da-db)))
+        return o
+    for i in range(nu):
+        if s.r.random()<.55: ox_=s.r.random()<ox
+        k=.93+.12*s.r.random();fl=s.r.random()<.5
+        for j in range(nv):
+            q=[p.copy() for p in L]
+            for ax,v,sg in((0,x0+i*w,1),(0,x0+(i+1)*w,-1),(1,j*mh,1),(1,(j+1)*mh,-1)):
+                q=clip(q,ax,v,sg)
+                if len(q)<3: break
+            if len(q)<3: continue
+            q=np.array(q);uv=np.stack([(q[:,0]-x0-i*w)/w,(q[:,1]-j*mh)/mh],1)
+            if fl: uv[:,0]=1-uv[:,0]
+            if j%2: uv[:,1]=1-uv[:,1]
+            s.add(a+q[:,:1]*U+q[:,1:]*W,np.tile(n,(len(q),1)),uv,[(0,e,e+1) for e in range(1,len(q)-1)],'oxido' if ox_ else 'zinc',np.array(tono)*k*(np.array([1.0,.88,.80]) if ox_ else 1),tint)
+    if not lod: s.quad([p-n*.03 for p in P_[::-1]],'tabla','#6f675d') if len(P_)==4 else s.add([p-n*.03 for p in P_[::-1]],[-n]*3,[(0,0),(1,0),(.5,1)],[(0,1,2)],'tabla','#6f675d')
 def baranda(s,a,b,y,h=.95,c=BL,paso=.24,lod=False):
     a,b=np.asarray(a,float),np.asarray(b,float);L=np.linalg.norm(b-a);u=V(0,1,0)
     s.viga(a+u*(y+h),b+u*(y+h),(.09,.06),'liso',c)
@@ -28,15 +41,19 @@ def baranda(s,a,b,y,h=.95,c=BL,paso=.24,lod=False):
         p=a+(b-a)*i/k
         with s.push(p+u*(y+.14+(h-.14)/2),ry): s.caja((0,0,0),(.035,h-.14,.035),'liso',c,caras='xXzZ')
 def hueco(s,x,y,w,h,z,cel,c='#ffffff',mar=BL,post=None,lod=False): # ventana o puerta sobre pared que mira a -Z
-    s.quad([(x+w/2,y-h/2,z-.03),(x-w/2,y-h/2,z-.03),(x-w/2,y+h/2,z-.03),(x+w/2,y+h/2,z-.03)],cel,c)
-    if lod: return
+    s.quad([(x+w/2,y-h/2,z-.03),(x-w/2,y-h/2,z-.03),(x-w/2,y+h/2,z-.03),(x+w/2,y+h/2,z-.03)],cel if cel=='puerta' else 'v%d'%(int(abs(x*1.9+y*2.3+z*3.1+w*7))%4),c) # sin azar: de lejos y de cerca es la misma ventana
+    if lod:
+        if post:
+            s.quad([(x+w/2+.13,y-h/2-.07,z-.015),(x-w/2-.13,y-h/2-.07,z-.015),(x-w/2-.13,y+h/2+.1,z-.015),(x+w/2+.13,y+h/2+.1,z-.015)],'liso',mar)
+            for dx in(-1,1): cx=x+dx*(w/2+.09+w*.25);X=w*.25;s.quad([(cx+X,y-h/2,z-.05),(cx-X,y-h/2,z-.05),(cx-X,y+h/2,z-.05),(cx+X,y+h/2,z-.05)],'postigo',post)
+        return
     for dx in(-1,1): s.caja((x+dx*(w/2+.03),y,z-.05),(.1,h+.1,.1),'liso',mar)
     s.caja((x,y+h/2+.05,z-.07),(w+.28,.11,.15),'liso',mar)
     if cel!='puerta': s.caja((x,y-h/2-.04,z-.08),(w+.24,.07,.18),'liso',mar)
     if post:
         for dx in(-1,1):
             cx=x+dx*(w/2+.09+w*.25)
-            u0,u1=(0,.5) if dx<0 else (.5,1);X=w*.25
+            u0,u1=(0,1) if dx<0 else (1,0);X=w*.25
             s.quad([(cx+X,y-h/2,z-.07),(cx-X,y-h/2,z-.07),(cx-X,y+h/2,z-.07),(cx+X,y+h/2,z-.07)],'postigo',post,[(u0,0),(u1,0),(u1,1),(u0,1)])
             s.caja((cx,y,z-.03),(X*2,h,.05),'liso',post,caras='xXyY')
 def pared(s,w,h,z,color,cel,lod,gab=0,ab=(),mar=BL,post=None): # pared frontal local (mira a -Z) de ancho w; gab=alto de hastial
@@ -46,7 +63,7 @@ def pared(s,w,h,z,color,cel,lod,gab=0,ab=(),mar=BL,post=None): # pared frontal l
 def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox=.35,cor=2.2,corl=0,pisos=1,post='#f0ece0',mar=BL,tono=(1,1,1),pend=.5,extras=()):
     """w=frente, d=fondo, H=alto libre bajo el piso, techo 'x' = cumbrera paralela al agua, 'z' = hastial al agua"""
     cel=lambda r:'lap2' if r.random()<peel else 'lap'
-    color=col(color);color=(color*.78+color.mean()*.22)*.95
+    color=np.minimum((col(color)*.80+.15)*1.38,1.2)
     Y=H+.32;zt=-d/2;zc=zt-cor;xl=-w/2-corl;ht=h*pisos+(.25 if pisos>1 else 0)
     # pilotes: pasillo central libre de 5 m para pasar por debajo
     xs=[xl+.25,-2.6,2.6,w/2-.25] if w+corl>7.5 else [xl+.25,w/2-.25];zs=np.linspace(zc+.25,d/2-.25,4 if not lod else 3)
@@ -86,7 +103,16 @@ def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox
         if pisos>1: s.caja((0,Y+h+.1,zt-.02),(w+.1,.2,.1),'liso',mar);
     # techo principal
     o=.55;yt=Y+ht;e=.1
-    if techo=='x':
+    if techo=='h':
+        k=pend;y0=yt-k*o;g=(w-d)/2;yc=yt+k*d/2;A,B=w/2+o,d/2+o;E=[(A,y0+e,-B),(-A,y0+e,-B),(-A,y0+e,B),(A,y0+e,B)];C=[(g,yc+e,0),(-g,yc+e,0)]
+        for q in([E[0],E[1],C[1],C[0]],[E[2],E[3],C[0],C[1]]): lamina_techo(s,*q,ox=ox,lod=lod,tono=tono);s.pista(q)
+        for q in([E[1],E[2],C[1]],[E[3],E[0],C[0]]): lamina_techo(s,*q,q[2],ox=ox,lod=lod,tono=tono)
+        for q,m_ in((E[0],C[0]),(E[3],C[0]),(E[1],C[1]),(E[2],C[1])): s.viga(q,m_,(.22,.06),'liso',np.array(tono)*.75)
+        s.viga(C[0],C[1],(.3,.07),'liso',np.array(tono)*.75)
+        if lod: s.quad([(p[0],p[1]-.05,p[2]) for p in E[::-1]][::1],'tabla','#6f675d')
+        else:
+            for p,q in zip(E,E[1:]+E[:1]): s.viga((p[0],y0-.02,p[2]),(q[0],y0-.02,q[2]),(.05,.17),'liso',mar)
+    elif techo=='x':
         k=pend;y0=yt-k*o;yc=yt+k*d/2;L=w/2+o
         for sg in(-1,1):
             q=[(sg*-1*L*-1*-1 if 0 else (L if sg<0 else -L),y0+e,sg*(d/2+o)),((-L if sg<0 else L),y0+e,sg*(d/2+o)),((-L if sg<0 else L),yc+e,0),((L if sg<0 else -L),yc+e,0)]
@@ -113,10 +139,11 @@ def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox
             s.caja((x,yy+al/2,zp),(.12,al,.12),'liso',mar,caras='xXzZ')
         g=n//2
         for i in range(n):
-            if lev or i!=g: baranda(s,(px[i],0,zp),(px[i+1],0,zp),yy,c=mar,lod=lod)
-        for x in(px[0],px[-1]): baranda(s,(x,0,zp),(x,0,zt),yy,c=mar,lod=lod,paso=.3)
+            if lev or i!=g or 'pasarela' in extras: baranda(s,(px[i],0,zp),(px[i+1],0,zp),yy,c=mar,lod=lod)
+        for x in(px[0],px[-1]):
+            if 'pasarela' not in extras: baranda(s,(x,0,zp),(x,0,zt),yy,c=mar,lod=lod,paso=.3)
     dy=(pisos-1)*(h+.25) if 'balcon' in extras else 0
-    if techo=='z' or pisos>1 or 1:
+    if 1:
         yh=ya+dy+(.0);q=[(X1+.3,yb+dy,zp-.45),(X0-.3,yb+dy,zp-.45),(X0-.3,yh+.1,zt),(X1+.3,yh+.1,zt)]
         lamina_techo(s,*q,ox=min(.9,ox+.25),lod=lod,tono=tono);s.pista(q)
         s.caja((xm,yb+dy-.06,zp-.02),(X1-X0,.14,.1),'liso',mar)
@@ -135,9 +162,35 @@ def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox
         x=xm+1.7 if xm+1.7<w/2-1 else xm;s.caja((x,Y+.45,zt-.35),(1.6,.06,.42),'tabla',MAD);s.caja((x,Y+.8,zt-.14),(1.6,.35,.05),'tabla',MAD)
         for a in(-.7,.7): s.caja((x+a,Y+.22,zt-.35),(.07,.44,.38),'tabla',MAD)
     if 'macetas' in extras:
-        for i in range(4):
-            x=X0+.5+i*.55;s.torno([(.09,0),(.15,.24),(.17,.26)],(x,Y,zp+.28),8,'liso','#a8583a');
-            for t in range(5): a=t*1.26+i;s.viga((x,Y+.24,zp+.28),(x+.22*math.cos(a),Y+.55+.1*(t%2),zp+.28+.22*math.sin(a)),(.09,.02),'liso','#3f6b34')
+        for i in range(5):
+            x=X0+.4+i*.42;q=['#d8452f','#e9c23a','#2f8f9e','#e8e4d6','#5a9a4a'][(i*2+int(w*2))%5];h_=.2+.1*(i%2);s.torno([(.12,0),(.12,h_),(.105,h_)],(x,Y,zp+.24),7,'liso',q)
+            for t in range(6): a=t*1.05+i;l_=.16+.09*((t+i)%3);s.tubo([(x,Y+h_,zp+.24),(x+l_*.6*math.cos(a),Y+h_+.26,zp+.24+l_*.6*math.sin(a)),(x+l_*1.3*math.cos(a),Y+h_+.24+.06*(t%2),zp+.24+l_*1.3*math.sin(a))],[.012,.045,.004],3,'liso','#4f8a3a' if t%2 else '#6da045',viento=[0,.05,.1])
+            if i%2==0: s.bola((x,Y+h_+.36,zp+.24),.05,5,3,'liso','#e0457a' if i else '#f0b02a')
+    if 'mecedora' in extras: # mecedora de madera
+        with s.push((X0+1.5 if 'banca' in extras else xm+1.6,Y,zt-.85),ry=.5):
+            c_='#c9573c' if w<9 else '#3f8f8a'
+            for x in(-.27,.27):
+                s.tubo([(x,.12,-.5),(x,.03,-.2),(x,.03,.2),(x,.14,.55)],.025,4,'liso',c_);s.caja((x,.36,-.24),(.05,.68,.05),'liso',c_);s.viga((x,.06,.2),(x,1.15,.42),(.05,.05),'liso',c_);s.caja((x,.68,0),(.07,.04,.6),'liso',c_)
+            for i in range(5): s.caja((0,.42,-.22+i*.11),(.54,.025,.085),'liso',c_);s.viga((-.2+i*.1,.5,.29),(-.2+i*.1,1.1,.41),(.06,.02),'liso',c_)
+            s.viga((-.28,1.12,.41),(.28,1.12,.41),(.05,.09),'liso',c_)
+    if 'silla' in extras:
+        for q,x in(('#e8e4da',xm+.9),('#e0b73c',xm+2.0)):
+            with s.push((x,Y,zt-.6),ry=.3*(x-xm)):
+                s.caja((0,.45,0),(.46,.05,.46),'liso',q);s.caja((0,.78,.22),(.44,.36,.04),'liso',q)
+                for a in(-.2,.2):
+                    s.caja((a,.22,-.2),(.04,.45,.04),'liso',q);s.caja((a,.48,.22),(.04,.96,.04),'liso',q)
+    if 'escalera' in extras: # escalera al agua
+        x=xm-1.0 if n%2 else px[n//2]+.9
+        for a in(-.3,.3): s.viga((x+a,-.6,zc-.75),(x+a,Y+.05,zc-.1),(.07,.11),'tabla',MAD)
+        for i in range(9): t=(i+.5)/9;s.caja((x,-.6+t*(Y+.6),zc-.75+.65*t),(.58,.04,.12),'tabla',MAD,caras='yYzZ')
+    if 'hamaca' in extras: # hamaca tejida entre postes
+        a_,b_=(px[1],Y+1.75,zp+.1),(px[0],Y+1.75,zp+.1);G,N_,uv,C=[],[],[],[]
+        for i in range(9):
+            t=i/8;wd=.62*math.sin(pi*t)**.6;y=1.75-1.15*math.sin(pi*t)
+            for j in range(4): v=j/3-.5;G.append((a_[0]+(b_[0]-a_[0])*t,Y+y+.5*wd*(abs(v)*2)**2*.6,zp+.35+v*wd*1.5));N_.append((0,1,-v));uv.append((t,j/3));C.append(col(['#d8452f','#f0e2c0','#2f8f9e','#e9b23a'][(i)%4]))
+        id=[t for i in range(8) for j in range(3) for t in((i*4+j,i*4+j+1,i*4+j+5),(i*4+j,i*4+j+5,i*4+j+4))];G=np.array(G);fl=np.cross(G[id[8][1]]-G[id[8][0]],G[id[8][2]]-G[id[8][0]])[1]<0;id=[(a,c,b) for a,b,c in id] if fl else id
+        s.add(G,N_,uv,id,'liso',np.array(C),0,.05);s.add(G,-np.array(N_),uv,[(a,c,b) for a,b,c in id],'liso',np.array(C)*.7,0,.05)
+    if 'farol' in extras: s.caja((xv[pu]+.75,Y+2.05,zt-.14),(.16,.24,.16),'liso','#ffdf96');s.caja((xv[pu]+.75,Y+2.2,zt-.14),(.22,.05,.22),'liso','#3a4044')
     if 'nasas' in extras:
         for i,(a,b) in enumerate(((0,0),(.95,.1),(.4,.02))):
             y=Y+(.24 if i<2 else .7);x=w/2-1.3-a
@@ -146,12 +199,15 @@ def casa(s,lod=False,w=9,d=7,H=2.75,h=2.75,color='#9cc4b4',peel=.35,techo='x',ox
                 for zz in(-.27,.27): s.caja((x,y+yy,zt-.95+zz),(.86,.03,.03),'tabla','#a5957a')
     if 'antena' in extras: s.tubo([(w/2-1,yt,0),(w/2-1,yt+pend*d/2+1.8,0)],.03,5,'liso','#8d9196')
 CASAS=dict(
- a=dict(w=9,d=7,color='#8fc1b0',techo='x',ox=.3,extras=('banca','boyas','macetas')),
- b=dict(w=8,d=8.5,color='#d79a86',techo='z',ox=.7,peel=.5,cor=2.4,extras=('tanque','banca')),
- c=dict(w=10.5,d=7.5,color='#dccb8a',techo='x',pisos=2,ox=.45,cor=2.3,extras=('balcon','boyas','tanque'),pend=.42),
- d=dict(w=9.5,d=6.5,color='#84aebf',techo='x',ox=.8,corl=2.2,peel=.6,extras=('nasas','macetas')),
- e=dict(w=8,d=7,color='#e6e1d2',techo='z',ox=.15,tono=(.72,.95,.86),mar='#5f8f86',post='#5f8f86',extras=('macetas','banca','antena')),
- f=dict(w=11.5,d=8,color='#b9a78f',techo='x',ox=.9,peel=.85,cor=2.8,mar='#c9c0b0',post='#8a7f70',extras=('nasas','boyas')))
+ a=dict(w=9,d=7,color='#5fc4b4',techo='x',ox=.2,post='#f6f1e2',extras=('banca','boyas','macetas','escalera','farol')),
+ b=dict(w=8,d=8.5,color='#f0896c',techo='z',ox=.45,peel=.25,cor=2.4,extras=('tanque','mecedora','macetas','farol')),
+ c=dict(w=10.5,d=7.5,color='#f3cf62',techo='x',pisos=2,ox=.25,cor=2.3,post='#3f8f9c',extras=('balcon','boyas','tanque','silla','macetas','escalera'),pend=.42),
+ d=dict(w=9.5,d=6.5,color='#5aa6cf',techo='x',ox=.5,corl=2.2,peel=.35,extras=('nasas','macetas','hamaca','farol')),
+ e=dict(w=8,d=7,color='#f4eedd',techo='z',ox=.08,tono=(.72,.97,.88),mar='#3f9a90',post='#3f9a90',extras=('macetas','silla','antena','escalera')),
+ f=dict(w=11.5,d=8,color='#c9a57c',techo='x',ox=.75,peel=.7,cor=2.8,mar='#efe6d2',post='#c8553d',extras=('nasas','boyas','hamaca','mecedora')),
+ g=dict(w=8.5,d=6.5,color='#c79bd0',techo='h',ox=.15,tono=(1.0,.66,.56),peel=.2,cor=2.2,mar='#f7f2e8',post='#7f5b9a',extras=('macetas','mecedora','farol','escalera')),
+ h=dict(w=10,d=7,color='#a8d27c',techo='h',ox=.35,peel=.25,cor=2.6,mar='#fbf6ea',post='#f0a93c',pend=.45,extras=('tanque','hamaca','silla','boyas')),
+ p=dict(w=11,d=6.5,color='#ef7f86',techo='x',ox=.2,peel=.15,cor=3.4,mar='#fbf4e4',post='#fbf4e4',extras=('pasarela','farol','boyas'))) # p: corredor abierto de lado a lado, se pasa por encima
 R={}
 def pz(hojas=False,ao=True,**kw):
     def g(f): R[f.__name__]=(f,hojas,ao,kw);return f
@@ -331,11 +387,14 @@ def palma_b(s): palma(s,5.4,-1.0,15,2);s.choque((-.2,2.2,0),(.6,5,.6))
 @pz(True)
 def palma_lod(s):
     s.tubo([(0,-.3,0),(.4,3.6,0),(1.6,7.2,0)],[.24,.15,.13],4,'corteza','#b5ada0')
-    for k in range(10): a=k*.63;s.fronda((1.6,7.2,0),a,3.1,.7,.75-.6*(k%2),.85,(.8,.85,.72),3)
+    for k in range(9): a=k*.7;s.fronda((1.6,7.2,0),a,3.1,.7,.75-.6*(k%2),.85,(.9,.98,.8),2)
 def copa(s,cen,R_,n=6,cel='copa',g=1.,gr=3,som=.38,vt=.3,ab=1.75): # copa redonda: un casquete arriba y n alrededor
     r=s.r;R_=np.broadcast_to(np.asarray(R_,float),(3,));t=lambda:np.array([.98,1,.9])*g*(.82+.36*r.random())
     s.casquete(cen,R_*.97,(.1*r.random(),1,.1),ab,cel,t(),vt,gr,r.random()*6,som=som)
     for k in range(n): a=k/n*2*pi+r.random()*.5;s.casquete(cen,R_*(.92+.16*r.random()),(math.cos(a),.12+.3*r.random(),math.sin(a)),ab,cel,t(),vt,gr,(r.random()-.5)*.5,som=som)
+def copa_l(s,cen,R_,n=3,g=.9,cel='copa',vt=.25): # copa lejana: domo chico y láminas cruzadas; el filo de hojas da la silueta
+    r=s.r;R_=np.broadcast_to(np.asarray(R_,float),(3,));t=lambda:np.array([.95+.1*r.random(),1,.86])*g*(.85+.3*r.random());a0=r.random()*3;s.casquete(cen,R_*.86,(0,1,0),2.5,'copa',t(),vt,2,r.random()*6,som=.5)
+    for k in range(n): a=a0+k*pi/n;s.ramo(np.asarray(cen)+V(0,R_[1]*.02,0),R_[0]*2.25,R_[1]*2.2,a,(r.random()-.5)*.2,cel,t(),np.asarray(cen)-V(0,R_[1]*.5,0),vt,som=.42)
 @pz(True)
 def mangle(s): # mata de mangle rojo de orilla, unos 7 m de ancho
     r=s.r
@@ -344,23 +403,27 @@ def mangle(s): # mata de mangle rojo de orilla, unos 7 m de ancho
     for k in range(6):
         a=k*1.05;q=V(math.cos(a),0,math.sin(a));R0=2.3+.7*r.random();s.tubo([q*.5+V(0,2.6,0),q*(R0*.6)+V(0,1.9,0),q*R0+V(0,.5,0),q*(R0*1.1)+V(0,-.9,0)],[.08,.07,.06,.05],5,'corteza',[col('#8a7763')*.8,col('#8a7763'),col('#6b5c4c')*.7,col('#3d3a2c')*.6])
     copa(s,(0,3.1,0),(3.3,2.3,3.1),6,g=.86);copa(s,(1.5,4.1,.7),(2.1,1.7,2.0),5,g=.98);copa(s,(-1.6,3.9,-.8),(1.9,1.6,2.1),5,g=.92)
+    for c_,R0,h0 in(((0,3.2,0),3.3,2.5),((1.5,4.2,.7),2.1,1.8),((-1.6,4,-.8),2.0,1.7)):
+        for k in range(3): a=k*1.05+r.random()*.5;s.ramo(c_,R0*2.25,h0*2.25,a,(r.random()-.5)*.25,'copa',np.array([.98,1,.85])*(.75+.2*r.random()),(c_[0],c_[1]-1.5,c_[2]),.35,som=.5)
     for k in range(9): a=k*.7+r.random()*.3;s.ramo((3.05*math.cos(a),2.0+.7*r.random(),2.9*math.sin(a)),1.9,1.7,a+pi/2,-.25,'mangle',np.array([.8,.85,.72])*(.75+.35*r.random()),(0,2,0),.5,som=.7)
     s.choque((0,1.8,0),(5.2,5,5.2))
 @pz(True)
 def mangle_lod(s):
     for a in(0,1.05,2.1): s.ramo((0,-.5,0),5.4,2.6,a,0,'raices','#a59b8d',(0,-3,0),0,pie=True,som=.5)
-    copa(s,(0,3.2,0),(3.4,2.6,3.2),4,g=.84,gr=2,ab=2.5)
-def monte_(s,n,gr,ab,lados): # pedazo de monte cerrado de unos 17 m: copas pegadas de distinto alto; se entierra en la ladera
+    copa_l(s,(0,3.3,0),(3.3,2.5,3.2),3,.95)
+def monte_(s,n,near): # pedazo de monte cerrado de unos 18 m
     r=s.r
     for k in range(n):
-        a=k*2.39996;d=2.95*math.sqrt(k)*(11/n)**.5;R0=1.2*(2.4+1.9*r.random())*(11/n)**.5;c=V(d*math.cos(a),1.2+2.2*r.random()-.12*d,d*math.sin(a));g=(.66+.5*r.random());t=np.array([.9+.25*r.random(),1,.72+.25*r.random()])*g
-        s.casquete(c,(R0,R0*(.8+.35*r.random()),R0),(.8*(r.random()-.5),1,.8*(r.random()-.5)),ab,'copa' if r.random()<.8 else 'mangle',t,.25,gr,r.random()*6,som=.28)
-        for j in range(lados):
-            q=a+(j-(lados-1)/2)*1.5;s.casquete(c,(R0,R0*.95,R0),(math.cos(q),.25,math.sin(q)),1.7,'copa',t*.86,.25,gr,(r.random()-.5)*.6,som=.28)
+        a=k*2.39996;d=2.95*math.sqrt(k)*(11/n)**.5;R0=1.15*(2.4+1.9*r.random())*(11/n)**.5;c=V(d*math.cos(a),1.0+2.6*r.random()-.1*d,d*math.sin(a));H0=R0*(.8+.35*r.random());g=.78+.42*r.random()
+        if near: copa(s,c,(R0,H0,R0),3,g=g,gr=3,som=.32);[s.ramo(c,R0*2.3,H0*2.3,j*1.3+a,(r.random()-.5)*.3,'copa' if r.random()<.7 else 'mangle',np.array([.95+.15*r.random(),1,.8])*g,c-V(0,H0*.5,0),.3,som=.4) for j in range(2)]
+        else: copa_l(s,c,(R0,H0,R0),2,g*1.02)
 @pz(True)
-def monte(s): monte_(s,11,4,2.7,1)
+def monte(s): monte_(s,9,1)
 @pz(True)
-def monte_lod(s): monte_(s,7,3,2.9,0)
+def monte_lod(s): monte_(s,7,0)
+@pz(True)
+def monte_lejos(s): # monte grande para cerros al fondo, unos 34 m
+    with s.push(e=(1.95,1.45,1.95)): monte_(s,6,0)
 @pz(True)
 def almendro(s): # almendro de playa: copa en pisos anchos
     r=s.r;s.tubo([(0,-1,0),(.1,2.6,0),(.2,6.6,.1)],[.3,.22,.1],6,'corteza','#b0a696')
@@ -384,9 +447,58 @@ def tunel_mangle(s): # tramo de 12 m (Z) de túnel vivo: libre 8 m de ancho y 5,
     for j in range(4): # bóveda por dentro
         z=-4.5+j*3
         for i in range(5):
-            a=pi*(.06+.88*i/4);g=.3+.3*r.random();s.casquete((0,1.6,z),(5.0,4.9,4.6),(math.cos(a),math.sin(a),(r.random()-.5)*.3),1.15,'copa' if (i+j)%3 else 'mangle',np.array([.9,1,.75])*g,.12,3,r.random()*3,dentro=True,som=.9)
-    for i in range(6): z=-5+i*2;s.ramo((r.random()*5-2.5,6.3,z),3.0,1.7+1.3*r.random(),r.random()*.8,0,'lianas',np.array([.42,.45,.34])*(.7+.5*r.random()),(0,9,z),.6,cuelga=True)
+            a=pi*(.06+.88*i/4);g=1.05+.6*r.random();s.casquete((0,1.6,z),(5.0,4.9,4.6),(math.cos(a),math.sin(a),(r.random()-.5)*.3),1.15,'copa' if (i+j)%3 else 'mangle',np.array([.9,1,.75])*g,.12,3,r.random()*3,dentro=True,som=.9)
+    for i in range(9): # helechos, bromelias y enredaderas que cuelgan de la bóveda
+        z=-5.2+i*1.3;a=pi*(.14+.72*((i*.618)%1));p=V(math.cos(a)*4.5,1.7+math.sin(a)*4.3,z);t=1.5+1.0*r.random();s.ramo(p+V(0,.35,0),t,t*.95,(r.random()-.5)*.9,0,'helecho' if i%3 else 'enreda',np.array([1,1,.92])*(1.25+.3*r.random()),(0,-9,z),.35,cuelga=True)
+    for i in range(6): z=-5+i*2.1;s.ramo((r.random()*7-3.5,6.35-.0*z,z),2.8,1.6+1.2*r.random(),r.random()*.7,0,'enreda',np.array([.95,1,.85])*(1.1+.35*r.random()),(0,-9,z),.5,cuelga=True)
+    for i in range(6): z=-5+i*2;s.ramo((r.random()*5-2.5,6.3,z),3.0,1.7+1.3*r.random(),r.random()*.8,0,'lianas',np.array([.95,1,.75])*(.8+.5*r.random()),(0,-9,z),.6,cuelga=True)
     for sg in(-1,1): s.choque((sg*5.3,2,0),(1.8,6,12))
+@pz(True)
+def red_pesca(s): # red puesta a secar entre dos palos
+    for x in(-2.5,2.5): s.tubo([(x,-2.2,0),(x,1,0),(x,3.6,0)],.075,5,'corteza',['#5a5546','#a89a86','#c2b6a2'])
+    G,uv,N,W=[],[],[],[]
+    for j in range(4):
+        for i in range(7): u,v=i/6,j/3;G.append((-2.5+5*u,3.45-.3*math.sin(pi*u)-2.3*v*(1-.12*math.sin(pi*u)),.16*math.sin(u*9+v*2)*(.3+v)));uv.append((u,1-v));N.append((.3*math.cos(u*9),.2,-1));W.append(.15+.6*v*math.sin(pi*u))
+    id=[t for j in range(3) for i in range(6) for t in((j*7+i,j*7+i+8,j*7+i+1),(j*7+i,j*7+i+7,j*7+i+8))];G=np.array(G);N=np.array(N,float)
+    if np.cross(G[id[0][1]]-G[id[0][0]],G[id[0][2]]-G[id[0][0]])[2]>0: id=[(a,c,b) for a,b,c in id]
+    s.add(G,N,uv,id,'red','#ffffff',0,W,True);s.add(G,-N,uv,[(a,c,b) for a,b,c in id],'red','#ffffff',0,W,True)
+    for x in(-2.5,2.5): s.choque((x,1,0),(.3,5.4,.3))
+@pz()
+def poste_luz(s): # poste de luz con dos cables de 24 m hacia -Z
+    s.tubo([(0,-2.5,0),(0,1.6,0),(.05,7.6,0)],[.17,.15,.1],7,'pilote',['#777777','#ffffff','#ffffff'],v=[0,.88,1]);s.caja((.05,7.1,0),(1.7,.12,.12),'tabla',MOSC)
+    for x in(-.7,.8):
+        s.torno([(.05,0),(.06,.08),(.03,.14)],(x,7.16,0),6,'liso','#e8e8e2');q=[(x,7.3-1.15*(1-(1-2*t)**2),-24*t) for t in np.linspace(0,1,7)];s.tubo(q,.022,3,'liso','#2c2f31',viento=[.12*math.sin(pi*t) for t in np.linspace(0,1,7)])
+    s.caja((.22,5.9,0),(.34,.5,.34),'liso','#8d979b',bis=.04);s.choque((0,2.5,0),(.4,10,.4))
+@pz()
+def gato(s): # gato sentado mirando el canal, 45 cm
+    c='#ffffff';k=dict(tint=1);s.bola((0,.17,.06),.15,8,6,'liso',c,(.86,1.1,1.15),**k);s.bola((0,.27,-.03),.115,8,5,'liso',c,(.85,1.25,.85),**k);s.bola((0,.44,-.09),.088,8,6,'liso',c,**k);s.bola((0,.42,-.165),.038,6,4,'liso','#f4efe6')
+    for x in(-.05,.05): s.torno([(.034,0),(0,.075)],(x,.5,-.08),4,'liso',c,**k);s.tubo([(x,.26,-.1),(x,.02,-.13)],[.034,.026],5,'liso',c,tapa=(0,1),**k);s.bola((x*.72,.455,-.165),.013,4,3,'liso','#20301c')
+    s.tubo([(0,.05,.2),(.13,.035,.27),(.24,.035,.17),(.24,.04,.02)],[.032,.03,.028,.014],5,'liso',c,**k)
+@pz()
+def boya(s): # boya de pesca flotando
+    s.torno([(0,-.3),(.2,-.24),(.3,-.02),(.26,.2),(.1,.34),(0,.36)],(0,0,0),9,'liso',['#8a3a22','#d9502c','#e8562e','#f4ece0','#f4ece0','#f4ece0']);s.tubo([(0,.3,0),(.02,1.15,0)],.025,4,'liso','#d9cfb4');s.quad([(.02,1.12,0),(.42,1.02,.03),(.42,.84,.03),(.02,.86,0)],'liso','#f0b02a',viento=.3);s.quad([(.02,.86,0),(.42,.84,.03),(.42,1.02,.03),(.02,1.12,0)],'liso','#f0b02a',viento=.3)
+@pz(True)
+def coral(s): # cabeza de coral vista desde arriba y de lado, bajo el agua
+    for k in range(4): s.ramo((.5*math.cos(k*2.1),-1.7,.5*math.sin(k*2.1)),2.3-.25*k,1.7-.2*k,k*.78,.12*(k%2),'coral','#ffffff',(0,-3,0),.08,pie=True,som=.7)
+@pz()
+def peces(s): # cardumen de 14 peces de arrecife mirando a -Z
+    r=s.r
+    for i in range(14):
+        a=['#f2c53a','#3f7fd0','#f28a3a','#e8e6da'][i%4];e=.8+.5*r.random();p=V((r.random()-.5)*3.2,-.9-.8*r.random(),(r.random()-.5)*3)
+        with s.push(p,ry=(r.random()-.5)*.5,e=e):
+            T_=[(0,0,-.2),(.035,0,-.03),(0,.09,-.02),(-.035,0,-.03),(0,-.08,-.02),(0,0,.13)];F=[(0,2,1),(0,3,2),(0,4,3),(0,1,4),(5,1,2),(5,2,3),(5,3,4),(5,4,1)];T_=np.array(T_)
+            for f in F:
+                q=T_[list(f)];n=np.cross(q[1]-q[0],q[2]-q[0])
+                if n.dot(q.mean(0)-V(0,0,-.03))<0: q=q[::-1];n=-n
+                s.add(q,[n/np.linalg.norm(n)]*3,[(.2,.2),(.8,.2),(.5,.8)],[(0,1,2)],'liso',a,0,.1,True)
+            q=[(0,0,.1),(0,.09,.24),(0,-.09,.24)];s.add(q,[(1,0,0)]*3,[(0,0),(1,0),(1,1)],[(0,1,2)],'liso',a,0,.2,True);s.add(q,[(-1,0,0)]*3,[(0,0),(1,0),(1,1)],[(0,2,1)],'liso',a,0,.2,True)
+@pz()
+def cayo(s): # montículo de arena clara, radio 1 m x escala; sube 1.5 m
+    n=18;A=[(1.12,-.09),(1.0,-.012),(.93,.012),(.74,.05),(.4,.085),(0,.095)];G,N_,uv,C=[],[],[],[];cc=['#8fb3a0','#b89f74','#dcc596','#f0dfb4','#eedbae','#d9cfa0']
+    for i,(q,y) in enumerate(A):
+        for j in range(n+1): a=2*pi*(j%n)/n;k=1+.1*math.sin(a*3+1)+.06*math.sin(a*5);G.append((q*k*math.cos(a),y,q*k*math.sin(a)));N_.append((.15*q*math.cos(a),1,.15*q*math.sin(a)));uv.append((.5+.4*math.cos(a)*q/1.2,.5+.4*math.sin(a)*q/1.2));C.append(col(cc[i])*(.95+.08*s.r.random()))
+    id=[t for i in range(len(A)-1) for j in range(n) for t in((i*(n+1)+j,(i+1)*(n+1)+j,i*(n+1)+j+1),(i*(n+1)+j+1,(i+1)*(n+1)+j,(i+1)*(n+1)+j+1))];G=np.array(G);t=id[0];id=[(a,c,b) for a,b,c in id] if np.cross(G[t[1]]-G[t[0]],G[t[2]]-G[t[0]])[1]<0 else id
+    s.add(G,N_,uv,id,'liso',np.array(C))
 if __name__=='__main__':
     out=sys.argv[1];q=sys.argv[2:];os.makedirs(out,exist_ok=True);J=json.load(open(out+'/kit.json')) if os.path.exists(out+'/kit.json') else {}
     for k,(f,hj,ao,kw) in R.items():

@@ -30,7 +30,9 @@ t('m1_llegada','1-1','Oak Ridge, Roatán','Oak Ridge, Roatán',[O,R,FOR],
  "Oak Ridge, Roatán. Around here, Main Street is made of water!",
  "Oak Ridge: pueblo pescador de Roatán donde la lancha es el transporte de todos los días.",
  "Oak Ridge: a fishing town in Roatán where boats are everyday transport.",
- [('m1_lancha',"Lancha: en Oak Ridge se va en ella a trabajar, a comprar y a visitar.","Skiff: in Oak Ridge it takes you to work, to shop and to visit.")])
+ [('m1_lancha',"Lancha: en Oak Ridge se va en ella a trabajar, a comprar y a visitar.","Skiff: in Oak Ridge it takes you to work, to shop and to visit."),
+  ('m1_barco',"Barcos pesqueros: Oak Ridge es pueblo pescador, y se nota.","Fishing boats: Oak Ridge is a fishing town, and it shows."),
+  ('m1_boya',"Boya: flota arriba para acordarse de lo que quedó abajo.","Buoy: it floats up here to mark what was left down below.")])
 t('m1_canales','1-1','Los canales','The channels',[O,R],
  "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
  "Houses with legs! The water goes right under them, and so do I!",
@@ -42,7 +44,10 @@ t('m1_familias','1-1','Familias isleñas','Island families',[MR,BI],
  "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
  "Isleños: su lengua materna es el inglés de las Islas de la Bahía.",
  "Bay Islanders: their mother tongue is Bay Islands English.",
- [('m1_iglesia',"Iglesia de madera: en el pueblo se oye español e inglés isleño.","Wooden church: around town you hear Spanish and island English.")])
+ [('m1_iglesia',"Iglesia de madera: en el pueblo se oye español e inglés isleño.","Wooden church: around town you hear Spanish and island English."),
+  ('m1_corredor',"Corredor: aquí se platica, se descansa y se mira pasar la lancha.","Porch: the place to chat, rest and watch the boats go by."),
+  ('m1_gato',"¡Un gato! Tiene la mejor vista del canal… y lo sabe.","A cat! Best view on the channel, and it knows it."),
+  ('m1_red',"Red al sol: hoy descansa, mañana vuelve al agua.","Net in the sun: resting today, back in the water tomorrow.")])
 t('m1_manglar','1-1','Túnel de manglar','Mangrove tunnel',[MANG,FB2],
  "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
  "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",

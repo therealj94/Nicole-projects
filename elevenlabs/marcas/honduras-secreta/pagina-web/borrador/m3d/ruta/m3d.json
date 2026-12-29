@@ -42,10 +42,10 @@
 "delfin":{"file":"delfin.glb","tris":1404,"kb":46,"anims":["swim","jump"],"size":[0.77,0.82,2.36],"foot":0},
 "tortuga":{"file":"tortuga.glb","tris":1368,"kb":63,"anims":["swim"],"size":[0.81,0.41,1.04],"foot":0},
 "pelicano":{"file":"pelicano.glb","tris":2148,"kb":119,"anims":["perch","take_off","fly"],"size":[2.06,0.89,0.71],"foot":0,"nota":"perch tiene las alas abiertas encogidas; take_off (una vez) termina donde empieza fly."},
-"garza":{"file":"garza.glb","tris":1980,"kb":82,"anims":["perch","take_off","fly"],"size":[1.45,1.01,0.72],"foot":0,"nota":"perch tiene las alas abiertas encogidas; take_off (una vez) termina donde empieza fly."},
-"gente_a":{"file":"gente_a.glb","tris":1740,"kb":108,"anims":["idle","wave","walk"],"size":[0.6,1.62,0.4],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
-"gente_b":{"file":"gente_b.glb","tris":1692,"kb":109,"anims":["idle","wave","walk"],"size":[0.6,1.72,0.34],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
-"pescador":{"file":"pescador.glb","tris":2012,"kb":119,"anims":["row","idle","wave"],"size":[0.75,3.26,4.1],"foot":0,"nota":"incluye su cayuco (bone boat) y canalete; y=0 es la línea de agua, proa hacia -Z."},
+"garza":{"file":"garza.glb","tris":1980,"kb":75,"anims":["perch","take_off","fly"],"size":[1.45,1.01,0.72],"foot":0,"nota":"perch tiene las alas abiertas encogidas; take_off (una vez) termina donde empieza fly."},
+"gente_a":{"file":"gente_a.glb","tris":2200,"kb":121,"anims":["idle","wave","walk"],"size":[0.59,1.62,0.4],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
+"gente_b":{"file":"gente_b.glb","tris":2152,"kb":116,"anims":["idle","wave","walk"],"size":[0.6,1.72,0.34],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
+"pescador":{"file":"pescador.glb","tris":2472,"kb":120,"anims":["row","idle","wave"],"size":[0.75,3.26,4.1],"foot":0,"nota":"incluye su cayuco (bone boat) y canalete; y=0 es la línea de agua, proa hacia -Z."},
 "red_pesca":{"file":"red_pesca.glb","tris":112,"size":[5.14,5.8,0.41],"foot":0,"mat":"l_or_hojas","min":[-2.56,-2.2,-0.21],"kb":5.4,"anims":[],"eq":"lugares"},
 "poste_luz":{"file":"poste_luz.glb","tris":196,"size":[1.7,10.1,24.17],"foot":0,"mat":"l_or","min":[-0.8,-2.5,-24],"kb":8.3,"anims":[],"eq":"lugares"},
 "gato":{"file":"gato.glb","tris":280,"size":[0.39,0.57,0.49],"foot":0,"mat":"l_or","min":[-0.12,0,-0.19],"kb":10.8,"anims":[],"eq":"lugares"},
@@ -59,5 +59,7 @@
 "or_casa_p":{"file":"or_casa_p.glb","tris":2872,"size":[12.15,10.19,10.88],"foot":0,"mat":"l_or","min":[-6.07,-2.6,-7.04],"kb":82.4,"anims":[],"eq":"lugares"},
 "or_casa_p_lod":{"file":"or_casa_p_lod.glb","tris":540,"size":[12.15,8.79,10.88],"foot":0,"mat":"l_or","min":[-6.07,-1.2,-7.04],"kb":21.2,"anims":[],"eq":"lugares"},
 "monte_lejos":{"file":"monte_lejos.glb","tris":96,"size":[52.55,20.59,42.85],"foot":0,"mat":"l_or_hojas","min":[-25.48,-9.07,-23.94],"kb":5.9,"anims":[],"eq":"lugares"},
-"cayo":{"file":"cayo.glb","tris":162,"size":[2.33,0.19,2.3],"foot":0,"mat":"l_or","min":[-1.12,-0.09,-1.16],"kb":6.1,"anims":[],"eq":"lugares"}
+"cayo":{"file":"cayo.glb","tris":162,"size":[2.33,0.19,2.3],"foot":0,"mat":"l_or","min":[-1.12,-0.09,-1.16],"kb":6.1,"anims":[],"eq":"lugares"},
+"gente_a_2":{"file":"gente_a_2.glb","tris":2200,"kb":124,"anims":["idle","wave","walk"],"size":[0.59,1.62,0.4],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."},
+"gente_b_2":{"file":"gente_b_2.glb","tris":2152,"kb":115,"anims":["idle","wave","walk"],"size":[0.6,1.72,0.34],"foot":0,"nota":"walk no avanza: lo mueve el motor (~1.2 m/s)."}
 }

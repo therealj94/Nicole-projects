@@ -5,7 +5,7 @@ from mathutils.bvhtree import BVHTree
 pi=math.pi
 V=lambda *a:np.array(a,float)
 # celda: x,y,ancho,alto en cuartos de atlas
-CEL=dict(lap=(0,0,1,1),lap2=(1,0,1,1),tabla=(2,0,1,1),zinc=(3,0,1,1),oxido=(0,1,1,1),pilote=(1,1,1,1),ventana=(2,1,1,1),postigo=(3,1,1,1),fronda=(0,2,2,1),mangle=(2,2,1,1),copa=(3,2,1,1),raices=(0,3,1,1),lianas=(1,3,1,1),liso=(2,3,1,1),puerta=(3,3,.5,1),corteza=(3.5,3,.5,1))
+CEL=dict(lap=(0,0,1,1),lap2=(1,0,1,1),tabla=(2,0,1,1),zinc=(3,0,1,1),oxido=(0,1,1,1),pilote=(1,1,1,1),v0=(2,1,.5,.5),v1=(2.5,1,.5,.5),v2=(2,1.5,.5,.5),v3=(2.5,1.5,.5,.5),postigo=(3,1,.5,1),enreda=(3.5,1,.5,.5),fronda=(0,2,2,1),mangle=(2,2,1,1),copa=(3,2,1,1),raices=(0,3,1,1),lianas=(1,3,1,1),liso=(2,3,.5,.5),red=(2.5,3,.5,.5),helecho=(2,3.5,.5,.5),coral=(2.5,3.5,.5,.5),puerta=(3,3,.5,1),corteza=(3.5,3,.5,1))
 IN=5/2048
 def hx(h):
     c=np.array([int(h[i:i+2],16) for i in (1,3,5)])/255.;return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
@@ -133,7 +133,7 @@ class P:
         G,N,uv,C=[],[],[],[];cc=col(c)
         for j in range(g+1):
             for i in range(g+1):
-                a=(i/g-.5)*2;b=(j/g-.5)*2;rr=max(abs(a),abs(b));hh=math.hypot(a,b)+1e-9;an=ab*.56*rr;q=d*math.cos(an)+(u*a+w*b)/hh*math.sin(an);b_=.93+.12*s.r.random();G.append(cen+q*R_*b_);N.append((-q if dentro else q)+V(0,.25,0));uv.append((i/g,j/g));C.append(cc*(som+(1-som)*np.clip(.55+.6*q[1],0,1)))
+                a=(i/g-.5)*2;b=(j/g-.5)*2;rr=max(abs(a),abs(b));hh=math.hypot(a,b)+1e-9;an=ab*.56*rr;q=d*math.cos(an)+(u*a+w*b)/hh*math.sin(an);b_=.93+.12*s.r.random();G.append(cen+q*R_*b_);N.append(V(-q[0]*.5,.9,-q[2]*.5) if dentro else q+V(0,.25,0));uv.append((i/g,j/g));C.append(cc*(som+(1-som)*np.clip(.55+.6*q[1],0,1)))
         id=[t for j in range(g) for i in range(g) for t in((j*(g+1)+i,j*(g+1)+i+1,j*(g+1)+i+g+2),(j*(g+1)+i,j*(g+1)+i+g+2,j*(g+1)+i+g+1))]
         if dentro: id=[(a,c_,b) for a,b,c_ in id]
         s.add(G,N,uv,id,cel,np.array(C),0,vt,True)

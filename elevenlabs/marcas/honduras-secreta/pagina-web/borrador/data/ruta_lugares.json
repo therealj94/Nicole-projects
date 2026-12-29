@@ -19,6 +19,16 @@
     "id": "m1_lancha",
     "es": "Lancha: en Oak Ridge se va en ella a trabajar, a comprar y a visitar.",
     "en": "Skiff: in Oak Ridge it takes you to work, to shop and to visit."
+   },
+   {
+    "id": "m1_barco",
+    "es": "Barcos pesqueros: Oak Ridge es pueblo pescador, y se nota.",
+    "en": "Fishing boats: Oak Ridge is a fishing town, and it shows."
+   },
+   {
+    "id": "m1_boya",
+    "es": "Boya: flota arriba para acordarse de lo que quedó abajo.",
+    "en": "Buoy: it floats up here to mark what was left down below."
    }
   ]
  },
@@ -63,6 +73,21 @@
     "id": "m1_iglesia",
     "es": "Iglesia de madera: en el pueblo se oye español e inglés isleño.",
     "en": "Wooden church: around town you hear Spanish and island English."
+   },
+   {
+    "id": "m1_corredor",
+    "es": "Corredor: aquí se platica, se descansa y se mira pasar la lancha.",
+    "en": "Porch: the place to chat, rest and watch the boats go by."
+   },
+   {
+    "id": "m1_gato",
+    "es": "¡Un gato! Tiene la mejor vista del canal… y lo sabe.",
+    "en": "A cat! Best view on the channel, and it knows it."
+   },
+   {
+    "id": "m1_red",
+    "es": "Red al sol: hoy descansa, mañana vuelve al agua.",
+    "en": "Net in the sun: resting today, back in the water tomorrow."
    }
   ]
  },
