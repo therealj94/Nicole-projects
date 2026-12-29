@@ -1,61 +1,73 @@
-# Auditoría de Colmillín: Ruta Catracha (primera parte)
+# Auditoría de Colmillín: Ruta Catracha
 
-29 de diciembre de 2026. Revisado: v15 (hs-v82, la que estaba en línea) y las escenas de La Mosquitia. La Mosquitia dentro del juego todavía no se ha probado.
+29 de diciembre de 2026. Revisada la v16 (hs-v83), rama local `ruta-trabajo-local`, copias `8b10218`, `e8df6b7` y `b2f00e0`. No está publicada.
 
-**Resultado: todavía no está para publicar.** Hay dos formas reproducidas de quedar fuera del juego. No se sabe cuál le pasó a la usuaria en su teléfono.
+**Resultado: en lo que se probó ya no queda nada que bloquee.** Falta corregir tres puntos importantes y probarla en un teléfono real. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
-Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin reproducir; **V** = visto en video o captura.
+Cómo se comprobó: **R** = reproducido en navegador; **C** = leído en el código; **V** = visto en captura o video; **M** = medido. Las pruebas son en Chromium con dibujo por software, no en un teléfono.
 
-## Fallos
+## Fallos abiertos
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
-| Bloquea | Todo el juego | Al publicarse una versión nueva, la página se recarga sola y se pierde la partida | R: con el menú del juego abierto, cambiar la versión de `sw.js`; recargó 57 s después, tras pedir la actualización a mano. `index.html` 1494-1496 | Juego | Avisado |
-| Bloquea | Al abrir un lugar | Un solo pedido de red cortado saca del juego y dice que el teléfono no puede con el 3D; no hay "Reintentar" | R: cortar una vez `boca.json` al abrir Oak Ridge. `ruta3.js` 17 y 22 | Juego | Avisado |
-| Bloquea | Durante la carrera | Si el teléfono quita el dibujo 3D y no lo devuelve en 7 s, saca del juego | C: `ruta-reglas.js` 226 | Juego | Avisado |
-| Bloquea | Durante la carrera | Si el video del lugar muere, la carrera queda congelada sin aviso | C: `ruta3.js` 253 | Juego | Avisado |
-| Bloquea | "Otra vez" | Si falla al reabrir el tramo puede quedar quieto sin mensaje | C: `ruta3.js` 225 | Juego | Avisado |
-| Bloquea | Oak Ridge, final (`oak_color`), español e inglés | Las voces de Miss Ivy, Junior y los vecinos suenan 7,2 s antes de su imagen y su subtítulo, encima de Don Guazalo | Medido comparando cada grabación con la mezcla: Junior suena en 9,87 s y su subtítulo e imagen van en 17,05 s | Audio | Avisado |
-| Importante | Al abrir | Una descarga colgada deja "Preparando el viaje…" sin límite | C: `baja()` en `ruta3-fondo.js` | Juego | Avisado |
-| Importante | Historia seguida | Los tramos bajados se guardan en memoria y hay varios videos abiertos a la vez; riesgo de que Chrome cierre la pestaña | C: falta medirlo en un teléfono | Juego | Avisado |
-| Importante | Botón atrás del teléfono | No pausa: en una corrida la carrera siguió y en otra salió de la página | R, más código: el juego no escucha ese botón | Juego | Avisado |
-| Importante | Copán, final | No sale su pregunta de cierre | C en la v15 | Juego | Dice que va en la v16; sin verificar |
-| Importante | La Mosquitia, `mos_encuentro` 5,2 a 10,5 s | Habla Don Guazalo, que no está en escena, mientras Apawsa abre el pico: parece que habla Apawsa | V | Montaje y Audio | Avisado a Audio |
-| Importante | La Mosquitia, historia | Nadie dice que Apawsa lleva el tercer pedazo de jade; solo se ve | V, y guion de las escenas | Montaje y Audio | Abierto |
-| Importante | La Mosquitia, práctica y consejos | Faltan las voces de las 4 frases de práctica y los 5 consejos; los 10 datos curiosos ya la tienen | `voces.json` contra `ruta5-mosquitia.js` | Audio | Avisado; volver a medir al integrar |
-| Importante | Copán, vado del río | El índice tiene el peso viejo; quien ya lo guardó en alta o media puede ver el video anterior | Índice 5356851 y 1936679; archivos 5352792 y 1959075 | Copán (a87d5b9ef5c48a4df) | Avisado |
-| Detalle | `?ruta=todo`, menú | Dice "unos 39 MB", que es solo Oak Ridge | V | Juego | Dice que va en la v16; sin verificar |
-| Detalle | Copán, minuto 2:06 a 2:14 | Pasa de noche a día de golpe | V | Montaje | Abierto |
-| Detalle | Perder y final | El subtítulo anterior se trasluce detrás de los botones | V, 360x640 y horizontal | Juego | Abierto |
-| Detalle | Leyenda, manglar 8,6 s | La red deja un hueco de 0,97 y no se salta; es lo más angosto de Oak Ridge | Medido | Juego | Abierto |
-| Detalle | Copán, túnel 3,2 s | Un peligro gris deja un hueco de 0,92 y no se salta (Aventurero y Leyenda) | Medido | Juego | Abierto |
-| Detalle | "Iniciar desde el principio" | Ofrece practicar antes del prólogo, cuando aún no se explicó el jade | V | Juego | Abierto |
-| Detalle | Horizontal | El lugar ocupa una franja angosta al centro; se juega, pero chico | V, 740x360 | Juego | Abierto |
-| Detalle | Voces de ánimo | "¡Dale, mi niño!" y "¡Dale otra vez, vos podés!" pueden sonar argentinas | Texto | Audio | Abierto |
-| Detalle | Inglés | "Use my mama's POT!" pierde el eco de la frase anterior; "Still fainted" suena raro | Texto | Audio | Abierto |
+| Importante | Tarjeta entre lugares, horizontal | "Lo que descubriste" queda aplastada: se ve el título y ningún dato | R, V: `?ruta=todo`, 740x360, al terminar Oak Ridge y Copán. En vertical se lee bien | Juego | Avisado |
+| Importante | La Mosquitia, horizontal | Las plumas de Apawsa tapan el aviso, y en `mos_rapidos` 4,8 s también un dato | R, V: `mos_rio` 2,1 s, `mos_garganta` 1,3 s, `mos_rapidos` 1,3 y 5,9 s. En 360x726 no pasó | Juego | Avisado |
+| Importante | Copán, Aventurero | Es muy fácil perder al empezar y al final del parque | R: sin tocar nada pierde a los 4,4 s; el piloto automático perdió 4 de 4 veces a los 14,8 s de `cop_parque` en la historia seguida, y en Copán solo lo pasó justo. El piloto no usa el rayo | Juego | Avisado |
+| Detalle | Ranking | Las pestañas miden 40 px de alto; se pidieron 44 | M | Juego | Avisado |
+| Detalle | El viaje | "Listo" tapa parte de la lista; se desliza y se llega a todo | V | Juego | Avisado |
+| Detalle | Horizontal | El lugar ocupa una franja de un tercio del ancho | V, 740x360 | Juego | Abierto |
+| Detalle | Copán, final | Pasa de noche a día de golpe | V en la v15; sin volver a mirar | Montaje | Abierto |
+| Detalle | Leyenda, manglar 8,6 s; Copán, túnel 3,2 s | Huecos de 0,97 y 0,92: lo más angosto de cada lugar | M en la v15 | Juego | Abierto |
+| Detalle | Voces e inglés | "¡Dale, mi niño!" puede sonar argentino; "Still fainted" suena raro | Texto | Audio | Abierto |
+| Detalle | `mos_tercero` 8,5 s | Colmillín no sale en la toma cuando le dicen "Ya sos pana" a Don Guazalo | V | Montaje | Abierto |
+
+## Corregidos y vueltos a probar
+
+| Qué fallaba | Cómo se comprobó el arreglo |
+|---|---|
+| **La melodía de la laguna no contaba ningún gesto y La Mosquitia no se podía terminar** en Aventurero (encontrado en `8b10218`) | R: con deslizadas táctiles contó las 8 notas en Explorador, Aventurero y Leyenda |
+| Una versión nueva recargaba la página y perdía la partida | R: se instaló una versión nueva a media carrera; cero recargas |
+| Un pedido cortado al abrir sacaba del juego | R: Oak Ridge y La Mosquitia abren igual |
+| Dibujo 3D perdido, devuelto o no | R: los tres lugares siguen |
+| Video del lugar muerto | R: los tres lugares se recuperan |
+| "Atrás" sacaba de la página | R en Oak Ridge: pausa y sigue, hasta dos seguidos; cuatro seguidos sin tocar la pantalla sí saldrían, según Juego |
+| Subtítulo detrás de los botones al perder | V en La Mosquitia |
+| `oak_color`: voces 7,2 s antes de tiempo | M: Junior suena en 17,17 s, con su subtítulo |
+| `mos_encuentro`: hablaba alguien que no se veía, y nadie nombraba el tercer pedazo | V y M |
+| Faltaba la pregunta de cierre de Copán; práctica antes del prólogo; peso viejo del vado; voces de práctica y consejos | V, R y M |
 
 ## Bien comprobado
-- Los 856 archivos de Oak Ridge y Copán que pide la v15 responden en línea, con el tamaño de git.
-- Historias de Oak Ridge y Copán: se entienden lo de la abuela, la olla y el color (un cuadro cada 2 s).
-- Un solo Colmillín, con dos alas y logo en el sombrero en las tomas de frente. En el cierre de Rosa no sale el niño (video completo).
-- Obstáculos de Oak Ridge y Copán: en los tres niveles, los que cierran el paso se pueden saltar; los demás dejan hueco. Es cálculo, no juego con dedo.
-- Oak Ridge 360x640 en español y Copán 740x360 en inglés: menú, objetivos, el viaje, mandar la app al fondo, perder, reintentar y pantalla final. El botón de pausa funcionó en Copán; en Oak Ridge el toque no entró en 4 s con el equipo cargado y hay que repetirlo.
-- No se encontró "chivo" en los textos.
-- Subtítulos contra audio de las 18 escenas de Oak Ridge y Copán, español e inglés: el texto coincide con lo que se oye. El único fallo de tiempo grave es `oak_color`. Los acentos del voseo ("aguantá", "llevátelo") hay que confirmarlos de oído: la transcripción no los distingue bien.
+- **Historia completa** (`?ruta=todo`, Aventurero), sin saltar escenas, inglés y horizontal 740x360, con `b2f00e0`: 27 tramos, unos 17 minutos, llegó al final. Sin congelarse, sin expulsar, sin errores y con la memoria del programa estable. La suma de puntos cuadra.
+- La misma historia en español, 360x726, con `8b10218`: bien hasta la laguna, donde apareció el bloqueo ya corregido. El tramo final en español se jugó aparte con `?ruta=5`.
+- La Mosquitia entera con deslizadas táctiles: Explorador, Aventurero y Leyenda en español, y Aventurero en inglés horizontal. Cero pérdidas.
+- Archivos de `8b10218`: no falta ninguna escena ni voz; duraciones y pesos coinciden con los índices.
+- Subtítulos contra audio de todas las escenas, español e inglés: texto y tiempo coinciden (en `cop_libro` la segunda línea entra 0,6 s tarde). El acento hay que juzgarlo de oído.
+- Un solo Colmillín, con dos alas y logo en el sombrero, en las tomas revisadas.
+- Los datos salen hablados o escritos y en vertical no taparon avisos.
 
-## A medias o sin comprobar
-- Ninguna carrera completa de principio a fin: el equipo se quedó sin memoria. La más larga llegó al arrecife de Oak Ridge.
-- Teléfono real, memoria real, fluidez y qué sacó del juego a la usuaria.
-- La Mosquitia dentro del juego y las voces nuevas de Nely y Apawsa.
-- Subtítulos contra audio de La Mosquitia.
-- Práctica con dedo, "Seguir donde iba", mala conexión a media carrera, 360x726, 390x844, sonido apagado, movimiento reducido y lector de pantalla.
-- El niño junto a Rosa en la portada y la versión liviana del cierre.
-- Las fuentes históricas están anotadas en los documentos; no se volvieron a abrir.
-- Pendientes de los documentos: aprobación escrita de ElevenLabs para un producto infantil, pago atrasado de la cuenta, permisos de voz de Colmillín y de Rosa, revisión miskita y servidor de La Mosquitia.
+## Sin comprobar
+- **Teléfono real**: memoria, fluidez, calor, sonido y el botón atrás de Android.
+- Si las voces suenan hondureñas, y si la melodía se oye bien: solo se confirmó que cuenta y que los sonidos existen.
+- Oak Ridge y Copán con el dedo de principio a fin: esas carreras las llevó un piloto automático.
+- "Seguir donde iba", tocar un lugar abierto en El viaje y "Otra vez" en la pantalla de ganar.
+- 390x844, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
+- Ranking con el servidor real: solo se probó con respuestas simuladas.
+- Las fuentes históricas están anotadas; no se volvieron a abrir.
+- Pendientes de los documentos: aprobación escrita de ElevenLabs para un producto infantil, pago de la cuenta, permisos de voz de Colmillín y de Rosa, revisión miskita y servidor de La Mosquitia.
 
 ## Matriz de botones y gestos
 
-**Estado: preparada, sin correr.** Se corre en Oak Ridge, Copán y La Mosquitia, en español e inglés, a 360x640, 390x844 y 740x360. En todas las pantallas se revisa además: botones de 44 px o más, sin encimarse ni salirse, y un solo idioma.
+Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 740x360 (menú, práctica, pausa, escena, perder y ganar). Una parte de los lugares se corrió con `e8df6b7` y otra con `b2f00e0`. En Oak Ridge en español solo se repitió lo que cambió: perder, atrás y pedido cortado, más las situaciones de abajo con `8b10218`. Lo marcado "a mano" sigue sin probar.
+
+| Grupo | Oak Ridge | Copán | La Mosquitia |
+|---|---|---|---|
+| Menú, práctica, pausa, escena, perder, ganar | Pasa | Pasa | Pasa |
+| Tocar sin parar al cambiar de tramo | Sin correr en v16 | Pasa | Pasa |
+| Atrás | Pasa | Sin correr | Sin correr |
+| Fondo, dibujo perdido, video muerto, 35 s sin conexión | Pasa | Pasa | Pasa |
+| Pedido cortado al abrir | Pasa | Sin correr | Pasa |
+| Versión nueva a media carrera | Pasa | Sin correr | Sin correr |
+| Ranking simulado | Sin correr en v16 | Pasa, salvo los 40 px | Pasa, salvo los 40 px |
 
 | Pantalla | Botón o gesto | Qué debe pasar | Prueba |
 |---|---|---|---|
@@ -86,21 +98,6 @@ Cómo se comprobó: **R** = reproducido; **C** = leído en el código, sin repro
 | Ganar | Lo que descubrí, Ranking, Próximo lugar | Abre su hoja y se cierra | ganar |
 | El viaje | Tocar un lugar abierto | Abre ese lugar | a mano |
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
-
-**Situaciones**
-
-| Situación | Qué debe pasar | Prueba |
-|---|---|---|
-| Tocar sin parar al cambiar de tramo | No pausa, no sale y sigue corriendo | transicion |
-| Botón atrás de Android | Pausa; un segundo toque no saca de la página | atras |
-| Ir a otra app y volver | Queda en pausa y espera | fondo |
-| 35 s sin conexión en carrera | No saca; sigue al volver la red | red |
-| Un pedido cortado al abrir | Reintenta | corte1 |
-| Dibujo 3D perdido, devuelto o no | Sigue, u ofrece reintentar | webgl |
-| Video del lugar muerto | Se recupera solo | video |
-| Versión nueva a media carrera | La carrera sobrevive | version |
-
-**Historia completa** (`?ruta=todo`): sin saltar escenas, guardando cuadros de cada unión, escena y subtítulo, para mirar cortes bruscos y texto sobre caras. Los subtítulos se comparan con el audio aparte.
 
 ## Prueba en el teléfono (cuando avisemos que está lista)
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo?
