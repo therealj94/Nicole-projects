@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Video seguido de Oak Ridge para mostrar (7 escenas, subtítulos en español, tarjeta final) y hoja de revisión.
 uso: python3 corte_oak.py CARPETA_TRABAJO (la misma de montar.py)"""
-import json, os, subprocess as sp, sys
+import json, os, shutil, subprocess as sp, sys
 from PIL import Image, ImageDraw, ImageFont
 A = os.path.dirname(os.path.abspath(__file__)); W = sys.argv[1]; OUT = A + '/../../borrador/vid/ruta/'
 EDL = json.load(open(A + '/edl.json')); CIN = json.load(open(OUT + 'cines.json'))
@@ -34,7 +34,9 @@ T = t0 + FIN; kb = int((MB * 8e6 / T - 160000) / 1000); g = f'{W}/corte.mkv'
 sp.run(['ffmpeg', '-y', '-v', 'error', '-filter_complex_threads', '1', *inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10', '-r', '24', '-c:a', 'pcm_s16le', g], check=True)
 x = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kb}k', '-maxrate', '3500k', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', f'{W}/corte']
 sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '1', '-an', '-f', 'null', '/dev/null'], check=True)
-sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', f'{A}/oak_historia_es.mp4'], check=True)
+sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', f'{W}/oak_historia_es.mp4'], check=True)
+# se escribe fuera del repo, se comprueba y se copia ya terminado: un git pull --autostash a medias lo deja cortado
+sp.run(['ffmpeg', '-v', 'error', '-xerror', '-i', f'{W}/oak_historia_es.mp4', '-f', 'null', '-'], check=True); shutil.copy(f'{W}/oak_historia_es.mp4', f'{A}/oak_historia_es.mp4')
 w, h = 216, 384; K = 10; R = E + ['oak_pierde']; o = Image.new('RGB', (K * w, len(R) * (h + 26)), (18, 18, 26)); dr = ImageDraw.Draw(o); f = ImageFont.load_default(18)
 for r, c in enumerate(R):
     for i in range(K):

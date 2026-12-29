@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Video seguido de Copán para mostrar (8 escenas, subtítulos en español, tarjeta final) y hoja de revisión.
+"""Video seguido de Copán para mostrar (8 escenas, Rosa de verdad, subtítulos en español y la pregunta final) y hoja de revisión.
 uso: python3 corte_copan.py CARPETA_TRABAJO (la misma de montar.py)"""
-import json, os, subprocess as sp, sys
+import json, os, shutil, subprocess as sp, sys
 from PIL import Image, ImageDraw, ImageFont
 A = os.path.dirname(os.path.abspath(__file__)); W = sys.argv[1]; OUT = A + '/../../../borrador/vid/ruta/'
 EDL = json.load(open(A + '/edl.json')); CIN = json.load(open(OUT + 'cines.json'))
-E = ['cop_prologo', 'cop_robo', 'cop_prestado', 'cop_girasoles', 'cop_libro', 'cop_alcanza', 'cop_voz', 'cop_color']; N = .5; FIN = 6.0; MB = 23.5
+E = ['cop_prologo', 'cop_robo', 'cop_prestado', 'cop_girasoles', 'cop_libro', 'cop_alcanza', 'cop_voz', 'cop_color', 'cop_cierre']; N = .5; FIN = 6.0; MB = 23.5
+# el cierre no sale de montar.py: se toma ya hecho (cierre_rosa.sh)
+sp.run(['ffmpeg', '-y', '-v', 'error', '-i', OUT + 'cop_cierre_es.mp4', '-map', '0:v', '-c', 'copy', W + '/cop_cierre.mp4', '-map', '0:a', '-ar', '48000', W + '/cop_cierre_es.wav'], check=True)
+EDL['cop_cierre'] = {'dur': 11.6}; CIN['cop_cierre'] = {'subs': []}      # su crédito ya va en la imagen
 hms = lambda t: f'{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}'
 t0 = 0; ev = []; inp = []; fc = []
 for n, c in enumerate(E):
@@ -34,7 +37,9 @@ T = t0 + FIN; kb = int((MB * 8e6 / T - 160000) / 1000); g = f'{W}/corte.mkv'
 sp.run(['ffmpeg', '-y', '-v', 'error', '-filter_complex_threads', '1', *inp, '-filter_complex', ';'.join(fc), '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10', '-r', '24', '-c:a', 'pcm_s16le', g], check=True)
 x = ['-c:v', 'libx264', '-preset', 'slow', '-b:v', f'{kb}k', '-maxrate', '3500k', '-bufsize', '6M', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', f'{W}/corte']
 sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '1', '-an', '-f', 'null', '/dev/null'], check=True)
-sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', f'{A}/copan_historia_es.mp4'], check=True)
+sp.run(['ffmpeg', '-y', '-v', 'error', '-i', g, *x, '-pass', '2', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', f'{W}/copan_historia_es.mp4'], check=True)
+# se escribe fuera del repo, se comprueba y se copia ya terminado: un git pull --autostash a medias lo deja cortado
+sp.run(['ffmpeg', '-v', 'error', '-xerror', '-i', f'{W}/copan_historia_es.mp4', '-f', 'null', '-'], check=True); shutil.copy(f'{W}/copan_historia_es.mp4', f'{A}/copan_historia_es.mp4')
 w, h = 216, 384; K = 10; R = E + ['cop_pierde']; o = Image.new('RGB', (K * w, len(R) * (h + 26)), (18, 18, 26)); dr = ImageDraw.Draw(o); f = ImageFont.load_default(18)
 for r, c in enumerate(R):
     for i in range(K):

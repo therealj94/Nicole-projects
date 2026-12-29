@@ -83,12 +83,25 @@
   "c_2": "Vd8Ow6h4BLiRoJsccQfl",
   "c_3": "NUMaFJaSiPqrejHEbQoK",
   "c_4": "lfowNVd7tasiu3evHSDJ",
-  "d_1": "Kd2FPvATtRNV36QxBZnV"
+  "d_1": "Kd2FPvATtRNV36QxBZnV",
+  "k_a": "6LVVTqhJSDV5v1pYxCeG",
+  "s_a": "v6rbWamuI8G4xRNe9usr",
+  "o_1": "PiW3J86NR0pGBaCod1ax",
+  "o_2": "nWeyK10MwUq2628KRo4h",
+  "a_3": "jLmlosCcnAIPXdJ9pnez",
+  "v_4": "CXs6cX1i5wby8JJV2LWG",
+  "v_5": "NKmX7BgWcumg55nB9hwB",
+  "gm_a": "grchXFvgYDPbrOTHGwSo",
+  "kf_a": "91oMZCtgMgfFZ4iZUXpF",
+  "l_3": "R9fffr1ZmB8XLXVOZ3Du",
+  "kn_b": "6aM3VWd3qz3NSZKem537",
+  "ca_a": "y1BGHnaduW0wbYJ51vdi",
+  "p_4g": "QZRcdYsCc88SsPauf4Hb"
  },
  "cuadros_v2": {
-  "estado": "esperan aprobación antes de animar",
+  "estado": "aprobados y animados",
   "o1": "kHYl1TP65TjuyM1CtKLK",
-  "o2": "sDn70OmpKMTV7HPlEwrh",
+  "o2": "1AMeIYoTyotWnUZ02kqj",
   "k1": "JSYoeHOhsZJ2iTgCM3Ba",
   "k2": "baUQQrdJ5T5Ux7WJebxa",
   "s1": "b5RWRd38pvTYWtgOx39x",
@@ -98,6 +111,8 @@
   "v4": "Yv32chW1g5rZiZPgXlMX",
   "v5": "fbvXJVyMoUpedUk4Jrnk",
   "gm": "BunUiEhuAy6wQGOP9LJL",
-  "kf": "lkvlK1uAW2DYDD12mm3z"
+  "kf": "lkvlK1uAW2DYDD12mm3z",
+  "campo": "XN6B6L7mYKKrteu5n0QS",
+  "p4_gris": "EBunjvu3kiyzv1g6XDzc"
  }
 }
