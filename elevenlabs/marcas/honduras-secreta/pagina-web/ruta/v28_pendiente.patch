@@ -1,0 +1,155 @@
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ranking.css b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ranking.css
+index d457bc4..e1c091e 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ranking.css
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ranking.css
+@@ -26,3 +26,4 @@
+ @media(max-height:520px) and (orientation:landscape){.gm-lvc{position:relative}.gm-lvc .hr-ac{position:absolute;top:12px;right:14px;margin:0}}
+ /* pausa de los juegos cortos */
+ .gm-pau{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:#0b2a17;touch-action:none}.gm-pau>div{width:min(360px,100%);box-sizing:border-box;background:#fff;color:#1f2a26;border-radius:22px;padding:22px 18px 14px;text-align:center;font-family:Nunito,system-ui,sans-serif}.gm-pau b{font-size:22px;font-weight:900}.gm-pau p{margin:8px 0 16px;font-size:15px}.gm-pau .gm-link{margin-top:10px;min-height:44px;color:#1f2a26;background:#0000000d}
++.gm-cta3{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#0003;touch-action:none}.gm-cta3 b{font:900 min(34vw,150px)/1 'Baloo 2',Nunito,sans-serif;color:#fff;text-shadow:0 4px 24px #000a,0 0 4px #000a;animation:cta3 .7s ease-out both}@keyframes cta3{from{transform:scale(1.35);opacity:.2}35%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.gm-cta3 b{animation:none}}
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ruta2.css b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ruta2.css
+index 81c2eca..4e6915c 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ruta2.css
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/css/ruta2.css
+@@ -97,3 +97,4 @@
+ .r2-cine.quieta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r2-cine.quieta>video{position:absolute;width:1px;height:1px;opacity:0}
+ .r2-qt{position:absolute;left:0;right:0;bottom:0;padding:72px 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(#0000,#000c 34%);color:#fff;font-size:17px;line-height:1.4;max-height:100%;overflow:auto}.r2-qx p{margin:0 0 8px;opacity:.82}.r2-qx p.suena{opacity:1;color:#ffe08f}
+ .r2-qb{display:flex;gap:10px;margin-top:14px}.r2-qb .r2-b{position:static;flex:1 1 0;width:auto;min-width:0;font-size:16px}
++.r2-cta3{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:#0003;touch-action:none}.r2-cta3 b{font:900 min(34vw,150px)/1 'Baloo 2',Nunito,sans-serif;color:#fff;text-shadow:0 4px 24px #000a,0 0 4px #000a;animation:cta3 .7s ease-out both}@keyframes cta3{from{transform:scale(1.35);opacity:.2}35%{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.r2-cta3 b{animation:none}}
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/index.html b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/index.html
+index 05b8c84..b3fb976 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/index.html
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/index.html
+@@ -888,7 +888,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
+ <div class="toast" id="toast" role="status"></div>
+ 
+ <script src="js/supabase.min.js"></script>
+-<script src="js/atras.js?v=1"></script><script src="js/i18n-en.js?v=12"></script>
++<script src="js/atras.js?v=2"></script><script src="js/i18n-en.js?v=12"></script>
+ <script>
+ {
+ const $=id=>document.getElementById(id);
+@@ -1519,8 +1519,8 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
+ <script src="js/giveaway.js?v=4" defer></script>
+ <script src="js/boletos.js?v=2" defer></script>
+ <link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=7" defer></script>
+-<link rel="stylesheet" href="css/ranking.css?v=2"><script src="js/ranking.js?v=2" defer></script>
+-<link rel="stylesheet" href="css/juegos.css?v=7"><script src="js/juegos.js?v=48" defer></script>
++<link rel="stylesheet" href="css/ranking.css?v=3"><script src="js/ranking.js?v=2" defer></script>
++<link rel="stylesheet" href="css/juegos.css?v=7"><script src="js/juegos.js?v=49" defer></script>
+ <link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=12" defer></script>
+ <link rel="stylesheet" href="css/cruza.css?v=2"><script src="js/cruza.js?v=4" defer></script>
+ <link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/atras.js b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/atras.js
+index 8eb352e..49179d1 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/atras.js
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/atras.js
+@@ -28,5 +28,7 @@ addEventListener('pointerdown',pon,{passive:true,capture:true});
+ addEventListener('click',()=>{setTimeout(pon,0);setTimeout(pon,120)},true);
+ /* lo que se abre o se cierra más tarde (al llegar datos, con la X, con la tecla Escape) */
+ setInterval(()=>{if(document.hidden||ida)return;if(algo()){if(!K())pon()}else quita()},350);
++/* lo que se abre solo (recorrido, cuenta, boleto, nivel) queda cubierto en el mismo instante */
++const mira=()=>{pon();requestAnimationFrame(()=>requestAnimationFrame(pon))},ob=()=>new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true});document.body?ob():addEventListener('DOMContentLoaded',ob);
+ window.HSAtras={pon,quita,get _(){return{k:K(),algo:algo(),ida:!!ida}}};
+ })();
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/juegos.js b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/juegos.js
+index 7493110..0716521 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/juegos.js
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/juegos.js
+@@ -19,7 +19,7 @@ const GAMES=[
+  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
+ /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
+    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
+-const RUTAV='3',RUTA2V='19',RUTA3V='27',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
++const RUTAV='3',RUTA2V='20',RUTA3V='28',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
+ /* el juego que se abre para todos es el de fondo real (js/ruta3.js: Oak Ridge y Copán). La primera versión (js/ruta.js) solo queda en ?ruta=1 y mientras el interruptor esté apagado */
+ const rutaVieja=()=>/[?&]ruta=1\b/.test(location.search)&&!(RUS&&RUS.on);
+ const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
+@@ -170,17 +170,22 @@ function build(){root=document.createElement('div');root.id='gmRoot';root.classN
+  <div class="gm-body" id="gmBody"></div><div class="gm-play" id="gmPlay"></div><div class="gm-sheet" id="gmSheet"></div><div class="gm-say"></div>`;
+  document.body.appendChild(root);$('gmX').onclick=back;$('gmMus').onclick=e=>{e.stopPropagation();musToggle()};drawMus();
+  addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back();return}if(cur&&cur.key&&!PAUSA)cur.key(e)});
+- document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.pause)cur.pause()})}
++ document.addEventListener('visibilitychange',()=>{if(document.hidden&&CTA)cajaP();if(document.hidden&&cur&&cur.pause)cur.pause()})}
+ async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');window.HSAtras&&HSAtras.pon();
+  try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
+  warmSnd();lobby();await Promise.all([loadState(),loadRec(),loadRuta()]);if(!cur)lobby();if(g&&!cur)play(g)}
+ function close(){if(!root)return;stopGame();music(null);root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ /* «atrás» a media partida: se detiene el reloj y se pregunta; otro «atrás» sigue jugando. Tapa el juego: la pausa no da tiempo de más para pensar */
+-let PAUSA=0;function sigue(){if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;const e=$('gmPau');e&&e.remove();if(cur&&cur.corre)cur.corre(d)}
+-function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
++let PAUSA=0,CTA=0;const quitaP=()=>{clearTimeout(CTA);CTA=0;const e=$('gmPau');e&&e.remove()};
++function sigueYa(){quitaP();if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;if(cur&&cur.corre)cur.corre(d)}
++/* Vuelo y Atrapa no perdonan: antes de seguir se ve el juego quieto y se cuenta 3, 2, 1 */
++function sigue(){if(!PAUSA||CTA)return;quitaP();if(!cur||!cur.cuenta)return sigueYa();const e=document.createElement('div');e.id='gmPau';e.className='gm-cta3';e.setAttribute('role','status');root.appendChild(e);
++ const n=k=>{if(!k)return sigueYa();e.innerHTML=`<b>${k}</b>`;sx('pop',.6);buzz(8);CTA=setTimeout(()=>n(k-1),700)};n(3)}
++function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();return cajaP()}
++function cajaP(){quitaP();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
+  e.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${T('Juego en pausa','Game paused')}"><b>${T('Juego en pausa','Game paused')}</b><p>${RETO?T('Si sales ahora, pierdes este reto y los tokens que usaste.','If you leave now, you lose this challenge and the tokens you used.'):T('Si sales ahora, esta partida no cuenta.','If you leave now, this game does not count.')}</p><button type="button" class="gm-cta big" data-si>${T('Seguir jugando','Keep playing')}</button><button type="button" class="gm-link" data-no>${T('Salir de la partida','Leave the game')}</button></div>`;
+  root.appendChild(e);e.onclick=x=>{x.stopPropagation();const b=x.target.closest('button');if(!b)return;pop();if('si' in b.dataset)sigue();else{stopGame();lobby()}};e.querySelector('[data-si]').focus({preventScroll:true});return true}
+-function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(PAUSA){sigue();return}if(cur){if(pausa())return;if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
++function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(PAUSA){CTA?cajaP():sigue();return}if(cur){if(pausa())return;if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
+ function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
+ const MED=['','🥉','🥈','🥇'];
+ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
+@@ -232,7 +237,7 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
+    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} tokens!`,`You won ${r.coins} tokens!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
+ 
+ /* ---------- jugar ---------- */
+-function stopGame(){PAUSA=0;const pz=$('gmPau');pz&&pz.remove();if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
++function stopGame(){PAUSA=0;quitaP();if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+ function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
+  if(RMNEXT){RM=RMNEXT.cfg;RETO={run:RMNEXT.run};RMNEXT=null}
+  try{H().track('game_play',g)}catch(e){}
+@@ -393,7 +398,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
+  const down=e=>{if(e.target.closest('.gm-res,button'))return;e.preventDefault();flap()};
+  p.addEventListener('pointerdown',down);
+  const id=Math.random();reset();raf=requestAnimationFrame(loop);
+- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
++ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},cuenta:1,pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
+   _state:()=>({state,zone:S.zone,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
+ 
+ /* ===================== 2. ATRAPA LA BALEADA (10 niveles) ===================== */
+@@ -438,7 +443,7 @@ function Atrapa(p,G){music('atrapa');vWarm(LVWARM);jxWarm(JXG.concat('gOuch'));c
+  p.addEventListener('pointermove',mv);p.addEventListener('pointerdown',mv);
+  const id=Math.random();reset();pr.classList.add('off');raf=requestAnimationFrame(loop);
+  pickLevel(p,'atrapa',l=>T(`meta ${ATL(l).goal}`,`goal ${ATL(l).goal}`),l=>ready(l));
+- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},corre(d){S.end+=d;last=0},
++ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},cuenta:1,corre(d){S.end+=d;last=0},
+   key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'&&!p.querySelector('.gm-lvp')){e.preventDefault();go()}},
+   _state:()=>({state,L,goal:S.cf.goal,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go,_ready:ready}}
+ 
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/ruta-reglas.js b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/ruta-reglas.js
+index 7179238..762e680 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/ruta-reglas.js
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/js/ruta-reglas.js
+@@ -278,11 +278,14 @@ export async function start(p,G,api,o){/* la misión del servidor solo se usa cu
+  function rank(){api.ranking&&api.ranking('ruta',TODO||VJ?'c1':M)}
+  const out={id:Math.random(),stop,pause,key(){},back,_g:()=>g,_go:correr,_end:()=>g.end()};
+  function stop(){if(dead)return;dead=true;caja.cierra();for(const f of[()=>ci.cierra(),()=>S.stop(),()=>g&&g.stop()])try{f()}catch(e){console.warn(e);caja.nota('al cerrar: '+e.message)}h.remove();if(ult.g===g)ult.g=null/* nada guarda el lugar que ya se cerró */}
+- function pause(){if(paused||fase!=='juego'||!g.ready||g.perdio||g.over||ci.fin)return;paused=g.paused=true;S.quiet();$('.r2-pause').hidden=false}
+- function resume(){paused=g.paused=false;g.last=0;g.mus=null;$('.r2-pause').hidden=true}
++ /* al seguir se ve la carrera quieta y se cuenta 3, 2, 1; si se sale de la app o se toca «atrás» a media cuenta, vuelve la pausa */
++ let cT=0;const quitaCta=()=>{clearTimeout(cT);cT=0;const e=$('.r2-cta3');e&&e.remove()};
++ function pause(){if(cT){quitaCta();$('.r2-pause').hidden=false;return}if(paused||fase!=='juego'||!g.ready||g.perdio||g.over||ci.fin)return;paused=g.paused=true;S.quiet();$('.r2-pause').hidden=false}
++ function resume(){if(cT)return;if(!paused||fase!=='juego')return sigueYa();$('.r2-pause').hidden=true;const e=document.createElement('div');e.className='r2-cta3';e.setAttribute('role','status');h.appendChild(e);const n=k=>{if(!k||!paused||fase!=='juego'){quitaCta();if(paused&&fase==='juego')sigueYa();return}e.innerHTML=`<b>${k}</b>`;api.tap&&api.tap();cT=setTimeout(()=>n(k-1),700)};n(3)}
++ function sigueYa(){paused=g.paused=false;g.last=0;g.mus=null;$('.r2-pause').hidden=true}
+  let batr=-1e9;
+- function back(){const d=$('.r2-hoja');if(d){d.remove();return true}if(ci.fin){/* un «atrás» sin querer no salta la escena; dos seguidos llevan al menú */const n=performance.now();if(n-batr<2500){ci.stop();menu();return true}batr=n;api.toast(T('Tocá atrás otra vez para ir al menú','Press back again to go to the menu'));return true}if(paused){resume();return true}if(fase==='practica'){menu();return true}if(g.perdio){menu();return true}if(fase==='juego'){pause();return true}if(fase==='fin'){menu();return true}return false}
+- h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){/* solo un toque corto salta; soltar el dedo después de girar no */const q=g.toq;g.ready&&fase==='juego'&&!paused&&!g.eleg&&q&&q[2]&&Math.hypot(e.clientX-q[0],e.clientY-q[1])<12&&g.skip&&g.skip();return}api.tap&&api.tap();if(b.classList.contains('r2-pz'))return pause();if(b.dataset.lv){api.warm&&api.warm();if(TODO&&fase==='menu'){g.lv=rec.lv=b.dataset.lv;guarda();h.querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));return}return elige(b.dataset.lv)}const A={todo:()=>viaja({k:VIAJE[0].k,tr:0,lv:g.lv}),sigo:()=>{const a=avance();a&&viaja({k:a.k,/* con la cuenta, un lugar que falta terminar se corre completo para que cuente */tr:M&&cuenta()&&!(srv.me&&srv.me[VIAJE[a.i].m]&&Object.keys(srv.me[VIAJE[a.i].m]).length)?0:a.tr||0,lv:a.lv||g.lv,vis:a.vis,pts:a.pts})},prac:()=>comoSe(),facil:()=>{$('.r2-lose').hidden=true;ci.stop();if(VJ){VJ.lv='explorador';VJ.tr=0}correr('explorador')},yase:()=>{const l=b.dataset.l;b.closest('.r2-hoja').remove();correr(l)},prac1:()=>{const l=b.dataset.l;b.closest('.r2-hoja').remove();practica(l)},finprac:()=>finPrac(b.dataset.l),cuento,ir:()=>ir(b.dataset.l),mapa,turbo:()=>g.turbo(),repite,seguir:resume,otra:()=>{resume();correr(g.lv)},menu,cal:cambiaCal,rank,desc,retos,son:()=>{api.sonido&&api.sonido();if(!api.sndOk()){S.quiet();S.stopVoice&&S.stopVoice()}ajusta()},sub:()=>{sinS=!sinS;h.classList.toggle('nosub',sinS);try{localStorage.setItem('hs_ruta_sinsub',sinS?'1':'0')}catch(e){}ajusta()},vids:()=>{VID.pon(quietas());ajusta()},idi:()=>{/* cambia todo el juego de idioma y sigue en el mismo punto */if(!api.idioma||!api.lugar)return;api.idioma(EN?'es':'en');const j=fase==='juego'&&run&&g.R&&!g.over;$('.r2-pause').hidden=true;if(j)rehaz('idioma',1);else{const v=VJ;stop();VJ=v;api.lugar(map.lug)}},cargaya:deCarga,rehace:()=>{g.reh=0;rehaz('a pedido',1)},copia:()=>{const t=caja.texto(),ok=()=>{b.textContent=T('Copiado','Copied')};(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const a=document.createElement('textarea');a.value=t;h.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()})},sigue1:()=>{const q=caja.antes.P,u=q[q.length-1],i=Math.max(0,map.tramos.findIndex(t=>t.tr===u[3]));caja.antes=null;menu();correr(rec.lv||g.lv,{tr:i})},salir:()=>{stop();api.lobby()},cierra:()=>b.closest('.r2-hoja').remove(),libro:()=>{const v=VIAJE.find(x=>x.k===b.dataset.l);hoja(es(EN?v.en:v.es),`<ul class="r2-ob">${datosDe(v.k)}</ul>`)}}[b.dataset.a];A&&A()});
++ function back(){const d=$('.r2-hoja');if(d){d.remove();return true}if(ci.fin){/* un «atrás» sin querer no salta la escena; dos seguidos llevan al menú */const n=performance.now();if(n-batr<2500){ci.stop();menu();return true}batr=n;api.toast(T('Tocá atrás otra vez para ir al menú','Press back again to go to the menu'));return true}if(cT){pause();return true}if(paused){resume();return true}if(fase==='practica'){menu();return true}if(g.perdio){menu();return true}if(fase==='juego'){pause();return true}if(fase==='fin'){menu();return true}return false}
++ h.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){/* solo un toque corto salta; soltar el dedo después de girar no */const q=g.toq;g.ready&&fase==='juego'&&!paused&&!g.eleg&&q&&q[2]&&Math.hypot(e.clientX-q[0],e.clientY-q[1])<12&&g.skip&&g.skip();return}api.tap&&api.tap();if(b.classList.contains('r2-pz'))return pause();if(b.dataset.lv){api.warm&&api.warm();if(TODO&&fase==='menu'){g.lv=rec.lv=b.dataset.lv;guarda();h.querySelectorAll('[data-lv]').forEach(x=>x.classList.toggle('on',x===b));return}return elige(b.dataset.lv)}const A={todo:()=>viaja({k:VIAJE[0].k,tr:0,lv:g.lv}),sigo:()=>{const a=avance();a&&viaja({k:a.k,/* con la cuenta, un lugar que falta terminar se corre completo para que cuente */tr:M&&cuenta()&&!(srv.me&&srv.me[VIAJE[a.i].m]&&Object.keys(srv.me[VIAJE[a.i].m]).length)?0:a.tr||0,lv:a.lv||g.lv,vis:a.vis,pts:a.pts})},prac:()=>comoSe(),facil:()=>{$('.r2-lose').hidden=true;ci.stop();if(VJ){VJ.lv='explorador';VJ.tr=0}correr('explorador')},yase:()=>{const l=b.dataset.l;b.closest('.r2-hoja').remove();correr(l)},prac1:()=>{const l=b.dataset.l;b.closest('.r2-hoja').remove();practica(l)},finprac:()=>finPrac(b.dataset.l),cuento,ir:()=>ir(b.dataset.l),mapa,turbo:()=>g.turbo(),repite,seguir:resume,otra:()=>{sigueYa();correr(g.lv)},menu,cal:cambiaCal,rank,desc,retos,son:()=>{api.sonido&&api.sonido();if(!api.sndOk()){S.quiet();S.stopVoice&&S.stopVoice()}ajusta()},sub:()=>{sinS=!sinS;h.classList.toggle('nosub',sinS);try{localStorage.setItem('hs_ruta_sinsub',sinS?'1':'0')}catch(e){}ajusta()},vids:()=>{VID.pon(quietas());ajusta()},idi:()=>{/* cambia todo el juego de idioma y sigue en el mismo punto */if(!api.idioma||!api.lugar)return;api.idioma(EN?'es':'en');const j=fase==='juego'&&run&&g.R&&!g.over;$('.r2-pause').hidden=true;if(j)rehaz('idioma',1);else{const v=VJ;stop();VJ=v;api.lugar(map.lug)}},cargaya:deCarga,rehace:()=>{g.reh=0;rehaz('a pedido',1)},copia:()=>{const t=caja.texto(),ok=()=>{b.textContent=T('Copiado','Copied')};(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(ok).catch(()=>{const a=document.createElement('textarea');a.value=t;h.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()})},sigue1:()=>{const q=caja.antes.P,u=q[q.length-1],i=Math.max(0,map.tramos.findIndex(t=>t.tr===u[3]));caja.antes=null;menu();correr(rec.lv||g.lv,{tr:i})},salir:()=>{stop();api.lobby()},cierra:()=>b.closest('.r2-hoja').remove(),libro:()=>{const v=VIAJE.find(x=>x.k===b.dataset.l);hoja(es(EN?v.en:v.es),`<ul class="r2-ob">${datosDe(v.k)}</ul>`)}}[b.dataset.a];A&&A()});
+  g.pause=pause;['salto','salpica','choque','chapuzon','estrella','despegue','tabla_loop','planeo_suave_loop','pirata_manglar_loop','jade','poder','derrota','victoria','combo_1','combo_2','combo_3','roce','remolino_loop','tronco_rueda','red_cae'].forEach(k=>S.load('fx/'+k));
+  /* primero baja la escena con que empieza la historia y después el lugar: en red lenta, juntos no llega ninguno a tiempo */const pri=VJ||RE||quietas()?Promise.resolve():ci.L.then(()=>{const k=(map.cines.inicio||[]).map(q=>q.find(id=>ci.hay(id))).find(id=>id&&(TODO||!VISTAS.has(id)));return k&&Promise.race([ci.trae(k),new Promise(r=>setTimeout(r,30000))])}).catch(()=>{}),cg=pri.then(()=>dead?new Promise(()=>{}):g.start());(M?rpc('ruta_race_state'):Promise.resolve(null)).then(s=>{if(dead)return;srv=g.srv=s;if(fase==='menu'&&!$('.r2-menu').hidden)menu()});const vj0=VJ&&VJ.k===map.lug?VJ:null;const re0=RE&&RE.k===map.lug&&RE.R?RE:null;RE=null;menu();$('.r2-load').classList.add('bajo');if(re0){VJ=vj0;$('.r2-menu').hidden=true;fase='espera';momento(T('Un momento…','One moment…'))}else if(vj0){VJ=vj0;arranca()}
+  cg.then(()=>{if(dead){g.stop();return}/* si el teléfono quita el dibujo, se espera un momento a que lo devuelva; si no, se rehace el lugar en el mismo punto */let pe=0;g.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(dead)return;caja.nota('se perdió el dibujo');g.paused=true;S.quiet();if(!ci.fin)momento(T('Un momento…','One moment…'));const ya=()=>{pe=setTimeout(()=>{if(dead)return;if(document.hidden)ya();else rehaz('dibujo perdido')},2500)};ya()});g.cv.addEventListener('webglcontextrestored',()=>{clearTimeout(pe);if(dead||g.reh||!(g.F&&g.F.revive))return;caja.nota('volvió el dibujo');g.F.revive();momento();if(!ci.fin){g.paused=paused||fase==='cuento';g.last=0;g.mus=null;g.gana_=2}});if(fase==='menu'&&!$('.r2-menu').hidden)menu();if(fase!=='cuento')$('.r2-load').classList.add('off');else g.paused=true;if(re0){momento();if(re0.F)g.found=re0.F;correr(re0.lv,re0)}else if(espP){const l=espP.l;espP=null;practica(l)}else if(esp)correr(esp);else if(fase==='menu')g.mirador()}).catch(e=>{console.warn(e);if(!dead){/* la carrera que venía de antes no se pierde aunque falle otra vez al abrir */if(re0)RE=re0;rehaz('al abrir: '+(e&&e.message||e))}});out.listo=cg;return out}
+diff --git a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/sw.js b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/sw.js
+index 0af6d5c..cd157fe 100644
+--- a/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/sw.js
++++ b/elevenlabs/marcas/honduras-secreta/pagina-web/borrador/sw.js
+@@ -1,5 +1,5 @@
+ // Service worker de la web app Honduras Secreta.
+-const V = 'hs-v94';
++const V = 'hs-v95';
+ const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
+   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
+   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
