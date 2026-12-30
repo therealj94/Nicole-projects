@@ -5,7 +5,8 @@ export default {
  intro:['Don Guazalo va adelante con el jade, y lo gris viene detrás. Manejá el mototaxi por el empedrado mojado: ¡no le pierdas la luz!','Don Guazalo is ahead with the jade, and the gray is right behind. Drive the mototaxi over the wet cobbles: don’t lose the light!'],
  pregunta:['¿Qué palabra de tu abuela ya no dice nadie en tu casa?','What word of your grandmother’s does no one at home say anymore?'],
  logro:['Las calles de Copán Ruinas siguen con color','The streets of Copán Ruinas keep their colour'],
- obj:['Seguí a Don Guazalo. ¡No perdás la luz verde!','Follow Don Guazalo. Don’t lose the green light!'],guia:['guia_copan'],
+ obj:['Seguí a Don Guazalo. ¡No perdás la luz verde!','Follow Don Guazalo. Don’t lose the green light!'],guia:['guia_copan'],gracia:45,
+ letras:{cop_plaza:[[3.3,2.8,'La Escalinata, sin tocarla','The Stairway: look, don’t touch']]},
  cines:{inicio:[['cop_prologo'],['cop_robo'],['cop_prestado']],girasoles:[['cop_girasoles']],libro:[['cop_libro']],alcanza:[['cop_alcanza']],final:[['cop_voz'],['cop_color'],['cop_cierre']],pierde:[['cop_pierde']]},musica:'copan_1',descubre:/^$/,
  /* escondites: ninguno en el túnel ni junto a la Escalinata, para no llamar a nadie hacia la piedra */
  medido:{explorador:{gz:133000,jade:111000,med:[0,8400,9700,10050],est:3000},aventurero:{gz:119500,jade:99500,med:[0,9700,11200,11500],est:4500},leyenda:{gz:109000,jade:92500,med:[0,11100,12550,12900],est:6000}}, /* CONTRATO_V2.md, con las cinco postales */
@@ -44,7 +45,7 @@ export default {
   cop_vuelo:[{t:0,id:'vuelo',es:'el vuelo con las guaras',en:'the flight with the macaws',l:'¡Volá entre las ceibas!',le:'Fly between the ceibas!',tip:'cop_pierde_2',voz:null,voces:['cop_ojo_ceiba','cop_bien_4'],dice:[[2.6,'cop_bien_4',1]],dato:[4.2,6],fx:[[4.6,'guacamayas_vuelan',.6]]}],
   cop_tunel:[{t:0,id:'tunel',es:'el túnel',en:'the tunnel',l:'Seguí la luz del jade',le:'Follow the jade’s glow',tip:'cop_tip_tunel',voz:'cop_tr_8',dato:[3,7],fx:[[0,'tunel_entra',.7]]}],
   cop_plaza:[{t:0,id:'plaza',es:'la plaza',en:'the plaza',l:'¡Lo gris viene detrás! ¡Volá!',le:'The gray is right behind! Fly!',tip:'cop_pierde_2',voz:'cop_tr_9',dato:[4.2,8]},
-   {t:6.7,cierra:1,id:'escalinata',escena:'libro',es:'la Escalinata',en:'the Stairway',l:'La Escalinata, sin tocarla',le:'The Stairway: look, don’t touch',tip:'cop_pierde_2',voz:null}],
+   {t:6.7,cierra:1,id:'escalinata',escena:'libro',es:'la Escalinata',en:'the Stairway',mudo:1,l:'La Escalinata, sin tocarla',le:'The Stairway: look, don’t touch',tip:'cop_pierde_2',voz:null}],
   cop_regreso:[{t:0,id:'regreso',escena:'alcanza',es:'el regreso',en:'the way home',l:'¡A la cocina de Doña Mina!',le:'To Doña Mina’s kitchen!',tip:'cop_pierde_2',voz:'cop_tr_10',dato:[2.8,9],sale:'final'}]},
  auto:{cop_termales:{desde:2.4,cada:[3,2.3,1.8],tierra:['charco','gris','bache','carreta','charco','gris','rampa']},cop_vado:{desde:2.5,cada:[2.4,1.9,1.5],tierra:['charco','tronco','bache','gris'],aire:['aro']},cop_vuelo:{desde:2.4,cada:[2.4,1.9,1.5],aire:['aro','rafaga','aro']},cop_tunel:{desde:2.4,cada:[2.6,2,1.6],aire:['aro']},cop_plaza:{desde:2.4,cada:[2.4,1.8,1.4],aire:['aro','rafaga']},cop_regreso:{desde:2,cada:[3,3,3],tierra:['charco']},cop_parque:{desde:2.2,cada:[3,2.3,1.8],tierra:['charco','naranjas','carreta','bache']},cop_girasoles:{desde:2.5,cada:[3,2.3,1.8],tierra:['bache','charco','rampa','bache']}},
  peligros:{

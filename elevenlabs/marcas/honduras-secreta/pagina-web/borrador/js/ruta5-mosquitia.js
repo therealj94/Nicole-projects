@@ -1,7 +1,7 @@
 /* La Mosquitia con fondo real (?ruta=5, oculto): textos, avisos y estorbos del capítulo 3. Los videos los da Lugares (indice_mosquitia.json).
    Historia y reglas en ruta/mosquitia/BIBLIA_CAP3.md: no hay ladrón ni a quién alcanzar; Apawsa silba y quien juega lo repite. */
 export default {
- clave:'hsg_ruta5',lug:'mosquitia',mis:'3-1',portada:'img/ruta/inicio_mosquitia.webp',m:null,heroe:'colm_tabla',trajes:{agua:'mos_pipante',capa:'mos_apawsa',tierra:'mos_corre',vuelo:'colm_tabla'},rival:null,indice:'indice_mosquitia',titulo:['La Mosquitia','La Mosquitia'],lugar:'Río Plátano, Honduras',rotulo:2.5,
+ clave:'hsg_ruta5',lug:'mosquitia',mis:'3-1',portada:'img/ruta/inicio_mosquitia.webp',m:null,heroe:'colm_tabla',trajes:{agua:'mos_pipante',capa:'mos_apawsa',tierra:'mos_corre',vuelo:'colm_tabla'},bote:'mos_bote',rival:null,indice:'indice_mosquitia',titulo:['La Mosquitia','La Mosquitia'],lugar:'Río Plátano, Honduras',rotulo:2.5,
  intro:['Llevá a Apawsa río abajo hasta la casa de Nely. Él silba lo que viene: repetilo con el dedo. Si te callás, se queda gris.','Take Apawsa downriver to Nely’s house. He whistles what’s coming: repeat it with your finger. If you stay silent, he turns gray.'],
  logro:['Apawsa llegó con todas sus plumas de color','Apawsa made it with every feather in color'],
  pierdeT:['Apawsa se quedó sin color','Apawsa ran out of color'],
