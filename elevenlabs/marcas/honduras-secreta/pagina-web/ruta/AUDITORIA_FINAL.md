@@ -94,7 +94,7 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 | Importante | Sala de juegos y ¡Cruzá!, con o sin ranking abierto | El botón atrás del teléfono sale de la página en vez de cerrar el ranking o volver. Por el código, igual en Vuelo, Atrapa, Memoria y Trivia, y desde antes de la v26 | R en Sala y ¡Cruzá!; C `js/juegos.js:239` solo atiende Ruta | Juego | Avisado |
 | Detalle | Ranking | Botones de menos de 44 px: período 36 de alto, lugar y nivel 40; en ¡Cruzá!, trofeo y menú 42x42 | M, v26 | Juego | Avisado |
 | Detalle | Horizontal 740x360 | El botón Ranking de Memoria queda cortado y hay que deslizar; "Toca para empezar" de la portada, también cortado | V, v26 | Juego | Avisado |
-| Detalle | Hoja "Crear cuenta" | Colmillín sale con manos y dedos, contra la regla de dos alas sin manos | V, v26 | Personajes | Avisado |
+| Detalle | Hoja "Crear cuenta" | Colmillín sale con manos y dedos, contra la regla de dos alas sin manos | V, v26 | Juego: ponerla en la app | Imagen nueva lista y revisada a la vista (`ruta/m3d/foto/cuenta_sin_manos.jpg`), sin publicar |
 | Detalle | Guía de inicio, 12,8 s | "Tranqui: yo te enseño": "tranqui" puede sonar argentino o español; conviene "Tranquilo" u otra frase | Texto, v25; sin juzgar de oído | Audio | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
