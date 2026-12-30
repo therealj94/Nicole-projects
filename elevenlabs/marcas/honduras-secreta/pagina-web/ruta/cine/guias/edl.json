@@ -1,0 +1,355 @@
+{
+ "inicio": {
+  "amb": [
+   "muelle_loop",
+   0.35
+  ],
+  "mus": [
+   "feria",
+   4,
+   0.3
+  ],
+  "poster": 0.6,
+  "tramos": [
+   {
+    "habla": [
+     0,
+     1
+    ],
+    "despues": 0.25
+   },
+   {
+    "voz": "gui_ini_3",
+    "vt": 0.15,
+    "min": 4.5,
+    "partes": [
+     {
+      "juego": "oak_mueve",
+      "u": 0,
+      "texto": [
+       {
+        "es": "SURFEÁ",
+        "en": "SURF"
+       }
+      ],
+      "sin_mano": 1,
+      "ini": 0.3
+     },
+     {
+      "juego": "cop_mueve",
+      "u": {
+       "es": 2.1,
+       "en": 2.0
+      },
+      "texto": [
+       {
+        "es": "MANEJÁ",
+        "en": "DRIVE"
+       }
+      ],
+      "sin_mano": 1,
+      "ini": 0.6
+     },
+     {
+      "juego": "vuelo",
+      "u": {
+       "es": 3.05,
+       "en": 2.85
+      },
+      "texto": [
+       {
+        "es": "VOLÁ",
+        "en": "FLY"
+       }
+      ],
+      "sin_mano": 1,
+      "ini": 0.6
+     }
+    ]
+   },
+   {
+    "habla": [
+     2,
+     2
+    ],
+    "antes": 0.35,
+    "despues": 0.9
+   }
+  ]
+ },
+ "oak": {
+  "amb": [
+   "olas_loop",
+   0.3
+  ],
+  "mus": [
+   "tonada_guitarra",
+   0,
+   0.3
+  ],
+  "poster": 0.6,
+  "tramos": [
+   {
+    "habla": [
+     0,
+     0
+    ],
+    "despues": 0.25
+   },
+   {
+    "juego": "oak_mueve",
+    "voz": "gui_oak_2",
+    "min": 2.9,
+    "texto": [
+     {
+      "es": "MOVÉ EL DEDO",
+      "en": "MOVE YOUR FINGER"
+     }
+    ]
+   },
+   {
+    "juego": "oak_salta",
+    "voz": "gui_oak_3",
+    "min": 2.3,
+    "gesto": "toca",
+    "texto": [
+     {
+      "es": "TOCÁ Y SALTA",
+      "en": "TAP TO JUMP"
+     }
+    ],
+    "ini": 0.45,
+    "fx": [
+     [
+      "salto",
+      0.48,
+      0.35
+     ]
+    ]
+   },
+   {
+    "juego": "oak_luz",
+    "voz": "gui_oak_4",
+    "cola": 0.4,
+    "sin_mano": 1,
+    "texto": [
+     {
+      "es": "SEGUÍ LA LUZ",
+      "en": "FOLLOW THE LIGHT"
+     }
+    ],
+    "ini": 1.1
+   },
+   {
+    "habla": [
+     1,
+     1
+    ],
+    "antes": 0.35,
+    "despues": 0.45
+   }
+  ],
+  "mueve": {
+   "en": {
+    "1": 4.89
+   }
+  }
+ },
+ "copan": {
+  "amb": [
+   "pueblo_loop",
+   0.3
+  ],
+  "mus": [
+   "tema_copan_marimba",
+   0,
+   0.3
+  ],
+  "poster": 0.6,
+  "tramos": [
+   {
+    "habla": [
+     0,
+     0
+    ],
+    "despues": 0.25
+   },
+   {
+    "juego": "cop_mueve",
+    "voz": "gui_cop_2",
+    "min": 2.9,
+    "texto": [
+     {
+      "es": "MOVÉ EL DEDO",
+      "en": "MOVE YOUR FINGER"
+     }
+    ]
+   },
+   {
+    "juego": "cop_salta",
+    "voz": "gui_cop_3",
+    "min": 2.6,
+    "gesto": "toca",
+    "texto": [
+     {
+      "es": "TOCÁ Y SALTA",
+      "en": "TAP TO JUMP"
+     }
+    ],
+    "ini": 0.2,
+    "fx": [
+     [
+      "salto",
+      0.5,
+      0.35
+     ]
+    ]
+   },
+   {
+    "juego": "cop_luz",
+    "voz": "gui_cop_4",
+    "cola": 0.4,
+    "sin_mano": 1,
+    "texto": [
+     {
+      "es": "SEGUÍ LA LUZ",
+      "en": "FOLLOW THE LIGHT"
+     }
+    ],
+    "ini": 1.1
+   },
+   {
+    "habla": [
+     1,
+     1
+    ],
+    "antes": 0.35,
+    "despues": 0.45
+   }
+  ],
+  "mueve": {
+   "es": {
+    "1": 5.08
+   },
+   "en": {
+    "1": 5.08
+   }
+  }
+ },
+ "mosquitia": {
+  "amb": [
+   "rio_loop",
+   0.3
+  ],
+  "mus": [
+   "mos_cama",
+   0,
+   0.35
+  ],
+  "poster": 0.6,
+  "tramos": [
+   {
+    "habla": [
+     0,
+     0
+    ],
+    "despues": 0.25
+   },
+   {
+    "juego": "mos_izq",
+    "voz": "gui_mos_2",
+    "min": 3.4,
+    "texto": [
+     {
+      "es": "REPETÍ EL SILBIDO",
+      "en": "REPEAT THE WHISTLE"
+     }
+    ],
+    "vel": 0.85,
+    "vt": 0.5,
+    "fx": [
+     [
+      "mos_silbo_izq",
+      0,
+      0.5
+     ]
+    ]
+   },
+   {
+    "voz": "gui_mos_3",
+    "cola": 0.45,
+    "partes": [
+     {
+      "juego": "mos_arriba",
+      "u": 0,
+      "texto": [
+       {
+        "es": "ARRIBA: SALTÁ",
+        "en": "UP: JUMP"
+       }
+      ],
+      "ini": 0.1,
+      "vel": 0.95
+     },
+     {
+      "juego": "mos_abajo",
+      "u": {
+       "es": 1.95,
+       "en": 1.85
+      },
+      "texto": [
+       {
+        "es": "ABAJO: AGACHATE",
+        "en": "DOWN: DUCK"
+       }
+      ],
+      "ini": 0.35,
+      "vel": 1.1
+     }
+    ],
+    "fx": [
+     [
+      "mos_silbo_arriba",
+      0,
+      0.3
+     ],
+     [
+      "mos_silbo_abajo",
+      1.92,
+      0.3
+     ]
+    ]
+   },
+   {
+    "juego": "mos_pierde",
+    "voz": "gui_mos_4",
+    "cola": 0.4,
+    "sin_mano": 1,
+    "texto": [
+     {
+      "es": "¡CONTESTALE!",
+      "en": "ANSWER HIM!"
+     }
+    ],
+    "ini": 0.9,
+    "vel": 1
+   },
+   {
+    "habla": [
+     1,
+     1
+    ],
+    "antes": 0.35,
+    "despues": 0.45
+   }
+  ],
+  "mueve": {
+   "es": {
+    "1": 5.1
+   },
+   "en": {
+    "1": 4.13
+   }
+  }
+ }
+}
