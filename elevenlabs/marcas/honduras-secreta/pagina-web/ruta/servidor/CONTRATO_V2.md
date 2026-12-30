@@ -206,3 +206,16 @@ Todas funcionan sin cuenta. `per` = `all` | `week` | `day`; `n` hasta 50; una fi
 - El histórico de `game_board` y `game_record` ahora incluye las partidas en Modo Reto, como ya hacían semana y hoy.
 - Sin apodo se muestra `Jugador NNN`, nunca nombre real ni correo.
 - `fichas_board` y `ruta_race_board` por nivel responden igual que antes. Volver atrás: `antes_32.sql`.
+
+## Vuelo antes de crear cuenta (33_vuelo_invitado.sql) — PREPARADO, SIN APLICAR
+
+| Llamada | Quién | Respuesta |
+|---|---|---|
+| `guest_start` `{g:'vuelo'}` | sin cuenta | `{ticket}` |
+| `guest_end` `{ticket,score,lvl}` | sin cuenta | `{ok:true,score,pos,total,hoy:{pos,total},vence}` o `{ok:false,error}` |
+| `guest_claim` `{ticket}` | con cuenta | `{ok:true,score,best,pos,total}` |
+
+- `pos`/`total` son del histórico y ya la cuentan a ella; `hoy` es lo mismo para el día. Con 0 puntos `pos` es `null` y no se puede guardar.
+- Un cierre por partida, un puntaje por cuenta, vence 48 h después de jugar. Repetir `guest_claim` con el mismo ticket y cuenta responde lo mismo.
+- Errores (excepción): Juego no válido · La sala de juegos está cerrada · Más despacio: espera un momento · Partida no válida · Esta partida ya terminó · Ese puntaje ya venció · Ese puntaje ya se guardó en otra cuenta · Tu cuenta ya guardó un puntaje · Ese vuelo no sumó puntos.
+- No da tokens, cacao, medalla, boleto, desafío ni día activo de referidos. Aplicar: borrar la línea SEGURO y correr el archivo. Volver atrás: `antes_33.sql`.
