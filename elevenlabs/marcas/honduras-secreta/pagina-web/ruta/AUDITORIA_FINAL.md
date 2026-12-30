@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v23 (`4cdbf27`, hs-v90): **nada atrapa ni saca a la persona y no quedan fallos importantes abiertos que se vean en navegador; falta probarla en un teléfono.** Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v25 (`bff5dc5`, hs-v92): **nada atrapa ni saca a la persona y no quedan fallos importantes abiertos que se vean en navegador; falta probarla en un teléfono.** Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,19 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 25, en vivo: videos guía (30 de diciembre, UTC)
+
+| Qué se probó | Resultado |
+|---|---|
+| Persona nueva, "Iniciar desde el principio", viendo todo (español, 360x780) | Salen las cuatro guías en su sitio: la de inicio tras el Corazón y las de Oak Ridge, Copán y La Mosquitia justo antes de cada práctica. Carreras cortadas a los 25 s |
+| Lo mismo en inglés, 390x844, con doble toque en "Saltar" | Cada doble toque salta una sola escena; no se pierde ninguna |
+| Historia completa, Explorador, piloto automático, saltando escenas | Llegó al final: cero pérdidas |
+| Oak Ridge terminado | Oak Ridge ya no muestra guías; Copán por primera vez sí muestra la suya y la práctica |
+| "¿Cómo se juega?" en los tres lugares | Guía de inicio, guía del lugar y práctica; "Salir" vuelve al menú |
+| Guía que no responde / que falla | Sigue a la práctica a los 15 s / enseguida (Copán; Oak Ridge solo la que falla) |
+| Movimiento reducido, los tres lugares | Funciona. Las escenas y guías salen como imagen quieta con el texto y "Seguir", **sin video ni voz** |
+| "¡Ya casi!" al inicio; SUBÍ y BAJÁ | Corregidos: el medidor empieza con "Seguí la luz verde" y las palabras quedan lejos de Colmillín |
 
 ## Versión 23, en vivo (30 de diciembre, UTC)
 
@@ -62,9 +75,9 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
-| Detalle | Medidor, Oak Ridge | "¡Ya casi!" ya no sale al empezar, pero sigue casi toda la carrera si se juega bien (desde los 6 s) | R, v23 | Juego | Avisado |
-| Detalle | La Mosquitia, volando | "SUBÍ" y "BAJÁ" caen sobre el cuerpo de Colmillín; en el río, "SALTÁ" roza los puntos | V, v23 | Juego | Avisado |
-| Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Avisado |
+| Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
+| Detalle | Guía de inicio, 12,8 s | "Tranqui: yo te enseño": "tranqui" puede sonar argentino o español; conviene "Tranquilo" u otra frase | Texto, v25; sin juzgar de oído | Audio | Avisado |
+| Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
 | Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
 | Detalle | El viaje | "Listo" tapa parte de la lista; se desliza y se llega a todo | V | Juego | Avisado |
@@ -108,7 +121,7 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 - **Teléfono real**: memoria, fluidez, calor, sonido y el botón atrás de Android.
 - Si las voces suenan hondureñas, y si la melodía se oye bien: solo se confirmó que cuenta y que los sonidos existen.
 - Oak Ridge y Copán con el dedo de principio a fin: esas carreras las llevó un piloto automático.
-- iPhone y Safari, incluido el reporte de que se traba; Leyenda, inglés y horizontal en la v23; también el salto bajo del pipante.
+- iPhone y Safari, incluido el reporte de que se traba; Leyenda y horizontal en la v25; también el salto bajo del pipante.
 - 390x844 completo, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
 - Ranking con el servidor real: solo se probó con respuestas simuladas.
 - Las fuentes históricas están anotadas; no se volvieron a abrir.
@@ -159,7 +172,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
 ## Prueba en el teléfono
-1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo?
+1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento".
 2. La práctica entra sola. ¿Se entiende qué hacer en cada paso, sin que nadie te explique? Hacela también en Copán y La Mosquitia.
 3. Jugá los tres lugares seguidos. Si te saca, tomá captura y anotá el lugar.
 4. Dejate atrapar una vez y tocá "Otra vez".
