@@ -137,10 +137,10 @@ function lobbyInject(b){if(!b||b.querySelector('.cc-lobby'))return;const s=ST||{
  <button type="button" class="gm-card star cc-gcard" data-a="cruza" style="--k:#e0245e"><span class="gm-ci" style="background-image:url('img/cruza/cz_icono.webp')"></span><span class="gm-cb"><b>¡Cruzá, Colmillín!</b><span>${T('Cruza Honduras casilla por casilla. ¡Guarda a tiempo!','Cross Honduras tile by tile. Save in time!')}</span></span><span class="cc-new">${T('NUEVO','NEW')}</span><span class="gm-pl">▶</span></button>
  <div class="cc-rt"><b>🎯 ${T('Modo Reto','Challenge Mode')}</b><span>${T('Gana tokens y cacao con tu habilidad','Win tokens and cacao with your skill')}</span>
   <div class="cc-rg">${[['vuelo','🦜'],['trivia','❓'],['memoria','🃏'],['atrapa','🫓']].concat(window.HSGames&&HSGames.ruta?[['ruta','🗺️']]:[]).map(([g,i])=>`<button type="button" data-rt="${g}">${i}<small>${esc(gName(g))}</small></button>`).join('')}</div></div>
- ${lg?`<div class="cc-rowb"><button type="button" class="cc-link" data-a="shop">✨ ${T('Premios','Prizes')}</button><button type="button" class="cc-link" data-a="ex">🔄 ${T('Tokens → cacao','Tokens → cacao')}</button><button type="button" class="cc-link" data-a="inv">🤝 ${T('Invita amigos','Invite friends')}</button><button type="button" class="cc-link" data-a="rank">🏆 ${T('Ranking','Ranking')}</button></div>`:''}`;
+ ${lg?`<div class="cc-rowb"><button type="button" class="cc-link" data-a="shop">✨ ${T('Premios','Prizes')}</button><button type="button" class="cc-link" data-a="ex">🔄 ${T('Tokens → cacao','Tokens → cacao')}</button><button type="button" class="cc-link" data-a="inv">🤝 ${T('Invita amigos','Invite friends')}</button><button type="button" class="cc-link" data-a="rank">🍫 ${T('Ranking de cacao','Cacao ranking')}</button></div>`:''}`;
  const hero=b.querySelector('.gm-hero');(hero||b.firstChild)&&(hero?hero.after(w):b.prepend(w));
  w.onclick=e=>{const a=e.target.closest('[data-a]'),r=e.target.closest('[data-rt]');if(r){pop();return retoPick(r.dataset.rt)}if(!a)return;pop();const k=a.dataset.a;
-  if(k==='cruza')return openCruza();if(k==='help')return help();if(!lg)return needAcc();if(k==='daily')return daily();if(k==='shop')return shop('app');if(k==='real')return shop('real');if(k==='ex')return toCacao();if(k==='inv')return inviteSheet();if(k==='rank')return board('mult','medio')};
+  if(k==='cruza')return openCruza();if(k==='help')return help();if(!lg)return needAcc();if(k==='daily')return daily();if(k==='shop')return shop('app');if(k==='real')return shop('real');if(k==='ex')return toCacao();if(k==='inv')return inviteSheet();if(k==='rank')return board('cacao')};
  pills();if(lg&&ST&&!ST.seen_help)setTimeout(help,500)}
 const GN={vuelo:['Vuelo','Flight'],trivia:['Trivia','Trivia'],memoria:['Memoria','Memory'],atrapa:['Atrapa','Catch'],ruta:['Ruta','Route']};
 const gName=g=>GN[g]?(EN()?GN[g][1]:GN[g][0]):g;
@@ -244,13 +244,13 @@ function redeem(r){if(!r)return;const fis=r.kind==='fisico',email=(H().user&&H()
 /* ===================== RANKING SEMANAL ===================== */
 const FRC={f_jade:'#2e9b6a',f_carnaval:'#ff4fa3',f_cacao:'#d9a54a',f_embajador:'#1f6fd1'};
 const TITN={t_cipote:['Cipote valiente','Brave kid'],t_catracho:['Catracho de oro','Golden catracho'],t_rapidito:['Rey del rapidito','Rapidito king'],t_copan:['Leyenda de Copán','Copán legend'],t_embajador:['Embajador catracho','Catracho ambassador']};
-async function board(what,lvl){const tabs=[['mult:facil',T('Fácil','Easy')],['mult:medio',T('Medio','Medium')],['mult:hard','Hardcore'],['cacao:',T('Cacao','Cacao')]];
- const hd=head('🏆 '+T('Ranking de la semana','Weekly ranking'))+`<div class="cc-seg">${tabs.map(([k,l])=>`<button type="button" data-b="${k}" aria-pressed="${k===what+':'+(what==='mult'?lvl:'')}">${l}</button>`).join('')}</div>`;
+async function board(what){if(what==='mult'&&window.HSRank)return HSRank.open({g:'cruza'});what='cacao';const lvl='';
+ const hd=head('🍫 '+T('Cacao de la semana','Weekly cacao'));
  sheet(hd+`<p class="cc-note c">${T('Cargando…','Loading…')}</p>`,'rank');let d=null;try{d=await rpc('fichas_board',{what,lvl,n:30})}catch(e){}
+ if(!d){const f=sheet(hd+`<p class="cc-note c">${T('No pudimos cargar el ranking. Revisa tu conexión.','We could not load the ranking. Check your connection.')}</p><button type="button" class="cc-cta" id="ccRe">${T('Reintentar','Try again')}</button>`,'rank');const b=$('ccRe');if(b)b.onclick=()=>{pop();board('cacao')};return}
  const rows=(d&&d.top||[]).map(r=>`<li class="${r.me?'me':''}"><span class="p">${r.pos<=3?['🥇','🥈','🥉'][r.pos-1]:'#'+r.pos}</span><img src="${window.avImg?avImg(r.av):'img/hero.jpg'}" alt="" style="${r.frame&&FRC[r.frame]?`outline:3px solid ${FRC[r.frame]}`:''}" onerror="this.src='img/pet/avatar.webp'"><span class="n">${esc(r.nick)}${r.trophy?' 🏆':''}${r.title&&TITN[r.title]?`<small>${esc(TITN[r.title][EN()?1:0])}</small>`:''}</span><b>${what==='mult'?mx(r.v):fmt(r.v)+' '+CA}</b></li>`).join('');
- const sh=sheet(hd+`<p class="cc-note c">${what==='mult'?T('Mejor multiplicador guardado esta semana','Best multiplier saved this week'):T('Cacao ganado jugando esta semana','Cacao earned playing this week')}</p><ol class="cc-rk">${rows||`<li class="emp">${T('Nadie todavía. ¡Sé el primero!','Nobody yet. Be the first!')}</li>`}</ol>
-  ${d&&d.me&&d.me.pos>30?`<p class="cc-note c">${T(`Vas #${d.me.pos}`,`You are #${d.me.pos}`)}</p>`:''}<p class="cc-note c">${T('Solo se muestran apodos.','Only nicknames are shown.')}</p>`,'rank');
- sh.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{pop();const [w,l]=b.dataset.b.split(':');board(w,l||'medio')})}
+ sheet(hd+`<p class="cc-note c">${what==='mult'?T('Mejor multiplicador guardado esta semana','Best multiplier saved this week'):T('Cacao ganado jugando esta semana','Cacao earned playing this week')}</p><ol class="cc-rk">${rows||`<li class="emp">${T('Nadie todavía. ¡Sé el primero!','Nobody yet. Be the first!')}</li>`}</ol>
+  ${d&&d.me&&d.me.pos>30?`<p class="cc-note c">${T(`Vas #${d.me.pos}`,`You are #${d.me.pos}`)}</p>`:''}<p class="cc-note c">${T('Solo se muestran apodos.','Only nicknames are shown.')}</p>`,'rank');}
 
 /* ===================== INVITA AMIGOS =====================
    Un solo lugar para el estado de referidos (ref_status): lo usan esta pantalla y las tarjetas de js/invitar.js. */

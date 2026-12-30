@@ -59,14 +59,14 @@ function open(){const s=ST();if(!s.lv){C()&&C().load().then(()=>{if(ST().lv)open
  root.innerHTML=`<div class="cz-stage" id="czStage"><canvas class="cz-cv"></canvas>
   <div class="cz-top"><button type="button" class="cz-ib" id="czBack" aria-label="${T('Volver','Back')}">‹</button>
    <button type="button" class="cz-bal" id="czBal" aria-label="${T('Tus tokens y tu cacao','Your tokens and cacao')}">${TK}<b data-ccf>${fmt(s.fichas)}</b><i></i>${CA}<b data-ccc>${fmt(s.cacao)}</b></button>
-   <button type="button" class="cz-ib" id="czMenu" aria-label="${T('Más opciones','More options')}">⋯</button></div>
+   <button type="button" class="cz-ib cz-rk" id="czRank" aria-label="${T('Ranking','Ranking')}">🏆</button><button type="button" class="cz-ib" id="czMenu" aria-label="${T('Más opciones','More options')}">⋯</button></div>
   <div class="cz-prize" id="czPrize" hidden><small id="czPl">${T('Premio','Prize')}</small><b>${TK}<span id="czPv">0</span></b><i id="czPm">×1.00</i></div>
   <div class="cz-zone" id="czZone"></div><div class="cz-say" id="czSay"></div><div class="cz-res" id="czRes" hidden></div>
   ${demo()?`<button type="button" class="cz-demo" id="czDemo">🎮 ${T('Práctica · <b>Crea tu cuenta</b> para ganar de verdad','Practice · <b>Create your account</b> to win for real')}</button>`:''}</div>
  <div class="cz-panel" id="czPanel"></div>`;
  document.body.appendChild(root);document.body.classList.add('ccOn');requestAnimationFrame(()=>root.classList.add('on'));
  CZ=Game(root);
- $('czBack').onclick=()=>{pop();CZ.back()};$('czMenu').onclick=()=>{pop();menu()};$('czBal').onclick=()=>{pop();if(logged()&&C().toCacao)C().toCacao()};
+ $('czBack').onclick=()=>{pop();CZ.back()};$('czMenu').onclick=()=>{pop();menu()};$('czRank').onclick=()=>{pop();C().board('mult')};$('czBal').onclick=()=>{pop();if(logged()&&C().toCacao)C().toCacao()};
  const d=$('czDemo');if(d)d.onclick=()=>{pop();close();try{G()&&G().close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
  if(!s.seen_help&&C().help)setTimeout(()=>C().help(),450)}
 function close(){if(CZ)CZ.stop();CZ=null;const r=$('ccRoot');if(r){r.classList.remove('on');setTimeout(()=>r.remove(),260)}document.body.classList.remove('ccOn');try{G()&&G().music('sala')}catch(e){}
@@ -79,11 +79,11 @@ function menu(){const sh=X().sheet,hd=X().head;if(!sh){C()&&C().help();return}co
   ${it('help','❓',T('¿Cómo se juega?','How to play'),T('Reglas en 1 minuto','Rules in 1 minute'))}
   ${it('odds','📊',T('Probabilidades','Odds'),T('Premio y chance de cada casilla','Prize and chance of each tile'))}
   ${it('goals','🎯',T('Metas y logros','Goals and achievements'),gl.length?`${gl.filter(g=>g.done).length}/${gl.length} ${T('hoy','today')}`:'')}
-  ${it('rank','🏆',T('Ranking','Ranking'),T('Mejores de la semana','Best of the week'))}
+  ${it('rank','🏆',T('Ranking','Ranking'),T('Los mejores y tu puesto','The best and your place'))}
   ${it('get','🎁',T('Conseguir tokens','Get tokens'),T('Gratis: premio del día, episodios…','Free: daily reward, episodes…'))}
   ${logged()?it('cacao','🍫',T('Tokens → cacao','Tokens → cacao'),T('Cacao para premios de verdad','Cacao for real prizes')):''}</div>`,'help');
  document.querySelectorAll('#ccSheet .cz-mi').forEach(b=>b.onclick=()=>{pop();const a=b.dataset.a,c=C(),x=X();
-  if(a==='help')c.help();if(a==='odds')x.odds?x.odds():c.help();if(a==='goals')goals();if(a==='rank')c.board('mult',CZ?CZ.lvl:'medio');if(a==='get')getTokens();if(a==='cacao')c.toCacao()})}
+  if(a==='help')c.help();if(a==='odds')x.odds?x.odds():c.help();if(a==='goals')goals();if(a==='rank')c.board('mult');if(a==='get')getTokens();if(a==='cacao')c.toCacao()})}
 function getTokens(){if(!logged()&&X().needAcc)return X().needAcc();if(X().getFichas)X().getFichas();else C().help()}
 function goals(){const sh=X().sheet,hd=X().head;if(!sh)return;const s=ST(),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const A={primer_cobro:['Primer premio guardado','First prize saved',5],tegus:['Saliste de Tegus','Left Tegus',5],racha5:['Racha de 5','5 streak',15],valiente:['×5 en Hardcore','×5 on Hardcore',20],honduras:['Cruzaste toda Honduras','Crossed all of Honduras',25],leyenda:['Leyenda Hardcore','Hardcore legend',100],retador:['Primer reto cumplido','First challenge done',10],hardcore:['Reto Hardcore','Hardcore challenge',30]};const has=new Set(s.ach||[]);
@@ -291,10 +291,11 @@ function Game(root){
    <small>${step?T(`Llegaste a la casilla ${step} de ${N()}. ¡La próxima guardá antes!`,`You reached tile ${step} of ${N()}. Save earlier next time!`):T('¡En la primera casilla! A veces pasa.','On the very first tile! It happens.')}</small>`,'ko');
   ui();C()&&C().load().then(()=>{if(alive&&mode!=='play')ui()})}
  function res(html,cls){const e=$('czRes');e.className='cz-res '+cls;e.innerHTML=html;e.hidden=false;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+  if(cls!=='ko'&&!demo()&&window.HSRank)HSRank.puesto({g:'cruza'}).then(q=>{if(q&&alive&&e.innerHTML&&mode==='won'&&!e.querySelector('.cz-pu')){const p=document.createElement('small');p.className='cz-pu';p.textContent=T(`🏆 Tu puesto: ${q.pos} de ${q.total}`,`🏆 Your place: ${q.pos} of ${q.total}`);e.appendChild(p)}});
   clearTimeout(res.t);res.t=setTimeout(()=>{if(e&&mode!=='play')e.classList.add('min')},2600);e.onclick=()=>e.classList.add('min')}
  /* ---------------- arranque ---------------- */
  resetBird();layout();mkLanes();fit();addEventListener('resize',fit);
- const key=e=>{if(!alive||document.querySelector('#ccSheet.on'))return;if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();const b=$('czMain');if(b&&!b.disabled)b.click()}else if(e.key==='g'||e.key==='G'||e.code==='ArrowDown'){const b=$('czSave');if(b&&!b.disabled)b.click()}};addEventListener('keydown',key);
+ const key=e=>{if(!alive||document.querySelector('#ccSheet.on')||window.HSRank&&HSRank.on)return;if(e.code==='Space'||e.code==='Enter'||e.code==='ArrowRight'){e.preventDefault();const b=$('czMain');if(b&&!b.disabled)b.click()}else if(e.key==='g'||e.key==='G'||e.code==='ArrowDown'){const b=$('czSave');if(b&&!b.disabled)b.click()}};addEventListener('keydown',key);
  const ro=window.ResizeObserver?new ResizeObserver(()=>fit()):null;if(ro)ro.observe(stage);
  /* partida abierta (se cerró la app a medio camino): se retoma */
  const op=s0.open;if(op&&LV[op.lvl]&&!demo()){lvl=op.lvl;bet=op.bet;R={run:op.run,n:op.n,mult:LV[op.lvl].mult};step=op.step;layout();mkLanes();resetBird();bird.k=bird.from=bird.to=step;for(let k=1;k<=step;k++)bars[k]={t:1};mode='play';cam=camFor();prize(true,step?Math.floor(bet*mults()[step-1]):0,step?mults()[step-1]:1);ui();toast(T('Retomamos tu partida','Resuming your game'))}

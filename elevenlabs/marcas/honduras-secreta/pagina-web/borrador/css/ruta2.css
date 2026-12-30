@@ -93,3 +93,7 @@
 @media (min-height:521px){.rep .r2-mn.vu b,.rep:not(:has(.r2-si.gran)) .r2-mn.vu b{top:80%}.rep .r2-pop{top:17%}}
 /* «Saltar» se lee sobre cualquier imagen */
 .r2-cine .r2-l{background:#0b1512b8;border-radius:999px;color:#fff}
+/* escena con imagen quieta (movimiento reducido): texto, voz y dos botones */
+.r2-cine.quieta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.r2-cine.quieta>video{position:absolute;width:1px;height:1px;opacity:0}
+.r2-qt{position:absolute;left:0;right:0;bottom:0;padding:72px 24px calc(env(safe-area-inset-bottom) + 24px);background:linear-gradient(#0000,#000c 34%);color:#fff;font-size:17px;line-height:1.4;max-height:100%;overflow:auto}.r2-qx p{margin:0 0 8px;opacity:.82}.r2-qx p.suena{opacity:1;color:#ffe08f}
+.r2-qb{display:flex;gap:10px;margin-top:14px}.r2-qb .r2-b{position:static;flex:1 1 0;width:auto;min-width:0;font-size:16px}
