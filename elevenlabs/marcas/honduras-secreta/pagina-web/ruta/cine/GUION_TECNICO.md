@@ -25,3 +25,30 @@ Montaje y mezcla: `montar.py` (tiempos, etalonaje, voces, efectos, música y sub
 Tomas originales a 1080p: en los nodos de video del flujo (no se suben por peso). Referencias: `../ref/guazalo.png` (nodo ivWCRL9cAEJ2J0CPZhVR), `../ref/chatarra.png` (pUAFEOte5mD9SuTGJqtk), Corazón de Jade (nXnswWRArMhvEqkgT8cf).
 Rehacer solo el sonido: `SOLO_AUDIO=1 python3 montar.py TOMAS TRABAJO`. Corte para mostrar y hoja: `corte.py`.
 Corazón de Jade: siempre 6 piezas (2 columnas por 3 filas), grecas escalonadas y vetas de oro. En `ap_1` se fija con `corazon.py` y el cuadro `../ref/corazon_cuadro.jpg` (nodo ybPRVFfNQPRy4ZT8QxvD).
+
+## Videos guía (Colmillín le habla a la cámara)
+Van solos entre escenas: `guia_inicio` después de `inicio_corazon`; `guia_oak`, `guia_copan` y `guia_mosquitia` después del prólogo de cada lugar y antes de su práctica.
+Gestos y reglas confirmados por Juego (v19), todo con un dedo. No se prometen boletos ni premios. Abajo a la derecha queda libre para «Saltar» y abajo, para los subtítulos.
+Cuadros: `guias/guia_*.jpg`. Las tomas de juego son reales, con la mano animada encima. El texto grande va arriba, nunca sobre la cara.
+
+| Video | Segundos | Imagen | Voz (es) | Voz (en) | Texto grande (es / en) |
+|---|---|---|---|---|---|
+| guia_inicio (14 s) | 0–3,8 | Muelle de la feria: se voltea y mira a la cámara | ¿Viste eso? ¡Ey, vos! Sí, a vos te hablo. | Did you see that? Hey, you! Yes, I’m talking to you. | |
+| | 3,8–8,2 | Sigue, más serio | Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores. | I’m Colmillín. Without those pieces, Honduras loses its colors. | |
+| | 8,2–12 | Tomas reales cortas: tabla, mototaxi, vuelo | ¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar. | Help me get them back! We’ll surf, drive and fly. | SURFEÁ · MANEJÁ · VOLÁ / SURF · DRIVE · FLY |
+| | 12–14 | Vuelve a él, guiña un ojo | Tranqui: yo te enseño. | Don’t worry: I’ll teach you. | |
+| guia_oak (12,5 s) | 0–3,6 | Sobre la tabla, en Oak Ridge | ¡Don Guazalo se lleva el jade! Vamos a alcanzarlo. | Don Guazalo is taking the jade! Let’s catch him. | |
+| | 3,6–5,9 | Juego: la mano va de lado a lado y la tabla la sigue | Llevame con el dedo. | Move me with your finger. | MOVÉ EL DEDO / MOVE YOUR FINGER |
+| | 5,9–7,8 | Juego: la mano toca una vez y salta | Tocá, ¡y salto! | Tap, and I jump! | TOCÁ Y SALTA / TAP TO JUMP |
+| | 7,8–11,2 | Juego: la luz verde adelante; se aleja y todo se apaga | Seguí la luz verde. Si se aleja mucho, perdemos. | Follow the green light. If it gets too far, we lose. | SEGUÍ LA LUZ / FOLLOW THE LIGHT |
+| | 11,2–12,5 | Vuelve a él | ¡Ahora practiquemos! | Now let’s practice! | |
+| guia_copan (13 s) | 0–3,6 | Asomado del mototaxi | ¡Aquí se maneja! Don Guazalo va adelante con el jade. | Time to drive! Don Guazalo is up ahead with the jade. | |
+| | 3,6–6,1 | Juego: la mano va de lado a lado y el mototaxi gira | Llevá el dedo a los lados y manejás. | Slide your finger side to side to steer. | MOVÉ EL DEDO / MOVE YOUR FINGER |
+| | 6,1–8,3 | Juego: la mano toca y salta el charco | Tocá, ¡y saltamos los charcos! | Tap, and we jump the puddles! | TOCÁ Y SALTA / TAP TO JUMP |
+| | 8,3–11,7 | Juego: la luz verde se aleja y todo se apaga | Seguí la luz verde. Si se aleja mucho, perdemos. | Follow the green light. If it gets too far, we lose. | SEGUÍ LA LUZ / FOLLOW THE LIGHT |
+| | 11,7–13 | Vuelve a él | ¡Ahora practiquemos! | Now let’s practice! | |
+| guia_mosquitia (14 s) | 0–3,3 | En la proa del pipante, con Apawsa | Él es Apawsa. ¡Llevémoslo a la casa de Nely! | This is Apawsa. Let’s take him to Nely’s house! | |
+| | 3,3–6,5 | Juego: silbido y pluma a la izquierda; la mano desliza a la izquierda | Él silba lo que viene. Repetilo con el dedo. | He whistles what’s coming. Repeat it with your finger. | REPETÍ EL SILBIDO / REPEAT THE WHISTLE |
+| | 6,5–9,8 | Juego: la mano desliza arriba y salta; después abajo y se agachan | ¿Arriba? ¡Saltamos! … ¿Abajo? ¡Nos agachamos! | Up? We jump! … Down? We duck! | ARRIBA: SALTÁ · ABAJO: AGACHATE / UP: JUMP · DOWN: DUCK |
+| | 9,8–12,4 | Juego: un silbido sin contestar y Apawsa pierde color | Si no le contestás, pierde color. | If you don’t answer him, he loses his color. | ¡CONTESTALE! / ANSWER HIM! |
+| | 12,4–14 | Vuelve a él | ¡Ahora practiquemos! | Now let’s practice! | |
