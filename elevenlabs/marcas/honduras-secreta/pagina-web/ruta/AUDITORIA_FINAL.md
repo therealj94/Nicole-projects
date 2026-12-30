@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-29 de diciembre de 2026. Revisado en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último en vivo es la v21 (`753e683`, hs-v88): **nada atrapa ni saca a la persona; quedan tres cosas importantes** (abajo, "Versión 21" y "Fallos abiertos"). Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -27,13 +27,34 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
 
-Sin revisar en estas versiones: la historia completa y las uniones entre tramos.
+## Versión 21, en vivo, como persona nueva (30 de diciembre, UTC)
+
+Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se sacaron medidas de velocidad.
+
+| Qué se probó | Resultado |
+|---|---|
+| Menú | Explorador ya viene marcado |
+| Práctica en los tres lugares, con toques simulados | Entra sola y se completa: Oak Ridge 5 pasos, Copán 6 con derrape, La Mosquitia 5. Español 360x780 viendo el prólogo; inglés 390x844 saltándolo |
+| "Saltar práctica" | Empieza la carrera en los tres |
+| Viaje seguido Oak Ridge, Copán, La Mosquitia con el dedo | Las uniones entre lugares pasan. Cada carrera se cortó a los 30 a 50 s |
+| Historia completa, Explorador, piloto automático, sin saltar escenas | Llegó al final: cero pérdidas, unos 17 minutos |
+| Objetivo, manos y medidor | Salen los tres; ver detalles abiertos |
+| Aventurero sin tocar nada | Oak Ridge pierde a los 50,8 s; La Mosquitia a los 20,9 s (antes 6,6); Copán a los 19,5 a 23 s |
+| Al perder en Aventurero | Sale la razón, y "Probar más fácil" empieza en Explorador, en los tres |
+| Copán, del mototaxi al vuelo | Bien: se baja y despega |
+
 
 ## Fallos abiertos
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
-| Importante | La Mosquitia, Aventurero | Quien no contesta los silbidos pierde a los 6,6 a 6,9 s; Copán y Oak Ridge tienen protección al inicio y este lugar no | R: 3 de 3, en v19 y v20 | Juego | Avisado para la v21 |
+| Importante | Copán, Aventurero, 19,5 a 23 s | La persona nueva que no toca nada pierde sin llegar a tres caídas; el lugar no tiene la protección de inicio (`gracia`) | R: 3 de 3, v21; C | Juego | Avisado |
+| Importante | La Mosquitia, Explorador, 23 s | Quien no contesta los silbidos pierde en el nivel "para empezar", y ahí no hay uno más fácil | R: 3 de 3, v21 | Juego | Avisado |
+| Importante | La Mosquitia, final de petroglifos (15,7 s) | Del agua al vuelo: el pipante con todos desaparece en menos de 0,1 s, sale Colmillín sobre una tabla de surf y luego los árboles lo tapan casi 1 s | V, ráfaga de cuadros, v21 | Juego | Avisado |
+| Detalle | Medidor, Oak Ridge y Copán | Dice "¡Ya casi!" desde el segundo 0,2 y casi toda la carrera si se juega bien | R, v21 | Juego | Avisado |
+| Detalle | Oak Ridge, llegada | El objetivo en grande tapa a Colmillín | V, v21 | Juego | Avisado |
+| Detalle | La Mosquitia | La mano de SALTÁ y AGACHATE pasa sobre los personajes; las postales no tienen marco y parecen un recorte pegado | V, v21 | Juego | Avisado |
+| Detalle | Copán, regreso | "La Escalinata, sin tocarla" sigue en pantalla ya en la calle | V, v21 | Juego | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
 | Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
 | Detalle | El viaje | "Listo" tapa parte de la lista; se desliza y se llega a todo | V | Juego | Avisado |
@@ -47,6 +68,8 @@ Sin revisar en estas versiones: la historia completa y las uniones entre tramos.
 
 | Qué fallaba | Cómo se comprobó el arreglo |
 |---|---|
+| Saltar el prólogo de Copán o La Mosquitia dejaba la práctica tapada (v19) | R en vivo, v20 y v21 |
+| La Mosquitia en Aventurero se perdía a los 6,6 s sin contestar | R en vivo, v21: 20,9 s |
 | **La melodía de la laguna no contaba ningún gesto y La Mosquitia no se podía terminar** en Aventurero (encontrado en `8b10218`) | R: con deslizadas táctiles contó las 8 notas en Explorador, Aventurero y Leyenda |
 | Una versión nueva recargaba la página y perdía la partida | R: se instaló una versión nueva a media carrera; cero recargas |
 | Un pedido cortado al abrir sacaba del juego | R: Oak Ridge y La Mosquitia abren igual |
@@ -74,7 +97,7 @@ Sin revisar en estas versiones: la historia completa y las uniones entre tramos.
 - **Teléfono real**: memoria, fluidez, calor, sonido y el botón atrás de Android.
 - Si las voces suenan hondureñas, y si la melodía se oye bien: solo se confirmó que cuenta y que los sonidos existen.
 - Oak Ridge y Copán con el dedo de principio a fin: esas carreras las llevó un piloto automático.
-- iPhone y Safari; la v17 completa, incluido el salto bajo del pipante.
+- iPhone y Safari, incluido el reporte de que se traba; Leyenda y horizontal en la v21; también el salto bajo del pipante.
 - 390x844 completo, inglés en vertical, sonido apagado, movimiento reducido y lector de pantalla.
 - Ranking con el servidor real: solo se probó con respuestas simuladas.
 - Las fuentes históricas están anotadas; no se volvieron a abrir.
@@ -126,7 +149,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 
 ## Prueba en el teléfono
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo?
-2. En la práctica, mové el dedo y tocá para saltar. ¿Salta siempre?
+2. La práctica entra sola. ¿Se entiende qué hacer en cada paso, sin que nadie te explique? Hacela también en Copán y La Mosquitia.
 3. Jugá los tres lugares seguidos. Si te saca, tomá captura y anotá el lugar.
 4. Dejate atrapar una vez y tocá "Otra vez".
 5. Salí a otra app un minuto y volvé.
