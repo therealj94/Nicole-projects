@@ -19,10 +19,21 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | Inicio nuevo y Oak Ridge hasta el arrecife (v17) | Pasa |
 | Partida con cuenta, tres lugares seguidos (v17) | La hizo Servidor, no esta auditoría: informa que terminó sin derrotas ni trabas y que borró las dos cuentas temporales y sus partidas |
 
+## Versiones 19 y 20, en vivo (30 de diciembre, UTC)
+
+| Versión | Qué se probó | Resultado |
+|---|---|---|
+| v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
+| v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
+| v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+Sin revisar en estas versiones: la historia completa y las uniones entre tramos.
+
 ## Fallos abiertos
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
+| Importante | La Mosquitia, Aventurero | Quien no contesta los silbidos pierde a los 6,6 a 6,9 s; Copán y Oak Ridge tienen protección al inicio y este lugar no | R: 3 de 3, en v19 y v20 | Juego | Avisado para la v21 |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
 | Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
 | Detalle | El viaje | "Listo" tapa parte de la lista; se desliza y se llega a todo | V | Juego | Avisado |
