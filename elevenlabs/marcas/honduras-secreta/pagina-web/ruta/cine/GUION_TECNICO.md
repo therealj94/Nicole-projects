@@ -44,7 +44,7 @@ Cuadros: `guias/guia_*.jpg`. Las tomas de juego son reales, con la mano animada 
 | | 11,2–12,5 | Vuelve a él | ¡Ahora practiquemos! | Now let’s practice! | |
 | guia_copan (13 s) | 0–3,6 | Asomado del mototaxi | ¡Aquí se maneja! Don Guazalo va adelante con el jade. | Time to drive! Don Guazalo is up ahead with the jade. | |
 | | 3,6–6,1 | Juego: la mano va de lado a lado y el mototaxi gira | Llevá el dedo a los lados y manejás. | Slide your finger side to side to steer. | MOVÉ EL DEDO / MOVE YOUR FINGER |
-| | 6,1–8,3 | Juego: la mano toca y salta el charco | Tocá, ¡y saltamos los charcos! | Tap, and we jump the puddles! | TOCÁ Y SALTA / TAP TO JUMP |
+| | 6,1–8,3 | Juego: la mano toca y salta el charco | Tocá, ¡y saltamos los charcos! | Tap, and we jump over puddles! | TOCÁ Y SALTA / TAP TO JUMP |
 | | 8,3–11,7 | Juego: la luz verde se aleja y todo se apaga | Seguí la luz verde. Si se aleja mucho, perdemos. | Follow the green light. If it gets too far, we lose. | SEGUÍ LA LUZ / FOLLOW THE LIGHT |
 | | 11,7–13 | Vuelve a él | ¡Ahora practiquemos! | Now let’s practice! | |
 | guia_mosquitia (14 s) | 0–3,3 | En la proa del pipante, con Apawsa | Él es Apawsa. ¡Llevémoslo a la casa de Nely! | This is Apawsa. Let’s take him to Nely’s house! | |
