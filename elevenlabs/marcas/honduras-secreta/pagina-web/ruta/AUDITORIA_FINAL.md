@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v28 (`2dbbb54`, hs-v95): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app.** La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v29 (`c4d8a50`, hs-v96): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,23 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 29, en vivo: entrada para personas nuevas (30 de diciembre, UTC)
+
+Español 360x640 y 740x360, inglés 390x844. El guardado del puntaje se simuló dentro del navegador: no se crearon cuentas ni partidas en el servidor.
+
+| Prueba | Resultado |
+|---|---|
+| Portada sin cuenta: Jugar gratis, Ver intro, Iniciar sesión | Pasa: todo visible también de lado; saltar la intro vuelve a la portada |
+| "Jugar gratis" la primera vez | Pasa: va directo a Vuelo con una sola indicación. En visitas siguientes va al inicio |
+| Final de Vuelo con puesto y "Guardar mi puntaje" (respuesta simulada) | Pasa en vertical |
+| Servidor sin responder | Pasa: el juego sigue y no ofrece guardar |
+| Registro corto: abrir, enviar vacío, atrás | Pasa: marca el error y atrás vuelve al resultado sin perderlo |
+| Confirmación al entrar (sesión simulada) | Pasa: "Guardado: 3 puntos" en la misma pantalla. La cuenta y el guardado reales los probó Juego, no esta auditoría |
+| Inicio | Pasa: Ruta Catracha primero y abre su menú |
+| `?ref=`, `?ruta=4`, `#juegos` | Pasa: cada enlace abre lo suyo, sin portada encima |
+| aliados.html | Abre a 360 y 1280, nada desborda ni faltan imágenes. No se envió el formulario |
+| Imagen de "Crear cuenta" | Corregido: en vivo ya sale con dos alas, sin manos |
 
 ## Versión 28, en vivo: Descargar app y cuenta 3-2-1 (30 de diciembre, UTC)
 
@@ -125,7 +142,10 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 |---|---|---|---|---|---|
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
 | Detalle | Vuelo, al empezar | El cartel del lugar puede tapar a Colmillín un momento si vuela alto | V, v28 | Juego | Avisado |
-| Detalle | Hoja "Crear cuenta" | Colmillín sale con manos y dedos, contra la regla de dos alas sin manos | V, v26 | Juego: ponerla en la app | Imagen nueva lista y revisada a la vista (`ruta/m3d/foto/cuenta_sin_manos.jpg`), sin publicar |
+| Detalle | Final de la primera partida, 740x360 | De lado no se ve ningún botón: "Guardar mi puntaje", "Jugar otra vez" y "Ver más juegos" quedan abajo y hay que deslizar el cuadro | V y M, v29 | Juego | Avisado |
+| Detalle | Portada | "Aplican bases" no se puede tocar: las bases solo se leen dentro del sorteo | V y C, v29 | Juego | Avisado |
+| Detalle | Portada, Iniciar sesión | La hoja abre en iniciar sesión, pero el título dice "Crea tu cuenta para no perder tus tokens" | V, v29 | Juego | Avisado |
+| Detalle | Juegos | Menos de 44 px: volver 42x42, sonido 38x38, "Ver más juegos" 37 de alto | M, v29 | Juego | Avisado |
 | Detalle | Guía de inicio, 12,8 s | "Tranqui: yo te enseño": "tranqui" puede sonar argentino o español; conviene "Tranquilo" u otra frase | Texto, v25; sin juzgar de oído | Audio | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
@@ -222,6 +242,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
 ## Prueba en el teléfono
+- Abrí la página en una ventana privada, sin tu cuenta. Tocá "Jugar gratis", volá una vez y tocá "Guardar mi puntaje". ¿Se entiende todo? Si creás la cuenta, ¿te dice en qué puesto quedaste?
 - Tocá "Descargar app" arriba y seguí los pasos. ¿Los botones están donde dice el dibujo? ¿Quedó Honduras Secreta con tus otras apps, y al abrirla ya no sale la franja?
 0. En la Sala de juegos tocá "Ranking". ¿Ves los seis juegos? Tocá el botón atrás del teléfono: ¿se cierra solo el ranking y seguís en la Sala? Empezá una partida de Memoria y tocá atrás: ¿se detiene y te pregunta?
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento": tocá "Ver el video" y después "Sí, siempre".
