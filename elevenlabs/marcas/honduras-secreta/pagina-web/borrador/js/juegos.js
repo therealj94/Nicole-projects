@@ -122,6 +122,7 @@ function pickLevel(p,g,descr,onGo){if(RM){setTimeout(()=>onGo(RM.lv||1),0);retur
 
 let voice=null;function say(k){try{if(!VZ||!VZ[k])return;const en=EN(),L=VZ[k].filter(x=>en?x.en_txt:x.es_txt);if(!L.length)return;const l=L[Math.floor(Math.random()*L.length)],f=en?l.en:l.es;
  bubble(en?l.en_txt:l.es_txt);if(!f||!sndOk()||jxBusy())return;if(voice)voice.pause();voice=new Audio(f);voice.volume=.95;voice.play().catch(()=>{})}catch(e){}}
+/* al empezar otra partida se quita el globo de la anterior */const sinGlobo=()=>{clearTimeout(bubble.t);const b=root&&root.querySelector('.gm-say');b&&b.classList.remove('on')};
 function bubble(txt){const b=root&&root.querySelector('.gm-say');if(!b)return;b.textContent=txt;b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(bubble.t);bubble.t=setTimeout(()=>b.classList.remove('on'),3200)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const pop=()=>sx('ui_pop',.6);
@@ -183,9 +184,9 @@ function close(){if(!root)return;stopGame();music(null);root.classList.remove('o
 let PAUSA=0,CTA=0;const quitaP=()=>{clearTimeout(CTA);CTA=0;const e=$('gmPau');e&&e.remove()};
 function sigueYa(){quitaP();if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;if(cur&&cur.corre)cur.corre(d)}
 /* Vuelo y Atrapa no perdonan: antes de seguir se ve el juego quieto y se cuenta 3, 2, 1 */
-function sigue(){if(!PAUSA||CTA)return;quitaP();if(!cur||!cur.cuenta)return sigueYa();const e=document.createElement('div');e.id='gmPau';e.className='gm-cta3';e.setAttribute('role','status');root.appendChild(e);
+function sigue(){if(!PAUSA||CTA)return;quitaP();if(!cur||!cur.cuenta||cur._state&&cur._state().state==='rescate')return sigueYa();/* en el rescate Colmillín ya espera un toque: no hace falta contar */const e=document.createElement('div');e.id='gmPau';e.className='gm-cta3';e.setAttribute('role','status');root.appendChild(e);
  const n=k=>{if(!k)return sigueYa();e.innerHTML=`<b>${k}</b>`;sx('pop',.6);buzz(8);CTA=setTimeout(()=>n(k-1),700)};n(3)}
-function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();return cajaP()}
+function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold'&&s!=='rescate')return false;PAUSA=performance.now();return cajaP()}
 function cajaP(){quitaP();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
  e.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${T('Juego en pausa','Game paused')}"><b>${T('Juego en pausa','Game paused')}</b><p>${RETO?T('Si sales ahora, pierdes este reto y los tokens que usaste.','If you leave now, you lose this challenge and the tokens you used.'):T('Si sales ahora, esta partida no cuenta.','If you leave now, this game does not count.')}</p><button type="button" class="gm-cta big" data-si>${T('Seguir jugando','Keep playing')}</button><button type="button" class="gm-link" data-no>${T('Salir de la partida','Leave the game')}</button></div>`;
  root.appendChild(e);e.onclick=x=>{x.stopPropagation();const b=x.target.closest('button');if(!b)return;pop();if('si' in b.dataset)sigue();else{stopGame();lobby()}};e.querySelector('[data-si]').focus({preventScroll:true});return true}
@@ -296,7 +297,7 @@ function confetti(){if(reduce)return;const w=document.createElement('div');w.cla
 function canvasIn(p){const c=document.createElement('canvas');c.className='gm-cv';p.appendChild(c);const x=c.getContext('2d');let W=0,Hh=0,dpr=1;
  const fit=()=>{const r=p.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr);x.setTransform(dpr,0,0,dpr,0,0)};
  fit();const ro=new ResizeObserver(fit);ro.observe(p);return {c,x,get W(){return W},get H(){return Hh},done(){ro.disconnect()}}}
-function hud(p,html){const h=document.createElement('div');h.className='gm-hud';h.innerHTML=html;p.appendChild(h);return h}
+function hud(p,html){sinGlobo();const h=document.createElement('div');h.className='gm-hud';h.innerHTML=html;p.appendChild(h);return h}
 function cover(x,im,W,H,off){if(!ok(im))return false;const s=Math.max(W/im.naturalWidth,H/im.naturalHeight)*1.15,w=im.naturalWidth*s,h=im.naturalHeight*s;
  const ox=-((off%(w-W))+(w-W))%(w-W);x.drawImage(im,ox,(H-h)/2,w,h);return true}
 
@@ -339,8 +340,11 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
  /* primera partida sin cuenta: hasta 2 rescates, solo antes del primer punto. Rebota, se detiene y espera un toque; el obstáculo queda otra vez adelante */
  function rescate(){resc--;state='rescate';resT=performance.now();S.shake=8;S.flapT=0;buzz([30,30,30]);sx('tail_ouch',.6);const nx=S.obs.find(o=>o.x+o.w>S.bx-30*S.u);resA={y0:S.y,y1:nx?Math.max(cv.H*.25,Math.min(cv.H*.62,nx.gy)):cv.H*.42,dx:nx?Math.max(0,S.bx+230*S.u-nx.x):0,k:0};
-  tap.classList.add('pri');tap.innerHTML=`<b>${T('¡Casi! Tocá para subir','So close! Tap to go up')}</b><i class="dedo" aria-hidden="true">👆</i>`;tap.classList.remove('off');try{H().track('guest_rescue',2-resc)}catch(e){}}
- function flap(){if(state==='dead')return;if(state==='rescate'){if(performance.now()-resT<650)return;state='play';tap.classList.add('off')}if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(S.zone)}
+  tap.classList.add('pri');tap.innerHTML=`<b>${T('¡Casi! Tocá para subir','So close! Tap to go up')}</b><i class="dedo" aria-hidden="true">👆</i>`;
+  /* el letrero va arriba o abajo de donde queda Colmillín, nunca encima; de lado ya cabe a su derecha */
+  {const w=tap.offsetWidth,a=tap.offsetHeight,y=resA.y1,m=46*S.u;tap.style.top='';if(tap.offsetLeft-w/2<S.bx+m){const ab=y+m+a/2,ar=y-m-a/2;tap.style.top=Math.round(ab+a/2<=cv.H-70?ab:Math.max(a/2+8,ar))+'px'}}
+  tap.classList.remove('off');try{H().track('guest_rescue',2-resc)}catch(e){}}
+ function flap(){if(state==='dead')return;if(state==='rescate'){if(performance.now()-resT<650)return;state='play';tap.classList.add('off')}if(state==='ready'){state='play';tap.classList.add('off');sinGlobo();startRun('vuelo');banner(S.zone)}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
  async function die(){if(state!=='play')return;if(resc>0&&S.score===0)return rescate();resc=0;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);jx('gCrash',{p:.7,gap:0});
   const sc=S.score,zr=S.zone+1;const res=await endRun('vuelo',sc,zr);if(!cur||cur.id!==id)return;

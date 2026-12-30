@@ -246,3 +246,6 @@ body.gmRuta .gm-top{display:none}body.gmRuta .gm-play{top:0;margin-bottom:0}.gm-
 .gm-rc>*{grid-column:1}.gm-rc>.gm-puesto,.gm-rc>[data-again],.gm-rc>.gm-rowb,.gm-rc>.gm-note,.gm-rc>.ent-d{grid-column:2}
 .gm-rc>.ent-d{grid-row:1/span 6}.gm-rpet{display:none}.gm-big{font-size:52px}.gm-rc .gm-rowb{margin-top:6px}.gm-rc .gm-cta{font-size:20px;padding:12px;white-space:nowrap}.ent-d{font-size:15px}}
 .gm-cta.sm,.gm-seg button,.gm-lvg button{min-height:44px}
+/* teléfonos angostos: el nombre del juego entra completo */
+@media(max-width:400px){.gm-top{gap:7px}.gm-ttl{font-size:clamp(14px,4.7vw,19px);letter-spacing:0}.gm-coins{padding-right:10px;font-size:15px}}
+@media(max-width:340px){.gm-ttl{white-space:normal;line-height:1.05}}
