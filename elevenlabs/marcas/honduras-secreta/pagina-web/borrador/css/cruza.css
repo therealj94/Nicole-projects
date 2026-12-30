@@ -94,3 +94,13 @@
 .pcard .pim.cc-hico{width:72px;height:72px;margin:0;display:grid;place-items:center}
 .pcard .pim.cc-hico img{position:static;transform:none;width:72px;height:72px;border-radius:18px;object-fit:cover;animation:none;filter:none;box-shadow:0 4px 10px #0003}
 .cz-stage:has(.cz-demo) .cz-say{bottom:58px}
+/* todo lo que se toca mide al menos 44 px; las cantidades van separadas porque gastan tokens */
+.cz-bal{height:44px}.cz-demo{min-height:44px}.cz-stage:has(.cz-demo) .cz-say{bottom:68px}
+.cz-chips{gap:7px}.cz-chips button{height:44px;min-width:44px}
+@media (max-width:430px) and (orientation:portrait){.cz-betrow{gap:6px}.cz-bet{flex:1 1 auto;min-width:0;padding:0 6px}.cz-bet small{display:none}.cz-chips{flex:none}.cz-chips button{flex:none;width:46px}}
+@media (max-width:370px) and (orientation:portrait){.cz-chips button{width:44px}}
+@media (max-width:345px) and (orientation:portrait),(orientation:landscape) and (max-height:620px){.cz-betrow{flex-wrap:wrap;gap:8px}.cz-bet{flex:1}.cz-bet small{display:inline}.cz-chips{flex:1 0 100%;gap:10px}.cz-chips button{flex:1;width:auto;max-width:none}}
+@media (max-width:345px) and (orientation:portrait){.cz-stage{height:49vh;height:49dvh}}
+/* el panel monta 18 px sobre la calle: lo que se toca queda fuera de esa franja */
+@media (orientation:portrait){.cz-demo{bottom:24px}.cz-stage:has(.cz-demo) .cz-say{bottom:76px}}
+@media (orientation:landscape) and (max-height:620px){.cz-top{right:18px}}

@@ -140,7 +140,7 @@ function end(skipped){if(!list)return;const st=list[idx],m=mode;stopVoice();
 
 /* ---------- arranque automático ---------- */
 const introGone=()=>{const i=document.getElementById('intro');return !i||getComputedStyle(i).display==='none'};
-const sheetOpen=()=>!!document.querySelector('.sheet.on,.cc-sheet.on')||document.body.classList.contains('gmOn');
+const sheetOpen=()=>!!document.querySelector('.sheet.on,.cc-sheet.on,#ccRoot.on,#lvRoot.on,#boFotos.on,.bo-sheet.on,.hr:not(.sale)')||document.body.classList.contains('gmOn');
 function maybeNews(){if(list||!ls.get(K_MAIN,0)||ls.get(K_NEWS,0))return;let calm=0;
  const t=setInterval(()=>{if(list||ls.get(K_NEWS,0))return clearInterval(t);if(!document.getElementById('boHome'))return;
   if(introGone()&&Date.now()>(window.HS_introEnd||0)&&!sheetOpen()&&!document.body.classList.contains('refOn')&&!document.body.classList.contains('petOn')&&!document.hidden&&location.hash.replace('#','')in{'':1,turismo:1}){if(++calm>=3){clearInterval(t);start('news')}}else calm=0},900)}
