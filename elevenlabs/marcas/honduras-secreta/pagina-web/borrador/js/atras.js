@@ -28,5 +28,7 @@ addEventListener('pointerdown',pon,{passive:true,capture:true});
 addEventListener('click',()=>{setTimeout(pon,0);setTimeout(pon,120)},true);
 /* lo que se abre o se cierra más tarde (al llegar datos, con la X, con la tecla Escape) */
 setInterval(()=>{if(document.hidden||ida)return;if(algo()){if(!K())pon()}else quita()},350);
+/* lo que se abre solo (recorrido, cuenta, boleto, nivel) queda cubierto en el mismo instante */
+const mira=()=>{pon();requestAnimationFrame(()=>requestAnimationFrame(pon))},ob=()=>new MutationObserver(mira).observe(document.body,{attributes:true,attributeFilter:['class'],childList:true});document.body?ob():addEventListener('DOMContentLoaded',ob);
 window.HSAtras={pon,quita,get _(){return{k:K(),algo:algo(),ida:!!ida}}};
 })();

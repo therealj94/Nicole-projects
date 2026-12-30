@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2V='19',RUTA3V='27',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
+const RUTAV='3',RUTA2V='20',RUTA3V='28',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
 /* el juego que se abre para todos es el de fondo real (js/ruta3.js: Oak Ridge y Copán). La primera versión (js/ruta.js) solo queda en ?ruta=1 y mientras el interruptor esté apagado */
 const rutaVieja=()=>/[?&]ruta=1\b/.test(location.search)&&!(RUS&&RUS.on);
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
@@ -170,17 +170,22 @@ function build(){root=document.createElement('div');root.id='gmRoot';root.classN
  <div class="gm-body" id="gmBody"></div><div class="gm-play" id="gmPlay"></div><div class="gm-sheet" id="gmSheet"></div><div class="gm-say"></div>`;
  document.body.appendChild(root);$('gmX').onclick=back;$('gmMus').onclick=e=>{e.stopPropagation();musToggle()};drawMus();
  addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back();return}if(cur&&cur.key&&!PAUSA)cur.key(e)});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.pause)cur.pause()})}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&CTA)cajaP();if(document.hidden&&cur&&cur.pause)cur.pause()})}
 async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');window.HSAtras&&HSAtras.pon();
  try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
  warmSnd();lobby();await Promise.all([loadState(),loadRec(),loadRuta()]);if(!cur)lobby();if(g&&!cur)play(g)}
 function close(){if(!root)return;stopGame();music(null);root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 /* «atrás» a media partida: se detiene el reloj y se pregunta; otro «atrás» sigue jugando. Tapa el juego: la pausa no da tiempo de más para pensar */
-let PAUSA=0;function sigue(){if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;const e=$('gmPau');e&&e.remove();if(cur&&cur.corre)cur.corre(d)}
-function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
+let PAUSA=0,CTA=0;const quitaP=()=>{clearTimeout(CTA);CTA=0;const e=$('gmPau');e&&e.remove()};
+function sigueYa(){quitaP();if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;if(cur&&cur.corre)cur.corre(d)}
+/* Vuelo y Atrapa no perdonan: antes de seguir se ve el juego quieto y se cuenta 3, 2, 1 */
+function sigue(){if(!PAUSA||CTA)return;quitaP();if(!cur||!cur.cuenta)return sigueYa();const e=document.createElement('div');e.id='gmPau';e.className='gm-cta3';e.setAttribute('role','status');root.appendChild(e);
+ const n=k=>{if(!k)return sigueYa();e.innerHTML=`<b>${k}</b>`;sx('pop',.6);buzz(8);CTA=setTimeout(()=>n(k-1),700)};n(3)}
+function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();return cajaP()}
+function cajaP(){quitaP();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
  e.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${T('Juego en pausa','Game paused')}"><b>${T('Juego en pausa','Game paused')}</b><p>${RETO?T('Si sales ahora, pierdes este reto y los tokens que usaste.','If you leave now, you lose this challenge and the tokens you used.'):T('Si sales ahora, esta partida no cuenta.','If you leave now, this game does not count.')}</p><button type="button" class="gm-cta big" data-si>${T('Seguir jugando','Keep playing')}</button><button type="button" class="gm-link" data-no>${T('Salir de la partida','Leave the game')}</button></div>`;
  root.appendChild(e);e.onclick=x=>{x.stopPropagation();const b=x.target.closest('button');if(!b)return;pop();if('si' in b.dataset)sigue();else{stopGame();lobby()}};e.querySelector('[data-si]').focus({preventScroll:true});return true}
-function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(PAUSA){sigue();return}if(cur){if(pausa())return;if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
+function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(PAUSA){CTA?cajaP():sigue();return}if(cur){if(pausa())return;if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
 function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
 const MED=['','🥉','🥈','🥇'];
 function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
@@ -232,7 +237,7 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} tokens!`,`You won ${r.coins} tokens!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
-function stopGame(){PAUSA=0;const pz=$('gmPau');pz&&pz.remove();if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function stopGame(){PAUSA=0;quitaP();if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
 function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
  if(RMNEXT){RM=RMNEXT.cfg;RETO={run:RMNEXT.run};RMNEXT=null}
  try{H().track('game_play',g)}catch(e){}
@@ -393,7 +398,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
  const down=e=>{if(e.target.closest('.gm-res,button'))return;e.preventDefault();flap()};
  p.addEventListener('pointerdown',down);
  const id=Math.random();reset();raf=requestAnimationFrame(loop);
- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},cuenta:1,pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
   _state:()=>({state,zone:S.zone,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
 
 /* ===================== 2. ATRAPA LA BALEADA (10 niveles) ===================== */
@@ -438,7 +443,7 @@ function Atrapa(p,G){music('atrapa');vWarm(LVWARM);jxWarm(JXG.concat('gOuch'));c
  p.addEventListener('pointermove',mv);p.addEventListener('pointerdown',mv);
  const id=Math.random();reset();pr.classList.add('off');raf=requestAnimationFrame(loop);
  pickLevel(p,'atrapa',l=>T(`meta ${ATL(l).goal}`,`goal ${ATL(l).goal}`),l=>ready(l));
- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},corre(d){S.end+=d;last=0},
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},cuenta:1,corre(d){S.end+=d;last=0},
   key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'&&!p.querySelector('.gm-lvp')){e.preventDefault();go()}},
   _state:()=>({state,L,goal:S.cf.goal,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go,_ready:ready}}
 

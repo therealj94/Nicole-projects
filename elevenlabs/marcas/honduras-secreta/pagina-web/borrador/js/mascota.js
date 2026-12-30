@@ -650,7 +650,7 @@ async function drawMiss(t){t=MTABS.some(x=>x[0]===t)?t:mTab;mTab=t;tabs(MTABS,t,
   else if(k==='stamp'){close();setTimeout(()=>{location.hash='puntos';setTimeout(()=>$('pass')&&$('pass').scrollIntoView({behavior:'smooth'}),400)},350)}
   else if(k==='box')panel('box');else if(k==='push')panel('push');
   else if(k==='profile'){close();setTimeout(()=>H.openAcc(),450)}
-  else if(k==='install')H.toast(isIOS?'En Safari toca Compartir → "Agregar a inicio" y abre la app desde ahí':'Abre el menú del navegador → "Instalar app" o "Agregar a pantalla de inicio" y ábrela desde ahí',6000);
+  else if(k==='install'){close();setTimeout(()=>window.HSInst&&HSInst.abre('mision'),450)}
   else if(k==='chest')H.toast('Completa las otras misiones de hoy para abrir el cofre 🧰');
   else{closePanel();tip('¡Cuida a Colmillín con los botones de abajo!')}});
  B.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const m=MS.find(x=>x.id===b.dataset.open)||{};const u=m.url||H.SET.youtube||H.SET.instagram||H.SET.tiktok||H.SET.facebook;if(!u)return;window.open(u,'_blank','noopener');H.track('mission_open',m.id)});

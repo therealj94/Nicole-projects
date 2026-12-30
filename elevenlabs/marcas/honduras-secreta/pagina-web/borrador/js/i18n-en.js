@@ -382,3 +382,5 @@ Object.assign(window.HS_EN,{
 "Las cajas se abren solo con tokens ganados gratis jugando, nunca con dinero.":"Boxes are opened only with tokens earned for free by playing, never with money.",
 "Sale un objeto para Colmillín o, a veces, un boleto dorado. Si ya tenías el objeto, se convierte en tokens.":"You get an item for Colmillín or, sometimes, a golden ticket. If you already had the item, it turns into tokens."
 });
+/* 📲 descargar app (js/instalar.js) */
+Object.assign(window.HS_EN,{"📲 Descargar app":"📲 Get the app","Descargar app":"Get the app","Gratis, en tu pantalla de inicio":"Free, on your home screen","Ocultar por 3 días":"Hide for 3 days","En tu teléfono o computadora":"On your phone or computer"});
