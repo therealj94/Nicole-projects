@@ -89,3 +89,5 @@
 /* La Mosquitia: la palabra va debajo de la pluma y la mano de lado por debajo del pipante */
 @media (min-height:521px){.rep .r2-mn b{top:43%}.rep .r2-mn[data-p=g_izq] .ma,.rep .r2-mn[data-p=g_der] .ma{bottom:8%}}
 @media (min-height:521px){.rep:not(:has(.r2-si.gran)) .r2-mn b{top:39%}}@media (max-height:520px){.rep .r2-mn b{bottom:7%}}
+/* volando, la palabra va abajo, lejos de Colmillín; los puntos suben para no chocar con la pluma ni la palabra */
+@media (min-height:521px){.rep .r2-mn.vu b,.rep:not(:has(.r2-si.gran)) .r2-mn.vu b{top:80%}.rep .r2-pop{top:17%}}
