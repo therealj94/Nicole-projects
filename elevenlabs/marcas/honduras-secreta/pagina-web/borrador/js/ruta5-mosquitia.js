@@ -7,9 +7,10 @@ export default {
  pierdeT:['Apawsa se quedó sin color','Apawsa ran out of color'],
  pregunta:['¿Qué frase de alguien que está lejos te sabés de memoria?','What does someone far away always say, that you know by heart?'],
  /* «Repetir»: s = segundos entre el silbido y el peligro; lim = silbidos perdidos que dejan gris a Apawsa cura = cuánto devuelve cada acierto */
- nivelT:{explorador:['Con calma: Apawsa silba con tiempo','Easy: Apawsa whistles well ahead'],aventurero:['Tres silbidos perdidos y se queda gris','Miss three whistles and he turns gray'],leyenda:['Silba encima del peligro. ¡Pura oreja!','He whistles at the last second. All ears!']},
+ nivelT:{explorador:['Para empezar: Apawsa silba con tiempo','Start here: Apawsa whistles well ahead'],aventurero:['Si ya sabés jugar: tres silbidos perdidos y se queda gris','If you know how to play: miss three whistles and he turns gray'],leyenda:['Muy difícil: silba encima del peligro','Very hard: he whistles at the last second']},
  repite:{explorador:{s:3,lim:8,cura:1.5,queda:1},aventurero:{s:2.2,lim:3,cura:.1},leyenda:{s:1.6,lim:3,cura:.25}},
  puente:'mos_paso',
+ obj:['Repetí los silbidos de Apawsa','Repeat Apawsa’s whistles'],guia:['guia_mosquitia'],gracia:20,
  cines:{inicio:[['mos_prologo'],['mos_encuentro'],['mos_capitan']],olla:[['mos_olla']],piedras:[['mos_piedras']],muerto:[['mos_muerto']],miedo:[['mos_miedo']],silencio:[['mos_silencio']],contesta:[['mos_contesta']],final:[['mos_voz'],['mos_color'],['mos_tercero'],['mos_enlace']],pierde:[['mos_pierde']]},musica:'mos_cama',descubre:/^$/,
  medido:{explorador:{gz:170000,jade:142000,med:[0,9800,11500,12500],est:5500},aventurero:{gz:158000,jade:126000,med:[0,10800,12400,13500],est:6500},leyenda:{gz:142000,jade:113000,med:[0,11500,13500,15000],est:8000}},
  /* nada escondido junto a las piedras grabadas, en la laguna ni en la llegada */
