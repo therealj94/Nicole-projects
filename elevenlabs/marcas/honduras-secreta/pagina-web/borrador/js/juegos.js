@@ -19,7 +19,7 @@ const GAMES=[
  {id:'trivia',ic:'❓',name:'Trivia Honduras',sub:'Preguntas verificadas por niveles, sin repetir',col:'#cb194e',img:'img/d_yojoa.jpg'}];
 /* 🗺️ Colmillín: Ruta Catracha (js/ruta.js, 3D; se descarga solo al abrirlo). Oculto: aparece con ?ruta=1, o para todos cuando el servidor diga on
    (panel → Ruta Catracha → encendido). Ese es el único interruptor. */
-const RUTAV='3',RUTA2V='19',RUTA3V='26',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
+const RUTAV='3',RUTA2V='19',RUTA3V='27',RUTAQ=/[?&]ruta=([1-5]|todo)\b/.test(location.search);let RUS=null,LUG=/[?&]ruta=4\b/.test(location.search)?'copan':/[?&]ruta=5\b/.test(location.search)?'mosquitia':'oak';
 /* el juego que se abre para todos es el de fondo real (js/ruta3.js: Oak Ridge y Copán). La primera versión (js/ruta.js) solo queda en ?ruta=1 y mientras el interruptor esté apagado */
 const rutaVieja=()=>/[?&]ruta=1\b/.test(location.search)&&!(RUS&&RUS.on);
 const RUTA={id:'ruta',ic:'🗺️',name:'Colmillín: Ruta Catracha',sub:'Aire, agua y tierra: una aventura por Honduras',col:'#0f635f',img:'img/ruta/portada.webp?v='+RUTAV,star:1};
@@ -169,17 +169,21 @@ function build(){root=document.createElement('div');root.id='gmRoot';root.classN
  root.innerHTML=`<div class="gm-top"><button class="gm-x" id="gmX" type="button" aria-label="${t('Volver')}">‹</button><b class="gm-ttl" id="gmTtl"></b><button class="gm-x gm-mus" id="gmMus" type="button" aria-pressed="true">🔊</button><span class="gm-coins"><img src="img/coin.png" alt=""><span id="gmPts">0</span></span></div>
  <div class="gm-body" id="gmBody"></div><div class="gm-play" id="gmPlay"></div><div class="gm-sheet" id="gmSheet"></div><div class="gm-say"></div>`;
  document.body.appendChild(root);$('gmX').onclick=back;$('gmMus').onclick=e=>{e.stopPropagation();musToggle()};drawMus();
- addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back()}if(cur&&cur.key)cur.key(e)});
+ addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back();return}if(cur&&cur.key&&!PAUSA)cur.key(e)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&cur&&cur.pause)cur.pause()})}
-async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');
+async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');window.HSAtras&&HSAtras.pon();
  try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
  warmSnd();lobby();await Promise.all([loadState(),loadRec(),loadRuta()]);if(!cur)lobby();if(g&&!cur)play(g)}
 function close(){if(!root)return;stopGame();music(null);root.classList.remove('on');document.body.classList.remove('gmOn');sheet(false);if(location.hash==='#juegos')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
-function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(cur){if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
+/* «atrás» a media partida: se detiene el reloj y se pregunta; otro «atrás» sigue jugando. Tapa el juego: la pausa no da tiempo de más para pensar */
+let PAUSA=0;function sigue(){if(!PAUSA)return;const d=performance.now()-PAUSA;PAUSA=0;const e=$('gmPau');e&&e.remove();if(cur&&cur.corre)cur.corre(d)}
+function pausa(){if(PAUSA||!cur||!cur._state)return false;const s=cur._state().state;if(s!=='play'&&s!=='gold')return false;PAUSA=performance.now();const e=document.createElement('div');e.id='gmPau';e.className='gm-pau';
+ e.innerHTML=`<div role="dialog" aria-modal="true" aria-label="${T('Juego en pausa','Game paused')}"><b>${T('Juego en pausa','Game paused')}</b><p>${RETO?T('Si sales ahora, pierdes este reto y los tokens que usaste.','If you leave now, you lose this challenge and the tokens you used.'):T('Si sales ahora, esta partida no cuenta.','If you leave now, this game does not count.')}</p><button type="button" class="gm-cta big" data-si>${T('Seguir jugando','Keep playing')}</button><button type="button" class="gm-link" data-no>${T('Salir de la partida','Leave the game')}</button></div>`;
+ root.appendChild(e);e.onclick=x=>{x.stopPropagation();const b=x.target.closest('button');if(!b)return;pop();if('si' in b.dataset)sigue();else{stopGame();lobby()}};e.querySelector('[data-si]').focus({preventScroll:true});return true}
+function back(){if(window.HSRank&&HSRank.close())return;if($('gmSheet').classList.contains('on')){sheet(false);return}if(PAUSA){sigue();return}if(cur){if(pausa())return;if(cur.back&&cur.back())return;stopGame();lobby();return}close()}
 function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent=H().bal?H().bal():(ST&&ST.points)||0}
 const MED=['','🥉','🥈','🥇'];
-let HP=0,HX=0,HL=0;/* HP: cuántas entradas de más hay en el historial para atajar el «atrás» del teléfono */
-function lobby(){stopGame();if(HP){const n=HP;HP=0;HX=1;try{history.go(-n)}catch(e){HX=0}}setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
+function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
  b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
   ${lg?`<p class="gm-note">${T('¡Cada partida suma tokens! Supera tu récord.','Every game adds tokens! Beat your record.')}</p>`
@@ -228,7 +232,7 @@ function spin(){if(!logged()){H().toast(t('Crea tu cuenta para girar la ruleta')
    btn.textContent=r.ticket?t('¡Ganaste 1 boleto! 🎟️'):T(`¡Ganaste ${r.coins} tokens!`,`You won ${r.coins} tokens!`);say(r.ticket?'prize':'coins');if(r.ticket)confetti();drawRecCards()},reduce?50:4300)}}
 
 /* ---------- jugar ---------- */
-function stopGame(){if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
+function stopGame(){PAUSA=0;const pz=$('gmPau');pz&&pz.remove();if(cur&&cur.stop)cur.stop();cur=null;GOLD=null;if(RETO){const R=RETO;RETO=null;rpc('reto_end',{run:R.run,score:0,lvl:0}).then(x=>document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}))).catch(()=>{})}RM=null;document.body.classList.remove('gmPlay','gmRuta');const p=$('gmPlay');if(p){p.innerHTML='';p.classList.remove('on')}if(root)$('gmBody').hidden=false}
 function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){nick(()=>play(g));return}stopGame();sheet(false);setTop(t(G.name));$('gmBody').hidden=true;const p=$('gmPlay');p.classList.remove('in');p.classList.add('on');void p.offsetWidth;p.classList.add('in');document.body.classList.add('gmPlay');
  if(RMNEXT){RM=RMNEXT.cfg;RETO={run:RMNEXT.run};RMNEXT=null}
  try{H().track('game_play',g)}catch(e){}
@@ -236,7 +240,6 @@ function play(g){const G=gById(g);if(!G)return;if(logged()&&ST&&!ST.has_nick){ni
 /* puente con js/ruta.js: carga el juego 3D al abrirlo y le presta sonido, servidor, resultado y boleto dorado */
 function Ruta(p,G){const VIEJA=rutaVieja();let real=null,dead=false;music(null);acx();document.body.classList.add('gmRuta');
  /* el gesto «atrás» del teléfono abre la pausa en vez de sacar de la app */
- if(!VIEJA){if(!HL){HL=1;addEventListener('popstate',()=>{if(HX){HX=0;return}if(!HP)return;HP--;if(cur&&cur.id==='ruta')back()})}/* tres de reserva, puestas con el toque: el teléfono salta las que se agregan sin tocar, y así varios «atrás» seguidos tampoco sacan */p.onpointerdown=()=>{if(cur&&cur.id==='ruta')try{while(HP<3){history.pushState({hsJuego:1},'');HP++}}catch(e){}}}
  const my={id:'ruta',stop(){dead=true;real&&real.stop();document.body.classList.remove('gmRuta')},pause(){real&&real.pause()},key(e){real&&real.key(e)},back(){return !!(real&&real.back())},get _g(){return real}};
  const fail=m=>{if(dead)return;dead=true;real&&real.stop();document.body.classList.remove('gmRuta');p.innerHTML=`<div class="gm-rmsg"><img src="${P}c_dizzy_h.webp" alt=""><b>${m||T('Tu teléfono no pudo abrir este juego en 3D','Your phone could not open this 3D game')}</b><p>${T('Podés jugar los otros mientras tanto.','You can play the other games meanwhile.')}</p><button type="button" class="gm-cta" data-r>${T('Reintentar','Try again')}</button><button type="button" class="gm-link" data-o>${t('Otros juegos')}</button></div>`;p.querySelector('[data-r]').onclick=()=>{pop();play('ruta')};p.querySelector('[data-o]').onclick=()=>{pop();lobby()}};
  const api={EN,T,rm:RM,reduce,sndOk,musOk,ac:acx,sx,buzz,confetti,rpc,fail,best:myBest,startRun,endRun,ranking:(g,lug)=>ranking(g,'all',lug),lobby:()=>lobby(),abierto:()=>!!(RUS&&RUS.on),capitulos:()=>(RUS&&RUS.chapters)||1,lugar:k=>{LUG=k;play('ruta')},toast:x=>H().toast&&H().toast(x),mute:()=>musToggle(),tap:()=>H().play&&H().play('tap'),sonido:()=>{const b=document.getElementById('sndBtn');b&&b.click();drawMus()},idioma:l=>H().setLang&&H().setLang(l),
@@ -386,7 +389,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   const im=img(P+(state==='dead'?'c_dizzy_h':S.flapT>0?'c_surprised_h':'c_happy_h')+'.webp'),s=72*u,rot=state==='ready'?0:Math.max(-.45,Math.min(1.1,S.vy/(700*u)));
   x.save();x.translate(S.bx,S.y);x.rotate(rot);if(S.flapT>0)x.scale(1.06,.94);if(ok(im))x.drawImage(im,-s/2,-s*.55,s,s);else{x.fillStyle='#cb194e';x.beginPath();x.arc(0,0,16*u,0,6.3);x.fill()}x.restore();
   x.restore()}
- function loop(ts){raf=requestAnimationFrame(loop);if(paused)return;const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
+ function loop(ts){raf=requestAnimationFrame(loop);if(paused||PAUSA)return;const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
  const down=e=>{if(e.target.closest('.gm-res,button'))return;e.preventDefault();flap()};
  p.addEventListener('pointerdown',down);
  const id=Math.random();reset();raf=requestAnimationFrame(loop);
@@ -430,12 +433,12 @@ function Atrapa(p,G){music('atrapa');vWarm(LVWARM);jxWarm(JXG.concat('gOuch'));c
   for(const it of S.items){if(it.gold){if(BO())BO().drawTicket(x,it.x,it.y,it.r*1.2,S.t);continue}x.save();x.translate(it.x,it.y);x.rotate(it.rot*.3);if(it.bad){x.font=`${it.r*1.8}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(it.k,0,0)}else{const im=img(P+it.k+'.webp');if(ok(im))x.drawImage(im,-it.r,-it.r,it.r*2,it.r*2)}x.restore()}
   const im=img(P+(S.hurt>0?'c_dizzy_h':'c_happy_h')+'.webp'),s=100*u;if(ok(im))x.drawImage(im,S.px-s/2,Hh*.84-s*.6,s,s);
   x.font=`900 ${22*u+6}px Nunito,system-ui`;x.textAlign='center';for(const f of S.fx){x.globalAlpha=Math.min(1,f.l*2);x.fillStyle='#fff';x.strokeStyle='#cb194e';x.lineWidth=4;x.strokeText(f.txt,f.x,f.y);x.fillText(f.txt,f.x,f.y)}x.globalAlpha=1}
- function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
+ function loop(ts){raf=requestAnimationFrame(loop);if(PAUSA)return;const dt=Math.min(.033,(ts-(last||ts))/1000);last=ts;step(dt);draw()}
  const mv=e=>{if(state!=='play')return;const r=cv.c.getBoundingClientRect();S.tx=Math.max(30,Math.min(cv.W-30,e.clientX-r.left))};
  p.addEventListener('pointermove',mv);p.addEventListener('pointerdown',mv);
  const id=Math.random();reset();pr.classList.add('off');raf=requestAnimationFrame(loop);
  pickLevel(p,'atrapa',l=>T(`meta ${ATL(l).goal}`,`goal ${ATL(l).goal}`),l=>ready(l));
- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointermove',mv);p.removeEventListener('pointerdown',mv);cv.done()},corre(d){S.end+=d;last=0},
   key(e){if(e.key==='ArrowLeft')S.tx=Math.max(30,S.tx-70);if(e.key==='ArrowRight')S.tx=Math.min(cv.W-30,S.tx+70);if((e.key===' '||e.key==='Enter')&&state==='ready'&&!p.querySelector('.gm-lvp')){e.preventDefault();go()}},
   _state:()=>({state,L,goal:S.cf.goal,score:S.score,items:S.items.map(i=>({x:i.x,y:i.y,bad:i.bad})),px:S.px,W:cv.W}),_move:v=>{S.tx=v},_go:go,_ready:ready}}
 
@@ -463,7 +466,7 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);jxWarm(JXG);let t0=0,iv=0,o
   const cols=NP<=8?4:NP<=10?5:6;w.style.setProperty('--cols',cols);w.style.maxWidth=cols*104+'px';
   w.innerHTML=d.map((c,i)=>`<button class="gm-mc" type="button" data-c="${c.id}" data-i="${i}" aria-label="${t('Carta')}" style="animation-delay:${i*18}ms"><span class="bk"><img src="img/logo.png" alt=""></span><span class="fr"><img src="${c.img}" alt=""><b>${esc(EN()?c.en:c.es)}</b></span></button>`).join('');
   q('#gmL').textContent=L;q('#gmN').textContent=NP;q('#gmMM').textContent=MM;q('#gmF').textContent=0;q('#gmM').textContent=0;q('#gmT').textContent=TL;q('#gmFact').classList.remove('on');
-  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria');goldCard();jx('gStart',{p:.7,gap:0})}
+  t0=performance.now();clearInterval(iv);iv=setInterval(()=>{if(PAUSA)return;const left=Math.max(0,Math.ceil(TL-(performance.now()-t0)/1000));const el=q('#gmT');el.textContent=left;el.parentElement.classList.toggle('warn',left<=10);if(left<=0&&state==='play')finish(false,'time')},250);startRun('memoria');goldCard();jx('gStart',{p:.7,gap:0})}
  /* carta dorada: aparece cuando el servidor dice que en esta partida hay boleto dorado */
  let goldIv=0;function goldCard(){clearInterval(goldIv);let n=0;goldIv=setInterval(()=>{if(++n>40||state!=='play')return clearInterval(goldIv);if(!(GOLD&&GOLD.g==='memoria'&&!GOLD.spawned))return;clearInterval(goldIv);GOLD.spawned=true;
   const cs=w.querySelectorAll('.gm-mc'),ref=cs[Math.floor(Math.random()*cs.length)];const g=document.createElement('button');g.type='button';g.className='gm-mc gm-gold';g.dataset.gold='1';g.setAttribute('aria-label',T('Carta dorada','Golden card'));
@@ -484,7 +487,7 @@ function Memoria(p,G){music('memoria');vWarm(LVWARM);jxWarm(JXG);let t0=0,iv=0,o
    result(G,res,()=>deal(nx),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T(`✅ Pasaste el nivel ${L}`,`✅ You beat level ${L}`):why==='time'?T(`⏱️ Se acabó el tiempo: repite el nivel ${L}`,`⏱️ Time is up: replay level ${L}`):T(`👆 Sin movimientos: repite el nivel ${L}`,`👆 Out of moves: replay level ${L}`)}</div>`,
     pass&&L<LVMAX.memoria?T(`Nivel ${nx}`,`Level ${nx}`):T(`Repetir nivel ${L}`,`Replay level ${L}`))},pass?700:900)}
  pickLevel(p,'memoria',l=>T(`${MEML[l][0]} parejas`,`${MEML[l][0]} pairs`),l=>deal(l));
- return {id,stop(){clearInterval(iv);clearInterval(goldIv)},_state:()=>({state,L,NP,TL,MM,found,miss,moves}),_deal:deal}}
+ return {id,stop(){clearInterval(iv);clearInterval(goldIv)},corre(d){t0+=d},_state:()=>({state,L,NP,TL,MM,found,miss,moves}),_deal:deal}}
 
 /* ===================== 4. TRIVIA HONDURAS ===================== */
 // Datos tomados solo de pagina-web/colmillin-ia/*.md (datos_generales y mas_destinos_fiestas_historia).
@@ -538,7 +541,7 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime
   w.innerHTML=`<div class="gm-tvh"><span>🏅 ${T('Nivel','Level')} ${L} · ${i+1}/${TVN}</span><span class="gm-tvok">${'●'.repeat(okN)}${'○'.repeat(Math.max(0,tvNeed(L)-okN))}</span><span class="gm-tvs">⭐ <b>${score}</b></span></div><div class="gm-timer"><i id="gtT"></i></div>
   <div class="gm-q"><img src="${P}c_point_h.webp" alt=""><p>${q.cat&&CATN[q.cat]?`<small>${CATN[q.cat][e]}</small>`:''}${esc(q.q[e])}</p></div>
   <div class="gm-opts">${q.o[e].map((o,k)=>`<button type="button" class="gm-op" data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="gm-ans" id="gtA"></div>`;
-  const TL=tvTL(L);tq=performance.now();clearInterval(tim);tim=setInterval(()=>{const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
+  const TL=tvTL(L);tq=performance.now();clearInterval(tim);tim=setInterval(()=>{if(PAUSA)return;const left=TL-(performance.now()-tq)/1000;const b=$('gtT');if(b)b.style.width=Math.max(0,left/TL*100)+'%';if(left<=0)pick(-1)},100);
   w.querySelectorAll('.gm-op').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
   if(L>=4&&Math.random()<(L>=8?.3:.15))setTimeout(()=>{if(state==='play'&&qs[i]===q&&!w.querySelector('.gm-op[disabled]'))jx('tvHard',{gap:4000})},600)}
  async function pick(k){if(state!=='play'||w.querySelector('.gm-op[disabled]'))return;clearInterval(tim);const q=qs[i],e=EN()?1:0,left=Math.max(0,tvTL(L)-(performance.now()-tq)/1000);
@@ -570,7 +573,7 @@ function Trivia(p,G){music('trivia');vWarm(LVWARM);jxWarm(['tvOk','tvNo','tvTime
   result(G,res,()=>level(L,true),`<div class="gm-lvinfo ${pass?'ok':'ko'}">${pass?T('🏆 ¡Terminaste todos los niveles!','🏆 You finished every level!'):T(`❌ Te faltaron respuestas para pasar el nivel ${L}. Vuelve a intentarlo con otras preguntas.`,`❌ Not enough right answers to pass level ${L}. Try again with other questions.`)}${passed?`<br>${T(`Niveles superados en esta partida: ${L0} a ${passed}`,`Levels beaten this game: ${L0} to ${passed}`)}`:''}</div>`,
    T(`Repetir nivel ${L}`,`Replay level ${L}`))}
  pickLevel(p,'trivia',l=>`${tvNeed(l)}/${TVN}`,l=>level(l,true));
- return {id,stop(){clearInterval(tim)},key(e){if(/^[1-4]$/.test(e.key)){const b=w.querySelectorAll('.gm-op')[+e.key-1];b&&b.click()}if(e.key==='Enter'){const n=$('gtN');n&&n.click()}},
+ return {id,stop(){clearInterval(tim)},corre(d){tq+=d},key(e){if(/^[1-4]$/.test(e.key)){const b=w.querySelectorAll('.gm-op')[+e.key-1];b&&b.click()}if(e.key==='Enter'){const n=$('gtN');n&&n.click()}},
   _state:()=>({state,i,L,score,okN,passed,ids:seenRun.slice()}),_qs:()=>qs}}
 
 /* ---------- arranque ---------- */
@@ -579,6 +582,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(RUTAQ)setTimeout(()=>open('ruta'),900);else if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={_cur:()=>cur,open,close,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
+window.HSGames={_cur:()=>cur,open,close,back,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
 boot();
 })();

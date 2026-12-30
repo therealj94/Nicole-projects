@@ -11,7 +11,7 @@
 .cz-stage{position:relative;flex:none;height:60vh;height:60dvh;min-height:300px;overflow:hidden;background:#5d5a57}
 .cz-cv{position:absolute;inset:0;display:block}
 .cz-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(8px + var(--t)) 10px 8px;background:linear-gradient(180deg,#000a,#0000)}
-.cz-ib{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid #ffffff30;background:#120c26cc;color:#fff;font:900 24px/1 Nunito,sans-serif;display:grid;place-items:center;padding:0 0 3px}
+.cz-ib{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff30;background:#120c26cc;color:#fff;font:900 24px/1 Nunito,sans-serif;display:grid;place-items:center;padding:0 0 3px}
 .cz-bal{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:42px;border-radius:99px;border:2px solid #ffffff30;background:#120c26cc;color:#fff;font:900 17px Nunito,sans-serif;padding:0 12px}
 .cz-bal .cz-i{width:24px;height:24px}.cz-bal i{width:1px;height:20px;background:#ffffff40;margin:0 6px}
 .cz-prize{position:absolute;left:50%;top:calc(60px + var(--t));z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:18px;

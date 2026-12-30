@@ -152,7 +152,7 @@ function maybeRoom(){if(list||ls.get(K_ROOM,0)||!document.body.classList.contain
 new MutationObserver(()=>{if(document.body.classList.contains('petOn'))maybeRoom()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 
 function bind(){const b=document.getElementById('tourBtn');if(b&&!b.dataset.tb){b.dataset.tb=1;b.addEventListener('click',()=>{sfx('tap');start('main')})}}
-window.HSTour={start:()=>start('main'),news:()=>start('news'),room:()=>start('room'),reset(){ls.set(K_MAIN,0);ls.set(K_ROOM,0)},get on(){return !!list}};
+window.HSTour={end:()=>end(true),start:()=>start('main'),news:()=>start('news'),room:()=>start('room'),reset(){ls.set(K_MAIN,0);ls.set(K_ROOM,0)},get on(){return !!list}};
 const boot=()=>{bind();if(!/[?&]notour\b/.test(location.search)){maybeMain();maybeNews()}if(document.body.classList.contains('petOn'))maybeRoom()};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
