@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v27 (`ca6ab46`, hs-v94): **no quedan fallos importantes abiertos que se vean en navegador; el botón atrás ya cierra solo lo último que se abrió. Falta probarla en un teléfono.** La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v28 (`2dbbb54`, hs-v95): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app.** La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,23 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 28, en vivo: Descargar app y cuenta 3-2-1 (30 de diciembre, UTC)
+
+Cada teléfono se imitó cambiando cómo se presenta el navegador; no son teléfonos reales y no se instaló nada.
+
+| Prueba | Resultado |
+|---|---|
+| Franja debajo de la barra a 360 y 390 de ancho; botón en la barra a 740, 820 y 1280 | Pasa: nada desborda y los botones miden 44 px o más |
+| Hoja de pasos en iPhone (Safari, Chrome), iPad (Safari), Android (Chrome, Samsung, Firefox) | Pasa: cada uno muestra sus pasos. No se comprobó que coincidan con el menú real |
+| Dentro de Instagram y TikTok (iPhone y Android) y Facebook (iPhone) | Pasa: manda a Safari o Chrome y "Copiar enlace" copia la dirección correcta |
+| Computadora | Pasa: el código QR se leyó y abre https://hondurassecreta.online/ |
+| ✕ de la franja | Pasa: no vuelve al recargar y reaparece pasados 3 días (fecha simulada) |
+| Instalador de Android simulado | Pasa: se abre una vez; si dice que no, la franja sigue; si acepta, desaparece |
+| Abierta ya como app (simulado) | Pasa: sin franja; el botón de Más lo avisa |
+| Atrás con la hoja abierta | Pasa: cierra solo la hoja, en los 13 casos |
+| Cuenta 3-2-1 al seguir en Vuelo, Atrapa y Ruta | Pasa: el juego queda quieto hasta terminar la cuenta; atrás durante la cuenta vuelve a la pausa |
+| Recorrido y hoja de cuenta que abren solos | Corregido: quedan protegidos al abrirse (M, 2 aperturas de cada uno) |
 
 ## Versión 27, en vivo: botón atrás (30 de diciembre, UTC)
 
@@ -107,8 +124,7 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
-| Detalle | Recorrido y hoja de cuenta que abren solos | Durante 0,15 a 0,35 s después de abrirse, atrás todavía saca de la página | R, v27: el recorrido, 1 con atrás a tiempo; M en 3 aperturas de cada uno | Juego | Avisado |
-| Detalle | Vuelo, al seguir después de la pausa | Arranca de golpe, sin cuenta atrás: sin tocar, la guara cae en poco más de un segundo | R, v27 | Juego | Avisado |
+| Detalle | Vuelo, al empezar | El cartel del lugar puede tapar a Colmillín un momento si vuela alto | V, v28 | Juego | Avisado |
 | Detalle | Hoja "Crear cuenta" | Colmillín sale con manos y dedos, contra la regla de dos alas sin manos | V, v26 | Juego: ponerla en la app | Imagen nueva lista y revisada a la vista (`ruta/m3d/foto/cuenta_sin_manos.jpg`), sin publicar |
 | Detalle | Guía de inicio, 12,8 s | "Tranqui: yo te enseño": "tranqui" puede sonar argentino o español; conviene "Tranquilo" u otra frase | Texto, v25; sin juzgar de oído | Audio | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
@@ -206,6 +222,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
 ## Prueba en el teléfono
+- Tocá "Descargar app" arriba y seguí los pasos. ¿Los botones están donde dice el dibujo? ¿Quedó Honduras Secreta con tus otras apps, y al abrirla ya no sale la franja?
 0. En la Sala de juegos tocá "Ranking". ¿Ves los seis juegos? Tocá el botón atrás del teléfono: ¿se cierra solo el ranking y seguís en la Sala? Empezá una partida de Memoria y tocá atrás: ¿se detiene y te pregunta?
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento": tocá "Ver el video" y después "Sí, siempre".
 2. La práctica entra sola. ¿Se entiende qué hacer en cada paso, sin que nadie te explique? Hacela también en Copán y La Mosquitia.
