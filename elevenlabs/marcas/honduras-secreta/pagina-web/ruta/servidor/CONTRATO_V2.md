@@ -190,3 +190,19 @@ Copán pide haber terminado Oak Ridge y "Capítulos abiertos" en 2; La Mosquitia
 
 ### Viaje seguido (`?ruta=todo`)
 Cada lugar es una partida normal: `ruta_race_start` al empezar y `ruta_race_end` al terminar, antes de abrir el siguiente. Repetir el viaje no paga otra vez. Un `ruta_race_end` repetido **no devuelve el mismo resultado**: responde el error "Esta partida ya terminó"; tratarlo como ya registrado y seguir. Empezar una partida nueva cierra la que estaba abierta, que ya no se puede cobrar.
+
+## Rankings (32_rankings.sql, en vivo)
+
+Todas funcionan sin cuenta. `per` = `all` | `week` | `day`; `n` hasta 50; una fila por persona. Formato común `{per, total, top:[{pos,nick,av,best,me,…}], me}`; `me` = `{pos,best,gap,nick,av,…}` aunque esté fuera de `top`, o `null` si no hay cuenta o marca. `gap` = lo que falta para pasar al de arriba (0 en el puesto 1).
+
+| Llamada | Argumentos | Extra en cada fila y en `me` |
+|---|---|---|
+| `ruta_race_board` | `m` `1-1`/`2-1`/`3-1`, `nivel` `todos`/`explorador`/`aventurero`/`leyenda`, `per` (por defecto `week`) | `lv`, `ms`, `score` (= `best`); arriba `name`, `above` |
+| `ruta_total_board` | `per` | `lugares`, `ms` total, `marcas:[{m,lv,best,ms}]`; arriba `de` (lugares abiertos) |
+| `cruza_board` | `nivel` `todos`/`facil`/`medio`/`hard`, `per` | `lv`, `title`, `frame`, `trophy`; `best` es el multiplicador (decimal) |
+| `game_board` | `g` `vuelo`/`atrapa`/`memoria`/`trivia`, `per` | — |
+
+- `per` = `day` en `ruta_race_board` solo vale para un lugar; en `cN` responde la semana.
+- El histórico de `game_board` y `game_record` ahora incluye las partidas en Modo Reto, como ya hacían semana y hoy.
+- Sin apodo se muestra `Jugador NNN`, nunca nombre real ni correo.
+- `fichas_board` y `ruta_race_board` por nivel responden igual que antes. Volver atrás: `antes_32.sql`.
