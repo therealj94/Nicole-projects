@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v31 (`a652237`, hs-v98), que incluye la v30 (`ee0f197`): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v32 (`d0c5d5f`, hs-v99): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -27,6 +27,18 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
 
+## Versión 32, en vivo: tres detalles de Vuelo (30 de diciembre, UTC)
+
+Español 360x640, inglés 740x360, sin cuenta.
+
+| Prueba | Resultado |
+|---|---|
+| Atrás durante un rescate | Corregido: abre la pausa; al seguir, el rescate continúa esperando el toque |
+| Título de Vuelo a 360 de ancho | Corregido: entra completo |
+| Globo de la partida anterior | Corregido: ya no tapa el cartel del lugar |
+| Letrero "¡Casi! Tocá para subir" | No tapa a Colmillín, en vertical ni de lado |
+| Botones de la Sala | Todos de 44 px o más |
+
 ## Versiones 30 y 31, en vivo: primera partida y bases (30 de diciembre, UTC)
 
 Español 360x640 y 390x844, inglés 740x360. Puntaje simulado, sin crear cuentas ni partidas.
@@ -38,7 +50,7 @@ Español 360x640 y 390x844, inglés 740x360. Puntaje simulado, sin crear cuentas
 | Final de lado | Corregido: los tres botones a la vista, con 0 y con puntos |
 | "Aplican bases" | Corregido: abre las bases completas y atrás vuelve a la portada |
 | "Iniciar sesión" | Corregido: el título cambia al pasar de crear cuenta a iniciar sesión |
-| Botones de Vuelo y del final | Corregido: 44 px o más. La Sala y ¡Cruzá! no se volvieron a medir |
+| Botones de Vuelo y del final | Corregido: 44 px o más. La Sala se midió en la v32 |
 | Cartel del lugar en Vuelo | Corregido: va sobre el suelo y no tapa a Colmillín |
 | Guía de inicio en español | El video publicado es el nuevo y su subtítulo dice "No te preocupés: yo te enseño". La voz no se juzgó de oído |
 
@@ -157,8 +169,7 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 |---|---|---|---|---|---|
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
 | Detalle | Bases del sorteo, en inglés | El título sale en inglés, pero todo el texto está en español | V, v31 | Coordinador: decidir si se traduce | Avisado |
-| Detalle | Vuelo, durante un rescate | Atrás no pregunta: vuelve directo a la Sala. Solo pasa con 0 puntos | R, v31 | Juego | Avisado |
-| Detalle | Vuelo a 360 de ancho | El título queda cortado ("Vuelo de Colmill…"); al volver a jugar, el globo de la partida anterior tapa un momento el cartel del lugar | V, v31 | Juego | Avisado |
+| Detalle | ¡Cruzá!, 360x640 | Menos de 44 px: apuestas 2, 10 y 25 de 36x36; aviso de práctica 33 de alto; saldo 42 | M, v32 | Juego | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
 | Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
