@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v32 (`d0c5d5f`, hs-v99): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v33 (`e9fdca2`, hs-v100): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,15 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 33, en vivo: ¡Cruzá! (30 de diciembre, UTC)
+
+Español 360x640 y 320x568, inglés 740x360, en modo práctica.
+
+| Prueba | Resultado |
+|---|---|
+| Botones de ¡Cruzá! antes de jugar y durante la partida | Corregido: todos de 44 px o más, enteros y sin nada encima |
+| Recorrido guiado de alguien que nunca lo vio | Corregido: no sale en 9 s dentro de ¡Cruzá! y aparece al volver a Inicio (visto en 360x640) |
 
 ## Versión 32, en vivo: tres detalles de Vuelo (30 de diciembre, UTC)
 
@@ -169,7 +178,7 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 |---|---|---|---|---|---|
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
 | Detalle | Bases del sorteo, en inglés | El título sale en inglés, pero todo el texto está en español | V, v31 | Coordinador: decidir si se traduce | Avisado |
-| Detalle | ¡Cruzá!, 360x640 | Menos de 44 px: apuestas 2, 10 y 25 de 36x36; aviso de práctica 33 de alto; saldo 42 | M, v32 | Juego | Avisado |
+| Detalle | Recorrido guiado a 320 de ancho | El botón "Siguiente" tapa parte de los puntos de avance | V, v33 | Juego | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
 | Detalle | La Mosquitia, horizontal | Los puntos rozan el aviso, y en `mos_noche` 4,5 s las plumas tapan "Por un pelito" | V | Juego | Avisado |
