@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v25 (`bff5dc5`, hs-v92): **nada atrapa ni saca a la persona y no quedan fallos importantes abiertos que se vean en navegador; falta probarla en un teléfono.** Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v26 (`8dc27e4`, hs-v93): **queda un fallo importante: en la Sala y en ¡Cruzá! el botón atrás del teléfono saca de la página, también con el ranking abierto. Dentro de Ruta Catracha no pasa. Falta probarla en un teléfono.** La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,21 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 26, en vivo: ranking único y Reducir movimiento (30 de diciembre, UTC)
+
+Español 360x640 y 360x780, inglés 740x360. Se leyeron las listas reales, sin sesión y sin escribir nada.
+
+| Prueba | Resultado |
+|---|---|
+| Sala, tarjeta Ranking; los 6 juegos con nombre, lugares, niveles y períodos | Pasa. Abre en Ruta, Total, Histórico; las listas salen en orden y las vacías lo explican |
+| Botón de ranking en Vuelo, Atrapa, Memoria, Trivia, arriba y en el menú de ¡Cruzá!, en el menú y el final de Ruta | Pasa: cada uno abre en su juego, y Ruta en su lugar, Todos, Histórico |
+| "Tu puesto" en el ranking, con respuestas simuladas (dentro y fuera de los 50 primeros) | Pasa; tocarlo lleva a la fila propia. El de las pantallas finales no se probó |
+| Sin conexión | Pasa: mensaje y "Reintentar", que vuelve a cargar |
+| Atrás del teléfono en Ruta (menú y final) y Escape | Pasa: cierra solo el ranking |
+| Atrás del teléfono en la Sala o ¡Cruzá! con el ranking abierto | **Falla**: sale de la página. R, 3 de 3 |
+| Reducir movimiento | Pasa: imagen quieta con voz y frase marcada, "Ver el video" y "Seguir"; pregunta una sola vez, respeta "Solo este" y "Sí, siempre", y lo recuerda al recargar. Opción en el menú vista en español |
+| Oak Ridge, Explorador, saltando escenas hasta el final | Pasa, cero pérdidas |
 
 ## Versión 25, en vivo: videos guía (30 de diciembre, UTC)
 
@@ -76,6 +91,10 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
+| Importante | Sala de juegos y ¡Cruzá!, con o sin ranking abierto | El botón atrás del teléfono sale de la página en vez de cerrar el ranking o volver. Por el código, igual en Vuelo, Atrapa, Memoria y Trivia, y desde antes de la v26 | R en Sala y ¡Cruzá!; C `js/juegos.js:239` solo atiende Ruta | Juego | Avisado |
+| Detalle | Ranking | Botones de menos de 44 px: período 36 de alto, lugar y nivel 40; en ¡Cruzá!, trofeo y menú 42x42 | M, v26 | Juego | Avisado |
+| Detalle | Horizontal 740x360 | El botón Ranking de Memoria queda cortado y hay que deslizar; "Toca para empezar" de la portada, también cortado | V, v26 | Juego | Avisado |
+| Detalle | Hoja "Crear cuenta" | Colmillín sale con manos y dedos, contra la regla de dos alas sin manos | V, v26 | Personajes | Avisado |
 | Detalle | Guía de inicio, 12,8 s | "Tranqui: yo te enseño": "tranqui" puede sonar argentino o español; conviene "Tranquilo" u otra frase | Texto, v25; sin juzgar de oído | Audio | Avisado |
 | Detalle | Las cuatro guías | Las tomas de juego llevan grabados el reloj, la pausa y "¡Ya casi!" a mitad de carrera; en 360x780 el reloj sale cortado y "Saltar" tapa parte | V, v25 | Montaje | Avisado |
 | Detalle | Al volver tras cerrar | "La vez pasada el juego se cerró a media partida / Copiar informe" sale aunque la persona haya cerrado a propósito | V, 390x844 | Juego | Avisado |
@@ -172,7 +191,8 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 | Ranking | Niveles, Semana / Histórico | Cambia la lista; sin servidor lo explica. Solo sale con el juego abierto a todos | con respuestas simuladas en el navegador; no prueba el servidor real |
 
 ## Prueba en el teléfono
-1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento".
+0. En la Sala de juegos tocá "Ranking". ¿Ves los seis juegos? Cerralo con la ×: por ahora no uses el botón atrás ahí, porque te saca de la página.
+1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento": tocá "Ver el video" y después "Sí, siempre".
 2. La práctica entra sola. ¿Se entiende qué hacer en cada paso, sin que nadie te explique? Hacela también en Copán y La Mosquitia.
 3. Jugá los tres lugares seguidos. Si te saca, tomá captura y anotá el lugar.
 4. Dejate atrapar una vez y tocá "Otra vez".
