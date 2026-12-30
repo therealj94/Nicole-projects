@@ -139,11 +139,11 @@ async function loadState(){try{ST=await rpc('game_state')}catch(e){ST=ST||null}r
 async function loadRec(){try{REC=await rpc('game_record',{g:'vuelo'})}catch(e){}drawRecCards();return REC}
 const localBest=g=>+(localStorage.getItem('hsg_best_'+g)||0);
 const myBest=g=>Math.max(localBest(g),ST&&ST.stats&&ST.stats[g]?ST.stats[g].best:0);
-function startRun(g){run=null;GOLD=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);goldRoll(g,RETO.run);return}if(!logged()){runP=Promise.resolve(null);return}
+function startRun(g){run=null;GOLD=null;if(RETO){run={run:RETO.run};runP=Promise.resolve(run);goldRoll(g,RETO.run);return}if(!logged()){if(g==='vuelo'&&window.HSEnt)HSEnt.ini();runP=Promise.resolve(null);return}
  runP=(g==='ruta'?rpc('ruta_start',{m:'inf'}):rpc('game_start',{g})).then(r=>{run=r;if(r&&r.run)goldRoll(g,r.run);return r}).catch(e=>{console.warn(e);return null})}
 async function endRun(g,score,lvl){const best0=myBest(g);
  if(RETO){const R=RETO;RETO=null;try{const x=await rpc('reto_end',{run:R.run,score,lvl:g==='ruta'?0:lvl||0});document.dispatchEvent(new CustomEvent('hs-reto',{detail:x}));if(x.ok&&g!=='trivia')goldClaim(R.run);else GOLD=null;return {ok:x.ok,score:x.score,best0,tokens:0,reto:x,_vk:x.win?'gRec':'gLose'}}catch(e){return {ok:false,score,best0,tokens:0,reto:{error:String(e.message||e)}}}}lvl=lvl||0;if(score>localBest(g))localStorage.setItem('hsg_best_'+g,score);if(lvl>localLvl(g))localStorage.setItem('hsg_lvl_'+g,lvl);
- if(!logged())return {ok:true,guest:true,score,tokens:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0};
+ if(!logged())return {ok:true,guest:true,score,tokens:0,best:Math.max(best0,score),new_record:score>best0&&best0>0,best0,inv:g==='vuelo'&&window.HSEnt?HSEnt.fin(score,lvl):null};
  const r=await runP;if(!r)return {ok:false,score,best0,offline:true};
  try{const x=await (g==='ruta'?rpc('ruta_end',{run:r.run,ok:false,stars:0,score,stats:{lvl}}):rpc('game_end',{run:r.run,score,lvl}));x.best0=best0;if(x.ok&&g!=='trivia')goldClaim(r.run);else if(g!=='trivia')GOLD=null;try{document.dispatchEvent(new CustomEvent('hs-game',{detail:{g,ok:!!x.ok,score:x.score}}))}catch(e){}if(x.points!=null)H().setPts(x.points);loadState();if(g==='vuelo')loadRec();return x}
  catch(e){return {ok:false,score,best0,err:String(e.message||e)}}}
@@ -171,6 +171,10 @@ function build(){root=document.createElement('div');root.id='gmRoot';root.classN
  document.body.appendChild(root);$('gmX').onclick=back;$('gmMus').onclick=e=>{e.stopPropagation();musToggle()};drawMus();
  addEventListener('keydown',e=>{if(!root.classList.contains('on'))return;if(e.key==='Escape'){e.preventDefault();back();return}if(cur&&cur.key&&!PAUSA)cur.key(e)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&CTA)cajaP();if(document.hidden&&cur&&cur.pause)cur.pause()})}
+/* primera partida de alguien nuevo: directo a Vuelo, sin pasar por la lista */
+let PRI=false;
+function primera(){if(!H()){setTimeout(primera,200);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');window.HSAtras&&HSAtras.pon();try{history.replaceState(null,'','#juegos')}catch(e){}
+ try{H().track('games_open','primera')}catch(e){}$('gmPts').textContent=H().bal?H().bal():0;warmSnd();PRI=true;play('vuelo');loadRuta();loadRec()}
 async function open(g){if(!H()){setTimeout(()=>open(g),300);return}if(!root)build();root.classList.add('on');document.body.classList.add('gmOn');window.HSAtras&&HSAtras.pon();
  try{history.replaceState(null,'','#juegos')}catch(e){}try{H().track('games_open',g||'')}catch(e){}
  warmSnd();lobby();await Promise.all([loadState(),loadRec(),loadRuta()]);if(!cur)lobby();if(g&&!cur)play(g)}
@@ -274,7 +278,8 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
   <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>🏆 ${T('Ranking','Ranking')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
  o.classList.add('on');
  o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>ranking(G.id));if(!res.guest&&res.ok&&window.HSRank)HSRank.puesto({g:G.id}).then(q=>{const b=o.querySelector('.gm-puesto');if(!b||!q)return;b.innerHTML=`${T('Tu puesto','Your place')}: <b>${q.pos}</b>${q.total?` ${T('de','of')} ${q.total}`:''} ›`;b.hidden=false});o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
- setTimeout(()=>{const b=o.querySelector('[data-again]');b&&b.focus({preventScroll:true})},60);
+ setTimeout(()=>{const b=o.querySelector('[data-gu],[data-again]');b&&b.focus({preventScroll:true})},60);
+ if(res.guest&&G.id==='vuelo'&&window.HSEnt)HSEnt.final(o,res,again);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
  const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(performance.now()-jxLast<4000))say0(k)};
  if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd')}
@@ -317,7 +322,7 @@ const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])retu
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
 function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
- const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap" id="gvT"><img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span><button type="button" class="gm-link hr-ac" data-rk>🏆 ${T('Ranking','Ranking')}</button></div>`);h.querySelector('[data-rk]').onclick=e=>{e.stopPropagation();pop();ranking('vuelo')};
+ const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap${PRI?' pri':''}" id="gvT">${PRI?`<img src="${P}c_happy_h.webp" alt=""><b>${T('Tocá la pantalla para volar','Tap the screen to fly')}</b><i class="dedo" aria-hidden="true">👆</i><i hidden data-rk></i>`:`<img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span><button type="button" class="gm-link hr-ac" data-rk>🏆 ${T('Ranking','Ranking')}</button>`}</div>`);PRI=false;h.querySelector('[data-rk]').onclick=e=>{e.stopPropagation();pop();ranking('vuelo')};
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
  function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}
@@ -398,7 +403,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
  const down=e=>{if(e.target.closest('.gm-res,button'))return;e.preventDefault();flap()};
  p.addEventListener('pointerdown',down);
  const id=Math.random();reset();raf=requestAnimationFrame(loop);
- return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},cuenta:1,pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again]').click()}else flap();e.preventDefault()}},
+ return {id,stop(){cancelAnimationFrame(raf);p.removeEventListener('pointerdown',down);cv.done()},cuenta:1,pause(){},key(e){if((e.code==='Space'||e.key===' '||e.key==='ArrowUp')&&!e.repeat){const r=p.querySelector('.gm-res.on');if(r){r.querySelector('[data-again],[data-ag]').click()}else flap();e.preventDefault()}},
   _state:()=>({state,zone:S.zone,score:S.score,y:S.y,obs:S.obs.map(o=>({x:o.x,w:o.w,gy:o.gy,g:o.g,bob:o.bob,passed:o.passed})),t:S.t,bx:S.bx,vy:S.vy,u:S.u,H:cv.H}),_flap:flap}}
 
 /* ===================== 2. ATRAPA LA BALEADA (10 niveles) ===================== */
@@ -587,6 +592,6 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
  if(RUTAQ)setTimeout(()=>open('ruta'),900);else if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
-window.HSGames={_cur:()=>cur,open,close,back,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
+window.HSGames={_cur:()=>cur,open,primera,close,back,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
 boot();
 })();

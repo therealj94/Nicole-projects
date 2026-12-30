@@ -384,3 +384,5 @@ Object.assign(window.HS_EN,{
 });
 /* 📲 descargar app (js/instalar.js) */
 Object.assign(window.HS_EN,{"📲 Descargar app":"📲 Get the app","Descargar app":"Get the app","Gratis, en tu pantalla de inicio":"Free, on your home screen","Ocultar por 3 días":"Hide for 3 days","En tu teléfono o computadora":"On your phone or computer"});
+/* 🚪 entrada (js/entrada.js) */
+Object.assign(window.HS_EN,{"Jugá gratis y participá por un viaje a Roatán":"Play free and enter for a trip to Roatán","▶ Jugar gratis":"▶ Play free","Ver intro":"Watch intro","Aplican bases. Jugar no garantiza premio.":"Rules apply. Playing does not guarantee a prize.","Apodo":"Nickname","Personaje y código de amigo":"Character and friend code","Así te verán en los récords. No uses tu nombre completo.":"This is how others see you in the rankings. Don’t use your full name."});
