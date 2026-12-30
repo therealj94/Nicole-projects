@@ -1,6 +1,5 @@
--- 33: guardar el Vuelo que alguien juega ANTES de crear cuenta. PREPARADO, SIN APLICAR: falta la aprobación de la usuaria.
+-- 33: guardar el Vuelo que alguien juega ANTES de crear cuenta. Aplicado en vivo el 30-dic-2026, aprobado por la usuaria.
 -- No toca game_start, game_end, premios ni probabilidades. Volver atrás: antes_33.sql
-do $$ begin raise exception 'SEGURO: borrar esta línea solo cuando esté aprobado'; end $$;
 
 create table public.guest_runs (
   ticket uuid primary key default gen_random_uuid(),
