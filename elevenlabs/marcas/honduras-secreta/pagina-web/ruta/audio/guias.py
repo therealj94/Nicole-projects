@@ -7,7 +7,7 @@ gui_ini_2|4.6|Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores.|I'm
 gui_ini_3|3.8|¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar.|Help me get them back! We'll surf, drive and fly.|cheerful, inviting
 gui_ini_4|2.0|Tranqui: yo te enseño.|Don't worry: I'll teach you.|warm, reassuring
 gui_oak_1|3.6|¡Don Guazalo se lleva el jade! Vamos a alcanzarlo.|Don Guazalo is taking the jade! Let's catch him.|friendly, excited
-gui_oak_2|2.2|Llevame con el dedo.|Move me with your finger.|friendly, clear
+gui_oak_2|2.2|Mové el dedo y yo te sigo.|Move me with your finger.|friendly, clear
 gui_oak_3|1.8|Tocá, ¡y salto!|Tap, and I jump!|friendly, playful
 gui_oak_4|3.8|Seguí la luz verde. Si se aleja mucho, perdemos.|Follow the green light. If it gets too far, we lose.|friendly, clear
 gui_cop_1|3.6|¡Aquí se maneja! Don Guazalo va adelante con el jade.|Time to drive! Don Guazalo is up ahead with the jade.|cheerful, excited
