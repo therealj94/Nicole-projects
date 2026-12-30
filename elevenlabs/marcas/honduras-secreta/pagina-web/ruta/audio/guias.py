@@ -5,7 +5,7 @@ d.SND=Path(sys.argv[1]); norm0=d.norm
 L="""gui_ini_1|3.8|¿Viste eso? ¡Ey, vos! Sí, a vos te hablo.|Did you see that? Hey, you! Yes, I'm talking to you.|playful, friendly, to a kid
 gui_ini_2|4.6|Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores.|I'm Colmillín. Without those pieces, Honduras loses its colors.|warm, friendly, a little worried
 gui_ini_3|3.8|¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar.|Help me get them back! We'll surf, drive and fly.|cheerful, inviting
-gui_ini_4|2.0|Tranqui: yo te enseño.|Don't worry: I'll teach you.|warm, reassuring
+gui_ini_4|2.6|No te preocupés: yo te enseño.|Don't worry: I'll teach you.|warm, reassuring
 gui_oak_1|3.6|¡Don Guazalo se lleva el jade! Vamos a alcanzarlo.|Don Guazalo is taking the jade! Let's catch him.|friendly, excited
 gui_oak_2|2.2|Mové el dedo y yo te sigo.|Move me with your finger.|friendly, clear
 gui_oak_3|1.8|Tocá, ¡y salto!|Tap, and I jump!|friendly, playful

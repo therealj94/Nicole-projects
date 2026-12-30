@@ -7,3 +7,5 @@ for q,(n,mx) in E.items():
     d.escribir(d.nivela(d.fundido(x-x.mean()),-16,.82),d.SND/f"{q}.mp3",64); print(q,n,f"x{k:.2f}")
 # gui_oak_2_es: "Llevame" se oía «Llévame» aun escrito Llevá-me/Lleváme (12 tomas); quedó "Mové el dedo y yo te sigo.", toma 3
 if (d.D/"lleva_mov_3.mp3").exists(): x=d.recorta(d.leer(d.D/"lleva_mov_3.mp3")); d.escribir(d.nivela(d.fundido(x-x.mean()),-16,.82),d.SND/"gui_oak_2_es.mp3",64)
+# gui_ini_4_es: "No te preocupés: yo te enseño.", toma 0 (el control "preocupes" se transcribe distinto)
+if (d.D/"preoc_ctls_0.mp3").exists(): x=d.recorta(d.leer(d.D/"preoc_ctls_0.mp3")); d.escribir(d.nivela(d.fundido(x-x.mean()),-16,.82),d.SND/"gui_ini_4_es.mp3",64)
