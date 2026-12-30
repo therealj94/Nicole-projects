@@ -41,3 +41,5 @@ body.regOn #sAcc{z-index:70}
 /* el cartel del lugar va sobre el suelo: nunca tapa a Colmillín ni los obstáculos */
 #gvZ{top:auto;bottom:calc(5px + var(--gm-bot));max-width:96%;padding:3px 14px 4px;border-width:1px;border-radius:14px;background:#000b}
 #gvZ b{font-size:18px}#gvZ small{font-size:12px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#intro .ent-w small{margin-top:2px}#entBa{display:inline-block;border:0;background:none;color:#fff;font:inherit;font-weight:900;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sBases{z-index:70}#bsX{white-space:pre-line;font-size:15px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}

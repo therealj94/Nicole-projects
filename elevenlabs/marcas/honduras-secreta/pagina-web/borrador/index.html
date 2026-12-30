@@ -600,7 +600,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
   <img src="img/logo_blanco.png" alt="Honduras Secreta">
   <p>Una aventura por los secretos de Honduras</p>
   <button class="btn sun tap" id="tapGo">▶ Toca para empezar</button>
-  <div class="ent-w"><h1>Jugá gratis y participá por un viaje a Roatán</h1><button class="btn sun" type="button" id="entGo">▶ Jugar gratis</button><div class="ent-l"><button type="button" id="entIn">Ver intro</button><button type="button" id="entLo">Iniciar sesión</button></div><small>Aplican bases. Jugar no garantiza premio.</small></div>
+  <div class="ent-w"><h1>Jugá gratis y participá por un viaje a Roatán</h1><button class="btn sun" type="button" id="entGo">▶ Jugar gratis</button><div class="ent-l"><button type="button" id="entIn">Ver intro</button><button type="button" id="entLo">Iniciar sesión</button></div><small><button type="button" id="entBa">Aplican bases</button><span>Jugar no garantiza premio.</span></small></div>
  </div>
  <button class="skip" id="skip">Saltar intro ›</button>
  <div class="reveal">
@@ -750,6 +750,13 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
  </section>
 </main>
 
+<!-- BASES DEL SORTEO: el texto vive en el servidor (prize_rules), el mismo que se ve en Premios -->
+<div class="sheet" id="sBases" role="dialog" aria-modal="true" aria-labelledby="bsT"><div class="box">
+ <button class="close" data-close aria-label="Cerrar">×</button>
+ <h2 id="bsT">Bases del sorteo</h2>
+ <div class="notr" id="bsX"></div>
+</div></div>
+
 <!-- CUENTA -->
 <div class="sheet" id="sAcc" role="dialog" aria-modal="true" aria-labelledby="aT"><div class="box">
  <button class="close" data-close aria-label="Cerrar">×</button>
@@ -884,7 +891,7 @@ section[data-v=turismo] .hero{min-height:clamp(300px,58vw,480px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/atras.js?v=2"></script><script src="js/i18n-en.js?v=14"></script>
+<script src="js/atras.js?v=2"></script><script src="js/i18n-en.js?v=15"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1013,7 +1020,8 @@ const trErr=m=>{m=String(m||'');return /Invalid login/i.test(m)?'Correo o contra
 let mode='new',av=AV[0];
 $('avs').innerHTML=AV.map((a,j)=>`<button type="button" data-a="${a}" aria-pressed="${j===0}" aria-label="${AVM[a][1]}"><span class="avc"><img src="${avImg(a)}" alt="" width="256" height="256" decoding="async"></span><b>${AVM[a][1]}</b></button>`).join('');
 $('avs').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;av=b.dataset.a;$('avs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
-$('seg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;
+let accT=null;function accTit(){const t=mode==='in'?['¡Hola de nuevo!','Entrá con tu correo y tu contraseña.']:accT||['¡Guarda tus premios!','Crea tu cuenta para no perder tus tokens, tu cacao y tus cupones.'];$('aT').textContent=t[0];$('aT').nextElementSibling.textContent=t[1]}
+$('seg').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;accTit();
  $('seg').classList.toggle('r',mode==='in');$('seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
  $('aPass').autocomplete=mode==='in'?'current-password':'new-password';$('newOnly').hidden=mode==='in';$('adultRow').hidden=$('aMas').hidden=mode==='in';$('forgot').hidden=mode!=='in';$('aGo').textContent=mode==='in'?'Entrar':'Crear mi cuenta';$('aErr').textContent='';$('aOk').textContent=''};
 $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value,err=$('aErr');err.textContent='';$('aOk').textContent='';
@@ -1466,6 +1474,10 @@ function pasa(){introDone=true;const n=!ls.get('entro',0);ls.set('entro',Date.no
  try{sessionStorage.setItem('hs_introSess','1')}catch(e){}window.HS_introEnd=Date.now();vid.pause();intro.classList.add('out');setTimeout(()=>{intro.style.display='none';intro.classList.remove('ent')},reduce?0:700);return n}
 $('entGo').onclick=()=>{play('tap');const va=/^#(?!turismo)./.test(location.hash)||/[?&](ruta|sello)=/.test(location.search),n=pasa();track('cover_play',n?'primera':'otra');
  if(n&&!va){let k=0;const t=()=>{if(window.HSGames)HSGames.primera();else if(k++<60)setTimeout(t,100)};t()}};
+async function bases(){track('bases_open','portada');openS('sBases');const x=$('bsX');if(x.dataset.ok)return;x.textContent=LANG==='en'?'Loading…':'Cargando…';
+ let t='';try{const {data}=await SB.from('prize_rules').select('body').eq('id',1).maybeSingle();t=data&&data.body||''}catch(e){}
+ if(t){x.textContent=t;x.dataset.ok=1}else x.textContent=LANG==='en'?'Could not load the rules. Check your connection and try again.':'No se pudieron cargar las bases. Revisá tu conexión e intentá otra vez.'}
+$('entBa').onclick=()=>{play('tap');bases()};
 $('entIn').onclick=()=>{track('cover_intro');$('tapGo').onclick()};
 $('entLo').onclick=()=>{play('tap');track('cover_login');pasa();openAcc();document.querySelector('#seg [data-m=in]').click()};
 window.HS_finIntro=()=>finishIntro();$('replay').onclick=()=>{introDone=false;intro.dataset.otra=1;intro.style.display='';intro.className='';intro.querySelectorAll('.burst').forEach(x=>x.remove());vid.hidden=true;scrollTo(0,0)};
@@ -1500,7 +1512,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropi
  navigator.serviceWorker.register('sw.js').then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!ocupado())r.update()}else cambia()})}).catch(()=>{})}
 
 /* ---------- puente para Mi Colmillín (js/mascota.js) ---------- */
-window.HS={SB,AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI89ye3Kkf8bfd1fjfYx_L4V_myusse1NWH4',
+window.HS={SB,accT(t){accT=t;accTit()},AGENT,VAPID:'BMgeKcZU5RaGxPZkXhZbpMBJuVR-ufruRvYWeoq2mf94C8WftJpkI89ye3Kkf8bfd1fjfYx_L4V_myusse1NWH4',
  get user(){return user},get prof(){return prof},get LANG(){return LANG},get SET(){return SET},
  esc,ls,toast,play,confetti,track,loadAI,openAcc,openS,closeAll,drawPts,hnDay,bal,sndOn:()=>sndOn,setLang:l=>setLang(l),
  setPts(n){if(user&&typeof n==='number'){srvPts=n;drawPts()}}};
@@ -1516,7 +1528,7 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 }
 </script>
 <link rel="stylesheet" href="css/instalar.css?v=1"><script src="js/instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="css/entrada.css?v=2"><script src="js/entrada.js?v=2" defer></script>
+<link rel="stylesheet" href="css/entrada.css?v=3"><script src="js/entrada.js?v=3" defer></script>
 <script src="js/voz.js?v=2" defer></script>
 <script src="js/respuestas.js?v=1" defer></script>
 <script src="js/tour.js?v=13" defer></script>
@@ -1524,8 +1536,8 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 <script src="js/boletos.js?v=2" defer></script>
 <link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=7" defer></script>
 <link rel="stylesheet" href="css/ranking.css?v=3"><script src="js/ranking.js?v=2" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=7"><script src="js/juegos.js?v=51" defer></script>
-<link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=12" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=8"><script src="js/juegos.js?v=52" defer></script>
+<link rel="stylesheet" href="css/cacao.css?v=8"><script src="js/cacao.js?v=12" defer></script>
 <link rel="stylesheet" href="css/cruza.css?v=2"><script src="js/cruza.js?v=4" defer></script>
 <link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>
 </body>
