@@ -6,7 +6,7 @@ import json, os, subprocess as sp, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from mano import mano, aro, estela
-A = os.path.dirname(os.path.abspath(__file__)) + '/'; W, H, FPS = 720, 1280, 30
+A = os.path.dirname(os.path.abspath(__file__)) + '/'; W, H, FPS, HR = 720, 1280, 30, 230
 HABLA = json.load(open(A + 'habla.json')); EDL = json.load(open(A + 'edl.json'))
 def ff(*a): sp.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
 def dur(f): return float(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
@@ -16,11 +16,17 @@ def lee(f, t0, n, vel=1., zoom=''):
     b = sp.check_output(['ffmpeg', '-v', 'error', '-ss', f'{t0:.4f}', '-i', f, '-vf', f'setpts=(PTS-STARTPTS)/{vel},fps={FPS},scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H}{zoom},tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     return np.frombuffer(b, np.uint8).reshape(-1, H, W, 3)
 def rotulo(t):
-    """Texto grande de 2 a 4 palabras, arriba: blanco con borde oscuro, sin caja."""
-    s = 84
-    while let(s).getlength(t) > W - 72: s -= 2
-    im = Image.new('RGBA', (W, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(im); o = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(o).text((W / 2, 85), t, font=let(s), fill=(0, 0, 0, 150), stroke_width=12, stroke_fill=(0, 0, 0, 150), anchor='mm')
-    im.alpha_composite(o.filter(ImageFilter.GaussianBlur(9))); d = ImageDraw.Draw(im); d.text((W / 2, 85), t, font=let(s), fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(16, 28, 44, 255), anchor='mm'); return im
+    """Texto grande de 2 a 4 palabras, arriba: blanco con borde oscuro, sin caja. Cabe en el 76 % central: en teléfonos altos se recortan los lados."""
+    M = W * .76 - 16; cabe = lambda L, s: max(let(s).getlength(x) for x in L) <= M; L = [t]; s = 80; p = t.split()
+    while not cabe(L, s): s -= 2
+    if s < 70 and len(p) > 1:                       # una sola línea quedaría chica: se parte donde queden más parejas
+        L = min(([' '.join(p[:k]), ' '.join(p[k:])] for k in range(1, len(p))), key=lambda q: max(let(80).getlength(x) for x in q)); s = 72
+        while not cabe(L, s): s -= 2
+    P = [(x, HR / 2 + (k - (len(L) - 1) / 2) * s * 1.02) for k, x in enumerate(L)]; im = Image.new('RGBA', (W, HR), (0, 0, 0, 0)); o = im.copy(); d = ImageDraw.Draw(o)
+    for x, y in P: d.text((W / 2, y), x, font=let(s), fill=(0, 0, 0, 150), stroke_width=12, stroke_fill=(0, 0, 0, 150), anchor='mm')
+    im.alpha_composite(o.filter(ImageFilter.GaussianBlur(9))); d = ImageDraw.Draw(im)
+    for x, y in P: d.text((W / 2, y), x, font=let(s), fill=(255, 255, 255, 255), stroke_width=5, stroke_fill=(16, 28, 44, 255), anchor='mm')
+    return im
 def pinta(f, t, seg, l, G):
     """Sobre un cuadro de juego: estela, mano, aro y texto. t: segundos dentro del tramo."""
     im = Image.fromarray(f).convert('RGBA'); D = seg['dur']
@@ -36,7 +42,7 @@ def pinta(f, t, seg, l, G):
     for r in seg.get('texto', []):
         a = suave((t - r.get('t0', .05)) / .15) * suave((r.get('t1', D) - t) / .12)
         if a > 0:
-            z = rotulo(r[l]); k = 1 + .16 * (1 - suave((t - r.get('t0', .05)) / .2)); z = z.resize((round(W * k), round(170 * k)), Image.BICUBIC); z.putalpha(z.getchannel('A').point(lambda v: round(v * a)))
+            z = rotulo(r[l]); k = 1 + .08 * (1 - suave((t - r.get('t0', .05)) / .2)); z = z.resize((round(W * k), round(HR * k)), Image.BICUBIC); z.putalpha(z.getchannel('A').point(lambda v: round(v * a)))
             c = Image.new('RGBA', im.size, (0, 0, 0, 0)); c.paste(z, (round((W - z.width) / 2), round(r.get('y', .2) * H - z.height / 2))); im.alpha_composite(c)
     return np.asarray(im.convert('RGB'))
 def hacer(v, l, TOM, JUE, SND, OUT, TOQ):
