@@ -1191,5 +1191,181 @@
  "mos_paso": {
   "dur": 10.4,
   "subs": []
+ },
+ "guia_inicio": {
+  "dur": 15.37,
+  "dur_en": 15.4,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.57,
+    "es": "¿Viste eso? ¡Ey, vos! Sí, a vos te hablo.",
+    "en": "Did you see that? Hey, you! Yes, I'm talking to you.",
+    "t0_en": 0.3,
+    "t1_en": 3.3
+   },
+   {
+    "t0": 3.92,
+    "t1": 7.73,
+    "es": "Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores.",
+    "en": "I'm Colmillín. Without those pieces, Honduras loses its colors.",
+    "t0_en": 3.65,
+    "t1_en": 8.15
+   },
+   {
+    "t0": 8.13,
+    "t1": 11.89,
+    "es": "¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar.",
+    "en": "Help me get them back! We'll surf, drive and fly.",
+    "t0_en": 8.55,
+    "t1_en": 11.84
+   },
+   {
+    "t0": 12.83,
+    "t1": 14.47,
+    "es": "Tranqui: yo te enseño.",
+    "en": "Don't worry: I'll teach you.",
+    "t0_en": 13.25,
+    "t1_en": 14.66
+   }
+  ]
+ },
+ "guia_oak": {
+  "dur": 14.83,
+  "dur_en": 15.23,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.33,
+    "es": "¡Don Guazalo se lleva el jade! Vamos a alcanzarlo.",
+    "en": "Don Guazalo is taking the jade! Let's catch him.",
+    "t0_en": 0.3,
+    "t1_en": 3.46
+   },
+   {
+    "t0": 3.78,
+    "t1": 5.77,
+    "es": "Mové el dedo y yo te sigo.",
+    "en": "Move me with your finger.",
+    "t0_en": 3.91,
+    "t1_en": 5.9
+   },
+   {
+    "t0": 6.68,
+    "t1": 8.27,
+    "es": "Tocá, ¡y salto!",
+    "en": "Tap, and I jump!",
+    "t0_en": 6.81,
+    "t1_en": 8.48
+   },
+   {
+    "t0": 8.98,
+    "t1": 12.14,
+    "es": "Seguí la luz verde. Si se aleja mucho, perdemos.",
+    "en": "Follow the green light. If it gets too far, we lose.",
+    "t0_en": 9.11,
+    "t1_en": 12.64
+   },
+   {
+    "t0": 12.89,
+    "t1": 14.38,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 13.39,
+    "t1_en": 14.77
+   }
+  ]
+ },
+ "guia_copan": {
+  "dur": 15.2,
+  "dur_en": 15.47,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.41,
+    "es": "¡Aquí se maneja! Don Guazalo va adelante con el jade.",
+    "en": "Time to drive! Don Guazalo is up ahead with the jade.",
+    "t0_en": 0.3,
+    "t1_en": 3.36
+   },
+   {
+    "t0": 3.86,
+    "t1": 6.08,
+    "es": "Llevá el dedo a los lados y manejás.",
+    "en": "Slide your finger side to side to steer.",
+    "t0_en": 3.81,
+    "t1_en": 5.95
+   },
+   {
+    "t0": 6.76,
+    "t1": 8.98,
+    "es": "Tocá, ¡y saltamos los charcos!",
+    "en": "Tap, and we jump over puddles!",
+    "t0_en": 6.71,
+    "t1_en": 8.93
+   },
+   {
+    "t0": 9.43,
+    "t1": 12.54,
+    "es": "Seguí la luz verde. Si se aleja mucho, perdemos.",
+    "en": "Follow the green light. If it gets too far, we lose.",
+    "t0_en": 9.38,
+    "t1_en": 12.88
+   },
+   {
+    "t0": 13.29,
+    "t1": 14.78,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 13.63,
+    "t1_en": 15.01
+   }
+  ]
+ },
+ "guia_mosquitia": {
+  "dur": 16.33,
+  "dur_en": 15.9,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.54,
+    "es": "Él es Apawsa. ¡Llevémoslo a la casa de Nely!",
+    "en": "This is Apawsa. Let's take him to Nely's house!",
+    "t0_en": 0.3,
+    "t1_en": 3.02
+   },
+   {
+    "t0": 4.29,
+    "t1": 6.95,
+    "es": "Él silba lo que viene. Repetilo con el dedo.",
+    "en": "He whistles what's coming. Repeat it with your finger.",
+    "t0_en": 3.77,
+    "t1_en": 6.93
+   },
+   {
+    "t0": 7.4,
+    "t1": 10.83,
+    "es": "¿Arriba? ¡Saltamos! … ¿Abajo? ¡Nos agachamos!",
+    "en": "Up? We jump! … Down? We duck!",
+    "t0_en": 7.38,
+    "t1_en": 10.33
+   },
+   {
+    "t0": 11.48,
+    "t1": 13.7,
+    "es": "Si no le contestás, pierde color.",
+    "en": "If you don't answer him, he loses his color.",
+    "t0_en": 10.98,
+    "t1_en": 13.33
+   },
+   {
+    "t0": 14.45,
+    "t1": 15.93,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 14.08,
+    "t1_en": 15.47
+   }
+  ]
  }
 }
