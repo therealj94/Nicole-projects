@@ -36,7 +36,7 @@ Cuadros: `guias/guia_*.jpg`. Las tomas de juego son reales, con la mano animada 
 | guia_inicio (15,37 s) | 0–3,8 | Muelle de la feria: se voltea y mira a la cámara | ¿Viste eso? ¡Ey, vos! Sí, a vos te hablo. | Did you see that? Hey, you! Yes, I’m talking to you. | |
 | | 3,8–8,2 | Sigue, más serio | Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores. | I’m Colmillín. Without those pieces, Honduras loses its colors. | |
 | | 8,2–12 | Tomas reales cortas: tabla, mototaxi, vuelo | ¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar. | Help me get them back! We’ll surf, drive and fly. | SURFEÁ · MANEJÁ · VOLÁ / SURF · DRIVE · FLY |
-| | 12–14 | Vuelve a él, guiña un ojo | Tranqui: yo te enseño. | Don’t worry: I’ll teach you. | |
+| | 12–14 | Vuelve a él, guiña un ojo | No te preocupés: yo te enseño. | Don’t worry: I’ll teach you. | |
 | guia_oak (14,83 s) | 0–3,6 | Sobre la tabla, en Oak Ridge | ¡Don Guazalo se lleva el jade! Vamos a alcanzarlo. | Don Guazalo is taking the jade! Let’s catch him. | |
 | | 3,6–5,9 | Juego: la mano va de lado a lado y la tabla la sigue | Mové el dedo y yo te sigo. | Move me with your finger. | MOVÉ EL DEDO / MOVE YOUR FINGER |
 | | 5,9–7,8 | Juego: la mano toca una vez y salta | Tocá, ¡y salto! | Tap, and I jump! | TOCÁ PARA SALTAR / TAP TO JUMP |

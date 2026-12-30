@@ -15,9 +15,9 @@ def suave(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def lee(f, t0, n, vel=1., zoom=''):
     b = sp.check_output(['ffmpeg', '-v', 'error', '-ss', f'{t0:.4f}', '-i', f, '-vf', f'setpts=(PTS-STARTPTS)/{vel},fps={FPS},scale={W}:{H}:flags=lanczos:force_original_aspect_ratio=increase,crop={W}:{H}{zoom},tpad=stop_mode=clone:stop_duration=2', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     return np.frombuffer(b, np.uint8).reshape(-1, H, W, 3)
-def rotulo(t):
+def rotulo(t, s=80):
     """Texto grande de 2 a 4 palabras, arriba: blanco con borde oscuro, sin caja. Cabe en el 76 % central: en teléfonos altos se recortan los lados."""
-    M = W * .76 - 16; cabe = lambda L, s: max(let(s).getlength(x) for x in L) <= M; L = [t]; s = 80; p = t.split()
+    M = W * .76 - 16; cabe = lambda L, s: max(let(s).getlength(x) for x in L) <= M; L = [t]; p = t.split()
     while not cabe(L, s): s -= 2
     if s < 70 and len(p) > 1:                       # una sola línea quedaría chica: se parte donde queden más parejas
         L = min(([' '.join(p[:k]), ' '.join(p[k:])] for k in range(1, len(p))), key=lambda q: max(let(80).getlength(x) for x in q)); s = 72
@@ -42,7 +42,7 @@ def pinta(f, t, seg, l, G):
     for r in seg.get('texto', []):
         a = suave((t - r.get('t0', .05)) / .15) * suave((r.get('t1', D) - t) / .12)
         if a > 0:
-            z = rotulo(r[l]); k = 1 + .08 * (1 - suave((t - r.get('t0', .05)) / .2)); z = z.resize((round(W * k), round(HR * k)), Image.BICUBIC); z.putalpha(z.getchannel('A').point(lambda v: round(v * a)))
+            z = rotulo(r[l], r.get('s', 80)); k = 1 + r.get('pop', .08) * (1 - suave((t - r.get('t0', .05)) / .2)); z = z.resize((round(W * k), round(HR * k)), Image.BICUBIC); z.putalpha(z.getchannel('A').point(lambda v: round(v * a)))
             c = Image.new('RGBA', im.size, (0, 0, 0, 0)); c.paste(z, (round((W - z.width) / 2), round(r.get('y', .2) * H - z.height / 2))); im.alpha_composite(c)
     return np.asarray(im.convert('RGB'))
 def hacer(v, l, TOM, JUE, SND, OUT, TOQ):
@@ -52,8 +52,11 @@ def hacer(v, l, TOM, JUE, SND, OUT, TOQ):
     t = 0.; voz = []; fx = []; n0 = 0; ant = None
     for seg in E['tramos']:
         if 'habla' in seg:                          # frases i..j de la toma hablada
-            i, j = seg['habla']; a = max(0, f[i][1] - seg.get('antes', .3)); b = min(h['dur'], f[j][1] + f[j][2] + seg.get('despues', .2)); D = b - a
-            voz += [(f[k][0], t + f[k][1] - a) for k in range(i, j + 1)]; n = round((t + D) * FPS) - n0; F = lee(f'{TOM}/{v}_{l}.mp4', a, n)
+            i, j = seg['habla']; K = f'{v}_{l}'; dt = h['dur']
+            fin = seg.get('despues', .2)
+            if l in seg.get('toma', {}): K, u, dt, fin = seg['toma'][l]; f[i][1] = u     # este tramo sale de otra toma: [archivo, segundo en que empieza la frase, duración, cola]
+            a = max(0, f[i][1] - seg.get('antes', .3)); b = min(dt, f[j][1] + f[j][2] + fin); D = b - a
+            voz += [(f[k][0], t + f[k][1] - a) for k in range(i, j + 1)]; n = round((t + D) * FPS) - n0; F = lee(f'{TOM}/{K}.mp4', a, n)
         else:
             dv = dur(f'{A}voz/{seg["voz"]}_{l}.mp3') if seg.get('voz') else 0; D = max(seg.get('min', 0), seg.get('vt', .2) + dv + seg.get('cola', .25)) if not seg.get('fijo') else seg['fijo']; seg['dur'] = D
             if seg.get('voz'): voz.append((seg['voz'], t + seg.get('vt', .2)))

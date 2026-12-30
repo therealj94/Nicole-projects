@@ -29,7 +29,9 @@
       "texto": [
        {
         "es": "SURFEÁ",
-        "en": "SURF"
+        "en": "SURF",
+        "s": 84,
+        "pop": 0.16
        }
       ],
       "sin_mano": 1,
@@ -44,7 +46,9 @@
       "texto": [
        {
         "es": "MANEJÁ",
-        "en": "DRIVE"
+        "en": "DRIVE",
+        "s": 84,
+        "pop": 0.16
        }
       ],
       "sin_mano": 1,
@@ -59,7 +63,9 @@
       "texto": [
        {
         "es": "VOLÁ",
-        "en": "FLY"
+        "en": "FLY",
+        "s": 84,
+        "pop": 0.16
        }
       ],
       "sin_mano": 1,
@@ -73,7 +79,15 @@
      2
     ],
     "antes": 0.35,
-    "despues": 0.9
+    "despues": 0.9,
+    "toma": {
+     "es": [
+      "inicio_fin_es",
+      0.5,
+      4,
+      1.2
+     ]
+    }
    }
   ]
  },
