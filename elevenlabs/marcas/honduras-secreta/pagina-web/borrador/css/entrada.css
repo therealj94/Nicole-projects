@@ -38,3 +38,6 @@ body.regOn #sAcc{z-index:70}
 .gm-tap.pri{top:70%}@media(orientation:landscape){.gm-tap.pri{top:60%;left:66%}.gm-tap.pri .dedo{font-size:32px}}
 #newOnly[hidden],#aMas[hidden],#adultRow[hidden]{display:none}
 .gm-play:has(.gm-res.on [data-ma])~.gm-say{display:none}
+/* el cartel del lugar va sobre el suelo: nunca tapa a Colmillín ni los obstáculos */
+#gvZ{top:auto;bottom:calc(5px + var(--gm-bot));max-width:96%;padding:3px 14px 4px;border-width:1px;border-radius:14px;background:#000b}
+#gvZ b{font-size:18px}#gvZ small{font-size:12px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

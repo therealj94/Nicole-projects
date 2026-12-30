@@ -78,7 +78,7 @@ let GV=null;fetch('snd/juegos/voz/manifest.json').then(r=>r.ok?r.json():null).th
 const vFile=k=>GV&&GV[k]?GV[k][EN()?'en':'es']:null;
 function vWarm(keys){if(!acx())return;keys.forEach(k=>{const f=vFile(k);f&&loadBuf(f)})}
 const lvKey=n=>n>=2&&n<=10?'l'+n:'lv';
-function gsay(k,w){try{if(!GV||!GV[k])return;const wt=jxUntil-performance.now();if(wt>0&&!w&&wt<3500){setTimeout(()=>gsay(k,1),wt+80);return}const l=GV[k],f=vFile(k);bubble(EN()?l.en_txt:l.es_txt);if(!sndOk())return;const C=ACX;
+function gsay(k,w){try{if(!GV||!GV[k])return;const wt=jxUntil-performance.now();if(wt>0&&!w&&wt<3500){setTimeout(()=>gsay(k,1),wt+80);return}const l=GV[k],f=vFile(k);/* los lugares de Vuelo ya salen escritos en su cartel */if(!/^z\d/.test(k))bubble(EN()?l.en_txt:l.es_txt);if(!sndOk())return;const C=ACX;
  if(!(C&&C.state==='running'&&BUF[f])){loadBuf(f);return}
  const src=C.createBufferSource(),g=C.createGain();src.buffer=BUF[f];g.gain.value=1;src.connect(g);g.connect(C.destination);src.start();
  jxUntil=Math.max(jxUntil,performance.now()+BUF[f].duration*1000+200);
@@ -322,7 +322,7 @@ const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])retu
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
 function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
- const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap${PRI?' pri':''}" id="gvT">${PRI?`<img src="${P}c_happy_h.webp" alt=""><b>${T('Tocá la pantalla para volar','Tap the screen to fly')}</b><i class="dedo" aria-hidden="true">👆</i><i hidden data-rk></i>`:`<img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span><button type="button" class="gm-link hr-ac" data-rk>🏆 ${T('Ranking','Ranking')}</button>`}</div>`);PRI=false;h.querySelector('[data-rk]').onclick=e=>{e.stopPropagation();pop();ranking('vuelo')};
+ const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap${PRI?' pri':''}" id="gvT">${PRI?`<img src="${P}c_happy_h.webp" alt=""><b>${T('Tocá la pantalla para volar','Tap the screen to fly')}</b><i class="dedo" aria-hidden="true">👆</i><i hidden data-rk></i>`:`<img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span><button type="button" class="gm-link hr-ac" data-rk>🏆 ${T('Ranking','Ranking')}</button>`}</div>`);let resc=PRI?2:0,resT=0,resA=null;PRI=false;h.querySelector('[data-rk]').onclick=e=>{e.stopPropagation();pop();ranking('vuelo')};
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
  function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}
@@ -337,9 +337,12 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   const ob={x:cv.W+40*u,w,gy:mid,g,type:z.ob,passed:false,idx:S.obs.length?S.obs[S.obs.length-1].idx+1:(S.cnt=(S.cnt||0)+1),bob:S.zone>=3&&Math.random()<Math.min(.5,.1+S.zone*.045)?Math.random()*6.28:null};
   ob.idx=S.cnt=(S.cnt||0)+1;S.obs.push(ob);
   if(Math.random()<.75)S.items.push({x:ob.x+ob.w/2+spacing()/2,y:mid+(Math.random()-.5)*g*.4,k:Math.random()<.22?'mango':'coin',r:15*u,got:false})}
- function flap(){if(state==='dead')return;if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(S.zone)}
+ /* primera partida sin cuenta: hasta 2 rescates, solo antes del primer punto. Rebota, se detiene y espera un toque; el obstáculo queda otra vez adelante */
+ function rescate(){resc--;state='rescate';resT=performance.now();S.shake=8;S.flapT=0;buzz([30,30,30]);sx('tail_ouch',.6);const nx=S.obs.find(o=>o.x+o.w>S.bx-30*S.u);resA={y0:S.y,y1:nx?Math.max(cv.H*.25,Math.min(cv.H*.62,nx.gy)):cv.H*.42,dx:nx?Math.max(0,S.bx+230*S.u-nx.x):0,k:0};
+  tap.classList.add('pri');tap.innerHTML=`<b>${T('¡Casi! Tocá para subir','So close! Tap to go up')}</b><i class="dedo" aria-hidden="true">👆</i>`;tap.classList.remove('off');try{H().track('guest_rescue',2-resc)}catch(e){}}
+ function flap(){if(state==='dead')return;if(state==='rescate'){if(performance.now()-resT<650)return;state='play';tap.classList.add('off')}if(state==='ready'){state='play';tap.classList.add('off');startRun('vuelo');banner(S.zone)}
   S.vy=-500*S.u;S.flapT=.18;sx('wing',.55);for(let i=0;i<4;i++)S.parts.push({x:S.bx-14*S.u,y:S.y+10*S.u,vx:-60-Math.random()*80,vy:40+Math.random()*60,l:.45,c:'#fff'})}
- async function die(){if(state!=='play')return;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);jx('gCrash',{p:.7,gap:0});
+ async function die(){if(state!=='play')return;if(resc>0&&S.score===0)return rescate();resc=0;state='dead';dead=performance.now();S.shake=14;sx('ball_hit',.9);sx('tail_ouch',.7);buzz([40,30,60]);jx('gCrash',{p:.7,gap:0});
   const sc=S.score,zr=S.zone+1;const res=await endRun('vuelo',sc,zr);if(!cur||cur.id!==id)return;
   setTimeout(()=>{if(!cur||cur.id!==id)return;const z=ZONES[zr-1];result(G,res,again,`<div class="gm-lvinfo">📍 ${esc(EN()?z.en:z.es)} · ${T(`zona ${zr} de ${ZONES.length}`,`zone ${zr} of ${ZONES.length}`)}</div>`)},Math.max(0,550-(performance.now()-dead)))}
  function again(){reset();state='ready';tap.classList.remove('off');flap()}
@@ -350,6 +353,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}S.parts=S.parts.filter(q=>q.l>0);
   if(!S.pre){S.pre=ZONES.every(z=>bgTile(z.bg,cv.H))} /* prepara los fondos antes de que hagan falta: sin tirones al cambiar de zona */
   if(state==='ready'){S.y=cv.H*.42+Math.sin(S.t*3)*10*S.u;S.dist+=60*S.u*dt;return}
+  if(state==='rescate'){const a=resA,k0=a.k;a.k=Math.min(1,a.k+dt/.5);const e=k=>1-(1-k)**3,d=(e(a.k)-e(k0))*a.dx;for(const o of S.obs)o.x+=d;for(const it of S.items)it.x+=d;S.next+=d;S.vy=0;S.y=a.y0+(a.y1-a.y0)*e(a.k)+(a.k<1?0:Math.sin(S.t*3)*6*S.u);return}
   S.vy=Math.min(S.vy+1500*S.u*dt,720*S.u);S.y+=S.vy*dt;
   if(state==='dead'){if(S.y>cv.H+60)S.y=cv.H+60;return}
   const v=spd()*dt;S.dist+=v;S.next-=v;if(S.next<=0){spawn();S.next=spacing()}

@@ -1031,7 +1031,7 @@ $('fAcc').onsubmit=async e=>{e.preventDefault();const mail=$('aMail').value.trim
    const {data,error}=await SB.auth.signUp({email:mail,password:pass,options:{data:{name,avatar:av,country},emailRedirectTo:location.origin+location.pathname+(rf?'?ref='+rf:'')}});
    if(error)throw error;
    if(data.user&&Array.isArray(data.user.identities)&&!data.user.identities.length)return err.textContent='Ese correo ya tiene cuenta. Inicia sesión.';
-   track('signup');
+   track('signup',window.HSEnt&&HSEnt.origen());
    if(!data.session){$('aOk').textContent=`¡Casi listo! Te enviamos un correo a ${mail}. Ábrelo para activar la cuenta y luego inicia sesión aquí.`;play('coin');return}
    justIn=`¡Bienvenido, ${name}! Tus tokens ya están guardados`;
   }else{justIn='¡Hola de nuevo!';const {error}=await SB.auth.signInWithPassword({email:mail,password:pass});if(error){justIn=null;throw error}track('login')}
@@ -1459,15 +1459,15 @@ if((introSess||refLink)&&!location.hash.includes('intro')){introDone=true;intro.
 $('skip').onclick=()=>{try{A.intro.pause()}catch(e){}track('intro_skip');finishIntro()};
 /* 🚪 sin cuenta: portada con «Jugar gratis»; la primera vez va directo a una partida de Vuelo (js/entrada.js) */
 const conCuenta=(()=>{try{return Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))}catch(e){return false}})();window.HS_nuevo=!conCuenta||!!ls.get('entro',0);
-if(!introDone&&!conCuenta){intro.classList.add('ent');track('entrada_ver')}
+if(!introDone&&!conCuenta){intro.classList.add('ent');track('cover_show')}
 /* quien llega invitado tiene su propia bienvenida (js/invitar.js): tampoco se le abre el recorrido solo */
 if(refLink&&!conCuenta){ls.set('tourDone_v3',ls.get('tourDone_v3',0)||Date.now());ls.set('tourNews_bol1',ls.get('tourNews_bol1',0)||Date.now())}
 function pasa(){introDone=true;const n=!ls.get('entro',0);ls.set('entro',Date.now());ls.set('introSeen',Date.now());ls.set('askedAcc',true);ls.set('tourDone_v3',ls.get('tourDone_v3',0)||Date.now());ls.set('tourNews_bol1',ls.get('tourNews_bol1',0)||Date.now());
  try{sessionStorage.setItem('hs_introSess','1')}catch(e){}window.HS_introEnd=Date.now();vid.pause();intro.classList.add('out');setTimeout(()=>{intro.style.display='none';intro.classList.remove('ent')},reduce?0:700);return n}
-$('entGo').onclick=()=>{play('tap');const va=/^#(?!turismo)./.test(location.hash)||/[?&](ruta|sello)=/.test(location.search),n=pasa();track('entrada_jugar',n?'primera':'otra');
+$('entGo').onclick=()=>{play('tap');const va=/^#(?!turismo)./.test(location.hash)||/[?&](ruta|sello)=/.test(location.search),n=pasa();track('cover_play',n?'primera':'otra');
  if(n&&!va){let k=0;const t=()=>{if(window.HSGames)HSGames.primera();else if(k++<60)setTimeout(t,100)};t()}};
-$('entIn').onclick=()=>{track('entrada_intro');$('tapGo').onclick()};
-$('entLo').onclick=()=>{play('tap');track('entrada_login');pasa();openAcc();document.querySelector('#seg [data-m=in]').click()};
+$('entIn').onclick=()=>{track('cover_intro');$('tapGo').onclick()};
+$('entLo').onclick=()=>{play('tap');track('cover_login');pasa();openAcc();document.querySelector('#seg [data-m=in]').click()};
 window.HS_finIntro=()=>finishIntro();$('replay').onclick=()=>{introDone=false;intro.dataset.otra=1;intro.style.display='';intro.className='';intro.querySelectorAll('.burst').forEach(x=>x.remove());vid.hidden=true;scrollTo(0,0)};
 
 
@@ -1516,7 +1516,7 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 }
 </script>
 <link rel="stylesheet" href="css/instalar.css?v=1"><script src="js/instalar.js?v=1" defer></script>
-<link rel="stylesheet" href="css/entrada.css?v=1"><script src="js/entrada.js?v=1" defer></script>
+<link rel="stylesheet" href="css/entrada.css?v=2"><script src="js/entrada.js?v=2" defer></script>
 <script src="js/voz.js?v=2" defer></script>
 <script src="js/respuestas.js?v=1" defer></script>
 <script src="js/tour.js?v=13" defer></script>
@@ -1524,7 +1524,7 @@ setTimeout(()=>{if(!window.HSPet&&!petJs){petJs=new Promise(ok=>{const t=documen
 <script src="js/boletos.js?v=2" defer></script>
 <link rel="stylesheet" href="css/niveles.css?v=4"><script src="js/niveles.js?v=7" defer></script>
 <link rel="stylesheet" href="css/ranking.css?v=3"><script src="js/ranking.js?v=2" defer></script>
-<link rel="stylesheet" href="css/juegos.css?v=7"><script src="js/juegos.js?v=50" defer></script>
+<link rel="stylesheet" href="css/juegos.css?v=7"><script src="js/juegos.js?v=51" defer></script>
 <link rel="stylesheet" href="css/cacao.css?v=7"><script src="js/cacao.js?v=12" defer></script>
 <link rel="stylesheet" href="css/cruza.css?v=2"><script src="js/cruza.js?v=4" defer></script>
 <link rel="stylesheet" href="css/invitar.css?v=1"><script src="js/invitar.js?v=1" defer></script>
