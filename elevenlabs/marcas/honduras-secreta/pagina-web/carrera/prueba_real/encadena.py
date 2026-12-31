@@ -2,6 +2,7 @@
 profundidad y NO se vuelve a inventar; el modelo solo pinta lo nuevo (suelo y orillas cercanas). Asi la misma piedra es la misma en todas.
 python3 encadena.py final n foto.jpg    -> guarda F/fNNN.png (foto final de la posicion n)
 python3 encadena.py mezcla n salida.jpg -> imagen de partida para n: lo reproyectado + render donde falta
+SOLO=1 al terminar: solo corrige las cosas, no toca piso ni cielo. ATRAS=1: hereda también de la foto anterior (para unir dos cadenas sin costura)
 Q=1.5 trabaja a 1536x1920 (la foto trae ese detalle; el mosaico no). Carpeta: prof.png (mosaico de 7 columnas de z en 24 bits a media resolucion), base.jpg (mosaico de 7 columnas de renders 1024x1280), camaras.json"""
 import sys, json, os, numpy as np
 from PIL import Image, ImageFilter
@@ -47,6 +48,11 @@ if sys.argv[1] == 'mezcla':
     Image.fromarray(np.clip(A*w+b*(1-w), 0, 255).astype(np.uint8)).save(sys.argv[3], quality=95); print(n, 'reproyectado %.0f%%' % (M.mean()*100))
 else:
     n = int(sys.argv[2]); I = np.asarray(Image.open(sys.argv[3]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32); A, M = junta(n)
+    if os.environ.get('ATRAS') or os.environ.get('SOLO'):                # solo cosas (ni piso ni cielo)
+        u, v = np.meshgrid(np.arange(W)+.5, np.arange(H)+.5); z = Z(n); y = (np.stack([(u-W/2)/F*z, -(v-H/2)/F*z, -z], -1)@R(n).T)[..., 1]+C[ix(n)]['pos'][1]; dist = np.minimum(z, 200); h_ = [(dist[r, W//2], y[r, W//2]) for r in range(H-1, H//2, -8)]; d_, y_ = map(np.array, zip(*[q for i_, q in enumerate(h_) if i_ == 0 or q[0] >= max(t[0] for t in h_[:i_])])); suelo = np.interp(dist, d_, y_)      # altura del piso a esa distancia: la calle sube y baja
+        cosa = (y > suelo+.45+.02*dist) & (z < 9e3); print('cosas %.0f%%' % (cosa.mean()*100))
+        if os.environ.get('ATRAS'): A2, M2 = junta(n, True); q = M2 & ~M & cosa; A[q] = A2[q]; M |= q
+        else: M &= cosa
     if M.any():
         w = suave(M, 10); print(n, 'diferencia modelo/reproyeccion', np.abs(A-I)[M].mean().round(1)); S = Z(n) > 9e3; J = np.zeros_like(I); ws = np.asarray(Image.fromarray((S*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2))).astype(np.float32)[..., None]/255
         for c_ in (S, ~S):                                                # el cielo y las cosas se corrigen aparte: si no, el cielo aclara el borde de los techos
