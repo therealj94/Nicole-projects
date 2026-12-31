@@ -21,16 +21,16 @@ for x in (-.36, .36): M.add(0, torno([(.055, -.02), (.055, .02), (.0, .035)], (x
 M.add(0, malla(une([caja((0, .66, .30), (.26, .05, .20), .04), caja((0, .86, .50), (.25, .20, .05), .05)], .03), (-.36, .55, .04), (.36, 1.12, .62), .028, 90), CU, c)
 M.add(0, tubo([(.45, .98, -.40), (.58, 1.04, -.42)], .010, 4), NE, c, espejo=True); M.add(0, torno([(0, -.02), (.06, -.012), (.066, .008), (.0, .016)], (.62, 1.06, -.42), (0, 0, 1), 12), NA, c, espejo=True)
 DI = V(0, .95, -.42); ej, wr = volante(M, DI, NE, AC)
-HC, NK, CD, TO, sh, el, tor, br, bi = chico(M, wr, CAM, PI, JE, manga=1); manos(M, wr, PI)
+HC, NK, CD, TO, sh, el, tor, br, bi = chico(M, wr, CAM, PI, JE, manga=1, meta=520); manos(M, wr, PI)
 todo = une([f for _, f in tor], .035); fu_ = lambda P: np.minimum(P[..., 1]-1.045, np.maximum.reduce([P[..., 1]-1.185, np.abs(P[..., 0])-.105-.3*np.maximum(0, 1.10-P[..., 1])]))      # overol: peto adelante y atrás
 M.add(2, malla(quita(lambda P: todo(P)-.026, lambda P: -fu_(P)), (-.3, .70, -.2), (.3, 1.30, .5), .016, 190, .4), JE, pesos(M, tor)); M.add(2, tubo([(.085, 1.17, -.075), (.115, 1.285, .0), (.110, 1.295, .10), (.075, 1.18, .235)], .017, 4, 8), JE, 'torso', espejo=True); cinto(M, NE)
 # pelo largo y ondulado: melena atrás y dos mechones al frente
 L = [eli(HC+V(0, .03, .05), (.262, .262, .245)), eli(HC+V(0, -.16, .13), (.245, .22, .135))]
 for x, z, l, f in ((-.20, .13, .50, 0), (-.12, .20, .58, 1), (-.04, .22, .62, 2), (.05, .22, .60, 3), (.13, .20, .56, 4), (.205, .13, .52, 5), (.235, -.02, .50, 6), (-.235, -.02, .52, 7)):
     P = [HC+V(x*(1+.10*t)+.020*np.sin(t*7+f), -.05-l*t, z+.035*np.sin(t*5.5+f*1.3)*(t > .1)) for t in np.linspace(0, 1, 6)]; L += [cap(P[i], P[i+1], .070*(1-.10*i), .070*(1-.10*(i+1))) for i in range(5)]
-pelo = quita(une(L, .02), une([eli(HC+V(0, -.055, -.21), (.200, .245, .26)), cap(HC+V(0, -.2, -.05), HC+V(0, -.6, -.10), .125)], .03), .015); cc0 = HC+V(0, .115, .055); pelo = quita(pelo, lambda P: np.maximum(eli(cc0, (.40, .34, .42))(P), cc0[1]+.058-.16*(P[..., 2]-cc0[2])-P[..., 1])); M.add(2, malla(pelo, HC-V(.42, .78, .32), HC+V(.42, .34, .42), .019, 520, .45), PE, 'pelo')
+pelo = quita(une(L, .02), une([eli(HC+V(0, -.055, -.21), (.200, .245, .26)), cap(HC+V(0, -.2, -.05), HC+V(0, -.6, -.10), .125)], .03), .015); cc0 = HC+V(0, .115, .055); pelo = quita(pelo, lambda P: np.maximum(eli(cc0, (.40, .34, .42))(P), cc0[1]+.058-.16*(P[..., 2]-cc0[2])-P[..., 1])); M.add(2, malla(pelo, HC-V(.42, .78, .32), HC+V(.42, .34, .42), .019, 470, .45), PE, 'pelo')
 casco(M, HC, CAS, 420, visera=.085, colv=CAS); 
 G = lambda x0: [[cc0+V(x, .273*np.sqrt(1-(x/.312)**2)*np.cos(t), .330*np.sqrt(1-(x/.312)**2)*np.sin(t)) for x in (x0-.024, x0+.024)] for t in np.linspace(-1.12, 1.44, 13)]
 M.add(2, lamina(G(.062), .008, 80), CR, 'cabeza', espejo=True); correa(M, HC, NE); lentes(M, HC, LEN); cabeza_chico(M, HC, PI, W, HT, orejas=False)
 M.tabla = [(NA, .26, 0, 'pintura'), (CR, .38, 0, ''), (HU, .9, 0, ''), (AC, .32, .9, ''), (NE, .55, .1, ''), (MA, .72, 0, ''), (FA, .10, 0, ''), (RJ, .32, 0, ''), (ZI, .5, .7, ''), (LI, .7, 0, ''), (CU, .55, 0, ''), ((70, 120, 84), .7, 0, ''), (CAM, .92, 0, 'tela'), (PI, .58, 0, ''), (PE, .62, 0, 'pelo'), (CAS, .20, 0, 'casco'), (LEN, .25, 0, ''), (JE, .9, 0, 'tela'), (TI, .96, 0, 'tinta')]
-fin(M, SAL, 'camila', W, HT, FR, R, RU, HC, huesos4(sh, el, wr, CD, TO, NK, DI, RU, dict(pelo=HC+V(0, .10, .04))), ej, dict(pelo='cabeza'), dict(cara=1.02, sat_cara=.92, ojos=[.18, .0, .115]))
+fin(M, SAL, 'camila', W, HT, FR, R, RU, HC, huesos4(sh, el, wr, CD, TO, NK, DI, RU, dict(pelo=HC+V(0, .10, .04))), ej, dict(pelo='cabeza'), dict(limpia=[[CAM, .15, 0, .58], [PI, .24, 0, .62]], cara=1.02, sat_cara=.92, ojos=[.18, .0, .115]))

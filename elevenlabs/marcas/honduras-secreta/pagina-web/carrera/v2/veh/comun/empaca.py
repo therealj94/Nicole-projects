@@ -13,7 +13,7 @@ w = np.zeros((n, 4), 'u1'); w[:, 0] = np.round(SW[:, 0]*255); w[:, 1] = 255-w[:,
 with open(f'{SAL}/{Q}.bin', 'wb') as g:
     p = np.zeros((n, 4), '<i2'); p[:, :3] = np.round(P/4*32767); p[:, 3] = s[:, 0]+(s[:, 1].astype(int)+32*s[:, 2])*256; g.write(p.tobytes()); q = np.zeros((n, 4), 'i1'); q[:, :3] = np.round(N*127); q[:, 3] = np.round(SW[:, 0]*127); g.write(q.tobytes()); g.write(np.round(np.c_[U[:, 0], 1-U[:, 1]]*65535).astype('<u2').tobytes());   # 16 bytes por punto: los huesos y la marca de cara viajan en los huecos
     g.write(I.astype('<u2').tobytes())
-PA = J['padre']; json.dump(dict(v=n, t=len(I), quien=Q, radio=J['R'], esc={r[1]: (r[3] if len(r) > 3 else 1) for r in J['ruedas']}, eje=[round(x, 4) for x in J['eje']], huesos=[[h, None if PA[h] is None else hi[PA[h]], [round(x, 4) for x in J['piv'][h]]] for h in H]), open(f'{SAL}/{Q}.json', 'w')); print(Q, 'vértices', n, 'triángulos', len(I), 'caja', P.min(0).round(2), P.max(0).round(2))
+PA = J['padre']; json.dump(dict(v=n, t=len(I), quien=Q, W=J['W'], H=J['H'], ojos=J.get('ajuste', {}).get('ojos', [0, 0, 0]), radio=J['R'], esc={r[1]: (r[3] if len(r) > 3 else 1) for r in J['ruedas']}, eje=[round(x, 4) for x in J['eje']], huesos=[[h, None if PA[h] is None else hi[PA[h]], [round(x, 4) for x in J['piv'][h]]] for h in H]), open(f'{SAL}/{Q}.json', 'w')); print(Q, 'vértices', n, 'triángulos', len(I), 'caja', P.min(0).round(2), P.max(0).round(2))
 # ---- hojas ----
 ab = lambda k: np.asarray(Image.open(f'{C}/{Q}_{k}.png')).astype(float)/255; h = [ab(f'h{k}') for k in range(4)]; W = 2048; A = h[0].copy(); y0 = (J['H']-J['FR'])*2; pc = W//4; A[y0:] = 0; AJ = J.get('ajuste', {})
 for k in range(4): A[y0:, k*pc:(k+1)*pc] = h[k][y0:, :pc]
@@ -24,8 +24,8 @@ yy, xx = np.mgrid[0:len(al)-y0, 0:W]; nx = ((xx % pc)/2-4)/248-.5; ny = (yy/2-4)
 for i in range(len(TA)):          # medianas de foto por material: el relleno sale de la foto y no de la guía
     z = (kk == i) & fijo & ~Z; md = np.median(a[z], 0) if z.sum() > 200 else gc[i]*.7; re = (kk == i) & (al > .01) & m & ~Z; a[re] = md*.82*np.clip(1+.10*n2(1.6)[re], .7, 1.3)[..., None]
     if TA[i][3] == 'tinta': z = (kk == i) & ~Z; a[z] = np.array([.05, .045, .045])
-for c, tol, r_ in AJ.get('limpia', []):       # manchas de otro material que la foto dejó encima: vuelven al color propio
-    z = (np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z; md = np.median(a[z & fijo], 0); lu = a@[.3, .59, .11]; q = a/np.maximum(lu, .04)[..., None]-md/max(md@[.3, .59, .11], .04); mal = z & (np.abs(q).max(-1) > tol); mal = mal & (gf(mal.astype(float), r_) > .62) if r_ else mal; x_ = np.clip(gf(mal.astype(float), 1.5)*1.6, 0, 1)*z; a = a*(1-x_[..., None])+(md*np.clip(1+.5*(lu/max(md@[.3, .59, .11], .04)-1), .7, 1.25)[..., None])*x_[..., None]; print('limpia', c, int(mal.sum()))
+for c, tol, r_, *os in AJ.get('limpia', []):       # manchas de otro material que la foto dejó encima: vuelven al color propio
+    z = (np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z; md = np.median(a[z & fijo], 0); lu = a@[.3, .59, .11]; q = a/np.maximum(lu, .04)[..., None]-md/max(md@[.3, .59, .11], .04); mal = z & (np.abs(q).max(-1) > tol); mal = mal & (gf(mal.astype(float), r_) > .62) if r_ else mal; mal = mal | (z & (lu < os[0]*(md@[.3, .59, .11]))) if os else mal; x_ = np.clip(gf(mal.astype(float), 1.5)*1.6, 0, 1)*z; a = a*(1-x_[..., None])+(md*np.clip(1+.5*(lu/max(md@[.3, .59, .11], .04)-1), .7, 1.25)[..., None])*x_[..., None]; print('limpia', c, int(mal.sum()))
 for c, v_ in AJ.get('plano', []): a[(np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z] = np.array(v_)/255
 if 'frente' in AJ: va[y0:] |= ny < AJ['frente']
 i = edt(va, return_distances=False, return_indices=True); a = a[i[0], i[1]]; vv = va & Z; bl = np.stack([gf(a[..., c], 5) for c in range(3)], -1); a[vv] = bl[vv]; l = a@[.3, .59, .11]
@@ -37,7 +37,7 @@ for x, k, c in ((pol, .20, (.46, .40, .32)), (ray, .26, (.72, .70, .66)), (sal, 
 l = a@[.3, .59, .11]; a = l[..., None]+(a-l[..., None])*np.where(Z, AJ.get('sat_cara', 1.0), AJ.get('sat', 1.08))[..., None]; a = a*np.where(Z, AJ.get('cara', 1.0), AJ.get('cuerpo', 1.0))[..., None]
 for c, g_ in AJ.get('claro', []): a = np.where(((np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z)[..., None], a**g_, a)
 for c, k_ in AJ.get('neutro', []): z = (np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z; a[z] = (np.clip(l*k_, .02, .30)[..., None]*np.array([1.04, 1., .98]))[z]
-l = a@[.3, .59, .11]; de = l-gf(l, 5); a = np.clip(a*(1+.40*np.clip(de/np.maximum(l, .08), -.5, .5))[..., None], 0, 1); im = Image.fromarray((a*255).astype('u1')); AW = 1280; AH = AW*J['H']//J['W']//4*4; im.resize((AW, AH), Image.LANCZOS).save(f'{SAL}/veh3d_{Q}.webp', quality=95, method=6); im.save(f'{C}/{Q}_grande.png')
+l = a@[.3, .59, .11]; de = l-gf(l, 5); a = np.clip(a*(1+.40*np.clip(de/np.maximum(l, .08), -.5, .5))[..., None], 0, 1); im = Image.fromarray((a*255).astype('u1')); AW = AJ.get('ancho', 1280); AH = AW*J['H']//J['W']//4*4; im.resize((AW, AH), Image.LANCZOS).save(f'{SAL}/veh3d_{Q}.webp', quality=95, method=6); im.save(f'{C}/{Q}_grande.png')
 R_ = np.array([t[1] for t in TA])[kk]; M_ = np.array([t[2] for t in TA], float)[kk]; R_ = np.clip(R_-de*.7, .08, 1)
 ox = tag('oxido') | (M_ > .3); her = ox*np.clip((a[..., 0]-a[..., 2]-.10)*4, 0, 1); M_ = M_*(1-.8*her); R_ = R_*(1-her)+.88*her        # donde la foto trae óxido, mate y sin metal
 R_[y0:] = AJ.get('piel', .64); lz = l[y0:]; oj = AJ.get('ojos'); 

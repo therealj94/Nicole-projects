@@ -16,7 +16,7 @@ export function crea(T,g,J,op){const E=4,hu=J.huesos.map(([n])=>{const b=new T.B
  let t=0,rod=0,gA=0,altA=0,vyA=0,gT=0,gN='';
  function mueve(e,dt=0){t+=dt;const V=e.vel||0,vn=cl(V/21,0,1),dir=e.dir||0,der=e.der||0,ac=e.ac||0,alt=e.alt||0,go=e.golpe||0;
   if(dt&&go>gA+.12){const s=e.golpeLado||1;emp('ro',s*3.4*go);emp('he',1.1*go);emp('ca',-s*7*go);emp('al',5*go);emp('ca2',4*go)}gA=go;
-  const vy=dt?(alt-altA)/dt:0;if(dt&&altA>.02&&alt<=.02){const f=cl(-vyA,0,9);emp('he',-f*.42);emp('ca2',-f*.8);emp('al',f*1.1);emp('te',-f*.35)}altA=alt;if(dt)vyA=vy;
+  const vy=dt?(alt-altA)/dt:0;if(dt&&altA>.02&&alt<=.02){const f=cl(-vyA,0,9);emp('he',-f*.42);emp('ca2',-f*.8);emp('al',f*1.1);emp('te',-f*.35);emp('sq',-f*.22)}altA=alt;if(dt)vyA=vy;
   // empedrado: cada llanta sube y baja por su lado
   const br=(f,p)=>(Math.sin(t*f+p)+Math.sin(t*f*1.71+p*2.3))*.5*vn*(alt>.02?0:1),bi=br(31,0)*.011,bd=br(29,2.1)*.011,bf=br(34,4)*.011;
   const caida=cl(alt*.5,0,.10);h.rueda_ti.position.y=h.rueda_ti.base.y+bi-caida;h.rueda_td.position.y=h.rueda_td.base.y+bd-caida;h.direccion.position.y=h.direccion.base.y+bf-caida;
@@ -30,8 +30,11 @@ export function crea(T,g,J,op){const E=4,hu=J.huesos.map(([n])=>{const b=new T.B
   const te=res('te',ro*.32+lat*.03,150,7,dt),tp=res('tp',-ca*.7-vn*.018+Math.sin(t*9)*.004*vn,140,7,dt);h.techo.rotation.set(tp,0,te);h.bandera.rotation.set(-.10*vn+res('ba',tp*1.6,90,4,dt),0,res('bb',te*1.7,80,4,dt)+Math.sin(t*13)*.03*vn);viento.value=t;soplo.value=vn;
   // Colmillín: se mete en la curva, mira hacia donde va, voltea, saluda, celebra
   if(e.gesto!==gN){gN=e.gesto||'';gT=0}gT+=dt;const ge=gN,on=x=>cl(gT*x,0,1);let mira=dir*.50-(e.vx||0)*.02,sube=-ac*.10-.03,ala=0,izq=0,ladea=dir*.10;const ido=suav(on(5));
-  if(ge==='mira_izq')mira=mz(mira,-1.15,ido);if(ge==='mira_der')mira=mz(mira,1.15,ido);if(ge==='saluda'){izq=ido;mira=mz(mira,-.95,ido)}if(ge==='festeja'){ala=ido*(1.0+.25*Math.sin(t*17));sube-=.22*ido}if(e.trompo||ge==='golpeado'){mira+=Math.sin(t*15)*.45;sube+=.12;ladea+=Math.sin(t*11)*.2;ala=Math.max(ala,.55+.3*Math.sin(t*24))}if(alt>.25)ala=Math.max(ala,cl((alt-.25)*.9,0,.75)+Math.sin(t*21)*.07);
+  if(ge==='mira_izq')mira=mz(mira,-1.15,ido);if(ge==='mira_der')mira=mz(mira,1.15,ido);if(ge==='saluda'){izq=ido;mira=mz(mira,-.95,ido)}if(ge==='festeja'){ala=ido*(1.0+.25*Math.sin(t*17));sube-=.22*ido}if(e.trompo||ge==='golpeado'){mira+=Math.sin(t*15)*.45;sube+=.12;ladea+=Math.sin(t*11)*.2;ala=Math.max(ala,.55+.3*Math.sin(t*24))}if(ge==='propio'||ge==='rebasa'){ala=ido*(.75+.35*Math.sin(t*19));mira=mz(mira,-.95,ido);ladea+=.12*Math.sin(gT*13)*ido}if(ge==='gana'){ala=ido*(1.05+.30*Math.sin(gT*11));sube-=.26*ido;ladea+=.16*Math.sin(gT*5.5)*ido;mira=mz(mira,.55*Math.sin(gT*2.7),ido)}if(ge==='pierde'){sube+=(.34+.05*Math.sin(gT*2))*ido;mira=mz(mira,.28*Math.sin(gT*3.2),ido);ladea+=.06*ido;ala=Math.max(ala,.10*ido)}if(alt>.25)ala=Math.max(ala,cl((alt-.25)*.9,0,.75)+Math.sin(t*21)*.07);
   const p=h.piloto,li=res('li',dir*.20*vn+der*Math.sign(dir)*.10,60,9,dt);const wa=lento('izq',izq,10,dt);p.position.x=p.base.x-.13*wa;p.rotation.set(res('lp',-ac*.13+(e.turbo?-.10:0)-vn*.05,60,9,dt),-dir*.10,-li+wa*.20);p.position.y=p.base.y+res('lh',-he*.6,130,9,dt);
+  if(ge==='gana')p.position.y+=.05*Math.abs(Math.sin(gT*5.5))*ido;
+  // el vehículo se aplasta al caer y se estira con el turbo
+  const sq=cl(res('sq',alt>.12?cl(vy*.010,-.05,.07):0,210,11,dt),-.15,.11),sz=cl(res('sz',e.turbo?.06:0,130,9,dt),-.05,.10);gr.scale.set(1-sq*.55-sz*.30,1+sq-sz*.35,1-sq*.45+sz);
   const cab=h.cabeza;cab.rotation.order='YXZ';cab.rotation.set(lento('su',sube,9,dt)+res('ca2',0,120,9,dt),-lento('mi',mira,8,dt),-lento('la',ladea,8,dt)+li*.55+res('ca',0,110,8,dt));
   const al=lento('ala',ala,12,dt)+Math.max(-.2,res('al',0,90,9,dt)),wi=wa,g1=dir*.16;h.ala_i.rotation.order=h.ala_d.rotation.order='ZYX';h.ala_i.rotation.set(g1,al*.85+wi*1.0,-(al*.62+wi*(1.02+.42*Math.sin(gT*12)))-Math.sin(t*23)*.012*vn);h.ala_d.rotation.set(-g1,-al*.85,al*.62+Math.sin(t*22)*.012*vn);h.ala_i.scale.setScalar(1+.38*wi);h.cola.rotation.set(res('co',ca*1.2+al*.2,70,6,dt),0,res('cl',lat*.2,60,6,dt))}
  return{grupo:gr,malla:k,material:M,huesos:h,mueve,suelta(){g.dispose();M.dispose();Mz.dispose();k.skeleton.dispose()}}}

@@ -216,3 +216,6 @@ def fin(M, SAL, q, W, HT, FR, R, RU, HC, piv, ej, padre={}, ajuste={}, esc={0: .
 def guardafango(c, r, x0, x1, a0, a1, n=9):
     """lámina curva sobre una llanta; ángulos desde arriba, adelante negativo"""
     return lamina([[V(x, c[1]+r*np.cos(a)-.02*((x-x0)/(x1-x0))**2, c[2]+r*np.sin(a)) for x in np.linspace(x0, x1, 4)] for a in np.linspace(a0, a1, n)], .014, 60)
+def hojita(G, duro=75):
+    """como lamina, pero una sola cara (el material se ve por los dos lados): la mitad de triángulos para plumas y hojas"""
+    G = np.asarray(G, float); m, k = G.shape[:2]; return cierra(G.reshape(-1, 3), np.array([t for i in range(m-1) for j in range(k-1) for a in [i*k+j] for t in ((a, a+k+1, a+1), (a, a+k, a+k+1))]), duro)
