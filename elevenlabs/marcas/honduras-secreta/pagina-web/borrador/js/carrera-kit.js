@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · piezas: usa los .glb si ya están; si falta alguno, una pieza sencilla con el mismo nombre y medida. */
 import * as T3 from './vendor/three-r188-full.min.js';
-import {CORR,OBJ} from './carrera-logica.js?v=11';
+import {CORR,OBJ} from './carrera-logica.js?v=12';
 const V=new URL(import.meta.url).searchParams.get('v')||'1',M='m3d/carrera/',I='img/carrera/';
 export {T3,V};
 const col=new T3.Color();

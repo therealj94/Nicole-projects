@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · el túnel de piedra y la calle empedrada.
    Solo dibujo. Las fotos salen de carrera/v2/lugares.py (hoja calle) y las casas son las mismas de la plaza (equipo Modelos). */
-import {T3 as T} from './carrera-kit.js?v=11';
-import {azar} from './carrera-pistas.js?v=11';
-import {nueva,cierra,matFoto} from './carrera-gp-lugares.js?v=11';
+import {T3 as T} from './carrera-kit.js?v=12';
+import {azar} from './carrera-pistas.js?v=12';
+import {nueva,cierra,matFoto} from './carrera-gp-lugares.js?v=12';
 const V3=T.Vector3,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t,AL=6.6;
 const suelta=(v,t,s,x,y,h,o={})=>{const a=v.at[t],p=v.P.punto(s,x,{}),f=v.P.punto(s,0,{}).a;v.cor[a[0]].push({p:new V3(p.x,(o.abs?0:p.y)+y,p.z),a,alto:h,yaw:o.yaw==null?9:f+o.yaw*Math.PI/180,esp:o.esp?-1:1,tin:o.fi?2+o.fi:.86+(o.tin||.1),mec:o.mec||0})};
 /* cerro por encima del túnel: alto sobre la pista a x metros del centro */

@@ -1,15 +1,15 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · lugares propios del circuito: el puente y la selva.
    Solo dibujo. Las fotos salen de carrera/v2/lugares.py (hoja de selva y suelos nuevos) con el método del equipo Modelos. */
-import {T3 as T} from './carrera-kit.js?v=11';
-import {LARGO} from './carrera-gp-pista.js?v=11';
-import {azar} from './carrera-pistas.js?v=11';
+import {T3 as T} from './carrera-kit.js?v=12';
+import {LARGO} from './carrera-gp-pista.js?v=12';
+import {azar} from './carrera-pistas.js?v=12';
 const V3=T.Vector3,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t;
 export const nueva=()=>({p:[],n:[],u:[],c:[],x:[]}),cierra=g=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(g.p,3));if(g.n.length)b.setAttribute('normal',new T.Float32BufferAttribute(g.n,3));b.setAttribute('uv',new T.Float32BufferAttribute(g.u,2));b.setAttribute('color',new T.Float32BufferAttribute(g.c,3));b.setIndex(g.x);if(!g.n.length)b.computeVertexNormals();return b};
 /* tronco, baranda o cuerda: un tubo que pasa por los puntos L. es = metros de textura a lo largo */
 export function tubo(g,L,r,lu=1,la=7,es=2.2,punta=1){const D=new V3(),A=new V3(),B=new V3(),U=new V3(0,1,0),i0=g.p.length/3;let d=0;L.forEach((p,i)=>{D.copy(L[Math.min(L.length-1,i+1)]).sub(L[Math.max(0,i-1)]).normalize();A.crossVectors(Math.abs(D.y)>.9?new V3(1,0,0):U,D).normalize();B.crossVectors(D,A);if(i)d+=p.distanceTo(L[i-1]);const q=typeof r==='function'?r(i/(L.length-1)):r;for(let j=0;j<=la;j++){const a=j/la*6.2832,c=Math.cos(a),s=Math.sin(a),n=A.clone().multiplyScalar(c).addScaledVector(B,s);g.p.push(p.x+n.x*q,p.y+n.y*q,p.z+n.z*q);g.n.push(n.x,n.y,n.z);g.u.push(j/la*.25,d/es);g.c.push(lu,lu,lu)}if(i)for(let j=0;j<la;j++){const a=i0+(i-1)*(la+1)+j,b=a+la+1;g.x.push(a,b,a+1,a+1,b,b+1)}});
  if(punta)for(const [i,s] of[[0,-1],[L.length-1,1]]){const k=g.p.length/3,p=L[i];D.copy(L[Math.max(1,i)]).sub(L[Math.max(1,i)-1]).normalize().multiplyScalar(s);g.p.push(p.x,p.y,p.z);g.n.push(D.x,D.y,D.z);g.u.push(.5,.5);g.c.push(lu*1.25,lu*1.15,lu);for(let j=0;j<=la;j++){const q=(i0+i*(la+1)+j)*3;g.p.push(g.p[q],g.p[q+1],g.p[q+2]);g.n.push(D.x,D.y,D.z);g.u.push(.5+Math.cos(j)*.02,.5+Math.sin(j)*.02);g.c.push(lu*1.1,lu,lu*.85)}for(let j=0;j<la;j++)g.x.push(k,k+1+j,k+2+j)}}
 /* material de foto con relieve: el mismo cálculo de la calle */
-export function matFoto(v,map,nor,o={},fu=1,tab=0){const m=new T.MeshStandardMaterial({map,roughness:.9,vertexColors:true,side:T.DoubleSide,...o});return v.con(m,q=>{q.uniforms.nM=v.ux(nor);if(tab)q.fragmentShader=q.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+/* un solo programa para tablas, roca y túnel: la variación por pieza es la que ya se aprobó en los tres */export function matFoto(v,map,nor,o={},fu=1.1,tab=1){fu=1.1;tab=1;const m=new T.MeshStandardMaterial({map,roughness:.9,vertexColors:true,side:T.DoubleSide,...o});return v.con(m,q=>{q.uniforms.nM=v.ux(nor);if(tab)q.fragmentShader=q.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
 {float k=floor(vMapUv.y*6.+.02)+floor(vMapUv.x)*31.;float e=fract(sin(k*12.99)*4375.5);diffuseColor.rgb*=mix(vec3(.62,.60,.58),vec3(1.28,1.22,1.12),e);}`);q.fragmentShader='uniform sampler2D nM;\n'+q.fragmentShader.replace('#include <normal_fragment_maps>',`{vec2 gN=(texture2D(nM,vMapUv).rg*2.-1.)*${fu.toFixed(2)};vec3 dpx=dFdx(-vViewPosition),dpy=dFdy(-vViewPosition);vec2 dx=dFdx(vMapUv),dy=dFdy(vMapUv);float de=dx.x*dy.y-dx.y*dy.x;if(abs(de)>1e-10){vec3 tg=normalize((dpx*dy.y-dpy*dx.y)*sign(de)),bt=normalize((dpy*dx.x-dpx*dy.x)*sign(de));normal=normalize(normal+(tg*gN.x+bt*gN.y)*smoothstep(70.,12.,length(vViewPosition)));}}`)})}
 
 /* ---- el puente: tablas, vigas, barandas de tronco y mecate, patas en cruz ---- */

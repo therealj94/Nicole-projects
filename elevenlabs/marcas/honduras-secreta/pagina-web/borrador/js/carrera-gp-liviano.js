@@ -1,0 +1,17 @@
+/* Honduras Secreta · Gran Premio Catracho (oculto) · dibujar solo lo que se ve.
+   Las mallas fijas se parten en cuadros del mapa (comparten vértices: no gastan más memoria) y cada cuadro se salta si no entra en la cámara o en la sombra. */
+import {T3 as T} from './carrera-kit.js?v=12';
+const LADO=150;
+export function trocea(E){for(const o of E.children.slice()){const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!g||g.isInstancedBufferGeometry||!g.index||g.index.count<900||!o.matrix.equals(ID))continue;
+  const P=g.attributes.position,I=g.index.array,C=new Map();for(let i=0;i<I.length;i+=3){const x=(P.getX(I[i])+P.getX(I[i+1])+P.getX(I[i+2]))/3,z=(P.getZ(I[i])+P.getZ(I[i+1])+P.getZ(I[i+2]))/3,k=Math.floor(x/LADO)*1000+Math.floor(z/LADO);let L=C.get(k);L||C.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}
+  /* pedacitos sueltos: se pegan al más grande de al lado para no sumar llamadas */for(const [k,L] of [...C])if(L.length<600){let m=null;for(const [j,Q] of C)if(j!==k&&[1,-1,1000,-1000].includes(j-k)&&(!m||Q.length>m.length))m=Q;if(m){m.push(...L);C.delete(k)}}
+  if(C.size<2)continue;let n=0;for(const L of C.values()){const h=new T.BufferGeometry();for(const a in g.attributes)h.setAttribute(a,g.attributes[a]);h.setIndex(P.count>65535?new T.Uint32BufferAttribute(L,1):new T.Uint16BufferAttribute(L,1));esfera(h,L,P);let q=o;if(n++){q=new T.Mesh(h,o.material);q.matrixAutoUpdate=false;q.castShadow=o.castShadow;q.receiveShadow=o.receiveShadow;q.renderOrder=o.renderOrder;if(o.customDepthMaterial)q.customDepthMaterial=o.customDepthMaterial;E.add(q)}else o.geometry=h;q.frustumCulled=true}}}
+const ID=new T.Matrix4();
+function esfera(h,L,P){const b=new T.Box3(),v=new T.Vector3();for(const i of L)b.expandByPoint(v.fromBufferAttribute(P,i));const s=h.boundingSphere=b.getBoundingSphere(new T.Sphere());let r=0;for(const i of L)r=Math.max(r,v.fromBufferAttribute(P,i).distanceToSquared(s.center));s.radius=Math.sqrt(r)+.6;h.boundingBox=b}
+/* láminas sueltas (matas, gente…): grupos por cuadro del mapa. lis → [lista,…] */
+export function cuadros(lis,lado){const C=new Map();for(const e of lis){const k=Math.floor(e.p.x/lado)*1000+Math.floor(e.p.z/lado);let L=C.get(k);L||C.set(k,L=[]);L.push(e)}for(const [k,L] of [...C])if(L.length<40){let m=null,d=9;for(const [j,Q] of C){const z=Math.abs(Math.round(j/1000)-Math.round(k/1000))+Math.abs((j-k)%1000);if(j!==k&&z<d&&z<3){d=z;m=Q}}if(m){m.push(...L);C.delete(k)}}return[...C.values()]}
+export function esferaL(L){const b=new T.Box3(),v=new T.Vector3();for(const e of L){const w=e.alto*Math.max(1,e.a[5]*.5);b.expandByPoint(v.copy(e.p).addScalar(w));b.expandByPoint(v.set(e.p.x-w,e.p.y-1,e.p.z-w))}return b.getBoundingSphere(new T.Sphere())}
+/* índices de una rejilla cada `p` pasos: la misma malla con menos caras */
+export function rala(N,p,hay){const x=[];for(let j=0;j<N;j+=p)for(let i=0;i<N;i+=p){let n=0;for(let b=0;b<p;b++)for(let a=0;a<p;a++)n+=hay(i+a,j+b);if(!n)continue;const q=j*(N+1)+i,r=p*(N+1);x.push(q,q+r,q+p,q+p,q+r,q+r+p)}return x}
+/* malla con varias versiones en el mismo índice: L=[[desde,cuántos],…] de completa a sencilla. La sombra usa siempre `so` */
+export function versiones(m,L,so){const g=m.geometry;let k=0;m.version=i=>{k=Math.min(i,L.length-1);g.setDrawRange(...L[k])};m.sombraV=i=>{so=Math.min(i,L.length-1)};m.sombraV(so);m.version(0);m.onBeforeShadow=()=>g.setDrawRange(...L[Math.max(so,k)]);m.onAfterShadow=()=>g.setDrawRange(...L[k])}

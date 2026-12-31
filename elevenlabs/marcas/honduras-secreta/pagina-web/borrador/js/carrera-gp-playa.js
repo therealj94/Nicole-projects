@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · la playa: mar con olas, lenguas de agua sobre la pista, palmeras, casas de palafito y cuerda con banderitas.
    Solo dibujo. Las fotos salen de carrera/v2/lugares.py (hoja playa). */
-import {T3 as T} from './carrera-kit.js?v=11';
-import {azar} from './carrera-pistas.js?v=11';
-import {tubo,nueva,cierra,matFoto} from './carrera-gp-lugares.js?v=11';
+import {T3 as T} from './carrera-kit.js?v=12';
+import {azar} from './carrera-pistas.js?v=12';
+import {tubo,nueva,cierra,matFoto} from './carrera-gp-lugares.js?v=12';
 const V3=T.Vector3,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t;
 export const MAR=-.5;
 const RUI=`float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
