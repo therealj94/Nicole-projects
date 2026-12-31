@@ -24,8 +24,10 @@ for i in range(ns):
 os_ = (.62, .55, .46)
 for s in (-1, 1):
     x = s*(W/2-.28); viga((x, .9, 0), (x, L-.1, 0), .16, .20, os_, 8, lambda y: alt(y)-.23)
-    for y in (3.4, 5.6, 7.75): viga((x, y, -.02), (x, y, alt(y)-.14), .22, .22, os_, arr=Vector((0, 1, 0)))
-    viga((x+s*.13, 3.5, .22), (x+s*.13, 7.7, alt(7.7)-.45), .07, .17, os_)
+    for y in (3.4, 5.6, 7.75): viga((x+s*alt(y)*.42, y, -.02), (x, y, alt(y)-.14), .24, .24, (.80, .71, .60), arr=Vector((0, 1, 0)))      # patas abiertas: se ven desde atrás y arriba
+    viga((s*(W/2-.06), .05, 0), (s*(W/2-.06), L+.05, 0), .13, .20, (.78, .16, .10), 16, lambda y: alt(y)+.07)                             # guarda pintada
+    for i in range(7): y = .7+i*1.12; viga((s*(W/2-.06), y, 0), (s*(W/2-.06), y+.5, 0), .142, .212, (1.5, 1.45, 1.3), 2, lambda y: alt(y)+.07)
+    viga((x+s*.45, 3.5, .22), (x+s*.45, 7.7, alt(7.7)-.45), .07, .17, os_)
 for y, z in ((7.75, alt(7.75)-.32), (5.6, alt(5.6)-.30), (3.4, alt(3.4)-.28), (7.75, .42)): viga((-W/2+.02, y+.13, z), (W/2-.02, y+.13, z), .08, .18, os_)
 viga((-W/2+.3, 7.9, .5), (W/2-.3, 7.9, alt(7.75)-.42), .07, .15, os_)
 me = bpy.data.meshes.new('rampa'); me.from_pydata(V, [], Fa); u = me.uv_layers.new(name='foto'); 

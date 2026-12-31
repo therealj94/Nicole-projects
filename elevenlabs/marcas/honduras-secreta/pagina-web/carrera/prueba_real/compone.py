@@ -67,6 +67,7 @@ def moja(A, z, P, o, R, sc):
     """piedra mojada: más oscura y gris, y brillo del cielo que crece al ras; las juntas (oscuras) no brillan. Va igual en un shader"""
     dx = np.gradient(P, axis=1); dy = np.gradient(P, axis=0); N = np.cross(dy, dx); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); N = np.abs(N[..., 1]); vi = P-o; d = np.linalg.norm(vi, axis=2)
     pi = np.clip((N-.90)/.06, 0, 1)*(vi[..., 1] < -.9-0*z)*(z < 60); pi = cv2.GaussianBlur(pi.astype(np.float32), (0, 0), 2)[..., None]; g = A@np.array([.114, .587, .299], np.float32); fr = (1-np.clip(-vi[..., 1]/d, 0, 1))**4
+    lo = cv2.GaussianBlur(A.astype(np.float32), (0, 0), 7); A = A+np.maximum(lo-A, 0)*.5*pi                                  # juntas menos negras
     t = cv2.GaussianBlur(g, (0, 0), 3); re = np.clip((t-55)/70, 0, 1); so = np.exp(-(((u-W*.42)/(W*.34))**2)); luz = (18+215*fr*(.45+.75*so))*re+np.clip(g-t, 0, 60)*.9*re
     M = (A*.42+g[..., None]*np.array([.21, .19, .18], np.float32))*.92+luz[..., None]*np.array([.80, .93, 1.0], np.float32)*.62; return A*(1-pi*MO)+M*pi*MO
 def glb(p):
@@ -79,7 +80,7 @@ def pon_rampa(A, z, P, R, o):
     G, lat, ad, up = pista(118, 0); q = P-G; a, b, n = q@lat, q@ad, q@up; so = np.exp(-(n/.16)**2)
     if (P[..., 0].size and np.linalg.norm(o-G) > 90) or (o-G)@ad > 9: return A, z, P
     al = 2*(np.clip(b, 0, 8)/8)**1.3; f = lambda x, m, e: np.clip((m+e-np.abs(x))/(2*e), 0, 1); e = .12+al*.35
-    k = f(a, 2, e)*f(b-4, 4, e)*(.80-.12*al/2); A = A*(1-(k*so)[..., None]*np.array([.93, .97, 1.], np.float32))                    # bajo la rampa: oscura cerca del borde bajo, más abierta donde está alta
+    k = np.maximum(f(a, 2, e)*f(b-4, 4, e)*(.80-.12*al/2), f(a+al*.55, 1.95, .10+al*.16)*f(b-4+al*.25, 4, .1+al*.2)*.52); A = A*(1-(k*so)[..., None]*np.array([.93, .97, 1.], np.float32))                    # bajo la rampa: oscura cerca del borde bajo, más abierta donde está alta
     V, U, I, TX = RM; Q = (G+V[:, :1]*lat+V[:, 1:2]*up-V[:, 2:]*ad-o)@R; zv = -Q[:, 2]; S = 2; X = (Q[:, 0]/np.maximum(zv, .05)*F+W/2)*S; Y = (-Q[:, 1]/np.maximum(zv, .05)*F+H/2)*S; ZB = np.full((H*S, W*S), 1e9); CB = np.zeros((H*S, W*S, 3), np.float32); th, tw = TX.shape[:2]
     for t in I:
         if zv[t].min() < .15: continue
@@ -140,21 +141,21 @@ def corre(i):
         V.append(dict(id=id_, zv=zv, x=X2, y=Y2, esc=esc, giro=giro, cel=cel, l=l, h=h, G=G, lat=lat, ad=ad, up=up, dim=dim, ruedas=ru, s=s, X=X, tro=tro, yaw=yaw))
     for q in V: A = marcas(A, z, R, o, sc, q['s'], q['X'], q['tro']) if q['h'] < .01 or q['s'] < 127 else A
     # desenfoque por velocidad (obturador de medio cuadro) y por distancia, solo al fondo
-    _, Rn, on = mira(min(i+1, len(CAM)-1)); q = (P-on)@Rn; zz = np.maximum(-q[..., 2], .3); fx = np.clip(q[..., 0]/zz*F+W/2-u, -200, 200)*.85; fy = np.clip(-q[..., 1]/zz*F+H/2-v, -200, 200)*.85; fx[z > 5e3] = 0; fy[z > 5e3] = 0; fx = cv2.GaussianBlur(fx.astype(np.float32), (0, 0), 4); fy = cv2.GaussianBlur(fy.astype(np.float32), (0, 0), 4)
+    _, Rn, on = mira(min(i+1, len(CAM)-1)); q = (P-on)@Rn; zz = np.maximum(-q[..., 2], .3); fx = np.clip(q[..., 0]/zz*F+W/2-u, -200, 200)*.5; fy = np.clip(-q[..., 1]/zz*F+H/2-v, -200, 200)*.5; fx[z > 5e3] = 0; fy[z > 5e3] = 0; fx = cv2.GaussianBlur(fx.astype(np.float32), (0, 0), 4); fy = cv2.GaussianBlur(fy.astype(np.float32), (0, 0), 4)
     A = A.astype(np.float32); B = sum(cv2.remap(A, (u-.5+fx*t).astype(np.float32), (v-.5+fy*t).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for t in np.linspace(-.5, .5, 31))/31
-    ce_ = (np.clip((7.5-z)/4, 0, 1)*(v > H*.5)*.55).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; B = B*(1-ce_)+cv2.GaussianBlur(B, (0, 0), 15)*ce_                   # las juntas de cerca no dejan rayas
+    ce_ = (np.clip((7.8-z)/3.2, 0, 1)*(v > H*.5)*.8).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; B = B*(1-ce_)+cv2.GaussianBlur(B, (0, 0), 15)*ce_                   # las juntas de cerca no dejan rayas
     A = B                                                                  # sombra y reflejo van con el vehículo: no se barren
     for q in V:
-        hr = rampa(q['s']); so = sombra(P, q['G']+q['up']*hr, q['lat'], q['ad'], q['up'], *q['dim'], q['h']-hr, q['ruedas']); so = cv2.GaussianBlur(so.astype(np.float32), (0, 0), 1.5); A = A*(1-so[..., None]*np.array([.92, .97, 1.0], np.float32))
+        hr = rampa(q['s']); pe = np.arctan((rampa(q['s']+.3)-rampa(q['s']-.3))/.6) if 118.3 < q['s'] < 125.7 else 0; adr = q['ad']*np.cos(pe)+q['up']*np.sin(pe); upr = q['up']*np.cos(pe)-q['ad']*np.sin(pe); so = sombra(P, q['G']+q['up']*hr, q['lat'], adr, upr, *q['dim'], q['h']-hr, q['ruedas']); so = cv2.GaussianBlur(so.astype(np.float32), (0, 0), 1.5); A = A*(1-so[..., None]*np.array([.975, .975, .955], np.float32))
         if q['h'] < .02:                                                 # reflejo en la piedra mojada
             pi = proy(q['G'], R, o); c = q['l'].c; M = np.array([[q['esc'], 0, pi[0]-c/2*q['esc']], [0, -q['esc']*.8, pi[1]+(q['l'].j['pie'][1]+c*.02)*q['esc']*.8]]); s = cv2.GaussianBlur(cv2.warpAffine(q['cel'], M, (W, H)), (0, 0), 9); k = .10*(z > q['zv']-3)[..., None]; A = A*(1-s[..., 3:]/255*k)+s[..., :3]*k
     B = A.astype(np.float32)
     le = np.clip((z-16)/60, 0, 1)**.7*.9; ce = np.clip((4.3-z)/1.5, 0, 1); k = cv2.GaussianBlur(np.maximum(le, ce).astype(np.float32), (0, 0), 3)[..., None]; B = B*(1-k)+cv2.GaussianBlur(B, (0, 0), 3.2)*k
-    br_ = lambda zz: (1-np.exp(-np.maximum(zz-9, 0)/95))[..., None]*.95; BR = np.array([208, 222, 233], np.float32); s_ = np.exp(-(((u-W*.60)/(W*.42))**2+((v-H*.16)/(H*.26))**2))[..., None]; k = np.clip(br_(np.minimum(z, 260))*(.62+.38*s_), 0, .75); k[z > 9e3] = .25+.35*s_[z > 9e3]; g = B@np.array([.114, .587, .299], np.float32); B = (B*.86+g[..., None]*.14)*np.array([.93, .985, 1.03], np.float32); B = B*(1-k)+(BR+s_*np.array([6, 14, 18], np.float32))*k
+    br_ = lambda zz: (1-np.exp(-np.maximum(zz-9, 0)/125))[..., None]*.9; BR = np.array([213, 222, 230], np.float32); s_ = np.exp(-(((u-W*.60)/(W*.42))**2+((v-H*.16)/(H*.26))**2))[..., None]; k = np.clip(br_(np.minimum(z, 260))*(.62+.38*s_), 0, .75); k[z > 9e3] = .12+.30*s_[z > 9e3]; g = B@np.array([.114, .587, .299], np.float32); B = (B*.86+g[..., None]*.14)*np.where((z > 60)[..., None], np.array([.99, .99, 1.0], np.float32), np.array([.975, 1.01, 1.085], np.float32)); B = B*(1-k)+(BR+s_*np.array([4, 9, 12], np.float32))*k
     for q in sorted(V, key=lambda q: -q['zv']):
         bq = float(br_(np.array(q['zv'])).ravel()[0])*.7; q['cel'] = q['cel'].copy(); q['cel'][..., :3] = q['cel'][..., :3]*(1-bq)+BR*(q['cel'][..., 3:]/255)*bq
         if q['zv'] > 9: q['cel'] = cv2.GaussianBlur(q['cel'], (0, 0), max(.3, (q['zv']-9)*.11/q['esc']))
-        B = pinta(B, z, q['l'], q['cel'], q['esc'], q['giro'], q['x'], q['y'], q['zv'], np.array([.84, .93, 1.02], np.float32)); B = agua(B, R, o, q['s'], q['X'], q['tro'], 3 if q['id'] == 'col' else 11)
+        B = pinta(B, z, q['l'], q['cel'], q['esc'], q['giro'], q['x'], q['y'], q['zv'], np.array([.92, .97, 1.10], np.float32)); B = agua(B, R, o, q['s'], q['X'], q['tro'], 3 if q['id'] == 'col' else 11)
     br = cv2.GaussianBlur(np.clip(B-205, 0, 50), (0, 0), 22); B = B+br*.8; r = np.hypot((u/W-.5)*1.0, (v/H-.5)*.9); B *= (1-.32*np.clip(r-.25, 0, 1))[..., None]; return np.clip(B, 0, 255).astype(np.uint8), hu, V
 if __name__ == '__main__':
     for i in range(I0, I1, PASO):
