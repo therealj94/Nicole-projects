@@ -93,3 +93,28 @@ Nada de Mario Kart: ni nombres, ni formas, ni sonidos, ni objetos suyos.
 
 ## Referencias V2 (APROBADAS por la usuaria: "Si, así la quiero, haganla bien hecha")
 `muestras/6_salida.jpg` (parrilla), `7_circuito.jpg` (recorrido y atajo), `8_objetos.jpg` (cajas, mango, llanta, escudo). Son ilustraciones, no capturas del juego. Corregir al producir: el busito y el carro verde se parecen a marcas reales, usar las láminas propias; Colmillín con el logo en el sombrero; suelo de la 7 con adoquín, tierra y arena según la zona, no todo asfalto.
+
+## V2 · Contrato de datos (equipo Carrera)
+La carrera entera ya corre con piezas sencillas en `?carrera=1&v2=1` (sin publicar). El circuito sale de `borrador/js/carrera-gp-pista.js`; `node carrera/v2/exporta.mjs [plano.svg]` lo escribe en `carrera/v2/circuito.json` y avisa si algo quedó fuera de la pista. No se edita el .json a mano. `carrera/v2/pista.json` es otro archivo: los 150 m de la prueba visual de Modelos.
+
+Medidas en metros, `y` hacia arriba, la salida avanza hacia -z. `s` = metros desde la meta; `x` = metros a la derecha del centro (izquierda negativa).
+
+| Campo | Contenido |
+|---|---|
+| `cerrada`, `largo`, `meta` | anillo de 1300 m, meta en s=0 |
+| `puntos` | uno cada 4 m: `[x, y, z, ancho, peralte]`. Peralte = metros que sube el suelo por metro a la derecha |
+| `orillas` | uno cada 4 m: `[s, izquierda, derecha]`. Lo libre es izquierda < x < derecha; se abre en los atajos |
+| `zonas` | `{id, de, a}`: plaza, mercado, cafetal, puente, selva, playa, calle |
+| `islas` | `{de, a, x, ancho, atajo}`: jardinera que separa el atajo; termina en punta los 13 m de cada extremo; `atajo` = ancho del camino corto |
+| `rampas` | `{s, x, ancho, largo, alto}`; sube con (avance/largo)^1.3 |
+| `tuneles`, `aguas` | `{de, a}` y `{de, a, x, ancho}` (lenguas de mar en la playa) |
+| `juego` | lo que choca o se toma: `{t, s, x, radio, cruza?}`; `cruza` = metros que se mueve a cada lado |
+| `cosas` | adornos por posición: `{t, s, x, giro, esc}`; siempre fuera de las orillas, nunca chocan |
+
+- **Láminas de `cosas`:** `<t>.webp` + `<t>.json` con `cols, rows, cel, ppm, pie, yaw` (igual que los vehículos) y `caja:[ancho, fondo]`. El frente mira a la pista; a la izquierda se refleja.
+- **Tipos de `cosas`:** casa_colonial, iglesia, publico, farol, puesto_fruta, puesto_ropa, puesto_ollas, olla_barro, canasto_fruta, sacos, mata_cafe, casita_finca, baranda_puente, arbol_ceiba, helecho, piedra_maya, palmera, champa, cayuco, sombrilla, maceta_grande, flecha_curva.
+- **Tipos de `juego` y su radio:** caja 1.35, cajon_vacio, tomate, raiz 1.1, cangrejo 1, gallina .75, maceta 1, pad 1.9, charco. Proyectiles: mango, llanta, cascara, bola de lodo, abeja, burbuja de jícara.
+- **Suelos que se repiten:** plaza, mercado y calle = piedra; cafetal, selva y playa = tierra o arena; puente = tablas. En `MundoGP.mundo()` cada zona es una franja con uv en metros: cambiar la textura no toca las reglas.
+- **Dónde se enchufa:** `MundoGP.mundo()` suelos, `adorna()` cosas de orilla, `arco()` salida, `tunel_()` túnel, `cielos()` fondo.
+- **No se puede romper:** desde cualquier punto se ve la siguiente curva (nada alto por dentro de una curva a menos de 2.5 m de la orilla), flechas y bordillo rojo y blanco visibles de noche y con lluvia.
+- **Pruebas sin pantalla:** `carrera/v2/sim.mjs` (jugadores automáticos, no gente) y `carrera/v2/objetos.mjs` (los 7 objetos tirados, recibidos y esquivados).
