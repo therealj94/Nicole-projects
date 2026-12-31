@@ -148,3 +148,12 @@ Queja de la usuaria: "el carro se mueve a los lados no bien" (ahí todavía va e
 ## Segunda medida real: iPhone (60 s completos)
 Pantalla 428x781 @3, dibujo 684x1250. Mediana 30, 5 % peor 29, inicio 30 y final 30, 2 ms de proceso, 80 llamadas, 71 mil triángulos, 81 MB de texturas, abrió en 10,7 s, sin errores. El medidor marca "30 fijos por ahorro de batería": el tope lo pone el teléfono, así que no dice cuánto más aguanta. Estable y sin bajar por calor en un minuto.
 "bajó 5": probó bajar calidad cinco veces antes de reconocer el tope; que lo reconozca de una vez y no baje.
+
+## Derrape con saltito (pedido de la usuaria tras manejar)
+"Ya se mueve mejor, termina la carrera completa. Para deslizar normalmente es un salto". Manejo lateral: aprobado.
+- Botón grande SALTAR abajo a la izquierda (el objeto queda a la derecha). Tocar: saltito corto con aplaste y sonido. Mantener y girar: al caer entra en derrape hacia ese lado. Soltar: turbo según el nivel de chispas (celeste, anaranjado, morado; colores y forma propios).
+- Durante el derrape, arrastrar abre o cierra la curva.
+- Con un solo dedo también se puede: girar a fondo hace el saltito y entra solo al derrape; soltar da el turbo.
+- El saltito sirve además para esquivar cáscara y tronco, y tocar en el borde de una rampa da la voltereta.
+- La primera carrera lo enseña en la primera curva con una mano animada: "Saltá", "Mantené y girá", "¡Soltá!".
+- Los rivales también saltan antes de derrapar.
