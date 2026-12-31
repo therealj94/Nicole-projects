@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · piezas: usa los .glb si ya están; si falta alguno, una pieza sencilla con el mismo nombre y medida. */
 import * as T3 from './vendor/three-r188-full.min.js';
-import {CORR,OBJ} from './carrera-logica.js?v=2';
+import {CORR,OBJ} from './carrera-logica.js?v=3';
 const V=new URL(import.meta.url).searchParams.get('v')||'1',M='m3d/carrera/',I='img/carrera/';
 export {T3,V};
 const col=new T3.Color();
@@ -49,6 +49,7 @@ const tex=(s,o={})=>{const t=new T3.CanvasTexture(s);return ajT(t,o)},ajT=(t,o)=
 const trae=async u=>{for(let i=0;;i++)try{const r=await fetch(u+'?v='+V);if(r.status===404||!r.ok&&r.status<500)return null;if(!r.ok)throw 0;return await r.arrayBuffer()}catch(e){if(i>2)return null;await new Promise(z=>setTimeout(z,400*2**i))}};
 const L=new T3.GLTFLoader();const glb=async n=>{const b=await trae(M+n+'.glb');if(!b)return null;try{return(await L.parseAsync(b,'')).scene}catch(e){console.warn('carrera: '+n,e);return null}};
 const imagen=async(n,o)=>{const b=await trae(I+n);if(!b)return null;try{const m=await createImageBitmap(new Blob([b]),{imageOrientation:'none'});const t=new T3.Texture(m);t.flipY=false;return ajT(t,o||{})}catch(e){return null}};
+export const par=(b,l)=>{b.userData={par:l,bueno:1};l.userData={par:b,bueno:0};return b};
 export class Kit{
  constructor(){this.hay={};this.falta=[];this.pz={};this.veh={}}
  /* lo primero: mercado, objetos y el corredor propio. Los rivales van llegando por detrás */
@@ -58,7 +59,7 @@ export class Kit{
   if(R.kit)this.lee(R.kit);['caja',...OBJ].forEach((o,i)=>{if(R.objs[i])this.lee(R.objs[i],'obj_'+o)});if(R.veh)this.veh[yo]=R.veh;else this.falta.push('veh_'+yo);return this}
  /* pieza → [{geo,mat}] en el sistema de la pieza, lista para repetir */
  lee(sc,todo){sc.updateMatrixWorld(true);const pon=(n,o)=>{const inv=new T3.Matrix4();if(!todo)inv.makeTranslation(-o.position.x,0,-o.position.z);const P=[];o.traverse(m=>{if(m.isMesh){const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.applyMatrix4(inv);P.push({geo:g,mat:this.mate(m.material)})}});if(P.length)this.pz[n]=P};if(todo)pon(todo,sc);else for(const o of(sc.children.length===1&&sc.children[0].children.length>3?sc.children[0].children:sc.children))pon(o.name,o)}
- mate(m){if(!this.mm)this.mm=new Map();if(!this.mm.has(m)){const k=m.emissiveMap||m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0,q=new T3.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,alphaTest:m.alphaTest||(m.transparent?.02:0),normalMap:m.normalMap||null,transparent:m.transparent,depthWrite:!m.transparent});if(k){q.emissive=m.emissive.clone();q.emissiveMap=m.emissiveMap}if(q.map)q.map.anisotropy=4;this.mm.set(m,q)}return this.mm.get(m)}
+ mate(m){if(!this.mm)this.mm=new Map();if(!this.mm.has(m)){const k=m.emissiveMap||m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0,q=new T3.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,alphaTest:m.alphaTest||(m.transparent?.02:0),normalMap:m.normalMap||null,transparent:m.transparent,depthWrite:!m.transparent});if(k){q.emissive=m.emissive.clone();q.emissiveMap=m.emissiveMap}if(q.map)q.map.anisotropy=8;/* el material bueno es el del modelo; el liviano (sin relieve) solo entra si el teléfono no da */if(m.isMeshStandardMaterial&&!m.transparent){const b=m.clone();b.alphaTest=q.alphaTest;q.normalMap=null;this.mm.set(m,par(b,q))}else this.mm.set(m,q)}return this.mm.get(m)}
  pieza(n){if(this.pz[n])return this.pz[n];const g=nomb(n);if(!g)return null;this.falta.push(n);return this.pz[n]=[{geo:g,mat:this.base}]}
  /* copia de un vehículo: raíz + partes que se mueven */
  vehiculo(id,rival){const src=this.veh[id];let o;if(src){let q=src;const lod=[];src.traverse(x=>{if(/_lod1$/.test(x.name))lod.push(x)});o=src.clone(true);const f=[];o.traverse(x=>{const l=/_lod1$/.test(x.name);if(lod.length&&(l?!rival:lod.some(y=>y.name===x.name+'_lod1')&&rival))f.push(x)});f.forEach(x=>x.removeFromParent())}else o=carrito(id);
