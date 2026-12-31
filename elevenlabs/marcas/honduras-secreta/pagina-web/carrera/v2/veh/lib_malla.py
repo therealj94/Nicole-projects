@@ -110,3 +110,49 @@ def guarda(M, f, extra):
         for x in X: o.write(x.astype('<f4').tobytes())
         o.write(I.astype('<u4').tobytes())
     json.dump(dict(v=int(base), t=tri, g=gr, huesos=M.h, **extra), open(f+'.json', 'w')); print('vértices', base, 'triángulos', M.cuenta(), len(I))
+# ---- comunes a los corredores de cuatro ruedas ----
+def pesos(M, pr, k=.022):
+    """reparte cada punto entre los dos huesos más cercanos; pr = [(hueso, distancia)…]"""
+    def h(P):
+        d = np.stack([f(P) for _, f in pr]); w = np.exp(-np.maximum(d, -.03)/k); L = sorted({n for n, _ in pr}); A = np.stack([w[[i for i, (n, _) in enumerate(pr) if n == b]].max(0) for b in L]); o = np.argsort(-A, 0)[:2]; a = np.take_along_axis(A, o, 0); a /= a.sum(0); I = np.array([M.i[b] for b in L])
+        if len(L) == 1: return I[o[0]], I[o[0]], np.ones(len(P)), np.zeros(len(P))
+        return I[o[0]], I[o[1]], a[0], a[1]
+    return h
+espejo = lambda f: lambda P: f(P*V(-1, 1, 1))
+def rueda(M, r, w, ri, hule, rin, k=20, hu='rueda_td'):
+    """llanta centrada en el origen, cara de afuera hacia +x; se repite cuatro veces al empacar"""
+    pr = [(ri, -w*.42), (r*.93, -w/2), (r, -w*.24), (r, w*.24), (r*.93, w/2), (ri, w*.42)]; v = []
+    for j, (q, x) in enumerate(pr):
+        for i in range(k): a = i*2*np.pi/k; z = q+(.010 if (i//2+(x > 0)) % 2 == 0 else -.003)*(1 <= j <= 4); v.append((x, z*np.cos(a), z*np.sin(a)))
+    f = [t for j in range(len(pr)-1) for i in range(k) for a, b in [(j*k+i, j*k+(i+1) % k)] for t in ((a, b, b+k), (a, b+k, a+k))]; v = np.array(v); f = np.array(f); n = np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]); f = f[:, ::-1] if (n*v[f].mean(1)).sum() < 0 else f
+    M.add(1, cierra(v, f, 45), hule, hu); M.add(1, torno([(ri+.004, w*.42), (ri*.86, w*.30), (ri*.50, w*.18), (ri*.42, w*.36), (0, w*.40)], (0, 0, 0), k=12), rin, hu); M.add(1, torno([(ri+.004, -w*.42), (0, -w*.10)], (0, 0, 0), k=8), hule, hu)
+def manos(M, wr, col, ab=(1, 1, 1)):
+    """puño cerrado en cada mano y mano izquierda abierta para saludar"""
+    e = V(-1, 1, 1); mn = une([eli(wr+V(.004, -.005, -.045), (.050, .034, .052)), cap(wr+V(-.034, .012, -.080), wr+V(.040, .012, -.080), .029), cap(wr+V(-.032, -.018, -.088), wr+V(.036, -.018, -.088), .025), cap(wr+V(-.040, .0, -.04), wr+V(-.056, .012, -.085), .020, .017)], .012); M.add(2, malla(mn, wr-V(.12, .09, .15), wr+V(.12, .1, .05), .010, 100), col, 'mano_d', espejo=True)
+    w = wr*e+V(0, 0, -.03); q = [eli(w+V(0, .0, -.045), (.050, .026, .050))]+[cap(w+V(x, 0, -.075), w+V(x*1.65, .0, -.075-l), .0155, .013) for x, l in ((-.036, .070), (-.012, .084), (.013, .080), (.037, .062))]+[cap(w+V(.036, 0, -.03), w+V(.088, .0, -.072), .018, .014)]; M.add(2, malla(une(q, .008), w-V(.12, .06, .20), w+V(.13, .06, .04), .0085, 150), tuple(min(255, c*1.25) for c in col), 'abierta', marca=2)
+def cara(M, m, HC, col, W, HT, hu='cabeza', filtro=None):
+    """cara con mapa propio visto de frente: cuatro cuadros de expresión en la franja de abajo"""
+    P, N, F = m; ok = N[F].mean(1)[:, 2] < .75
+    if filtro is not None: ok &= filtro(P[F].mean(1), N[F].mean(1))
+    F = F[ok]; u, i = np.unique(F, return_inverse=True); P, N, F = P[u], N[u], i.reshape(-1, 3); uv = np.stack([(4+(P[:, 0]-HC[0]+.26)/.52*248)/W, (W+4+(HC[1]+.29-P[:, 1])/.585*280)/HT], 1); M.add(3, (P, N, F), col, hu, uv=uv, marca=1)
+def huesos4(sh, el, wr, CD, TO, NK, DI, RU, extra={}):
+    """pivotes: x derecha positivo"""
+    e = V(-1, 1, 1); p = dict(raiz=V(0, 0, 0), cuerpo=V(0, .42, 0), volante=DI, rueda_dd=RU[0], rueda_di=RU[0]*e, rueda_td=RU[1], rueda_ti=RU[1]*e, cadera=CD, torso=TO, cabeza=NK, hombro_d=sh, codo_d=el, mano_d=wr, hombro_i=sh*e, codo_i=el*e, mano_i=wr*e, abierta=wr*e); p.update(extra); return {k: list(map(float, v)) for k, v in p.items()}
+HU4 = ['raiz', 'cuerpo', 'volante', 'rueda_di', 'rueda_dd', 'rueda_ti', 'rueda_td', 'cadera', 'torso', 'cabeza', 'hombro_i', 'codo_i', 'mano_i', 'hombro_d', 'codo_d', 'mano_d', 'abierta']
+PA4 = dict(raiz=None, cuerpo='raiz', volante='cuerpo', rueda_di='raiz', rueda_dd='raiz', rueda_ti='raiz', rueda_td='raiz', cadera='cuerpo', torso='cadera', cabeza='torso', hombro_i='torso', codo_i='hombro_i', mano_i='codo_i', hombro_d='torso', codo_d='hombro_d', mano_d='codo_d', abierta='codo_i')
+def corta(m, y):
+    """parte la malla por un plano horizontal: devuelve (arriba, abajo) con borde limpio"""
+    P, N, F = m; out = []
+    for s in (1, -1):
+        VV, NN, FF = list(P), list(N), []
+        for t in F:
+            d = [(P[i][1]-y)*s for i in t]; pol = []
+            for a in range(3):
+                b = (a+1) % 3
+                if d[a] >= 0: pol.append(t[a])
+                if d[a]*d[b] < 0: k = d[a]/(d[a]-d[b]); VV.append(P[t[a]]*(1-k)+P[t[b]]*k); NN.append(nrm(N[t[a]]*(1-k)+N[t[b]]*k)); pol.append(len(VV)-1)
+            FF += [(pol[0], pol[k], pol[k+1]) for k in range(1, len(pol)-1)]
+        F2 = np.array(FF); u, i = np.unique(F2, return_inverse=True); Q, M_ = np.array(VV)[u], np.array(NN)[u]; q, a, b = np.unique(np.round(np.c_[Q, M_], 5), axis=0, return_index=True, return_inverse=True); F2 = b.reshape(-1)[i.reshape(-1)].reshape(-1, 3); F2 = F2[(F2[:, 0] != F2[:, 1]) & (F2[:, 1] != F2[:, 2]) & (F2[:, 0] != F2[:, 2])]; out.append((Q[a], M_[a], F2))
+    return out
+def hueco_llanta(c, r, x):
+    return lambda P: np.maximum(np.hypot(P[..., 1]-c[1], P[..., 2]-c[2])-r, x-np.abs(P[..., 0]))

@@ -58,10 +58,13 @@ w = wr*e+V(0, 0, -.03); ab = [eli(w+V(0, .0, -.045), (.050, .026, .050))]+[cap(w
 fuera = eli(HC+V(0, .045, .02), (.308, .318, .345)); dentro = eli(HC+V(0, .02, .0), (.262, .285, .300))
 def hueco(P): Q = P-HC; x, y, z = Q[..., 0], Q[..., 1], Q[..., 2]; a = np.sqrt((x/.262)**2+((y+.115)/.262)**2)-1; a = np.minimum(a, np.maximum(np.abs(x)-.262, y+.115)/.262); return np.maximum(a*.262, z+.02+.35*np.maximum(0, -.05-y))
 abajo = lambda P: P[..., 1]-(HC[1]-.205+.22*np.maximum(P[..., 2]-HC[2], 0)*0)
-cas = quita(quita(quita(fuera, dentro), hueco, .012), abajo); visor = lambda P: cas(P)
-M.add(2, malla(cas, HC-V(.36, .36, .38), HC+V(.36, .42, .42), .014, 560, .35), lambda p: (30, 80, 190) if fuera(p) > -.012 else (8, 8, 8), 'cabeza')
-G = [[HC+V(x, .175+.02*t-1.1*x*x+.0*t, -.285-.17*t*(1-(x/.30)**2*.55)+1.1*x*x*(1-.35*t)) for x in np.linspace(-.215, .215, 6)] for t in np.linspace(0, 1, 3)]; M.add(2, lamina(G, .016), (30, 80, 190), 'cabeza')
-for x, r in ((-.0, .034),): M.add(2, tubo([HC+V(x, .30, -.21), HC+V(x, .372, .02), HC+V(x, .31, .24), HC+V(x, .17, .345)], [.028, .036, .036, .022], 4, 7), CR, 'cabeza')      # cresta clara
+ran = [cap(HC+V(0, .34, -.150), HC+V(0, .34, .150), .050, .050, ((0, 1, 0), 4)), cap(HC+V(.125, .30, -.115), HC+V(.130, .30, .150), .040, .040, ((0, 1, 0), 4)), cap(HC+V(-.125, .30, -.115), HC+V(-.130, .30, .150), .040, .040, ((0, 1, 0), 4))]      # tres aberturas por donde sale el pelo
+cas = quita(quita(quita(quita(fuera, dentro, .010), hueco, .022), abajo, .012), une(ran, 0), .014); visor = lambda P: cas(P)
+M.add(2, malla(cas, HC-V(.36, .36, .38), HC+V(.36, .42, .42), 0.0125, 760, .25), lambda p: (30, 80, 190) if fuera(p) > -.012 else (8, 8, 8), 'cabeza')
+G = [[HC+V(x, .175+.02*t-1.1*x*x+.0*t, -.285-.17*t*(1-(x/.30)**2*.55)+1.1*x*x*(1-.35*t)) for x in np.linspace(-.215, .215, 10)] for t in np.linspace(0, 1, 4)]; M.add(2, lamina(G, .020, 80), (30, 80, 190), 'cabeza')
+rng = np.random.default_rng(9)
+for x0, zz, al_ in ((0, np.linspace(-.150, .150, 5), .150), (.128, np.linspace(-.105, .140, 4), .125), (-.128, np.linspace(-.125, .120, 4), .125)):       # picos que salen del casco
+    for i, z in enumerate(zz): b = HC+V(x0, .275-.9*x0*x0-.55*z*z, z); l = al_*rng.uniform(.80, 1.12); d_ = nrm(V(x0*1.3+(.30 if i % 2 else -.30)*rng.uniform(.5, 1.1), 1, z*1.5+rng.uniform(-.22, .30))); M.add(2, tubo([b-d_*.05, b+d_*l*.45, b+d_*l+V(rng.uniform(-.012, .012), 0, .018)], [.058, .044, .003], 4), PE, 'cabeza')
 M.add(2, malla(eli(HC+V(.300, -.02, .02), (.022, .042, .042)), HC+V(.26, -.08, -.05), HC+V(.34, .05, .09), .014, 18), AC, 'cabeza', espejo=True); M.add(2, tubo([HC+V(.225, -.165, -.02), HC+V(.152, -.240, -.085), HC+V(.0, -.282, -.125)], .011, 3, 5), NE, 'cabeza', espejo=True)
 rng = np.random.default_rng(4)
 for i, x in enumerate(np.linspace(-.175, .175, 10)): b = HC+V(x, .150-1.2*x*x, -.250+1.0*x*x); M.add(2, tubo([b+V(0, .02, .035), b+V(.012*np.sign(x+.01), -.018, -.012), b+V(.03*np.sign(x+.01), -.046-.020*(i % 2), -.026)], [.036, .034, .004], 4), PE, 'cabeza')              # flequillo en picos
