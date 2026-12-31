@@ -1248,6 +1248,30 @@
   "compases": 4,
   "uso": "v2"
  },
+ "bandera": {
+  "f": [
+   "bandera.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.755,
+  "uso": "v2"
+ },
+ "publico_salida": {
+  "f": [
+   "publico_salida.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 3.4,
+  "uso": "v2"
+ },
+ "publico_espera": {
+  "f": [
+   "publico_espera.mp3"
+  ],
+  "vol": 0.5,
+  "dur": 3.7,
+  "uso": "v2"
+ },
  "_uso": {
   "musica": "Las 4 capas de un lugar arrancan en el mismo instante y duran lo mismo; solo se les mueve el volumen (fundido de 0.8 s). compas = segundo dentro del bucle donde cae el primer tiempo fuerte.",
   "capas_por_ronda": {

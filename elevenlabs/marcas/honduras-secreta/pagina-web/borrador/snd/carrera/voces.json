@@ -879,7 +879,8 @@
   "dur_es": 0.77,
   "en": "cuenta_3_en.mp3",
   "t_en": "Three!",
-  "dur_en": 0.8
+  "dur_en": 0.8,
+  "uso": "sin_uso"
  },
  "cuenta_2": {
   "q": "colmillin",
@@ -888,7 +889,8 @@
   "dur_es": 0.89,
   "en": "cuenta_2_en.mp3",
   "t_en": "Two!",
-  "dur_en": 0.79
+  "dur_en": 0.79,
+  "uso": "sin_uso"
  },
  "cuenta_1": {
   "q": "colmillin",
@@ -897,7 +899,8 @@
   "dur_es": 0.66,
   "en": "cuenta_1_en.mp3",
   "t_en": "One!",
-  "dur_en": 0.81
+  "dur_en": 0.81,
+  "uso": "sin_uso"
  },
  "cuenta_ya": {
   "q": "colmillin",
@@ -906,7 +909,8 @@
   "dur_es": 0.98,
   "en": "cuenta_ya_en.mp3",
   "t_en": "Go!",
-  "dur_en": 1.01
+  "dur_en": 1.01,
+  "uso": "sin_uso"
  },
  "arranque_bien_1": {
   "q": "colmillin",
@@ -1483,5 +1487,46 @@
   "en": "beto_choca_3_en.mp3",
   "t_en": "Everything's spinning!",
   "dur_en": 1.02
+ },
+ "mina_marcas": {
+  "q": "mina",
+  "uso": "v2",
+  "es": "mina_marcas_es.mp3",
+  "t_es": "En sus marcas…",
+  "dur_es": 1.26,
+  "en": "mina_marcas_en.mp3",
+  "t_en": "On your marks…",
+  "dur_en": 1.13
+ },
+ "mina_listos": {
+  "q": "mina",
+  "uso": "v2",
+  "es": "mina_listos_es.mp3",
+  "t_es": "listos…",
+  "dur_es": 0.96,
+  "en": "mina_listos_en.mp3",
+  "t_en": "get set…",
+  "dur_en": 0.91
+ },
+ "mina_fuera": {
+  "q": "mina",
+  "uso": "v2",
+  "es": "mina_fuera_es.mp3",
+  "t_es": "¡FUERA!",
+  "dur_es": 0.71,
+  "en": "mina_fuera_en.mp3",
+  "t_en": "GO!",
+  "dur_en": 0.83
+ },
+ "mina_animo": {
+  "q": "mina",
+  "uso": "v2",
+  "es": "mina_animo_es.mp3",
+  "t_es": "¡Dale, mijo!",
+  "dur_es": 1.63,
+  "en": "mina_animo_en.mp3",
+  "t_en": "Go get 'em, mijo!",
+  "dur_en": 1.73,
+  "a_veces": 0.35
  }
 }
