@@ -16,6 +16,9 @@ function puesto(k){const g=new T.Group(),W=5.6,D=2.6,H=3.1;for(const x of[-W/2,W
 const L=[];for(let k=0;k<3;k++)for(let a=0;a<4;a++){const s=new T.Scene();s.background=new T.Color('#ff00ff');s.add(new T.HemisphereLight('#fff4e0','#8a7a68',2.4));const d=new T.DirectionalLight('#ffe2b0',2.2);d.position.set(4,7,6);s.add(d);const g=puesto(k);sd=5+k;s.add(g);
  // la pista corre a lo largo de X; el puesto está a la derecha y mira a la pista. Al avanzar, se ve primero de lado (ángulo chico) y luego de frente.
  const an=AN[a]*Math.PI/180,c=new T.PerspectiveCamera(2*Math.atan(LADO/2/DI)*180/Math.PI,1,.1,100);const o=new T.Vector3(0,1.75,0);c.position.set(-Math.cos(an)*DI,AL,Math.sin(an)*DI);c.lookAt(o);
- r.setViewport(a*C,(2-k)*C,C,C);r.setScissor(a*C,(2-k)*C,C,C);r.setScissorTest(true);r.clear();r.render(s,c)}
+ r.setViewport(a*C,(2-k)*C,C,C);r.setScissor(a*C,(2-k)*C,C,C);r.setScissorTest(true);r.clear();r.render(s,c);L.push([g,c,k,a])}
+// Relieve: punto del mundo (mm) que ve cada nodo de una malla de N×N sobre la celda; lo vacío toma la distancia del nodo lleno más cercano
+window.relieve=N=>{const ra=new T.Raycaster(),sal=[];for(const[g,c]of L){g.updateMatrixWorld(true);c.updateMatrixWorld();const D=[],H=[];for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){let d=1e9;for(const[u,v]of[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]]){ra.setFromCamera(new T.Vector2((i+u)/N*2-1,1-(j+v)/N*2),c);const h=ra.intersectObject(g,true)[0];if(h)d=Math.min(d,h.distance)}D.push(d);if(d<1e8)H.push([i,j,d])}
+ for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){let d=D[j*(N+1)+i];if(d>1e8){let m=1e9;for(const h of H){const q=(h[0]-i)**2+(h[1]-j)**2;if(q<m){m=q;d=h[2]}}}ra.setFromCamera(new T.Vector2(i/N*2-1,1-j/N*2),c);const p=ra.ray.at(d,new T.Vector3());sal.push(Math.round(p.x*1000),Math.round(p.y*1000),Math.round(p.z*1000))}}return sal};
 window.listo=1;
 </script>

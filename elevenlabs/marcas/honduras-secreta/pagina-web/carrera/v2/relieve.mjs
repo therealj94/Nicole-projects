@@ -1,0 +1,2 @@
+// Saca la profundidad de la guía de puestos → cosas/relieve.bin (Int16, mm, 12 celdas de (N+1)² puntos)
+import {abre} from './corre.mjs';import fs from 'fs';const N=40,{p,cierra}=await abre('carrera/v2/guia/puestos.html',800,600);const a=await p.evaluate(n=>window.relieve(n),N);fs.writeFileSync(import.meta.dirname+'/cosas/relieve.bin',Buffer.from(Int16Array.from(a).buffer));console.log(a.length/3,Math.min(...a.slice(0,9000)),Math.max(...a.slice(0,9000)));await cierra()
