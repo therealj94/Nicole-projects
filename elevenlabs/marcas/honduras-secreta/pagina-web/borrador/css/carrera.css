@@ -6,13 +6,13 @@
 .kr-hud{position:absolute;inset:0;pointer-events:none;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) 0 calc(env(safe-area-inset-left) + 12px);opacity:0;transition:opacity .2s}
 .kr-hud.on{opacity:1}
 .kr-top{display:flex;justify-content:space-between;align-items:flex-start}
-.kr-pu{min-width:86px;line-height:.9;text-shadow:0 2px 0 #0006,0 0 14px #0005}
+.kr-pu{min-width:86px;line-height:.9;text-shadow:0 2px 0 #0009,0 0 3px #0008,0 0 16px #0008}
 .kr-pu b{font-size:54px;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}.kr-pu i{font-style:normal;font-size:22px;font-weight:700;opacity:.9}
 .kr-re{position:relative;width:76px;height:76px;margin-top:2px;display:grid;place-items:center;transition:transform .15s}
 .kr-re svg{position:absolute;inset:0;transform:rotate(-90deg)}.kr-re circle{fill:#17302cb8;stroke:#ffffff30;stroke-width:7}.kr-re .c{fill:none;stroke:var(--a);stroke-linecap:round;stroke-dasharray:100}
 .kr-re b{position:relative;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
 .kr-re.ya .c{stroke:var(--r)}.kr-re.ya{animation:krp .5s infinite alternate}@keyframes krp{to{transform:scale(1.1)}}
-.kr-ve{min-width:86px;text-align:right;line-height:.95;text-shadow:0 2px 0 #0006,0 0 14px #0005}.kr-ve b{display:block;font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}.kr-ve small{font-size:13px;font-weight:700}
+.kr-ve{min-width:86px;text-align:right;line-height:.95;text-shadow:0 2px 0 #0009,0 0 3px #0008,0 0 16px #0008}.kr-ve b{display:block;font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}.kr-ve small{font-size:13px;font-weight:700}
 .kr-ve b.su{animation:krs .4s}@keyframes krs{40%{transform:scale(1.5);color:var(--a)}}
 .kr-fi{display:flex;gap:4px;justify-content:center;margin-top:8px}
 .kr-fi i{width:24px;height:24px;border-radius:50%;border:2px solid #fff9;font:800 11px/20px "Baloo 2",sans-serif;text-align:center;color:#fff;text-shadow:0 1px 1px #0008;font-style:normal;transition:opacity .2s}
