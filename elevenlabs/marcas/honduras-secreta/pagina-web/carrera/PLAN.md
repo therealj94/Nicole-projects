@@ -124,3 +124,6 @@ Medidas en metros, `y` hacia arriba, la salida avanza hacia -z. `s` = metros des
 - Carretera y entorno: aprobados.
 - Vehículos: dejar las láminas; 3D real articulado con materiales realistas.
 - Corredores: los 8 personajes, grandes, en vehículos abiertos y con la cara visible desde atrás. Proporciones: `muestras/9_personajes.jpg` (enviada, falta su sí). Faltan ahí Beto y Dulce con Moski; el busito debe ser abierto y de diseño propio.
+
+## Salida: "En sus marcas… listos… ¡FUERA!" (pedido de la usuaria)
+Reemplaza al 3-2-1-¡YA!. Lo dice Doña Mina, la abuela de Beto (que corre), parada al lado del arco con una bandera a cuadros que baja en "¡FUERA!". Luces: ámbar, ámbar, verde. Letrero grande con cada frase, sin tapar el logo ni las caras. El arranque turbo se toca en "¡FUERA!". Inglés: "On your marks… get set… GO!".
