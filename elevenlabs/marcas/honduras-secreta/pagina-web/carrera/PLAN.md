@@ -118,3 +118,9 @@ Medidas en metros, `y` hacia arriba, la salida avanza hacia -z. `s` = metros des
 - **Dónde se enchufa:** `MundoGP.mundo()` suelos, `adorna()` cosas de orilla, `arco()` salida, `tunel_()` túnel, `cielos()` fondo.
 - **No se puede romper:** desde cualquier punto se ve la siguiente curva (nada alto por dentro de una curva a menos de 2.5 m de la orilla), flechas y bordillo rojo y blanco visibles de noche y con lluvia.
 - **Pruebas sin pantalla:** `carrera/v2/sim.mjs` (jugadores automáticos, no gente) y `carrera/v2/objetos.mjs` (los 7 objetos tirados, recibidos y esquivados).
+
+## Respuesta de la usuaria al clip de 150 m
+"Movimientos de el carro no se ve bien y los otros participantes deben ser avatar de honduras secrets pero la carretera se ve bien".
+- Carretera y entorno: aprobados.
+- Vehículos: dejar las láminas; 3D real articulado con materiales realistas.
+- Corredores: los 8 personajes, grandes, en vehículos abiertos y con la cara visible desde atrás. Proporciones: `muestras/9_personajes.jpg` (enviada, falta su sí). Faltan ahí Beto y Dulce con Moski; el busito debe ser abierto y de diseño propio.
