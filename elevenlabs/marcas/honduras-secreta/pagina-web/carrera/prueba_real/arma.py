@@ -1,9 +1,9 @@
-"""python3 arma.py <carpeta con fNNN.webp y profundidad> <salida> : deja fNNN.webp + zNNN.png (1/distancia en 16 bits: rojo alto, verde bajo; azul = borde) + fotos.json.
+"""python3 arma.py <carpeta con fNNN.webp y profundidad> <salida, p. ej. borrador/img/carrera/foto/mercado> [--lugar=mercado] : deja fNNN.webp + zNNN.png (1/distancia en 16 bits: rojo alto, verde bajo; azul = borde) + fotos.json.
 Profundidad: zNNN.raw (RGBA 257x305 del visor), zNNN.npy o zNNN.png de 16 bits (metros o mm, ver --mm)."""
 import sys,os,json,glob,shutil
 import numpy as np
 from PIL import Image
-ent,sal=sys.argv[1:3];mm='--mm' in sys.argv;aqui=os.path.dirname(os.path.abspath(__file__));T=json.load(open(aqui+'/tramo.json'));W,H=257,305
+ent,sal=sys.argv[1:3];mm='--mm' in sys.argv;aqui=os.path.dirname(os.path.abspath(__file__));LU=next((x[8:] for x in sys.argv if x.startswith('--lugar=')),'');T=json.load(open(f'{aqui}/../circuitos/{LU}.json' if LU else aqui+'/tramo.json'));W,H=257,305
 P=T['camaras'];propio=ent+'/fotos.json'
 if os.path.exists(propio):
     for q in json.load(open(propio)):P[q['i']].update({k:q[k] for k in('pos','quat') if k in q})
@@ -38,5 +38,5 @@ for f in sorted(glob.glob(ent+'/f*.webp')):
     q=(v*65535).astype(int);Image.fromarray(np.dstack([q>>8,q&255,(e*255).astype(int)]).astype('uint8')).save(f'{sal}/z{i}.png',optimize=True)
     g=Image.open(f).convert('RGB').resize((1024,1216),3);g.save(f'{sal}/f{i}.webp',quality=60,method=6);g.resize((640,760),3).save(f'{sal}/c{i}.webp',quality=58,method=6)
     n+=1
-json.dump({'v':1,'chicas':1,'hay':sorted(int(os.path.basename(f)[1:4]) for f in glob.glob(sal+'/f*.webp')),'largo':T['largo'],'cada':T['foto']['cada'],'w':T['foto']['w'],'h':T['foto']['h'],'fov_vertical':T['foto']['fov_vertical'],'prof':[W,H],'repite':T['repite'],'camara':T['camara'],'fotos':[{'pos':q['pos'],'quat':q['quat']} for q in P]},open(sal+'/fotos.json','w'))
+json.dump({'v':1,'f':int(__import__('time').time())//60%1000000,'chicas':1,'hay':sorted(int(os.path.basename(f)[1:4]) for f in glob.glob(sal+'/f*.webp')),'largo':T['largo'],'cada':T['foto']['cada'],'w':T['foto']['w'],'h':T['foto']['h'],'fov_vertical':T['foto']['fov_vertical'],'prof':[W,H],'repite':T['repite'],'camara':T['camara'],'fotos':[{'pos':q['pos'],'quat':q['quat']} for q in P]},open(sal+'/fotos.json','w'))
 print(n,'fotos')

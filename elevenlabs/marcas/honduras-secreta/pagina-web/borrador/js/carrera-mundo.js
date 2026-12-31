@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · el dibujo: pista en trozos, piezas repetidas, vehículos, clima, cámara. No decide nada del juego. */
-import {T3,Kit,par} from './carrera-kit.js?v=4';
-import {Pista,PASO,azar} from './carrera-pistas.js?v=4';
+import {T3,Kit,par} from './carrera-kit.js?v=5';
+import {Pista,PASO,azar} from './carrera-pistas.js?v=5';
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(b,a,Math.exp(-k*dt)),C=c=>new T3.Color(c);
 const TR=40,VE=6,ATR=1;/* metros por trozo, trozos a la vista adelante y atrás */
 /* luz de cada momento */
@@ -119,7 +119,7 @@ export class Mundo{
   else if(k==='enlodado'&&p)this.brota(p,12,[C('#4a3220'),C('#6a4a30')],{f:7,ta:.35})
   else if(k==='usa'&&p&&e[2]==='bocina')this.onda={t:0,c};
   else if(k==='parrilla'){const q=this.P.punto(e[1]-5,0);this.por.position.set(q.x,q.y-.05,q.z);this.por.rotation.y=-q.a;const w=this.P.ancho(e[1]-5);this.por.scale.set((w+2.4)/16.4,1,1);this.por.visible=true}}
- huella(v,c,f){const P=this.P,p=c._p;for(const g of[-1,1]){const a=-v.r.rotation.y,x=p.x+Math.cos(a)*.6*g-Math.sin(a)*.7,z=p.z+Math.sin(a)*.6*g+Math.cos(a)*.7,k='h'+g,u=v[k];if(u&&f){const i=this.hi=(this.hi+1)%this.hN,dx=Math.cos(a)*.13,dz=Math.sin(a)*.13;this.hP.set([u[0]-dx,u[1],u[2]-dz,u[0]+dx,u[1],u[2]+dz,x-dx,p.y+.035,z-dz,x+dx,p.y+.035,z+dz],i*12);for(let j=0;j<4;j++)this.hC.set([.04,.03,.03,f],(i*4+j)*4);this.hs=1}v[k]=f?[x,p.y+.035,z]:null}}
+ huella(v,c,f){const p=c._p;for(const g of[-1,1]){const a=-v.r.rotation.y,x=p.x+Math.cos(a)*.6*g-Math.sin(a)*.7,z=p.z+Math.sin(a)*.6*g+Math.cos(a)*.7,k='h'+g,u=v[k];if(u&&f){const i=this.hi=(this.hi+1)%this.hN,dx=Math.cos(a)*.13,dz=Math.sin(a)*.13;this.hP.set([u[0]-dx,u[1],u[2]-dz,u[0]+dx,u[1],u[2]+dz,x-dx,p.y+.035,z-dz,x+dx,p.y+.035,z+dz],i*12);for(let j=0;j<4;j++)this.hC.set([.04,.03,.03,j<2?f:0],(i*4+j)*4);/* la punta nace suave: el tramo anterior se completa ahora */if(u[3]!=null)for(const j of[2,3])this.hC[(u[3]*4+j)*4+3]=f;this.hs=1;v[k]=[x,p.y+.035,z,i];continue}v[k]=f?[x,p.y+.035,z]:null}}
  /* ---- cuadro ---- */
  dibuja(J,al,dt,op={}){this.t+=dt;const P=this.P,yo=J.yo,E=this.E,cam=this.cam,R=this.R;this.trozos(yo.s);
   /* luz que cambia de a poco */if(this.at<1){this.at=Math.min(1,this.at+dt/3.5);const f=1-Math.exp(-dt*1.6);for(const i in this.ae)this.a[i].isColor?this.a[i].lerp(this.ae[i],f):this.a[i]=lerp(this.a[i],this.ae[i],f);if(this.at===1||this.at>.45&&!this.em){this.em=this.at<1;this.env()}}const a=this.a;this.tun=damp(this.tun,P.tunel(yo.s+2)?1:0,4,dt);this.sol.color.copy(a.sol);this.sol.intensity=a.si*(1-this.tun*.72);this.hem.color.copy(a.hc);this.hem.groundColor.copy(a.hs);this.hem.intensity=(this.pbr?a.hp:a.hi)*(1-this.tun*.25);E.fog.color.copy(a.nie);E.fog.near=a.n0;E.fog.far=a.n1;R.toneMappingExposure=a.ex*(1+this.tun*.22);this.mS.roughness=a.ro*(this.kit.sueloR?1.5:1);this.mS.normalScale.setScalar(1-a.mo*.45);this.mS.envMapIntensity=1;this.uC.si.value=a.si;this.uC.no.value=a.fa>.8?1:0;this.mF.color.setRGB(1,lerp(.86,.74,a.fa),lerp(.55,.34,a.fa));E.environmentIntensity=a.ei*(1-this.tun*.35);
