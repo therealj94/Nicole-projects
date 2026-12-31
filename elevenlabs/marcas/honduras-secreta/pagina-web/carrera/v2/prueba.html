@@ -1,5 +1,5 @@
 <!doctype html><meta charset="utf-8"><title>Prueba V2</title><style>body{margin:0;background:#222}canvas{display:block;height:100vh}</style><canvas id="c"></canvas><script type="module">
 // Prueba cuadro a cuadro para grabar. La versión en vivo es borrador/prueba-v2.html
 import {tramo} from './tramo.js';const q=new URLSearchParams(location.search),W=+q.get('w')||720,H=+q.get('h')||1280,B='../../borrador/pruebav2/';
-const t=await tramo(document.getElementById('c'),W,H,{tex:B+'tex/',pista:B+'pista.json',basis:B+'basis/',nivel:+(q.get('n')??2),guarda:1});window.cuadro=t.cuadro;window.choques=t.choques;window.mundo=t.m;window.listo=1;
+const t=await tramo(document.getElementById('c'),W,H,{tex:B+'tex/',pista:B+'pista.json',basis:B+'basis/',nivel:+(q.get('n')??2),guarda:1,moto:q.get('moto')||'veh/',motoTex:q.get('mt')||'ktx2',laminas:q.has('lam'),demo:q.has('demo'),madera:'cosas/madera.webp'});window.cuadro=t.cuadro;window.choques=t.choques;window.mundo=t.m;window.listo=1;
 </script>
