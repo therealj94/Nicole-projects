@@ -615,7 +615,7 @@ function boot(){if(!H()){setTimeout(boot,300);return}
  injectHome();loadRec();if(logged())loadState().then(drawRecCards);
  const watch=()=>{const pet=$('pet');if(!pet)return false;injectRoom();new MutationObserver(()=>{if(pet.classList.contains('on')){injectRoom();loadRec()}}).observe(pet,{attributes:true,attributeFilter:['class']});return true};
  if(!watch()){const mo=new MutationObserver(()=>{if(watch())mo.disconnect()});mo.observe(document.body,{childList:true})}
- if(RUTAQ)setTimeout(()=>open('ruta'),900);else if(location.hash==='#juegos')setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
+ if(RUTAQ)setTimeout(()=>open('ruta'),900);else if(location.hash==='#juegos'||(()=>{try{const v=sessionStorage.getItem('hs_aSala');sessionStorage.removeItem('hs_aSala');return v}catch(e){}})())setTimeout(()=>open(),500);addEventListener('hashchange',()=>{if(location.hash==='#juegos'&&!(root&&root.classList.contains('on')))open()})}
 window.HSGames={_cur:()=>cur,open,primera,close,back,play,lobby,ranking,spin,sheet,confetti,sx,say:gsay,music,warm:()=>{try{warmSnd()}catch(e){}},buzz,reto(g,r){RMNEXT=r;play(g)},/* la versión nueva todavía no tiene retos ni modo infinito: no se ofrecen */get ruta(){return false},get rutaReto(){return null},get rm(){return RM},get state(){return ST},get cur(){return cur},get rec(){return REC},get gold(){return GOLD}};
 boot();
 })();
