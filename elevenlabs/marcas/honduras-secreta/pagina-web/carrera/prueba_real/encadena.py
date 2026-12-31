@@ -1,0 +1,53 @@
+"""Encadena las fotos hacia atras: lo que ya se ve en la foto siguiente (mas adelante en la calle) se reproyecta con la
+profundidad y NO se vuelve a inventar; el modelo solo pinta lo nuevo (suelo y orillas cercanas). Asi la misma piedra es la misma en todas.
+python3 encadena.py final n foto.jpg    -> guarda F/fNNN.png (foto final de la posicion n)
+python3 encadena.py mezcla n salida.jpg -> imagen de partida para n: lo reproyectado + render donde falta
+Carpeta: prof.png (mosaico 5x3 de z en 24 bits a media resolucion), base.jpg (mosaico 5x3 de renders 1024x1280), camaras.json"""
+import sys, json, os, numpy as np
+from PIL import Image, ImageFilter
+Image.MAX_IMAGE_PIXELS = None; W, H = 1024, 1280; F = 608/np.tan(np.radians(40)); C = json.load(open('camaras.json')); N = [6+2*i for i in range(len(C))]; os.makedirs('F', exist_ok=True); ix = N.index
+_d = np.asarray(Image.open('prof.png').convert('RGB')).astype(np.float64); _b = None
+def Z(n):
+    i = ix(n); a = _d[(i//5)*640:(i//5+1)*640, (i % 5)*512:(i % 5+1)*512]; z = (a[..., 0]+a[..., 1]/255+a[..., 2]/65025)/255*167; z[z > 166.9] = 1e4; return z.repeat(2, 0).repeat(2, 1)
+def base(n):
+    global _b
+    if _b is None: _b = Image.open('base.jpg').convert('RGB')
+    i = ix(n); return np.asarray(_b.crop(((i % 5)*W, (i//5)*H, (i % 5+1)*W, (i//5+1)*H))).astype(np.float32)
+def R(n):
+    x, y, z, w = C[ix(n)]['quat']; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
+def bl(a, r):
+    for _ in (0, 1):
+        for e in (0, 1):
+            c = np.cumsum(np.pad(a, [(r+1, r) if k == e else (0, 0) for k in range(3)], mode='edge').astype(np.float64), e); n = a.shape[e]
+            a = ((c[2*r+1:2*r+1+n]-c[:n]) if e == 0 else (c[:, 2*r+1:2*r+1+n]-c[:, :n]))/(2*r+1)
+    return a.astype(np.float32)
+def bil(I, x, y):
+    x0 = np.clip(np.floor(x).astype(int), 0, W-2); y0 = np.clip(np.floor(y).astype(int), 0, H-2); a = np.clip(x-x0, 0, 1)[..., None]; b = np.clip(y-y0, 0, 1)[..., None]
+    return (I[y0, x0]*(1-a)+I[y0, x0+1]*a)*(1-b)+(I[y0+1, x0]*(1-a)+I[y0+1, x0+1]*a)*b
+def orilla(z, r=3):                                                    # cerca de un salto de profundidad los contornos de la foto no son de fiar
+    g = 1/np.minimum(z, 400)                                          # un plano es recto en 1/z: solo cuentan los quiebres
+    e = np.zeros_like(z, bool); e[:, 2:-2] |= np.abs(g[:, 4:]-2*g[:, 2:-2]+g[:, :-4]) > .05*g[:, 2:-2]; e[2:-2] |= np.abs(g[4:]-2*g[2:-2]+g[:-4]) > .05*g[2:-2]
+    return np.asarray(Image.fromarray((e*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2*r+1))) > 0
+def lleva(I, m, n):
+    u, v = np.meshgrid(np.arange(W)+.5, np.arange(H)+.5); z = Z(n); p = np.stack([(u-W/2)/F*z, -(v-H/2)/F*z, -z], -1)@R(n).T+np.array(C[ix(n)]['pos']); q = (p-np.array(C[ix(m)]['pos']))@R(m); zz = -q[..., 2]; s = np.where(zz > .05, zz, .05)
+    x = q[..., 0]/s*F+W/2-.5; y = -q[..., 1]/s*F+H/2-.5; zm = Z(m); X = np.clip(np.rint(x), 0, W-1).astype(int); Y = np.clip(np.rint(y), 0, H-1).astype(int); zd = zm[Y, X]
+    ok = (zz > .05) & (x > 6) & (x < W-7) & (y > 6) & (y < H-7) & ((np.abs(zd-zz) < .035*zz+.06) | ((z > 9e3) & (zd > 9e3))) & ~orilla(zm)[Y, X]
+    k = z/s; o = bil(I, x, y); o1 = bil(bl(I, 1), x, y); t = np.clip((1/np.maximum(k, 1e-3)-1.3), 0, 1)[..., None]; return o*(1-t)+o1*t, ok
+def junta(n):
+    """lo que las fotos siguientes ya saben de la vista n"""
+    A = np.zeros((H, W, 3), np.float32); M = np.zeros((H, W), bool)
+    for m in sorted([m for m in N if m > n and os.path.exists('F/f%03d.png' % m)], reverse=True):
+        if m > n+8: continue
+        o, ok = lleva(np.asarray(Image.open('F/f%03d.png' % m).convert('RGB')).astype(np.float32), m, n); q = ok & ~M; A[q] = o[q]; M |= ok
+    M &= ~orilla(Z(n), 2); g = np.asarray(Image.fromarray((M*255).astype(np.uint8)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MedianFilter(9))) > 0; return A, g & M
+def suave(M, r): return np.asarray(Image.fromarray((M*255).astype(np.uint8)).filter(ImageFilter.MinFilter(2*(r//2)+1)).filter(ImageFilter.GaussianBlur(r/2.5))).astype(np.float32)[..., None]/255*M[..., None]
+if sys.argv[1] == 'mezcla':
+    n = int(sys.argv[2]); A, M = junta(n); b = base(n); w = suave(M, 8)
+    if M.any():                                                       # acerca el render al color de la foto, para que el salto no confunda
+        f = M & (Z(n) < 40); mb, sb, ma, sa = b[f].mean(0), b[f].std(0), A[f].mean(0), A[f].std(0); b = np.clip((b-mb)*np.clip(sa/sb, .7, 1.5)+ma, 0, 255)
+    Image.fromarray(np.clip(A*w+b*(1-w), 0, 255).astype(np.uint8)).save(sys.argv[3], quality=95); print(n, 'reproyectado %.0f%%' % (M.mean()*100))
+else:
+    n = int(sys.argv[2]); I = np.asarray(Image.open(sys.argv[3]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32); A, M = junta(n)
+    if M.any():
+        w = suave(M, 10); d = (A-I)*M[..., None]; k = bl(np.dstack([M.astype(np.float32)]), 45); c = bl(d, 45)/np.maximum(k, .02); print(n, 'diferencia modelo/reproyeccion', np.abs(A-I)[M].mean().round(1)); I = np.clip(A*w+(I+c*np.clip(k*3, 0, 1))*(1-w), 0, 255)
+    Image.fromarray(I.astype(np.uint8)).save('F/f%03d.png' % n)
