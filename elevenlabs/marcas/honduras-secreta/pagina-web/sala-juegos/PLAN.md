@@ -1,4 +1,4 @@
-# Sala de juegos: Normal primero, Reto como opción (propuesta, sin aprobar)
+# Sala de juegos: Normal primero, Reto como opción (aprobada, publicada con hs-v116)
 Pedido: "organizar todos los juegos, modo reto y modo normal, para que normal sea primera opción y reto una opción por más monedas".
 - Cada juego es una tarjeta con dos botones: ▶ Jugar (normal, gratis, un toque) y 🎯 Reto (abre dificultad y apuesta). Desaparece el bloque aparte "Modo Reto".
 - Orden: saldo y regalo · Juegos (Ruta grande, los otros 4 en dos columnas) · Hoy (desafío, ruleta) · Con tokens (Cruzá) · Ranking.

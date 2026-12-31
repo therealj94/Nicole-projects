@@ -133,14 +133,15 @@ function lobbyInject(b){if(!b||b.querySelector('.cc-lobby'))return;const s=ST||{
  w.innerHTML=`<div class="cc-bal">${lg?`<button type="button" class="cc-bx" data-a="shop">${FI}<span><b data-ccf>${fmt(s.fichas)}</b><small>${T('tokens','tokens')}</small></span></button>
   <button type="button" class="cc-bx c" data-a="real">${CA}<span><b data-ccc>${fmt(s.cacao)}</b><small>${T('cacao','cacao')}</small></span></button>
   <button type="button" class="cc-bx d" data-a="daily">🎁<span><b>${s.daily_ready?T('¡Lista!','Ready!'):'✓'}</b><small>${T('del día','daily')}</small></span>${s.daily_ready?'<i class="dot"></i>':''}</button>`:''}
-  <button type="button" class="cc-bx h" data-a="help">❓<span><b>${T('¿Cómo','How')}</b><small>${T('funciona?','it works')}</small></span></button></div>
- <button type="button" class="gm-card star cc-gcard" data-a="cruza" style="--k:#e0245e"><span class="gm-ci" style="background-image:url('img/cruza/cz_icono.webp')"></span><span class="gm-cb"><b>¡Cruzá, Colmillín!</b><span>${T('Cruza Honduras casilla por casilla. ¡Guarda a tiempo!','Cross Honduras tile by tile. Save in time!')}</span></span><span class="cc-new">${T('NUEVO','NEW')}</span><span class="gm-pl">▶</span></button>
- <div class="cc-rt"><b>🎯 ${T('Modo Reto','Challenge Mode')}</b><span>${T('Gana tokens y cacao con tu habilidad','Win tokens and cacao with your skill')}</span>
-  <div class="cc-rg">${[['vuelo','🦜'],['trivia','❓'],['memoria','🃏'],['atrapa','🫓']].concat(window.HSGames&&HSGames.ruta?[['ruta','🗺️']]:[]).map(([g,i])=>`<button type="button" data-rt="${g}">${i}<small>${esc(gName(g))}</small></button>`).join('')}</div></div>
- ${lg?`<div class="cc-rowb"><button type="button" class="cc-link" data-a="shop">✨ ${T('Premios','Prizes')}</button><button type="button" class="cc-link" data-a="ex">🔄 ${T('Tokens → cacao','Tokens → cacao')}</button><button type="button" class="cc-link" data-a="inv">🤝 ${T('Invita amigos','Invite friends')}</button><button type="button" class="cc-link" data-a="rank">🍫 ${T('Ranking de cacao','Cacao ranking')}</button></div>`:''}`;
+  <button type="button" class="cc-bx h" data-a="help">❓<span><b>${T('¿Cómo','How')}</b><small>${T('funciona?','it works')}</small></span></button></div>`;
+ /* ¡Cruzá! va aparte (usa tokens) y los accesos quedan al final: la sala tiene dos huecos para eso (js/juegos.js) */
+ const cz=b.querySelector('.sj-cz'),lk=b.querySelector('.sj-lk');
+ if(cz)cz.innerHTML=`<h3 class="sj-h">${T('Con tokens','With tokens')}</h3><button type="button" class="sj-r" data-a="cruza"><i class="im" style="background-image:url('img/cruza/cz_icono.webp')"></i><span><b>¡Cruzá, Colmillín!</b>${T('Cruza Honduras casilla por casilla. ¡Guarda a tiempo!','Cross Honduras tile by tile. Save in time!')}</span><em>${T('Jugar','Play')}</em></button>`;
+ if(lk)lk.innerHTML=lg?`<div class="cc-rowb"><button type="button" class="cc-link" data-a="shop">✨ ${T('Premios','Prizes')}</button><button type="button" class="cc-link" data-a="ex">🔄 ${T('Tokens → cacao','Tokens → cacao')}</button><button type="button" class="cc-link" data-a="inv">🤝 ${T('Invita amigos','Invite friends')}</button><button type="button" class="cc-link" data-a="rank">🍫 ${T('Ranking de cacao','Cacao ranking')}</button></div>`:'';
  const hero=b.querySelector('.gm-hero');(hero||b.firstChild)&&(hero?hero.after(w):b.prepend(w));
- w.onclick=e=>{const a=e.target.closest('[data-a]'),r=e.target.closest('[data-rt]');if(r){pop();return retoPick(r.dataset.rt)}if(!a)return;pop();const k=a.dataset.a;
+ const ir=e=>{const a=e.target.closest('[data-a]');if(!a)return;pop();const k=a.dataset.a;
   if(k==='cruza')return openCruza();if(k==='help')return help();if(!lg)return needAcc();if(k==='daily')return daily();if(k==='shop')return shop('app');if(k==='real')return shop('real');if(k==='ex')return toCacao();if(k==='inv')return inviteSheet();if(k==='rank')return board('cacao')};
+ w.onclick=ir;if(cz)cz.onclick=ir;if(lk)lk.onclick=ir;
  pills();if(lg&&ST&&!ST.seen_help)setTimeout(help,500)}
 const GN={vuelo:['Vuelo','Flight'],trivia:['Trivia','Trivia'],memoria:['Memoria','Memory'],atrapa:['Atrapa','Catch'],ruta:['Ruta','Route']};
 const gName=g=>GN[g]?(EN()?GN[g][1]:GN[g][0]):g;

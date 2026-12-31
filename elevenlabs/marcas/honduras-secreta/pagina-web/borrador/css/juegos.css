@@ -249,3 +249,24 @@ body.gmRuta .gm-top{display:none}body.gmRuta .gm-play{top:0;margin-bottom:0}.gm-
 /* teléfonos angostos: el nombre del juego entra completo */
 @media(max-width:400px){.gm-top{gap:7px}.gm-ttl{font-size:clamp(14px,4.7vw,19px);letter-spacing:0}.gm-coins{padding-right:10px;font-size:15px}}
 @media(max-width:340px){.gm-ttl{white-space:normal;line-height:1.05}}
+
+/* Sala ordenada: cada juego con «Jugar» (normal) primero y «Reto» como segunda opción */
+.sj-h{margin:16px 2px 9px;color:#fff;font:800 19px 'Baloo 2',Nunito,sans-serif}
+.sj-pl{display:block;width:100%;min-height:44px;border:0;border-radius:14px;background:#ffc93c;color:#3a2600;font:800 17px 'Baloo 2',Nunito,sans-serif;box-shadow:0 3px 0 #c98f00;cursor:pointer}
+.sj-rt{display:block;width:100%;min-height:44px;border:2px solid #cb194e;border-radius:14px;background:#fff;color:#b81545;font:800 13.5px/1.1 'Baloo 2',Nunito,sans-serif;padding:4px;cursor:pointer}
+.sj-pl:active,.sj-rt:active,.sj-r:active{transform:translateY(2px)}
+.sj-rt.big{margin:10px 0 2px;font-size:16px}
+.sj-big{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:200px;padding:14px;margin:0 0 12px;border-radius:22px;overflow:hidden;background:#0f635f center/cover;color:#fff;box-shadow:0 5px 0 #0a4340;cursor:pointer}
+.sj-big:before{content:'';position:absolute;inset:0;background:linear-gradient(#0000 25%,#06201fe6)}.sj-big>*{position:relative}
+.sj-big b{font:800 24px/1.1 'Baloo 2',Nunito,sans-serif}.sj-big small{font-size:14px;font-weight:700;margin:3px 0 10px}
+.sj-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sj-c{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;color:#1d2a20;box-shadow:0 4px 0 var(--k);cursor:pointer}
+.sj-i{position:relative;height:92px;display:grid;place-items:center;background:#eef center/cover;font-size:44px}.sj-i i{position:absolute;top:6px;right:8px;font-style:normal;font-size:24px}
+.sj-b{flex:1;display:flex;flex-direction:column;gap:7px;padding:9px 10px 11px}.sj-b b{font:800 16px/1.1 'Baloo 2',Nunito,sans-serif}.sj-b small{font-size:12px;font-weight:700;color:#55605a;margin-bottom:auto}
+.sj-r{display:flex;align-items:center;gap:11px;width:100%;margin:0 0 10px;border:0;border-radius:18px;padding:10px 12px;background:#fff;color:#1d2a20;font:700 13.5px/1.25 Nunito,sans-serif;text-align:left;box-shadow:0 3px 0 #0002;cursor:pointer}
+.sj-r>span{flex:1;min-width:0}.sj-r span b{display:block;font:800 16px/1.15 'Baloo 2',Nunito,sans-serif}.sj-r>i{font-style:normal;font-size:27px}.sj-r>i.im{width:46px;height:46px;flex:none;border-radius:13px;background:center/cover}
+.sj-r em{flex:none;font:800 14px 'Baloo 2',Nunito,sans-serif;background:#ffc93c;color:#3a2600;border-radius:12px;padding:7px 11px}.sj-r em img{width:17px;height:17px;vertical-align:-3px;display:inline-block}.sj-r.done{opacity:.75}
+@media(min-width:900px){.sj-g{grid-template-columns:repeat(4,1fr)}.sj-big{min-height:260px}}
+.sj-lk .cc-link{min-height:44px}
+.cc-bal .cc-bx b{font-size:15px;overflow:visible}.cc-bal .cc-bx{gap:5px;padding:8px 6px}.cc-bal .cc-bx.h{width:44px}
+@media(max-width:350px){.cc-bal{gap:5px}.cc-bal .cc-bx .cc-i{width:22px;height:22px}.cc-bal .cc-bx.d{font-size:19px}.cc-bal .cc-bx b{font-size:14px}.cc-bal .cc-bx small{font-size:11px}}

@@ -29,7 +29,7 @@ const rutaStars=()=>{let s=RUS&&!RUS.guest?RUS.stars||{}:{};if(!RUS||RUS.guest)t
 const gById=id=>GAMES.find(g=>g.id===id);
 let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
 /* Modo Reto (js/cacao.js): RM = meta y dificultad fijadas por el servidor; RETO = partida abierta en reto_start */
-let RM=null,RETO=null,RMNEXT=null;
+let RM=null,RETO=null,RMNEXT=null;const RETOS=['vuelo','atrapa','memoria','trivia'];
 /* 🎟️ Boleto dorado (js/boletos.js, 23_fotos_boletos_dorados.sql): el servidor decide al empezar la partida si aparece; GOLD = lo que dijo */
 let GOLD=null;
 const BO=()=>window.HSBol;
@@ -195,21 +195,25 @@ function setTop(ttl){$('gmTtl').textContent=ttl;drawMus();$('gmPts').textContent
 const MED=['','🥉','🥈','🥇'];
 function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null);const b=$('gmBody');b.hidden=false;b.classList.remove('in');void b.offsetWidth;b.classList.add('in');$('gmPlay').innerHTML='';$('gmPlay').classList.remove('on');
  const s=ST||{},ch=s.challenge,lg=logged();const cg=ch&&gById(ch.game);
- b.innerHTML=`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
-  ${lg?`<p class="gm-note">${T('¡Cada partida suma tokens! Supera tu récord.','Every game adds tokens! Beat your record.')}</p>`
-  :`<p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar tokens, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button>`}</div></section>
-  <button class="gm-rkb notr" type="button" data-rank="${rutaOn()?'ruta':'vuelo'}"><span>🏆</span><b>${T('Ranking','Ranking')}<small>${T('Los mejores de cada juego y tu puesto','The best of each game and your place')}</small></b><i>›</i></button>
-  ${REC&&REC.best>0?`<button class="gm-wr" type="button" data-rank="vuelo"><span class="gm-wrt">🏆 ${t('Récord mundial')}</span><img src="${window.avImg?avImg(REC.av):'img/hero.jpg'}" alt="" onerror="this.src='img/pet/avatar.webp'"><b>${REC.best}</b><span>${esc(REC.nick)}</span><span class="gm-go">${t('¿Lo superas?')}</span></button>`:''}
-  ${ch&&cg?`<button class="gm-ch${ch.done?' done':''}" type="button" data-g="${ch.game}"><span class="gm-chi">🎯</span><span><b>${t('Desafío del día')}</b><span>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span></span><span class="gm-pill">${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="">`}</span></button>`:''}
-  <div class="gm-list">${GAMES.map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id);return `<button class="gm-card${g.star?' star':''}" type="button" data-g="${g.id}" style="--k:${g.col}">
-   <span class="gm-ci" style="background-image:url('${g.img}')"><span>${g.ic}</span></span><span class="gm-cb"><b>${esc(t(g.name))}</b><span>${esc(t(g.sub))}</span>
-   <span class="gm-cm">${[1,2,3].map(i=>`<i class="${(st.medal||0)>=i?'on':''}">${MED[i]}</i>`).join('')}<span>${t('Récord')}: <b>${best}</b> · ${g.id==='ruta'?`★ <b>${rutaStars()}</b>`:`${T('Nivel','Level')} <b>${myLvl(g.id)}</b>/${LVMAX[g.id]}`}</span></span></span>
-   ${g.star?`<span class="gm-star">${t('ESTRELLA')}</span>`:''}<span class="gm-pl">▶</span></button>`}).join('')}
-   <button class="gm-card spin" type="button" id="gmSpinBtn" style="--k:#8e44ad"><span class="gm-ci"><span>🎡</span></span><span class="gm-cb"><b>${t('Ruleta diaria')}</b><span>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span></span>${lg&&s.spin_ready?'<b class="dot"></b>':''}<span class="gm-pl">▶</span></button></div>
+ b.innerHTML=`${lg?'':`<section class="gm-hero"><img class="gm-hpet" src="${P}c_wave_h.webp" alt=""><div><h2>${t('¡A jugar con Colmillín!')}</h2>
+  <p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar tokens, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button></div></section>`}
+  <h3 class="sj-h">${T('Juegos','Games')}</h3>
+  ${rutaOn()?`<div class="sj-big" data-card="ruta" style="background-image:url('${RUTA.img}')"><b>${esc(t(RUTA.name))}</b><small>${esc(t(RUTA.sub))} · ★ ${rutaStars()}</small><button type="button" class="sj-pl" data-g="ruta">▶ ${T('Jugar','Play')}</button></div>`:''}
+  <div class="sj-g">${GAMES.filter(g=>g.id!=='ruta').map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id),md=st.medal||0;return `<div class="sj-c" data-card="${g.id}" style="--k:${g.col}"><div class="sj-i" style="background-image:url('${g.img}')">${g.id==='atrapa'?'':`<span>${g.ic}</span>`}${md?`<i>${MED[md]}</i>`:''}</div>
+   <div class="sj-b"><b>${esc(t(g.name))}</b><small>${best?`${t('Récord')} ${best} · ${T('Nivel','Level')} ${myLvl(g.id)}/${LVMAX[g.id]}`:esc(t(g.sub))}</small>
+   <button type="button" class="sj-pl" data-g="${g.id}" aria-label="${T('Jugar','Play')} ${esc(t(g.name))}">▶ ${T('Jugar','Play')}</button><button type="button" class="sj-rt notr" data-reto="${g.id}" aria-label="${T('Modo Reto','Challenge Mode')}: ${esc(t(g.name))}">🎯 ${T('Reto: gana más','Challenge: win more')}</button></div></div>`}).join('')}</div>
+  <h3 class="sj-h">${T('Hoy','Today')}</h3>
+  ${ch&&cg?`<button class="sj-r${ch.done?' done':''}" type="button" data-g="${ch.game}"><i>⭐</i><span><b>${t('Desafío del día')}</b>${esc(t(cg.name))}: ${T(`haz ${ch.target} puntos`,`score ${ch.target} points`)}</span><em>${ch.done?'✅':`+${ch.bonus} <img src="img/coin.png" alt="tokens">`}</em></button>`:''}
+  <button class="sj-r" type="button" id="gmSpinBtn"><i>🎡</i><span><b>${t('Ruleta diaria')}</b>${lg?(s.spin_ready?t('¡Lista! Un giro gratis hoy'):t('Vuelve mañana por otro giro')):t('Crea tu cuenta para girar')}</span><em>${lg&&!s.spin_ready?'✓':T('Girar','Spin')}</em></button>
+  <div class="sj-cz notr"></div>
+  <button class="sj-r notr" type="button" data-rank="${rutaOn()?'ruta':'vuelo'}"><i>🏆</i><span><b>${T('Ranking','Ranking')}</b>${REC&&REC.best>0?`${T('Récord mundial de Vuelo','Flight world record')}: ${REC.best} · ${esc(REC.nick)}`:T('Los mejores de cada juego y tu puesto','The best of each game and your place')}</span><em>${T('Ver','See')}</em></button>
+  <div class="sj-lk notr"></div>
   <div class="gm-rowb">${lg?`<button class="gm-link" type="button" id="gmNick">✏️ ${t('Mi apodo')}: <b>${esc(s.nick||'')}</b></button>`:''}</div>
   ${lg&&window.HSBol?`<button type="button" class="bo-hint notr" id="gmGoldHint"><i>🎟️</i><span>${T('Hay boletos dorados escondidos… ¡Búscalos mientras juegas!','There are golden tickets hidden… Look for them while you play!')}</span></button>`:''}
   <p class="gm-note c">${t('Cada partida suma tokens, sin tope diario. Medalla de oro por primera vez en un juego o primer lugar semanal: 1 boleto para los sorteos (máximo 2 por semana).')}</p>`;
- b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
+ /* un toque en la tarjeta = modo normal; el Reto es la segunda opción y abre su propia hoja (js/cacao.js) */
+ b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{pop();play(x.dataset.g)});b.querySelectorAll('[data-card]').forEach(x=>x.onclick=e=>{if(e.target.closest('button'))return;pop();play(x.dataset.card)});
+ b.querySelectorAll('[data-reto]').forEach(x=>x.onclick=()=>{pop();window.HSCacao&&HSCacao.retoPick(x.dataset.reto)});document.dispatchEvent(new CustomEvent('hs-lobby',{detail:b}));
  b.querySelectorAll('[data-rank]').forEach(x=>x.onclick=()=>{pop();ranking(x.dataset.rank,'all')});
  const a=$('gmAcc');if(a)a.onclick=()=>{close();try{window.HSPet&&HSPet.close()}catch(e){}setTimeout(()=>H().openAcc(),300)};
  const n=$('gmNick');if(n)n.onclick=()=>nick();const gh=$('gmGoldHint');if(gh)gh.onclick=()=>{pop();const s=document.createElement('span');BO().say('pista',s);bubble(s.textContent||T('Hay boletos dorados escondidos…','There are golden tickets hidden…'))};$('gmSpinBtn').onclick=()=>{pop();spin()};drawRecCards()}
@@ -276,9 +280,10 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
   <div class="gm-rw">${res.coins?`<span class="gm-coinf"><img src="img/coin.png" alt="">+<b id="gmCn">0</b></span>`:''}${res.bonus?`<span class="gm-coinf b">🎯 +${res.bonus}</span>`:''}${res.ticket?'<span class="gm-coinf t">🎟️ +1</span>':''}${res.medal_now?`<span class="gm-coinf m">${MED[res.medal_now]}</span>`:''}</div>
   ${res.guest?`<p class="gm-note c">${t('Crea tu cuenta para guardar tu récord y ganar tokens.')}</p>`:''}${st?`<p class="gm-note c">${st}</p>`:''}
   <button type="button" class="gm-puesto notr" data-rk hidden></button>
-  <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button><div class="gm-rowb"><button class="gm-link" type="button" data-rk>🏆 ${T('Ranking','Ranking')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
+  <button class="gm-cta big" type="button" data-again>↻ ${againTxt||t('Otra vez')}</button>${!res.reto&&!res.guest&&logged()&&window.HSCacao&&RETOS.includes(G.id)?`<button class="sj-rt big notr" type="button" data-reto>🎯 ${T('Probar el Reto: gana más','Try the Challenge: win more')}</button>`:''}<div class="gm-rowb"><button class="gm-link" type="button" data-rk>🏆 ${T('Ranking','Ranking')}</button><button class="gm-link" type="button" data-lobby>🎮 ${t('Otros juegos')}</button></div></div>`;
  o.classList.add('on');
  o.querySelector('[data-again]').onclick=()=>{o.classList.remove('on');again()};o.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>ranking(G.id));if(!res.guest&&res.ok&&window.HSRank)HSRank.puesto({g:G.id}).then(q=>{const b=o.querySelector('.gm-puesto');if(!b||!q)return;b.innerHTML=`${T('Tu puesto','Your place')}: <b>${q.pos}</b>${q.total?` ${T('de','of')} ${q.total}`:''} ›`;b.hidden=false});o.querySelector('[data-lobby]').onclick=()=>{pop();lobby()};
+ const rtb=o.querySelector('[data-reto]');if(rtb)rtb.onclick=()=>{pop();HSCacao.retoPick(G.id)};
  setTimeout(()=>{const b=o.querySelector('[data-gu],[data-again]');b&&b.focus({preventScroll:true})},60);
  if(res.guest&&G.id==='vuelo'&&window.HSEnt)HSEnt.final(o,res,again);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
