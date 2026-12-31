@@ -1,6 +1,6 @@
 # Auditoría de Colmillín: Ruta Catracha
 
-30 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v33 (`e9fdca2`, hs-v100): **no quedan fallos importantes abiertos que se vean en navegador. Falta probarla en un teléfono, sobre todo instalar la app y crear una cuenta.** La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
+31 de diciembre de 2026 (UTC). Lo último revisado en vivo es la v105 (`1b6d9a9`, hs-v105), solo la parte de Año Nuevo: **nada bloquea; queda un fallo importante abierto: atrás durante "Ver intro" saca de la página. Falta probarla en un teléfono.** De la v34 a la v104 no se revisó nada, tampoco el juego Carrera. Antes se revisó la v33 (`e9fdca2`, hs-v100). La v28 (`2dbbb54`, hs-v95) agregó Descargar app. La v27 (`ca6ab46`, hs-v94) corrigió el botón atrás. La v26 (`8dc27e4`, hs-v93) se revisó antes. La v25 (`bff5dc5`, hs-v92) se revisó antes, solo en Ruta. Revisado antes en vivo: v16 (`60224a08`, hs-v83) y, solo en parte, v17 (hs-v84). Antes, las copias `8b10218`, `e8df6b7`, `b2f00e0` y `462ddcf`.
 
 **Resultado: v16 aprobada en lo que se puede probar sin un teléfono.** Nada impide jugar los tres lugares de principio a fin. De la v17 se vio el inicio nuevo y Oak Ridge hasta el arrecife, bien; el resto no se volvió a revisar entero. No se sabe qué sacó del juego a la usuaria en su teléfono: se corrigieron las causas encontradas.
 
@@ -26,6 +26,22 @@ En https://hondurassecreta.online, español, 360x780, con piloto automático y b
 | v19 (`c41dc28`, hs-v86) | Práctica con toques simulados desde el menú | Copán 6 de 6 pasos y La Mosquitia 5 de 5, en vertical; La Mosquitia también en inglés horizontal, esperando 9 s por paso |
 | v19 | Saltar el prólogo de Copán o La Mosquitia en la historia seguida | **Bloqueaba**: la pantalla de carga quedaba encima de la oferta de práctica y no se podía tocar nada. R: 3 de 3 |
 | v20 (`c7cd5c7`, hs-v87) | El mismo caso, más el viaje seguido desde Oak Ridge y con la descarga demorada 14 s | Resuelto en todos los intentos. No se probó el botón de salida de los 20 s |
+
+## Versión 105, en vivo: Año Nuevo 2027 (31 de diciembre, UTC)
+
+Probada antes de encenderse, con la fecha simulada en el teléfono y en la respuesta del servidor. Español a 320x568, 360x640, 360x780 y 390x844; inglés a 740x360.
+
+| Prueba | Resultado |
+|---|---|
+| 30 dic, y 8 ene | Pasa: portada e inicio normales. Se apaga solo al llegar el 7 de enero, con la página abierta |
+| 31 dic: cuenta regresiva en portada e inicio | Pasa: llega a cero y cambia a "¡Feliz 2027!" sin recargar |
+| Reloj del teléfono adelantado dos días | Pasa: muestra la cuenta regresiva correcta |
+| Saludo una sola vez | Pasa: no vuelve al recargar. Atrás y Escape cierran solo el saludo |
+| Saludo con algo abierto | Pasa: no sale sobre Vuelo, su resultado ni la hoja de iniciar sesión; sale después, en el inicio. Las demás hojas se leyeron en el código |
+| Reducir movimiento | Pasa: saludo quieto, cero fuegos |
+| Fuegos por segundo | M: máximo 3 en cualquier segundo, también tocando 9 veces seguidas |
+| Vuelo de noche | Pasa: se ven bien los obstáculos. C: hueco, velocidad y separación usan las mismas fórmulas. M: el piloto hizo 22 y 25 puntos con fiesta, 23 y 23 sin ella, a la misma fluidez |
+| Fuegos en el resultado de Vuelo | Lanzados a mano, sin récord real: van detrás y los tres botones responden. En ¡Cruzá! y Ruta solo se leyó el código |
 
 ## Versión 33, en vivo: ¡Cruzá! (30 de diciembre, UTC)
 
@@ -176,6 +192,10 @@ Memoria vacía, sin elegir nivel. Había otro navegador en el equipo: no se saca
 
 | Gravedad | Lugar y segundo | Qué pasa | Cómo se reproduce o medida | Responsable | Estado |
 |---|---|---|---|---|---|
+| Importante | Portada, "Ver intro" | Atrás del teléfono durante el video saca de la página, en vez de volver a la portada | R, v105, 360x640, 4 de 4, con y sin fecha de fiesta | Juego | Avisado |
+| Detalle | Portada a 360x640 | El logo tapa el pico de Colmillín, con la imagen de fiesta y con la normal | V, v105 | Juego | Avisado |
+| Detalle | Inicio de lado, 740x360 | La tarjeta "Happy 2027!" queda medio tapada por la barra de abajo hasta deslizar | V, v105 | Juego | Avisado |
+| Detalle | Hoja de cuenta | "Crea tu cuenta y recibe 10 tokens" no usa voseo | V, v105 | Juego | Avisado |
 | Detalle | La Mosquitia, Explorador | La pausa sola tarda 138 s sin tocar, no unos 40: solo cuenta la espera cuando ya está casi gris | R y C, v23 | Juego | Aceptado así por Juego |
 | Detalle | Bases del sorteo, en inglés | El título sale en inglés, pero todo el texto está en español | V, v31 | Coordinador: decidir si se traduce | Avisado |
 | Detalle | Recorrido guiado a 320 de ancho | El botón "Siguiente" tapa parte de los puntos de avance | V, v33 | Juego | Avisado |
@@ -275,6 +295,7 @@ Corrida en español a 360x640 (parte de La Mosquitia a 360x726) y en inglés a 7
 
 ## Prueba en el teléfono
 - Abrí la página en una ventana privada, sin tu cuenta. Tocá "Jugar gratis", volá una vez y tocá "Guardar mi puntaje". ¿Se entiende todo? Si creás la cuenta, ¿te dice en qué puesto quedaste?
+- Desde la medianoche: ¿sale el saludo "¡Feliz 2027!" una sola vez? Cerralo con atrás. Volá una vez: ¿se ven bien los obstáculos de noche y va fluido?
 - Tocá "Descargar app" arriba y seguí los pasos. ¿Los botones están donde dice el dibujo? ¿Quedó Honduras Secreta con tus otras apps, y al abrirla ya no sale la franja?
 0. En la Sala de juegos tocá "Ranking". ¿Ves los seis juegos? Tocá el botón atrás del teléfono: ¿se cierra solo el ranking y seguís en la Sala? Empezá una partida de Memoria y tocá atrás: ¿se detiene y te pregunta?
 1. Abrí el juego y tocá "Iniciar desde el principio". ¿Sale el prólogo en video, y después Colmillín hablándote? Si ves imágenes quietas con texto, el teléfono tiene activado "Reducir movimiento": tocá "Ver el video" y después "Sí, siempre".
