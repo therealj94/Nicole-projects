@@ -16,12 +16,12 @@ export const OBJETOS={
  abejas:{es:['Abejas','MANDAR','Persiguen al primer lugar'],en:['Bees','SEND','They chase first place']}};
 export const OBJ=Object.keys(OBJETOS);
 /* la Copa: qué puesto hace falta y qué tan bravos vienen. Desde la quinta siempre hay que ganar y siguen mejorando hasta un tope */
-export function copa(n){const T=[
-  {meta:4,clima:'tarde',g0:.915,g1:.965,ma:.58,er:.08,tira:9,v:25.5},
-  {meta:3,clima:'lluvia',g0:.925,g1:.972,ma:.62,er:.08,tira:7.5,v:26},
-  {meta:2,clima:'noche',g0:.93,g1:.978,ma:.66,er:.075,tira:6.5,v:26.5},
-  {meta:1,clima:'tormenta',g0:.935,g1:.98,ma:.68,er:.07,tira:6,v:27}];if(n<=4)return Object.assign({n},T[n-1]);const q=n-5;
- return{n,meta:1,clima:['tarde','lluvia','noche','tormenta'][q%4],g0:Math.min(.985,.94+q*.007),g1:Math.min(1,.983+q*.004),ma:Math.min(.95,.7+q*.035),er:Math.max(.02,.065-q*.006),tira:Math.max(4,5.8-q*.2),v:Math.min(30,27.4+q*.4)}}
+export function copa(n){const T=[/* la primera: dos bravos adelante y cuatro alcanzables atrás */
+  {meta:4,clima:'tarde',g0:.86,g1:.985,ma:.58,er:.08,tira:9,v:25.5},
+  {meta:3,clima:'lluvia',g0:.885,g1:.985,ma:.6,er:.08,tira:8,v:26},
+  {meta:2,clima:'noche',g0:.9,g1:.985,ma:.62,er:.075,tira:7.5,v:26.5},
+  {meta:1,clima:'tormenta',g0:.91,g1:.975,ma:.62,er:.07,tira:7,v:27}];if(n<=4)return Object.assign({n},T[n-1]);const q=n-5;
+ return{n,meta:1,clima:['tarde','lluvia','noche','tormenta'][q%4],g0:Math.min(.985,.915+q*.008),g1:Math.min(1,.98+q*.004),ma:Math.min(.95,.64+q*.035),er:Math.max(.02,.065-q*.006),tira:Math.max(4.5,7-q*.25),v:Math.min(30,27.4+q*.4)}}
 const SAL=3.7;
 export class GP{
  constructor(sem,op={}){this.sem=sem;this.R=azar(sem);this.op=op;this.n=op.n||1;this.V_=op.vueltas||3;this.L=copa(this.n);this.P=new Circuito(sem,{nivel:this.n});this.meta=this.V_*LARGO;this.t=0;this.r=this.n;this.pts=0;this.ev=[];this.tiros=[];this.sueltos=[];this.fin=null;this.practica=false;this.act=false;this.reloj=99;this.ruT=1.25;this.St={derr:0,imp:0,vol:0,choq:0,golpes:0,obj:0,reb:0,usos:{},atino:0,esq:0};
@@ -40,9 +40,12 @@ export class GP{
    /* trabado: si en tres segundos no avanza, se endereza solo hacia el centro */if(!c.fin){if(c.s-(c.us||-99)>5){c.us=c.s;c.ut=this.t}else if(this.t-c.ut>3){c.ut=this.t;const O=P.orillas(c.s);c.x=clamp(c.x,O[0]+3,O[1]-3);c.vd=0;c.vx=0;c.v=8;this.trab=(this.trab||0)+1}}}
   this.choques(dt);this.vuelan(dt);this.roza();const p0=y.puesto;this.pos();if(y.puesto<p0)this.St.reb++;
   const T=P.tramo(y.s);if(T!==this.T){this.T=T;this.ev.push(['zona',T])}
+  {const m=((y.s%LARGO)+LARGO)%LARGO;for(const q of P.atajos)if(m>q.s0&&m<q.s0+12&&(y.x-q.x)*q.l>0){const v=q.id+Math.floor(y.s/LARGO);if(this.atV!==v){this.atV=v;this.ev.push(['atajo',y])}}}
   if(this.fin&&(this.finT-=dt)<=0)this.fase='listo'}
  roza(){for(const c of this.C){if(c.air||c.fin)continue;const m=c.pas||(c.pas=new Map());for(const o of this.C){if(o===c)continue;const d=o.s-c.s,a=m.get(o);if(d>0){if(d<30)m.set(o,1);continue}if(a){m.delete(o);if(d>-2&&c.v>o.v+.8&&c.re<=0&&this.t-(c.toc||-9)>.5){const h=Math.abs(o.x-c.x)-o.k.an-c.k.an;if(h>0&&h<.7){c.gv=0;this.suma(c);if(c===this.yo)this.ev.push(['rozando',o])}}}}}}
  termina(){const y=this.yo,V=this.V;/* a los que faltan se les calcula el tiempo con su propio promedio */const R=V.map(c=>({id:c.id,n:c.k.n,yo:c===y,t:c.fin||this.t+(this.meta-c.s)/Math.max(12,c.s/Math.max(1,this.t)),mej:c.mej,est:!c.fin}));this.fin={puesto:y.puesto,pasa:y.puesto<=this.L.meta,meta:this.L.meta,t:y.fin,mejor:y.mej,vueltas:y.prv.slice(),tabla:R};this.finT=6;if(!y.ia)y.ia={p:'limpio',ma:.7,er:0,bl:0,rx:0,ob:0,e:0,usa:99};this.ev.push(['fin'])}
+ /* aquí el derrape largo y bien soltado es lo que más paga; el cortito, poco */
+ impulso(c,t,p,q){if(/^derrape/.test(q)){const l=q[7]==='2',j=q[8]==='j';t*=l?(j?1.3:1.1):(j?.7:.65);p=l?p:p*.85}Juego.prototype.impulso.call(this,c,t,p,q)}
  borde(c,dt){const O=this.P.orillas(c.s,this.o_||(this.o_=[0,0])),m=c.k.an+.15;if(c.x<O[0]+m)this.pared(c,-1,O[0]+m,dt);else if(c.x>O[1]-m)this.pared(c,1,O[1]-m,dt);
   for(const q of this.P.islas){const h0=Circuito.anIsla(q,c.s);if(h0<=0)continue;const h=h0+c.k.an;if(Math.abs(c.x-q.x)<h){const e=sg((c.x-q.x)||(this.R()-.5)),m=((c.s%LARGO)+LARGO)%LARGO;if(m-q.s0<5&&Math.abs(c.x-q.x)<.8)this.golpe(c,.42,.3,'isla');this.pared(c,-e,q.x+e*h,dt)}}}
  /* ---- objetos ---- */
@@ -67,7 +70,7 @@ export class GP{
    else if(o.k==='bola'){const u=Math.min(1,o.t/o.T);if(o.ob){o.s=lerp(o.s0,o.ob.s+o.ob.v*dt,u);o.x=lerp(o.x0,o.xf,u)}else o.s=o.s0+o.d*u;o.h=Math.sin(u*Math.PI)*7;if(u>=1){o.t=99;const c=o.ob;this.ev.push(['splash',o]);if(c&&!c.fin){if(Math.abs(c.x-o.x)<2.3&&c.y-P.suelo(c.s,c.x)<1.5){if(c.sh>0){c.sh=0;this.ev.push(['escudo',c])}else{c.cie=3.6;this.ev.push(['enlodado',c,o.de]);if(o.de===y)this.St.atino++}}else if(c===y){this.St.esq++;this.ev.push(['esquiva','lodo'])}}}}
    else if(o.k==='abejas'){const c=o.ob;if(!c||c.fin||o.t>16){o.t=99;continue}if(!o.z){if(c.bo>.05&&c.s-o.s<14){o.t=99;this.ev.push(['zafo',c]);if(c===y)this.St.esq++;continue}o.s+=Math.min(52,34+o.t*6)*dt;o.x+=clamp(c.x-o.x,-9*dt,9*dt);if(o.s>c.s-2.5){o.z=1.7;o.s=c.s-2.5;if(c===y)this.ev.push(['zumban'])}}else{o.z-=dt;o.s=c.s-2;o.x=c.x;/* cualquier impulso las deja atrás */if(c.bo>.05){o.t=99;this.ev.push(['zafo',c]);if(c===y)this.St.esq++}else if(o.z<=0){this.pega(o,c,.5,.85);o.t=99}}}}
   this.tiros=this.tiros.filter(o=>o.t<(o.k==='mango'?4.5:o.k==='llanta'?7:20));
-  for(const o of this.sueltos){o.t+=dt;for(const c of this.C){if(c.fin||(c===o.de&&o.t<1.2))continue;const d=P.cerca1(c.s,o.s)-c.s;if(Math.abs(d)<o.r+.7&&Math.abs(c.x-o.x)<o.r+c.k.an*.6&&c.y-P.suelo(c.s,c.x)<.9){this.pega(o,c,.4,.9);o.t=99;break}}}
+  for(const o of this.sueltos){o.t+=dt;/* si queda en tu camino, avisa con tiempo para moverse; una vez por vuelta */if(!y.fin&&!y.ia){const d=P.cerca1(y.s,o.s)-y.s;if(d>4&&d<Math.max(30,y.v*1.55)){const h=Math.abs(o.x-y.x);if(o.av!==y.vta&&h<2.4&&o.de!==y){o.av=y.vta;this.viene('cascara',o,o.de)}}else if(o.av===y.vta&&!o.es_&&d<-2&&d>-6){o.es_=1;this.St.esq++}}for(const c of this.C){if(c.fin||(c===o.de&&o.t<1.2))continue;const d=P.cerca1(c.s,o.s)-c.s;if(Math.abs(d)<o.r+.7&&Math.abs(c.x-o.x)<o.r+c.k.an*.6&&c.y-P.suelo(c.s,c.x)<.9){this.pega(o,c,.4,.9);o.t=99;break}}}
   this.sueltos=this.sueltos.filter(o=>o.t<50);
   /* lo roto vuelve a su lugar cuando ya nadie lo mira */for(const o of P.cosas)if(o.firme&&o.t!=null&&this.t-o.t>18)o.t=null}
  /* ---- piloto: ve la pista como la persona y se equivoca como persona ---- */
@@ -83,18 +86,20 @@ export class GP{
    if(ev.length){let mc=1e9,mx=tx;const al=v*.6,ps=Math.max(.6,(hi-lo)/16);for(let a=lo;a<=hi+.01;a+=ps){let z=Math.abs(a-tx)*.5+Math.abs(a-c.x)*.22;for(const [x,r,d] of ev){const h=c.x+(a-c.x)*Math.min(1,Math.max(0,d)/al),q=r-Math.abs(h-x);if(q>0)z+=(q+.6)*7}if(z<mc){mc=z;mx=a}}tx=mx;I.es=1}else I.es=0;
    I.tx=clamp(tx+(R()-.5)*(1-I.ma)*1.8,lo,hi);I.lo=lo;I.hi=hi}
   const K=P.k(c.s+v*.1),Y=Math.min(2.1,GIRO*c.k.ag*(this.llu?.86:1)/Math.max(v,9)),dv=Math.atan2(I.tx-c.x,9+v*.42);let r=(dv-c.vd)*(3+I.ma*2.2)+K*v*(1-AYUDA);if(mal==='largo')r*=.25;let x=r/Y;const sabe=I.ma>(I.sa||.42);
-  if(c.dr){const m=r*c.dr/Y;x=clamp(((m-.42)/1.3)*2-1,.26,1)*c.dr;const me=I.ma>.7&&Math.abs(I.kf)>.012?VU.c2+.06:VU.c1+.1,f=c.dr>0?c.x>I.hi-.6:c.x<I.lo+.6,z=I.kf*c.dr<.007;if(f||I.es&&m<.05||c.dc>me+(me>VU.c2?0:(1-I.ma)*.5)||z&&(c.dc>VU.c1+.01||m<-.1)||c.dc>2.4)x=0}
-  else if(sabe&&!I.es&&c.v>14&&Math.abs(x)>.5&&x*K>0&&Math.abs(K)>.012&&Math.abs(I.kf)>.011)x=sg(x);else if(!sabe||Math.abs(K)<.012)x=clamp(x,-.72,.72);o.x=clamp(x,-1,1);if(mal==='flojo')o.x*=.6;
+  if(c.dr){const m=r*c.dr/Y;x=clamp(((m-.42)/1.3)*2-1,.26,1)*c.dr;const me=I.ma>.7&&Math.abs(I.kf)>.012?VU.c2+.06:VU.c1+.1,px=c.x+c.vx*(.12+.36*I.ma)/* ve venir la orilla */,f=c.dr>0?px>I.hi-.3:px<I.lo+.3,z=I.kf*c.dr<.007;if(f||I.es&&m<.05||c.dc>me+(me>VU.c2?0:(1-I.ma)*.5)||z&&(c.dc>VU.c1+.01||m<-.1)||c.dc>2.4)x=0}
+  else if(sabe&&!I.es&&c.v>14&&Math.abs(x)>.5&&x*K>0&&Math.abs(K)>.012&&Math.abs(I.kf)>.011&&(x>0?I.hi-c.x:c.x-I.lo)>3.2&&this.anima(c,I))x=sg(x);else if(!sabe||Math.abs(K)<.012)x=clamp(x,-.72,.72);o.x=clamp(x,-1,1);if(mal==='flojo')o.x*=.6;
   if(c.air&&c.fl<0&&sabe){const t=(c.vy+Math.sqrt(Math.max(0,c.vy*c.vy+2*G*(c.y-P.alto(c.s+c.v*.6)))))/G;if(t>.6*(1+.35*(1-I.ma))+.03)o.tap=true}
   if(c.it&&!c.fin){I.usa-=dt;if(I.usa<=0&&this.quiere(c,I)){o.usa=true;I.usa=1.6+R()*4*(1.25-I.ma)}}
   return o}
+ /* no todos derrapan en todas las curvas: se decide una vez por curva */
+ anima(c,I){if(I.dfr==null)return true;const k=Math.floor(c.s/45);if(I.dk!==k){I.dk=k;I.da=this.R()<I.dfr}return I.da}
  /* cuándo le conviene usarlo. Contra la persona, los rivales se turnan: una amenaza cada tantos segundos, según la carrera */
  quiere(c,I){const k=c.it,y=this.yo,P=this.P,per=I.usa<-9,li=o=>o!==y||c===y||this.t-this.am>this.L.tira,mar=o=>{if(o===y&&c!==y)this.am=this.t;return true};
   if(this.t<4)return false;if(k==='cafe')return Math.abs(I.kf||0)<.012&&!c.dr;if(k==='jicara')return I.usa<-1.5||this.tiros.some(o=>o.ob===c||o.k==='llanta'&&c.s>o.s&&c.s-o.s<30);
   if(k==='mango'){const o=this.adelante(c,48,5);return o?li(o)&&mar(o):per}
   if(k==='llanta'){const o=this.adelante(c,38,6);return o?li(o)&&mar(o):per}
-  if(k==='cascara'){const o=this.C.find(e=>e!==c&&c.s-e.s>15&&c.s-e.s<34&&Math.abs(e.x-c.x)<4);return o?li(o)&&mar(o):per}
+  if(k==='cascara'){const o=this.C.find(e=>e!==c&&c.s-e.s>(e===y?31:15)&&c.s-e.s<(e===y?46:34)&&Math.abs(e.x-c.x)<4);return o?li(o)&&mar(o):per}
   if(k==='lodo'){const A=this.C.filter(o=>o!==c&&!o.fin&&o.s>c.s&&o.s-c.s<140).sort((a,b)=>a.s-b.s).slice(0,3);if(!A.length)return false;return A.includes(y)?li(y)&&mar(y):true}
   if(k==='abejas'){const o=this.V.find(q=>!q.fin);if(!o||o===c)return per;return li(o)&&mar(o)}return per}
 }
-/* se reutiliza tal cual lo ya probado en la calle */for(const m of['suma','rompe','mezcla','nuevo','impulso','golpe','mueve','pared','cae','choques'])GP.prototype[m]=Juego.prototype[m];
+/* se reutiliza tal cual lo ya probado en la calle */for(const m of['suma','rompe','mezcla','nuevo','golpe','mueve','pared','cae','choques'])GP.prototype[m]=Juego.prototype[m];

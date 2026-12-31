@@ -56,9 +56,9 @@ export class Circuito{
   const [ca,sv]=this.atajos,mid=q=>(q.s0+q.s1)/2,cen=q=>q.l*(Math.abs(q.x)+q.an/2+q.ca/2);
   /* cinco filas de cajas por vuelta, siempre en tramo ancho y a la vista */caja(64,[-6,-2,2,6]);caja(246,[-5.4,-1.8,1.8,5.4]);caja(606,[-5,-1.7,1.7,5]);caja(842,[-5.4,-1.8,1.8,5.4]);caja(1120,[-5.4,-1.8,1.8,5.4]);
   /* mercado: cajones y tomates que se rompen */for(const [k,s,x] of[['cajon_vacio',112,5.4],['tomate',138,-5],['cajon_vacio',168,-3.6],['tomate',204,4.4],['tomate',224,-4.6]])fir(k,s,x);
-  /* cafetal: sacos en la orilla; el atajo es angosto y tiene un cajón */fir('cajon_vacio',ca.s0-22,-ca.l*5.4);fir('cajon_vacio',mid(ca)+18,-ca.l*4.6);pad(mid(ca)-8,-ca.l*4.8);fir('cajon_vacio',mid(ca)+4,cen(ca)+1.4);
+  /* cafetal: sacos en la orilla; el atajo es angosto y tiene un cajón */fir('cajon_vacio',ca.s0-22,-ca.l*5.4);fir('cajon_vacio',mid(ca)+18,-ca.l*4.6);/* premio del atajo: acelerador adentro */pad(mid(ca)+30,cen(ca)-.6);fir('cajon_vacio',mid(ca)+4,cen(ca)+1.4);
   /* salto antes del puente */salto(478,0,6.4,9,2.3);
-  /* selva: raíces firmes; el atajo tiene lodo */fir('raiz',sv.s0+16,-sv.l*3.8);fir('raiz',mid(sv)+18,-sv.l*5.4);lodo(mid(sv),cen(sv)+sv.l*.2,22,3.8);
+  /* selva: raíces firmes; el atajo tiene lodo */fir('raiz',sv.s0+16,-sv.l*3.8);fir('raiz',mid(sv)+18,-sv.l*5.4);lodo(mid(sv)-14,cen(sv)+sv.l*1.1,20,2.6);pad(mid(sv)+22,cen(sv)-.4);
   /* playa: cangrejos que cruzan y salto sobre el agua */fir('cangrejo',878,0,{am:5.4,w:.75,x0:0,fa:0});salto(900,-3.6,6,8,1.9);fir('cangrejo',952,0,{am:5,w:.95,x0:0,fa:2});
   /* calle: gallina antes del túnel, macetas después; acelerador al salir */fir('gallina',1012,0,{am:4.6,w:.7,x0:0,fa:1});pad(1086,3.6);fir('maceta',1168,-5.6);fir('maceta',1176,5.6);pad(1222,-3.4);salto(1250,3.6,5.6,8,1.7);
   /* las siguientes carreras traen más estorbos */const ex=[['cajon_vacio',186,.6],['raiz',812,3.4],['maceta',1146,-2.4],['cajon_vacio',566,3.6],['cangrejo',850,2]].slice(0,Math.max(0,Math.min(5,niv-1)));for(const [k,s,x] of ex)fir(k,s,x,k==='cangrejo'?{am:3.6,w:1.1,x0:x,fa:4}:{});
@@ -75,7 +75,7 @@ export class Circuito{
   fila(92,298,11,(s,l)=>{q(['puesto_fruta','puesto_ropa','puesto_ollas'][R()*3|0],s,l,4.2,0,.9+R()*.25);if(R()<.55)q(['olla_barro','canasto_fruta','sacos'][R()*3|0],s+5,l,1.5)});
   fila(304,536,8,(s,l)=>{for(let k=0;k<3;k++)q('mata_cafe',s+R()*4,l,2.4+k*4.6+R(),0,.8+R()*.5);if(R()<.18)q('casita_finca',s,l,20);if(R()<.2)q('sacos',s,l,1.6)});
   fila(542,584,7,(s,l)=>{q('baranda_puente',s,l,.5)});
-  fila(588,798,7,(s,l)=>{q('arbol_ceiba',s,l,9+R()*8,0,.8+R()*.6);q('helecho',s+3,l,1.8+R()*2,0,.8+R()*.6);if(R()<.12)q('piedra_maya',s,l,4.5)});
+  fila(588,798,7,(s,l)=>{/* hasta el 650 los árboles son de foto: se ven desde el cafetal */if(s>650)q('arbol_ceiba',s,l,9+R()*8,0,.8+R()*.6);q('helecho',s+3,l,1.8+R()*2,0,.8+R()*.6);if(R()<.12)q('piedra_maya',s,l,4.5)});
   fila(804,982,10,(s,l)=>{q('palmera',s,l,3+R()*9,0,.85+R()*.4);if(R()<.3)q(['champa','cayuco','sombrilla'][R()*3|0],s+4,l,6+R()*4)});
   fila(990,1238,13,(s,l)=>{if(this.tunel(s)||this.tunel(s+7)||this.tunel(s-7))return;q('casa_colonial',s,l,6.5,0,.9+R()*.15);if(R()<.4)q('maceta_grande',s+5,l,1.2)});
   /* flechas en la entrada de cada curva fuerte, del lado de afuera */for(let s=0;s<LARGO;s+=PASO){const k=this.k(s+10);if(Math.abs(k)>.017&&!(this.uf>s-20)){this.uf=s;q('flecha_curva',s+14,-Math.sign(k),1.5,Math.sign(k))}}return L}

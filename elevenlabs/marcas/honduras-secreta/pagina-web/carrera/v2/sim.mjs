@@ -3,7 +3,7 @@
 import {GP,LARGO,OBJ} from '../../borrador/js/carrera-gp-logica.js?v=9';
 const N=+process.argv[2]||20,Q=(process.argv[3]||'primera,normal,bueno,muybueno').split(',');
 /* de reacción · ma manejo · er errores por segundo · lat retraso del dedo · te temblor · atajo · sal acierto en la salida */
-export const NIV={primera:{de:.3,ma:.2,er:.42,lat:.24,te:.22,atajo:.03,sal:.99},normal:{de:.22,ma:.46,er:.26,lat:.17,te:.14,atajo:.2,sal:.5},bueno:{de:.16,ma:.72,er:.09,lat:.12,te:.08,atajo:.5,sal:.3},muybueno:{de:.11,ma:.92,er:.025,lat:.08,te:.04,atajo:.75,sal:.1}};
+export const NIV={primera:{de:.3,ma:.2,er:.42,dfr:.3,lat:.24,te:.22,atajo:.03,sal:.99},normal:{de:.22,ma:.46,er:.26,dfr:.55,lat:.17,te:.14,atajo:.2,sal:.5},bueno:{de:.16,ma:.72,er:.09,dfr:.85,lat:.12,te:.08,atajo:.5,sal:.3},muybueno:{de:.11,ma:.92,er:.025,lat:.08,te:.04,atajo:.75,sal:.1}};
 export function humano(J,n){const b=J.piloto.bind(J),y=J.yo,F=[],k=Math.round(n.lat*60);let r=0,m=azar(J.sem^77);J.piloto=(c,dt)=>{const o=b(c,dt);if(c!==y||c.fin)return o;r+=((m()*2-1)*n.te*3-r)*.08;F.push({x:Math.max(-1,Math.min(1,o.x+r)),tap:o.tap,usa:o.usa});return F.length>k?F.shift():{x:0}};return J}
 function azar(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 export function corre(sem,n,niv){const J=humano(new GP(sem,{n,piloto:{p:'limpio',bl:0,rx:0,ob:1,e:0,usa:1,...niv}}),niv),e={};let k=0,z=0;while(J.fase!=='listo'&&k<60*420){J.paso();for(const q of J.ev){const id=q[0]+(q[0]==='golpe'&&q[1]===J.yo?'_yo_'+q[2]:q[0]==='usa'?'_'+q[2]+(q[1]===J.yo?'_yo':''):q[0]==='viene'?'_'+q[1]:'');e[id]=(e[id]||0)+1}J.ev.length=0;k++}return{J,e,k}}
