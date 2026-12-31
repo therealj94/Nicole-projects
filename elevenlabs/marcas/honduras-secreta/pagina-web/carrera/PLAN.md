@@ -91,5 +91,5 @@ Vara visual: `muestras/4_estilo_en_movimiento.mp4`. Si no llega, se dice antes d
 Rechazado: modelos 3D con acabado de plástico (`m3d/fichas/`).
 Nada de Mario Kart: ni nombres, ni formas, ni sonidos, ni objetos suyos.
 
-## Referencias V2 (enviadas a la usuaria, falta su visto bueno)
+## Referencias V2 (APROBADAS por la usuaria: "Si, así la quiero, haganla bien hecha")
 `muestras/6_salida.jpg` (parrilla), `7_circuito.jpg` (recorrido y atajo), `8_objetos.jpg` (cajas, mango, llanta, escudo). Son ilustraciones, no capturas del juego. Corregir al producir: el busito y el carro verde se parecen a marcas reales, usar las láminas propias; Colmillín con el logo en el sombrero; suelo de la 7 con adoquín, tierra y arena según la zona, no todo asfalto.
