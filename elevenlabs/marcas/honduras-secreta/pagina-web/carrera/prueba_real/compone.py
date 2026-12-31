@@ -133,10 +133,13 @@ def agua(A, R, o, s0, X, tro, sem):                                       # salp
 def corre(i):
     c = CAM[i]; sc = c['s']; sp = sc+6.2; A, z, P, R, o, hu = fondo(i); A = moja(A, z, P, o, R, sc); A, z, P = pon_rampa(A, z, P, R, o); V = []
     for id_, s, X, dim, tro, ru in [('col', sp, XC, (.58, 1.0), (-.55, .55), COL)]+[(k, r[0](sp), *r[1:]) for k, r in RIV.items() if k in LAM]:
-        h = alto(s); x = X(s); G, lat, ad, up = pista(s, x); dx = (X(s+.4)-X(s-.4))/.8; dire = ad+lat*dx*1.7; dire /= np.linalg.norm(dire); ce = G+up*(h+.86); X2, Y2, zv = proy(ce, R, o)
+        h = alto(s); x = X(s); G, lat, ad, up = pista(s, x); dx = (X(s+.4)-X(s-.4))/.8; dire = ad+lat*dx*1.7; dire /= np.linalg.norm(dire); vo = None
+        if id_ == 'col' and s >= 120.3 and s < SAL_S+VUE: vo = 22.5 if s < SAL_S else 22.5+337.5*sm(.3, VUE-1.2, s-SAL_S)
+        elif id_ != 'col' and 120.3 < s < SAL_S+3: vo = 22.5
+        pe = np.radians(22.5) if vo and s < SAL_S else np.radians(22.5)*(1-sm(0, 6, s-SAL_S)) if vo else 0          # en la rampa gira sobre las llantas; en el aire, sobre su centro
+        ce = G+up*(h+.06+.8*np.cos(pe))-ad*.8*np.sin(pe); X2, Y2, zv = proy(ce, R, o)
         if zv < 1.2: continue
-        vi = ce-o; yaw = np.degrees(np.arctan2(np.cross(vi, dire)@np.array([0, -1, 0]), vi[[0, 2]]@dire[[0, 2]])); vo = None
-        if id_ == 'col' and 121 < s < SAL_S+VUE: vo = 22.5*sm(120, 124, s) if s < SAL_S else 22.5+337.5*sm(.3, VUE-1.2, s-SAL_S)
+        vi = ce-o; yaw = np.degrees(np.arctan2(np.cross(vi, dire)@np.array([0, -1, 0]), vi[[0, 2]]@dire[[0, 2]]))
         l = LAM[id_]; cel, _r = l.dame(yaw, vo); giro = np.degrees(np.arctan2(lat@R[:, 1], lat@R[:, 0]))-(np.degrees(np.arctan(dx))*.35 if id_ == 'kev' else np.degrees(np.arctan(dx))*-.10); esc = F/zv/l.j['ppm']
         V.append(dict(id=id_, zv=zv, x=X2, y=Y2, esc=esc, giro=giro, cel=cel, l=l, h=h, G=G, lat=lat, ad=ad, up=up, dim=dim, ruedas=ru, s=s, X=X, tro=tro, yaw=yaw))
     for q in V: A = marcas(A, z, R, o, sc, q['s'], q['X'], q['tro']) if q['h'] < .01 or q['s'] < 127 else A

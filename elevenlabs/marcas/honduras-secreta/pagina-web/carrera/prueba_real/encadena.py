@@ -48,5 +48,12 @@ if sys.argv[1] == 'mezcla':
 else:
     n = int(sys.argv[2]); I = np.asarray(Image.open(sys.argv[3]).convert('RGB').resize((W, H), Image.LANCZOS)).astype(np.float32); A, M = junta(n)
     if M.any():
-        w = suave(M, 10); d = (A-I)*M[..., None]; k = bl(np.dstack([M.astype(np.float32)]), 45); c = bl(d, 45)/np.maximum(k, .02); print(n, 'diferencia modelo/reproyeccion', np.abs(A-I)[M].mean().round(1)); I = np.clip(A*w+(I+c*np.clip(k*3, 0, 1))*(1-w), 0, 255)
+        w = suave(M, 10); print(n, 'diferencia modelo/reproyeccion', np.abs(A-I)[M].mean().round(1)); S = Z(n) > 9e3; J = np.zeros_like(I); ws = np.asarray(Image.fromarray((S*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2.2))).astype(np.float32)[..., None]/255
+        for c_ in (S, ~S):                                                # el cielo y las cosas se corrigen aparte: si no, el cielo aclara el borde de los techos
+            m_ = M & c_; pw = ws if c_ is S else 1-ws
+            if not m_.any(): J += I*pw; continue
+            k = bl(np.dstack([m_.astype(np.float32)]), 45); c = bl((A-I)*m_[..., None], 45)/np.maximum(k, .02); g = I+c*np.clip(k*3, 0, 1)
+            if c_ is S: t = bl(A*m_[..., None], 45)/np.maximum(k, .02); q = np.clip(k*20, 0, 1); g = t*q+g*(1-q)          # cielo sin dato: el color del cielo de al lado, no el toldo que se inventó el modelo
+            J += g*pw
+        I = np.clip(A*w+J*(1-w), 0, 255)
     Image.fromarray(I.astype(np.uint8)).save('F/f%03d.png' % n)
