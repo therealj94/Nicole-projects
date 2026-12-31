@@ -28,13 +28,20 @@ def libre(foto, guia):
     A, B = base(a > .5), base(g); dx, dy = B[0]-A[0], B[1]-A[1]; AJ.append((dx/n, dy/n, A[2]/B[2])); lim = .05*n; dx, dy = np.clip(dx, -lim, lim)*GIRA, np.clip(dy, -lim, lim)*GIRA
     return cv2.warpAffine(c, np.float32([[1, 0, dx], [0, 1, dy]]), (n, n), flags=cv2.INTER_LINEAR), g
 AJ = []; GIRA = 1
+def arg(n): v = [a for a in sys.argv if a.startswith('--'+n+'=')]; return [q.split(':') for q in v[0].split('=')[1].split(',')] if v else []
+ANG = {int(i): float(v) for i, v in arg('ang')}      # ángulo real de las celdas que salieron con otro giro (el juego elige por el ángulo escrito, no por el orden)
+ESP = {int(i): int(j) for i, j in arg('espejo')}      # celda i = espejo de la celda j, con el ángulo contrario
+def cerca(y): return int(np.argmin([abs((y-v+180) % 360-180) for v in J['yaw']]))
 def hoja(foto, guia, cols, m):
     F = cv2.imread(foto); G = cv2.imread(guia[:-4]+'_sil.png', 0); r = -(-m//cols); w = F.shape[1]/cols; h = F.shape[0]/r; n = int(round(w)); L = []
     for i in range(m):
-        x, y = int(round(i % cols*w)), int(round(i//cols*h)); L.append((libre if LIBRE else celda)(cv2.resize(F[y:y+int(h), x:x+int(w)], (n, n)), G[i//cols*K:(i//cols+1)*K, i % cols*K:(i % cols+1)*K]))
+        gi = cerca(ANG[i]) if GIRA and i in ANG else i
+        x, y = int(round(i % cols*w)), int(round(i//cols*h)); L.append((libre if LIBRE else celda)(cv2.resize(F[y:y+int(h), x:x+int(w)], (n, n)), G[gi//cols*K:(gi//cols+1)*K, gi % cols*K:(gi % cols+1)*K]))
     return L
 L = hoja(fg, base+'_gira.jpg', 6, len(J['yaw'])); GIRA = 0; L += hoja(fv, base+'_vuelta.jpg', 4, len(J['volt'])); COP = [a for a in sys.argv if a.startswith('--copia=')]
 for q in (COP[0][8:].split(',') if COP else []): L[int(q.split(':')[0])] = L[int(q.split(':')[1])]      # celda que salió con otro ángulo: se usa la vecina
+for i, y in ANG.items(): J['yaw'][i] = y
+for i, j in ESP.items(): L[i] = (L[j][0][:, ::-1].copy(), L[j][1][:, ::-1]); J['yaw'][i] = -J['yaw'][j]
 cols = 8; O = np.zeros((-(-len(L)//cols)*C, cols*C, 4), np.uint8); err = []
 for i, (c, g) in enumerate(L):
     p = c.copy(); p[..., :3] *= p[..., 3:]/255; p = cv2.resize(p, (C, C), interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:]/255, 1/255); O[i//cols*C:(i//cols+1)*C, i % cols*C:(i % cols+1)*C] = np.clip(p, 0, 255)
