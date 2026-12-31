@@ -552,7 +552,7 @@
   "q": "camila",
   "es": "camila_tira_1_es.mp3",
   "t_es": "¡Mirá por dónde vas!",
-  "dur_es": 1.37,
+  "dur_es": 1.18,
   "en": "camila_tira_1_en.mp3",
   "t_en": "Watch where you're going!",
   "dur_en": 1.53
@@ -579,7 +579,7 @@
   "q": "lucia",
   "es": "lucia_salida_1_es.mp3",
   "t_es": "¡Yo manejo el bus!",
-  "dur_es": 1.4,
+  "dur_es": 1.07,
   "en": "lucia_salida_1_en.mp3",
   "t_en": "I'm driving the bus!",
   "dur_en": 1.32
@@ -588,7 +588,7 @@
   "q": "lucia",
   "es": "lucia_pasa_1_es.mp3",
   "t_es": "¡Bip, bip! ¡Paso yo!",
-  "dur_es": 1.59,
+  "dur_es": 1.37,
   "en": "lucia_pasa_1_en.mp3",
   "t_en": "Beep, beep! My turn!",
   "dur_en": 1.58
@@ -597,7 +597,7 @@
   "q": "lucia",
   "es": "lucia_choca_1_es.mp3",
   "t_es": "¡Uy! ¡Eso saltó!",
-  "dur_es": 1.14,
+  "dur_es": 1.26,
   "en": "lucia_choca_1_en.mp3",
   "t_en": "Oops! Boing!",
   "dur_en": 1.6
@@ -606,7 +606,7 @@
   "q": "lucia",
   "es": "lucia_tira_1_es.mp3",
   "t_es": "¡Un regalo para vos!",
-  "dur_es": 1.5,
+  "dur_es": 1.04,
   "en": "lucia_tira_1_en.mp3",
   "t_en": "A present for you!",
   "dur_en": 1.4
@@ -615,7 +615,7 @@
   "q": "lucia",
   "es": "lucia_rebasado_1_es.mp3",
   "t_es": "¡Yo iba adelante!",
-  "dur_es": 1.48,
+  "dur_es": 0.93,
   "en": "lucia_rebasado_1_en.mp3",
   "t_en": "I was in front!",
   "dur_en": 1.6
@@ -624,7 +624,7 @@
   "q": "lucia",
   "es": "lucia_fuera_1_es.mp3",
   "t_es": "¿Damos otra vuelta?",
-  "dur_es": 1.28,
+  "dur_es": 0.99,
   "en": "lucia_fuera_1_en.mp3",
   "t_en": "Can we go again?",
   "dur_en": 1.23

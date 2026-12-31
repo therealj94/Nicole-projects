@@ -76,3 +76,5 @@ Todas las de catálogo seguían publicadas el día de la revisión y ninguna ten
 - **Voces:** las mismas de la tabla para Colmillín, Don Guazalo, Apawsa, Dulce y Beto. Además: Kevin · `H2VB6CdqpxIvCmfeEgjO` (diseñada para la serie), Camila · Denisse `JLjbyFxQ9y50fnjDTvoD` y Lucía · Lía `anxpogu2yu4T91ajAsSp` (catálogo; su aviso de retiro está **sin confirmar**). Las tres son las de la serie. Rosa no aparece.
 - **Música:** capas `_1` y `_2`, ElevenLabs Music (misma condición de "Indie Game"); capas `_3` y `_4`, compuestas aquí con FluidR3 y percusión propia.
 - **Efectos:** ElevenLabs Sound Effects, solos o mezclados con sonido propio. Motores: sintetizados por código con el timbre de esos efectos.
+
+**Lucía y Camila, arreglo de acento** (`carrera/audio/acento_lucia.py`): las 6 frases de Lucía en español son la misma voz con `eleven_multilingual_v2`. "¡Mirá por dónde vas!" de Camila la actúa otra voz del catálogo ya usada en el juego y se convierte a la voz de Camila. Las opciones 2 y 3 de `carrera/audio/muestra_lucia.mp3` son voces del catálogo de ElevenLabs y no están en el juego.
