@@ -35,4 +35,4 @@ M.add(2, malla(quita(eli(HC+V(0, -.01, .03), (.236, .235, .235)), lambda P: P[..
 M.add(2, tubo([cc+V(.285, .035, -.06), cc+V(.30, .055, .0), cc+V(.285, .035, .06)], .012, 4), AM, 'cabeza', espejo=True)
 correa(M, HC, NE); cabeza_chico(M, HC, PI, W, HT)
 M.tabla = [(MA, .75, 0, ''), (MA2, .8, 0, ''), (VD, .5, 0, 'pintura'), (AM, .45, 0, 'pintura'), (HU, .9, 0, ''), (RI, .4, .2, ''), (NE, .55, .1, ''), (AC, .35, .85, 'oxido'), (RJ, .32, 0, ''), (FA, .10, 0, ''), (SA, .93, 0, 'tela'), (MZ, .5, 0, ''), (CU, .9, 0, ''), (CAM, .92, 0, 'tela'), (PI, .58, 0, ''), (PE, .6, 0, 'pelo'), (CAS, .20, 0, 'casco'), (JE, .9, 0, 'tela'), (TI, .96, 0, 'tinta'), (TR, .95, 0, 'tela')]
-fin(M, SAL, 'beto', W, HT, FR, R, RU, HC, huesos4(sh, el, wr, CD, TO, NK, DI, RU, dict(trapo=V(.13, .90, .42))), ej, dict(trapo='cadera'), dict(limpia=[[PI, .24, 0, .62], [CAM, .45, 3]], neutro=[[PE, .5]], cara=1.02, sat_cara=.92, ojos=[.17, .0, .12]))
+fin(M, SAL, 'beto', W, HT, FR, R, RU, HC, huesos4(sh, el, wr, CD, TO, NK, DI, RU, dict(trapo=V(.13, .90, .42))), ej, dict(trapo='cadera'), dict(limpia=[[PI, .20, 0, .74], [CAM, .45, 3]], neutro=[[PE, .5]], cara=1.02, sat_cara=.92, ojos=[.17, .0, .12]))

@@ -17,7 +17,7 @@ PA = J['padre']; json.dump(dict(v=n, t=len(I), quien=Q, W=J['W'], H=J['H'], ojos
 # ---- hojas ----
 ab = lambda k: np.asarray(Image.open(f'{C}/{Q}_{k}.png')).astype(float)/255; h = [ab(f'h{k}') for k in range(4)]; W = 2048; A = h[0].copy(); y0 = (J['H']-J['FR'])*2; pc = W//4; A[y0:] = 0; AJ = J.get('ajuste', {})
 for k in range(4): A[y0:, k*pc:(k+1)*pc] = h[k][y0:, :pc]
-a, al = A[..., :3], A[..., 3]; m = al < .75; fijo = al >= .75; Z = np.zeros_like(al, bool); Z[y0:] = 1     # lo que no salió en ninguna foto toma el color de guía
+a, al = A[..., :3], A[..., 3].copy(); mo_ = (np.minimum(a[..., 0], a[..., 2]) > a[..., 1]*1.25+.02) & (a[..., 2] > a[..., 0]*.62) if J.get('quien') in ('beto', 'apawsa', 'dulce') else np.zeros_like(al, bool); al[edt(~mo_) < 2.5 if mo_.any() else mo_] = 0; m = al < .75; fijo = al >= .75; Z = np.zeros_like(al, bool); Z[y0:] = 1     # lo que no salió en ninguna foto toma el color de guía
 rg = np.random.default_rng(2); n2 = lambda s: (lambda x: x/x.std())(gf(rg.normal(size=al.shape), s)); mt = ab('mat'); gu = np.clip(mt[..., :3]/.8, 0, 1); go = mt[..., 3] > .5; gi = edt(~go, return_distances=False, return_indices=True); gu = gu[gi[0], gi[1]]
 TA = J['tabla']; gc = np.array([t[0] for t in TA])/255; kk = np.stack([((gu-c)**2).sum(-1) for c in gc]).argmin(0); tag = lambda t: np.isin(kk, [i for i, x in enumerate(TA) if x[3] == t]) & ~Z
 yy, xx = np.mgrid[0:len(al)-y0, 0:W]; nx = ((xx % pc)/2-4)/248-.5; ny = (yy/2-4)/280-.5; va = al < .2; va[y0:] = al[y0:] < .75; bueno = fijo.copy()
@@ -25,7 +25,7 @@ for i in range(len(TA)):          # medianas de foto por material: el relleno sa
     z = (kk == i) & fijo & ~Z; md = np.median(a[z], 0) if z.sum() > 200 else gc[i]*.7; re = (kk == i) & (al > .01) & m & ~Z; a[re] = md*.82*np.clip(1+.10*n2(1.6)[re], .7, 1.3)[..., None]
     if TA[i][3] == 'tinta': z = (kk == i) & ~Z; a[z] = np.array([.05, .045, .045])
 for c, tol, r_, *os in AJ.get('limpia', []):       # manchas de otro material que la foto dejó encima: vuelven al color propio
-    z = (np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z; md = np.median(a[z & fijo], 0); lu = a@[.3, .59, .11]; q = a/np.maximum(lu, .04)[..., None]-md/max(md@[.3, .59, .11], .04); mal = z & (np.abs(q).max(-1) > tol); mal = mal & (gf(mal.astype(float), r_) > .62) if r_ else mal; mal = mal | (z & (lu < os[0]*(md@[.3, .59, .11]))) if os else mal; x_ = np.clip(gf(mal.astype(float), 1.5)*1.6, 0, 1)*z; a = a*(1-x_[..., None])+(md*np.clip(1+.5*(lu/max(md@[.3, .59, .11], .04)-1), .7, 1.25)[..., None])*x_[..., None]; print('limpia', c, int(mal.sum()))
+    z = (np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z; md = np.median(a[z & fijo], 0); lu = a@[.3, .59, .11]; q = a/np.maximum(lu, .04)[..., None]-md/max(md@[.3, .59, .11], .04); mal = z & (np.abs(q).max(-1) > tol); mal = mal & (gf(mal.astype(float), r_) > .62) if r_ else mal; mal = mal | (z & (lu < os[0]*(md@[.3, .59, .11]))) if os else mal; x_ = np.clip(gf(mal.astype(float), 1.5)*1.6, 0, 1)*z; a = a*(1-x_[..., None])+(md*np.clip(1+(.22 if os else .5)*(lu/max(md@[.3, .59, .11], .04)-1), .90 if os else .7, 1.25)[..., None])*x_[..., None]; print('limpia', c, int(mal.sum()))
 for c, v_ in AJ.get('plano', []): a[(np.abs(gu-np.array(c)/255).max(-1) < .03) & ~Z] = np.array(v_)/255
 if 'frente' in AJ: va[y0:] |= ny < AJ['frente']
 i = edt(va, return_distances=False, return_indices=True); a = a[i[0], i[1]]; vv = va & Z; bl = np.stack([gf(a[..., c], 5) for c in range(3)], -1); a[vv] = bl[vv]; l = a@[.3, .59, .11]
