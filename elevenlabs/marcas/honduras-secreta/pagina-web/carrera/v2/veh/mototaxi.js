@@ -31,6 +31,7 @@ export function crea(T,g,J,op){const E=4,hu=J.huesos.map(([n])=>{const b=new T.B
   // Colmillín: se mete en la curva, mira hacia donde va, voltea, saluda, celebra
   if(e.gesto!==gN){gN=e.gesto||'';gT=0}gT+=dt;const ge=gN,on=x=>cl(gT*x,0,1);let mira=dir*.50-(e.vx||0)*.02,sube=-ac*.10-.03,ala=0,izq=0,ladea=dir*.10;const ido=suav(on(5));
   if(ge==='mira_izq')mira=mz(mira,-1.15,ido);if(ge==='mira_der')mira=mz(mira,1.15,ido);if(ge==='saluda'){izq=ido;mira=mz(mira,-.95,ido)}if(ge==='festeja'){ala=ido*(1.0+.25*Math.sin(t*17));sube-=.22*ido}if(e.trompo||ge==='golpeado'){mira+=Math.sin(t*15)*.45;sube+=.12;ladea+=Math.sin(t*11)*.2;ala=Math.max(ala,.55+.3*Math.sin(t*24))}if(ge==='propio'||ge==='rebasa'){ala=ido*(.75+.35*Math.sin(t*19));mira=mz(mira,-.95,ido);ladea+=.12*Math.sin(gT*13)*ido}if(ge==='gana'){ala=ido*(1.05+.30*Math.sin(gT*11));sube-=.26*ido;ladea+=.16*Math.sin(gT*5.5)*ido;mira=mz(mira,.55*Math.sin(gT*2.7),ido)}if(ge==='pierde'){sube+=(.34+.05*Math.sin(gT*2))*ido;mira=mz(mira,.28*Math.sin(gT*3.2),ido);ladea+=.06*ido;ala=Math.max(ala,.10*ido)}if(alt>.25)ala=Math.max(ala,cl((alt-.25)*.9,0,.75)+Math.sin(t*21)*.07);
+  if(e.frente!=null)mira=e.frente+mira*.22;
   const p=h.piloto,li=res('li',dir*.20*vn+der*Math.sign(dir)*.10,60,9,dt);const wa=lento('izq',izq,10,dt);p.position.x=p.base.x-.13*wa;p.rotation.set(res('lp',-ac*.13+(e.turbo?-.10:0)-vn*.05,60,9,dt),-dir*.10,-li+wa*.20);p.position.y=p.base.y+res('lh',-he*.6,130,9,dt);
   if(ge==='gana')p.position.y+=.05*Math.abs(Math.sin(gT*5.5))*ido;
   // el vehículo se aplasta al caer y se estira con el turbo
