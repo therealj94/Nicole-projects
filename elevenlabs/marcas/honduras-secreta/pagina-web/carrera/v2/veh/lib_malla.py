@@ -1,5 +1,5 @@
 """Piezas livianas en numpy para los corredores: formas suaves por distancia, tubos, láminas, recorte de triángulos, mapa único y archivos. Y arriba, frente -Z, metros."""
-import ctypes, json, numpy as np, meshoptimizer as mo, xatlas
+import ctypes, json, os, numpy as np, meshoptimizer as mo, xatlas
 from skimage.measure import marching_cubes
 V = lambda *a: np.array(a, float); nrm = lambda v: v/np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9); ss = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
 _f = mo.simplifier.lib.meshopt_simplifyWithAttributes; _p, _z = ctypes.c_void_p, ctypes.c_size_t; _f.argtypes = [_p, _p, _z, _p, _z, _z, _p, _z, _p, _z, _p, _z, ctypes.c_float, ctypes.c_uint, _p]; _f.restype = _z
@@ -89,19 +89,44 @@ class Modelo:
                 if a.endswith('_d') and a[:-2]+'_i' in s.i: L[q] = s.i[a[:-2]+'_i']
             s.p.append([g, P*e, N*e, F[:, ::-1], C/255, np.array(L)[S.astype(int)], W, uv, marca])
     def cuenta(s): return {g: sum(len(p[3]) for p in s.p if p[0] == g) for g in sorted({p[0] for p in s.p})}
-def empaqueta(M, W, H, esc, pad=2):
-    """un solo mapa W x H para las piezas sin uv propia; esc[g] = densidad relativa"""
-    at = xatlas.Atlas(); L = [p for p in M.p if p[7] is None]
-    for p in L: at.add_mesh((p[1]*esc[p[0]]*V(1, 1, 1)).astype(np.float32), p[3].astype(np.uint32), p[2].astype(np.float32))
-    co, po = xatlas.ChartOptions(), xatlas.PackOptions(); co.max_iterations = 2; po.resolution = W; po.padding = pad; lo, hi = 10., 2000.
-    for _ in range(10):
-        po.texels_per_unit = (lo+hi)/2; at.generate(co, po)
-        if at.atlas_count > 1 or max(at.width, at.height) > W: hi = po.texels_per_unit
-        else: lo = po.texels_per_unit
-    po.texels_per_unit = lo; at.generate(co, po); print('puntos por metro', round(lo), 'uso', round(at.utilization, 2), 'islas', at.chart_count); j = 0
+def sin_ocultos(M, f):
+    """quita los triángulos que nunca se ven (lista de hornea.mjs … vistos), salvo los que destapa el movimiento"""
+    M.p.sort(key=lambda p: p[0])
+    if not os.path.exists(f): return
+    vi = np.array(json.load(open(f)), bool); a = 0; n = sum(len(p[3]) for p in M.p); assert n == len(vi), 'vistos no corresponde a esta malla'; mv = [i for i, h in enumerate(M.h) if h.startswith(('hombro', 'codo', 'mano', 'abierta', 'quijada', 'volante', 'cola'))]
     for p in M.p:
-        if p[7] is not None: continue
-        vm, F, uv = at[j]; j += 1; p[1], p[2], p[4], p[5], p[6] = [x[vm] for x in (p[1], p[2], p[4], p[5], p[6])]; p[3] = F.astype(int); p[7] = uv*V(at.width/W, at.height/W*W/H)
+        F = p[3]; v = vi[a:a+len(F)]; a += len(F); ok = v | (np.isin(p[5][F[:, 0], 0], mv) & (p[0] == 2)) | ((p[0] == 3) & (M.boca(p[1][F].mean(1)) if getattr(M, 'boca', None) else False)); u, i = np.unique(F[ok], return_inverse=True); p[3] = i.reshape(-1, 3)
+        for k in (1, 2, 4, 5, 6, 7):
+            if p[k] is not None: p[k] = p[k][u]
+    M.p = [p for p in M.p if len(p[3])]; print('ocultos', (~vi).sum())
+def _skyline(R, W, H):
+    """acomoda rectángulos (w,h) en W x H por línea de horizonte; None si no caben"""
+    c = np.zeros(W, int); out = np.zeros((len(R), 2), int)
+    for i in np.lexsort((-R[:, 0], -R[:, 1])):
+        w, h = R[i]
+        if w > W: return None
+        m = np.lib.stride_tricks.sliding_window_view(c, w).max(1); x = int(np.argmin(m)); y = m[x]
+        if y+h > H: return None
+        out[i] = x, y; c[x:x+w] = y+h
+    return out
+def empaqueta(M, W, H, esc, pad=2, FR=0):
+    """un solo mapa W x (H-FR) para las piezas sin uv propia; esc[g] = densidad relativa. xatlas corta las islas y aquí se acomodan en el rectángulo"""
+    from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
+    at = xatlas.Atlas(); L = [p for p in M.p if p[7] is None]
+    for p in L: at.add_mesh((p[1]*esc[p[0]]).astype(np.float32), p[3].astype(np.uint32), p[2].astype(np.float32))
+    co, po = xatlas.ChartOptions(), xatlas.PackOptions(); co.max_iterations = 2; po.resolution = 0; po.padding = 1; po.texels_per_unit = 100; at.generate(co, po); I = []
+    for j, p in enumerate(L):
+        vm, F, uv = at[j]; F = F.astype(int); n = len(uv); uv = uv*V(at.width, at.height)/100; e = np.r_[F[:, :2], F[:, 1:]]; k, lab = cc(coo_matrix((np.ones(len(e)), (e[:, 0], e[:, 1])), (n, n)), False)
+        for c in range(k):
+            q = np.where(lab == c)[0]; u = uv[q]-uv[q].min(0); I.append((j, q, u[:, ::-1] if u[:, 1].max() > u[:, 0].max() else u))
+        p[1], p[2], p[4], p[5], p[6] = [x[vm] for x in (p[1], p[2], p[4], p[5], p[6])]; p[3] = F; p[7] = np.zeros((n, 2))
+    B = np.array([u.max(0) for _, _, u in I]); lo, hi, bien = 10., 2000., None
+    for _ in range(14):
+        t = (lo+hi)/2; r = _skyline(np.ceil(B*t).astype(int)+pad+1, W, H-FR)
+        if r is None: hi = t
+        else: lo, bien = t, r
+    print('puntos por metro', round(lo), 'uso', round(float((B*lo).prod(1).sum()/W/(H-FR)), 2), 'islas', len(I))
+    for (j, q, u), o in zip(I, bien): L[j][7][q] = (u*lo+o+pad/2+.5)/V(W, H)
 def guarda(M, f, extra):
     M.p.sort(key=lambda p: p[0]); base = 0; I = []; tri = []; gr = []
     for p in M.p: I.append(p[3]+base); base += len(p[1]); tri.append(len(p[3])); gr.append(p[0])
@@ -134,7 +159,7 @@ def cara(M, m, HC, col, W, HT, hu='cabeza', filtro=None):
     """cara con mapa propio visto de frente: cuatro cuadros de expresión en la franja de abajo"""
     P, N, F = m; ok = N[F].mean(1)[:, 2] < .75
     if filtro is not None: ok &= filtro(P[F].mean(1), N[F].mean(1))
-    F = F[ok]; u, i = np.unique(F, return_inverse=True); P, N, F = P[u], N[u], i.reshape(-1, 3); uv = np.stack([(4+(P[:, 0]-HC[0]+.26)/.52*248)/W, (W+4+(HC[1]+.29-P[:, 1])/.585*280)/HT], 1); M.add(3, (P, N, F), col, hu, uv=uv, marca=1)
+    F = F[ok]; u, i = np.unique(F, return_inverse=True); P, N, F = P[u], N[u], i.reshape(-1, 3); uv = np.stack([(4+(P[:, 0]-HC[0]+.26)/.52*248)/W, (HT-288+4+(HC[1]+.29-P[:, 1])/.585*280)/HT], 1); M.add(3, (P, N, F), col, hu, uv=uv, marca=1)
 def huesos4(sh, el, wr, CD, TO, NK, DI, RU, extra={}):
     """pivotes: x derecha positivo"""
     e = V(-1, 1, 1); p = dict(raiz=V(0, 0, 0), cuerpo=V(0, .42, 0), volante=DI, rueda_dd=RU[0], rueda_di=RU[0]*e, rueda_td=RU[1], rueda_ti=RU[1]*e, cadera=CD, torso=TO, cabeza=NK, hombro_d=sh, codo_d=el, mano_d=wr, hombro_i=sh*e, codo_i=el*e, mano_i=wr*e, abierta=wr*e); p.update(extra); return {k: list(map(float, v)) for k, v in p.items()}
@@ -156,3 +181,38 @@ def corta(m, y):
     return out
 def hueco_llanta(c, r, x):
     return lambda P: np.maximum(np.hypot(P[..., 1]-c[1], P[..., 2]-c[2])-r, x-np.abs(P[..., 0]))
+# ---- segunda tanda: niños al volante y piezas repetidas ----
+E1 = V(-1, 1, 1)
+def volante(M, DI, col, rad, RV=.165):
+    ej = nrm(V(0, .62, .78)); a_ = V(1, 0, 0); b_ = np.cross(ej, a_); M.add(0, tubo([DI+RV*(a_*np.cos(t)+b_*np.sin(t)) for t in np.linspace(0, 2*np.pi, 17)], .017, 5, 0, tapa=False), col, 'volante'); M.add(0, tubo([DI-a_*RV, DI+a_*RV], .013, 4), rad, 'volante'); M.add(0, tubo([DI, DI-ej*.34], .020, 5), col, 'cuerpo'); return ej, DI+a_*.150+b_*.06+V(.015, .02, .085)
+def chico(M, wr, CAM, PI, JE, manga=.0, meta=620, bota=None):
+    """niño o niña sentado: torso, brazos, piernas y cinturón. manga: hasta qué z llega la tela (0 = manga corta)"""
+    HC, NK, CD, TO = V(0, 1.605, -.01), V(0, 1.31, .055), V(0, .88, .26), V(0, 1.00, .22); sh, el = V(.180, 1.215, .06), V(.345, 1.03, -.05)
+    tor = [('cadera', cap((0, .84, .26), (0, .96, .24), .165, .168, ((0, 0, 1), .84))), ('torso', cap((0, 1.02, .20), (0, 1.18, .09), .170, .155, ((0, 0, 1), .84))), ('torso', cap((0, 1.19, .08), (0, 1.29, .05), .115, .078))]
+    br = [('hombro_d', cap(sh-V(.03, 0, 0), sh+(el-sh)*.42, .086, .088)), ('hombro_d', cap(sh+(el-sh)*.3, el, .066 if manga else .054, .062 if manga else .050)), ('codo_d', cap(el, wr, .062 if manga else .050, .052 if manga else .042))]; bi = [(n[:-1]+'i', espejo(f)) for n, f in br]; ma = une([bi[0][1], br[0][1], *[f for _, f in tor]], .03)
+    co = (lambda p: CAM if p[1] < 1.285 else PI) if manga else (lambda p: CAM if ma(p[None])[0] < .012 and p[1] < 1.29 else PI)
+    M.add(2, malla(une([une([f for _, f in tor+[br[0], bi[0]]], .035), *[f for _, f in br[1:]+bi[1:]]], .006), (-.5, .72, -.45), (.5, 1.40, .5), .016, meta), co, pesos(M, tor+br+bi)); M.add(2, tubo([NK+V(0, -.05, .0), HC+V(0, -.13, .03)], [.066, .060], 8, tapa=False), PI, 'cabeza')
+    M.add(2, malla(cap((.10, .82, .20), (.13, .80, -.22), .095, .075), (.0, .68, -.34), (.25, .95, .33), .022, 40), JE, 'cadera', espejo=True)
+    if bota: M.add(2, malla(une([cap((.13, .79, -.24), (.135, .62, -.30), .070, .066), eli((.135, .58, -.36), (.062, .050, .105))], .03), (.03, .5, -.5), (.25, .9, -.14), .022, 60), bota, 'cadera', espejo=True)
+    return HC, NK, CD, TO, sh, el, tor, br, bi
+def casco(M, HC, col, meta=420, alto=0, visera=None, colv=None, baja=.0):
+    """media concha redonda, con visera curva de bordes suaves"""
+    cc = HC+V(0, .115+alto, .055); con = quita(eli(cc, (.312, .268, .325)), lambda P: P[..., 1]-(cc[1]+.030-baja*np.clip((P[..., 2]-cc[2])/.25, 0, 1)-.16*(P[..., 2]-cc[2])), .012); con = quita(con, eli(cc-V(0, .03, 0), (.288, .246, .300))); M.add(2, malla(con, cc-V(.4, .1+baja, .42), cc+V(.4, .33, .42), .014, meta, .35), col, 'cabeza')
+    if visera: G = [[cc+V(x, .100-.55*x*x-.02*t, -.290-visera*t*(1-(x/.27)**2*.6)+1.25*x*x*(1-.3*t)) for x in np.linspace(-.20, .20, 11)] for t in np.linspace(0, 1, 4)]; M.add(2, lamina(G, .014, 80), colv or col, 'cabeza')
+    return cc
+def correa(M, HC, NE): M.add(2, tubo([HC+V(.262, .09, .0), HC+V(.215, -.12, -.04), HC+V(.14, -.225, -.09), HC+V(0, -.268, -.13)], .010, 3, 6), NE, 'cabeza', espejo=True)
+def cinto(M, NE): M.add(2, tubo([(-.17, 1.27, .16), (-.115, 1.255, -.055), (0, 1.08, -.005), (.155, .93, .085)], .017, 4, 7), NE, 'torso')
+def lentes(M, HC, LEN):
+    c = HC+V(.100, .000, -.262); q = []
+    for t in np.linspace(0, 2*np.pi, 15): x, y = np.sign(np.cos(t))*abs(np.cos(t))**.75*.092, np.sign(np.sin(t))*abs(np.sin(t))**.75*.080; q.append(c+V(x, y, .30*max(0, x)))
+    M.add(2, tubo(q, .0115, 4, 0, tapa=False), LEN, 'cabeza', espejo=True); M.add(2, tubo([c+V(.088, .03, .03), HC+V(.222, .04, -.10), HC+V(.24, .03, .02)], .010, 4), LEN, 'cabeza', espejo=True); M.add(2, tubo([HC+V(-.014, .012, -.266), HC+V(.014, .012, -.266)], .011, 4), LEN, 'cabeza')
+def cabeza_chico(M, HC, PI, W, HT, orejas=True, meta=440):
+    ca = une([eli(HC+V(0, -.02, .0), (.222, .250, .240)), eli(HC+V(0, -.150, -.105), (.128, .100, .118)), eli(HC+V(.108, -.090, -.150), (.078, .068, .072)), eli(HC+V(-.108, -.090, -.150), (.078, .068, .072))], .06); ca = une([ca, eli(HC+V(.092, .010, -.182), (.064, .066, .054)), eli(HC+V(-.092, .010, -.182), (.064, .066, .054))], .035); ca = une([ca, eli(HC+V(0, -.066, -.240), (.042, .032, .034)), eli(HC+V(0, -.145, -.224), (.072, .036, .022))], .022)
+    if orejas: M.add(2, malla(eli(HC+V(.236, -.05, .02), (.032, .062, .046)), HC+V(.18, -.14, -.05), HC+V(.29, .04, .09), .016, 30), PI, 'cabeza', espejo=True)
+    cara(M, malla(quita(ca, lambda P: -(P[..., 2]-HC[2]-.015)), HC-V(.32, .36, .36), HC+V(.32, .3, .06), .011, meta, .35), HC, PI, W, HT)
+def fin(M, SAL, q, W, HT, FR, R, RU, HC, piv, ej, padre={}, ajuste={}, esc={0: .80, 1: .95, 2: 1.35}, ES=1, **mas):
+    print(M.cuenta(), 'con 4 llantas', sum(M.cuenta().values())+3*M.cuenta()[1]); sin_ocultos(M, f'{SAL}/{q}_vistos.json'); empaqueta(M, W, HT, FR=FR, esc=esc)
+    guarda(M, f'{SAL}/{q}', dict(W=W, H=HT, FR=FR, R=R, quien=q, ajuste=ajuste, HC=HC.tolist(), ruedas=[[RU[0].tolist(), 'rueda_dd', 1, ES], [(RU[0]*E1).tolist(), 'rueda_di', -1, ES], [RU[1].tolist(), 'rueda_td', 1, 1], [(RU[1]*E1).tolist(), 'rueda_ti', -1, 1]], padre={**PA4, **padre}, tabla=M.tabla, piv=piv, eje=ej.tolist(), **mas))
+def guardafango(c, r, x0, x1, a0, a1, n=9):
+    """lámina curva sobre una llanta; ángulos desde arriba, adelante negativo"""
+    return lamina([[V(x, c[1]+r*np.cos(a)-.02*((x-x0)/(x1-x0))**2, c[2]+r*np.sin(a)) for x in np.linspace(x0, x1, 4)] for a in np.linspace(a0, a1, n)], .014, 60)

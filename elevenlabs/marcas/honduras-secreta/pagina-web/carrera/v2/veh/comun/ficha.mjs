@@ -1,0 +1,2 @@
+// node ficha.mjs personaje salida.jpg '[{"y":0},…]' ["&w=&hh="]
+import {abre} from '../../corre.mjs';const [,,q,sal,L,x='']=process.argv;const W=+(/&w=(\d+)/.exec(x)?.[1]||560),H=+(/&hh=(\d+)/.exec(x)?.[1]||620);const{p,cierra}=await abre(`carrera/v2/veh/comun/ficha.html?p=${q}${x}`,W*4,H*2);console.log(JSON.stringify(await p.evaluate(L=>window.pinta(L),JSON.parse(L))));await p.screenshot({path:sal,type:'jpeg',quality:92});await cierra();

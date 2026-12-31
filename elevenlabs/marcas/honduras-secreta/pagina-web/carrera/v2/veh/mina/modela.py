@@ -1,0 +1,35 @@
+"""Doña Mina, la abuela de Beto, da la salida con una bandera a cuadros. De pie, base en los pies, frente a -z. python modela.py carpeta_trabajo"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))+'/..'); from lib_malla import *
+SAL = sys.argv[1]; W, HT, FR = 1024, 768, 288; M = Modelo(['raiz', 'cadera', 'torso', 'cabeza', 'trenza', 'hombro_i', 'codo_i', 'mano_i', 'hombro_d', 'codo_d', 'mano_d', 'abierta', 'bandera'])
+LI, CR, FA, PI, PE, SA, PA, NG, BL = (186, 140, 190), (234, 224, 200), (52, 74, 122), (176, 112, 78), (150, 152, 156), (104, 66, 44), (150, 108, 66), (28, 28, 30), (240, 238, 232)
+HC, NK, CD, TO = V(0, 1.49, -.02), V(0, 1.235, .03), V(0, .74, .02), V(0, .88, .02); sh, el, wr = V(.190, 1.140, .02), V(.300, .960, .06), V(.265, .935, -.14); GR = wr+V(.0, .0, -.085)
+tor = [('cadera', cap((0, .70, .02), (0, .82, .02), .232, .222, ((0, 0, 1), .80))), ('torso', cap((0, .92, .02), (0, 1.10, .02), .215, .182, ((0, 0, 1), .80))), ('torso', cap((0, 1.14, .02), (0, 1.22, .02), .120, .080))]
+br = [('hombro_d', cap(sh-V(.03, 0, 0), sh+(el-sh)*.50, .092, .094)), ('hombro_d', cap(sh+(el-sh)*.3, el, .062, .056)), ('codo_d', cap(el, wr, .054, .042))]; bi = [(n[:-1]+'i', espejo(f)) for n, f in br]; ma = une([br[0][1], bi[0][1], *[f for _, f in tor]], .03)
+M.add(2, malla(une([une([f for _, f in tor+[br[0], bi[0]]], .035), *[f for _, f in br[1:]+bi[1:]]], .006), (-.45, .55, -.3), (.45, 1.34, .3), .016, 640), lambda p: PI if ma(p[None])[0] > .012 or p[1] > 1.205-.35*max(0, -p[2]-.02) else LI, pesos(M, tor+br+bi))
+M.add(2, tubo([NK+V(0, -.05, .0), HC+V(0, -.13, .03)], [.070, .064], 8, tapa=False), PI, 'cabeza')
+# falda con vuelo y delantal de manta con bolsas y lazo atrás
+k = 18; ro = [(.225, .84), (.250, .70), (.285, .50), (.325, .33), (.318, .325)]; G = [[V(r*np.cos(a)*(1+(.035*np.cos(a*6) if y < .6 else 0)), y, .02+r*.82*np.sin(a)*(1+(.035*np.cos(a*6) if y < .6 else 0))) for a in np.linspace(0, 2*np.pi, k+1)] for r, y in ro]; M.add(2, lamina(G, .010, 70), FA, 'cadera')
+dl = lambda y: np.interp(y, [.40, .62, .84, .90], [.292, .262, .222, .222]); G = [[V(x, y, .02-(dl(y)*.82+.026)*np.sqrt(max(0, 1-(x/(dl(y)+.035))**2))) for x in np.linspace(-1, 1, 7)*(dl(y)*.80)] for y in np.linspace(.88, .415, 6)]; M.add(2, lamina(G, .010, 70), CR, 'cadera')
+G = [[V(x, y, .02-(.196-.02*(y-.9)/.2)*np.sqrt(max(0, 1-(x/.25)**2))) for x in np.linspace(-.125, .125, 5)] for y in np.linspace(1.115, .87, 4)]; M.add(2, lamina(G, .010, 70), CR, 'torso')
+M.add(2, tubo([(-.118, 1.11, -.150), (-.130, 1.20, -.06), (-.075, 1.245, .07), (.075, 1.245, .07), (.130, 1.20, -.06), (.118, 1.11, -.150)], .012, 4, 0), CR, 'torso')
+M.add(2, tubo([(-.19, .855, -.10), (-.243, .86, .02), (-.15, .865, .185), (0, .868, .215), (.15, .865, .185), (.243, .86, .02), (.19, .855, -.10)], .016, 4, 0), CR, 'cadera')
+for s in (1,): M.add(2, tubo([(.0, .868, .222), (.06, .91, .235), (.10, .87, .235), (.0, .865, .225)], [.012, .022, .020, .010], 4), CR, 'cadera', espejo=True); M.add(2, tubo([(.01, .86, .225), (.05, .74, .25), (.055, .62, .27)], [.012, .020, .024], 4), CR, 'cadera', espejo=True)
+M.add(2, malla(une([cap((.115, .38, .03), (.115, .10, .03), .056, .044), cap((.118, .055, .04), (.125, .045, -.10), .050, .046, ((0, 1, 0), .8))], .02), (.03, -.02, -.2), (.22, .42, .13), .02, 80), PI, 'raiz', espejo=True); M.add(2, malla(caja((.122, .012, -.035), (.060, .014, .125), .012), (.04, -.02, -.2), (.21, .05, .12), .02, 30), SA, 'raiz', espejo=True)
+M.add(2, tubo([(.062, .03, -.07), (.09, .095, -.065), (.155, .092, -.065), (.182, .03, -.07)], .013, 3), SA, 'raiz', espejo=True); M.add(2, tubo([(.066, .03, .03), (.10, .115, -.005), (.14, .115, -.005), (.178, .03, .03)], .012, 3), SA, 'raiz', espejo=True)
+manos(M, wr, PI)
+# pelo recogido con partido al medio y trenza al frente
+pel = une([eli(HC+V(0, .030, .045), (.252, .250, .242)), eli(HC+V(0, -.10, .15), (.13, .13, .10)), cap(HC+V(.0, .16, -.14), HC+V(.20, .03, -.12), .075, .050), cap(HC+V(.0, .16, -.14), HC+V(-.20, .03, -.12), .075, .050)], .03); pel = quita(pel, une([eli(HC+V(0, -.075, -.20), (.196, .235, .22)), cap(HC+V(0, -.2, -.05), HC+V(0, -.5, -.12), .13)], .02), .014); M.add(2, malla(pel, HC-V(.4, .3, .35), HC+V(.4, .4, .4), .018, 400, .35), PE, 'cabeza')
+P0 = [HC+V(.12, -.16, .17), HC+V(.205, -.235, .09), HC+V(.215, -.31, -.05), HC+V(.185, -.40, -.165), HC+V(.175, -.50, -.215), HC+V(.172, -.60, -.232), HC+V(.170, -.68, -.236)]; q = []; rr = []
+for a, b in zip(P0[:-1], P0[1:]): q += [a, (a+b)/2]; rr += [.052, .036]
+q += [P0[-1], P0[-1]+V(0, -.015, 0), P0[-1]+V(0, -.09, 0)]; rr = [r*(1-.028*i) for i, r in enumerate(rr)]+[.020, .032, .004]; M.add(2, tubo(q, rr, 6, 35), PE, 'trenza')
+M.add(2, malla(eli(HC+V(.236, -.04, .01), (.030, .052, .040)), HC+V(.18, -.12, -.05), HC+V(.29, .04, .07), .016, 26), PI, 'cabeza', espejo=True); M.add(2, malla(eli(HC+V(.246, -.10, -.005), (.012, .014, .012)), HC+V(.22, -.13, -.03), HC+V(.27, -.07, .02), .008, 10), (214, 176, 84), 'cabeza', espejo=True)
+# bandera: palo y tela de cuadros; la tela ondea en el sombreador (marca 3)
+M.add(2, tubo([GR+V(0, -.16, 0), GR+V(0, .92, 0)], [.014, .012], 5), PA, 'bandera'); nx, ny, c = 7, 5, .098; o = GR+V(.012, .92-ny*c, 0)
+for i in range(nx):
+    for j in range(ny): a = o+V(i*c, j*c, 0); M.add(2, (np.array([a, a+V(c, 0, 0), a+V(c, c, 0), a+V(0, c, 0)]), np.tile(V(0, 0, 1), (4, 1)), np.array([[0, 1, 2], [0, 2, 3]])), NG if (i+j) % 2 else BL, 'bandera', marca=3)
+ca = une([eli(HC+V(0, -.02, .0), (.216, .240, .236)), eli(HC+V(0, -.150, -.10), (.135, .098, .118)), eli(HC+V(.108, -.090, -.150), (.084, .070, .074)), eli(HC+V(-.108, -.090, -.150), (.084, .070, .074))], .06)
+ca = une([ca, eli(HC+V(.088, .012, -.184), (.058, .058, .050)), eli(HC+V(-.088, .012, -.184), (.058, .058, .050))], .035); ca = une([ca, eli(HC+V(0, -.060, -.244), (.050, .034, .038)), eli(HC+V(0, -.142, -.226), (.078, .036, .022))], .022); ca = quita(ca, lambda P: -(P[..., 2]-HC[2]-.015))
+cara(M, malla(ca, HC-V(.32, .36, .36), HC+V(.32, .3, .06), .011, 440, .35), HC, PI, W, HT)
+M.tabla = [(LI, .92, 0, 'tela'), (CR, .94, 0, 'tela'), (FA, .92, 0, 'tela'), (PI, .60, 0, ''), (PE, .62, 0, 'pelo'), (SA, .7, 0, ''), (PA, .7, 0, ''), (NG, .85, 0, 'tela'), (BL, .85, 0, 'tela'), ((214, 176, 84), .3, .9, '')]
+print(M.cuenta(), sum(M.cuenta().values())); e = V(-1, 1, 1); sin_ocultos(M, SAL+'/mina_vistos.json'); empaqueta(M, W, HT, FR=FR, esc={2: 1})
+guarda(M, SAL+'/mina', dict(W=W, H=HT, FR=FR, R=1, quien='mina', HC=HC.tolist(), ajuste=dict(plano=[[NG, (26, 26, 29)], [BL, (226, 224, 216)]], piel=.66, ojos=[.17, -.02, .10]), ruedas=[], tabla=M.tabla, eje=[0, 1, 0], padre=dict(raiz=None, cadera='raiz', torso='cadera', cabeza='torso', trenza='cabeza', hombro_i='torso', codo_i='hombro_i', mano_i='codo_i', hombro_d='torso', codo_d='hombro_d', mano_d='codo_d', abierta='codo_i', bandera='raiz'), piv={k: list(map(float, v)) for k, v in dict(raiz=V(0, 0, 0), cadera=CD, torso=TO, cabeza=NK, trenza=HC+V(.12, -.16, .15), hombro_d=sh, codo_d=el, mano_d=wr, hombro_i=sh*e, codo_i=el*e, mano_i=wr*e, abierta=wr*e, bandera=GR).items()}))

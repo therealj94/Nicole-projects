@@ -1,6 +1,6 @@
 """Lucía y su busito abierto, diseño propio: tina de dos colores con flores pintadas, defensas de madera, tres faritos y lona enrollada. python modela.py carpeta_trabajo"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))+'/..'); from lib_malla import *
-SAL = sys.argv[1]; W, HT, FR = 1024, 1312, 288; M = Modelo(HU4)
+SAL = sys.argv[1]; W, HT, FR = 1024, 832, 288; M = Modelo(HU4+['pelo'])
 AM, TU, RO, CR, MA, HU, AC, CU, NE, FA, RJ = (236, 178, 52), (40, 160, 158), (226, 108, 110), (240, 230, 206), (150, 100, 58), (30, 29, 28), (152, 154, 154), (124, 66, 44), (34, 33, 33), (250, 244, 220), (205, 32, 26); LO = (214, 74, 96)
 CAM, PI, PE, CAS, LEN, JE, TI = (240, 204, 74), (168, 106, 68), (40, 26, 20), (26, 150, 152), (22, 21, 22), (72, 104, 142), (8, 8, 8)
 R, RU = .30, [V(.52, .30, -.66), V(.52, .30, .64)]
@@ -41,7 +41,7 @@ for i in range(90):
     bu.append(eli(HC+p, (r, r, r)))
 pelo = quita(une(bu, .014), une([eli(HC+V(0, -.045, -.20), (.215, .235, .26)), cap(HC+V(0, -.2, -.05), HC+V(0, -.5, -.12), .13)], .03), .02)
 # casco de media concha con visera corta; los colochos salen por todos lados
-cc = HC+V(0, .115, .055); BO = lambda P: P[..., 1]-(cc[1]+.045-.16*(P[..., 2]-cc[2])); pelo = quita(pelo, quita(eli(cc, (.40, .25, .42)), lambda P: BO(P)-.0)) if 0 else quita(pelo, lambda P: np.maximum(eli(cc, (.40, .34, .42))(P), cc[1]+.062-.16*(P[..., 2]-cc[2])-P[..., 1])); P_, N_, F_ = malla(pelo, HC-V(.5, .48, .42), HC+V(.5, .46, .48), .021, 700, .5); M.add(2, (P_, nrm(N_*.35+nrm(P_-HC-V(0, -.05, .07))*.65), F_), PE, 'cabeza')
+cc = HC+V(0, .115, .055); BO = lambda P: P[..., 1]-(cc[1]+.045-.16*(P[..., 2]-cc[2])); pelo = quita(pelo, quita(eli(cc, (.40, .25, .42)), lambda P: BO(P)-.0)) if 0 else quita(pelo, lambda P: np.maximum(eli(cc, (.40, .34, .42))(P), cc[1]+.062-.16*(P[..., 2]-cc[2])-P[..., 1])); P_, N_, F_ = malla(pelo, HC-V(.5, .48, .42), HC+V(.5, .46, .48), .021, 700, .5); M.add(2, (P_, nrm(N_*.35+nrm(P_-HC-V(0, -.05, .07))*.65), F_), PE, 'pelo')
 con = quita(eli(cc, (.330, .270, .335)), lambda P: P[..., 1]-(cc[1]+.045-.16*(P[..., 2]-cc[2]))); con = quita(con, eli(cc-V(0, .03, 0), (.305, .25, .31))); M.add(2, malla(con, cc-V(.4, .1, .42), cc+V(.4, .33, .42), .016, 300, .5), CAS, 'cabeza')
 G = [[cc+V(x, .112-.55*x*x-.02*t, -.300-.115*t*(1-(x/.27)**2*.6)+1.25*x*x*(1-.3*t)) for x in np.linspace(-.20, .20, 8)] for t in np.linspace(0, 1, 4)]; M.add(2, lamina(G, .014, 70), CAS, 'cabeza')
 M.add(2, tubo([HC+V(.268, .09, .0), HC+V(.215, -.12, -.04), HC+V(.14, -.225, -.09), HC+V(0, -.268, -.13)], .010, 3, 6), NE, 'cabeza', espejo=True)
@@ -56,4 +56,4 @@ ca = une([ca, eli(HC+V(.092, .010, -.182), (.064, .066, .054)), eli(HC+V(-.092, 
 cara(M, malla(ca, HC-V(.32, .36, .36), HC+V(.32, .3, .06), .011, 440, .35), HC, PI, W, HT)
 M.tabla = [(AM, .26, 0, 'pintura'), (TU, .28, 0, 'pintura'), (RO, .35, 0, ''), (CR, .40, 0, ''), (MA, .7, 0, ''), (HU, .88, 0, ''), (AC, .35, .85, ''), (CU, .55, 0, ''), (NE, .55, .1, ''), (FA, .10, 0, ''), (RJ, .22, 0, ''), (LO, .9, 0, ''), (CAM, .92, 0, 'tela'), (PI, .58, 0, ''), (PE, .72, 0, 'pelo'), (CAS, .22, 0, 'casco'), (LEN, .25, 0, ''), (JE, .9, 0, ''), (TI, .96, 0, 'tinta')]
 print(M.cuenta(), 'con 4 llantas', sum(M.cuenta().values())+3*M.cuenta()[1])
-empaqueta(M, W, HT, {0: .80, 1: 1.0, 2: 1.35}); guarda(M, SAL+'/lucia', dict(W=W, H=HT, FR=FR, R=R, quien='lucia', HC=HC.tolist(), ruedas=[[RU[0].tolist(), 'rueda_dd', 1], [(RU[0]*V(-1, 1, 1)).tolist(), 'rueda_di', -1], [RU[1].tolist(), 'rueda_td', 1], [(RU[1]*V(-1, 1, 1)).tolist(), 'rueda_ti', -1]], padre=PA4, tabla=M.tabla, piv=huesos4(sh, el, wr, CD, TO, NK, DI, RU), eje=ej.tolist()))
+sin_ocultos(M, SAL+'/lucia_vistos.json'); empaqueta(M, W, HT, FR=FR, esc={0: .80, 1: 1.0, 2: 1.35}); guarda(M, SAL+'/lucia', dict(W=W, H=HT, FR=FR, R=R, quien='lucia', ajuste=dict(limpia=[[TU, .45, 7], [PE, .55, 0], [CAS, .5, 14]], cara=1.04, sat_cara=.90, ojos=[.18, .0, .125]), HC=HC.tolist(), ruedas=[[RU[0].tolist(), 'rueda_dd', 1], [(RU[0]*V(-1, 1, 1)).tolist(), 'rueda_di', -1], [RU[1].tolist(), 'rueda_td', 1], [(RU[1]*V(-1, 1, 1)).tolist(), 'rueda_ti', -1]], padre={**PA4, 'pelo': 'cabeza'}, tabla=M.tabla, piv=huesos4(sh, el, wr, CD, TO, NK, DI, RU, dict(pelo=HC+V(0, .10, .04))), eje=ej.tolist()))
