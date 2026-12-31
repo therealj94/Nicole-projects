@@ -1,0 +1,557 @@
+{
+ "motor": {
+  "f": [
+   "motor_mototaxi_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 38.0
+ },
+ "motor_mototaxi_1": {
+  "f": [
+   "motor_mototaxi_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 17.0
+ },
+ "motor_mototaxi_2": {
+  "f": [
+   "motor_mototaxi_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 38.0
+ },
+ "motor_mototaxi_3": {
+  "f": [
+   "motor_mototaxi_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 70.0
+ },
+ "motor_moto_1": {
+  "f": [
+   "motor_moto_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 15.0
+ },
+ "motor_moto_2": {
+  "f": [
+   "motor_moto_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 46.0
+ },
+ "motor_moto_3": {
+  "f": [
+   "motor_moto_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 96.0
+ },
+ "motor_buggy_1": {
+  "f": [
+   "motor_buggy_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 26.0
+ },
+ "motor_buggy_2": {
+  "f": [
+   "motor_buggy_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 58.0
+ },
+ "motor_buggy_3": {
+  "f": [
+   "motor_buggy_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 112.0
+ },
+ "motor_busito_1": {
+  "f": [
+   "motor_busito_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 30.0
+ },
+ "motor_busito_2": {
+  "f": [
+   "motor_busito_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 62.0
+ },
+ "motor_busito_3": {
+  "f": [
+   "motor_busito_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 104.0
+ },
+ "motor_pickup_1": {
+  "f": [
+   "motor_pickup_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 22.0
+ },
+ "motor_pickup_2": {
+  "f": [
+   "motor_pickup_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 44.0
+ },
+ "motor_pickup_3": {
+  "f": [
+   "motor_pickup_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 74.0
+ },
+ "motor_chatarra_1": {
+  "f": [
+   "motor_chatarra_1.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.28181,
+  "dur": 2.18181,
+  "hz": 11.0
+ },
+ "motor_chatarra_2": {
+  "f": [
+   "motor_chatarra_2.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 24.0
+ },
+ "motor_chatarra_3": {
+  "f": [
+   "motor_chatarra_3.mp3"
+  ],
+  "vol": 0.4,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "hz": 44.0
+ },
+ "derrape": {
+  "f": [
+   "derrape.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4
+ },
+ "derrape_lodo": {
+  "f": [
+   "derrape_lodo.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4
+ },
+ "viento": {
+  "f": [
+   "viento.mp3"
+  ],
+  "vol": 0.45,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 3.1,
+  "dur": 3.0
+ },
+ "llanta_rueda": {
+  "f": [
+   "llanta_rueda.mp3"
+  ],
+  "vol": 0.6,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0
+ },
+ "lluvia": {
+  "f": [
+   "lluvia.mp3"
+  ],
+  "vol": 0.45,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 5.1,
+  "dur": 5.0
+ },
+ "impulso": {
+  "f": [
+   "impulso.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.19
+ },
+ "salto": {
+  "f": [
+   "salto.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.673
+ },
+ "choque": {
+  "f": [
+   "choque.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.67
+ },
+ "roce": {
+  "f": [
+   "roce.mp3"
+  ],
+  "vol": 0.6,
+  "dur": 0.713
+ },
+ "caja": {
+  "f": [
+   "caja.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.75
+ },
+ "llanta": {
+  "f": [
+   "llanta.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.543
+ },
+ "platano": {
+  "f": [
+   "platano.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.883
+ },
+ "suelta": {
+  "f": [
+   "suelta.mp3"
+  ],
+  "vol": 0.6,
+  "dur": 0.413
+ },
+ "lodo": {
+  "f": [
+   "lodo.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.56
+ },
+ "cohete": {
+  "f": [
+   "cohete.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.543
+ },
+ "jicara": {
+  "f": [
+   "jicara.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.953
+ },
+ "jicara_rompe": {
+  "f": [
+   "jicara_rompe.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.01
+ },
+ "choque_fuerte": {
+  "f": [
+   "choque_fuerte.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 1.37
+ },
+ "cae_mal": {
+  "f": [
+   "cae_mal.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.71
+ },
+ "cae_bien": {
+  "f": [
+   "cae_bien.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.7
+ },
+ "bocina": {
+  "f": [
+   "bocina.mp3"
+  ],
+  "vol": 0.9,
+  "dur": 1.16
+ },
+ "nivel1": {
+  "f": [
+   "nivel1.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 0.81
+ },
+ "nivel2": {
+  "f": [
+   "nivel2.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.78
+ },
+ "voltereta": {
+  "f": [
+   "voltereta.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.96
+ },
+ "aviso": {
+  "f": [
+   "aviso.mp3"
+  ],
+  "vol": 0.85,
+  "dur": 1.29
+ },
+ "cuenta": {
+  "f": [
+   "cuenta.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.35
+ },
+ "cuenta_ya": {
+  "f": [
+   "cuenta_ya.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.1
+ },
+ "reloj": {
+  "f": [
+   "reloj.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 5.0
+ },
+ "fuera": {
+  "f": [
+   "fuera.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.07
+ },
+ "fin": {
+  "f": [
+   "fin.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 2.2
+ },
+ "ronda": {
+  "f": [
+   "ronda.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 1.9
+ },
+ "record": {
+  "f": [
+   "record.mp3"
+  ],
+  "vol": 1,
+  "dur": 3.0
+ },
+ "portal": {
+  "f": [
+   "portal.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.57
+ },
+ "toque": {
+  "f": [
+   "toque.mp3"
+  ],
+  "vol": 0.6,
+  "dur": 0.12
+ },
+ "musica": {
+  "f": [
+   "mus_mercado_1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52091,
+  "dur": 27.42091,
+  "bpm": 140.039,
+  "compas": 1.628
+ },
+ "musica_ritmo": {
+  "f": [
+   "mus_mercado_2.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52091,
+  "dur": 27.42091,
+  "bpm": 140.039,
+  "compas": 1.628
+ },
+ "musica_tension": {
+  "f": [
+   "mus_mercado_3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52091,
+  "dur": 27.42091,
+  "bpm": 140.039,
+  "compas": 1.628
+ },
+ "musica_fondo": {
+  "f": [
+   "mus_mercado_4.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52091,
+  "dur": 27.42091,
+  "bpm": 140.039,
+  "compas": 1.628
+ },
+ "_uso": {
+  "musica": "Las 4 capas de un lugar arrancan en el mismo instante y duran lo mismo; solo se les mueve el volumen (fundido de 0.8 s). compas = segundo dentro del bucle donde cae el primer tiempo fuerte.",
+  "capas_por_ronda": {
+   "1": [
+    1,
+    0.75,
+    0,
+    0
+   ],
+   "2": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "3": [
+    1,
+    1,
+    0.8,
+    0
+   ],
+   "4": [
+    1,
+    1,
+    1,
+    0.6
+   ],
+   "5": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "ultimo": "si vas de último, sube _tension a 1 aunque la ronda sea baja"
+  },
+  "orden_capas": [
+   "musica",
+   "musica_ritmo",
+   "musica_tension",
+   "musica_fondo"
+  ],
+  "motores": "motor_<tipo>_1 lento, _2 marcha, _3 a fondo. hz = explosiones por segundo a velocidad 1. Para mezclar sin que se oiga desafinado: playbackRate = hz_deseado / hz de cada bucle, y fundido entre los dos más cercanos. Cada bucle aguanta de 0.7 a 1.6.",
+  "bucles": "loop_start y loop_end van en segundos; hay 0.1 s de sobra a cada lado para que el relleno del mp3 no se oiga.",
+  "reloj": "5 s exactos: el final cae en la eliminación. Lanzarlo cuando falten 5 s."
+ }
+}

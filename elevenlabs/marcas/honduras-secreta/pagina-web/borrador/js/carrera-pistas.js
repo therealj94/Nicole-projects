@@ -1,0 +1,86 @@
+/* Honduras Secreta · carrera (oculta, ?carrera=1) · las pistas: solo datos y geometría, sin dibujo.
+   Un tramo = lista de segmentos [largo m, giro en grados (+ derecha), ancho m, subida m] y cosas puestas en él.
+   Cosas: [tipo, metro del tramo, x de -1 a 1 (fracción de media pista), ...]. Al reflejar un tramo cambian de signo giro y x. */
+export const PASO=2;
+/* tipos firmes: radio y cuánto frenan. Los que ruedan salen volando */
+export const FIRMES={mango:{r:1.5,f:.5},sandia:{r:1.8,f:.55},canastilla:{r:1.4,f:.42},cajon_vacio:{r:1.4,f:.34,rompe:1},tomate:{r:.95,f:.16,rompe:1}};
+export const MERCADO=[
+ {id:'salida',es:'Mercado San Isidro',en:'San Isidro market',seg:[[60,0,14,0],[70,22,14,0],[60,-22,13,0],[50,0,13,0]],
+  c:[['cajas',92,0,3],['tomate',165,.45],['tomate',170,.55],['cajas',222,0,3]]},
+ {id:'mangos',es:'La fila de los mangos',en:'Mango row',seg:[[50,0,13,0],[62,58,12,1],[34,0,12,0],[62,-58,12,-1],[30,0,12,0]],
+  c:[['mango',50,-.65],['pad',130,.1],['mango',150,.62],['mango',206,-.6],['tomate',228,.1]]},
+ {id:'cajon',es:'La primera rampa',en:'First ramp',seg:[[60,0,13,0],[70,0,14,0],[60,-34,13,0],[30,0,12,0]],
+  c:[['cajas',30,0,2],['rampa',62,0,8,9,2.3],['pad',122,0],['canastilla',178,.55]]},
+ {id:'mesas',es:'Debajo de las mesas',en:'Under the tables',seg:[[40,0,12,0],[60,48,10.5,-3],[60,-40,10.5,-3],[50,0,11,0]],
+  c:[['tunel',34,170],['cajas',120,0,2],['cajon_vacio',178,-.5]]},
+ {id:'sacos',es:'La cuesta de los sacos',en:'Coffee sack hill',seg:[[40,0,11.5,1],[54,-46,10.5,4],[54,46,10.5,4],[40,0,11,0],[40,0,12,-3]],
+  c:[['cajas',56,0,2],['mango',98,-.62],['mango',132,.62],['cajas',176,0,3]]},
+ {id:'tinajas',es:'El patio de las tinajas',en:'Clay pot yard',seg:[[36,0,15,0],[44,20,23,0],[60,50,23,-1],[44,0,22,0],[36,-20,13,0]],
+  c:[['isla',62,.28,86,6.4],['pad',84,.74],['pad',118,.74],['cajon_vacio',102,.82],['cajas',104,-.45,3],['tomate',134,-.3]]},
+ {id:'zigzag',es:'Zigzag de los puestos',en:'Stall zigzag',seg:[[34,0,12,0],[40,-52,11.5,0],[46,74,11.5,0],[46,-74,11.5,0],[40,52,12,0],[30,0,12,0]],
+  c:[['cajas',22,0,2],['tomate',98,.4],['tomate',144,-.4],['pad',214,0]]},
+ {id:'platano',es:'La bajada de los guineos',en:'Banana drop',seg:[[40,0,12,2],[50,28,12,-3],[60,0,13,-5],[50,-30,13,-1],[40,0,12,0]],
+  c:[['rampa',92,-.05,7,8,1.9],['cajas',164,0,3],['canastilla',208,-.5]]},
+ {id:'lena',es:'La herradura de la leña',en:'Firewood hairpin',seg:[[44,0,13,0],[66,122,13.5,1],[40,0,12,0],[44,-40,12,-1],[30,0,12,0]],
+  c:[['cajon_vacio',58,-.78],['pad',118,.35],['cajas',128,0,2],['mango',176,-.6]]},
+ {id:'callejon',es:'El callejón angosto',en:'Narrow alley',seg:[[36,0,11,0],[50,-34,8.8,0],[56,44,8.8,2],[46,-24,8.8,-2],[36,0,12,0]],
+  c:[['tomate',70,.3],['tomate',120,-.35],['tomate',160,.2],['cajas',206,0,2]]},
+ {id:'pila',es:'El lodo de la pila',en:'Washtub mud',seg:[[40,0,13,0],[56,-40,20,-1],[56,-20,20,0],[44,40,13,1],[30,0,12,0]],
+  c:[['isla',58,-.2,78,5],['lodo',74,-.78,14,5],['pad',98,-.74],['mango',84,.5],['cajas',112,.42,2],['canastilla',172,.4]]},
+ {id:'toldo',es:'El túnel de los toldos',en:'Awning tunnel',seg:[[36,0,12,0],[80,96,12.5,-2],[40,0,11.5,0],[44,-50,12,2],[30,0,12,0]],
+  c:[['tunel',24,140],['cajas',40,0,2],['pad',128,0],['sandia',182,.6]]},
+ {id:'doble',es:'La doble rampa',en:'Double ramp',seg:[[50,0,13,0],[60,0,15,0],[60,0,15,0],[56,36,13,0],[30,0,12,0]],
+  c:[['pad',22,0],['rampa',52,.38,6,9,2.6],['mango',62,-.5],['cajas',84,-.45,2],['rampa',118,-.38,6,9,2.6],['mango',128,.45],['cajas',152,.45,2],['tomate',222,0]]},
+ {id:'faroles',es:'La recta de los faroles',en:'Lantern straight',seg:[[50,0,13,0],[60,-26,12,1],[70,26,12,-1],[60,0,13,0]],
+  c:[['cajas',36,0,3],['cajon_vacio',84,.4],['cajon_vacio',96,-.45],['cajon_vacio',110,.1],['pad',150,-.2],['cajas',206,0,3]]}];
+/* práctica: girar, derrapar, volar. Se juega; al final del tramo espera la parrilla */
+export const PRACTICA=[
+ {id:'practica',es:'Calentamiento',en:'Warm-up',seg:[[50,0,15,0],[60,30,14,0],[56,-34,14,0],[44,0,14,0],[70,120,15,0],[56,0,14,0],[90,0,14,0]],
+  c:[['tomate',150,.5],['rampa',352,0,11,9,2.6],['pad',330,0]]}];
+export const LUGARES={mercado:{es:'El mercado',en:'The market',tramos:MERCADO}};
+export const azar=s=>{let a=s>>>0||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const sue=t=>t<0?0:t>1?1:t*t*(3-2*t);
+
+/* qué tan cerradas quedan las curvas de verdad: más que lo escrito, sin pasar de un radio que se pueda doblar derrapando */
+const CURVA=1.5,cerrada=(L,g)=>{const m=Math.max(Math.abs(g),Math.min(Math.abs(g)*CURVA,L*1.72));return g<0?-m:m};
+/* La pista crece por delante conforme se corre; nunca se acaba */
+export class Pista{
+ constructor(sem,op={}){this.R=azar(sem*31+7);this.lugar=op.lugar||'mercado';this.n=0;this.K=[];this.W=[];this.dY=[];this.A=[0];this.X=[0];this.Z=[0];this.Y=[0];this.cosas=[];this.tramos=[];this.islas=[];this.rampas=[];this.tuneles=[];this.cola=[];this.fijo=true;this.gir=0;
+  if(op.practica)this.pon(PRACTICA[0],1);this.asegura(700)}
+ get largo(){return(this.K.length)*PASO}
+ pide(){if(!this.cola.length){const L=LUGARES[this.lugar].tramos;const a=L.map((_,i)=>i);if(!this.fijo){/* después de la primera vuelta, los tramos se barajan sin repetir el último */const u=this.tramos.at(-1)?.def;for(let i=a.length-1;i>0;i--){const j=Math.floor(this.R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(L[a[0]]===u)a.push(a.shift())}
+   this.cola=a.map(i=>({t:L[i],f:this.fijo}));this.fijo=false}
+  const {t,f}=this.cola.shift();const net=t.seg.reduce((s,g)=>s+cerrada(g[0],g[1]),0),az=this.R();
+  /* se refleja para no dar la vuelta sobre sí misma; la primera pasada es siempre igual, para poder aprenderla */
+  const e=this.gir,m=Math.abs(e+net)>Math.abs(e-net)+20?-1:Math.abs(e+net)<Math.abs(e-net)-20?1:f?1:az<.5?-1:1;this.pon(t,m)}
+ pon(t,m){const s0=this.largo,mk=t.seg;let n=0;const kk=[],ww=[],yy=[];let w0=this.W.length?this.W.at(-1):mk[0][2];
+  for(const [L,g0,w,dy] of mk){const g=cerrada(L,g0),c=Math.round(L/PASO),r=g*m*Math.PI/180;/* entrada y salida suaves de la curva */const pf=i=>Math.min(1,Math.min(i+.5,c-i-.5)/(c*.28));let sm=0;for(let i=0;i<c;i++)sm+=pf(i);
+   for(let i=0;i<c;i++){kk.push(r*pf(i)/sm/PASO);ww.push(w0+(w-w0)*sue((i+1)/Math.min(c,12)));yy.push((dy||0)*(sue((i+1)/c)-sue(i/c)))}w0=w;n+=c;this.gir+=g*m}
+  for(let i=0;i<n;i++){const a=this.A.at(-1),k=kk[i],am=a+k*PASO/2;this.K.push(k);this.W.push(ww[i]);this.A.push(a+k*PASO);this.X.push(this.X.at(-1)+Math.sin(am)*PASO);this.Z.push(this.Z.at(-1)-Math.cos(am)*PASO);this.Y.push(this.Y.at(-1)+yy[i])}
+  const T={i:this.tramos.length,id:t.id,def:t,m,s0,s1:s0+n*PASO};this.tramos.push(T);
+  for(const q of t.c){const [k,at,x,...r]=q,s=s0+at,w=this.ancho(s);
+   if(k==='tunel')this.tuneles.push({s0:s,s1:s0+x});
+   else if(k==='isla'){const c={s0:s,s1:s+r[0],x:x*m*w/2,an:r[1]};this.islas.push(c)}
+   else if(k==='rampa')this.rampas.push({k,s,x:x*m*(w/2-r[0]/2),an:r[0],L:r[1],h:r[2]});
+   else if(k==='cajas')for(let i=0;i<r[0];i++)this.cosas.push({k:'caja',s,x:x*m*w/2+(i-(r[0]-1)/2)*3.1,r:1.35,n:this.n++,t:-9});
+   else if(k==='pad')this.cosas.push({k,s,x:x*m*(w/2),r:1.7,L:2.6,n:this.n++});
+   else if(k==='lodo')this.cosas.push({k:'charco',s,x:x*m*(w/2),L:r[0]/2,an:r[1]/2,r:r[0]/2,n:this.n++});
+   else this.cosas.push({k,s,x:x*m*(w/2-1),r:FIRMES[k].r,n:this.n++,firme:1})}
+  this.cosas.sort((a,b)=>a.s-b.s)}
+ asegura(s){while(this.largo<s+60)this.pide()}
+ ix(s){return Math.max(0,Math.min(this.K.length-1,Math.floor(s/PASO)))}
+ k(s){return this.K[this.ix(s)]}
+ ancho(s){const i=this.ix(s),f=s/PASO-i,a=this.W[i],b=this.W[Math.min(this.W.length-1,i+1)];return a+(b-a)*Math.max(0,Math.min(1,f))}
+ alto(s){const i=this.ix(s),f=s/PASO-i;return this.Y[i]+(this.Y[i+1]-this.Y[i])*f}
+ rumbo(s){const i=this.ix(s),f=s/PASO-i;return this.A[i]+(this.A[i+1]-this.A[i])*f}
+ /* punto del mundo a s metros y x a la derecha del centro */
+ punto(s,x,o={}){const i=this.ix(s),f=s/PASO-i,a=this.A[i]+(this.A[i+1]-this.A[i])*f;o.a=a;o.x=this.X[i]+(this.X[i+1]-this.X[i])*f+Math.cos(a)*x;o.z=this.Z[i]+(this.Z[i+1]-this.Z[i])*f+Math.sin(a)*x;o.y=this.Y[i]+(this.Y[i+1]-this.Y[i])*f;return o}
+ rampaEn(s,x){for(let i=this.rampas.length-1;i>=0;i--){const r=this.rampas[i];if(s>=r.s&&s<=r.s+r.L&&Math.abs(x-r.x)<r.an/2+.2)return r;if(r.s<s-60)break}return null}
+ suelo(s,x){const r=this.rampaEn(s,x);return this.alto(s)+(r?r.h*Math.pow((s-r.s)/r.L,1.3):0)}
+ tunel(s){return this.tuneles.some(t=>s>=t.s0&&s<=t.s1)}
+ tramo(s){for(let i=this.tramos.length-1;i>=0;i--)if(s>=this.tramos[i].s0)return this.tramos[i];return this.tramos[0]}
+ /* medio ancho de una isla a esa altura: empieza y termina en punta, así siempre desvía */
+ static anIsla(c,s){return Math.min(1,(s-c.s0)/9,(c.s1-s)/9)*c.an/2}
+ /* lo que hay entre dos metros (la lista está ordenada) */
+ cerca(a,b,f){const C=this.cosas;let lo=0,hi=C.length;while(lo<hi){const m=lo+hi>>1;C[m].s<a?lo=m+1:hi=m}for(;lo<C.length&&C[lo].s<=b;lo++)f(C[lo])}
+}
