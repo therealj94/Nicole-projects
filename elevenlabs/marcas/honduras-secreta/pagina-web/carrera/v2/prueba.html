@@ -1,24 +1,5 @@
-<!doctype html><meta charset="utf-8"><title>Prueba V2</title><style>body{margin:0;background:#222}canvas{display:block;height:100vh}#n{position:fixed;left:8px;top:8px;color:#fff;font:12px monospace;text-shadow:0 1px 2px #000}</style><canvas id="c"></canvas><div id="n"></div><script type="module">
-import {crea} from './mundo.js';
-const q=new URLSearchParams(location.search),W=+q.get('w')||720,H=+q.get('h')||1280,G=Math.PI/180,cl=(x,a,b)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const m=await crea(document.getElementById('c'),W,H,{sombra:+q.get('s')||2048}),{T,cam,pi,D}=m;
-// reloj fijo: cada corredor tiene salida, velocidad y línea. El mundo se dibuja con el mismo código en vivo o cuadro a cuadro
-const T0=1.3,v=D.parrilla.map(([s,x],i)=>({s0:s,x0:x,vm:[21.6,19,23,20.6,17.9,21.9,19.3,21.9][i],ac:[12.5,10.5,15,10.5,11,11.5,11,12.5][i],f:i*1.7,s:s,x,g:0}));
-const LX=[[0,0],[8,0],[22,-.6],[40,.9],[58,3.4],[74,-1.6],[90,-3.6],[106,.6],[120,2.6],[140,4.4],[165,3.2],[200,0]],lin=(L,s)=>{let i=0;while(i<L.length-2&&s>L[i+1][0])i++;const a=L[i],b=L[i+1],t=ss(a[0],b[0],s);return a[1]+(b[1]-a[1])*t};
-const est=(c,i,t)=>{const u=Math.max(0,t-T0-(i?[0,.12,.05,.15,.1,.04,.12,.02][i]:0)),ta=c.vm/c.ac*1.6,d=u<ta?c.vm*(u*u/ta/2):c.vm*(u-ta/2),s=c.s0+d,V=u<ta?c.vm*u/ta:c.vm;const x=i?c.x0*(1-.35*ss(20,60,s))+Math.sin(s*.045+c.f)*1.9*ss(20,45,s)+2*ss(118,150,s):lin(LX,s);return{s,x:cl(x,-6.9,6.9),V}};
-// los rivales se simulan una vez a 60 pasos por segundo: buscan su línea y se abren con tiempo para no encimarse
-const PA=60,TR=[];{const X=v.map(c=>c.x0),W=v.map(()=>0),ca=[0,-4.6,4.4,-3.4,2.8,-4.4,5.8,.4];for(let n=0;n<12*PA;n++){const e=v.map((c,i)=>est(c,i,n/PA));X[0]=e[0].x;for(let i=1;i<8;i++){const c=v[i],q=ss(16,50,e[i].s);let ax=((c.x0*(1-q)+ca[i]*q+Math.sin(e[i].s*.05+c.f)*.9*q)-X[i])*3;for(let j=0;j<8;j++)if(j!==i){const ds=Math.abs(e[i].s-e[j].s),dx=X[i]-X[j];if(ds<10&&Math.abs(dx)<3)ax+=(dx>=0?1:-1)*(3-Math.abs(dx))*ss(10,3,ds)*(j?14:34)}ax-=ss(5.6,7.2,Math.abs(X[i]))*Math.sign(X[i])*30;W[i]=cl(W[i]+(ax-W[i]*5)/PA,-5,5);if(e[i].V>2)X[i]=cl(X[i]+W[i]/PA,-7.1,7.1)}TR.push([...X])}}
-const todos=t=>v.map((c,i)=>{const a=est(c,i,t);if(i){const n=cl(t*PA,0,TR.length-1.01),k=n|0;a.x=TR[k][i]+(TR[k+1][i]-TR[k][i])*(n-k)}return a});
-window.choques=()=>{const m=[];for(let n=60;n<600;n+=3){const e=todos(n/PA);for(let i=0;i<8;i++)for(let j=0;j<i;j++)if(Math.abs(e[i].s-e[j].s)<2.4&&Math.abs(e[i].x-e[j].x)<1.75)m.push([n/PA,i,j,+Math.abs(e[i].x-e[j].x).toFixed(1)])}return m};
-
-function cuadro(t,dt){const e=todos(t),e2=todos(t+.05);const p=e[0];
- // cámara de persecución: sigue parte del lateral y mira a la pista que viene
- const r=ss(T0,T0+1.6,t),d=4.75+.75*r,f=pi.f(p.s-d),o=f.p.clone().addScaledVector(f.r,p.x*.90);const k=dt?1-Math.exp(-dt*9):1;const gi=(e2[0].x-e[0].x)/.05;o.y+=2.75+Math.sin(t*31)*.012*r;const mi=pi.en(p.s+10,p.x*.66,1.3);cam.position.copy(o);cam.up.set(0,1,0);cam.lookAt(mi);cam.rotateZ(cl(-gi*.006,-.05,.05));cam.fov=66+6*r;cam.updateProjectionMatrix();cam.updateMatrixWorld();
- e.forEach((a,i)=>{const b=e2[i],vx=(b.x-a.x)/.05,cu=(pi.f(a.s+6).h-pi.f(a.s).h);const giro=a.V>.5?Math.atan2(vx,a.V)*1.35+cu*(i?.5:1.15):0;const y=a.V>1?Math.abs(Math.sin(t*17+i*2))*.025:0;m.coche(i,a.s,a.x,giro,y,dt);
-  if(dt&&a.V>4){const F=pi.f(a.s),tie=a.s>115;for(const l of[-.62,.62])if(Math.random()<(tie?.55:.5)*Math.min(1,dt*45)){const P=F.p.clone().addScaledVector(F.r,a.x+l).addScaledVector(F.a,-.55);P.y+=.08;const R=()=>Math.random()-.5;if(tie){m.chispa(P,new T.Vector3(R()*1.4,.5+Math.random()*.6,R()*1.4).addScaledVector(F.a,a.V*.25),.55+Math.random()*.4,1,.75)}else{for(let z=0;z<2;z++)m.chispa(P,new T.Vector3(R()*1.6,1.1+Math.random()*1.9,R()*1.6).addScaledVector(F.a,a.V*.72).addScaledVector(F.r,l*1.6),.010+Math.random()*.017,0,.34);m.chispa(P,new T.Vector3(R()*.9,.55,R()*.9).addScaledVector(F.a,a.V*.55).addScaledVector(F.r,l*.9),.22+Math.random()*.2,2,.42)}}}});
- m.acS(dt||0);m.luces.forEach((l,i)=>l.material.uniforms.k.value=t>T0-.05?1.5:0);
- return m.pinta(t,cl(p.V/21,0,1),pi.en(p.s,p.x,.85))}
-window.cuadro=(t,dt)=>{const i=cuadro(t,dt);return i};window.mundo=m;
-if(q.get('vivo')){let a=performance.now(),t=0,n=0,z=a;const an=()=>{const b=performance.now(),dt=Math.min(.05,(b-a)/1000);a=b;t+=dt;if(t>10)t=0;const i=cuadro(t,dt);if(++n%30==0){document.getElementById('n').textContent=`${(30000/(b-z)).toFixed(0)} cps · ${i.tri} tri · ${i.dib} dibujos`;z=b}requestAnimationFrame(an)};an()}
-window.listo=1;
+<!doctype html><meta charset="utf-8"><title>Prueba V2</title><style>body{margin:0;background:#222}canvas{display:block;height:100vh}</style><canvas id="c"></canvas><script type="module">
+// Prueba cuadro a cuadro para grabar. La versión en vivo es borrador/prueba-v2.html
+import {tramo} from './tramo.js';const q=new URLSearchParams(location.search),W=+q.get('w')||720,H=+q.get('h')||1280,B='../../borrador/pruebav2/';
+const t=await tramo(document.getElementById('c'),W,H,{tex:B+'tex/',pista:B+'pista.json',basis:B+'basis/',nivel:+(q.get('n')??2),guarda:1});window.cuadro=t.cuadro;window.choques=t.choques;window.mundo=t.m;window.listo=1;
 </script>
