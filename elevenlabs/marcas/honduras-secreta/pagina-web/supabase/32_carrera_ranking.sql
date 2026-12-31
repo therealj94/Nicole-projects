@@ -14,7 +14,7 @@ create index if not exists gp_runs_user on public.gp_runs (user_id, started_at d
 create index if not exists gp_runs_rank on public.gp_runs (total desc) where status = 'ok';
 alter table public.gp_runs enable row level security;
 revoke all on public.gp_runs from anon, authenticated;
-insert into public.settings (key, value) values ('gp_cfg', '{"tokens":[6,4,3,2],"fin":1,"pts":[100,80,65,50,40,30,20,10],"metas":[4,3,2,1],"min_ms":105000,"par_ms":170000}') on conflict (key) do nothing;
+insert into public.settings (key, value) values ('gp_cfg', '{"tokens":[6,4,3,2],"fin":1,"pts":[100,80,65,50,40,30,20,10],"metas":[4,3,2,1],"par_ms":170000}') on conflict (key) do nothing;
 
 create or replace function public.gp_start(n int) returns jsonb language plpgsql security definer set search_path to '' as $f$
 declare uid uuid := auth.uid(); p public.gp_runs; r public.gp_runs; c int := greatest(1, least(coalesce(gp_start.n, 1), 200)); kk int := 1; b int := 0;
@@ -52,7 +52,7 @@ begin
   select * into r from public.gp_runs x where x.id = gp_end.run and x.user_id = uid for update;
   if r.id is null or r.status <> 'open' then raise exception 'Esta carrera ya terminó'; end if;
   dur := extract(epoch from now() - r.started_at) * 1000;
-  if gp_end.puesto is null or gp_end.ms is null or gp_end.puesto not between 1 and 8 or gp_end.ms < coalesce((c->>'min_ms')::int, 105000) or gp_end.ms > dur + 15000 or dur > 3600000 then
+  if gp_end.puesto is null or gp_end.ms is null or gp_end.puesto not between 1 and 8 or gp_end.ms < (case when r.cn <= 3 then 115000 when r.cn <= 7 then 100000 else 85000 end) or gp_end.ms > dur + 15000 or dur > 3600000 then
     update public.gp_runs set status = 'rejected', ended_at = now(), puesto = gp_end.puesto, ms = gp_end.ms where id = r.id;
     return jsonb_build_object('ok', false);
   end if;
