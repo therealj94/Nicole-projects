@@ -1,0 +1,6 @@
+// Vistas compartidas por la guía y el horneado. yaw 0 = desde atrás, positivo = cámara hacia la derecha; el; centro y alto de lo que se ve
+export const VISTAS={carro:[[0,9],[-38,12],[38,12],[-90,5],[90,5],[180,8],[-142,12],[0,58]],piloto:[[0,8],[-42,10],[42,10],[-90,5],[90,5],[180,5],[-140,8],[0,55]],rueda:[[90,0],[0,0],[45,12],[-90,0]]};
+const CEN={carro:[0,1.10,-.07,3.0],piloto:[0,1.17,.04,1.86],rueda:[0,.38,.0,.96]};
+export function camara(T,p,[y,e],asp){const[cx,cy,cz,h]=CEN[p],a=y*Math.PI/180,b=e*Math.PI/180,c=new T.OrthographicCamera(-h*asp/2,h*asp/2,h/2,-h/2,.1,20);c.position.set(cx+Math.sin(a)*Math.cos(b)*8,cy+Math.sin(b)*8,cz+Math.cos(a)*Math.cos(b)*8);c.lookAt(cx,cy,cz);c.updateMatrixWorld();c.updateProjectionMatrix();return c}
+export function parte(T,esc,p){esc.updateMatrixWorld(true);const L=[];esc.traverse(o=>{if(o.isMesh)L.push(o)});const g=new T.Group(),mete=(o,m)=>{const x=o.clone(false);x.matrixAutoUpdate=false;x.matrix.copy(m||o.matrixWorld);x.nombre=o.name;g.add(x)};
+ for(const o of L){const pi=/piloto|cabeza/.test(o.name),ru=/rueda/.test(o.name);if(p==='carro'&&!pi)mete(o);if(p==='piloto'&&pi)mete(o);if(p==='rueda'&&o.name==='rueda_td')mete(o,new T.Matrix4().makeTranslation(0,.38,0))}g.updateMatrixWorld(true);return g}
