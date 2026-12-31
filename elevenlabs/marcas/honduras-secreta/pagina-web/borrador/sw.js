@@ -1,5 +1,5 @@
 // Service worker de la web app Honduras Secreta.
-const V = 'hs-v112';
+const V = 'hs-v113';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/nunito-latin-3.woff2', './fonts/nunito-latin-ext-2.woff2', './fonts/baloo2-latin-1.woff2', './fonts/baloo2-latin-ext-0.woff2',
   './js/supabase.min.js', './img/logo.png', './img/logo_blanco.png', './img/icon-192.png', './img/coin.png',
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
   // Las fotos de la carrera van directo: el juego las guarda en su propio almacén.
   if (u.pathname.includes('/img/carrera/foto/')) return;
   // Página de prueba oculta (prueba-v2.html): siempre de la red, no ocupa la caché de la app.
-  if (u.pathname.includes('/pruebav2/')) return;
+  if (u.pathname.includes('/pruebav2/') || u.pathname.includes('/img/carrera/v2/')) return;
   // Imágenes, letras y sonidos: se muestran desde la caché y se actualizan por detrás.
   e.respondWith(caches.open(V).then(c => c.match(r).then(h => h || caches.match(r)).then(hit => {
     const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => hit);

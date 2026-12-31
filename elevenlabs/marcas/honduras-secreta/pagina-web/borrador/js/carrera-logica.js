@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · las reglas, sin dibujo y con semilla: el mismo código corre en el teléfono y en el simulador (carrera/sim.mjs).
    Reto «El último queda fuera»: 8 corredores; cada tantos segundos sale el último. Los rivales usan la misma física, los mismos topes y los mismos objetos que la persona. */
-import {Pista,FIRMES,azar} from './carrera-pistas.js?v=9';
+import {Pista,FIRMES,azar} from './carrera-pistas.js?v=10';
 /* valores que se calibran con carrera/sim.mjs */export const VU={cae:.45,abre:.42,c1:.36,c2:1,c3:2.5,i1:1,i2:2,p1:.26,p2:.31,jv:.3,jt:1.8,jp:.06,cad:.021,roz:.35,prot:2,b0:.026,br:-.012,g0:.021,gr:-.009};
 export const DT=1/60,G=21,GIRO=27,AYUDA=.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sg=v=>v<0?-1:1;
@@ -59,7 +59,7 @@ export class Juego{
  nube(c){if(this.P.lugar!=='bucle'||c.s<60)return false;const m=c.s%this.P.circ;return m>94||m<20}
  golpe(c,f,g,que,de){if(this.nube(c))return false;/* f: cuánto de la velocidad se pierde · g: segundos sin control */if(c.sh>0){c.sh=0;c.re=1;this.ev.push(['escudo',c]);return false}if(c.re>0)return false;/* después del golpe de otro, dos segundos y medio en que no entra otro; al último no le tiran encima en los tres segundos finales */if(de&&de!==c){if(this.t<(c.pro||0))return false;if(this.act&&this.reloj<3&&c.puesto===this.V.length)return false;c.pro=this.t+VU.prot+g}this.rompe(c);if(c===this.yo)this.cul={t:this.t,que,de};c.v*=1-f;c.gi=Math.max(c.gi,g);c.gs=sg(c.vd||.1);c.re=g+.9;c.dr=0;c.dc=0;c.bo=0;if(c===this.yo)this.St.golpes++;this.ev.push(['golpe',c,que,f,de]);return true}
  mueve(c,u,dt){const P=this.P,k=c.k,L=this.L;const yo=c===this.yo;
-  /* los reflejos del volante */const gx=c.gi>0?0:clamp(u.x,-1,1);c.st+=(gx-c.st)*Math.min(1,dt*15);
+  /* los reflejos del volante */const gx=c.gx=c.gi>0?0:clamp(u.x,-1,1);c.st+=(gx-c.st)*Math.min(1,dt*15);
   c.gi=Math.max(0,c.gi-dt);c.re=Math.max(0,c.re-dt);c.bo=Math.max(0,c.bo-dt);if(!c.bo)c.bp=0;c.lo=Math.max(0,c.lo-dt);if(c.cad&&(c.cdt-=dt)<=0)c.cad=0;if(c.sh>0)c.sh=Math.max(0,c.sh-dt);if(c.ru>0){c.ru-=dt;if(c.ru<=0){c.it=this.sorteo(c);if(yo)this.ev.push(['objeto',c.it])}}
   const lluvia=this.llu&&!P.tunel(c.s)?1:0,ag=k.ag*(lluvia?.86:1)*(c.lo>0?.62:1),K=P.k(c.s),Y=Math.min(2.1,GIRO*ag/Math.max(c.v,9));
   if(c.air){c.ta+=dt;c.r+=(c.st*Y*.35-c.r)*Math.min(1,dt*5);if(u.tap&&c.fl<0){c.fl=0;this.ev.push(['voltea',c])}if(c.fl>=0){c.fl+=dt/.6;if(c.fl>=1){c.fl=-1;c.nf++;this.ev.push(['vuelta',c,c.nf])}}}
@@ -74,19 +74,20 @@ export class Juego{
   /* velocidad */const top=L.v*k.vm*Math.min(1,c.gas)*(1+c.bp)*(1+.075*c.df)*(1+VU.cad*(c.cad||0))*(c.lo>0&&c.bo<=0?.62:1),pe=(P.alto(c.s+3)-P.alto(c.s-1))/4;
   if(!c.air){const v=top*(1-(c.dr?.015:.10*c.st*c.st))-(c.gi>0?9:0);c.v+=(v-c.v)*(v>c.v?(c.bo>0?4.2:.95*k.ac*(c.v<12?1.7:1)):1.15)*dt;c.v-=pe*7*dt}else c.v-=c.v*.03*dt;c.v=Math.max(3,c.v);
   /* rumbo respecto a la pista: la pista gira debajo; se ayuda un poco a seguirla */const cs=Math.cos(c.vd),ds=c.v*cs/Math.max(.45,1-K*c.x)*dt,ay=c.air?(this.nube(c)?1:0):this.nube(c)?1:AYUDA;
-  c.vd+=c.r*dt-K*ds*(1-ay)-(c.air?0:c.vd*(1-Math.abs(c.st))*1.5*dt);c.vd=clamp(c.vd,-1.05,1.05);
+  c.vd+=c.r*dt-K*ds*(1-ay)-(c.air?0:c.vd*(1-Math.abs(c.st))*(this.end||1.5)*dt);c.vd=clamp(c.vd,-1.05,1.05);
   const vx=c.v*Math.sin(c.vd),sj=lluvia||c.lo>0?(c.dr?3.4:5):(c.dr?6:12);c.vx+=(vx-c.vx)*Math.min(1,dt*sj);
   const s0=c.s,x0=c.x;c.s+=ds;c.x+=c.vx*dt;
   /* rampas: de costado son pared */const ra=P.rampaEn(c.s,c.x);if(ra&&!P.rampaEn(s0,x0)&&c.y<P.suelo(c.s,c.x)-.55){c.x=ra.x+sg(c.x-ra.x)*(ra.an/2+.25);c.vx*=-.2;c.vd*=.3;c.v*=.985}
   /* quien toma la rampa se acomoda para que las dos llantas vayan sobre la madera */if(!c.air){const r=P.rampaEn(c.s,c.x)||P.rampaEn(c.s+6,c.x);if(r){const m=Math.max(.2,r.an/2-k.an-.15),q=r.x+clamp(c.x-r.x,-m,m);c.x+=clamp(q-c.x,-3.6*dt,3.6*dt)}}
   /* suelo y aire */const gy=P.suelo(c.s,c.x);if(c.air){c.vy-=G*dt;c.y+=c.vy*dt;if(c.y<=gy){this.cae(c,gy)}}else{const vg=(gy-c.y)/dt,ny=c.y+(c.vy-G*dt)*dt;if(ny>gy+.035&&c.v>9){c.air=1;c.ta=0;c.fl=-1;c.nf=0;c.y=ny;c.vy-=G*dt;c.dr=0;c.dc=0;if(yo&&c.vy>4)this.ev.push(['salta'])}else{c.vy=clamp(vg,-14,14);c.y=gy}}
-  /* bordes *//* con fotos, el borde se siente antes: pegado a una olla la imagen se deforma */const w=P.ancho(c.s)/2-k.an-(/bucle|gira|prueba/.test(P.lugar)?.6:.15);if(Math.abs(c.x)>w)this.pared(c,sg(c.x),w*sg(c.x),dt);
-  for(let i=P.islas.length-1;i>=0;i--){const q=P.islas[i];if(q.s1<c.s-80)break;if(c.s>q.s0&&c.s<q.s1){const h=Pista.anIsla(q,c.s)+k.an;if(Math.abs(c.x-q.x)<h){const e=sg((c.x-q.x)||(this.R()-.5));/* chocar la punta de frente cuesta más */if(c.s-q.s0<7&&Math.abs(c.x-q.x)<1.1)this.golpe(c,.5,.35,'isla');this.pared(c,-e,q.x+e*h,dt)}}}
+  /* bordes *//* con fotos, el borde se siente antes: pegado a una olla la imagen se deforma */this.borde(c,dt);
   /* cosas del piso */const alto=c.y-gy;P.cerca(c.s-9,c.s+3,o=>{const d=o.s-c.s;if(o.k==='charco'){if(alto<.3&&Math.abs(d)<o.L&&Math.abs(o.x-c.x)<o.an)c.lo=Math.max(c.lo,.12);return}if(o.k==='pad'){if(alto<.4&&Math.abs(d)<o.L&&Math.abs(o.x-c.x)<o.r+.3&&!(c.pa===o.n)){c.pa=o.n;this.impulso(c,.85,.26,'pad')}return}
    if(Math.abs(d)>3||alto>1.9)return;if(o.t!=null&&this.t-o.t<(o.k==='caja'?1.6:1e9))return;const rr=o.r+k.an;if(d*d+(o.x-c.x)*(o.x-c.x)>rr*rr)return;
-   if(o.k==='caja'){o.t=this.t;if(!c.it&&c.ru<=0)c.ru=.7;this.ev.push(['caja',c,o]);return}
+   if(o.k==='caja'){o.t=this.t;if(!c.it&&c.ru<=0)c.ru=this.ruT||.7;this.ev.push(['caja',c,o]);return}
    const F=FIRMES[o.k];if(F.rompe){o.t=this.t;this.ev.push(['rompe',c,o]);this.golpe(c,F.f,0,o.k);c.re=.15}else{if(this.golpe(c,F.f,.4,o.k)){}/* se resbala por el lado */const e=sg((c.x-o.x)||.1);c.x=o.x+e*Math.sqrt(Math.max(0,rr*rr-d*d));c.vx=e*4;c.vd=e*.12}});
   }
+ borde(c,dt){const P=this.P,w=P.ancho(c.s)/2-c.k.an-(/bucle|gira|prueba/.test(P.lugar)?.6:.15);if(Math.abs(c.x)>w)this.pared(c,sg(c.x),w*sg(c.x),dt);
+  for(let i=P.islas.length-1;i>=0;i--){const q=P.islas[i];if(q.s1<c.s-80)break;if(c.s>q.s0&&c.s<q.s1){const h=Pista.anIsla(q,c.s)+c.k.an;if(Math.abs(c.x-q.x)<h){const e=sg((c.x-q.x)||(this.R()-.5));/* chocar la punta de frente cuesta más */if(c.s-q.s0<7&&Math.abs(c.x-q.x)<1.1)this.golpe(c,.5,.35,'isla');this.pared(c,-e,q.x+e*h,dt)}}}}
  pared(c,l,x,dt){const vn=c.vx*l;c.x=x;if(this.nube(c)){c.vx=0;c.vd*=.5;return}if(vn>1.2){c.vx=-c.vx*.32;c.vd=-c.vd*.28;const f=clamp(vn*.026-.02,0,.42);c.v*=1-f;if(vn>3)this.rompe(c);if(vn>5.2){c.dr=0;c.dc=0}if(vn>9&&c.re<=0){c.gi=.3;c.re=.8}if(c===this.yo)this.St.choq++;this.ev.push(['pared',c,vn,l])}else{c.vx=Math.min(0,c.vx*l)*l;if(c.vd*l>0)c.vd*=.8;c.v-=5*dt;c.ro=.1;/* quien no insiste contra la orilla sale con un rebote suave hacia el camino */if(c.st*l<.25&&c.gi<=0){c.vx=-l*2.4;c.vd=-l*.12}}}
  cae(c,gy){c.air=0;c.y=gy;const f=-c.vy;c.vy=0;if(c.fl>=0&&c.fl<.94){this.golpe(c,.42,.7,'mala');c.re=.4;this.ev.push(['cae_mal',c])}else{const n=c.nf+(c.fl>=.94?1:0);if(n){if(c===this.yo)this.St.vol+=n;/* cada voltereta seguida rinde menos; se recupera derrapando, rebasando o con objetos */const g=c.gv||0,q=g?Math.pow(VU.cae,g):1;c.gv=Math.min(4,g+1);this.impulso(c,(.55+.4*n)*q,.24*(.35+.65*q),'voltereta'+n)}if(c.ta>.35)this.ev.push(['cae',c,f])}c.fl=-1;c.nf=0}
  sorteo(c){const n=this.V.length,q=(c.puesto-1)/Math.max(1,n-1),pe=[1.1,.9,.7,.5+q*1.6,.8,.7];if(c.puesto===1){pe[0]=.4;pe[1]=1.4}let u=this.R()*pe.reduce((a,b)=>a+b,0);for(let i=0;i<pe.length;i++)if((u-=pe[i])<0)return OBJ[i];return'cohete'}
