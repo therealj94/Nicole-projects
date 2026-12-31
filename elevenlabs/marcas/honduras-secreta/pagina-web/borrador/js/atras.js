@@ -7,7 +7,7 @@ const RES=6,$=s=>document.querySelector(s),st=()=>history.state||{},K=()=>st().h
 const CAPAS=[['#fiFeliz.on',()=>HSFiesta.cierra()],['.hr:not(.sale)',()=>HSRank.close()],['.bo-cel.on',()=>cl('.bo-cel.on','[data-ok]')],['.lv-up.on',()=>cl('.lv-up.on','[data-ok]')],['#tour.on:not(.out)',()=>HSTour.end()],
  ['#ccSheet.on',()=>HSCacao._.sheet(false)],['#ccRoot.on',()=>{const c=HSCruza.cz;c?c.back():HSCacao.close()}],['#gmRoot.on',()=>HSGames.back()],
  ['#lvRoot.on',()=>$('#lvModal.on')?cl('#lvModal.on'):HSLvl.close()],['.bo-sheet.on',()=>cl('.bo-sheet.on')],['#boFotos.on',()=>HSBol.closeFotos()],
- ['#pet.on',()=>HSPet.atras()],['.sheet.on',()=>HS.closeAll()],['#intro[data-otra]',()=>window.HS_finIntro()]],TODAS=CAPAS.map(c=>c[0]).join(',');
+ ['#pet.on',()=>HSPet.atras()],['.sheet.on',()=>HS.closeAll()],['#intro[data-otra],#intro.playing',()=>window.HS_finIntro()]],TODAS=CAPAS.map(c=>c[0]).join(',');
 const algo=()=>!!$(TODAS);
 function arriba(){let m=null;for(const [s,f] of CAPAS)for(const e of document.querySelectorAll(s)){const z=+getComputedStyle(e).zIndex||0;if(!m||z>m.z||z===m.z&&m.e.compareDocumentPosition(e)&4)m={e,z,f}}return m}
 /* quien cambie la dirección no borra las marcas */

@@ -897,7 +897,7 @@ const s=document.createElement('script');s.src='js/fiesta.js?v=1';s.defer=true;d
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/supabase.min.js"></script>
-<script src="js/atras.js?v=3"></script><script src="js/i18n-en.js?v=15"></script>
+<script src="js/atras.js?v=4"></script><script src="js/i18n-en.js?v=16"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -1404,7 +1404,7 @@ document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if
 document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
  const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
  b.onclick=()=>{const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁';b.setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña');i.focus()}});
-$('gift').textContent=Date.now()<Date.parse('2027-01-02T00:00:00-06:00')?'🎁 Hasta el 1 de enero: 30 tokens de regalo al crear tu cuenta o iniciar sesión':'🎁 Crea tu cuenta y recibe 10 tokens de regalo';
+$('gift').textContent=Date.now()<Date.parse('2027-01-02T00:00:00-06:00')?'🎁 Hasta el 1 de enero: 30 tokens de regalo al crear tu cuenta o iniciar sesión':'🎁 Creá tu cuenta y recibí 10 tokens de regalo';
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{closeAll();const g=b.dataset.go;if(location.hash.slice(1)!==g)location.hash=g;else route();
  setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),0)});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
