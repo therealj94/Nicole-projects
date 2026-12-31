@@ -283,6 +283,7 @@ function result(G,res,again,extra,againTxt){if(res.reto&&window.HSCacao){extra=H
  if(res.guest&&G.id==='vuelo'&&window.HSEnt)HSEnt.final(o,res,again);
  if(res.coins){const el=$('gmCn');let k=0;const iv=setInterval(()=>{k++;el.textContent=k;sx('coin',.5);if(k>=res.coins)clearInterval(iv)},Math.max(60,500/res.coins));flyCoins(o.querySelector('.gm-coinf'),res.coins)}
  const vk=wr||rec?'gRec':res._vk?res._vk:miss&&miss<=5?'gAlmost':'gEnd',vq=JX&&JX[vk]&&!((vk==='gEnd'||vk==='gLose')&&performance.now()-jxLast<4000)?jxQ(vk):false;const say0=say;{const say=k=>{if(!vq&&!(performance.now()-jxLast<4000))say0(k)};
+ if(window.HSFiesta&&(wr||rec||/gm-lvinfo ok/.test(extra||'')))try{HSFiesta.gana(o)}catch(e){}
  if(wr){confetti();sx('reveal_legendario');say('levelUp');buzz([40,60,40,60,120])}else if(rec){confetti();sx('streak_up');say('prize');buzz([30,50,30])}else if(res.coins){sx('coins_burst',.8);say('coins')}else if(sc===0)say(G.id==='vuelo'?'ballDrop':'playEnd');else say('playEnd')}
  if(res.ticket)setTimeout(()=>H().toast(t('¡Ganaste 1 boleto para los sorteos! 🎟️')),900)}
 function flyCoins(from,n){if(reduce||!from)return;const r=from.getBoundingClientRect(),to=$('gmPts').getBoundingClientRect();
@@ -316,17 +317,21 @@ const ZONES=[
  {at:65,es:'La Mosquitia · Río Plátano',en:'La Mosquitia · Río Plátano',fes:'Reserva Patrimonio de la Humanidad desde 1982',fen:'Reserve, World Heritage Site since 1982',bg:'img/juegos/bg_mosquitia.webp',ob:'ceiba',mus:'selva'}];
 const zTint=z=>z.tint||'rgba(0,0,0,0)';
 /* fondo pre-dibujado a la altura del lienzo (imagen + su espejo = mosaico sin costuras); por cuadro solo 2 drawImage sin escalar */
-const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H);if(BGC[k])return BGC[k];const im=img(src);if(!ok(im))return null;
+/* Año Nuevo: solo cambia el dibujo del cielo; física, tiempos y obstáculos son los de siempre */
+let NOCHE=false;const BGC={};function bgTile(src,H){const k=src+'@'+Math.round(H)+(NOCHE?'n':'');if(BGC[k])return BGC[k];const im=img(src);if(!ok(im))return null;
  const dpr=Math.min(1.5,devicePixelRatio||1),h=Math.round(H*dpr),w=Math.round(im.naturalWidth*h/im.naturalHeight),c=document.createElement('canvas');c.width=w*2;c.height=h;const g=c.getContext('2d');
  g.drawImage(im,0,0,w,h);g.save();g.translate(w*2,0);g.scale(-1,1);g.drawImage(im,0,0,w,h);g.restore();
+ if(NOCHE)anochece(g,w*2,h);
  return BGC[k]={c,w:c.width/dpr,h:H}}
+function anochece(g,W,H){g.save();g.globalCompositeOperation='multiply';let q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#1d2c66');q.addColorStop(.5,'#3c4a86');q.addColorStop(1,'#5b6796');g.fillStyle=q;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+ g.fillStyle='#fff';for(let i=0;i<90;i++){const y=(i*53%97)/97*.36;g.globalAlpha=.55*(1-y/.4);g.fillRect((i*61.803%100)/100*W,y*H,H/520,H/520)}g.restore()}
 function bgDraw(x,src,W,H,off,a){const t=bgTile(src,H);if(!t)return false;const o=((off%t.w)+t.w)%t.w;x.globalAlpha=a==null?1:a;
  x.drawImage(t.c,-o,0,t.w,H);if(t.w-o<W)x.drawImage(t.c,t.w-o,0,t.w,H);x.globalAlpha=1;return true}
-function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
+function Vuelo(p,G){const FIE=window.HSFiesta&&HSFiesta.on()?HSFiesta:null;NOCHE=!!FIE;let fcie=null,fdec=0,frec=false;ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec','gAlmost','gEnd']);music(ZONES[0].mus);mPre(ZONES[1].mus);const vwz=()=>vWarm(ZONES.map((_,i)=>'z'+i));vwz();setTimeout(vwz,1500);const cv=canvasIn(p),x=cv.x;let raf=0,last=0,state='ready',S={},paused=false,dead=0;
  const h=hud(p,`<div class="gm-score" id="gvS">0</div><div class="gm-zone" id="gvZ"><b></b><small></small></div><div class="gm-zlv" id="gvL"></div><div class="gm-tap${PRI?' pri':''}" id="gvT">${PRI?`<img src="${P}c_happy_h.webp" alt=""><b>${T('Tocá la pantalla para volar','Tap the screen to fly')}</b><i class="dedo" aria-hidden="true">👆</i><i hidden data-rk></i>`:`<img src="${P}c_happy_h.webp" alt=""><b>${t('Toca para aletear')}</b><span>${t('Esquiva los troncos y las estelas. ¡Recoge tokens y mangos!')}</span><span class="gm-tz">${T(`Recorre ${ZONES.length} lugares de Honduras · Tu zona máxima: ${myLvl('vuelo')}`,`Fly through ${ZONES.length} places in Honduras · Your best zone: ${myLvl('vuelo')}`)}</span><button type="button" class="gm-link hr-ac" data-rk>🏆 ${T('Ranking','Ranking')}</button>`}</div>`);let resc=PRI?2:0,resT=0,resA=null;PRI=false;h.querySelector('[data-rk]').onclick=e=>{e.stopPropagation();pop();ranking('vuelo')};
  const sEl=h.querySelector('#gvS'),zEl=h.querySelector('#gvZ'),lEl=h.querySelector('#gvL'),tap=h.querySelector('#gvT');
  const best=()=>myBest('vuelo'),wbest=()=>REC&&REC.best||0;
- function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}
+ function reset(){const u=cv.H/700;S={u,y:cv.H*.42,vy:0,bx:Math.min(cv.W*.28,260*u),dist:0,score:0,obs:[],items:[],next:Math.min(cv.W*.9,cv.W*.28+380*u),zone:0,shake:0,t:0,parts:[],flapT:0};fdec=0;frec=false;if(FIE&&!reduce)fcie=fcie||FIE.cielo(u);sEl.textContent='0';zone(RM?Math.min(ZONES.length-1,RM.zb||0):0,true);if(RM)lEl.textContent=T(`🎯 Reto: ${RM.goal} puntos`,`🎯 Challenge: ${RM.goal} points`)}
  function zone(i,silent){S.prevZ=silent?null:S.zone;S.zf=silent?1:0;S.zone=i;const z=ZONES[i];music(z.mus);mPre(ZONES[i+1]&&ZONES[i+1].mus);
   lEl.textContent=T(`Zona ${i+1}/${ZONES.length}`,`Zone ${i+1}/${ZONES.length}`);if(!silent)banner(i)}
  function banner(i){const z=ZONES[i];zEl.querySelector('b').textContent='📍 '+(EN()?z.en:z.es);zEl.querySelector('small').textContent=EN()?z.fen:z.fes;zEl.classList.remove('on');void zEl.offsetWidth;zEl.classList.add('on');
@@ -352,7 +357,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
  function again(){reset();state='ready';tap.classList.remove('off');flap()}
  function hit(ob){const r=13*S.u,bx=S.bx,by=S.y;if(bx+r<ob.x||bx-r>ob.x+ob.w)return false;
   let y1=ob.gy-ob.g/2,y2=ob.gy+ob.g/2;if(ob.bob!=null){const o=Math.sin(S.t*2+ob.bob)*ob.g*.18;y1+=o;y2+=o}return by-r<y1||by+r>y2}
- function step(dt){S.t+=dt;if(state==='play')S.pt=(S.pt||0)+dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
+ function step(dt){S.t+=dt;if(fcie){fcie.paso(dt,cv.W,cv.H);const d=S.score/10|0,r=best()>0&&S.score>best();if(d>fdec||r&&!frec)fcie.grande(cv.W,cv.H);fdec=d;frec=r}if(state==='play')S.pt=(S.pt||0)+dt;if(S.flapT>0)S.flapT-=dt;if(S.shake>0)S.shake=Math.max(0,S.shake-60*dt);
   if(state==='play'&&goldDue('vuelo',S.pt||0)){GOLD.spawned=true;const ob=S.obs.filter(o=>o.x>S.bx+60*S.u).pop();S.items.push({x:ob?ob.x+ob.w/2:cv.W+40*S.u,y:ob?ob.gy:cv.H*.45,k:'gold',r:20*S.u,got:false})}
   for(const q of S.parts){q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt}S.parts=S.parts.filter(q=>q.l>0);
   if(!S.pre){S.pre=ZONES.every(z=>bgTile(z.bg,cv.H))} /* prepara los fondos antes de que hagan falta: sin tirones al cambiar de zona */
@@ -395,6 +400,7 @@ function Vuelo(p,G){ZONES.forEach(z=>img(z.bg));warmSnd();jxWarm(['gCrash','gRec
   if(pz){bgDraw(x,pz.bg,W,Hh,off);x.fillStyle=zTint(pz);x.fillRect(0,0,W,Hh)}
   if(!bgDraw(x,z.bg,W,Hh,off,pz?S.zf:1)&&!pz){const g=x.createLinearGradient(0,0,0,Hh);g.addColorStop(0,'#8fd3ff');g.addColorStop(1,'#5fb86a');x.fillStyle=g;x.fillRect(0,0,W,Hh)}
   x.globalAlpha=pz?S.zf:1;x.fillStyle=zTint(z);x.fillRect(0,0,W,Hh);x.globalAlpha=1;
+  if(fcie)fcie.pinta(x);
   // colinas en primer plano (paralaje)
   x.fillStyle='rgba(30,90,40,.55)';x.beginPath();x.moveTo(0,Hh);for(let i=0;i<=W+40;i+=40){x.lineTo(i,Hh*.86+Math.sin((i+S.dist*.5)/90)*14*u)}x.lineTo(W,Hh);x.fill();
   for(const o of S.obs)drawOb(o);

@@ -4,7 +4,7 @@
 (()=>{if(window.HSAtras)return;
 const RES=6,$=s=>document.querySelector(s),st=()=>history.state||{},K=()=>st().hsA||0,cl=(s,b)=>{const e=$(s),x=b?e.querySelector(b):e;x&&x.click()};
 /* lo que se puede abrir y cómo se cierra; si hay varias, primero la que se ve encima */
-const CAPAS=[['.hr:not(.sale)',()=>HSRank.close()],['.bo-cel.on',()=>cl('.bo-cel.on','[data-ok]')],['.lv-up.on',()=>cl('.lv-up.on','[data-ok]')],['#tour.on:not(.out)',()=>HSTour.end()],
+const CAPAS=[['#fiFeliz.on',()=>HSFiesta.cierra()],['.hr:not(.sale)',()=>HSRank.close()],['.bo-cel.on',()=>cl('.bo-cel.on','[data-ok]')],['.lv-up.on',()=>cl('.lv-up.on','[data-ok]')],['#tour.on:not(.out)',()=>HSTour.end()],
  ['#ccSheet.on',()=>HSCacao._.sheet(false)],['#ccRoot.on',()=>{const c=HSCruza.cz;c?c.back():HSCacao.close()}],['#gmRoot.on',()=>HSGames.back()],
  ['#lvRoot.on',()=>$('#lvModal.on')?cl('#lvModal.on'):HSLvl.close()],['.bo-sheet.on',()=>cl('.bo-sheet.on')],['#boFotos.on',()=>HSBol.closeFotos()],
  ['#pet.on',()=>HSPet.atras()],['.sheet.on',()=>HS.closeAll()],['#intro[data-otra]',()=>window.HS_finIntro()]],TODAS=CAPAS.map(c=>c[0]).join(',');

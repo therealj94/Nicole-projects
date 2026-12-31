@@ -274,7 +274,7 @@ function Game(root){
   try{const r=await rpc('cruza_cash',{run:R.run});winUI(r,false)}catch(e){toast(errTxt(e));busy=false;ui()}busy=false}
  function rwToast(rw){setTimeout(()=>toast(rw.type==='goal'?T(`🎯 ¡Meta del día! +${rw.fichas} tokens`,`🎯 Daily goal! +${rw.fichas} tokens`):T(`🏅 ¡Logro desbloqueado! +${rw.fichas} tokens`,`🏅 Achievement unlocked! +${rw.fichas} tokens`),1),1300)}
  function hudTarget(){const r=$('czBal').getBoundingClientRect(),c=cv.getBoundingClientRect();return [r.left-c.left+22,r.top-c.top+r.height/2]}
- function winUI(r,full){mode='won';result='won';crashAt=0;bird.yay=1;sx('coins_burst');buzz([30,40,30]);try{G()&&G().confetti()}catch(e){}
+ function winUI(r,full){mode='won';result='won';crashAt=0;bird.yay=1;try{window.HSFiesta&&HSFiesta.gana(stage,{arriba:1,z:2,dur:2.6})}catch(e){}sx('coins_burst');buzz([30,40,30]);try{G()&&G().confetti()}catch(e){}
   const [tx,ty]=hudTarget();coinRain(Math.min(24,8+Math.round((r.payout||0)/3)),tx,ty);burst(bird.x-cam,PY-BH*.5,40,['#ffd54a','#fff','#2f7fd1','#cb194e'],340);
   if(full)say('meta',{force:1});else if(r.record)say('record',{force:1});else if((r.streak||0)>=3)say('racha',{force:1});else say('cobro',{force:1,p:.8});
   (r.rewards||[]).forEach(rwToast);const s=ST();s.fichas=r.fichas;s.cacao=r.cacao;setTimeout(pills,900);
