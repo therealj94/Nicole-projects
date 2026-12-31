@@ -37,7 +37,10 @@ export const MERCADO=[
 export const PRACTICA=[
  {id:'practica',es:'Calentamiento',en:'Warm-up',seg:[[50,0,15,0],[60,30,14,0],[56,-34,14,0],[44,0,14,0],[70,120,15,0],[56,0,14,0],[90,0,14,0]],
   c:[['tomate',150,.5],['rampa',352,0,11,9,2.6],['pad',330,0]]}];
-export const LUGARES={mercado:{es:'El mercado',en:'The market',tramos:MERCADO}};
+/* tramo común para probar el fondo de fotos (?foto=1): 200 m exactos que giran 45°, así ocho vueltas cierran un anillo. Sin espejo ni barajar */
+export const PRUEBA=[{id:'prueba',es:'Mercado San Isidro',en:'San Isidro market',exacto:1,seg:[[40,0,8,0],[44,45,8,1.2],[26,0,8,0],[60,0,8,-1.2],[30,0,8,0]],
+  c:[['cajas',22,0,2],['pad',102,.1],['rampa',118,0,4,8,2],['cajas',168,0,2]]}];
+export const LUGARES={mercado:{es:'El mercado',en:'The market',tramos:MERCADO},prueba:{es:'El mercado',en:'The market',tramos:PRUEBA,circuito:200,peralte:.14}};
 export const azar=s=>{let a=s>>>0||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 const sue=t=>t<0?0:t>1?1:t*t*(3-2*t);
 
@@ -45,16 +48,16 @@ const sue=t=>t<0?0:t>1?1:t*t*(3-2*t);
 const CURVA=1.5,cerrada=(L,g)=>{const m=Math.max(Math.abs(g),Math.min(Math.abs(g)*CURVA,L*1.72));return g<0?-m:m};
 /* La pista crece por delante conforme se corre; nunca se acaba */
 export class Pista{
- constructor(sem,op={}){this.R=azar(sem*31+7);this.lugar=op.lugar||'mercado';this.n=0;this.K=[];this.W=[];this.dY=[];this.A=[0];this.X=[0];this.Z=[0];this.Y=[0];this.cosas=[];this.tramos=[];this.islas=[];this.rampas=[];this.tuneles=[];this.cola=[];this.fijo=true;this.gir=0;
+ constructor(sem,op={}){this.R=azar(sem*31+7);this.lugar=op.lugar||'mercado';this.circ=LUGARES[this.lugar].circuito||0;this.pb=LUGARES[this.lugar].peralte||0;this.n=0;this.K=[];this.W=[];this.dY=[];this.A=[0];this.X=[0];this.Z=[0];this.Y=[0];this.cosas=[];this.tramos=[];this.islas=[];this.rampas=[];this.tuneles=[];this.cola=[];this.fijo=true;this.gir=0;
   if(op.practica)this.pon(PRACTICA[0],1);this.asegura(700)}
  get largo(){return(this.K.length)*PASO}
- pide(){if(!this.cola.length){const L=LUGARES[this.lugar].tramos;const a=L.map((_,i)=>i);if(!this.fijo){/* después de la primera vuelta, los tramos se barajan sin repetir el último */const u=this.tramos.at(-1)?.def;for(let i=a.length-1;i>0;i--){const j=Math.floor(this.R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(L[a[0]]===u)a.push(a.shift())}
+ pide(){if(this.circ){for(const t of LUGARES[this.lugar].tramos)this.pon(t,1);return}if(!this.cola.length){const L=LUGARES[this.lugar].tramos;const a=L.map((_,i)=>i);if(!this.fijo){/* después de la primera vuelta, los tramos se barajan sin repetir el último */const u=this.tramos.at(-1)?.def;for(let i=a.length-1;i>0;i--){const j=Math.floor(this.R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}if(L[a[0]]===u)a.push(a.shift())}
    this.cola=a.map(i=>({t:L[i],f:this.fijo}));this.fijo=false}
   const {t,f}=this.cola.shift();const net=t.seg.reduce((s,g)=>s+cerrada(g[0],g[1]),0),az=this.R();
   /* se refleja para no dar la vuelta sobre sí misma; la primera pasada es siempre igual, para poder aprenderla */
   const e=this.gir,m=Math.abs(e+net)>Math.abs(e-net)+20?-1:Math.abs(e+net)<Math.abs(e-net)-20?1:f?1:az<.5?-1:1;this.pon(t,m)}
  pon(t,m){const s0=this.largo,mk=t.seg;let n=0;const kk=[],ww=[],yy=[];let w0=this.W.length?this.W.at(-1):mk[0][2];
-  for(const [L,g0,w,dy] of mk){const g=cerrada(L,g0),c=Math.round(L/PASO),r=g*m*Math.PI/180;/* entrada y salida suaves de la curva */const pf=i=>Math.min(1,Math.min(i+.5,c-i-.5)/(c*.28));let sm=0;for(let i=0;i<c;i++)sm+=pf(i);
+  for(const [L,g0,w,dy] of mk){const g=t.exacto?g0:cerrada(L,g0),c=Math.round(L/PASO),r=g*m*Math.PI/180;/* entrada y salida suaves de la curva */const pf=i=>Math.min(1,Math.min(i+.5,c-i-.5)/(c*.28));let sm=0;for(let i=0;i<c;i++)sm+=pf(i);
    for(let i=0;i<c;i++){kk.push(r*pf(i)/sm/PASO);ww.push(w0+(w-w0)*sue((i+1)/Math.min(c,12)));yy.push((dy||0)*(sue((i+1)/c)-sue(i/c)))}w0=w;n+=c;this.gir+=g*m}
   for(let i=0;i<n;i++){const a=this.A.at(-1),k=kk[i],am=a+k*PASO/2;this.K.push(k);this.W.push(ww[i]);this.A.push(a+k*PASO);this.X.push(this.X.at(-1)+Math.sin(am)*PASO);this.Z.push(this.Z.at(-1)-Math.cos(am)*PASO);this.Y.push(this.Y.at(-1)+yy[i])}
   const T={i:this.tramos.length,id:t.id,def:t,m,s0,s1:s0+n*PASO};this.tramos.push(T);
@@ -72,11 +75,13 @@ export class Pista{
  k(s){return this.K[this.ix(s)]}
  ancho(s){const i=this.ix(s),f=s/PASO-i,a=this.W[i],b=this.W[Math.min(this.W.length-1,i+1)];return a+(b-a)*Math.max(0,Math.min(1,f))}
  alto(s){const i=this.ix(s),f=s/PASO-i;return this.Y[i]+(this.Y[i+1]-this.Y[i])*f}
+ /* peralte: pendiente hacia adentro de la curva, metros por metro de ancho */
+ peralte(s){if(!this.pb)return 0;const i=this.ix(s),f=s/PASO-i-.5,k=j=>this.K[Math.max(0,Math.min(this.K.length-1,j))],u=f<0?k(i-1)+(k(i)-k(i-1))*(1+f):k(i)+(k(i+1)-k(i))*f;return -this.pb*Math.max(-1,Math.min(1,u*40))}
  rumbo(s){const i=this.ix(s),f=s/PASO-i;return this.A[i]+(this.A[i+1]-this.A[i])*f}
  /* punto del mundo a s metros y x a la derecha del centro */
- punto(s,x,o={}){const i=this.ix(s),f=s/PASO-i,a=this.A[i]+(this.A[i+1]-this.A[i])*f;o.a=a;o.x=this.X[i]+(this.X[i+1]-this.X[i])*f+Math.cos(a)*x;o.z=this.Z[i]+(this.Z[i+1]-this.Z[i])*f+Math.sin(a)*x;o.y=this.Y[i]+(this.Y[i+1]-this.Y[i])*f;return o}
+ punto(s,x,o={}){const i=this.ix(s),f=s/PASO-i,a=this.A[i]+(this.A[i+1]-this.A[i])*f;o.a=a;o.x=this.X[i]+(this.X[i+1]-this.X[i])*f+Math.cos(a)*x;o.z=this.Z[i]+(this.Z[i+1]-this.Z[i])*f+Math.sin(a)*x;o.y=this.Y[i]+(this.Y[i+1]-this.Y[i])*f+(this.pb?x*this.peralte(s):0);return o}
  rampaEn(s,x){for(let i=this.rampas.length-1;i>=0;i--){const r=this.rampas[i];if(s>=r.s&&s<=r.s+r.L&&Math.abs(x-r.x)<r.an/2+.2)return r;if(r.s<s-60)break}return null}
- suelo(s,x){const r=this.rampaEn(s,x);return this.alto(s)+(r?r.h*Math.pow((s-r.s)/r.L,1.3):0)}
+ suelo(s,x){const r=this.rampaEn(s,x);return this.alto(s)+(this.pb?x*this.peralte(s):0)+(r?r.h*Math.pow((s-r.s)/r.L,1.3):0)}
  tunel(s){return this.tuneles.some(t=>s>=t.s0&&s<=t.s1)}
  tramo(s){for(let i=this.tramos.length-1;i>=0;i--)if(s>=this.tramos[i].s0)return this.tramos[i];return this.tramos[0]}
  /* medio ancho de una isla a esa altura: empieza y termina en punta, así siempre desvía */

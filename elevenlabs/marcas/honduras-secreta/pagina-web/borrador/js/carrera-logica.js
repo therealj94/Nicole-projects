@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · las reglas, sin dibujo y con semilla: el mismo código corre en el teléfono y en el simulador (carrera/sim.mjs).
    Reto «El último queda fuera»: 8 corredores; cada tantos segundos sale el último. Los rivales usan la misma física, los mismos topes y los mismos objetos que la persona. */
-import {Pista,FIRMES,azar} from './carrera-pistas.js?v=3';
+import {Pista,FIRMES,azar} from './carrera-pistas.js?v=4';
 export const DT=1/60,G=21,GIRO=27,AYUDA=.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sg=v=>v<0?-1:1;
 /* corredores: diferencias chicas y a la vista. vm tope · ac arranque · ag agarre · ma peso */
