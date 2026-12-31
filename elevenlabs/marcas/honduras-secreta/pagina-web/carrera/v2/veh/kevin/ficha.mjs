@@ -1,0 +1,2 @@
+// Ficha de poses: node ficha.mjs salida.jpg '[{"y":0},…]' [sufijo] base   (base = ruta servida con mototaxi.bin/json y las hojas webp de hacer.sh)
+import {abre} from '../../corre.mjs';const [,,sal,L,su='',b='']=process.argv;const{p,cierra}=await abre(`carrera/v2/veh/kevin/ficha.html?su=${su}${b&&'&b='+b}`,2240,1240);console.log(JSON.stringify(await p.evaluate(L=>window.pinta(L),JSON.parse(L))));await p.screenshot({path:sal,type:'jpeg',quality:92});await cierra();

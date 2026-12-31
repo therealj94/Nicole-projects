@@ -1,13 +1,13 @@
 """Kevin y su moto: diseño propio, liviano desde el inicio. Grupos: 0 moto, 1 llanta, 2 cuerpo, 3 cara. Uso: python modela.py carpeta_trabajo"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))+'/..'); from lib_malla import *
 SAL = sys.argv[1]; W, HT, FR = 1024, 1312, 288
-M = Modelo(['raiz', 'moto', 'direccion', 'rueda_del', 'rueda_tra', 'cadera', 'torso', 'cabeza', 'hombro_i', 'codo_i', 'mano_i', 'hombro_d', 'codo_d', 'mano_d'])
+M = Modelo(['raiz', 'moto', 'direccion', 'rueda_del', 'rueda_tra', 'cadera', 'torso', 'cabeza', 'hombro_i', 'codo_i', 'mano_i', 'hombro_d', 'codo_d', 'mano_d', 'abierta'])
 AZ, AZS, CR, NE, AC, HU, CU, MZ, JE, PI, PE, GU = (24, 92, 200), (46, 104, 206), (238, 226, 196), (34, 33, 33), (150, 152, 152), (30, 29, 28), (92, 54, 32), (90, 90, 92), (72, 104, 142), (158, 98, 62), (26, 22, 22), (58, 46, 38)
 R, ZD, ZT = .365, -.74, .68; T0, F0 = V(0, R, ZT), V(0, R, ZD)
 # ---------- llanta (una sola, se repite) : tacos de verdad en la silueta ----------
-k = 32; pr = [(.245, -.050), (.325, -.074), (.354, -.036), (.354, .036), (.325, .074), (.245, .050)]; v = []
+k = 28; pr = [(.245, -.050), (.325, -.074), (.354, -.036), (.354, .036), (.325, .074), (.245, .050)]; v = []
 for j, (r, x) in enumerate(pr):
-    for i in range(k): a = i*2*np.pi/k; q = r+(.017 if (i//2+(1 if x > 0 else 0)) % 2 == 0 else -.006)*(1 <= j <= 4); v.append((x, q*np.cos(a), q*np.sin(a)))
+    for i in range(k): a = i*2*np.pi/k; q = r+(.011 if (i//2+(1 if x > 0 else 0)) % 2 == 0 else -.003)*(1 <= j <= 4); v.append((x, q*np.cos(a), q*np.sin(a)))
 f = [t for j in range(len(pr)-1) for i in range(k) for a, b in [(j*k+i, j*k+(i+1) % k)] for t in ((a, b, b+k), (a, b+k, a+k))]; v = np.array(v); f = np.array(f); n = np.cross(v[f[:, 1]]-v[f[:, 0]], v[f[:, 2]]-v[f[:, 0]]); f = f[:, ::-1] if (n*v[f].mean(1)).sum() < 0 else f
 M.add(1, cierra(v, f, 45), HU, 'rueda_tra'); M.add(1, torno([(.250, -.040), (.228, -.034), (.228, .034), (.250, .040)], (0, 0, 0), k=14), (205, 168, 92), 'rueda_tra')
 P, N, F = torno([(.250, -.040), (.228, -.034), (.228, .034), (.250, .040)], (0, 0, 0), k=14); M.add(1, (P, -N, F[:, ::-1]), (205, 168, 92), 'rueda_tra')
@@ -44,7 +44,7 @@ def huesos(pr, k=.022):
     return h
 tor = [('cadera', cap(CD+V(0, .02, 0), CD+V(0, .10, -.02), .192, .200, ((0, 0, 1), .84))), ('torso', cap((0, 1.13, .13), (0, 1.29, .02), .200, .176, ((0, 0, 1), .84))), ('torso', cap((0, 1.30, .01), (0, 1.41, -.03), .128, .085)), ('cadera', cap((-.10, 1.02, .19), (.10, 1.02, .19), .125, .125))]
 br = [('hombro_d', cap(sh-V(.03, 0, 0), sh+(el-sh)*.95, .106, .088)), ('codo_d', cap(el, wr+(el-wr)*.12, .086, .068)), ('codo_d', cap(wr+(el-wr)*.26, wr+(el-wr)*.13, .068, .074))]; e = V(-1, 1, 1); bi = [(n[:-1]+'i', (lambda f: lambda P: f(P*e))(f)) for n, f in br]
-M.add(2, malla(une([f for _, f in tor+br+bi], .035), (-.53, .80, -.42), (.53, 1.54, .46), .018, 620), AZS, huesos(tor+br+bi))
+M.add(2, malla(une([f for _, f in tor+br+bi], .035), (-.53, .80, -.42), (.53, 1.54, .46), .018, 540), AZS, huesos(tor+br+bi))
 M.add(2, tubo([NK+V(0, -.03, .01), NK+V(0, .06, -.02)], [.096, .084], 8), AZS, 'torso'); M.add(2, tubo([NK+V(0, .0, .0), HC+V(0, -.14, .03)], .070, 8, tapa=False), PI, 'cabeza')
 pie = [cap(hp+V(-.02, .0, .06), kn, .108, .088), cap(kn, an, .084, .070)]; M.add(2, malla(une(pie, .03), (.0, .36, -.36), (.34, 1.14, .34), .02, 170), JE, 'cadera', espejo=True)
 M.add(2, malla(eli(kn+V(.015, .01, -.055), (.070, .085, .055), rx(-.5)), kn-V(.1, .12, .15), kn+V(.12, .13, .06), .018, 36), NE, 'cadera', espejo=True)
@@ -52,22 +52,24 @@ cz = an+V(.004, -.075, -.075); M.add(2, malla(une([cap(an+V(0, -.02, .0), cz+V(0
 M.add(2, malla(eli(el+V(.045, -.02, .02), (.055, .060, .058)), el-V(.05, .1, .08), el+V(.13, .08, .1), .018, 28), NE, 'codo_d', espejo=True)
 # mano enguantada: palma, dedos cerrados y pulgar
 u = nrm(GR-wr); mn = une([eli(wr+V(.004, -.005, -.045), (.050, .034, .052)), cap(wr+V(-.034, .012, -.080), wr+V(.040, .012, -.080), .029), cap(wr+V(-.032, -.018, -.088), wr+V(.036, -.018, -.088), .025), cap(wr+V(-.040, .0, -.04), wr+V(-.056, .012, -.085), .020, .017)], .012); M.add(2, malla(mn, wr-V(.12, .09, .15), wr+V(.12, .1, .05), .010, 104), GU, 'mano_d', espejo=True)
+# mano izquierda abierta para saludar: aparece solo en el gesto
+w = wr*e+V(0, 0, -.03); ab = [eli(w+V(0, .0, -.045), (.050, .026, .050))]+[cap(w+V(x, 0, -.075), w+V(x*1.65, .0, -.075-l), .0155, .013) for x, l in ((-.036, .070), (-.012, .084), (.013, .080), (.037, .062))]+[cap(w+V(.036, 0, -.03), w+V(.088, .0, -.072), .018, .014)]; M.add(2, malla(une(ab, .008), w-V(.12, .06, .20), w+V(.13, .06, .04), .0085, 150), (128, 88, 60), 'abierta', marca=2)
 # casco abierto con visera
 fuera = eli(HC+V(0, .045, .02), (.308, .318, .345)); dentro = eli(HC+V(0, .02, .0), (.262, .285, .300))
 def hueco(P): Q = P-HC; x, y, z = Q[..., 0], Q[..., 1], Q[..., 2]; a = np.sqrt((x/.262)**2+((y+.115)/.262)**2)-1; a = np.minimum(a, np.maximum(np.abs(x)-.262, y+.115)/.262); return np.maximum(a*.262, z+.02+.35*np.maximum(0, -.05-y))
 abajo = lambda P: P[..., 1]-(HC[1]-.205+.22*np.maximum(P[..., 2]-HC[2], 0)*0)
 cas = quita(quita(quita(fuera, dentro), hueco, .012), abajo); visor = lambda P: cas(P)
-M.add(2, malla(cas, HC-V(.36, .36, .38), HC+V(.36, .42, .42), .016, 400, .35), lambda p: (30, 80, 190) if fuera(p) > -.012 else (32, 30, 30), 'cabeza')
+M.add(2, malla(cas, HC-V(.36, .36, .38), HC+V(.36, .42, .42), .014, 560, .35), lambda p: (30, 80, 190) if fuera(p) > -.012 else (8, 8, 8), 'cabeza')
 G = [[HC+V(x, .175+.02*t-1.1*x*x+.0*t, -.285-.17*t*(1-(x/.30)**2*.55)+1.1*x*x*(1-.35*t)) for x in np.linspace(-.215, .215, 6)] for t in np.linspace(0, 1, 3)]; M.add(2, lamina(G, .016), (30, 80, 190), 'cabeza')
 for x, r in ((-.0, .034),): M.add(2, tubo([HC+V(x, .30, -.21), HC+V(x, .372, .02), HC+V(x, .31, .24), HC+V(x, .17, .345)], [.028, .036, .036, .022], 4, 7), CR, 'cabeza')      # cresta clara
-M.add(2, malla(eli(HC+V(.300, -.02, .02), (.022, .042, .042)), HC+V(.26, -.08, -.05), HC+V(.34, .05, .09), .014, 18), AC, 'cabeza', espejo=True); M.add(2, tubo([HC+V(.245, -.17, -.02), HC+V(.165, -.245, -.10), HC+V(.0, -.285, -.135)], .011, 3, 5), NE, 'cabeza', espejo=True)
+M.add(2, malla(eli(HC+V(.300, -.02, .02), (.022, .042, .042)), HC+V(.26, -.08, -.05), HC+V(.34, .05, .09), .014, 18), AC, 'cabeza', espejo=True); M.add(2, tubo([HC+V(.225, -.165, -.02), HC+V(.152, -.240, -.085), HC+V(.0, -.282, -.125)], .011, 3, 5), NE, 'cabeza', espejo=True)
 rng = np.random.default_rng(4)
-for i, x in enumerate(np.linspace(-.165, .165, 7)): b = HC+V(x, .150-1.2*x*x, -.250+1.0*x*x); M.add(2, tubo([b+V(0, .02, .035), b+V(.012*np.sign(x+.01), -.018, -.012), b+V(.03*np.sign(x+.01), -.052-.018*(i % 2), -.032)], [.034, .028, .003], 3), PE, 'cabeza')              # flequillo en picos
-for i, x in enumerate(np.linspace(-.17, .17, 6)): b = HC+V(x, -.185, .235-1.3*x*x); M.add(2, tubo([b+V(0, .06, -.02), b+V(0, -.01, .02), b+V(.02*np.sign(x), -.075-.02*(i % 2), .045)], [.042, .036, .003], 3), PE, 'cabeza')                                              # y en la nuca
+for i, x in enumerate(np.linspace(-.175, .175, 10)): b = HC+V(x, .150-1.2*x*x, -.250+1.0*x*x); M.add(2, tubo([b+V(0, .02, .035), b+V(.012*np.sign(x+.01), -.018, -.012), b+V(.03*np.sign(x+.01), -.046-.020*(i % 2), -.026)], [.036, .034, .004], 4), PE, 'cabeza')              # flequillo en picos
+for i, x in enumerate(np.linspace(-.18, .18, 8)): b = HC+V(x, -.185, .235-1.3*x*x); M.add(2, tubo([b+V(0, .06, -.02), b+V(0, -.01, .02), b+V(.02*np.sign(x), -.052-.05*((i*7) % 5)/4, .035+.02*(i % 3))], [.044, .040, .005], 4), PE, 'cabeza')                                              # y en la nuca
 # cara: mejillas, nariz, párpados y barbilla; la expresión va en la textura
 ca = une([eli(HC+V(0, -.02, .0), (.232, .262, .248)), eli(HC+V(0, -.155, -.115), (.140, .110, .125)), eli(HC+V(.115, -.095, -.155), (.082, .072, .075)), eli(HC+V(-.115, -.095, -.155), (.082, .072, .075))], .06)
-ca = une([ca, eli(HC+V(.094, .012, -.190), (.066, .070, .058)), eli(HC+V(-.094, .012, -.190), (.066, .070, .058)), cap(HC+V(-.066, .098, -.232), HC+V(-.140, .088, -.196), .020), cap(HC+V(.066, .098, -.232), HC+V(.140, .088, -.196), .020)], .035); ca = une([ca, eli(HC+V(0, -.062, -.262), (.040, .034, .040)), cap(HC+V(0, .03, -.236), HC+V(0, -.05, -.262), .016, .022), eli(HC+V(0, -.145, -.236), (.082, .040, .024))], .022)
+ca = une([ca, eli(HC+V(.094, .012, -.190), (.066, .070, .058)), eli(HC+V(-.094, .012, -.190), (.066, .070, .058)), cap(HC+V(-.066, .098, -.232), HC+V(-.140, .088, -.196), .020), cap(HC+V(.066, .098, -.232), HC+V(.140, .088, -.196), .020)], .035); ca = une([ca, eli(HC+V(0, -.062, -.250), (.056, .038, .040)), cap(HC+V(0, .0, -.222), HC+V(0, -.05, -.240), .020, .030), eli(HC+V(0, -.145, -.236), (.082, .040, .024))], .022)
 ca = quita(ca, lambda P: np.minimum(-(P[..., 2]-HC[2]-.015)*1., 9)*1.); P, N, F = malla(ca, HC-V(.32, .36, .36), HC+V(.32, .3, .06), .011, 520, .35); m = (N[F].mean(1)[:, 2] < .75); F = F[m]
 u_, i_ = np.unique(F, return_inverse=True); P, N, F = P[u_], N[u_], i_.reshape(-1, 3); uv = np.stack([(4+(P[:, 0]-HC[0]+.26)/.52*248)/W, (W+4+(HC[1]+.29-P[:, 1])/.585*280)/HT], 1); M.add(3, (P, N, F), PI, 'cabeza', uv=uv, marca=1)
 print(M.cuenta(), 'con dos llantas', sum(M.cuenta().values())+M.cuenta()[1])
-empaqueta(M, W, HT, {0: 1., 1: 1.15, 2: 1.35}); guarda(M, SAL+'/kevin', dict(W=W, H=HT, FR=FR, R=R, T0=T0.tolist(), F0=F0.tolist(), HC=HC.tolist(), piv={**{k: list(map(float, v)) for k, v in dict(raiz=V(0, 0, 0), moto=V(0, .1, 0), direccion=B, rueda_del=F0, rueda_tra=T0, cadera=CD, torso=V(0, 1.10, .15), cabeza=NK+V(0, .03, 0), hombro_d=sh, codo_d=el, mano_d=wr, hombro_i=sh*e, codo_i=el*e, mano_i=wr*e).items()}}, eje=dh.tolist(), puno=GR.tolist()))
+empaqueta(M, W, HT, {0: 1., 1: 1.15, 2: 1.35}); guarda(M, SAL+'/kevin', dict(W=W, H=HT, FR=FR, R=R, T0=T0.tolist(), F0=F0.tolist(), HC=HC.tolist(), piv={**{k: list(map(float, v)) for k, v in dict(raiz=V(0, 0, 0), moto=V(0, .1, 0), direccion=B, rueda_del=F0, rueda_tra=T0, cadera=CD, torso=V(0, 1.10, .15), cabeza=NK+V(0, .03, 0), hombro_d=sh, codo_d=el, mano_d=wr, abierta=wr*e, hombro_i=sh*e, codo_i=el*e, mano_i=wr*e).items()}}, eje=dh.tolist(), puno=GR.tolist()))
