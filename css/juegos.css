@@ -270,3 +270,4 @@ body.gmRuta .gm-top{display:none}body.gmRuta .gm-play{top:0;margin-bottom:0}.gm-
 .sj-lk .cc-link{min-height:44px}
 .cc-bal .cc-bx b{font-size:15px;overflow:visible}.cc-bal .cc-bx{gap:5px;padding:8px 6px}.cc-bal .cc-bx.h{width:44px}
 @media(max-width:350px){.cc-bal{gap:5px}.cc-bal .cc-bx .cc-i{width:22px;height:22px}.cc-bal .cc-bx.d{font-size:19px}.cc-bal .cc-bx b{font-size:14px}.cc-bal .cc-bx small{font-size:11px}}
+.sj-big[data-carrera]{min-height:285px;background-position:center top;background-size:auto 265px;background-color:#1a120c;box-shadow:0 5px 0 var(--s)}.sj-big em{margin-top:7px;font:700 12.5px Nunito,sans-serif;text-align:center;opacity:.95}.sj-big .sj-nv{position:absolute;top:10px;right:10px;background:#cb194e;border-radius:99px;padding:3px 10px;font:900 12px Nunito,sans-serif}
