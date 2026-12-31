@@ -1,7 +1,7 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · lo que se mueve: aves, hojas, papel picado, humo de llanta, tablas, pulpa, granos y un momento grande por lugar.
    Todo sale de una sola lámina (carrera/v2/vida.py) y se dibuja en una sola llamada. Es puro dibujo: nada de aquí choca ni cambia la carrera. */
-import {T3 as T} from './carrera-kit.js?v=13';
-import {LARGO} from './carrera-gp-pista.js?v=13';
+import {T3 as T} from './carrera-kit.js?v=14';
+import {LARGO} from './carrera-gp-pista.js?v=14';
 const V3=T.Vector3,md=a=>((a%LARGO)+LARGO)%LARGO,cl=(x,a,b)=>x<a?a:x>b?b:x,ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},R=Math.random,r2=()=>R()-.5,N=460,C1=[1,1,1],AL=['guaca1','guaca2','guaca3','guaca2'],AH={guaca1:1.32,guaca2:1.07,guaca3:1};
 const CO=[[1.5,.35,.22],[.3,.7,1.6],[1.5,1.15,.25],[.4,1.4,.5],[1.5,.5,1.2]];
 export class Vida{

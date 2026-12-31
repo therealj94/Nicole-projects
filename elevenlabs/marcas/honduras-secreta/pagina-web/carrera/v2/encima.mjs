@@ -1,5 +1,5 @@
 /* ¿Cuánto se enciman los vehículos 3D? Simulación sin pantalla con la medida real de cada uno. node carrera/v2/encima.mjs [carreras] */
-import {GP,MEDIDA} from '../../borrador/js/carrera-gp-logica.js?v=13';
+import {GP,MEDIDA} from '../../borrador/js/carrera-gp-logica.js?v=14';
 const M=MEDIDA||{colmillin:[.75,1.2],kevin:[.48,1.1],lucia:[.74,1.24],camila:[.75,1.26],beto:[.64,1.19],apawsa:[.77,1.39],dulce:[.79,1.33],guazalo:[.72,1.24]};
 const N=+process.argv[2]||12,H=[0,0,0,0],B=[.05,.15,.3,9];let cu=0,max=0,mm='',pares=0,yo=0;
 /* profundidad con cajas giradas (ejes separadores) */

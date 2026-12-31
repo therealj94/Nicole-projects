@@ -1,6 +1,6 @@
 """Lleva los vehículos 3D de Modelos (veh/) a borrador/ y les conecta el giro real del juego (e.lat, e.rue). python3 conecta.py"""
 import shutil,os
-A=os.path.dirname(os.path.abspath(__file__))+'/veh/';J=A+'../../../borrador/js/';D=A+'../../../borrador/img/carrera/v2/';V='?v=13'
+A=os.path.dirname(os.path.abspath(__file__))+'/veh/';J=A+'../../../borrador/js/';D=A+'../../../borrador/img/carrera/v2/';V='?v=14'
 def lleva(de,a,L):
     s=open(A+de).read()
     for x,y,n in L:

@@ -1,10 +1,10 @@
-import {bin} from './carrera-gp-bin.js?v=13';
+import {bin} from './carrera-gp-bin.js?v=14';
 // Corredores en carro (Lucía, Don Guazalo…): una sola malla con huesos, una llamada de dibujo. Mismo contrato que mototaxi.js y kevin.js
 //   const m=await carga(T,{malla:'…/lucia',color,orm,bruma}); m.mueve(e,dt); m.grupo; m.suelta()
 // e = {x,y,z,alt,giro,sube,lado,vel,vx,dir,ac,der,golpe,golpeLado,gesto,volt,trompo,turbo,frente}. frente (radianes, opcional): en el podio mira hacia ahí y no hacia atrás. gesto: saluda, rie, mira_izq, mira_der, festeja, golpeado y los de cada uno: propio (o rebasa, al pasar a otro), gana, pierde
 //   propio: Lucía se acomoda los lentes · Don Guazalo risa tramposa señalando · Camila otea con la mano en la frente · Beto tamborea el volante · Apawsa aletea · Dulce le choca el puño a Moski
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),mz=(a,b,k)=>a+(b-a)*k,suav=x=>x*x*(3-2*x);
-export async function desempaca(T,ruta){const[J,B]=await Promise.all([fetch(ruta+'.json?v=13').then(r=>r.json()),bin(ruta+'.bin')]);const n=J.v;const P=new Int16Array(B,0,n*4),N=new Int8Array(B,n*8,n*4),sI=new Uint8Array(n*4),sW=new Uint8Array(n*4);for(let i=0;i<n;i++){const q=P[i*4+3];sI[i*4]=q&255;sI[i*4+1]=(q>>8)&31;sI[i*4+2]=q>>13;sW[i*4+1]=255-(sW[i*4]=Math.round(N[i*4+3]*255/127))}
+export async function desempaca(T,ruta){const[J,B]=await Promise.all([fetch(ruta+'.json?v=14').then(r=>r.json()),bin(ruta+'.bin')]);const n=J.v;const P=new Int16Array(B,0,n*4),N=new Int8Array(B,n*8,n*4),sI=new Uint8Array(n*4),sW=new Uint8Array(n*4);for(let i=0;i<n;i++){const q=P[i*4+3];sI[i*4]=q&255;sI[i*4+1]=(q>>8)&31;sI[i*4+2]=q>>13;sW[i*4+1]=255-(sW[i*4]=Math.round(N[i*4+3]*255/127))}
  const g=new T.BufferGeometry(),A=(k,a,c,nor)=>g.setAttribute(k,new T.BufferAttribute(a,c,nor));A('position',P,4,true);A('normal',N,4,true);A('uv',new Uint16Array(B,n*12,n*2),2,true);A('skinIndex',sI,4,false);A('skinWeight',sW,4,true);g.setIndex(new T.BufferAttribute(new Uint16Array(B,n*16,(J.ti||J.t)*3),1));g.userData.l=J.l;return{g,J}}
 export async function carga(T,op){const{g,J}=await desempaca(T,op.malla);return crea(T,g,J,op)}
 export function crea(T,g,J,op){const E=4,h={},hu=J.huesos.map(([n,p,v],i)=>{const b=new T.Bone();b.name=n;return h[n]=b});J.huesos.forEach(([n,p,v],i)=>{const q=p==null?[0,0,0]:J.huesos[p][2],b=hu[i];b.position.set(v[0]-q[0],v[1]-q[1],v[2]-q[2]);b.base=b.position.clone();b.abs=new T.Vector3(...v);if(p!=null)hu[p].add(b)});

@@ -1,5 +1,5 @@
 /* Prueba los 7 objetos: tirados por la persona, recibidos sin moverse y recibidos esquivando. Quien esquiva reacciona 0,45 s después del aviso. node carrera/v2/objetos.mjs */
-import {GP,OBJ} from '../../borrador/js/carrera-gp-logica.js?v=13';
+import {GP,OBJ} from '../../borrador/js/carrera-gp-logica.js?v=14';
 function escena(sem,s0){const J=new GP(sem,{n:1}),y=J.yo,r=J.C.find(c=>c.id==='kevin');J.fase='corre';J.cu=0;J.t=10;J.C=[y,r];J.P.cosas=[];J.P.rampas=[];J.piloto=(c)=>c.u||{x:0};for(const c of J.C){c.v=25;c.vta=0;c.cie=0;c.pat=0;c.salio=1;c.prot=0;c.re=0}return{J,y,r,pon(c,s,x){c.s=s;c.x=x;c.y=J.P.suelo(s,x)}}}
 /* volante sencillo: sigue la pista en el x pedido */const sigue=(J,c,x)=>{const K=J.P.k(c.s+2),d=Math.atan2(x-c.x,14)-c.vd;return{x:Math.max(-1,Math.min(1,d*5+K*c.v*.75/1.2))}};
 function prueba(k,modo,sem){const s0=[985,1150,1100,20,860][sem%5]+sem*3,{J,y,r,pon}=escena(sem,s0),tira=modo==='tira'?y:r,re=modo==='tira'?r:y;const de=k==='cascara'?1.6:-1;pon(re,s0,(sem%3-1)*2);pon(tira,s0+(k==='cafe'||k==='jicara'?-30:de*22),(sem%3-1)*2+(sem%2?.5:-.5));J.pos();J.V=J.C.slice().sort((a,b)=>b.s-a.s);let esc=0,gol=0,zu=0,av=0,xo=re.x,e_=0,xt=tira.x;tira.it=k;const v0=tira.v;let vm=0;

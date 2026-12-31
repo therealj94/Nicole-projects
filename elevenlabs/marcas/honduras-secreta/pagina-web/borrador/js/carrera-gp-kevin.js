@@ -2,7 +2,7 @@
 //   const m=await carga(T,{malla:'…/kevin',color,orm,bruma}); m.mueve(e,dt); m.grupo; m.suelta()
 // e = {x,y,z,alt,giro,sube,lado,vel,vx,dir,ac,der,golpe,golpeLado,gesto,volt,trompo,turbo}. gesto: saluda, rie, mira_izq, mira_der, festeja, golpeado, propio (o rebasa: puño al aire), gana, pierde
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),mz=(a,b,k)=>a+(b-a)*k,suav=x=>x*x*(3-2*x);
-import {desempaca,crea as base} from './carrera-gp-corredor.js?v=13';
+import {desempaca,crea as base} from './carrera-gp-corredor.js?v=14';
 export async function carga(T,op){const{g,J}=await desempaca(T,op.malla);return crea(T,g,J,op)}
 export function crea(T,g,J,op){const{grupo:gr,malla:k,material:M,huesos:h,pon,goma,ojos,suelta,emp,res,lento}=base(T,g,J,op);
  // brazos: el codo se calcula para que el guante siga agarrado del manubrio aunque la moto gire, brinque o se sacuda

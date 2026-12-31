@@ -1,5 +1,5 @@
 /* Escribe el circuito del Gran Premio en el formato acordado con Modelos y dibuja el plano. node carrera/v2/exporta.mjs [plano.svg] */
-import {writeFileSync} from 'node:fs';import {Circuito,LARGO,ZONAS} from '../../borrador/js/carrera-gp-pista.js?v=13';
+import {writeFileSync} from 'node:fs';import {Circuito,LARGO,ZONAS} from '../../borrador/js/carrera-gp-pista.js?v=14';
 const P=new Circuito(1),D=P.datos();writeFileSync(new URL('circuito.json',import.meta.url),JSON.stringify(D));
 let km=0;for(const k of P.K)km=Math.max(km,Math.abs(k));let pe=0;for(let s=0;s<LARGO;s+=2)pe=Math.max(pe,Math.abs(P.alto(s+4)-P.alto(s))/4);
 /* separación entre pedazos lejanos de la pista */let se=1e9,ss;for(let a=0;a<LARGO;a+=6)for(let b=a+90;b<LARGO;b+=6){if(LARGO-b+a<90)continue;const p=P.punto(a,0),q=P.punto(b,0),d=Math.hypot(p.x-q.x,p.z-q.z)-P.orillas(a)[1]-P.orillas(b)[1];if(d<se){se=d;ss=[a,b]}}

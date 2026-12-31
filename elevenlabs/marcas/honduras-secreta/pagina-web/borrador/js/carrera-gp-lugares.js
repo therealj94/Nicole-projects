@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · lugares propios del circuito: el puente y la selva.
    Solo dibujo. Las fotos salen de carrera/v2/lugares.py (hoja de selva y suelos nuevos) con el método del equipo Modelos. */
-import {T3 as T} from './carrera-kit.js?v=13';
-import {LARGO} from './carrera-gp-pista.js?v=13';
-import {azar} from './carrera-pistas.js?v=13';
+import {T3 as T} from './carrera-kit.js?v=14';
+import {LARGO} from './carrera-gp-pista.js?v=14';
+import {azar} from './carrera-pistas.js?v=14';
 const V3=T.Vector3,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mez=(a,b,t)=>a+(b-a)*t;
 export const nueva=()=>({p:[],n:[],u:[],c:[],x:[]}),cierra=g=>{const b=new T.BufferGeometry();b.setAttribute('position',new T.Float32BufferAttribute(g.p,3));if(g.n.length)b.setAttribute('normal',new T.Float32BufferAttribute(g.n,3));b.setAttribute('uv',new T.Float32BufferAttribute(g.u,2));b.setAttribute('color',new T.Float32BufferAttribute(g.c,3));b.setIndex(g.x);if(!g.n.length)b.computeVertexNormals();return b};
 /* tronco, baranda o cuerda: un tubo que pasa por los puntos L. es = metros de textura a lo largo */

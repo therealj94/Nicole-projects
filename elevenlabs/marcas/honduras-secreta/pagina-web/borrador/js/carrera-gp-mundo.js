@@ -1,13 +1,13 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · dibujo del circuito con piezas sencillas de prueba.
    Las medidas y posiciones salen de carrera-gp-pista.js; el equipo Modelos cambia después suelos y adornos sin tocar las reglas.
    Vehículos, humo, huellas y rampas: los mismos de carrera-foto.js. */
-import {MundoFoto} from './carrera-foto.js?v=13';
-import {Rep} from './carrera-mundo.js?v=13';
-import {T3} from './carrera-kit.js?v=13';
-import {Circuito,LARGO,ZONAS} from './carrera-gp-pista.js?v=13';
-import {azar} from './carrera-pistas.js?v=13';
-import {LISTOS} from './carrera-gp-logica.js?v=13';
-import {Vista} from './carrera-gp-vista.js?v=13';
+import {MundoFoto} from './carrera-foto.js?v=14';
+import {Rep} from './carrera-mundo.js?v=14';
+import {T3} from './carrera-kit.js?v=14';
+import {Circuito,LARGO,ZONAS} from './carrera-gp-pista.js?v=14';
+import {azar} from './carrera-pistas.js?v=14';
+import {LISTOS} from './carrera-gp-logica.js?v=14';
+import {Vista} from './carrera-gp-vista.js?v=14';
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(b,a,Math.exp(-k*dt)),su=t=>t<=0?0:t>=1?1:t*t*(3-2*t),C=c=>new T3.Color(c),G=Math.PI/180,md=a=>((a%LARGO)+LARGO)%LARGO;
 const O=new T3.Object3D();O.rotation.order='YXZ';const mat=(x,y,z,ry=0,sx=1,sy=sx,sz=sx,rx=0,rz=0)=>{O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.set(sx,sy,sz);O.updateMatrix();return O.matrix};
 const LUZ=new T3.Vector3(-.5,.78,.38).normalize(),n0=new T3.Vector3(),BL=new T3.Color('#fff'),q2=new T3.Color(),B_='img/carrera/foto/';
@@ -20,16 +20,16 @@ const COSA={cajon_vacio:()=>[caja(1.3,.9,1.1,0,0,0,'#b58a54'),caja(1.36,.12,1.16
  gallina:()=>[bola(.5,0,.65,0,'#f4efe4',.85),bola(.26,.45,1.15,0,'#f4efe4',1,0),bola(.12,.5,1.42,0,'#d8291f',1,0),[new T3.ConeGeometry(.09,.25,4),M(.75,1.12,0,0,1,1,1,0,-1.57),'#f0a52c'],bola(.3,-.5,.95,0,'#b5532e',1.1,0),cil(.04,.04,.35,0,0,.12,'#f0a52c',4),cil(.04,.04,.35,0,0,-.12,'#f0a52c',4)]
 };
 /* colores de cada lugar: suelo, tinte de la pista, orilla */
-import {trocea} from './carrera-gp-liviano.js?v=13';
+import {trocea} from './carrera-gp-liviano.js?v=14';
 const Z={plaza:['piedra','#e8d2b4','#c9ab84','#b9a27c'],mercado:['piedra','#f0cfa4','#d6a56c','#c58f58'],cafetal:['tierra','#b9774a','#8a5a38','#5f8a3c'],puente:['tabla','#c79a66','#8a6a44','#6d8a48'],selva:['tierra','#8f7d58','#5c6b3a','#3a6a34'],playa:['tierra','#f3deb0','#f0d8a4','#ecd29c'],calle:['piedra','#cfc6ba','#b0a698','#98a070']};
 const CL={tarde:{a:'#4f9bd8',b:'#f6dcb0',n:130,f:640},lluvia:{a:'#76868f',b:'#b7c1c3',n:60,f:360},noche:{a:'#070d26',b:'#2b3c6b',n:60,f:380},tormenta:{a:'#0b1022',b:'#28324c',n:45,f:300}};
 /* de noche y con lluvia el bordillo no se pierde */const tk0=k=>({tarde:0,lluvia:.04,noche:.09,tormenta:.09})[k]||0;
 export class MundoGP extends MundoFoto{
  async carga(id,yo,prog){this.kit={trae:async()=>false,falta:[],pz:{}};this.co0=null;this.J_={camara:{}};const E=this.E,P=this.P=new Circuito(1);this.U={br:{value:C('#fff')},nb:{value:0},ti:{value:this.tk.t},dia:{value:0},nt:{value:1}};
   const vi=this.vi=new Vista(this);let pv=0;this.La={};const ids=(this.solo?[]:['guazalo','camila','lucia','apawsa','dulce','beto','kevin']).map(i=>'veh_'+i).concat(['caja','llanta','platano'].map(o=>'obj_'+o));let n=0;
-  const pon=this.ponL=async(i,ch)=>{const j=await this.trae(i+'.json','j'),b=j&&await this.trae(ch?'../v2/chico/'+i+'.webp':(/^obj_/.test(i)?'../v2/':'')+i+'.webp');if(b){const t=this.tex(b,{ani:2});this.R.initTexture(t);b.close?.();this.La[i]=Object.assign(j,{t,g:this.plano(j)})}else this.kit.falta.push(i)};await Promise.all(ids.map(async i=>{await pon(i,1);prog&&prog((++n/ids.length+pv)/2.1)}).concat(new T3.TextureLoader().loadAsync(new URL('../img/carrera/v2/objetos.webp?v=13',import.meta.url).href).then(t=>{t.colorSpace=T3.SRGBColorSpace;t.anisotropy=4;this.tFo=t},e=>console.warn('objetos',e)),vi.carga(u=>{pv=u;prog&&prog((n/ids.length+pv)/2.1)})));
+  const pon=this.ponL=async(i,ch)=>{const j=await this.trae(i+'.json','j'),b=j&&await this.trae(ch?'../v2/chico/'+i+'.webp':(/^obj_/.test(i)?'../v2/':'')+i+'.webp');if(b){const t=this.tex(b,{ani:2});this.R.initTexture(t);b.close?.();this.La[i]=Object.assign(j,{t,g:this.plano(j)})}else this.kit.falta.push(i)};await Promise.all(ids.map(async i=>{await pon(i,1);prog&&prog((++n/ids.length+pv)/2.1)}).concat(new T3.TextureLoader().loadAsync(new URL('../img/carrera/v2/objetos.webp?v=14',import.meta.url).href).then(t=>{t.colorSpace=T3.SRGBColorSpace;t.anisotropy=4;this.tFo=t},e=>console.warn('objetos',e)),vi.carga(u=>{pv=u;prog&&prog((n/ids.length+pv)/2.1)})));
   /* quien ya tiene vehículo 3D no baja su lámina; solo si el 3D falló */for(const i of['colmillin'])if(!vi.v3[i])await pon('veh_'+i);else{const j=await this.trae('veh_'+i+'.json','j'),t=new T3.DataTexture(new Uint8Array(4),1,1);t.needsUpdate=true;this.La['veh_'+i]=Object.assign(j,{t,g:this.plano(j)})}
-  try{const r=await fetch(B_+'obj_rampa.glb?v=13');if(r.ok){this.glR=(await new T3.GLTFLoader().parseAsync(await r.arrayBuffer(),'')).scene}}catch(e){console.warn('rampa',e.message)}
+  try{const r=await fetch(B_+'obj_rampa.glb?v=14');if(r.ok){this.glR=(await new T3.GLTFLoader().parseAsync(await r.arrayBuffer(),'')).scene}}catch(e){console.warn('rampa',e.message)}
   E.traverse(o=>{if(o.isLight)o.visible=false});E.fog=new T3.Fog('#fff',30,430);this.cam.far=1100;
   this.mP=new T3.MeshBasicMaterial({map:this.flechas(),transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
   const som=o=>new T3.MeshBasicMaterial({map:this.sombra(),transparent:true,depthWrite:false,color:'#0a0604',opacity:o,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,fog:false}),pl=new T3.PlaneGeometry(1,1).rotateX(-Math.PI/2);this.som2=new Rep({pieza:()=>[{geo:pl,mat:som(.75)}]},'x',110,E,{som:false});this.som3=new Rep({pieza:()=>[{geo:pl,mat:som(.42)}]},'x',16,E,{som:false});
@@ -137,7 +137,7 @@ export class MundoGP extends MundoFoto{
   const sal=clamp(p.y-p.g-p.hy*.85,0,5);this.sv=damp(this.sv||0,sal,9,dt);this.sac=damp(this.sac,0,5.5,dt);{const m=md(p.s);if(m>541&&m<584&&!c.air)this.sac=Math.max(this.sac,.13)}/* las tablas tiemblan */const S=op.quieto?0:this.sac*.26,t=this.t,al=(this.vert?2.95:2.75)-(this.tun>.5?.2:0);/* frente a una rampa la cámara sube lo justo para ver el camino por encima del borde */let sr=0;for(const r of P.rampas){const d=p.s-P.cerca1(p.s,r.b);if(d>-22&&d<r.L+3&&Math.abs(p.xx-r.x)<r.an/2+2.2){const e=su((d+22)/15)*(1-su((d-r.L)/3));sr=Math.max(sr,e*(P.alto(r.b+r.L)+r.h+1.5-(this.cY+al)))}}this.sr=damp(this.sr||0,Math.max(0,sr),7,dt);let y=this.cY+al+this.sr+this.sv*.86;if(P.tunel(s))y=Math.min(y,P.alto(s)+4.6);cam.position.set(q.x+Math.sin(t*61)*S,y+Math.sin(t*73+1)*S,q.z+Math.sin(t*67+2)*S);
   const pe=Math.atan2(P.alto(p.s+24)-P.alto(p.s),24),pc=(this.vert?-7.6:-8.5)*G+pe*.75-this.sr*.085;this.cp=this.cp==null?pc:damp(this.cp,pc,5,dt);const ro=op.quieto?0:-(this.auto(c).es?.lat||0)*.020-c.dr*.026;this.ro=damp(this.ro||0,ro,4.5,dt);cam.rotation.set(this.cp,-this.cy,this.ro);this.lente(this.fov0+(op.quieto?0:(this.bz*5+clamp((c.v-24)*.3,-2,3))*(this.vert?1:.5)),c,dt,op)}
  /* podio: los tres primeros en la plaza, con sus propios vehículos */
- async podio(L){const v=this.vi.v3,Q=L.map(i=>v[i]);if(Q.some(q=>!q))return false;if(!this.po){const {crea}=await import('./carrera-gp-podio.js?v=13');this.po=crea(T3,{madera:this.vi.X.mad,bruma:m=>this.vi.con(m)});this.po.grupo.visible=false;this.E.add(this.po.grupo)}const f=this.vi.f(22),g=this.po.grupo;g.position.copy(f.p);g.position.y+=.02;g.rotation.y=-f.h+Math.PI;this.po.sienta(Q);for(const k in v)v[k].grupo.visible=false;for(const c of this.J.C)this.auto(c).ba=0;this.pod={f};g.visible=true;this.cy=null;return true}
+ async podio(L){const v=this.vi.v3,Q=L.map(i=>v[i]);if(Q.some(q=>!q))return false;if(!this.po){const {crea}=await import('./carrera-gp-podio.js?v=14');this.po=crea(T3,{madera:this.vi.X.mad,bruma:m=>this.vi.con(m)});this.po.grupo.visible=false;this.E.add(this.po.grupo)}const f=this.vi.f(22),g=this.po.grupo;g.position.copy(f.p);g.position.y+=.02;g.rotation.y=-f.h+Math.PI;this.po.sienta(Q);for(const k in v)v[k].grupo.visible=false;for(const c of this.J.C)this.auto(c).ba=0;this.pod={f};g.visible=true;this.cy=null;return true}
  sinPodio(){if(!this.pod)return;this.pod=null;this.cam.clearViewOffset();this.po.grupo.visible=false;for(const k in this.vi.v3){const m=this.vi.v3[k].grupo;m.visible=false}}
  /* baja y cerca: sigue a cada uno cuando entra, abre para ver a los tres y vuelve a la cara de quien ganó */
  camPodio(c,dt,op){const cam=this.cam,f=this.pod.f,t=this.po.t,v=this.vert,k=su(clamp((t-3.1)/1.1,0,1)),z=(t-4.6)%9.5,ce=t<4.6?1-k:z<3?0:z<4.3?su((z-3)/1.3):z<8?1:1-su((z-8)/1.5),q=t<1.05?2.12:t<1.9?lerp(2.12,-2.12,su(clamp((t-.95)/.45,0,1))):lerp(-2.12,0,su(clamp((t-1.8)/.5,0,1))),hy=t<1.05?.42:t<1.9?.72:1.15;
