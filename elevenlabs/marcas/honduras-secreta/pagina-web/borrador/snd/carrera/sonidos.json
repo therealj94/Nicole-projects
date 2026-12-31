@@ -509,6 +509,198 @@
   "bpm": 140.039,
   "compas": 1.628
  },
+ "musica_cafetal": {
+  "f": [
+   "mus_cafetal_1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 36.452,
+  "dur": 36.352,
+  "bpm": 132.042,
+  "compas": 1.503
+ },
+ "musica_cafetal_ritmo": {
+  "f": [
+   "mus_cafetal_2.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 36.452,
+  "dur": 36.352,
+  "bpm": 132.042,
+  "compas": 1.503
+ },
+ "musica_cafetal_tension": {
+  "f": [
+   "mus_cafetal_3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 36.452,
+  "dur": 36.352,
+  "bpm": 132.042,
+  "compas": 1.503
+ },
+ "musica_cafetal_fondo": {
+  "f": [
+   "mus_cafetal_4.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 36.452,
+  "dur": 36.352,
+  "bpm": 132.042,
+  "compas": 1.503
+ },
+ "musica_selva": {
+  "f": [
+   "mus_selva_1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 32.978,
+  "dur": 32.878,
+  "bpm": 145.994,
+  "compas": 0.363
+ },
+ "musica_selva_ritmo": {
+  "f": [
+   "mus_selva_2.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 32.978,
+  "dur": 32.878,
+  "bpm": 145.994,
+  "compas": 0.363
+ },
+ "musica_selva_tension": {
+  "f": [
+   "mus_selva_3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 32.978,
+  "dur": 32.878,
+  "bpm": 145.994,
+  "compas": 0.363
+ },
+ "musica_selva_fondo": {
+  "f": [
+   "mus_selva_4.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 32.978,
+  "dur": 32.878,
+  "bpm": 145.994,
+  "compas": 0.363
+ },
+ "musica_playa": {
+  "f": [
+   "mus_playa_1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 28.34166,
+  "dur": 28.24166,
+  "bpm": 135.969,
+  "compas": 0.247
+ },
+ "musica_playa_ritmo": {
+  "f": [
+   "mus_playa_2.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 28.34166,
+  "dur": 28.24166,
+  "bpm": 135.969,
+  "compas": 0.247
+ },
+ "musica_playa_tension": {
+  "f": [
+   "mus_playa_3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 28.34166,
+  "dur": 28.24166,
+  "bpm": 135.969,
+  "compas": 0.247
+ },
+ "musica_playa_fondo": {
+  "f": [
+   "mus_playa_4.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 28.34166,
+  "dur": 28.24166,
+  "bpm": 135.969,
+  "compas": 0.247
+ },
+ "musica_calle": {
+  "f": [
+   "mus_calle_1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 25.70846,
+  "dur": 25.60846,
+  "bpm": 149.95,
+  "compas": 1.525
+ },
+ "musica_calle_ritmo": {
+  "f": [
+   "mus_calle_2.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 25.70846,
+  "dur": 25.60846,
+  "bpm": 149.95,
+  "compas": 1.525
+ },
+ "musica_calle_tension": {
+  "f": [
+   "mus_calle_3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 25.70846,
+  "dur": 25.60846,
+  "bpm": 149.95,
+  "compas": 1.525
+ },
+ "musica_calle_fondo": {
+  "f": [
+   "mus_calle_4.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 25.70846,
+  "dur": 25.60846,
+  "bpm": 149.95,
+  "compas": 1.525
+ },
  "_uso": {
   "musica": "Las 4 capas de un lugar arrancan en el mismo instante y duran lo mismo; solo se les mueve el volumen (fundido de 0.8 s). compas = segundo dentro del bucle donde cae el primer tiempo fuerte.",
   "capas_por_ronda": {
