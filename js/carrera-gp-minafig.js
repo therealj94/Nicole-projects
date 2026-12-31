@@ -1,6 +1,6 @@
 // Doña Mina da la salida. const m=await carga(T,{malla:'…/mina',color,orm,bruma,recibe}); m.grupo (base en los pies, mirando a -z: girarla hacia la parrilla); m.pose(t,dt)
 //   t = segundos respecto a la salida: -3,7 a -1,75 sostiene y mira a los corredores; -1,75 a -0,3 sube la bandera; -0,3 a 0,1 la baja con fuerza; 0,1 a 2 celebra; después saluda suave. Antes de -3,7 espera
-import {desempaca,crea as base} from './carrera-gp-corredor.js?v=13';
+import {desempaca,crea as base} from './carrera-gp-corredor.js?v=14';
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),su=x=>x*x*(3-2*x);
 //        t     mano derecha      palo: gira x, z   mano izquierda     torso x, y   sube  talón
 const K=[[-3.7,[.20,.12,-.30],[-.10,-.30],[-.26,-.10,-.04],[.02,0],0],[-1.75,[.20,.13,-.30],[-.10,-.28],[-.26,-.10,-.04],[.02,0],0],[-1.45,[.24,.00,-.28],[.25,-.10],[-.26,-.08,-.06],[.12,.10],-.030],[-.75,[.24,.62,-.10],[.10,-.10],[-.30,.10,-.18],[-.08,-.12],.030],[-.30,[.25,.64,-.02],[.34,-.18],[-.34,.16,-.16],[-.14,-.18],.045],[-.06,[.16,.16,-.44],[-1.55,.35],[-.32,-.06,.10],[.34,.24],-.035],[.10,[.02,-.06,-.36],[-1.95,.75],[-.34,-.12,.14],[.40,.32],-.045],[.45,[.26,.58,-.12],[-.10,-.10],[-.30,.56,-.10],[-.06,0],.05]];

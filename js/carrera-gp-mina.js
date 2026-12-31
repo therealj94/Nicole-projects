@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · lugar de Doña Mina, que da la salida con la bandera a cuadros.
    La figura 3D la entrega el equipo Modelos: {grupo, cuadro(q,dt)}; pies en y=0, mira hacia -z, metros.
    q = segundos respecto a la salida: -3,7 "en sus marcas", -1,75 "listos", 0 "¡fuera!", hasta +2 celebra. */
-import {T3 as T} from './carrera-kit.js?v=13';
-import {MARCAS,LISTOS} from './carrera-gp-logica.js?v=13';
+import {T3 as T} from './carrera-kit.js?v=14';
+import {MARCAS,LISTOS} from './carrera-gp-logica.js?v=14';
 const V3=T.Vector3,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export const LUGAR={s:-5,x:-9.1};
 export class Mina{

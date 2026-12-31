@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · las reglas, sin dibujo y con semilla. Física, derrape, rebufo y choques: los mismos de carrera-logica.js.
    8 corredores, 3 vueltas, nadie sale a media carrera. Los rivales usan la misma física, los mismos topes y los mismos objetos que la persona: sin ventaja escondida. */
-import {Juego,CORR,RIV,DT,VU,G,GIRO,AYUDA} from './carrera-logica.js?v=13';
-import {azar} from './carrera-pistas.js?v=13';
-import {Circuito,LARGO} from './carrera-gp-pista.js?v=13';
+import {Juego,CORR,RIV,DT,VU,G,GIRO,AYUDA} from './carrera-logica.js?v=14';
+import {azar} from './carrera-pistas.js?v=14';
+import {Circuito,LARGO} from './carrera-gp-pista.js?v=14';
 export {DT,CORR,LARGO,VU};
 /* medida real de cada vehículo 3D: medio ancho y medio largo, en metros */const OR=[0,0],ALTO=1.95;export const MEDIDA={colmillin:[.75,1.2],kevin:[.48,1.1],lucia:[.74,1.24],camila:[.75,1.26],beto:[.64,1.19],apawsa:[.77,1.39],dulce:[.79,1.33],guazalo:[.72,1.24]};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sg=v=>v<0?-1:1;
@@ -18,11 +18,11 @@ export const OBJETOS={
 export const OBJ=Object.keys(OBJETOS);
 /* la Copa: qué puesto hace falta y qué tan bravos vienen. Desde la quinta siempre hay que ganar y siguen mejorando hasta un tope */
 export function copa(n){const T=[/* la primera: dos bravos adelante y cuatro alcanzables atrás */
-  {meta:4,clima:'tarde',g0:.815,g1:.97,ma:.58,er:.08,tira:9,v:25.5},
-  {meta:3,clima:'lluvia',g0:.885,g1:.985,ma:.6,er:.08,tira:8,v:26},
-  {meta:2,clima:'noche',g0:.9,g1:.985,ma:.62,er:.075,tira:7.5,v:26.5},
-  {meta:1,clima:'tormenta',jp:.07,g0:.9,g1:.955,ma:.62,er:.07,tira:7,v:27}];if(n<=4)return Object.assign({n},T[n-1]);const q=n-5;
- /* de la quinta en adelante separa la mano, no la suerte: soltar el derrape justo al cambiar de color empuja más (a todos por igual) y los rivales suben de a poquito */return{n,meta:1,clima:['tarde','lluvia','noche','tormenta'][q%4],jp:.12,g0:Math.min(.97,.89+q*.007),g1:Math.min(1,.952+q*.0035),ma:Math.min(.86,.64+q*.022),er:Math.max(.03,.065-q*.004),tira:Math.max(5.5,7-q*.15),v:Math.min(29,27.2+q*.2)}}
+  {meta:4,clima:'tarde',g0:.81,g1:.982,ma:.6,er:.08,tira:9,v:25.5,ri:.06},
+  {meta:3,clima:'lluvia',g0:.895,g1:.99,ma:.6,er:.08,tira:7,v:26,ri:.06,ob:1},
+  {meta:2,clima:'noche',g0:.905,g1:.985,ma:.62,er:.075,tira:6.8,v:26.5,ri:.06,ob:1},
+  {meta:1,clima:'tormenta',jp:.07,g0:.9,g1:.951,ma:.62,er:.07,tira:6.5,v:27,ri:.04,ob:1}];if(n<=4)return Object.assign({n},T[n-1]);const q=n-5;
+ /* de la quinta en adelante separa la mano, no la suerte: soltar el derrape justo al cambiar de color empuja más (a todos por igual) y los rivales suben de a poquito */return{n,meta:1,clima:['tarde','lluvia','noche','tormenta'][q%4],jp:.12,ri:.01,ob:1,g0:Math.min(.97,.886+q*.007),g1:Math.min(1,.944+q*.0035),ma:Math.min(.86,.64+q*.022),er:Math.max(.03,.065-q*.004),tira:Math.max(5.5,7-q*.15),v:Math.min(29,27.2+q*.2)}}
 /* salida hablada: segundos que faltan cuando empieza cada frase; en 0 se dice ¡FUERA! */export const MARCAS=3.7,LISTOS=1.75;const SAL=4.3;
 export class GP{
  constructor(sem,op={}){this.sem=sem;this.R=azar(sem);this.op=op;this.n=op.n||1;this.V_=op.vueltas||3;this.L=copa(this.n);this.P=new Circuito(sem,{nivel:this.n});this.meta=this.V_*LARGO;/* al soltar el dedo se endereza en un cuarto de segundo: no sigue de lado como en un riel */this.end=3.4;this.t=0;this.r=this.n;this.pts=0;this.ev=[];this.tiros=[];this.sueltos=[];this.fin=null;this.practica=false;this.act=false;this.reloj=99;this.ruT=1.25;this.St={derr:0,imp:0,vol:0,choq:0,golpes:0,obj:0,reb:0,usos:{},atino:0,esq:0};
@@ -36,12 +36,14 @@ export class GP{
   if(this.fase==='cuenta'){const a=this.cu;this.cu-=dt;for(const[n,q]of[[1,MARCAS],[2,LISTOS]])if(a>q&&this.cu<=q)this.ev.push(['luz',n]);/* arranque turbo: tocar justo cuando se prenden todos los faroles; muy antes, patina */const to=(en&&(en.tap||en.usa));if(to&&!y.ia&&this.cu<1&&!y.sal_)y.sal_=Math.abs(this.cu)<=.32?1:-1;if(this.cu<=0){this.fase='corre';this.ev.push(['ya']);for(const c of this.C){if(c.ia)c.sal_=c.ia.sal<.12+c.ia.ma*.55?1:c.ia.sal>.93?-1:0;c.v=2}}return this.C.forEach(c=>c.y=P.suelo(c.s,c.x))}
   this.t+=dt;P.mueve(this.t);/* medio segundo de gracia después del ¡YA! para tocar */if(!y.ia&&!y.sal_&&this.t<.34&&en&&(en.tap||en.usa))y.sal_=1;
   for(const c of this.C)if(c.sal_&&!c.salio){c.salio=1;if(c.sal_>0){this.impulso(c,1.15,.3,'salida');c.v=Math.max(c.v,9);if(c===y)this.ev.push(['turbo',1])}else{c.pat=.75;if(c===y)this.ev.push(['turbo',0])}}
-  for(const c of this.C){let u;if(c===y&&!c.ia)u=en||{x:0};else u=this.piloto(c,dt);{/* botón de saltar: apretarlo en el aire, o justo antes del borde de una rampa, da la voltereta */const pr=!!u.sal&&!c.sl;c.sl=!!u.sal;c.bt=pr?.3:Math.max(0,(c.bt||0)-dt);c.pr=pr;if(pr&&c.air)u.tap=true}if(c.usT>0)c.usT-=dt;if(u.usa&&c.it&&c.gi<=0&&!c.fin)this.usa(c);if(c.pat>0){c.pat-=dt;c.v=Math.min(c.v,3.2)}c.cie=Math.max(0,c.cie-dt);if(c===y&&!c.fin)this.suelto(c,u.x||0,dt);this.mueve(c,{x:u.x||0,tap:!!u.tap&&!!c.air},dt);const ag=c.y-P.suelo(c.s,c.x)<.3&&P.agua(c.s,c.x);if(ag){if(!c.agua&&c.v>12)this.ev.push(['agua',c]);c.v-=c.v*.09*dt}c.agua=ag;if(c.fin){c.it=null;c.ru=0;c.v=Math.min(c.v,20)}
+  for(const c of this.C){let u;if(c===y&&!c.ia)u=en||{x:0};else{if(c!==y&&!c.fin)this.ritmo(c,dt);u=this.piloto(c,dt)}{/* botón de saltar: apretarlo en el aire, o justo antes del borde de una rampa, da la voltereta */const pr=!!u.sal&&!c.sl;c.sl=!!u.sal;c.bt=pr?.3:Math.max(0,(c.bt||0)-dt);c.pr=pr;if(pr&&c.air)u.tap=true}if(c.usT>0)c.usT-=dt;if(u.usa&&c.it&&c.gi<=0&&!c.fin)this.usa(c);if(c.pat>0){c.pat-=dt;c.v=Math.min(c.v,3.2)}c.cie=Math.max(0,c.cie-dt);if(c===y&&!c.fin)this.suelto(c,u.x||0,dt);this.mueve(c,{x:u.x||0,tap:!!u.tap&&!!c.air},dt);const ag=c.y-P.suelo(c.s,c.x)<.3&&P.agua(c.s,c.x);if(ag){if(!c.agua&&c.v>12)this.ev.push(['agua',c]);c.v-=c.v*.09*dt}c.agua=ag;if(c.fin){c.it=null;c.ru=0;c.v=Math.min(c.v,20)}
    /* trabado: si en tres segundos no avanza, se endereza solo hacia el centro */if(!c.fin){if(c.s-(c.us||-99)>5){c.us=c.s;c.ut=this.t}else if(this.t-c.ut>3){c.ut=this.t;const O=P.orillas(c.s);c.x=clamp(c.x,O[0]+3,O[1]-3);c.vd=0;c.vx=0;c.v=8;this.trab=(this.trab||0)+1}}}
   this.choques(dt);/* la vuelta se cuenta después de los empujones, y contra las ya contadas: ni se pierde una ni se cuenta dos veces */this.cruza();this.vuelan(dt);this.roza();const p0=y.puesto;this.pos();if(y.puesto<p0)this.St.reb++;
   const T=P.tramo(y.s);if(T!==this.T){this.T=T;this.ev.push(['zona',T])}
   {const m=((y.s%LARGO)+LARGO)%LARGO;for(const q of P.atajos)if(m>q.s0&&m<q.s0+12&&(y.x-q.x)*q.l>0){const v=q.id+Math.floor(y.s/LARGO);if(this.atV!==v){this.atV=v;this.ev.push(['atajo',y])}}}
   if(this.fin&&(this.finT-=dt)<=0)this.fase='listo'}
+ /* ritmo de carrera: quien va solo adelante guarda fuerza y quien se quedó atrás aprieta. Poquito, de a poco, sin saltos y nunca con más motor que la persona */
+ ritmo(c,dt){const A=this.L.ri;if(!A)return;if(c.gb==null)c.gb=c.gas;const q=Math.min(1,c.gb+clamp((this.yo.s-c.s)/80,-1,1)*A);c.gas+=clamp(q-c.gas,-.02*dt,.02*dt)}
  /* nadie maneja: si en cinco segundos no se mueve el volante, el vehículo afloja; en cuanto se mueve, vuelve la fuerza. La carrera no se pasa sola */
  suelto(c,x,dt){if(Math.abs(x-(c.qx||0))>.06){c.qx=x;c.qt=0}else c.qt=(c.qt||0)+dt;const q=c.qt>5?1:0;if(q&&!c.qd)this.ev.push(['suelto']);c.qd=q;c.gas=clamp((c.gas??1)+(q?-.12:.8)*dt,this.sg_??.8,1)}
  /* vueltas y meta. Primero se anotan todos los que cruzaron en este cuadro, al centésimo; después se dan los puestos */
@@ -115,11 +117,11 @@ export class GP{
  anima(c,I){if(I.dfr==null)return true;const k=Math.floor(c.s/45);if(I.dk!==k){I.dk=k;I.da=this.R()<I.dfr}return I.da}
  /* cuándo le conviene usarlo. Contra la persona, los rivales se turnan: una amenaza cada tantos segundos, según la carrera */
  quiere(c,I){const k=c.it,y=this.yo,P=this.P,per=I.usa<-9,li=o=>o!==y||c===y||this.t-this.am>this.L.tira,mar=o=>{if(o===y&&c!==y)this.am=this.t;return true};
-  if(this.t<4)return false;if(k==='cafe')return Math.abs(I.kf||0)<.012&&!c.dr;if(k==='jicara')return I.usa<-1.5||this.tiros.some(o=>o.ob===c||o.k==='llanta'&&c.s>o.s&&c.s-o.s<30);
+  if(this.t<4)return false;if(k==='cafe'){/* desde la segunda lo guardan para salir de las abejas, para la recta o para el final */if(this.L.ob&&this.tiros.some(o=>o.k==='abejas'&&o.ob===c&&c.s-o.s<16))return true;return Math.abs(I.kf||0)<.012&&!c.dr}if(k==='jicara')return I.usa<(this.L.ob?-7:-1.5)||this.L.ob&&this.tiros.some(o=>o.ob===c&&o.de!==c)||this.tiros.some(o=>o.ob===c||o.k==='llanta'&&c.s>o.s&&c.s-o.s<30);
   if(k==='mango'){const o=this.adelante(c,48,5);return o?li(o)&&mar(o):per}
   if(k==='llanta'){const o=this.adelante(c,38,6);return o?li(o)&&mar(o):per}
   if(k==='cascara'){const o=this.C.find(e=>e!==c&&c.s-e.s>(e===y?31:15)&&c.s-e.s<(e===y?46:34)&&Math.abs(e.x-c.x)<4);return o?li(o)&&mar(o):per}
-  if(k==='lodo'){const A=this.C.filter(o=>o!==c&&!o.fin&&o.s>c.s&&o.s-c.s<140).sort((a,b)=>a.s-b.s).slice(0,3);if(!A.length)return false;return A.includes(y)?li(y)&&mar(y):true}
+  if(k==='lodo'){const A=this.C.filter(o=>o!==c&&!o.fin&&o.s>c.s&&o.s-c.s<140).sort((a,b)=>a.s-b.s).slice(0,3);if(!A.length||this.L.ob&&A.length<2&&I.usa>-5)return false;return A.includes(y)?li(y)&&mar(y):true}
   if(k==='abejas'){const o=this.V.find(q=>!q.fin);if(!o||o===c)return per;return li(o)&&mar(o)}return per}
 }
 /* se reutiliza tal cual lo ya probado en la calle */for(const m of['suma','rompe','mezcla','nuevo','golpe','mueve','pared','cae'])GP.prototype[m]=Juego.prototype[m];
