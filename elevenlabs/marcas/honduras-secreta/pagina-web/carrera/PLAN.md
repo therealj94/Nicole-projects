@@ -61,3 +61,32 @@ Rutas: código `borrador/js/carrera*.js`, `borrador/css/carrera.css`; modelos `b
 
 ## Estilo definitivo (aprobado por la usuaria, 31 dic 2026)
 "Si, así se debe ver el juego", sobre `muestras/4_estilo_en_movimiento.mp4`. Los modelos 3D en tiempo real (`m3d/fichas/`) quedaron rechazados por poco realistas. Método en prueba: fotos por posición sobre geometría simple, vehículos como láminas en muchos ángulos. No se produce la pista completa hasta que el tramo jugable llegue a esa vara.
+
+# V2 · GRAN PREMIO CATRACHO (manda sobre todo lo anterior que contradiga)
+La usuaria jugó la v111 en su teléfono: "Súper sencillo y se siente estoy dando vueltas el mercado y rápido los saca, no se siente una carrera, falta lugares y inicio como Mario Kart, el mercado todo pegado no se sabe cómo va todo. Está bien empezar pero no es lo que busco es hacer una pista bien hecha y carrera se sienta. Los regalos no sé qué hacen, tiene que ser como Mario Kart, tira cosas o acelera o cosas así".
+
+## Qué cambia
+1. **Carrera de verdad:** 8 corredores, circuito cerrado, 3 vueltas, meta, podio y tiempos. Nadie sale a media carrera. Se acaba "cada 8 segundos".
+2. **Un circuito que pasa por varios lugares** (~1200 m por vuelta, ~45 s; carrera de ~2:15):
+   salida en plaza colonial con arco y gente de fondo → mercado abierto → cuesta y cafetal → puente sobre la quebrada y selva → playa con agua que salpica → calle empedrada con túnel → recta de meta. Cada zona se reconoce en 1 segundo (color, sonido, obstáculo propio).
+3. **Pista ancha y legible:** 14 a 18 m, orillas claras, flechas en curvas, horizonte y siguiente curva siempre visibles, rectas para rebasar, curvas para derrapar, saltos, 2 atajos con riesgo.
+4. **Inicio con emoción:** toma corta de la pista y los corredores (se salta con un toque), parrilla de salida, 3-2-1-¡YA! con semáforo propio y arranque turbo si se toca a tiempo.
+5. **Se sabe cómo va todo:** mapita con los 8, posición grande, vuelta 1/3, "¡Última vuelta!" con música más rápida, nombre y cara de quien te pasa.
+6. **Cajas sorpresa que se entienden:** ruleta con dibujo grande y UN botón grande con dibujo + verbo.
+   | Objeto | Verbo | Qué hace |
+   |---|---|---|
+   | Café catracho | ACELERAR | turbo 2 s |
+   | Mango | TIRAR | sale adelante y hace girar al primero que toca |
+   | Llanta | RODAR | rueda y rebota por la pista |
+   | Cáscara de guineo | SOLTAR | queda atrás |
+   | Jícara | PROTEGER | escudo, un golpe |
+   | Lodo | SALPICAR | ensucia la vista de los que van adelante |
+   | Abejas | MANDAR | persiguen al primer lugar (solo a los de atrás) |
+   La primera vez, cada objeto se explica con una tarjeta animada de 1 s y voz. Se ve salir, viajar y pegar, con sonido y aviso "¡Le diste a Kevin!". Los rivales también tiran, y se avisa con flecha y sonido para poder esquivar.
+7. **El reto que engancha, sin sacar gente a media carrera: la Copa.** Para pasar a la siguiente carrera hay que quedar entre los primeros 4, luego 3, luego 2, luego ganar. Cada carrera cambia hora, clima, obstáculos y nivel de rivales. Récord = carreras pasadas seguidas; además, mejor tiempo de vuelta y fantasma.
+
+## Técnica V2 (a probar primero)
+El método de fotos por posición obliga a pasillo angosto, sin atajos, con humo y peso alto. Propuesta: **suelo 3D real** con texturas de foto (adoquín mojado, tierra, arena, madera, agua) + **entorno con recortes fotorrealistas** (puestos, ollas, matas, casas, palmeras) en su lugar real dentro del espacio, los grandes con varios ángulos + **panorama de foto** al fondo + sombras y bruma. Los vehículos ya son láminas y se conservan. Da ancho libre, atajos, vuelta sin costura y piezas que se repiten con poco peso.
+Vara visual: `muestras/4_estilo_en_movimiento.mp4`. Si no llega, se dice antes de producir.
+Rechazado: modelos 3D con acabado de plástico (`m3d/fichas/`).
+Nada de Mario Kart: ni nombres, ni formas, ni sonidos, ni objetos suyos.
