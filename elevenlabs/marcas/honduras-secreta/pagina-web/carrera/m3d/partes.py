@@ -84,12 +84,16 @@ def publica(nom, M, mats=None, pil=None, extras=(), W=2048, H=1360, texs=None, l
     for niv, mall, lados in ((nom, {k: remap(m, uvf) for k, m in M.reduce(pleno).items()} if pleno else M.saca(uvf=uvf), (W, W//2, W//4)), (nom+'_lod1', {k: remap(m, uvf) for k, m in M.reduce(lod or .3).items()}, (W//2, W//4, W//4))):
         es1 = niv.endswith('_lod1'); parts = []; pad = dict(M.pad)
         for n, d in cor.items(): mall[n].v = list(np.array(mall[n].v)-d)
+        if es1 and 'piloto' in mall and not pil:                       # rival: cuerpo y piloto en una sola malla
+            a, b = mall['cuerpo'], mall.pop('piloto'); q = Mesh()
+            for m in (a, b): q.add(np.array(m.v), np.array(m.uv), np.array(m.f), 'cuerpo', n=np.array(m.n))
+            mall['cuerpo'] = q
         for n in (orden or list(mall)):
             if n in mall: m = mall[n]; parts.append((n, m, 0, M.piv.get(n, V(0, 0, 0))))
         for n, (b, esp) in ruedas.items(): m = mall[b]; q = Mesh(); s = V(-1, 1, 1) if esp else V(1, 1, 1); d = M.piv[n]-M.piv[b]*s; q.add(np.array(m.v)*s+d, m.uv, np.array(m.f)[:, ::-1] if esp else m.f, n, n=np.array(m.n)*s); parts.append((n, q, 0, M.piv[n]))
         for n, m in ((pil[1] if es1 else pil[0]) if pil else {}).items(): parts.append((n, m, 0, M.piv.get(n, V(0, 0, 0))))
         for e in extras:
             if not es1 or e[0] not in sinlod: parts.append(e)
-        ims = [img(A['color'], calidad[0], (lados[0],)*2), img(A['normal'], calidad[1], (lados[1],)*2), img(A['orm'], calidad[2], (lados[2],)*2)]; pad = {k: v for k, v in pad.items() if k in [p[0] for p in parts]}
+        ims = [img(A['color'], calidad[0], (lados[0],)*2), img(A['normal'], calidad[1], (lados[1],)*2), img(A['orm'], calidad[2], (lados[2],)*2)]; ns_ = [p[0] for p in parts]; pad = {k: v if v in ns_ else 'cuerpo' for k, v in pad.items() if k in ns_}
         res[niv] = glb(os.path.join(TMP, niv+'.glb'), parts, ims, mats=mats or [material(nom)], padres=pad or None); res[niv]['nodos'] = {p[0]: len(p[1].f) for p in parts}; print(niv, res[niv])
     json.dump(res, open(os.path.join(TMP, nom+'.json'), 'w')); return res
