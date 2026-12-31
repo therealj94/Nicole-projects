@@ -2,17 +2,17 @@
 profundidad y NO se vuelve a inventar; el modelo solo pinta lo nuevo (suelo y orillas cercanas). Asi la misma piedra es la misma en todas.
 python3 encadena.py final n foto.jpg    -> guarda F/fNNN.png (foto final de la posicion n)
 python3 encadena.py mezcla n salida.jpg -> imagen de partida para n: lo reproyectado + render donde falta
-Q=1.5 trabaja a 1536x1920 (la foto trae ese detalle; el mosaico no). Carpeta: prof.png (mosaico 5x3 de z en 24 bits a media resolucion), base.jpg (mosaico 5x3 de renders 1024x1280), camaras.json"""
+Q=1.5 trabaja a 1536x1920 (la foto trae ese detalle; el mosaico no). Carpeta: prof.png (mosaico de 7 columnas de z en 24 bits a media resolucion), base.jpg (mosaico de 7 columnas de renders 1024x1280), camaras.json"""
 import sys, json, os, numpy as np
 from PIL import Image, ImageFilter
-Image.MAX_IMAGE_PIXELS = None; Q = float(os.environ.get('Q', 1)); W, H = int(1024*Q), int(1280*Q); F = 608*Q/np.tan(np.radians(40)); C = json.load(open('camaras.json')); N = [6+2*i for i in range(len(C))]; os.makedirs('F', exist_ok=True); ix = N.index
+Image.MAX_IMAGE_PIXELS = None; Q = float(os.environ.get('Q', 1)); W, H = int(1024*Q), int(1280*Q); F = 608*Q/np.tan(np.radians(40)); C = json.load(open('camaras.json')); N = [round(c['s']/4) for c in C]; K7 = 7; os.makedirs('F', exist_ok=True); ix = N.index
 _d = np.asarray(Image.open('prof.png').convert('RGB')).astype(np.float64); _b = None
 def Z(n):
-    i = ix(n); a = _d[(i//5)*640:(i//5+1)*640, (i % 5)*512:(i % 5+1)*512]; z = (a[..., 0]+a[..., 1]/255+a[..., 2]/65025)/255*167; z[z > 166.9] = 1e4; z = z.repeat(2, 0).repeat(2, 1); return z if Q == 1 else z[((np.arange(H)+.5)/Q).astype(int)][:, ((np.arange(W)+.5)/Q).astype(int)]
+    i = ix(n); a = _d[(i//K7)*640:(i//K7+1)*640, (i % K7)*512:(i % K7+1)*512]; z = (a[..., 0]+a[..., 1]/255+a[..., 2]/65025)/255*167; z[z > 166.9] = 1e4; z = z.repeat(2, 0).repeat(2, 1); return z if Q == 1 else z[((np.arange(H)+.5)/Q).astype(int)][:, ((np.arange(W)+.5)/Q).astype(int)]
 def base(n):
     global _b
     if _b is None: _b = Image.open('base.jpg').convert('RGB')
-    i = ix(n); return np.asarray(_b.crop(((i % 5)*1024, (i//5)*1280, (i % 5+1)*1024, (i//5+1)*1280)).resize((W, H))).astype(np.float32)
+    i = ix(n); return np.asarray(_b.crop(((i % K7)*1024, (i//K7)*1280, (i % K7+1)*1024, (i//K7+1)*1280)).resize((W, H))).astype(np.float32)
 def R(n):
     x, y, z, w = C[ix(n)]['quat']; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
 def bl(a, r):
@@ -33,16 +33,15 @@ def lleva(I, m, n):
     x = q[..., 0]/s*F+W/2-.5; y = -q[..., 1]/s*F+H/2-.5; zm = Z(m); X = np.clip(np.rint(x), 0, W-1).astype(int); Y = np.clip(np.rint(y), 0, H-1).astype(int); zd = zm[Y, X]
     ok = (zz > .05) & (x > 6) & (x < W-7) & (y > 6) & (y < H-7) & ((np.abs(zd-zz) < .035*zz+.06) | ((z > 9e3) & (zd > 9e3))) & ~orilla(zm)[Y, X]
     k = z/s; o = bil(I, x, y); o1 = bil(bl(I, 1), x, y); t = np.clip((1/np.maximum(k, 1e-3)-1.3), 0, 1)[..., None]; return o*(1-t)+o1*t, ok
-def junta(n):
-    """lo que las fotos siguientes ya saben de la vista n"""
-    A = np.zeros((H, W, 3), np.float32); M = np.zeros((H, W), bool)
-    for m in sorted([m for m in N if m > n and os.path.exists('F/f%03d.png' % m)], reverse=True):
-        if m > n+8: continue
+def junta(n, atras=False):
+    """lo que las fotos siguientes ya saben de la vista n; con atras, también lo que vio (de más lejos) la foto anterior"""
+    A = np.zeros((H, W, 3), np.float32); M = np.zeros((H, W), bool); hay = [m for m in N if os.path.exists('F/f%03d.png' % m)]
+    for m in sorted([m for m in hay if n < m <= n+4], reverse=True)+([m for m in sorted(hay, reverse=True) if n-2 <= m < n][:1] if atras else []):
         o, ok = lleva(np.asarray(Image.open('F/f%03d.png' % m).convert('RGB')).astype(np.float32), m, n); q = ok & ~M; A[q] = o[q]; M |= ok
     M &= ~orilla(Z(n), 2); g = np.asarray(Image.fromarray((M*255).astype(np.uint8)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MedianFilter(9))) > 0; return A, g & M
 def suave(M, r): return np.asarray(Image.fromarray((M*255).astype(np.uint8)).filter(ImageFilter.MinFilter(2*(r//2)+1)).filter(ImageFilter.GaussianBlur(r/2.5))).astype(np.float32)[..., None]/255*M[..., None]
 if sys.argv[1] == 'mezcla':
-    n = int(sys.argv[2]); A, M = junta(n); b = base(n); w = suave(M, 8)
+    n = int(sys.argv[2]); A, M = junta(n, True); b = base(n); w = suave(M, 8)
     if M.any():                                                       # acerca el render al color de la foto, para que el salto no confunda
         f = M & (Z(n) < 40); mb, sb, ma, sa = b[f].mean(0), b[f].std(0), A[f].mean(0), A[f].std(0); b = np.clip((b-mb)*np.clip(sa/sb, .7, 1.5)+ma, 0, 255)
     Image.fromarray(np.clip(A*w+b*(1-w), 0, 255).astype(np.uint8)).save(sys.argv[3], quality=95); print(n, 'reproyectado %.0f%%' % (M.mean()*100))

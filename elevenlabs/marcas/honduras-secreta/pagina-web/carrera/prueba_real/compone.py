@@ -31,8 +31,11 @@ def fondo(i):
         zf = Zf(n); zd = cv2.remap(zf, (x+.5)/1.5-.5, (y+.5)/1.5-.5, cv2.INTER_LINEAR, borderValue=0); b = np.minimum(np.minimum(x, PW-1-x), np.minimum(y, PH-1-y))/60
         ok = (zz > .05)*np.clip(b, 0, 1)*np.clip(1.5-np.abs(zd-zz)/(.03*zz+.05)*1., 0, 1); ok = np.where((z > 9e3), (zd > 5e3)*np.clip(b, 0, 1), ok)
         w = ok/(.15+abs(n-s))**2*(1 if n <= s else .35); w = cv2.GaussianBlur(w.astype(np.float32), (0, 0), 1.2)*(ok > 0); A += cv2.remap(I, x, y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)*w[..., None]; S += w
-    hueco = S < 1e-4; A /= np.maximum(S, 1e-4)[..., None]; A = np.clip(A, 0, 255)
-    if hueco.any(): A = cv2.inpaint(A.astype(np.uint8), hueco.astype(np.uint8), 4, cv2.INPAINT_TELEA).astype(np.float32) if hueco.mean() < .2 else A
+    # donde ninguna foto llega se ve la textura del plano 3D, llevada al color de las fotos
+    B = cv2.remap(cv2.imread(PR+'/%04d.jpg' % i).astype(np.float32), px, py, cv2.INTER_CUBIC); c_ = np.clip(S/.15, 0, 1); hueco = S < 1e-3; A /= np.maximum(S, 1e-4)[..., None]; A = np.clip(A, 0, 255)
+    m = (c_ > .9) & (z < 30) & (v > H*.45); 
+    if m.sum() > 999: B = np.clip((B-B[m].mean(0))*np.clip(A[m].std(0)/B[m].std(0), .7, 1.5)+A[m].mean(0), 0, 255)
+    c_ = cv2.GaussianBlur(cv2.erode(c_.astype(np.float32), np.ones((3, 3))), (0, 0), 1.5)[..., None]; A = A*c_+B*(1-c_)
     return A, z, P, R, o, hueco.mean()
 _z = {}
 def Zf(n):
@@ -54,6 +57,12 @@ def pinta(A, z, l, ce, esc, giro, x, y, zv, luz):
 def sombra(P, ctr, lat, ad, up, w, l, h, sol):                          # contacto (bajo el chasis) + arrojada, según el sol de frente
     d = P-ctr; a, b, n = d@lat, d@ad, d@up; suelo = np.exp(-(n/.12)**2); q = np.maximum(np.abs(a)/w, np.abs(b)/l); k = .95*np.clip(1.22-q, 0, .40)/.40*np.exp(-h*1.6)
     a2, b2 = a-sol[0]*.7-h*sol[0], b-sol[1]*.9-h*sol[1]; q2 = np.sqrt((a2/(w*1.15))**2+(b2/(l*1.35))**2); return np.clip(np.maximum(k, .62*np.clip((1.25-q2)/(.45+h*.4), 0, 1)*np.exp(-h*.35)), 0, .9)*suelo
+def moja(A, z, P, o, R, sc):
+    """piedra mojada: más oscura y gris, y brillo del cielo que crece al ras; las juntas (oscuras) no brillan. Va igual en un shader"""
+    dx = np.gradient(P, axis=1); dy = np.gradient(P, axis=0); N = np.cross(dy, dx); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); N = np.abs(N[..., 1]); vi = P-o; d = np.linalg.norm(vi, axis=2)
+    pi = np.clip((N-.90)/.06, 0, 1)*(vi[..., 1] < -.9-0*z)*(z < 60); pi = cv2.GaussianBlur(pi.astype(np.float32), (0, 0), 2)[..., None]; g = A@np.array([.114, .587, .299], np.float32); fr = (1-np.clip(-vi[..., 1]/d, 0, 1))**4
+    t = cv2.GaussianBlur(g, (0, 0), 3); re = np.clip((t-55)/70, 0, 1); so = np.exp(-(((u-W*.42)/(W*.34))**2)); luz = (18+215*fr*(.45+.75*so))*re+np.clip(g-t, 0, 60)*.9*re
+    M = (A*.42+g[..., None]*np.array([.21, .19, .18], np.float32))*.92+luz[..., None]*np.array([.80, .93, 1.0], np.float32)*.62; return A*(1-pi*.85)+M*pi*.85
 sm = lambda a, b, x: (lambda t: t*t*(3-2*t))(np.clip((x-a)/(b-a), 0, 1))
 XC = lambda s: 1.2-2.6*sm(38, 52, s)+2.8*sm(62, 84, s)-1.4*sm(98, 114, s)                       # Colmillín: esquiva, rebasa por fuera y se centra para la rampa
 SK = lambda sp: sp+11-15.5*sm(40, 104, sp)                                                        # Kevin: empieza 11 m adelante y queda atrás
@@ -82,9 +91,12 @@ def agua(A, R, o, s0, X, tro, sem):                                       # salp
             a, b = (proy(pista(*k)[0], R, o) for k in p)
             if a[2] < .8: continue
             cv2.line(al, tuple(int(k*8) for k in a[:2]), tuple(int(k*8) for k in b[:2]), float(r.uniform(.12, .5)*(1-e/10)), max(1, int(r.uniform(.003, .012)*F/a[2])), cv2.LINE_AA, 3)
+        for t in tro:
+            x, y, zz = proy(pista(s-.5-e*.18, X(s)+t*1.12, .10+.05*e)[0], R, o)
+            if zz > 1: rr = (.10+.045*e)*F/zz; al = np.maximum(al, .30*(1-e/9)*np.exp(-(((u-x)/rr)**2+((v-y)/(rr*.8))**2)).astype(np.float32)*(.75+.25*r.uniform()))
     al = cv2.GaussianBlur(al, (0, 0), .8)[..., None]; return A*(1-al)+np.array([205, 226, 244], np.float32)*al
 def corre(i):
-    c = CAM[i]; sc = c['s']; sp = sc+6.2; A, z, P, R, o, hu = fondo(i); sk = SK(sp); V = []
+    c = CAM[i]; sc = c['s']; sp = sc+6.2; A, z, P, R, o, hu = fondo(i); A = moja(A, z, P, o, R, sc); sk = SK(sp); V = []
     for id_, s, X, dim, tro in (('col', sp, XC, (.62, 1.05), (-.55, .55)), ('kev', sk, XK, (.20, .85), (0.,))):
         h = alto(s); x = X(s); G, lat, ad, up = pista(s, x); dx = (X(s+.4)-X(s-.4))/.8; dire = ad+lat*dx*1.7; dire /= np.linalg.norm(dire); ce = G+up*(h+.86); X2, Y2, zv = proy(ce, R, o)
         if zv < 1.2: continue
