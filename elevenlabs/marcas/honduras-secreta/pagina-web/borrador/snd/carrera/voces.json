@@ -33,7 +33,8 @@
   "dur_es": 2.2,
   "en": "salida_4_en.mp3",
   "t_en": "Last one is out. Let's go!",
-  "dur_en": 2.14
+  "dur_en": 2.14,
+  "uso": "v1"
  },
  "rebasa_1": {
   "q": "colmillin",
@@ -51,7 +52,8 @@
   "dur_es": 1.38,
   "en": "rebasa_2_en.mp3",
   "t_en": "One less in front!",
-  "dur_en": 1.26
+  "dur_en": 1.26,
+  "uso": "v1"
  },
  "rebasa_3": {
   "q": "colmillin",
@@ -222,7 +224,8 @@
   "dur_es": 1.72,
   "en": "ultimo_3_en.mp3",
   "t_en": "They're kicking us out!",
-  "dur_en": 1.29
+  "dur_en": 1.29,
+  "uso": "v1"
  },
  "fuera_rival_1": {
   "q": "colmillin",
@@ -231,7 +234,8 @@
   "dur_es": 0.67,
   "en": "fuera_rival_1_en.mp3",
   "t_en": "One down!",
-  "dur_en": 0.99
+  "dur_en": 0.99,
+  "uso": "v1"
  },
  "fuera_rival_2": {
   "q": "colmillin",
@@ -240,7 +244,8 @@
   "dur_es": 1.22,
   "en": "fuera_rival_2_en.mp3",
   "t_en": "Left behind!",
-  "dur_en": 1.29
+  "dur_en": 1.29,
+  "uso": "v1"
  },
  "fuera_rival_3": {
   "q": "colmillin",
@@ -249,7 +254,8 @@
   "dur_es": 1.39,
   "en": "fuera_rival_3_en.mp3",
   "t_en": "And we're still here!",
-  "dur_en": 1.66
+  "dur_en": 1.66,
+  "uso": "v1"
  },
  "fuera_rival_4": {
   "q": "colmillin",
@@ -258,7 +264,8 @@
   "dur_es": 0.95,
   "en": "fuera_rival_4_en.mp3",
   "t_en": "That was close!",
-  "dur_en": 1.42
+  "dur_en": 1.42,
+  "uso": "v1"
  },
  "ronda_1": {
   "q": "colmillin",
@@ -267,7 +274,8 @@
   "dur_es": 2.16,
   "en": "ronda_1_en.mp3",
   "t_en": "New round! Here come more.",
-  "dur_en": 2.15
+  "dur_en": 2.15,
+  "uso": "v1"
  },
  "ronda_2": {
   "q": "colmillin",
@@ -276,7 +284,8 @@
   "dur_es": 2.06,
   "en": "ronda_2_en.mp3",
   "t_en": "These ones are tougher.",
-  "dur_en": 1.73
+  "dur_en": 1.73,
+  "uso": "v1"
  },
  "ronda_3": {
   "q": "colmillin",
@@ -285,7 +294,8 @@
   "dur_es": 2.08,
   "en": "ronda_3_en.mp3",
   "t_en": "Faster, it's getting good!",
-  "dur_en": 2.13
+  "dur_en": 2.13,
+  "uso": "v1"
  },
  "ronda_4": {
   "q": "colmillin",
@@ -294,7 +304,8 @@
   "dur_es": 1.94,
   "en": "ronda_4_en.mp3",
   "t_en": "Thought that was all?",
-  "dur_en": 1.16
+  "dur_en": 1.16,
+  "uso": "v1"
  },
  "lluvia_1": {
   "q": "colmillin",
@@ -465,7 +476,8 @@
   "dur_es": 2.23,
   "en": "guazalo_fuera_1_en.mp3",
   "t_en": "I faint… elegantly.",
-  "dur_en": 2.09
+  "dur_en": 2.09,
+  "uso": "v1"
  },
  "kevin_salida_1": {
   "q": "kevin",
@@ -519,7 +531,8 @@
   "dur_es": 1.0,
   "en": "kevin_fuera_1_en.mp3",
   "t_en": "Good game!",
-  "dur_en": 0.9
+  "dur_en": 0.9,
+  "uso": "v1"
  },
  "camila_salida_1": {
   "q": "camila",
@@ -573,7 +586,8 @@
   "dur_es": 1.38,
   "en": "camila_fuera_1_en.mp3",
   "t_en": "Next one's mine!",
-  "dur_en": 1.42
+  "dur_en": 1.42,
+  "uso": "v1"
  },
  "lucia_salida_1": {
   "q": "lucia",
@@ -627,7 +641,8 @@
   "dur_es": 0.99,
   "en": "lucia_fuera_1_en.mp3",
   "t_en": "Can we go again?",
-  "dur_en": 1.23
+  "dur_en": 1.23,
+  "uso": "v1"
  },
  "apawsa_salida_1": {
   "q": "apawsa",
@@ -681,7 +696,8 @@
   "dur_es": 0.87,
   "en": "apawsa_fuera_1_en.mp3",
   "t_en": "I'll be back tomorrow.",
-  "dur_en": 1.6
+  "dur_en": 1.6,
+  "uso": "v1"
  },
  "dulce_salida_1": {
   "q": "dulce",
@@ -735,7 +751,8 @@
   "dur_es": 1.6,
   "en": "dulce_fuera_1_en.mp3",
   "t_en": "Moski says one more.",
-  "dur_en": 1.61
+  "dur_en": 1.61,
+  "uso": "v1"
  },
  "beto_salida_1": {
   "q": "beto",
@@ -789,6 +806,682 @@
   "dur_es": 1.1,
   "en": "beto_fuera_1_en.mp3",
   "t_en": "I'm off for tortillas!",
+  "dur_en": 1.6,
+  "uso": "v1"
+ },
+ "presenta_1": {
+  "q": "colmillin",
+  "es": "presenta_1_es.mp3",
+  "t_es": "¡Bienvenidos al Gran Premio Catracho! Ocho corredores, tres vueltas ¡y una sola meta!",
+  "dur_es": 6.41,
+  "en": "presenta_1_en.mp3",
+  "t_en": "Welcome to the Catracho Grand Prix! Eight racers, three laps, and one finish line!",
+  "dur_en": 5.91
+ },
+ "presenta_2": {
+  "q": "colmillin",
+  "es": "presenta_2_es.mp3",
+  "t_es": "Plaza, mercado, café, selva y playa: ¡todo eso en una sola vuelta!",
+  "dur_es": 5.38,
+  "en": "presenta_2_en.mp3",
+  "t_en": "Town square, market, coffee hills, jungle and beach, all in a single lap!",
+  "dur_en": 5.21
+ },
+ "presenta_3": {
+  "q": "colmillin",
+  "es": "presenta_3_es.mp3",
+  "t_es": "¡Otra carrera! Y estos ya le agarraron el gusto a ganar.",
+  "dur_es": 3.85,
+  "en": "presenta_3_en.mp3",
+  "t_en": "Another race! And these folks have gotten a taste for winning.",
+  "dur_en": 3.87
+ },
+ "objetivo_4": {
+  "q": "colmillin",
+  "es": "objetivo_4_es.mp3",
+  "t_es": "Para pasar, llegá entre los primeros cuatro.",
+  "dur_es": 2.8,
+  "en": "objetivo_4_en.mp3",
+  "t_en": "Finish in the top four to move on.",
+  "dur_en": 2.07
+ },
+ "objetivo_3": {
+  "q": "colmillin",
+  "es": "objetivo_3_es.mp3",
+  "t_es": "Hoy pasan solo los primeros tres.",
+  "dur_es": 2.29,
+  "en": "objetivo_3_en.mp3",
+  "t_en": "Only the top three move on today.",
+  "dur_en": 2.26
+ },
+ "objetivo_2": {
+  "q": "colmillin",
+  "es": "objetivo_2_es.mp3",
+  "t_es": "Hoy pasan solo dos. ¡Con todo!",
+  "dur_es": 2.32,
+  "en": "objetivo_2_en.mp3",
+  "t_en": "Only two move on today. Give it your all!",
+  "dur_en": 2.85
+ },
+ "objetivo_1": {
+  "q": "colmillin",
+  "es": "objetivo_1_es.mp3",
+  "t_es": "Hoy solo sirve ganar.",
+  "dur_es": 2.15,
+  "en": "objetivo_1_en.mp3",
+  "t_en": "Today, only first place counts.",
+  "dur_en": 2.59
+ },
+ "cuenta_3": {
+  "q": "colmillin",
+  "es": "cuenta_3_es.mp3",
+  "t_es": "¡Tres!",
+  "dur_es": 0.77,
+  "en": "cuenta_3_en.mp3",
+  "t_en": "Three!",
+  "dur_en": 0.8
+ },
+ "cuenta_2": {
+  "q": "colmillin",
+  "es": "cuenta_2_es.mp3",
+  "t_es": "¡Dos!",
+  "dur_es": 0.89,
+  "en": "cuenta_2_en.mp3",
+  "t_en": "Two!",
+  "dur_en": 0.79
+ },
+ "cuenta_1": {
+  "q": "colmillin",
+  "es": "cuenta_1_es.mp3",
+  "t_es": "¡Uno!",
+  "dur_es": 0.66,
+  "en": "cuenta_1_en.mp3",
+  "t_en": "One!",
+  "dur_en": 0.81
+ },
+ "cuenta_ya": {
+  "q": "colmillin",
+  "es": "cuenta_ya_es.mp3",
+  "t_es": "¡Ya!",
+  "dur_es": 0.98,
+  "en": "cuenta_ya_en.mp3",
+  "t_en": "Go!",
+  "dur_en": 1.01
+ },
+ "arranque_bien_1": {
+  "q": "colmillin",
+  "es": "arranque_bien_1_es.mp3",
+  "t_es": "¡Eso es salir!",
+  "dur_es": 1.47,
+  "en": "arranque_bien_1_en.mp3",
+  "t_en": "What a start!",
+  "dur_en": 1.42
+ },
+ "arranque_bien_2": {
+  "q": "colmillin",
+  "es": "arranque_bien_2_es.mp3",
+  "t_es": "¡Salimos disparados!",
+  "dur_es": 1.84,
+  "en": "arranque_bien_2_en.mp3",
+  "t_en": "We shot right out!",
+  "dur_en": 1.56
+ },
+ "arranque_mal_1": {
+  "q": "colmillin",
+  "es": "arranque_mal_1_es.mp3",
+  "t_es": "¡Muy rápido! Se ahogó.",
+  "dur_es": 2.19,
+  "en": "arranque_mal_1_en.mp3",
+  "t_en": "Too soon! It stalled.",
+  "dur_en": 2.29
+ },
+ "arranque_mal_2": {
+  "q": "colmillin",
+  "es": "arranque_mal_2_es.mp3",
+  "t_es": "¡Despacio! Patinamos.",
+  "dur_es": 1.8,
+  "en": "arranque_mal_2_en.mp3",
+  "t_en": "Oops, wheels spun!",
+  "dur_en": 1.7
+ },
+ "explica_cafe": {
+  "q": "colmillin",
+  "es": "explica_cafe_es.mp3",
+  "t_es": "¡Café! ¡A volar!",
+  "dur_es": 1.51,
+  "en": "explica_cafe_en.mp3",
+  "t_en": "Coffee! Speed boost!",
+  "dur_en": 1.78
+ },
+ "explica_mango": {
+  "q": "colmillin",
+  "es": "explica_mango_es.mp3",
+  "t_es": "¡Mango! Al que va adelante.",
+  "dur_es": 1.94,
+  "en": "explica_mango_en.mp3",
+  "t_en": "Mango! Hit the one ahead.",
+  "dur_en": 1.94
+ },
+ "explica_llanta": {
+  "q": "colmillin",
+  "es": "explica_llanta_es.mp3",
+  "t_es": "¡Llanta! ¡Rueda y pega!",
+  "dur_es": 1.95,
+  "en": "explica_llanta_en.mp3",
+  "t_en": "A tire! It bounces.",
+  "dur_en": 1.95
+ },
+ "explica_cascara": {
+  "q": "colmillin",
+  "es": "explica_cascara_es.mp3",
+  "t_es": "¡Cáscara! ¡Que resbalen!",
+  "dur_es": 1.94,
+  "en": "explica_cascara_en.mp3",
+  "t_en": "Peel! Make them slip.",
+  "dur_en": 1.96
+ },
+ "explica_jicara": {
+  "q": "colmillin",
+  "es": "explica_jicara_es.mp3",
+  "t_es": "¡Jícara! Te cuida de un golpe.",
+  "dur_es": 1.85,
+  "en": "explica_jicara_en.mp3",
+  "t_en": "Gourd! Blocks one hit.",
+  "dur_en": 1.77
+ },
+ "explica_lodo": {
+  "q": "colmillin",
+  "es": "explica_lodo_es.mp3",
+  "t_es": "¡Lodo! ¡Que no vean!",
+  "dur_es": 1.95,
+  "en": "explica_lodo_en.mp3",
+  "t_en": "Mud! They can't see!",
+  "dur_en": 1.95
+ },
+ "explica_abejas": {
+  "q": "colmillin",
+  "es": "explica_abejas_es.mp3",
+  "t_es": "¡Abejas! ¡Al primero!",
+  "dur_es": 1.95,
+  "en": "explica_abejas_en.mp3",
+  "t_en": "Bees! Get the leader!",
+  "dur_en": 1.87
+ },
+ "vuelta2_1": {
+  "q": "colmillin",
+  "es": "vuelta2_1_es.mp3",
+  "t_es": "¡Segunda vuelta!",
+  "dur_es": 1.5,
+  "en": "vuelta2_1_en.mp3",
+  "t_en": "Second lap!",
+  "dur_en": 1.15
+ },
+ "vuelta2_2": {
+  "q": "colmillin",
+  "es": "vuelta2_2_es.mp3",
+  "t_es": "¡Una menos! Faltan dos.",
+  "dur_es": 2.02,
+  "en": "vuelta2_2_en.mp3",
+  "t_en": "One down! Two to go.",
+  "dur_en": 1.97
+ },
+ "ultima_vuelta_1": {
+  "q": "colmillin",
+  "es": "ultima_vuelta_1_es.mp3",
+  "t_es": "¡Última vuelta!",
+  "dur_es": 1.46,
+  "en": "ultima_vuelta_1_en.mp3",
+  "t_en": "Final lap!",
+  "dur_en": 1.28
+ },
+ "ultima_vuelta_2": {
+  "q": "colmillin",
+  "es": "ultima_vuelta_2_es.mp3",
+  "t_es": "¡Última vuelta! ¡Ahora o nunca!",
+  "dur_es": 2.59,
+  "en": "ultima_vuelta_2_en.mp3",
+  "t_en": "Final lap! Now or never!",
+  "dur_en": 2.33
+ },
+ "meta_1": {
+  "q": "colmillin",
+  "es": "meta_1_es.mp3",
+  "t_es": "¡Meta!",
+  "dur_es": 1.12,
+  "en": "meta_1_en.mp3",
+  "t_en": "Finish!",
+  "dur_en": 0.97
+ },
+ "meta_2": {
+  "q": "colmillin",
+  "es": "meta_2_es.mp3",
+  "t_es": "¡Cruzamos la meta!",
+  "dur_es": 1.53,
+  "en": "meta_2_en.mp3",
+  "t_en": "We crossed the line!",
+  "dur_en": 1.57
+ },
+ "podio_1": {
+  "q": "colmillin",
+  "es": "podio_1_es.mp3",
+  "t_es": "¡Primer lugar! ¡Esta carrera es tuya!",
+  "dur_es": 2.81,
+  "en": "podio_1_en.mp3",
+  "t_en": "First place! This race is yours!",
+  "dur_en": 2.73
+ },
+ "podio_2": {
+  "q": "colmillin",
+  "es": "podio_2_es.mp3",
+  "t_es": "¡Segundo lugar! ¡Qué carrerón!",
+  "dur_es": 2.65,
+  "en": "podio_2_en.mp3",
+  "t_en": "Second place! What a race!",
+  "dur_en": 2.71
+ },
+ "podio_3": {
+  "q": "colmillin",
+  "es": "podio_3_es.mp3",
+  "t_es": "¡Tercer lugar! ¡Al podio!",
+  "dur_es": 2.25,
+  "en": "podio_3_en.mp3",
+  "t_en": "Third place! Onto the podium!",
+  "dur_en": 2.6
+ },
+ "pasaste_1": {
+  "q": "colmillin",
+  "es": "pasaste_1_es.mp3",
+  "t_es": "¡Pasaste! Vamos a la que sigue.",
+  "dur_es": 2.12,
+  "en": "pasaste_1_en.mp3",
+  "t_en": "You're through! On to the next one.",
+  "dur_en": 2.12
+ },
+ "pasaste_2": {
+  "q": "colmillin",
+  "es": "pasaste_2_es.mp3",
+  "t_es": "¡Adentro! La próxima viene más brava.",
+  "dur_es": 3.0,
+  "en": "pasaste_2_en.mp3",
+  "t_en": "You made it! The next one's tougher.",
+  "dur_en": 2.49
+ },
+ "pasaste_3": {
+  "q": "colmillin",
+  "es": "pasaste_3_es.mp3",
+  "t_es": "¡Seguimos en la Copa!",
+  "dur_es": 1.66,
+  "en": "pasaste_3_en.mp3",
+  "t_en": "We're still in the Cup!",
+  "dur_en": 1.36
+ },
+ "no_pasaste_1": {
+  "q": "colmillin",
+  "es": "no_pasaste_1_es.mp3",
+  "t_es": "Esta vez no alcanzó. ¿Otra?",
+  "dur_es": 2.31,
+  "en": "no_pasaste_1_en.mp3",
+  "t_en": "Not quite this time. Again?",
+  "dur_en": 2.18
+ },
+ "no_pasaste_2": {
+  "q": "colmillin",
+  "es": "no_pasaste_2_es.mp3",
+  "t_es": "¡Faltó poquito! La próxima es tuya.",
+  "dur_es": 2.6,
+  "en": "no_pasaste_2_en.mp3",
+  "t_en": "So close! The next one's yours.",
+  "dur_en": 2.43
+ },
+ "no_pasaste_3": {
+  "q": "colmillin",
+  "es": "no_pasaste_3_es.mp3",
+  "t_es": "Ya conocés la pista. ¡Otra vez!",
+  "dur_es": 2.24,
+  "en": "no_pasaste_3_en.mp3",
+  "t_en": "You know the track now. Go again!",
+  "dur_en": 2.1
+ },
+ "mejor_vuelta_1": {
+  "q": "colmillin",
+  "es": "mejor_vuelta_1_es.mp3",
+  "t_es": "¡Tu mejor vuelta!",
+  "dur_es": 1.62,
+  "en": "mejor_vuelta_1_en.mp3",
+  "t_en": "Your best lap!",
+  "dur_en": 1.58
+ },
+ "atajo_1": {
+  "q": "colmillin",
+  "es": "atajo_1_es.mp3",
+  "t_es": "¡Por el atajo!",
+  "dur_es": 1.24,
+  "en": "atajo_1_en.mp3",
+  "t_en": "Shortcut!",
+  "dur_en": 1.24
+ },
+ "te_tiran_mango": {
+  "q": "colmillin",
+  "es": "te_tiran_mango_es.mp3",
+  "t_es": "¡Te tiraron un mango!",
+  "dur_es": 1.51,
+  "en": "te_tiran_mango_en.mp3",
+  "t_en": "Somebody threw a mango!",
+  "dur_en": 1.9
+ },
+ "te_tiran_llanta": {
+  "q": "colmillin",
+  "es": "te_tiran_llanta_es.mp3",
+  "t_es": "¡Te tiraron una llanta!",
+  "dur_es": 1.44,
+  "en": "te_tiran_llanta_en.mp3",
+  "t_en": "Tire coming!",
+  "dur_en": 1.03
+ },
+ "te_tiran_cascara": {
+  "q": "colmillin",
+  "es": "te_tiran_cascara_es.mp3",
+  "t_es": "¡Era una cáscara!",
+  "dur_es": 1.6,
+  "en": "te_tiran_cascara_en.mp3",
+  "t_en": "It was a banana peel!",
+  "dur_en": 1.7
+ },
+ "te_tiran_lodo": {
+  "q": "colmillin",
+  "es": "te_tiran_lodo_es.mp3",
+  "t_es": "¡Puro lodo! No veo nada.",
+  "dur_es": 2.14,
+  "en": "te_tiran_lodo_en.mp3",
+  "t_en": "Mud! I can't see a thing.",
+  "dur_en": 2.07
+ },
+ "te_tiran_abejas": {
+  "q": "colmillin",
+  "es": "te_tiran_abejas_es.mp3",
+  "t_es": "¡Corré, que son abejas!",
+  "dur_es": 1.61,
+  "en": "te_tiran_abejas_en.mp3",
+  "t_en": "Bees! Speed up!",
+  "dur_en": 1.57
+ },
+ "te_salva_jicara": {
+  "q": "colmillin",
+  "es": "te_salva_jicara_es.mp3",
+  "t_es": "¡La jícara nos cuidó!",
+  "dur_es": 1.61,
+  "en": "te_salva_jicara_en.mp3",
+  "t_en": "The gourd saved us!",
   "dur_en": 1.6
+ },
+ "peligro_1": {
+  "q": "colmillin",
+  "es": "peligro_1_es.mp3",
+  "t_es": "¡A un lado!",
+  "dur_es": 0.8,
+  "en": "peligro_1_en.mp3",
+  "t_en": "Look out!",
+  "dur_en": 0.72
+ },
+ "peligro_2": {
+  "q": "colmillin",
+  "es": "peligro_2_es.mp3",
+  "t_es": "¡Ojo atrás!",
+  "dur_es": 0.85,
+  "en": "peligro_2_en.mp3",
+  "t_en": "Behind you!",
+  "dur_en": 0.82
+ },
+ "le_diste_guazalo": {
+  "q": "colmillin",
+  "es": "le_diste_guazalo_es.mp3",
+  "t_es": "¡Le diste a Don Guazalo!",
+  "dur_es": 1.99,
+  "en": "le_diste_guazalo_en.mp3",
+  "t_en": "You got Don Guazalo!",
+  "dur_en": 2.0
+ },
+ "te_pasa_guazalo": {
+  "q": "colmillin",
+  "es": "te_pasa_guazalo_es.mp3",
+  "t_es": "¡Nos pasó Don Guazalo!",
+  "dur_es": 1.75,
+  "en": "te_pasa_guazalo_en.mp3",
+  "t_en": "Don Guazalo passed us!",
+  "dur_en": 1.89
+ },
+ "guazalo_choca_2": {
+  "q": "guazalo",
+  "es": "guazalo_choca_2_es.mp3",
+  "t_es": "¡Mis botones de oro!",
+  "dur_es": 1.73,
+  "en": "guazalo_choca_2_en.mp3",
+  "t_en": "My golden buttons!",
+  "dur_en": 1.8
+ },
+ "guazalo_choca_3": {
+  "q": "guazalo",
+  "es": "guazalo_choca_3_es.mp3",
+  "t_es": "¿Quién tiró eso?",
+  "dur_es": 1.28,
+  "en": "guazalo_choca_3_en.mp3",
+  "t_en": "Who threw that?",
+  "dur_en": 1.18
+ },
+ "le_diste_kevin": {
+  "q": "colmillin",
+  "es": "le_diste_kevin_es.mp3",
+  "t_es": "¡Le diste a Kevin!",
+  "dur_es": 1.98,
+  "en": "le_diste_kevin_en.mp3",
+  "t_en": "You got Kevin!",
+  "dur_en": 1.82
+ },
+ "te_pasa_kevin": {
+  "q": "colmillin",
+  "es": "te_pasa_kevin_es.mp3",
+  "t_es": "¡Nos pasó Kevin!",
+  "dur_es": 1.59,
+  "en": "te_pasa_kevin_en.mp3",
+  "t_en": "Kevin passed us!",
+  "dur_en": 1.46
+ },
+ "kevin_choca_2": {
+  "q": "kevin",
+  "es": "kevin_choca_2_es.mp3",
+  "t_es": "¡Ay, me diste!",
+  "dur_es": 1.78,
+  "en": "kevin_choca_2_en.mp3",
+  "t_en": "Ow, you got me!",
+  "dur_en": 1.83
+ },
+ "kevin_choca_3": {
+  "q": "kevin",
+  "es": "kevin_choca_3_es.mp3",
+  "t_es": "¡Ya vas a ver!",
+  "dur_es": 1.15,
+  "en": "kevin_choca_3_en.mp3",
+  "t_en": "Just you wait!",
+  "dur_en": 1.33
+ },
+ "le_diste_camila": {
+  "q": "colmillin",
+  "es": "le_diste_camila_es.mp3",
+  "t_es": "¡Le diste a Camila!",
+  "dur_es": 1.95,
+  "en": "le_diste_camila_en.mp3",
+  "t_en": "You got Camila!",
+  "dur_en": 2.0
+ },
+ "te_pasa_camila": {
+  "q": "colmillin",
+  "es": "te_pasa_camila_es.mp3",
+  "t_es": "¡Nos pasó Camila!",
+  "dur_es": 1.58,
+  "en": "te_pasa_camila_en.mp3",
+  "t_en": "Camila passed us!",
+  "dur_en": 1.6
+ },
+ "camila_choca_2": {
+  "q": "camila",
+  "es": "camila_choca_2_es.mp3",
+  "t_es": "¡Buen tiro!",
+  "dur_es": 1.65,
+  "en": "camila_choca_2_en.mp3",
+  "t_en": "Nice shot!",
+  "dur_en": 1.54
+ },
+ "camila_choca_3": {
+  "q": "camila",
+  "es": "camila_choca_3_es.mp3",
+  "t_es": "¡Ey, iba ganando!",
+  "dur_es": 1.68,
+  "en": "camila_choca_3_en.mp3",
+  "t_en": "Hey, I was winning!",
+  "dur_en": 1.58
+ },
+ "le_diste_lucia": {
+  "q": "colmillin",
+  "es": "le_diste_lucia_es.mp3",
+  "t_es": "¡Le diste a Lucía!",
+  "dur_es": 1.99,
+  "en": "le_diste_lucia_en.mp3",
+  "t_en": "You got Lucía!",
+  "dur_en": 1.82
+ },
+ "te_pasa_lucia": {
+  "q": "colmillin",
+  "es": "te_pasa_lucia_es.mp3",
+  "t_es": "¡Nos pasó Lucía!",
+  "dur_es": 1.62,
+  "en": "te_pasa_lucia_en.mp3",
+  "t_en": "Lucía passed us!",
+  "dur_en": 1.68
+ },
+ "lucia_choca_2": {
+  "q": "lucia",
+  "es": "lucia_choca_2_es.mp3",
+  "t_es": "¡Doy vueltas!",
+  "dur_es": 0.69,
+  "en": "lucia_choca_2_en.mp3",
+  "t_en": "I'm spinning!",
+  "dur_en": 0.88
+ },
+ "lucia_choca_3": {
+  "q": "lucia",
+  "es": "lucia_choca_3_es.mp3",
+  "t_es": "¡Otra vez, otra vez!",
+  "dur_es": 1.12,
+  "en": "lucia_choca_3_en.mp3",
+  "t_en": "Again, again!",
+  "dur_en": 0.98
+ },
+ "le_diste_apawsa": {
+  "q": "colmillin",
+  "es": "le_diste_apawsa_es.mp3",
+  "t_es": "¡Le diste a Apawsa!",
+  "dur_es": 2.13,
+  "en": "le_diste_apawsa_en.mp3",
+  "t_en": "You got Apawsa!",
+  "dur_en": 1.92
+ },
+ "te_pasa_apawsa": {
+  "q": "colmillin",
+  "es": "te_pasa_apawsa_es.mp3",
+  "t_es": "¡Nos pasó Apawsa!",
+  "dur_es": 1.72,
+  "en": "te_pasa_apawsa_en.mp3",
+  "t_en": "There goes Apawsa!",
+  "dur_en": 1.57
+ },
+ "apawsa_choca_2": {
+  "q": "apawsa",
+  "es": "apawsa_choca_2_es.mp3",
+  "t_es": "¡Qué falta de respeto!",
+  "dur_es": 1.18,
+  "en": "apawsa_choca_2_en.mp3",
+  "t_en": "How very rude!",
+  "dur_en": 1.19
+ },
+ "apawsa_choca_3": {
+  "q": "apawsa",
+  "es": "apawsa_choca_3_es.mp3",
+  "t_es": "Eso no es de la selva.",
+  "dur_es": 1.16,
+  "en": "apawsa_choca_3_en.mp3",
+  "t_en": "That's not from the jungle.",
+  "dur_en": 1.38
+ },
+ "le_diste_dulce": {
+  "q": "colmillin",
+  "es": "le_diste_dulce_es.mp3",
+  "t_es": "¡Le diste a Dulce!",
+  "dur_es": 1.99,
+  "en": "le_diste_dulce_en.mp3",
+  "t_en": "You got Dulce!",
+  "dur_en": 2.0
+ },
+ "te_pasa_dulce": {
+  "q": "colmillin",
+  "es": "te_pasa_dulce_es.mp3",
+  "t_es": "¡Nos pasó Dulce!",
+  "dur_es": 1.61,
+  "en": "te_pasa_dulce_en.mp3",
+  "t_en": "Dulce passed us!",
+  "dur_en": 1.61
+ },
+ "dulce_choca_2": {
+  "q": "dulce",
+  "es": "dulce_choca_2_es.mp3",
+  "t_es": "¡Ay, Moski, qué susto!",
+  "dur_es": 1.8,
+  "en": "dulce_choca_2_en.mp3",
+  "t_en": "Whoa! Hang on, Moski!",
+  "dur_en": 1.8
+ },
+ "dulce_choca_3": {
+  "q": "dulce",
+  "es": "dulce_choca_3_es.mp3",
+  "t_es": "¡Qué trancazo!",
+  "dur_es": 1.51,
+  "en": "dulce_choca_3_en.mp3",
+  "t_en": "What a bump!",
+  "dur_en": 1.41
+ },
+ "le_diste_beto": {
+  "q": "colmillin",
+  "es": "le_diste_beto_es.mp3",
+  "t_es": "¡Le diste a Beto!",
+  "dur_es": 2.06,
+  "en": "le_diste_beto_en.mp3",
+  "t_en": "You got Beto!",
+  "dur_en": 1.95
+ },
+ "te_pasa_beto": {
+  "q": "colmillin",
+  "es": "te_pasa_beto_es.mp3",
+  "t_es": "¡Nos pasó Beto!",
+  "dur_es": 1.6,
+  "en": "te_pasa_beto_en.mp3",
+  "t_en": "Beto passed us!",
+  "dur_en": 1.63
+ },
+ "beto_choca_2": {
+  "q": "beto",
+  "es": "beto_choca_2_es.mp3",
+  "t_es": "¡Le voy a decir a mi abuela!",
+  "dur_es": 1.33,
+  "en": "beto_choca_2_en.mp3",
+  "t_en": "I'm telling my grandma!",
+  "dur_en": 1.19
+ },
+ "beto_choca_3": {
+  "q": "beto",
+  "es": "beto_choca_3_es.mp3",
+  "t_es": "¡Todo me da vueltas!",
+  "dur_es": 0.95,
+  "en": "beto_choca_3_en.mp3",
+  "t_en": "Everything's spinning!",
+  "dur_en": 1.02
  }
 }

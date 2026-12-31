@@ -78,3 +78,5 @@ Todas las de catálogo seguían publicadas el día de la revisión y ninguna ten
 - **Efectos:** ElevenLabs Sound Effects, solos o mezclados con sonido propio. Motores: sintetizados por código con el timbre de esos efectos.
 
 **Lucía y Camila, arreglo de acento** (`carrera/audio/acento_lucia.py`): las 6 frases de Lucía en español son la misma voz con `eleven_multilingual_v2`. "¡Mirá por dónde vas!" de Camila la actúa otra voz del catálogo ya usada en el juego y se convierte a la voz de Camila. Las opciones 2 y 3 de `carrera/audio/muestra_lucia.mp3` son voces del catálogo de ElevenLabs y no están en el juego.
+
+**Gran Premio Catracho (V2 de la carrera)**: música y efectos originales, generados con ElevenLabs o compuestos y sintetizados en `carrera/audio/*_v2.py`. No se tomó ningún sonido ni melodía de otros juegos. Los temas `circuito_*` son los mismos de cada lugar, llevados a un solo tempo.

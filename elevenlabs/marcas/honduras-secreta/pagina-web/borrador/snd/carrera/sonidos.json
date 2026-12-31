@@ -326,7 +326,8 @@
    "cohete.mp3"
   ],
   "vol": 0.8,
-  "dur": 1.543
+  "dur": 1.543,
+  "uso": "v1"
  },
  "jicara": {
   "f": [
@@ -368,7 +369,8 @@
    "bocina.mp3"
   ],
   "vol": 0.9,
-  "dur": 1.16
+  "dur": 1.16,
+  "uso": "v1"
  },
  "nivel1": {
   "f": [
@@ -417,14 +419,16 @@
    "reloj.mp3"
   ],
   "vol": 0.75,
-  "dur": 5.0
+  "dur": 5.0,
+  "uso": "v1"
  },
  "fuera": {
   "f": [
    "fuera.mp3"
   ],
   "vol": 0.8,
-  "dur": 1.07
+  "dur": 1.07,
+  "uso": "v1"
  },
  "fin": {
   "f": [
@@ -438,7 +442,8 @@
    "ronda.mp3"
   ],
   "vol": 0.95,
-  "dur": 1.9
+  "dur": 1.9,
+  "uso": "v1"
  },
  "record": {
   "f": [
@@ -701,6 +706,548 @@
   "bpm": 149.95,
   "compas": 1.525
  },
+ "cafe_usar": {
+  "f": [
+   "cafe_usar.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.144,
+  "uso": "v2"
+ },
+ "cafe_esquiva": {
+  "f": [
+   "cafe_esquiva.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.824,
+  "uso": "v2"
+ },
+ "mango_usar": {
+  "f": [
+   "mango_usar.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.494,
+  "uso": "v2"
+ },
+ "mango_pega": {
+  "f": [
+   "mango_pega.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.58,
+  "uso": "v2"
+ },
+ "llanta_usar": {
+  "f": [
+   "llanta_usar.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.72,
+  "uso": "v2"
+ },
+ "mango_esquiva": {
+  "f": [
+   "mango_esquiva.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 0.32,
+  "uso": "v2"
+ },
+ "llanta_esquiva": {
+  "f": [
+   "llanta_esquiva.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 0.359,
+  "uso": "v2"
+ },
+ "cascara_esquiva": {
+  "f": [
+   "cascara_esquiva.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 0.32,
+  "uso": "v2"
+ },
+ "jicara_esquiva": {
+  "f": [
+   "jicara_esquiva.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.46,
+  "uso": "v2"
+ },
+ "lodo_usar": {
+  "f": [
+   "lodo_usar.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.8,
+  "uso": "v2"
+ },
+ "lodo_viaja": {
+  "f": [
+   "lodo_viaja.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.97,
+  "uso": "v2"
+ },
+ "lodo_esquiva": {
+  "f": [
+   "lodo_esquiva.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.334,
+  "uso": "v2"
+ },
+ "abejas_usar": {
+  "f": [
+   "abejas_usar.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.904,
+  "uso": "v2"
+ },
+ "abejas_pega": {
+  "f": [
+   "abejas_pega.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.604,
+  "uso": "v2"
+ },
+ "abejas_esquiva": {
+  "f": [
+   "abejas_esquiva.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.94,
+  "uso": "v2"
+ },
+ "cafe_viaja": {
+  "f": [
+   "cafe_viaja.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "uso": "v2"
+ },
+ "jicara_viaja": {
+  "f": [
+   "jicara_viaja.mp3"
+  ],
+  "vol": 0.35,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4,
+  "uso": "v2"
+ },
+ "mango_viaja": {
+  "f": [
+   "mango_viaja.mp3"
+  ],
+  "vol": 0.45,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 1.7,
+  "dur": 1.6,
+  "uso": "v2"
+ },
+ "abejas_viaja": {
+  "f": [
+   "abejas_viaja.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "uso": "v2"
+ },
+ "publico": {
+  "f": [
+   "publico.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 5.1,
+  "dur": 5.0,
+  "uso": "v2"
+ },
+ "ruleta": {
+  "f": [
+   "ruleta.mp3"
+  ],
+  "vol": 0.6,
+  "dur": 1.25,
+  "uso": "v2"
+ },
+ "ruleta_para": {
+  "f": [
+   "ruleta_para.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.87,
+  "uso": "v2"
+ },
+ "semaforo_3": {
+  "f": [
+   "semaforo_3.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.7,
+  "uso": "v2"
+ },
+ "semaforo_2": {
+  "f": [
+   "semaforo_2.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.7,
+  "uso": "v2"
+ },
+ "semaforo_1": {
+  "f": [
+   "semaforo_1.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.7,
+  "uso": "v2"
+ },
+ "semaforo_ya": {
+  "f": [
+   "semaforo_ya.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 1.5,
+  "uso": "v2"
+ },
+ "turbo_salida": {
+  "f": [
+   "turbo_salida.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.3,
+  "uso": "v2"
+ },
+ "turbo_ahogado": {
+  "f": [
+   "turbo_ahogado.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.2,
+  "uso": "v2"
+ },
+ "peligro": {
+  "f": [
+   "peligro.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.6,
+  "uso": "v2"
+ },
+ "vuelta": {
+  "f": [
+   "vuelta.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.2,
+  "uso": "v2"
+ },
+ "ultima_vuelta": {
+  "f": [
+   "ultima_vuelta.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 2.624,
+  "entra": 1.524,
+  "uso": "v2"
+ },
+ "publico_grita": {
+  "f": [
+   "publico_grita.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 3.4,
+  "uso": "v2"
+ },
+ "meta": {
+  "f": [
+   "meta.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 3.2,
+  "uso": "v2"
+ },
+ "pasaste": {
+  "f": [
+   "pasaste.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 2.0,
+  "uso": "v2"
+ },
+ "no_pasaste": {
+  "f": [
+   "no_pasaste.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 2.5,
+  "uso": "v2"
+ },
+ "musica_podio": {
+  "f": [
+   "musica_podio.mp3"
+  ],
+  "vol": 0.6,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 15.33404,
+  "dur": 15.23404,
+  "uso": "v2"
+ },
+ "musica_presenta": {
+  "f": [
+   "musica_presenta.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 9.2,
+  "uso": "v2"
+ },
+ "llanta_viaja": {
+  "f": [
+   "llanta_rueda.mp3"
+  ],
+  "vol": 0.6,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "uso": "v2"
+ },
+ "llanta_pega": {
+  "f": [
+   "llanta.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.543,
+  "uso": "v2"
+ },
+ "cascara_usar": {
+  "f": [
+   "suelta.mp3"
+  ],
+  "vol": 0.6,
+  "dur": 0.413,
+  "uso": "v2"
+ },
+ "cascara_pega": {
+  "f": [
+   "platano.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.883,
+  "uso": "v2"
+ },
+ "jicara_usar": {
+  "f": [
+   "jicara.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.953,
+  "uso": "v2"
+ },
+ "jicara_pega": {
+  "f": [
+   "jicara_rompe.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 1.01,
+  "uso": "v2"
+ },
+ "lodo_pega": {
+  "f": [
+   "lodo.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.56,
+  "uso": "v2"
+ },
+ "circuito_mercado": {
+  "f": [
+   "circuito_mercado.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52857,
+  "dur": 27.428571,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 16,
+  "uso": "v2"
+ },
+ "circuito_mercado_final": {
+  "f": [
+   "circuito_mercado_final.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 12.29048,
+  "dur": 12.190476,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 8,
+  "uso": "v2"
+ },
+ "circuito_cafetal": {
+  "f": [
+   "circuito_cafetal.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 34.38571,
+  "dur": 34.285714,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 20,
+  "uso": "v2"
+ },
+ "circuito_cafetal_final": {
+  "f": [
+   "circuito_cafetal_final.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 12.29048,
+  "dur": 12.190476,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 8,
+  "uso": "v2"
+ },
+ "circuito_selva": {
+  "f": [
+   "circuito_selva.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 34.38571,
+  "dur": 34.285714,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 20,
+  "uso": "v2"
+ },
+ "circuito_selva_final": {
+  "f": [
+   "circuito_selva_final.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 12.29048,
+  "dur": 12.190476,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 8,
+  "uso": "v2"
+ },
+ "circuito_playa": {
+  "f": [
+   "circuito_playa.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52857,
+  "dur": 27.428571,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 16,
+  "uso": "v2"
+ },
+ "circuito_playa_final": {
+  "f": [
+   "circuito_playa_final.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 12.29048,
+  "dur": 12.190476,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 8,
+  "uso": "v2"
+ },
+ "circuito_calle": {
+  "f": [
+   "circuito_calle.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 27.52857,
+  "dur": 27.428571,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 16,
+  "uso": "v2"
+ },
+ "circuito_calle_final": {
+  "f": [
+   "circuito_calle_final.mp3"
+  ],
+  "vol": 0.55,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 12.29048,
+  "dur": 12.190476,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 8,
+  "uso": "v2"
+ },
+ "circuito_tension": {
+  "f": [
+   "circuito_tension.mp3"
+  ],
+  "vol": 0.42,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.95714,
+  "dur": 6.857143,
+  "bpm": 140,
+  "compas": 0,
+  "compases": 4,
+  "uso": "v2"
+ },
+ "circuito_tension_final": {
+  "f": [
+   "circuito_tension_final.mp3"
+  ],
+  "vol": 0.42,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.19524,
+  "dur": 6.095238,
+  "bpm": 157.5,
+  "compas": 0,
+  "compases": 4,
+  "uso": "v2"
+ },
  "_uso": {
   "musica": "Las 4 capas de un lugar arrancan en el mismo instante y duran lo mismo; solo se les mueve el volumen (fundido de 0.8 s). compas = segundo dentro del bucle donde cae el primer tiempo fuerte.",
   "capas_por_ronda": {
@@ -744,6 +1291,9 @@
   ],
   "motores": "motor_<tipo>_1 lento, _2 marcha, _3 a fondo. hz = explosiones por segundo a velocidad 1. Para mezclar sin que se oiga desafinado: playbackRate = hz_deseado / hz de cada bucle, y fundido entre los dos más cercanos. Cada bucle aguanta de 0.7 a 1.6.",
   "bucles": "loop_start y loop_end van en segundos; hay 0.1 s de sobra a cada lado para que el relleno del mp3 no se oiga.",
-  "reloj": "5 s exactos: el final cae en la eliminación. Lanzarlo cuando falten 5 s."
+  "reloj": "5 s exactos: el final cae en la eliminación. Lanzarlo cuando falten 5 s.",
+  "v2_circuito": "Un solo reloj t0 para toda la carrera. Cada zona: start(ahora, loop_start + ((ahora - t0) % dur)) y cruce de 1.2 s; todas van a 140 en el mismo compás y en tonos vecinos. plaza y calle = circuito_calle; puente y selva = circuito_selva. circuito_tension va encima de cualquiera (último puesto o recta final) con el mismo t0.",
+  "v2_ultima_vuelta": "Sonar el efecto ultima_vuelta, bajar la música normal en 0.3 s y arrancar circuito_<zona>_final a los 'entra' segundos con t0 nuevo. Misma altura, 12.5 % más rápida: no tocar playbackRate.",
+  "uso": "v1 = solo el modo viejo (se guardan); v2 = Gran Premio; sin marca = los dos."
  }
 }
