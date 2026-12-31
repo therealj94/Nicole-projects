@@ -1,0 +1,3 @@
+// Une vértices y guarda normales, uv y color en enteros. Las posiciones quedan en metros y sin Draco ni Meshopt (pedido del equipo Carrera). Uso: node optimiza.mjs entrada.glb salida.glb
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {prune,dedup,weld,quantize} from '@gltf-transform/functions';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const d=await io.read(process.argv[2]);await d.transform(weld(),prune({keepLeaves:true,keepAttributes:true}),dedup(),quantize({pattern:/^(NORMAL|TEXCOORD_0|COLOR_0)$/,quantizeNormal:8,quantizeTexcoord:14}));await io.write(process.argv[3],d);
