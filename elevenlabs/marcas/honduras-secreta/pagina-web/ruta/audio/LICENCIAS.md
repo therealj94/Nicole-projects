@@ -71,3 +71,8 @@ Todas las de catálogo seguían publicadas el día de la revisión y ninguna ten
 - **Cómo se mide:** clasificador `Jzuluaga/accent-id-commonaccent_xlsr-es-spanish` (licencia MIT), que corre aquí sin mandar audio a nadie. No tiene clase de Centroamérica: dice si suena rioplatense, no si suena hondureño. En frases de menos de 2 s es solo una pista.
 - **Voces diseñadas y no usadas** (se pueden borrar de la cuenta): `YkNoRUrXvhGNbcQcohCE`, `692cJKY8yax0pymWUIVS`, `QOpGGBYktTTpzs6Cj4gf`.
 - **Auditoría de acento de los demás** (medidas en `acento_medidas.json`): solo cambiaron `cop_v2_voz_2` (Doña Mina), `oak_golpe_2` y `oak_pir_lab_2_c` (Don Guazalo). En el resto el arreglo alejaba la voz, le cambiaba el ritmo o no bajaba bastante el acento. Colmillín queda sin tocar: 112 de 279 líneas miden rioplatense, sobre todo exclamaciones cortas.
+
+## Carrera (`borrador/snd/carrera/`)
+- **Voces:** las mismas de la tabla para Colmillín, Don Guazalo, Apawsa, Dulce y Beto. Además: Kevin · `H2VB6CdqpxIvCmfeEgjO` (diseñada para la serie), Camila · Denisse `JLjbyFxQ9y50fnjDTvoD` y Lucía · Lía `anxpogu2yu4T91ajAsSp` (catálogo; su aviso de retiro está **sin confirmar**). Las tres son las de la serie. Rosa no aparece.
+- **Música:** capas `_1` y `_2`, ElevenLabs Music (misma condición de "Indie Game"); capas `_3` y `_4`, compuestas aquí con FluidR3 y percusión propia.
+- **Efectos:** ElevenLabs Sound Effects, solos o mezclados con sonido propio. Motores: sintetizados por código con el timbre de esos efectos.
