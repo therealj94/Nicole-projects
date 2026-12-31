@@ -58,3 +58,6 @@ Rutas: código `borrador/js/carrera*.js`, `borrador/css/carrera.css`; modelos `b
 - Rivales con personalidad (agresivo, limpio, tramposo, rápido en recta), errores humanos visibles. Sin teletransporte ni velocidad oculta.
 - Límites: 60 cuadros en iPhone medio con calidad automática; menos de 120 llamadas de dibujo; primera carga hasta 8 MB, el resto en segundo plano.
 - Entrada OCULTA: `?carrera=1`. Nada en la Sala ni en menús hasta que la usuaria diga que se lance. Sin premios, tokens ni cambios de probabilidades. Récord local por ahora.
+
+## Estilo definitivo (aprobado por la usuaria, 31 dic 2026)
+"Si, así se debe ver el juego", sobre `muestras/4_estilo_en_movimiento.mp4`. Los modelos 3D en tiempo real (`m3d/fichas/`) quedaron rechazados por poco realistas. Método en prueba: fotos por posición sobre geometría simple, vehículos como láminas en muchos ángulos. No se produce la pista completa hasta que el tramo jugable llegue a esa vara.
