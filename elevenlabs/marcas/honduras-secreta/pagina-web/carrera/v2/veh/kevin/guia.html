@@ -1,0 +1,8 @@
+<body style="margin:0"><script type="module">
+// ?l=moto|kevin|cara — láminas guía para pedir la versión foto. ?f=foto pinta la hoja final
+import * as T from '../../../../borrador/js/vendor/three-r188-full.min.js';import {LAM,camara,lee,dibuja} from './vistas.js';const q=new URLSearchParams(location.search),k=q.get('l')||'kevin',L=LAM[k],N=L.n||4,CW=2752/N,CH=768,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(2752,1536);document.body.append(r.domElement);r.autoClear=false;
+const{J,geo}=await lee(T,'/_t/kevin'),s=new T.Scene();s.background=new T.Color('#00b140');const e=new T.Scene();e.background=new T.Color('#c8d2da');s.environment=new T.PMREMGenerator(r).fromScene(e).texture;s.add(new T.HemisphereLight('#fff','#b8a890',1.3));const d=new T.DirectionalLight('#fff4e4',1.6);s.add(d,d.target);
+const cv=document.createElement('canvas');cv.width=1024;cv.height=J.H;const x=cv.getContext('2d'),tx=new T.CanvasTexture(cv);tx.flipY=false;tx.colorSpace=T.SRGBColorSpace;const M=new T.MeshStandardMaterial({vertexColors:true,roughness:.55}),Mc=new T.MeshStandardMaterial({map:tx,roughness:.6});M.onBeforeCompile=c=>{c.fragmentShader=c.fragmentShader.replace('#include <color_fragment>','diffuseColor.rgb*=pow(vColor.rgb,vec3(2.2));')};
+const pon=(g,p)=>{const m=new T.Mesh(geo[g],g===3?Mc:M);if(p)m.position.set(...p);s.add(m)};for(const g of L.g)g===1?(pon(1,J.T0),pon(1,J.F0)):pon(g);
+L.v.forEach((v,i)=>{dibuja(x,k==='cara'?i:0,4,1028,248,280);tx.needsUpdate=true;const c=camara(T,L,i,CW/CH);d.position.copy(c.position).add(new T.Vector3(0,4,0));const X=(i%N)*CW,Y=(1-(i/N|0))*CH;r.setViewport(X,Y,CW,CH);r.setScissor(X,Y,CW,CH);r.setScissorTest(true);r.clear();r.render(s,c)});window.listo=1;
+</script>
