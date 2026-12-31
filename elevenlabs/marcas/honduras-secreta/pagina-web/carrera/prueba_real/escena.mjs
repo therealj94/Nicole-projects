@@ -2,6 +2,8 @@
 // PAG=carpeta_pagina FONDO=cielo.jpg node escena.mjs salida s0 s1 paso_m [prof]  → salida/NNNN.jpg; con prof también pNNNN.png (z sobre el eje de cámara, RGB = z/167 m en 24 bits) y camaras.json
 import {chromium} from 'playwright';import http from 'http';import fs from 'fs';import path from 'path';
 const B=process.env.PAG,[,,sal,s0,s1,paso,prof]=process.argv;fs.mkdirSync(sal,{recursive:true});const t=JSON.parse(fs.readFileSync(B+'/carrera/prueba_real/tramo.json'));
+// ALTO=1280: mismo lente, más cielo y suelo (proporción 4:5, la que devuelve el modelo sin recortar); la foto final es la franja central de 1216
+if(process.env.ALTO){const a=+process.env.ALTO;t.foto.fov_vertical=2*Math.atan(Math.tan(t.foto.fov_vertical*Math.PI/360)*a/t.foto.h)*180/Math.PI;t.foto.h=a}
 const pag=`<body style="margin:0"><script type="importmap">{"imports":{"three":"/F${B}/borrador/js/vendor/three-r188-full.min.js"}}</script><script type="module">
 import * as T from 'three';const D=${JSON.stringify(t)},F=f=>'/F${B}/borrador/'+f,G=Math.PI/180;const W=D.foto.w,H=D.foto.h;
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
