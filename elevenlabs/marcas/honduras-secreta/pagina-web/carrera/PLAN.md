@@ -144,3 +144,7 @@ Se prueba en niveles: alto, medio y bajo; la meta en teléfono mediano es 30 cua
 ## Medida en teléfono real (prueba-v2, 18 de 60 s)
 Android de gama alta (gráficos Xclipse 960, 8 GB): mediana 61 cuadros por segundo, 5 % peor 57, sin bajar calidad, 1,2 ms de proceso, 51 llamadas, 81 MB de texturas + 56 de trabajo, abrió en 4,1 s, sin errores. Dibujaba a 576x1072 en pantalla de 360x670 @3. Hay margen: subir nitidez y detalle en nivel alto. No dice nada de teléfonos medianos ni de calor (la prueba no llegó al minuto).
 Queja de la usuaria: "el carro se mueve a los lados no bien" (ahí todavía va en láminas; revisar igual el movimiento lateral con el 3D).
+
+## Segunda medida real: iPhone (60 s completos)
+Pantalla 428x781 @3, dibujo 684x1250. Mediana 30, 5 % peor 29, inicio 30 y final 30, 2 ms de proceso, 80 llamadas, 71 mil triángulos, 81 MB de texturas, abrió en 10,7 s, sin errores. El medidor marca "30 fijos por ahorro de batería": el tope lo pone el teléfono, así que no dice cuánto más aguanta. Estable y sin bajar por calor en un minuto.
+"bajó 5": probó bajar calidad cinco veces antes de reconocer el tope; que lo reconozca de una vez y no baje.
