@@ -45,3 +45,8 @@
 @media (prefers-reduced-motion:reduce){.kr-re.ya,.kr-vi.on,.kr-ob.ru svg{animation:none}}
 @media (max-width:400px) and (min-height:481px){.kr-fi{padding-right:38px}}
 @media (max-width:345px){.kr-fi{gap:1px;padding-right:42px}.kr-fi i{width:25px;height:25px}.kr-fi i.yo{margin:0 3px}.kr-gu{font-size:20px}}
+.kr-cd{position:absolute;left:calc(env(safe-area-inset-left) + 12px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:64px;height:64px;border-radius:50%;background:#17302cc7;display:grid;place-items:center;opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s}.kr-cd.on{opacity:1;transform:none}
+.kr-cd svg{position:absolute;inset:0;transform:rotate(-90deg)}.kr-cd circle{fill:none;stroke:#ffffff33;stroke-width:7}.kr-cd .c{stroke:#fff;stroke-dasharray:100;stroke-dashoffset:100}.kr-cd[data-n=c] .c{stroke:#ffb0c8}.kr-cd[data-n=d1] .c,.kr-cd[data-n=d2] .c{stroke:var(--a)}.kr-cd[data-n=d3] .c{stroke:var(--r)}
+.kr-cd[data-n=d1],.kr-cd[data-n=d2]{background:#a86a00;transform:scale(1.14)}.kr-cd b{position:relative;font-size:24px;font-weight:800}.kr-cd em{position:absolute;top:100%;margin-top:3px;font:800 14px/1 "Baloo 2",sans-serif;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+.kr-gu.on~.kr-cd{display:none}
+.kr-qs{display:flex;align-items:center;justify-content:center;gap:12px;font-size:17px;line-height:1.2;font-weight:700;text-align:left}.kr-qs i{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--r);background:#2c4a44 url(../img/carrera/cara/caras.webp) 0 0/800% 100%}

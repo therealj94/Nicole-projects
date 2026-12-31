@@ -41,7 +41,7 @@ export const PRACTICA=[
 export const PRUEBA=[{id:'prueba',es:'Mercado San Isidro',en:'San Isidro market',exacto:1,seg:[[40,0,8,0],[44,45,8,1.2],[26,0,8,0],[60,0,8,-1.2],[30,0,8,0]],
   c:[['cajas',22,0,2],['pad',102,.1],['rampa',118,0,4,8,2],['cajas',168,0,2]]}];
 /* los 104 m que ya tienen fotos definitivas (32 a 136 de ese tramo), en vuelta continua: la costura se tapa con el humo de los comales */
-export const BUCLE=[{...PRUEBA[0],id:'bucle',fotos:'prueba',de:32,a:136,c:[['cajas',55,0,2],['pad',70,.1],['rampa',86,0,4,8,2]]}];
+export const BUCLE=[{...PRUEBA[0],id:'bucle',fotos:'prueba',de:32,a:136,c:[['cajas',55,0,2],['rampa',86,0,4,8,2]]}];
 /* Circuitos con fondo de fotos: 800 m exactos por lugar. Se corren dos vueltas y se pasa al siguiente por el túnel.
    Todos empiezan y terminan dentro del mismo túnel (los primeros 24 m y los últimos 40): ahí empalma cualquier lugar con cualquiera y cambian la hora y el clima.
    c = cosas de la primera vuelta y de la segunda. Nada de c sale en las fotos: ni cajas, ni rampas, ni lodo */
