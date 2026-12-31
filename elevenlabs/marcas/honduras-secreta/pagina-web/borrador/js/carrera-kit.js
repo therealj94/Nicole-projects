@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · piezas: usa los .glb si ya están; si falta alguno, una pieza sencilla con el mismo nombre y medida. */
 import * as T3 from './vendor/three-r188-full.min.js';
-import {CORR,OBJ} from './carrera-logica.js?v=1';
+import {CORR,OBJ} from './carrera-logica.js?v=2';
 const V=new URL(import.meta.url).searchParams.get('v')||'1',M='m3d/carrera/',I='img/carrera/';
 export {T3,V};
 const col=new T3.Color();
@@ -20,6 +20,7 @@ const PIEZAS={
  racimo_guineo(){const L=[];for(let k=0;k<7;k++){const g=new T3.CapsuleGeometry(.6,3,3,7);g.rotateX(1.2);g.rotateY((k-3)*.32);g.translate((k-3)*.55,.9+(k%2)*.7,.3);L.push(pinta(g,'#e3bd33'))}return une(L)},
  colgante_mango(){return une([cil(.12,.12,3.4,0,-1.7,0,'#6a4b30',5),bola(1.5,0,-4.4,0,'#dd7a2c',1.25,.95,12)])},
  colgante_guineo(){const L=[cil(.12,.12,2.4,0,-1.2,0,'#6a4b30',5)];for(let k=0;k<8;k++){const g=new T3.CapsuleGeometry(.42,2.2,3,6);g.translate(0,-1.4,0);g.rotateX(.6);g.rotateY(k*.785);g.translate(0,-2.4,0);L.push(pinta(g,'#d8c03c'))}return une(L)},
+ colgante_ajo(){return PIEZAS.colgante_guineo()},
  mango(){return une([bola(1.5,0,1.42,0,'#e0762c',.95,1.28,14)])},sandia(){return une([bola(1.95,0,1.9,0,'#2f7a36',.98,1.02,14)])},tomate(){return une([bola(.95,0,.9,0,'#d23222',.92,1,12),cil(.1,.1,.4,0,1.8,0,'#4b7a2c',5)])},
  cajon_vacio(){const L=[];for(const y of[.4,1.15,1.8])L.push(caja(2.9,.45,.16,0,y,.95,'#b58a54'),caja(2.9,.45,.16,0,y,-.95,'#a87d48'),caja(.16,.45,1.8,1.4,y,0,'#a87d48'),caja(.16,.45,1.8,-1.4,y,0,'#a87d48'));return une(L)},
  canastilla(){return une([cil(1.45,1.1,2,0,1,0,'#c39a5c',14),cil(1.55,1.55,.3,0,2.05,0,'#9a6f38',14),bola(1.2,0,1.95,0,'#7a3b8f',.45,1,10)])},
@@ -51,13 +52,13 @@ const imagen=async(n,o)=>{const b=await trae(I+n);if(!b)return null;try{const m=
 export class Kit{
  constructor(){this.hay={};this.falta=[];this.pz={};this.veh={}}
  /* lo primero: mercado, objetos y el corredor propio. Los rivales van llegando por detrás */
- async abre(lugar,yo,prog){let n=0;const L0=[['kit',()=>glb('kit_'+lugar)],['veh',()=>glb('veh_'+yo)],['suelo',()=>imagen(lugar+'_suelo.webp')],['sueloN',()=>imagen(lugar+'_suelo_n.webp',{dato:1})],['madera',()=>imagen(lugar+'_madera.webp')],['objs',()=>Promise.all(['caja',...OBJ].map(o=>glb('obj_'+o)))]],R={};
+ async abre(lugar,yo,prog){let n=0;const L0=[['kit',()=>glb('kit_'+lugar)],['veh',()=>glb('veh_'+yo)],['suelo',()=>imagen(lugar+'_suelo.webp')],['sueloN',()=>imagen(lugar+'_suelo_n.webp',{dato:1})],['sueloR',()=>imagen(lugar+'_suelo_r.webp',{dato:1})],['madera',()=>imagen(lugar+'_madera.webp')],['objs',()=>Promise.all(['caja',...OBJ].map(o=>glb('obj_'+o)))]],R={};
   await Promise.all(L0.map(async([k,f])=>{R[k]=await f();prog&&prog(++n/L0.length)}));
-  this.suelo=R.suelo||tex(adoquin());this.sueloN=R.sueloN;this.madera=R.madera||tex(madera());this.base=new T3.MeshLambertMaterial({vertexColors:true});
+  this.suelo=R.suelo||tex(adoquin());this.sueloN=R.sueloN;this.sueloR=R.sueloR;this.madera=R.madera||tex(madera());this.base=new T3.MeshLambertMaterial({vertexColors:true});
   if(R.kit)this.lee(R.kit);['caja',...OBJ].forEach((o,i)=>{if(R.objs[i])this.lee(R.objs[i],'obj_'+o)});if(R.veh)this.veh[yo]=R.veh;else this.falta.push('veh_'+yo);return this}
  /* pieza → [{geo,mat}] en el sistema de la pieza, lista para repetir */
  lee(sc,todo){sc.updateMatrixWorld(true);const pon=(n,o)=>{const inv=new T3.Matrix4();if(!todo)inv.makeTranslation(-o.position.x,0,-o.position.z);const P=[];o.traverse(m=>{if(m.isMesh){const g=m.geometry.clone();g.applyMatrix4(m.matrixWorld);g.applyMatrix4(inv);P.push({geo:g,mat:this.mate(m.material)})}});if(P.length)this.pz[n]=P};if(todo)pon(todo,sc);else for(const o of(sc.children.length===1&&sc.children[0].children.length>3?sc.children[0].children:sc.children))pon(o.name,o)}
- mate(m){if(!this.mm)this.mm=new Map();if(!this.mm.has(m)){const k=m.emissiveMap||m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0,q=new T3.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,alphaTest:m.alphaTest||(m.transparent?.5:0)});if(k){q.emissive=m.emissive.clone();q.emissiveMap=m.emissiveMap}if(q.map)q.map.anisotropy=4;this.mm.set(m,q)}return this.mm.get(m)}
+ mate(m){if(!this.mm)this.mm=new Map();if(!this.mm.has(m)){const k=m.emissiveMap||m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0,q=new T3.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:m.vertexColors,side:m.side,alphaTest:m.alphaTest||(m.transparent?.02:0),normalMap:m.normalMap||null,transparent:m.transparent,depthWrite:!m.transparent});if(k){q.emissive=m.emissive.clone();q.emissiveMap=m.emissiveMap}if(q.map)q.map.anisotropy=4;this.mm.set(m,q)}return this.mm.get(m)}
  pieza(n){if(this.pz[n])return this.pz[n];const g=nomb(n);if(!g)return null;this.falta.push(n);return this.pz[n]=[{geo:g,mat:this.base}]}
  /* copia de un vehículo: raíz + partes que se mueven */
  vehiculo(id,rival){const src=this.veh[id];let o;if(src){let q=src;const lod=[];src.traverse(x=>{if(/_lod1$/.test(x.name))lod.push(x)});o=src.clone(true);const f=[];o.traverse(x=>{const l=/_lod1$/.test(x.name);if(lod.length&&(l?!rival:lod.some(y=>y.name===x.name+'_lod1')&&rival))f.push(x)});f.forEach(x=>x.removeFromParent())}else o=carrito(id);

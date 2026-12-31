@@ -1,8 +1,8 @@
 /* Honduras Secreta · carrera «El último queda fuera». OCULTA: solo se carga con ?carrera=1 (index.html, última línea). Récord local; no toca servidor, tokens ni premios.
    carrera-logica.js reglas · carrera-pistas.js pistas · carrera-mundo.js dibujo · carrera-kit.js piezas · carrera-sonido.js sonido */
-import {Juego,DT,CORR} from './carrera-logica.js?v=1';
-import {Mundo} from './carrera-mundo.js?v=1';
-import {Sonido} from './carrera-sonido.js?v=1';
+import {Juego,DT,CORR} from './carrera-logica.js?v=2';
+import {Mundo} from './carrera-mundo.js?v=2';
+import {Sonido} from './carrera-sonido.js?v=2';
 const V=new URL(import.meta.url).searchParams.get('v')||'1',Q=new URLSearchParams(location.search),ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const EN=()=>Q.get('lang')==='en'||!Q.get('lang')&&ls.get('hs_lang','es')==='en',T=(a,b)=>EN()?b:a,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css=document.createElement('link');css.rel='stylesheet';css.href='css/carrera.css?v='+V;
