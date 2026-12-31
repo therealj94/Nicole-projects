@@ -2,17 +2,17 @@
 profundidad y NO se vuelve a inventar; el modelo solo pinta lo nuevo (suelo y orillas cercanas). Asi la misma piedra es la misma en todas.
 python3 encadena.py final n foto.jpg    -> guarda F/fNNN.png (foto final de la posicion n)
 python3 encadena.py mezcla n salida.jpg -> imagen de partida para n: lo reproyectado + render donde falta
-Carpeta: prof.png (mosaico 5x3 de z en 24 bits a media resolucion), base.jpg (mosaico 5x3 de renders 1024x1280), camaras.json"""
+Q=1.5 trabaja a 1536x1920 (la foto trae ese detalle; el mosaico no). Carpeta: prof.png (mosaico 5x3 de z en 24 bits a media resolucion), base.jpg (mosaico 5x3 de renders 1024x1280), camaras.json"""
 import sys, json, os, numpy as np
 from PIL import Image, ImageFilter
-Image.MAX_IMAGE_PIXELS = None; W, H = 1024, 1280; F = 608/np.tan(np.radians(40)); C = json.load(open('camaras.json')); N = [6+2*i for i in range(len(C))]; os.makedirs('F', exist_ok=True); ix = N.index
+Image.MAX_IMAGE_PIXELS = None; Q = float(os.environ.get('Q', 1)); W, H = int(1024*Q), int(1280*Q); F = 608*Q/np.tan(np.radians(40)); C = json.load(open('camaras.json')); N = [6+2*i for i in range(len(C))]; os.makedirs('F', exist_ok=True); ix = N.index
 _d = np.asarray(Image.open('prof.png').convert('RGB')).astype(np.float64); _b = None
 def Z(n):
-    i = ix(n); a = _d[(i//5)*640:(i//5+1)*640, (i % 5)*512:(i % 5+1)*512]; z = (a[..., 0]+a[..., 1]/255+a[..., 2]/65025)/255*167; z[z > 166.9] = 1e4; return z.repeat(2, 0).repeat(2, 1)
+    i = ix(n); a = _d[(i//5)*640:(i//5+1)*640, (i % 5)*512:(i % 5+1)*512]; z = (a[..., 0]+a[..., 1]/255+a[..., 2]/65025)/255*167; z[z > 166.9] = 1e4; z = z.repeat(2, 0).repeat(2, 1); return z if Q == 1 else z[((np.arange(H)+.5)/Q).astype(int)][:, ((np.arange(W)+.5)/Q).astype(int)]
 def base(n):
     global _b
     if _b is None: _b = Image.open('base.jpg').convert('RGB')
-    i = ix(n); return np.asarray(_b.crop(((i % 5)*W, (i//5)*H, (i % 5+1)*W, (i//5+1)*H))).astype(np.float32)
+    i = ix(n); return np.asarray(_b.crop(((i % 5)*1024, (i//5)*1280, (i % 5+1)*1024, (i//5+1)*1280)).resize((W, H))).astype(np.float32)
 def R(n):
     x, y, z, w = C[ix(n)]['quat']; return np.array([[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)], [2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)], [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
 def bl(a, r):
