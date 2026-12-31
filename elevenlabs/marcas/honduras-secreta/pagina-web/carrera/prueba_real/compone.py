@@ -119,8 +119,8 @@ def agua(A, R, o, s0, X, tro, sem):                                       # salp
     for e in range(9):                                                   # emitidas en los últimos 9 cuadros
         s = s0-e*.5; r = np.random.default_rng(int(round(s*2))*7+sem); 
         if alto(s) > .05: continue
-        for _ in range(34):
-            t = tro[r.integers(len(tro))]; vs, vx, vy = r.uniform(.15, .75), r.normal(0, .55), r.uniform(.6, 2.6); ed = e/24+r.uniform(0, .04)
+        for _ in range(85):
+            t = tro[r.integers(len(tro))]; vs, vx, vy = r.uniform(.15, .75), r.normal(0, .35)+np.sign(t)*r.uniform(.1, 1.3), r.uniform(.5, 2.4); ed = e/24+r.uniform(0, .04)
             p = [(s-.3+vs*12*q*.35, X(s)+t+vx*q+np.sign(t)*.1, .03+vy*q-4.9*q*q) for q in (ed, max(ed-.03, 0))]
             if p[0][2] < 0: continue
             a, b = (proy(pista(*k)[0], R, o) for k in p)
@@ -128,7 +128,7 @@ def agua(A, R, o, s0, X, tro, sem):                                       # salp
             cv2.line(al, tuple(int(k*8) for k in a[:2]), tuple(int(k*8) for k in b[:2]), float(r.uniform(.12, .5)*(1-e/10)), max(1, int(r.uniform(.003, .012)*F/a[2])), cv2.LINE_AA, 3)
         for t in tro:
             x, y, zz = proy(pista(s-.5-e*.18, X(s)+t*1.12, .10+.05*e)[0], R, o)
-            if zz > 1: rr = (.10+.045*e)*F/zz; al = np.maximum(al, .30*(1-e/9)*np.exp(-(((u-x)/rr)**2+((v-y)/(rr*.8))**2)).astype(np.float32)*(.75+.25*r.uniform()))
+            if zz > 1: rr = (.10+.045*e)*F/zz; al = np.maximum(al, .42*(1-e/9)*np.exp(-(((u-x)/rr)**2+((v-y)/(rr*.8))**2)).astype(np.float32)*(.75+.25*r.uniform()))
     al = cv2.GaussianBlur(al, (0, 0), .8)[..., None]; return A*(1-al)+np.array([205, 226, 244], np.float32)*al
 def corre(i):
     c = CAM[i]; sc = c['s']; sp = sc+6.2; A, z, P, R, o, hu = fondo(i); A = moja(A, z, P, o, R, sc); A, z, P = pon_rampa(A, z, P, R, o); V = []
@@ -146,7 +146,9 @@ def corre(i):
     # desenfoque por velocidad (obturador de medio cuadro) y por distancia, solo al fondo
     _, Rn, on = mira(min(i+1, len(CAM)-1)); q = (P-on)@Rn; zz = np.maximum(-q[..., 2], .3); fx = np.clip(q[..., 0]/zz*F+W/2-u, -200, 200)*.5; fy = np.clip(-q[..., 1]/zz*F+H/2-v, -200, 200)*.5; fx[z > 5e3] = 0; fy[z > 5e3] = 0; fx = cv2.GaussianBlur(fx.astype(np.float32), (0, 0), 4); fy = cv2.GaussianBlur(fy.astype(np.float32), (0, 0), 4)
     A = A.astype(np.float32); B = sum(cv2.remap(A, (u-.5+fx*t).astype(np.float32), (v-.5+fy*t).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for t in np.linspace(-.5, .5, 31))/31
-    ce_ = (np.clip((7.8-z)/3.2, 0, 1)*(v > H*.5)*.8).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; B = B*(1-ce_)+cv2.GaussianBlur(B, (0, 0), 15)*ce_                   # las juntas de cerca no dejan rayas
+    ce_ = (np.clip((7.8-z)/3.2, 0, 1)*(v > H*.5)*.8).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; BL = sum(cv2.remap(B, (u-.5+np.clip(fx*t, -150, 150)).astype(np.float32), (v-.5+np.clip(fy*t, -150, 150)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101) for t in np.linspace(-3.2, 3.2, 41))/41; B = B*(1-ce_)+cv2.GaussianBlur(BL, (0, 0), 4)*ce_
+    n_ = ((P-pista(sp, 0)[0])@pista(sp, 0)[3]); pm = np.exp(-(n_/.12)**2)*(z < 45)*(1-(ce_[..., 0] > 2)); lx = np.exp(-(((u-W*.55)/(W*.30))**2)); br2 = lx*np.clip((z-4)/6, 0, 1)*np.exp(-np.maximum(z-16, 0)/14); g_ = B@np.array([.114, .587, .299], np.float32)
+    br2 = cv2.GaussianBlur((br2*pm).astype(np.float32), (0, 0), 2)*np.clip((g_-35)/60, .25, 1.3); B = B+br2[..., None]*np.array([44, 52, 58], np.float32)                                                       # brillo del cielo en el agua, por encima del barrido                   # las juntas de cerca no dejan rayas
     A = B                                                                  # sombra y reflejo van con el vehículo: no se barren
     for q in V:
         hr = rampa(q['s']); pe = np.arctan((rampa(q['s']+.3)-rampa(q['s']-.3))/.6) if 118.3 < q['s'] < 125.7 else 0; adr = q['ad']*np.cos(pe)+q['up']*np.sin(pe); upr = q['up']*np.cos(pe)-q['ad']*np.sin(pe); so = sombra(P, q['G']+q['up']*hr, q['lat'], adr, upr, *q['dim'], q['h']-hr, q['ruedas']); so = cv2.GaussianBlur(so.astype(np.float32), (0, 0), 1.5); A = A*(1-so[..., None]*np.array([.975, .975, .955], np.float32))
