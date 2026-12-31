@@ -29,8 +29,10 @@ const rutaStars=()=>{let s=RUS&&!RUS.guest?RUS.stars||{}:{};if(!RUS||RUS.guest)t
 const gById=id=>GAMES.find(g=>g.id===id);
 let ST=null,REC=null,root=null,cur=null,run=null,runP=null,busy=false;
 /* Modo Reto (js/cacao.js): RM = meta y dificultad fijadas por el servidor; RETO = partida abierta en reto_start */
-let RM=null,RETO=null,RMNEXT=null;/* 🏁 Gran Premio Catracho: vive en su propia página (carrera.html) y vuelve a la Sala al salir. Récord solo en el teléfono; no da tokens ni premios */
+let RM=null,RETO=null,RMNEXT=null;/* 🏁 Gran Premio Catracho: vive en su propia página (carrera.html) y vuelve a la Sala al salir. Tokens y ranking: js/carrera-red.js; no da boletos */
 const carRec=()=>{try{return (JSON.parse(localStorage.getItem('hsg_gp')||'{}').rec)||0}catch(e){return 0}},irCarrera=()=>{try{H().track('game_play','carrera')}catch(e){}music(null);setTimeout(()=>{location.href='carrera.html?carrera=1&v2=1&de=sala'+(EN()?'&lang=en':'')},750)};
+/* «Crear cuenta» desde la carrera */
+setTimeout(()=>{try{if(sessionStorage.getItem('hs_aCuenta')){sessionStorage.removeItem('hs_aCuenta');if(!logged())H().openAcc()}}catch(e){}},900);
 addEventListener('pageshow',e=>{if(e.persisted&&root&&root.classList.contains('on')&&!cur)lobby()});
 const RETOS=['vuelo','atrapa','memoria','trivia'];
 /* 🎟️ Boleto dorado (js/boletos.js, 23_fotos_boletos_dorados.sql): el servidor decide al empezar la partida si aparece; GOLD = lo que dijo */
@@ -202,7 +204,7 @@ function lobby(){stopGame();setTop(t('Sala de juegos'));music('sala');mPre(null)
   <p class="gm-note">${t('Juega gratis. Crea tu cuenta para ganar tokens, boletos y salir en el ranking.')}</p><button class="gm-cta sm" type="button" id="gmAcc">${t('Crear mi cuenta')}</button></div></section>`}
   <h3 class="sj-h">${T('Juegos','Games')}</h3>
   ${rutaOn()?`<div class="sj-big" data-card="ruta" style="background-image:url('${RUTA.img}')"><b>${esc(t(RUTA.name))}</b><small>${esc(t(RUTA.sub))} · ★ ${rutaStars()}</small><button type="button" class="sj-pl" data-g="ruta">▶ ${T('Jugar','Play')}</button></div>`:''}
-  <div class="sj-big" data-carrera style="background-image:url('img/carrera/portada.webp');--s:#7a2a12"><i class="sj-nv">${T('NUEVO','NEW')}</i><b>Gran Premio Catracho</b><small>${T('Carreras con Colmillín y 7 rivales. Gratis, por ahora sin tokens.','Race Colmillín against 7 rivals. Free, no tokens for now.')}${carRec()?` · ${t('Récord')} ${carRec()}`:''}</small><button type="button" class="sj-pl" data-carrera>▶ ${T('Jugar','Play')}</button><em>${T('La primera vez, mejor con Wi-Fi','First time, better on Wi-Fi')}</em></div>
+  <div class="sj-big" data-carrera style="background-image:url('img/carrera/portada.webp');--s:#7a2a12"><i class="sj-nv">${T('NUEVO','NEW')}</i><b>Gran Premio Catracho</b><small>${T('Carreras contra 7 rivales. Hasta 6 tokens por carrera.','Race against 7 rivals. Up to 6 tokens per race.')}${carRec()?` · ${t('Récord')} ${carRec()}`:''}</small><button type="button" class="sj-pl" data-carrera>▶ ${T('Jugar','Play')}</button><em>${T('La primera vez, mejor con Wi-Fi','First time, better on Wi-Fi')}</em></div>
   <div class="sj-g">${GAMES.filter(g=>g.id!=='ruta').map(g=>{const st=(s.stats||{})[g.id]||{},best=myBest(g.id),md=st.medal||0;return `<div class="sj-c" data-card="${g.id}" style="--k:${g.col}"><div class="sj-i" style="background-image:url('${g.img}')">${g.id==='atrapa'?'':`<span>${g.ic}</span>`}${md?`<i>${MED[md]}</i>`:''}</div>
    <div class="sj-b"><b>${esc(t(g.name))}</b><small>${best?`${t('Récord')} ${best} · ${T('Nivel','Level')} ${myLvl(g.id)}/${LVMAX[g.id]}`:esc(t(g.sub))}</small>
    <button type="button" class="sj-pl" data-g="${g.id}" aria-label="${T('Jugar','Play')} ${esc(t(g.name))}">▶ ${T('Jugar','Play')}</button><button type="button" class="sj-rt notr" data-reto="${g.id}" aria-label="${T('Modo Reto','Challenge Mode')}: ${esc(t(g.name))}">🎯 ${T('Reto: gana más','Challenge: win more')}</button></div></div>`}).join('')}</div>

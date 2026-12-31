@@ -1,10 +1,10 @@
-/* 🏆 Ranking único de los 6 juegos: lo abren la Sala, cada juego y sus pantallas finales.
+/* 🏆 Ranking único de los 7 juegos: lo abren la Sala, cada juego y sus pantallas finales.
    Solo muestra lo que responde el servidor (game_board, ruta_race_board, ruta_total_board, cruza_board): apodos y avatares, nunca datos personales. */
 (()=>{if(window.HSRank)return;
 const EN=()=>!!window.HS&&HS.LANG==='en',T=(a,b)=>EN()?b:a,esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),H=()=>window.HS||{},$=(s,e)=>e.querySelector(s);
 const cl=()=>H().SB,fmt=n=>Number(n||0).toLocaleString(EN()?'en-US':'es-HN');
 const reloj=ms=>{const t=Math.max(0,Math.round(ms/100)),m=Math.floor(t/600);return m+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10};
-const J=[['ruta','🗺️','Ruta','Ruta Catracha'],['vuelo','🦜',['Vuelo','Flight'],['Vuelo de Colmillín','Colmillín’s Flight']],['cruza','🎲','Cruzá','¡Cruzá, Colmillín!'],['atrapa','🫓',['Atrapa','Catch'],['Atrapa la baleada','Catch the baleada']],['memoria','🃏',['Memoria','Memory'],['Memoria catracha','Catracha memory']],['trivia','❓','Trivia',['Trivia Honduras','Honduras trivia']]];
+const J=[['carrera','🏁',['Carrera','Race'],'Gran Premio Catracho'],['ruta','🗺️','Ruta','Ruta Catracha'],['vuelo','🦜',['Vuelo','Flight'],['Vuelo de Colmillín','Colmillín’s Flight']],['cruza','🎲','Cruzá','¡Cruzá, Colmillín!'],['atrapa','🫓',['Atrapa','Catch'],['Atrapa la baleada','Catch the baleada']],['memoria','🃏',['Memoria','Memory'],['Memoria catracha','Catracha memory']],['trivia','❓','Trivia',['Trivia Honduras','Honduras trivia']]];
 const tx=x=>Array.isArray(x)?x[EN()?1:0]:x;
 const LUG=[['c1',['Total','Total']],['1-1','Oak Ridge'],['2-1','Copán'],['3-1','La Mosquitia']];
 const NIV={ruta:[['todos',['Todos','All']],['explorador',['Explorador','Explorer']],['aventurero',['Aventurero','Adventurer']],['leyenda',['Leyenda','Legend']]],cruza:[['todos',['Todos','All']],['facil',['Fácil','Easy']],['medio',['Medio','Medium']],['hard','Hardcore']]};
@@ -14,9 +14,9 @@ const E={g:'vuelo',lug:'c1',niv:'todos',per:'all'};let caja=null,vez=0,foco=null
 const rpc=(f,a)=>Promise.race([Promise.resolve().then(()=>{const c=cl();if(!c)throw new Error('sin conexión');return c.rpc(f,a)}).then(r=>{if(r.error)throw r.error;return r.data}),new Promise((_,n)=>setTimeout(()=>n(new Error('lento')),10000))]);
 /* todas las respuestas quedan iguales: {top:[{pos,nick,av,me,v,niv,sub}],me:{pos,v,gap},total}. Contrato: ruta/servidor/CONTRATO_V2.md, Rankings */
 async function trae(q){const C=q.g==='cruza',tot=q.g==='ruta'&&q.lug==='c1',num=v=>C?'×'+Number(v).toFixed(2):fmt(v);
- const d=await (tot?rpc('ruta_total_board',{per:q.per,n:50}):q.g==='ruta'?rpc('ruta_race_board',{m:q.lug,nivel:q.niv,per:q.per,n:50}):C?rpc('cruza_board',{nivel:q.niv,per:q.per,n:50}):rpc('game_board',{g:q.g,per:q.per,n:50}));
+ const d=await (tot?rpc('ruta_total_board',{per:q.per,n:50}):q.g==='ruta'?rpc('ruta_race_board',{m:q.lug,nivel:q.niv,per:q.per,n:50}):q.g==='carrera'?rpc('gp_board',{per:q.per,n:50}):C?rpc('cruza_board',{nivel:q.niv,per:q.per,n:50}):rpc('game_board',{g:q.g,per:q.per,n:50}));
  if(!d||!Array.isArray(d.top))throw new Error('respuesta vacía');
- const f=r=>({pos:r.pos,nick:EN()?String(r.nick||'').replace(/^Jugador (?=\d+$)/,'Player '):r.nick,av:r.av,me:r.me,v:num(r.best),marco:r.frame,niv:r.lv?nom(q.g,r.lv):'',sub:[tot&&r.lugares?T(`${r.lugares} de ${d.de} lugares`,`${r.lugares} of ${d.de} places`):'',r.ms?reloj(r.ms):''].filter(Boolean).join(' · ')});
+ const f=r=>({pos:r.pos,nick:EN()?String(r.nick||'').replace(/^Jugador (?=\d+$)/,'Player '):r.nick,av:r.av,me:r.me,v:num(r.best),marco:r.frame,niv:r.lv?nom(q.g,r.lv):'',sub:[q.g==='carrera'&&r.k?(r.k===1?T('1 carrera','1 race'):T(`${r.k} carreras seguidas`,`${r.k} races in a row`)):'',tot&&r.lugares?T(`${r.lugares} de ${d.de} lugares`,`${r.lugares} of ${d.de} places`):'',r.ms?reloj(r.ms):''].filter(Boolean).join(' · ')});
  return{top:d.top.map(f),me:d.me?Object.assign(f(d.me),{gap:d.me.gap>0?num(d.me.gap).replace('×',''):''}):null,total:d.total}}
 const FRC={f_jade:'#2e9b6a',f_carnaval:'#ff4fa3',f_cacao:'#d9a54a',f_embajador:'#1f6fd1'};
 const cara=r=>`<img src="${window.avImg?avImg(r.av):'img/hero.jpg'}" alt="" loading="lazy" ${FRC[r.marco]?`style="outline:3px solid ${FRC[r.marco]}"`:''} onerror="this.onerror=null;this.src='img/pet/avatar.webp'">`;
