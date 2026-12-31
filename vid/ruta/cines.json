@@ -1,0 +1,1371 @@
+{
+ "inicio_corazon": {
+  "dur": 18.7,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 4.6,
+    "es": "Dicen que Honduras tiene un corazón… y que brilla más que el sol.",
+    "en": "They say Honduras has a heart… and it shines brighter than the sun."
+   },
+   {
+    "t0": 4.62,
+    "t1": 8.6,
+    "es": "Solo un ratito… Ups.",
+    "en": "Just for a little while… Oops."
+   },
+   {
+    "t0": 10.1,
+    "t1": 12.75,
+    "es": "¡No, no, no! ¡El Corazón de Jade!",
+    "en": "No, no, no! The Heart of Jade!"
+   },
+   {
+    "t0": 12.95,
+    "t1": 18.5,
+    "es": "Se quebró en seis pedazos… y uno está aquí, en Oak Ridge.",
+    "en": "It broke into six pieces… and one of them is right here, in Oak Ridge."
+   }
+  ]
+ },
+ "c1_apertura": {
+  "dur": 15.0,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 4.6,
+    "es": "Dicen que Honduras tiene un corazón… y que brilla más que el sol.",
+    "en": "They say Honduras has a heart… and it shines brighter than the sun."
+   },
+   {
+    "t0": 4.7,
+    "t1": 8.7,
+    "es": "¡Todo fríamente calculado! Ups.",
+    "en": "It's all coldly calculated! Oops."
+   },
+   {
+    "t0": 10.1,
+    "t1": 12.8,
+    "es": "¡No, no, no! ¡El Corazón de Jade!",
+    "en": "No, no, no! The Heart of Jade!"
+   }
+  ]
+ },
+ "c1_rival": {
+  "dur": 8.0,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 3.5,
+    "es": "¡Alcanzame si podés, plumero con sombrero!",
+    "en": "Catch me if you can, you feather duster in a hat!"
+   },
+   {
+    "t0": 3.75,
+    "t1": 6.7,
+    "es": "¿Plumero? ¡Ahora sí te pasaste, guazalo!",
+    "en": "Feather duster?! Oh, now you've crossed the line, possum!"
+   }
+  ]
+ },
+ "c1_antes": {
+  "dur": 8.0,
+  "subs": [
+   {
+    "t0": 1.65,
+    "t1": 5.5,
+    "es": "Shhh… ahí está. Y hoy no se me escapa.",
+    "en": "Shhh… there he is. And today, he's not getting away."
+   }
+  ]
+ },
+ "c1_final": {
+  "dur": 12.0,
+  "subs": [
+   {
+    "t0": 1.85,
+    "t1": 3.9,
+    "es": "¡Uno! Faltan cinco.",
+    "en": "That's one! Five to go."
+   },
+   {
+    "t0": 4.6,
+    "t1": 7.9,
+    "es": "No entendés, pajarito… yo lo estaba escondiendo.",
+    "en": "You don't understand, little bird… I was hiding it."
+   },
+   {
+    "t0": 8.1,
+    "t1": 10.2,
+    "es": "¿Escondiendo… de quién?",
+    "en": "Hiding it… from who?"
+   }
+  ]
+ },
+ "oak_prologo": {
+  "dur": 29.4,
+  "subs": [
+   {
+    "t0": 1.6,
+    "t1": 8.4,
+    "es": "…y esa noche todo el mar brillaba, Junior. ¿Me estás oyendo, mi niño?",
+    "en": "…and that night the whole sea was shinin', Junior. You hearin' me, child?"
+   },
+   {
+    "t0": 9.85,
+    "t1": 11.99,
+    "es": "Ajá, abuela.",
+    "en": "Mm-hm, Granny."
+   },
+   {
+    "t0": 13.75,
+    "t1": 16.22,
+    "es": "…No importa.",
+    "en": "…Never mind."
+   },
+   {
+    "t0": 18.1,
+    "t1": 24.95,
+    "es": "Eso es el Olvido. Cuando dejamos de contar nuestras historias, los lugares pierden el color.",
+    "en": "That's the Forgetting. When we stop telling our stories, places lose their color."
+   },
+   {
+    "t0": 24.95,
+    "t1": 29.34,
+    "es": "Por eso existe el Corazón de Jade: guarda las voces de Honduras.",
+    "en": "That's why there's a Heart of Jade: it keeps the voices of Honduras."
+   }
+  ]
+ },
+ "oak_robo": {
+  "dur": 16.4,
+  "subs": [
+   {
+    "t0": 4.05,
+    "t1": 5.94,
+    "es": "(risa)",
+    "en": "(laugh)"
+   },
+   {
+    "t0": 6.1,
+    "t1": 8.15,
+    "es": "¡La olla de mi mamá no!",
+    "en": "Not my mama's cooking pot!"
+   },
+   {
+    "t0": 12.2,
+    "t1": 16.23,
+    "es": "¡Si se lo lleva, Oak Ridge se apaga! ¡Vamos!",
+    "en": "If he takes it, Oak Ridge fades away! Come on!"
+   }
+  ]
+ },
+ "oak_cortina": {
+  "dur": 8.4,
+  "subs": []
+ },
+ "oak_naufrago": {
+  "dur": 15.5,
+  "subs": [
+   {
+    "t0": 0.4,
+    "t1": 6.9,
+    "es": "Esto sí pasó: en 1723, el joven Philip Ashton se les escapó a los piratas aquí en Roatán.",
+    "en": "This one's true: in 1723, young Philip Ashton escaped from pirates right here on Roatán."
+   },
+   {
+    "t0": 8.1,
+    "t1": 14.3,
+    "es": "Estuvo solo, aquí mismo. Y lo sabemos… porque él lo contó.",
+    "en": "He was all alone, right here. And we know it… because he told the story."
+   }
+  ]
+ },
+ "oak_voz": {
+  "dur": 29.8,
+  "subs": [
+   {
+    "t0": 9.0,
+    "t1": 13.6,
+    "es": "(Voz de su mamá, desde el jade) Mijo… vení, ya está la comida. Se te va a enfriar.",
+    "en": "(His mama's voice, from the jade) Honey… come on, food's ready. It's gonna get cold."
+   },
+   {
+    "t0": 16.5,
+    "t1": 18.47,
+    "es": "Así sonaba mi mamá…",
+    "en": "That's how my mama sounded…"
+   },
+   {
+    "t0": 20.95,
+    "t1": 23.19,
+    "es": "Ya se me estaba olvidando.",
+    "en": "I was starting to forget."
+   }
+  ]
+ },
+ "oak_color": {
+  "dur": 36.1,
+  "subs": [
+   {
+    "t0": 1.2,
+    "t1": 4.28,
+    "es": "Guardala vos. Yo ya la oí.",
+    "en": "You keep it. I already heard her."
+   },
+   {
+    "t0": 7.3,
+    "t1": 9.05,
+    "es": "¡Buenos días, mi niño!",
+    "en": "Mornin', child!"
+   },
+   {
+    "t0": 9.1,
+    "t1": 11.69,
+    "es": "¡Buenas, buenas!",
+    "en": "Mornin'! Mornin'!"
+   },
+   {
+    "t0": 13.2,
+    "t1": 17.0,
+    "es": "¿Llorando, yo? Me entró agua.",
+    "en": "Crying? Me? I've got water in my eye."
+   },
+   {
+    "t0": 17.05,
+    "t1": 19.53,
+    "es": "Abuela… ¿me la contás otra vez?",
+    "en": "Granny… tell me it again?"
+   },
+   {
+    "t0": 20.5,
+    "t1": 22.05,
+    "es": "¿Desde el principio?",
+    "en": "From the start?"
+   },
+   {
+    "t0": 22.05,
+    "t1": 23.66,
+    "es": "Desde el principio.",
+    "en": "From the start."
+   },
+   {
+    "t0": 29.75,
+    "t1": 31.75,
+    "es": "Va para Copán.",
+    "en": "It's headed for Copán."
+   },
+   {
+    "t0": 32.0,
+    "t1": 33.89,
+    "es": "Allá hay otro pedazo.",
+    "en": "There's another piece up there."
+   }
+  ]
+ },
+ "oak_pierde": {
+  "dur": 5.8,
+  "subs": [
+   {
+    "t0": 0.05,
+    "t1": 4.11,
+    "es": "…y esa noche, todo el mar…",
+    "en": "…and that night, the whole sea was—"
+   }
+  ]
+ },
+ "oak_olla": {
+  "dur": 9.1,
+  "subs": [
+   {
+    "t0": 5.25,
+    "t1": 8.16,
+    "es": "¡No! ¡La olla!",
+    "en": "No! The pot!"
+   }
+  ]
+ },
+ "cop_prologo": {
+  "dur": 31.2,
+  "subs": [
+   {
+    "t0": 4.7,
+    "t1": 6.67,
+    "es": "Abuela, ¿y la letra?",
+    "en": "Grandma, what about the words?"
+   },
+   {
+    "t0": 7.0,
+    "t1": 10.99,
+    "es": "Mi mamá la cantaba en ch'orti', la lengua de nosotros.",
+    "en": "My mama used to sing it in Ch'orti', our own language."
+   },
+   {
+    "t0": 12.05,
+    "t1": 16.14,
+    "es": "A mí me daba pena que me oyeran… y dejé de hablarla.",
+    "en": "I was embarrassed to be heard… so I stopped speaking it."
+   },
+   {
+    "t0": 16.75,
+    "t1": 19.15,
+    "es": "Ya se me olvidó.",
+    "en": "Now I've forgotten it."
+   },
+   {
+    "t0": 20.95,
+    "t1": 23.37,
+    "es": "¡Abuela… los colores!",
+    "en": "Grandma… the colors!"
+   },
+   {
+    "t0": 23.5,
+    "t1": 29.79,
+    "es": "¡El Olvido! Cuando una lengua se calla, Copán se apaga. ¡Pero el jade guarda las voces!",
+    "en": "The Forgetting! When a language goes quiet, Copán fades. But the jade keeps the voices!"
+   }
+  ]
+ },
+ "cop_robo": {
+  "dur": 11.5,
+  "subs": [
+   {
+    "t0": 0.15,
+    "t1": 2.5,
+    "es": "(Del jade sale una voz que canta)",
+    "en": "(A voice is singing inside the jade)"
+   },
+   {
+    "t0": 2.55,
+    "t1": 5.05,
+    "es": "¡Ahí está! El segundo pedazo.",
+    "en": "There it is! The second piece."
+   },
+   {
+    "t0": 5.35,
+    "t1": 7.33,
+    "es": "¡Quitate, que no hay tiempo!",
+    "en": "Move! There's no time!"
+   },
+   {
+    "t0": 7.9,
+    "t1": 11.39,
+    "es": "¿Otra vez vos? ¡Yo creí que ya éramos amigos!",
+    "en": "You again? I thought we were friends by now!"
+   }
+  ]
+ },
+ "cop_prestado": {
+  "dur": 12.4,
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 2.75,
+    "es": "¿Lo querés alcanzar así, a pie?",
+    "en": "You're gonna catch him on foot?"
+   },
+   {
+    "t0": 2.75,
+    "t1": 5.64,
+    "es": "Llevátelo pues, ¡pero me lo devolvés!",
+    "en": "Go on, take it. But you bring it back!"
+   },
+   {
+    "t0": 7.3,
+    "t1": 8.98,
+    "es": "¡Sin un rayón!",
+    "en": "Not a scratch!"
+   },
+   {
+    "t0": 10.65,
+    "t1": 12.4,
+    "es": "…Papi me va a matar.",
+    "en": "…Dad's gonna kill me."
+   }
+  ]
+ },
+ "cop_girasoles": {
+  "dur": 10.6,
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 3.6,
+    "es": "(Del jade sale una voz que canta)",
+    "en": "(A voice is singing inside the jade)"
+   },
+   {
+    "t0": 6.7,
+    "t1": 10.54,
+    "es": "¡Mirá! Donde se deja de oír, se va el color.",
+    "en": "Look! Where you can't hear it anymore, the color goes."
+   }
+  ]
+ },
+ "cop_libro": {
+  "dur": 11.1,
+  "subs": [
+   {
+    "t0": 0.35,
+    "t1": 4.56,
+    "es": "Mirá esta escalinata. Es el texto maya más largo que se conoce.",
+    "en": "Look at this stairway. It's the longest Maya text known."
+   },
+   {
+    "t0": 4.6,
+    "t1": 10.02,
+    "es": "Esta escalinata guarda palabras que, por mucho tiempo, nadie pudo leer.",
+    "en": "This stairway keeps words that, for a long time, no one could read."
+   }
+  ]
+ },
+ "cop_alcanza": {
+  "dur": 23.0,
+  "subs": [
+   {
+    "t0": 0,
+    "t1": 3.1,
+    "es": "¡Ya no tenés para dónde! ¡Dame ese jade!",
+    "en": "Nowhere left to run! Hand over that jade!"
+   },
+   {
+    "t0": 3.1,
+    "t1": 7.4,
+    "es": "¡No es para mí! Es para la señora que ya no se acuerda.",
+    "en": "It's not for me! It's for the lady who can't remember anymore."
+   },
+   {
+    "t0": 7.7,
+    "t1": 16.19,
+    "es": "La oí tararear por la ventana. No le salía la letra… y esta piedra todavía se la sabe.",
+    "en": "I heard her humming through the window. The words wouldn't come… and this stone still knows them."
+   },
+   {
+    "t0": 16.5,
+    "t1": 17.95,
+    "es": "…¿Y por qué no me dijiste?",
+    "en": "…Why didn't you just tell me?"
+   },
+   {
+    "t0": 17.95,
+    "t1": 20.76,
+    "es": "¡Te lo vengo gritando desde la bajada!",
+    "en": "I've been yelling it since the top of the hill!"
+   },
+   {
+    "t0": 21.75,
+    "t1": 22.89,
+    "es": "Subite.",
+    "en": "Get in."
+   }
+  ]
+ },
+ "cop_voz": {
+  "dur": 31.5,
+  "subs": [
+   {
+    "t0": 0.5,
+    "t1": 10.7,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
+   },
+   {
+    "t0": 11.2,
+    "t1": 13.59,
+    "es": "¡Abuela… es el Himno!",
+    "en": "Grandma… it's our anthem!"
+   },
+   {
+    "t0": 14.55,
+    "t1": 16.35,
+    "es": "Así la cantaba mi mamá.",
+    "en": "That's how my mama used to sing it."
+   },
+   {
+    "t0": 22.85,
+    "t1": 25.05,
+    "es": "¿Y todavía hay quien la cante?",
+    "en": "Does anyone still sing it?"
+   },
+   {
+    "t0": 26.15,
+    "t1": 30.47,
+    "es": "Sí. Se llama Rosa, y vive aquí, en La Pintada.",
+    "en": "Yes. Her name is Rosa, and she lives right here, in La Pintada."
+   }
+  ]
+ },
+ "cop_color": {
+  "dur": 34.0,
+  "subs": [
+   {
+    "t0": 2.45,
+    "t1": 6.27,
+    "es": "No te dé pena, mijo. A mí me dio… y mirá.",
+    "en": "Don't be embarrassed, honey. I was… and look."
+   },
+   {
+    "t0": 7.6,
+    "t1": 17.8,
+    "es": "(Rosa canta el Himno Nacional en maya ch'orti')",
+    "en": "(Rosa sings the Honduran national anthem in Maya Ch'orti')"
+   },
+   {
+    "t0": 20.5,
+    "t1": 21.95,
+    "es": "¿Y el mototaxi?",
+    "en": "And the mototaxi?"
+   },
+   {
+    "t0": 23.35,
+    "t1": 27.4,
+    "es": "Eh… ¿cuánto es sin un rayón?",
+    "en": "Uh… how many scratches is \"not a scratch\"?"
+   },
+   {
+    "t0": 28.4,
+    "t1": 33.91,
+    "es": "El Olvido va para La Mosquitia… ¡Allá está el tercer pedazo!",
+    "en": "The Forgetting is heading for La Mosquitia… That's where the third piece is!"
+   }
+  ]
+ },
+ "cop_pierde": {
+  "dur": 5.6,
+  "subs": [
+   {
+    "t0": 2.9,
+    "t1": 5.09,
+    "es": "No, no… Aguantá. ¡Otra vez!",
+    "en": "No, no… Hang on. Again!"
+   }
+  ]
+ },
+ "cop_cierre": {
+  "dur": 11.6,
+  "subs": []
+ },
+ "mos_prologo": {
+  "dur": 28.5,
+  "subs": [
+   {
+    "t0": 0.6,
+    "t1": 3.9,
+    "es": "(el silbido de su papá)",
+    "en": "(her dad's whistle)"
+   },
+   {
+    "t0": 7.3,
+    "t1": 10.05,
+    "es": "Un día, su papá se fue a trabajar lejos.",
+    "en": "One day, her dad went away to work."
+   },
+   {
+    "t0": 14.9,
+    "t1": 18.31,
+    "es": "Callate, Apawsa. Esa voz no es tuya.",
+    "en": "Hush, Apawsa. That voice isn't yours."
+   },
+   {
+    "t0": 19.2,
+    "t1": 22.15,
+    "es": "¡Apawsa… no era en serio!",
+    "en": "Apawsa… I didn't mean it!"
+   },
+   {
+    "t0": 23.7,
+    "t1": 27.85,
+    "es": "Donde alguien deja de repetir, entra el Olvido.",
+    "en": "Where someone stops repeating, the Forgetting gets in."
+   }
+  ]
+ },
+ "mos_encuentro": {
+  "dur": 21.0,
+  "subs": [
+   {
+    "t0": 0.9,
+    "t1": 3.05,
+    "es": "Se le están apagando las plumas.",
+    "en": "His feathers are fading."
+   },
+   {
+    "t0": 3.1,
+    "t1": 5.11,
+    "es": "¡Primo! ¿Qué te pasó?",
+    "en": "Cousin! What happened to you?"
+   },
+   {
+    "t0": 5.9,
+    "t1": 11.25,
+    "es": "Ahí adentro hay un papá. Y si a este se le olvida, no queda quién lo repita.",
+    "en": "There's a dad in there. And if this one forgets him, there's no one left to repeat him."
+   },
+   {
+    "t0": 12.5,
+    "t1": 15.25,
+    "es": "Y el tercer pedazo del Corazón… lo anda él.",
+    "en": "And the third piece of the Heart… he's carrying it."
+   },
+   {
+    "t0": 16.0,
+    "t1": 17.95,
+    "es": "La casa de Nely está río abajo.",
+    "en": "Nely's house is downriver."
+   },
+   {
+    "t0": 18.4,
+    "t1": 20.05,
+    "es": "Entonces, ¡río abajo!",
+    "en": "Downriver, then!"
+   }
+  ]
+ },
+ "mos_capitan": {
+  "dur": 9.2,
+  "subs": [
+   {
+    "t0": 0.8,
+    "t1": 2.21,
+    "es": "Yo capitaneo.",
+    "en": "I'm the captain."
+   },
+   {
+    "t0": 3.2,
+    "t1": 5.15,
+    "es": "Señor… vamos amarrados.",
+    "en": "Sir… we're still tied up."
+   },
+   {
+    "t0": 6.1,
+    "t1": 9.2,
+    "es": "No puedo evitarlo. Así se baja este río.",
+    "en": "Can't help it. That's how you ride this river."
+   }
+  ]
+ },
+ "mos_olla": {
+  "dur": 6.9,
+  "subs": [
+   {
+    "t0": 0.2,
+    "t1": 1.95,
+    "es": "¡La olla de mi mamá SÍ!",
+    "en": "Use my mama's POT!"
+   },
+   {
+    "t0": 2.6,
+    "t1": 4.41,
+    "es": "¿Y la olla no era sagrada?",
+    "en": "Wasn't that pot sacred?"
+   },
+   {
+    "t0": 5.1,
+    "t1": 6.15,
+    "es": "Por eso.",
+    "en": "That's why."
+   }
+  ]
+ },
+ "mos_piedras": {
+  "dur": 13.35,
+  "subs": [
+   {
+    "t0": 5.6,
+    "t1": 8.66,
+    "es": "Aquí se pasa calladito. Y no se toca.",
+    "en": "We pass quietly here. And we don't touch."
+   },
+   {
+    "t0": 10.9,
+    "t1": 13.16,
+    "es": "Mirá… se repite.",
+    "en": "Look… it repeats."
+   }
+  ]
+ },
+ "mos_muerto": {
+  "dur": 5.4,
+  "subs": [
+   {
+    "t0": 0.9,
+    "t1": 2.47,
+    "es": "Ya se le va a pasar.",
+    "en": "He'll get over it."
+   },
+   {
+    "t0": 3.7,
+    "t1": 5.35,
+    "es": "Sigo desmayado.",
+    "en": "Still fainted."
+   }
+  ]
+ },
+ "mos_miedo": {
+  "dur": 13.4,
+  "subs": [
+   {
+    "t0": 0.6,
+    "t1": 3.04,
+    "es": "¿Y si un día la repito mal?",
+    "en": "What if one day I repeat it wrong?"
+   },
+   {
+    "t0": 3.5,
+    "t1": 5.14,
+    "es": "Mi abuela decía…",
+    "en": "My grandma used to say…"
+   },
+   {
+    "t0": 6.4,
+    "t1": 7.95,
+    "es": "…Algo decía.",
+    "en": "…She said something."
+   },
+   {
+    "t0": 8.7,
+    "t1": 9.41,
+    "es": "¿Ves?",
+    "en": "See?"
+   },
+   {
+    "t0": 10.1,
+    "t1": 12.51,
+    "es": "Pero me acuerdo de cómo me lo decía.",
+    "en": "But I remember how she said it to me."
+   }
+  ]
+ },
+ "mos_silencio": {
+  "dur": 7.3,
+  "subs": [
+   {
+    "t0": 3.95,
+    "t1": 7.23,
+    "es": "Vos también lo venís oyendo desde arriba. Hacelo.",
+    "en": "You've been hearing it all the way down too. You do it."
+   }
+  ]
+ },
+ "mos_contesta": {
+  "dur": 16.6,
+  "subs": [
+   {
+    "t0": 9.6,
+    "t1": 12.54,
+    "es": "Ese silbido no es de Apawsa.",
+    "en": "That whistle isn't Apawsa's."
+   },
+   {
+    "t0": 12.6,
+    "t1": 16.38,
+    "es": "Es de mi papá. Así avisaba que ya iba llegando.",
+    "en": "It's my dad's. That's how he told us he was almost home."
+   }
+  ]
+ },
+ "mos_voz": {
+  "dur": 30.0,
+  "subs": [
+   {
+    "t0": 3,
+    "t1": 6.9,
+    "es": "(el silbido de su papá)",
+    "en": "(her dad's whistle)"
+   },
+   {
+    "t0": 10.5,
+    "t1": 11.65,
+    "es": "Otra vez.",
+    "en": "Again."
+   },
+   {
+    "t0": 15.4,
+    "t1": 16.33,
+    "es": "Otra vez.",
+    "en": "Again."
+   },
+   {
+    "t0": 16.9,
+    "t1": 22.05,
+    "es": "Yo tuve que andar una olla toda la vida pa' acordarme. Vos tenés una lora.",
+    "en": "I had to lug a pot around my whole life to remember. You've got a parrot."
+   },
+   {
+    "t0": 22.3,
+    "t1": 23.38,
+    "es": "Guacamaya.",
+    "en": "Macaw."
+   },
+   {
+    "t0": 24.4,
+    "t1": 28.4,
+    "es": "(el mismo silbido, muy lejos)",
+    "en": "(the same whistle, far away)"
+   }
+  ]
+ },
+ "mos_color": {
+  "dur": 12.4,
+  "subs": [
+   {
+    "t0": 4.4,
+    "t1": 8.55,
+    "es": "Perdoname. No era que no quería oírla. Era que sí.",
+    "en": "I'm sorry. It wasn't that I didn't want to hear it. It's that I did."
+   },
+   {
+    "t0": 9.4,
+    "t1": 11.35,
+    "es": "Mañana a la misma hora.",
+    "en": "Same time tomorrow."
+   }
+  ]
+ },
+ "mos_tercero": {
+  "dur": 10.4,
+  "subs": [
+   {
+    "t0": 2.4,
+    "t1": 4.35,
+    "es": "¡Quitate, que no hay tiempo!",
+    "en": "Move! There's no time!"
+   },
+   {
+    "t0": 8.5,
+    "t1": 10.3,
+    "es": "Ya sos pana. (pana: amigo, en miskito)",
+    "en": "You're pana now. (pana: friend, in Miskito)"
+   }
+  ]
+ },
+ "mos_enlace": {
+  "dur": 6.7,
+  "subs": [
+   {
+    "t0": 4.4,
+    "t1": 6.31,
+    "es": "Eso no era el final de la canción.",
+    "en": "That wasn't the end of the song."
+   }
+  ]
+ },
+ "mos_pierde": {
+  "dur": 4,
+  "subs": [
+   {
+    "t0": 1.2,
+    "t1": 3.32,
+    "es": "Respirá, primo. Otra vez.",
+    "en": "Breathe, cousin. Again."
+   }
+  ]
+ },
+ "isl_olla": {
+  "dur": 17.7,
+  "subs": [
+   {
+    "t0": 0.45,
+    "t1": 6.18,
+    "es": "Quería hacer una sopa. Para… ustedes saben. Para pedir perdón.",
+    "en": "I wanted to make a soup. To… you know. To say sorry."
+   },
+   {
+    "t0": 6.35,
+    "t1": 8.2,
+    "es": "¿Y qué tenés para echarle?",
+    "en": "And what you got to put in it?"
+   },
+   {
+    "t0": 9.2,
+    "t1": 11.25,
+    "es": "Sopa de tuerca. Qué rico.",
+    "en": "Nut-and-bolt soup. Yummy."
+   },
+   {
+    "t0": 11.25,
+    "t1": 16.51,
+    "es": "Andá donde los vecinos. Traeme algo para cocinar… y algo para contar.",
+    "en": "Go ask the neighbours. Bring me something to cook… and something to tell."
+   }
+  ]
+ },
+ "isl_we_entra": {
+  "dur": 16.2,
+  "subs": [
+   {
+    "t0": 0.1,
+    "t1": 2.44,
+    "es": "¡Pará, pará! ¡El ancla no!",
+    "en": "Stop, stop! Not the anchor!"
+   },
+   {
+    "t0": 2.8,
+    "t1": 5.1,
+    "es": "¿Por qué no? Si abajo solo hay piedras.",
+    "en": "Why not? It's only rocks down there."
+   },
+   {
+    "t0": 5.1,
+    "t1": 9.17,
+    "es": "No son piedras. Es coral. Y está vivo.",
+    "en": "Those aren't rocks. That's coral. And it's alive."
+   },
+   {
+    "t0": 9.25,
+    "t1": 12.5,
+    "es": "¿Vivo? Entonces, ¿dónde la amarro?",
+    "en": "…Alive? Then where do I tie her?"
+   },
+   {
+    "t0": 12.9,
+    "t1": 16.07,
+    "es": "En una boya. Pero el gris las apagó todas.",
+    "en": "To a buoy. But the gray put them all out."
+   }
+  ]
+ },
+ "isl_we_mision": {
+  "dur": 5.0,
+  "subs": [
+   {
+    "t0": 0.25,
+    "t1": 4.26,
+    "es": "Encendé las boyas antes de que llegue la goleta. ¡Y al coral, ni tocarlo!",
+    "en": "Light the buoys before the schooner gets here. And never touch the coral!"
+   }
+  ]
+ },
+ "isl_we_cierra": {
+  "dur": 12.35,
+  "subs": [
+   {
+    "t0": 4.2,
+    "t1": 7.35,
+    "es": "Tanto tiempo… y nadie me lo contó.",
+    "en": "All this time… and nobody told me."
+   },
+   {
+    "t0": 7.35,
+    "t1": 8.51,
+    "es": "Ahora contalo vos.",
+    "en": "Now you tell it."
+   },
+   {
+    "t0": 8.95,
+    "t1": 11.9,
+    "es": "Yo ya amarré… creo.",
+    "en": "I tied it up… I think."
+   }
+  ]
+ },
+ "isl_gu_entra": {
+  "dur": 16.95,
+  "subs": [
+   {
+    "t0": 0.9,
+    "t1": 2.3,
+    "es": "¿Y esas semillas?",
+    "en": "What are those seeds?"
+   },
+   {
+    "t0": 3.1,
+    "t1": 4.57,
+    "es": "Cosas viejas.",
+    "en": "Old things."
+   },
+   {
+    "t0": 4.95,
+    "t1": 11.6,
+    "es": "En el 98 un huracán se quedó sobre la isla. Después, ya no había pinos.",
+    "en": "In '98 a hurricane sat on this island. After, no more pines."
+   },
+   {
+    "t0": 11.65,
+    "t1": 12.99,
+    "es": "¿Y por qué no lo cuenta?",
+    "en": "Why don't you tell it?"
+   },
+   {
+    "t0": 13.2,
+    "t1": 14.84,
+    "es": "Porque duele.",
+    "en": "Because it hurts."
+   }
+  ]
+ },
+ "isl_gu_mision": {
+  "dur": 5.8,
+  "subs": [
+   {
+    "t0": 0.25,
+    "t1": 5.48,
+    "es": "¡Juntá las semillas antes de que se las lleve el viento… y soltalas en los claros!",
+    "en": "Catch the seeds before the wind takes them… and drop them on the clearings!"
+   }
+  ]
+ },
+ "isl_gu_cierra": {
+  "dur": 14.6,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 7.95,
+    "es": "Hay cosas que duele contar. Pero si no las contás, nadie sabe que volvimos a sembrar.",
+    "en": "Some things hurt to tell. But if you don't tell them, nobody knows we planted again."
+   },
+   {
+    "t0": 7.95,
+    "t1": 11.9,
+    "es": "¿Y con qué pensabas cocinar? ¿Con cariño?",
+    "en": "And what were you going to cook with? Love?"
+   },
+   {
+    "t0": 12.3,
+    "t1": 13.59,
+    "es": "…También.",
+    "en": "…That too."
+   }
+  ]
+ },
+ "isl_pg_entra": {
+  "dur": 17.8,
+  "subs": [
+   {
+    "t0": 0.15,
+    "t1": 5.3,
+    "es": "Punta Gorda. Aquí llegó el pueblo garífuna el 12 de abril de 1797.",
+    "en": "Punta Gorda. The Garifuna people arrived here on April 12th, 1797."
+   },
+   {
+    "t0": 5.3,
+    "t1": 10.22,
+    "es": "Mañana es la fiesta y faltan tres cayucos. ¿Por qué no toca, abuelo?",
+    "en": "The celebration's tomorrow, and three canoes are missing. Why won't you play, Grandpa?"
+   },
+   {
+    "t0": 10.35,
+    "t1": 13.39,
+    "es": "¿Para qué? Ya nadie se acerca a oír.",
+    "en": "What for? Nobody comes to listen anymore."
+   },
+   {
+    "t0": 13.65,
+    "t1": 14.61,
+    "es": "Yo estoy aquí.",
+    "en": "I'm here."
+   }
+  ]
+ },
+ "isl_pg_mision": {
+  "dur": 6.6,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 6.25,
+    "es": "Seguí el tambor y juntá sus golpes. Si se queda callado, la bruma se cierra.",
+    "en": "Follow the drum and catch its beats. If it goes quiet, the mist closes in."
+   }
+  ]
+ },
+ "isl_pg_cierra": {
+  "dur": 14.35,
+  "subs": [
+   {
+    "t0": 0.4,
+    "t1": 3.81,
+    "es": "…y entonces mi abuelo me dijo lo mismo que te digo a vos…",
+    "en": "…and then my grandfather told me the same thing I'm telling you…"
+   },
+   {
+    "t0": 5.95,
+    "t1": 7.49,
+    "es": "¿Y qué pasó después?",
+    "en": "And what happened next?"
+   },
+   {
+    "t0": 8.0,
+    "t1": 10.6,
+    "es": "Después… mañana te cuento.",
+    "en": "Next… I'll tell you tomorrow."
+   },
+   {
+    "t0": 10.6,
+    "t1": 13.35,
+    "es": "¡No, no, no! ¿Cómo que mañana?",
+    "en": "No, no, no! What do you mean, tomorrow?"
+   }
+  ]
+ },
+ "isl_ut_entra": {
+  "dur": 12.85,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 4.21,
+    "es": "Cada tiburón ballena tiene sus propias manchas. Como un nombre.",
+    "en": "Every whale shark has its own spots. Like a name."
+   },
+   {
+    "t0": 4.45,
+    "t1": 5.73,
+    "es": "¿Y este quién es?",
+    "en": "And who is this one?"
+   },
+   {
+    "t0": 6.1,
+    "t1": 8.01,
+    "es": "Cuentan que es Old Tom.",
+    "en": "People say he's Old Tom."
+   },
+   {
+    "t0": 8.3,
+    "t1": 10.13,
+    "es": "Dejé de anotarlos…",
+    "en": "I stopped writing them down…"
+   },
+   {
+    "t0": 10.75,
+    "t1": 12.85,
+    "es": "Pues agarrá el lápiz, capitana.",
+    "en": "Then grab your pencil, Captain."
+   }
+  ]
+ },
+ "isl_ut_mision": {
+  "dur": 6.2,
+  "subs": [
+   {
+    "t0": 0.2,
+    "t1": 6.16,
+    "es": "Juntá sus luces. Siempre a su lado, nunca enfrente… y sin tocarlo.",
+    "en": "Gather his lights. Always beside him, never in front… and no touching."
+   }
+  ]
+ },
+ "isl_ut_cierra": {
+  "dur": 9.0,
+  "subs": [
+   {
+    "t0": 0.9,
+    "t1": 4.04,
+    "es": "Es él… Este lo dibujó mi papá.",
+    "en": "It's him… My father drew this one."
+   },
+   {
+    "t0": 4.5,
+    "t1": 5.31,
+    "es": "¿Y ahora?",
+    "en": "And now?"
+   },
+   {
+    "t0": 5.75,
+    "t1": 7.34,
+    "es": "Ahora paso la página.",
+    "en": "Now I turn the page."
+   }
+  ]
+ },
+ "isl_mesa": {
+  "dur": 17.95,
+  "subs": [
+   {
+    "t0": 0.5,
+    "t1": 5.09,
+    "es": "¡Mijos… vengan, ya está la comida! ¡Se les va a enfriar!",
+    "en": "Kids… come on, food's ready! It's gonna get cold!"
+   },
+   {
+    "t0": 7.9,
+    "t1": 10.5,
+    "es": "Estaría orgullosa de esa sopa.",
+    "en": "She'd be proud of that soup."
+   },
+   {
+    "t0": 10.5,
+    "t1": 12.21,
+    "es": "Le falta sal.",
+    "en": "It needs salt."
+   }
+  ]
+ },
+ "mos_paso": {
+  "dur": 10.4,
+  "subs": []
+ },
+ "guia_inicio": {
+  "dur": 16.23,
+  "dur_en": 15.4,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.57,
+    "es": "¿Viste eso? ¡Ey, vos! Sí, a vos te hablo.",
+    "en": "Did you see that? Hey, you! Yes, I'm talking to you.",
+    "t0_en": 0.3,
+    "t1_en": 3.3
+   },
+   {
+    "t0": 3.92,
+    "t1": 7.73,
+    "es": "Soy Colmillín. Sin esos pedazos, Honduras pierde sus colores.",
+    "en": "I'm Colmillín. Without those pieces, Honduras loses its colors.",
+    "t0_en": 3.65,
+    "t1_en": 8.15
+   },
+   {
+    "t0": 8.13,
+    "t1": 11.89,
+    "es": "¡Ayudame a recuperarlos! Vamos a surfear, manejar y volar.",
+    "en": "Help me get them back! We'll surf, drive and fly.",
+    "t0_en": 8.55,
+    "t1_en": 11.84
+   },
+   {
+    "t0": 12.83,
+    "t1": 15.05,
+    "es": "No te preocupés: yo te enseño.",
+    "en": "Don't worry: I'll teach you.",
+    "t0_en": 13.25,
+    "t1_en": 14.66
+   }
+  ]
+ },
+ "guia_oak": {
+  "dur": 14.83,
+  "dur_en": 15.23,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.33,
+    "es": "¡Don Guazalo se lleva el jade! Vamos a alcanzarlo.",
+    "en": "Don Guazalo is taking the jade! Let's catch him.",
+    "t0_en": 0.3,
+    "t1_en": 3.46
+   },
+   {
+    "t0": 3.78,
+    "t1": 5.77,
+    "es": "Mové el dedo y yo te sigo.",
+    "en": "Move me with your finger.",
+    "t0_en": 3.91,
+    "t1_en": 5.9
+   },
+   {
+    "t0": 6.68,
+    "t1": 8.27,
+    "es": "Tocá, ¡y salto!",
+    "en": "Tap, and I jump!",
+    "t0_en": 6.81,
+    "t1_en": 8.48
+   },
+   {
+    "t0": 8.98,
+    "t1": 12.14,
+    "es": "Seguí la luz verde. Si se aleja mucho, perdemos.",
+    "en": "Follow the green light. If it gets too far, we lose.",
+    "t0_en": 9.11,
+    "t1_en": 12.64
+   },
+   {
+    "t0": 12.89,
+    "t1": 14.38,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 13.39,
+    "t1_en": 14.77
+   }
+  ]
+ },
+ "guia_copan": {
+  "dur": 15.2,
+  "dur_en": 15.47,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.41,
+    "es": "¡Aquí se maneja! Don Guazalo va adelante con el jade.",
+    "en": "Time to drive! Don Guazalo is up ahead with the jade.",
+    "t0_en": 0.3,
+    "t1_en": 3.36
+   },
+   {
+    "t0": 3.86,
+    "t1": 6.08,
+    "es": "Llevá el dedo a los lados y manejás.",
+    "en": "Slide your finger side to side to steer.",
+    "t0_en": 3.81,
+    "t1_en": 5.95
+   },
+   {
+    "t0": 6.76,
+    "t1": 8.98,
+    "es": "Tocá, ¡y saltamos los charcos!",
+    "en": "Tap, and we jump over puddles!",
+    "t0_en": 6.71,
+    "t1_en": 8.93
+   },
+   {
+    "t0": 9.43,
+    "t1": 12.54,
+    "es": "Seguí la luz verde. Si se aleja mucho, perdemos.",
+    "en": "Follow the green light. If it gets too far, we lose.",
+    "t0_en": 9.38,
+    "t1_en": 12.88
+   },
+   {
+    "t0": 13.29,
+    "t1": 14.78,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 13.63,
+    "t1_en": 15.01
+   }
+  ]
+ },
+ "guia_mosquitia": {
+  "dur": 16.33,
+  "dur_en": 15.9,
+  "subs": [
+   {
+    "t0": 0.3,
+    "t1": 3.54,
+    "es": "Él es Apawsa. ¡Llevémoslo a la casa de Nely!",
+    "en": "This is Apawsa. Let's take him to Nely's house!",
+    "t0_en": 0.3,
+    "t1_en": 3.02
+   },
+   {
+    "t0": 4.29,
+    "t1": 6.95,
+    "es": "Él silba lo que viene. Repetilo con el dedo.",
+    "en": "He whistles what's coming. Repeat it with your finger.",
+    "t0_en": 3.77,
+    "t1_en": 6.93
+   },
+   {
+    "t0": 7.4,
+    "t1": 10.83,
+    "es": "¿Arriba? ¡Saltamos! … ¿Abajo? ¡Nos agachamos!",
+    "en": "Up? We jump! … Down? We duck!",
+    "t0_en": 7.38,
+    "t1_en": 10.33
+   },
+   {
+    "t0": 11.48,
+    "t1": 13.7,
+    "es": "Si no le contestás, pierde color.",
+    "en": "If you don't answer him, he loses his color.",
+    "t0_en": 10.98,
+    "t1_en": 13.33
+   },
+   {
+    "t0": 14.45,
+    "t1": 15.93,
+    "es": "¡Ahora practiquemos!",
+    "en": "Now let's practice!",
+    "t0_en": 14.08,
+    "t1_en": 15.47
+   }
+  ]
+ }
+}

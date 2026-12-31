@@ -1,0 +1,177 @@
+{
+ "lugar": "mosquitia",
+ "tramos": [
+  {
+   "id": "mos_rio",
+   "nombre": "El río de las mil vueltas",
+   "json": "data/ruta_real/mos_rio.json",
+   "video": {
+    "a": "vid/ruta_real/mos_rio_a.mp4",
+    "b": "vid/ruta_real/mos_rio_b.mp4"
+   },
+   "peso": {
+    "a": 4306465,
+    "b": 1559137
+   },
+   "sigue": [
+    {
+     "id": "mos_garganta"
+    }
+   ]
+  },
+  {
+   "id": "mos_garganta",
+   "nombre": "La garganta de piedra",
+   "json": "data/ruta_real/mos_garganta.json",
+   "video": {
+    "a": "vid/ruta_real/mos_garganta_a.mp4",
+    "b": "vid/ruta_real/mos_garganta_b.mp4"
+   },
+   "peso": {
+    "a": 8040806,
+    "b": 2891067
+   },
+   "sigue": [
+    {
+     "id": "mos_rapidos"
+    }
+   ]
+  },
+  {
+   "id": "mos_rapidos",
+   "nombre": "Los rápidos",
+   "json": "data/ruta_real/mos_rapidos.json",
+   "video": {
+    "a": "vid/ruta_real/mos_rapidos_a.mp4",
+    "b": "vid/ruta_real/mos_rapidos_b.mp4"
+   },
+   "peso": {
+    "a": 4254640,
+    "b": 1515069
+   },
+   "sigue": []
+  },
+  {
+   "id": "mos_petroglifos",
+   "nombre": "Las piedras que miran",
+   "json": "data/ruta_real/mos_petroglifos.json",
+   "video": {
+    "a": "vid/ruta_real/mos_petroglifos_a.mp4",
+    "b": "vid/ruta_real/mos_petroglifos_b.mp4"
+   },
+   "peso": {
+    "a": 10167918,
+    "b": 3692418
+   },
+   "sigue": [
+    {
+     "id": "mos_copas"
+    }
+   ]
+  },
+  {
+   "id": "mos_copas",
+   "nombre": "Sobre las copas",
+   "json": "data/ruta_real/mos_copas.json",
+   "video": {
+    "a": "vid/ruta_real/mos_copas_a.mp4",
+    "b": "vid/ruta_real/mos_copas_b.mp4"
+   },
+   "peso": {
+    "a": 7322824,
+    "b": 2648038
+   },
+   "sigue": [
+    {
+     "id": "mos_noche"
+    }
+   ]
+  },
+  {
+   "id": "mos_noche",
+   "nombre": "El caño de noche",
+   "json": "data/ruta_real/mos_noche.json",
+   "video": {
+    "a": "vid/ruta_real/mos_noche_a.mp4",
+    "b": "vid/ruta_real/mos_noche_b.mp4"
+   },
+   "peso": {
+    "a": 4892979,
+    "b": 1756845
+   },
+   "sigue": [
+    {
+     "id": "mos_sabana"
+    }
+   ]
+  },
+  {
+   "id": "mos_sabana",
+   "nombre": "La sabana de pinos",
+   "json": "data/ruta_real/mos_sabana.json",
+   "video": {
+    "a": "vid/ruta_real/mos_sabana_a.mp4",
+    "b": "vid/ruta_real/mos_sabana_b.mp4"
+   },
+   "peso": {
+    "a": 10523438,
+    "b": 3788474
+   },
+   "sigue": [
+    {
+     "id": "mos_barra"
+    }
+   ]
+  },
+  {
+   "id": "mos_barra",
+   "nombre": "La boca del río",
+   "json": "data/ruta_real/mos_barra.json",
+   "video": {
+    "a": "vid/ruta_real/mos_barra_a.mp4",
+    "b": "vid/ruta_real/mos_barra_b.mp4"
+   },
+   "peso": {
+    "a": 5851094,
+    "b": 2090976
+   },
+   "sigue": [
+    {
+     "id": "mos_laguna"
+    }
+   ]
+  },
+  {
+   "id": "mos_laguna",
+   "nombre": "La laguna",
+   "json": "data/ruta_real/mos_laguna.json",
+   "video": {
+    "a": "vid/ruta_real/mos_laguna_a.mp4",
+    "b": "vid/ruta_real/mos_laguna_b.mp4"
+   },
+   "peso": {
+    "a": 8455200,
+    "b": 3060573
+   },
+   "sigue": [
+    {
+     "id": "mos_casa"
+    }
+   ]
+  },
+  {
+   "id": "mos_casa",
+   "nombre": "La casa de Nely",
+   "json": "data/ruta_real/mos_casa.json",
+   "video": {
+    "a": "vid/ruta_real/mos_casa_a.mp4",
+    "b": "vid/ruta_real/mos_casa_b.mp4"
+   },
+   "peso": {
+    "a": 5937554,
+    "b": 2129778
+   },
+   "sigue": []
+  }
+ ]
+}

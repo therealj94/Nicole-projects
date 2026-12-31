@@ -1,0 +1,442 @@
+{
+ "tap_head": {
+  "files": [
+   "snd/pet/chirp1.mp3",
+   "snd/pet/chirp2.mp3",
+   "snd/pet/chirp3.mp3",
+   "snd/pet/giggle1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "tap(z) z==='head' (hoy snd s_giggle)"
+ },
+ "giggle": {
+  "files": [
+   "snd/pet/giggle1.mp3",
+   "snd/pet/giggle2.mp3",
+   "snd/pet/giggle3.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "tap(z) z==='belly' risita normal"
+ },
+ "belly_fall": {
+  "files": [
+   "snd/pet/fall1.mp3",
+   "snd/pet/fall2.mp3"
+  ],
+  "vol": 0.85,
+  "loop": false,
+  "donde": "tap(z) belly x4 -> pose('fallen') (carcajada)"
+ },
+ "wing": {
+  "files": [
+   "snd/pet/flap1.mp3",
+   "snd/pet/flap2.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "tap(z) z==='wing' (hoy sin sonido)"
+ },
+ "tail_ouch": {
+  "files": [
+   "snd/pet/ouch1.mp3",
+   "snd/pet/ouch2.mp3",
+   "snd/pet/ouch3.mp3"
+  ],
+  "vol": 0.75,
+  "loop": false,
+  "donde": "tap(z) z==='tail' y annoy>=7 'surprised' (hoy s_squawk)"
+ },
+ "hat_pop": {
+  "files": [
+   "snd/pet/hat1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "tap(z) z==='hat' (clase hatoff)"
+ },
+ "dizzy": {
+  "files": [
+   "snd/pet/dizzy1.mp3",
+   "snd/pet/dizzy2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "tap(z) taps>=6 -> pose('dizzy'); tambien devicemotion (sacudir telefono)"
+ },
+ "grumpy": {
+  "files": [
+   "snd/pet/grumpy1.mp3",
+   "snd/pet/grumpy2.mp3",
+   "snd/pet/grumpy3.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "tap(z) si isAngry() / asleep annoy>=6 (hoy s_grumpy)"
+ },
+ "angry": {
+  "files": [
+   "snd/pet/angry1.mp3",
+   "snd/pet/angry2.mp3"
+  ],
+  "vol": 0.8,
+  "loop": false,
+  "donde": "getAngry() (+smoke)"
+ },
+ "calm": {
+  "files": [
+   "snd/pet/love1.mp3",
+   "snd/pet/chirp1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "calm() reconciliacion"
+ },
+ "hug": {
+  "files": [
+   "snd/pet/love1.mp3",
+   "snd/pet/love2.mp3",
+   "snd/pet/love3.mp3"
+  ],
+  "vol": 0.75,
+  "loop": false,
+  "donde": "hug() (pulsacion larga)"
+ },
+ "stroke": {
+  "files": [
+   "snd/pet/love1.mp3",
+   "snd/pet/love2.mp3",
+   "snd/pet/giggle1.mp3"
+  ],
+  "vol": 0.5,
+  "loop": false,
+  "donde": "stroked() caricia"
+ },
+ "kiss": {
+  "files": [
+   "snd/pet/kiss1.mp3",
+   "snd/pet/kiss2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "coqueto: hug()/calm() o say('idle') con pose happy/wave; opcional"
+ },
+ "flirty_whistle": {
+  "files": [
+   "snd/pet/whistle1.mp3",
+   "snd/pet/whistle2.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "coqueto: life() idle aleatorio, al vestir wear() o al abrir open()"
+ },
+ "chatter": {
+  "files": [
+   "snd/pet/chatter1.mp3",
+   "snd/pet/chatter2.mp3",
+   "snd/pet/chatter3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": false,
+  "donde": "say() cuando habla solo en life() / respuesta en modo IA (aiMsg) antes del TTS"
+ },
+ "hungry": {
+  "files": [
+   "snd/pet/hungry1.mp3",
+   "snd/pet/hungry2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "life()/tap() cuando s.hunger<30 -> pose('point') + say(pick('hungry'))"
+ },
+ "dirty": {
+  "files": [
+   "snd/pet/eww1.mp3",
+   "snd/pet/scratch1.mp3"
+  ],
+  "vol": 0.65,
+  "loop": false,
+  "donde": "life()/tap() cuando s.clean<30 -> pose('scratch')"
+ },
+ "scratch": {
+  "files": [
+   "snd/pet/scratch1.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "pose('scratch') rascarse"
+ },
+ "sad": {
+  "files": [
+   "snd/pet/sad1.mp3",
+   "snd/pet/sad2.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "life() mood 'aburrido'/'triste' -> pose('sad')"
+ },
+ "yawn": {
+  "files": [
+   "snd/pet/yawn1.mp3",
+   "snd/pet/yawn2.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "pose('yawn') en life()/tap()/play()/light() (hoy s_yawn)"
+ },
+ "snore": {
+  "files": [
+   "snd/pet/snore1.mp3",
+   "snd/pet/snore2.mp3"
+  ],
+  "vol": 0.35,
+  "loop": false,
+  "donde": "zzz() mientras P.asleep (1 de cada ~3 Z, no en cada una)"
+ },
+ "wake": {
+  "files": [
+   "snd/pet/wake1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "light() al despertar (care('wake')) -> pose('wave')"
+ },
+ "light_switch": {
+  "files": [
+   "snd/pet/light1.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "light() encender/apagar luz"
+ },
+ "munch": {
+  "files": [
+   "snd/pet/munch1.mp3",
+   "snd/pet/munch2.mp3",
+   "snd/pet/munch3.mp3"
+  ],
+  "vol": 0.75,
+  "loop": false,
+  "donde": "eat(id) al comer (hoy s_munch)"
+ },
+ "yum": {
+  "files": [
+   "snd/pet/yum1.mp3",
+   "snd/pet/yum2.mp3"
+  ],
+  "vol": 0.65,
+  "loop": false,
+  "donde": "eat(id) despues de masticar / comida premium"
+ },
+ "bath_splash": {
+  "files": [
+   "snd/pet/splash1.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "bathStart()"
+ },
+ "bubbles": {
+  "files": [
+   "snd/pet/bubbles1.mp3",
+   "snd/pet/bubbles2.mp3",
+   "snd/pet/bubbles3.mp3"
+  ],
+  "vol": 0.55,
+  "loop": false,
+  "donde": "foam(x,y) al frotar espuma (hoy s_bubbles; limitar ~1 cada 250ms)"
+ },
+ "feather_shake": {
+  "files": [
+   "snd/pet/shake1.mp3",
+   "snd/pet/shake2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "bathEnd(done) sacudida de plumas"
+ },
+ "ball_hit": {
+  "files": [
+   "snd/pet/ball1.mp3",
+   "snd/pet/ball2.mp3",
+   "snd/pet/ball3.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "play() juego de pelota: cada toque/rebote"
+ },
+ "game_over": {
+  "files": [
+   "snd/pet/gameover1.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "endGame()"
+ },
+ "coin": {
+  "files": [
+   "snd/pet/coin1.mp3",
+   "snd/pet/coin2.mp3",
+   "snd/pet/coin3.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "coinFly() al llegar (hoy H.play('coin'))"
+ },
+ "coins_burst": {
+  "files": [
+   "snd/pet/coins1.mp3",
+   "snd/pet/coins2.mp3"
+  ],
+  "vol": 0.65,
+  "loop": false,
+  "donde": "gotPoints() n>=3 / mission_claim / premio diario"
+ },
+ "buy": {
+  "files": [
+   "snd/pet/buy1.mp3",
+   "snd/pet/buy2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "buy(id) compra OK (hoy fanfare+s_sparkle)"
+ },
+ "sparkle": {
+  "files": [
+   "snd/pet/sparkle1.mp3",
+   "snd/pet/sparkle2.mp3",
+   "snd/pet/sparkle3.mp3"
+  ],
+  "vol": 0.5,
+  "loop": false,
+  "donde": "brillo generico: blush()/hearts()/burstAt"
+ },
+ "wear": {
+  "files": [
+   "snd/pet/wear1.mp3",
+   "snd/pet/wear2.mp3"
+  ],
+  "vol": 0.65,
+  "loop": false,
+  "donde": "wear(slot,id) cambiar traje/accesorio"
+ },
+ "streak_up": {
+  "files": [
+   "snd/pet/streak1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "gotPoints() con d.bonus (bono de racha) / calendario drawCal"
+ },
+ "daily_reward": {
+  "files": [
+   "snd/pet/jingle1.mp3"
+  ],
+  "vol": 0.6,
+  "loop": false,
+  "donde": "premio diario (rewards()/drawCal al reclamar)"
+ },
+ "mission_done": {
+  "files": [
+   "snd/pet/mission1.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "drawMiss() mission_claim OK / photo() enviada"
+ },
+ "box_drumroll": {
+  "files": [
+   "snd/pet/drumroll1.mp3",
+   "snd/pet/drumroll2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "openBox(free) mientras shaking"
+ },
+ "box_open": {
+  "files": [
+   "snd/pet/boxopen1.mp3",
+   "snd/pet/boxopen2.mp3"
+  ],
+  "vol": 0.75,
+  "loop": false,
+  "donde": "openBox() fin de sacudida -> reveal()"
+ },
+ "reveal_comun": {
+  "files": [
+   "snd/pet/rcommon1.mp3",
+   "snd/pet/rcommon2.mp3"
+  ],
+  "vol": 0.65,
+  "loop": false,
+  "donde": "reveal(d) p.rarity==='comun'"
+ },
+ "reveal_raro": {
+  "files": [
+   "snd/pet/rrare1.mp3",
+   "snd/pet/rrare2.mp3"
+  ],
+  "vol": 0.7,
+  "loop": false,
+  "donde": "reveal(d) p.rarity==='raro'"
+ },
+ "reveal_epico": {
+  "files": [
+   "snd/pet/repic1.mp3",
+   "snd/pet/repic2.mp3"
+  ],
+  "vol": 0.8,
+  "loop": false,
+  "donde": "reveal(d) p.rarity==='epico'"
+ },
+ "reveal_legendario": {
+  "files": [
+   "snd/pet/rlegend1.mp3",
+   "snd/pet/rlegend2.mp3"
+  ],
+  "vol": 0.9,
+  "loop": false,
+  "donde": "reveal(d) p.rarity==='legendario'"
+ },
+ "ui_pop": {
+  "files": [
+   "snd/pet/pop1.mp3",
+   "snd/pet/pop2.mp3",
+   "snd/pet/pop3.mp3"
+  ],
+  "vol": 0.45,
+  "loop": false,
+  "donde": "pop() / botones, tabs(), drawShop, data-a acciones"
+ },
+ "room_open": {
+  "files": [
+   "snd/pet/open1.mp3"
+  ],
+  "vol": 0.55,
+  "loop": false,
+  "donde": "open() abrir cuarto / panel()"
+ },
+ "room_close": {
+  "files": [
+   "snd/pet/close1.mp3"
+  ],
+  "vol": 0.5,
+  "loop": false,
+  "donde": "close() / closePanel()"
+ },
+ "ambient_room": {
+  "files": [
+   "snd/pet/ambient1.mp3"
+  ],
+  "vol": 0.35,
+  "loop": true,
+  "donde": "loop de fondo mientras opened; pausar si P.asleep (o bajar a .15) y al close()"
+ },
+ "_nota": {
+  "files": [],
+  "vol": 0,
+  "loop": false,
+  "donde": "Elegir variante al azar sin repetir la ultima. Todo mono MP3 44.1k (80k efectos, 56k ambiente). Efectos ~-16 LUFS, ambiente ~-30 LUFS (loop generado como loop; para loop sin hueco usar WebAudio AudioBufferSourceNode.loop=true, el <audio loop> de MP3 puede dejar un micro-hueco). Modo loro (parrot/playParrot) usa la voz grabada: no lleva efecto propio; se puede usar ui_pop al empezar/terminar."
+ }
+}

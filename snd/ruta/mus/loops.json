@@ -1,0 +1,127 @@
+{
+ "arrecife": {
+  "bpm": 108,
+  "loop_start": 0.1,
+  "loop_end": 28.9829,
+  "dur": 28.8829
+ },
+ "carrera_gris": {
+  "bpm": 144,
+  "loop_start": 0.1,
+  "loop_end": 28.4251,
+  "dur": 28.3251
+ },
+ "copan_1": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_2": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_3": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "copan_gris": {
+  "bpm": 132,
+  "loop_start": 0.1,
+  "loop_end": 29.19129,
+  "dur": 29.09129
+ },
+ "feria": {
+  "bpm": 120,
+  "loop_start": 0.1,
+  "loop_end": 28.09816,
+  "dur": 27.99816
+ },
+ "infinito": {
+  "bpm": 128,
+  "loop_start": 0.1,
+  "loop_end": 30.10569,
+  "dur": 30.00569
+ },
+ "mapa": {
+  "bpm": 90,
+  "loop_start": 0.1,
+  "loop_end": 32.08907,
+  "dur": 31.98907
+ },
+ "mos_cama": {
+  "bpm": 60,
+  "loop_start": 0.1,
+  "loop_end": 40.1,
+  "dur": 40.0
+ },
+ "mos_melodia": {
+  "bpm": 60,
+  "loop": false,
+  "dur": 37.0
+ },
+ "oakridge_1": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "oakridge_2": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "oakridge_3": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "oakridge_gris": {
+  "bpm": 100,
+  "loop_start": 0.1,
+  "loop_end": 28.88848,
+  "dur": 28.78848
+ },
+ "persecucion_1": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "persecucion_2": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "persecucion_3": {
+  "bpm": 150,
+  "loop_start": 0.1,
+  "loop_end": 32.0954,
+  "dur": 31.9954
+ },
+ "piratas": {
+  "bpm": 84,
+  "loop_start": 0.1,
+  "loop_end": 34.36315,
+  "dur": 34.26315
+ },
+ "tormenta": {
+  "bpm": 140,
+  "loop_start": 0.1,
+  "loop_end": 27.51351,
+  "dur": 27.41351
+ },
+ "tortugas": {
+  "bpm": 96,
+  "loop_start": 0.1,
+  "loop_end": 30.08923,
+  "dur": 29.98923
+ }
+}

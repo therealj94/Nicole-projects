@@ -1,0 +1,19 @@
+/* 📲 Descargar app: franja debajo de la barra (teléfono), botón en la barra (pantallas anchas) y hoja de pasos con dibujos */
+.in-fr{display:flex;align-items:center;gap:9px;padding:0 4px 0 10px;min-height:52px;background:linear-gradient(90deg,#0b63c9,#0f8fd0);color:#fff}
+.in-fr[hidden],.in-top[hidden]{display:none}
+.in-fr>img{width:32px;height:32px;border-radius:9px;flex:none;box-shadow:0 0 0 2px #ffffff80}
+.in-fr>span{flex:1;min-width:0;font-weight:800;font-size:13px;line-height:1.2}
+.in-go{border:0;border-radius:999px;background:#ffd23f;color:#3b2500;font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 15px;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 3px 0 #c98f00;-webkit-tap-highlight-color:transparent}
+.in-go:active{transform:translateY(2px);box-shadow:0 1px 0 #c98f00}
+.in-x{border:0;background:none;color:#fff;font-size:24px;line-height:1;width:44px;height:44px;flex:none;cursor:pointer}
+.in-top{display:none}
+@media(min-width:620px){.in-fr{display:none}.in-top:not([hidden]){display:block}}
+#sHow .in-p{margin:2px 0 14px;font-weight:700;color:var(--soft)}
+.in-ps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.in-ps li{display:flex;align-items:center;gap:14px;background:var(--tint);border-radius:20px;padding:10px 14px 10px 10px}
+.in-ps svg{overflow:visible;width:92px;height:92px;flex:none;display:block}
+.in-ps b{display:block;font-size:17px;line-height:1.25}.in-ps small{display:block;margin-top:3px;font-size:14px;line-height:1.35;font-weight:700;color:var(--soft)}
+.in-n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--b);color:#fff;font-size:14px;font-weight:900;margin-right:6px}
+.in-bt{width:100%;margin-top:14px;min-height:50px}
+.in-url{width:100%;box-sizing:border-box;margin-top:10px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:16px;font-weight:800;text-align:center;color:var(--ink);background:#fff}
+.in-qr{display:block;width:min(240px,70%);margin:6px auto 0;border:10px solid #fff;border-radius:18px;box-shadow:var(--soft-sh)}

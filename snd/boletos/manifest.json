@@ -1,0 +1,26 @@
+{
+ "foto": {
+  "es": "snd/boletos/foto_es.mp3?v=2",
+  "en": "snd/boletos/foto_en.mp3",
+  "es_txt": "¡Púchica, qué foto más bonita! Tu foto fue aprobada. ¡Ganaste un sello!",
+  "en_txt": "Wow, what an awesome photo! Your photo was approved. You got a stamp!"
+ },
+ "dorado": {
+  "es": "snd/boletos/dorado_es.mp3",
+  "en": "snd/boletos/dorado_en.mp3",
+  "es_txt": "¡BOLETO DORADO! ¡Te acercas a Roatán!",
+  "en_txt": "GOLDEN TICKET! You're getting closer to Roatán!"
+ },
+ "caja": {
+  "es": "snd/boletos/caja_es.mp3",
+  "en": "snd/boletos/caja_en.mp3",
+  "es_txt": "¡Increíble! ¡Salió un boleto dorado de la caja! ¡Directo al sorteo de Roatán!",
+  "en_txt": "Amazing! A golden ticket came out of the box! Straight into the Roatán draw!"
+ },
+ "pista": {
+  "es": "snd/boletos/pista_es.mp3",
+  "en": "snd/boletos/pista_en.mp3",
+  "es_txt": "Psst… hay boletos dorados escondidos. ¡Mantené los ojos bien abiertos!",
+  "en_txt": "Psst… there are golden tickets hidden around. Keep your eyes wide open!"
+ }
+}

@@ -1,0 +1,540 @@
+[
+ {
+  "id": "m1_llegada",
+  "mision": "1-1",
+  "nombre": "Oak Ridge, Roatán",
+  "nombre_en": "Oak Ridge, Roatán",
+  "fuente": [
+   "https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
+   "https://www.fodors.com/world/mexico-and-central-america/honduras/roatan-and-the-bay-islands/places/roatan/oak-ridge"
+  ],
+  "voz": "lug_m1_llegada",
+  "voz_es": "Oak Ridge, Roatán. Aquí la calle principal… ¡es el agua!",
+  "voz_en": "Oak Ridge, Roatán. Around here, Main Street is made of water!",
+  "tarjeta_es": "Oak Ridge: pueblo pescador de Roatán donde la lancha es el transporte de todos los días.",
+  "tarjeta_en": "Oak Ridge: a fishing town in Roatán where boats are everyday transport.",
+  "descubre": [
+   {
+    "id": "m1_lancha",
+    "es": "Lancha: en Oak Ridge se va en ella a trabajar, a comprar y a visitar.",
+    "en": "Skiff: in Oak Ridge it takes you to work, to shop and to visit."
+   },
+   {
+    "id": "m1_barco",
+    "es": "Barcos pesqueros: Oak Ridge es pueblo pescador, y se nota.",
+    "en": "Fishing boats: Oak Ridge is a fishing town, and it shows."
+   },
+   {
+    "id": "m1_boya",
+    "es": "Boya: flota arriba para acordarse de lo que quedó abajo.",
+    "en": "Buoy: it floats up here to mark what was left down below."
+   }
+  ]
+ },
+ {
+  "id": "m1_canales",
+  "mision": "1-1",
+  "nombre": "Los canales",
+  "nombre_en": "The channels",
+  "fuente": [
+   "https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station"
+  ],
+  "voz": "lug_m1_canales",
+  "voz_es": "¡Casas con patas! El agua pasa por debajo… ¡y yo también!",
+  "voz_en": "Houses with legs! The water goes right under them, and so do I!",
+  "tarjeta_es": "Las casas se levantan sobre pilotes: quedan arriba del agua y de los jejenes.",
+  "tarjeta_en": "Houses stand on stilts, up above the water and the sandflies.",
+  "descubre": [
+   {
+    "id": "m1_pilotes",
+    "es": "Pilotes: mirá la marca verde, hasta ahí sube el agua.",
+    "en": "Stilts: see the green line? That is how high the water gets."
+   }
+  ]
+ },
+ {
+  "id": "m1_familias",
+  "mision": "1-1",
+  "nombre": "Familias isleñas",
+  "nombre_en": "Island families",
+  "fuente": [
+   "https://minorityrights.org/communities/bay-island-creoles/",
+   "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de"
+  ],
+  "voz": "lug_m1_familias",
+  "voz_es": "Muchas familias de aquí vinieron de las Islas Caimán hace casi doscientos años. ¡Y todavía hablan su inglés isleño!",
+  "voz_en": "Many families here came from the Cayman Islands almost two hundred years ago, and they still speak their island English!",
+  "tarjeta_es": "Isleños: su lengua materna es el inglés de las Islas de la Bahía.",
+  "tarjeta_en": "Bay Islanders: their mother tongue is Bay Islands English.",
+  "descubre": [
+   {
+    "id": "m1_iglesia",
+    "es": "Iglesia de madera: en el pueblo se oye español e inglés isleño.",
+    "en": "Wooden church: around town you hear Spanish and island English."
+   },
+   {
+    "id": "m1_corredor",
+    "es": "Corredor: aquí se platica, se descansa y se mira pasar la lancha.",
+    "en": "Porch: the place to chat, rest and watch the boats go by."
+   },
+   {
+    "id": "m1_gato",
+    "es": "¡Un gato! Tiene la mejor vista del canal… y lo sabe.",
+    "en": "A cat! Best view on the channel, and it knows it."
+   },
+   {
+    "id": "m1_red",
+    "es": "Red al sol: hoy descansa, mañana vuelve al agua.",
+    "en": "Net in the sun: resting today, back in the water tomorrow."
+   }
+  ]
+ },
+ {
+  "id": "m1_manglar",
+  "mision": "1-1",
+  "nombre": "Túnel de manglar",
+  "nombre_en": "Mangrove tunnel",
+  "fuente": [
+   "https://floridakeys.noaa.gov/plants/mangroves.html",
+   "https://www.frommers.com/destinations/roatan/regions-in-brief"
+  ],
+  "voz": "lug_m1_manglar",
+  "voz_es": "Shhh… el manglar es la guardería de los peces. Entre estas raíces crecen los del arrecife.",
+  "voz_en": "Shhh, the mangrove is a nursery. Baby reef fish grow up safe between these roots.",
+  "tarjeta_es": "Manglar: cría peces y cuida la costa de las tormentas.",
+  "tarjeta_en": "Mangroves raise young fish and shield the coast from storms.",
+  "descubre": [
+   {
+    "id": "m1_mangle",
+    "es": "Mangle: sus raíces salen al aire para sostenerlo y respirar.",
+    "en": "Mangrove: its roots rise into the air to hold it up and help it breathe."
+   }
+  ]
+ },
+ {
+  "id": "m1_vuelo",
+  "mision": "1-1",
+  "nombre": "El arrecife desde el aire",
+  "nombre_en": "The reef from the air",
+  "fuente": [
+   "https://reefresilience.org/?p=2805",
+   "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System"
+  ],
+  "voz": "lug_m1_vuelo",
+  "voz_es": "¡Mirá esa línea turquesa! Es parte del segundo arrecife de barrera más grande del mundo.",
+  "voz_en": "See that turquoise line? It's part of the second-largest barrier reef in the world!",
+  "tarjeta_es": "Arrecife Mesoamericano: pasa por México, Belice, Guatemala y Honduras.",
+  "tarjeta_en": "The Mesoamerican Reef runs past Mexico, Belize, Guatemala and Honduras.",
+  "descubre": [
+   {
+    "id": "m1_arrecife",
+    "es": "Arrecife: está vivo. Se mira, no se toca.",
+    "en": "Reef: it is alive. Look, don't touch."
+   }
+  ]
+ },
+ {
+  "id": "m1_bahia",
+  "mision": "1-1",
+  "nombre": "La bahía",
+  "nombre_en": "The bay",
+  "fuente": [
+   "https://www.pew.org/en/about/news-room/news/2011/06/24/honduras-creates-a-shark-sanctuary"
+  ],
+  "voz": "lug_m1_bahia",
+  "voz_es": "En Honduras los tiburones están protegidos. ¡Pero a mí avísenme antes de saltar!",
+  "voz_en": "Sharks are protected in Honduras. But could somebody warn me before they jump?",
+  "tarjeta_es": "Desde 2011, el mar de Honduras es santuario de tiburones: el primero de América.",
+  "tarjeta_en": "Since 2011, Honduran waters are a shark sanctuary, the first in the Americas.",
+  "descubre": []
+ },
+ {
+  "id": "g_punta_gorda",
+  "mision": "guardado",
+  "nombre": "Punta Gorda, Roatán",
+  "nombre_en": "Punta Gorda, Roatán",
+  "fuente": [
+   "https://ich.unesco.org/en/RL/language-dance-and-music-of-the-garifuna-00001",
+   "https://www.laprensa.hn/honduras/satuye-garifunas-honduras-punta_gorda-FDLP1171127",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station"
+  ],
+  "voz": "lug_g_punta_gorda",
+  "voz_es": "¡Oí esos tambores! Aquí en Punta Gorda desembarcaron los garífunas en 1797… ¡y la música no ha parado!",
+  "voz_en": "Hear those drums? The Garifuna people landed right here in Punta Gorda in 1797, and the music never stopped!",
+  "tarjeta_es": "Punta Gorda: la comunidad garífuna más antigua de Honduras. Cada 12 de abril celebra su llegada.",
+  "tarjeta_en": "Punta Gorda: the oldest Garifuna community in Honduras. Every April 12 it celebrates its arrival.",
+  "descubre": [
+   {
+    "id": "g_tambor",
+    "es": "Tambores garífunas: su lengua, su danza y su música son patrimonio de la humanidad.",
+    "en": "Garifuna drums: the language, dance and music are recognized heritage of humanity."
+   },
+   {
+    "id": "g_cayuco",
+    "es": "Cayuco: hacer canoas es un saber que los garífunas guardan hasta en sus canciones.",
+    "en": "Cayuco: canoe-making is a skill the Garifuna keep alive even in their songs."
+   }
+  ]
+ },
+ {
+  "id": "g_oak_ridge",
+  "mision": "guardado",
+  "nombre": "Oak Ridge, Roatán",
+  "nombre_en": "Oak Ridge, Roatán",
+  "fuente": [
+   "https://thirdeyemom.com/2013/04/13/the-stilted-homes-of-roatan/",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
+   "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de"
+  ],
+  "voz": "lug_g_oak_ridge",
+  "voz_es": "¡Púchica, casas con patas! En Oak Ridge salís a la puerta… y ahí nomás está la lancha.",
+  "voz_en": "Whoa, houses with legs! In Oak Ridge you step out the front door, and there's your boat!",
+  "tarjeta_es": "Oak Ridge: pueblo pescador alrededor de una bahía, con casas de colores sobre pilotes.",
+  "tarjeta_en": "Oak Ridge: a fishing town around a bay, with colorful houses standing on stilts.",
+  "descubre": [
+   {
+    "id": "g_pilotes",
+    "es": "Casa sobre pilotes: levantada para quedar arriba del agua… y de los jejenes.",
+    "en": "House on stilts: raised above the water, and above the sandflies!"
+   }
+  ]
+ },
+ {
+  "id": "g_half_moon",
+  "mision": "guardado",
+  "nombre": "Half Moon Bay, West End",
+  "nombre_en": "Half Moon Bay, West End",
+  "fuente": [
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
+   "https://www.internationalparks.org/honduras/Sandy%20Bay-West%20End"
+  ],
+  "voz": "lug_g_half_moon",
+  "voz_es": "Esta es Half Moon Bay: media luna de agua mansita. ¡Mansita ella, porque yo voy hecho un cohete!",
+  "voz_en": "This is Half Moon Bay: a half-moon of calm, calm water. Calm for her, anyway. I'm in a hurry!",
+  "tarjeta_es": "Half Moon Bay: bahía resguardada de West End, junto a una reserva marina.",
+  "tarjeta_en": "Half Moon Bay: a sheltered bay in West End, beside a marine reserve.",
+  "descubre": [
+   {
+    "id": "g_lancha",
+    "es": "Lancha: por agua también se viaja entre West End y West Bay.",
+    "en": "Lancha: small boats also carry people between West End and West Bay."
+   }
+  ]
+ },
+ {
+  "id": "g_west_bay",
+  "mision": "guardado",
+  "nombre": "West Bay, Roatán",
+  "nombre_en": "West Bay, Roatán",
+  "fuente": [
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station",
+   "https://reefresilience.org/?p=2805",
+   "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System"
+  ],
+  "voz": "lug_g_west_bay",
+  "voz_es": "¿Ves esas manchas en el agua? ¡Es arrecife vivo! Parte del segundo arrecife de barrera más grande del mundo.",
+  "voz_en": "See those dark patches in the water? That's living reef, part of the second-largest barrier reef on Earth!",
+  "tarjeta_es": "West Bay: arena blanca y, a pocas brazadas, el Arrecife Mesoamericano.",
+  "tarjeta_en": "West Bay: white sand and, just a short swim away, the Mesoamerican Reef.",
+  "descubre": [
+   {
+    "id": "g_arrecife",
+    "es": "El arrecife está vivo: miralo sin tocarlo ni pararte encima.",
+    "en": "The reef is alive: look, but never touch it or stand on it."
+   }
+  ]
+ },
+ {
+  "id": "m2_reserva",
+  "mision": "1-2",
+  "nombre": "Reserva Sandy Bay–West End",
+  "nombre_en": "Sandy Bay–West End Reserve",
+  "fuente": [
+   "https://www.internationalparks.org/honduras/Sandy%20Bay-West%20End",
+   "https://oceanservice.noaa.gov/facts/sand.html"
+  ],
+  "voz": "lug_m2_reserva",
+  "voz_es": "¿Sabés quién ayuda a hacer esta arena? El pez loro: muerde coral… y lo demás no lo cuento en la mesa.",
+  "voz_en": "Know who helps make this sand? The parrotfish. It munches coral, and the rest is not dinner talk.",
+  "tarjeta_es": "El pez loro raspa coral y lo devuelve al mar hecho arena blanca.",
+  "tarjeta_en": "Parrotfish scrape coral and return it to the sea as white sand.",
+  "descubre": [
+   {
+    "id": "m2_pezloro",
+    "es": "Pez loro: con su pico raspa el coral y fabrica arena.",
+    "en": "Parrotfish: its beak scrapes coral and makes sand."
+   }
+  ]
+ },
+ {
+  "id": "m2_cordelia",
+  "mision": "1-2",
+  "nombre": "Banco Cordelia",
+  "nombre_en": "Cordelia Banks",
+  "fuente": [
+   "https://reefresilience.org/?p=2805"
+  ],
+  "voz": "lug_m2_cordelia",
+  "voz_es": "¡Mirá esos cuernos! Son corales cuerno de ciervo. En Cordelia todavía forman bosques bajo el mar.",
+  "voz_en": "Look at those antlers! Staghorn coral. Here at Cordelia it still grows in underwater forests.",
+  "tarjeta_es": "Cordelia: protegido desde 2012 por su coral cuerno de ciervo, muy escaso hoy en el Caribe.",
+  "tarjeta_en": "Cordelia: protected since 2012 for its staghorn coral, now very scarce in the Caribbean.",
+  "descubre": [
+   {
+    "id": "m2_cuerno",
+    "es": "Coral cuerno de ciervo: parece planta, pero es una colonia de animalitos.",
+    "en": "Staghorn coral: it looks like a plant, but it is a colony of tiny animals."
+   },
+   {
+    "id": "m2_mero",
+    "es": "Meros y pargos se juntan aquí para reproducirse.",
+    "en": "Groupers and snappers gather here to spawn."
+   }
+  ]
+ },
+ {
+  "id": "m2_azul",
+  "mision": "1-2",
+  "nombre": "El azul profundo",
+  "nombre_en": "The deep blue",
+  "fuente": [
+   "https://www.pew.org/en/about/news-room/news/2011/06/24/honduras-creates-a-shark-sanctuary",
+   "https://reefresilience.org/?p=2805"
+  ],
+  "voz": "lug_m2_azul",
+  "voz_es": "Honduras protege a los tiburones en todo su mar. ¡Muy bonito! ¿Y a mí quién me protege?",
+  "voz_en": "Honduras protects sharks in all of its waters. Lovely! And who's protecting me?",
+  "tarjeta_es": "Desde 2011, todo el mar de Honduras es santuario de tiburones: el primero de América.",
+  "tarjeta_en": "Since 2011 all Honduran waters are a shark sanctuary, the first in the Americas.",
+  "descubre": [
+   {
+    "id": "m2_tiburon",
+    "es": "Tiburón de arrecife: vive en Roatán y está protegido.",
+    "en": "Reef shark: it lives around Roatán and is protected."
+   }
+  ]
+ },
+ {
+  "id": "m3_guanaja",
+  "mision": "1-3",
+  "nombre": "Guanaja",
+  "nombre_en": "Guanaja",
+  "fuente": [
+   "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/bahia-islas-de",
+   "https://www.roughguides.com/destinations/central-america-and-the-caribbean/honduras/bay-islands/utila/utila-iguana-station"
+  ],
+  "voz": "lug_m3_guanaja",
+  "voz_es": "¡Guanaja allá abajo! Por ahí pasó Colón en 1502… y sin sombrero tan guapo como el mío.",
+  "voz_en": "That's Guanaja down there! Columbus came by in 1502, and his hat wasn't half as handsome.",
+  "tarjeta_es": "Guanaja: Colón llegó en 1502. En Bonacca, las casas se levantan sobre el mar.",
+  "tarjeta_en": "Guanaja: Columbus arrived in 1502. In Bonacca, houses stand over the sea.",
+  "descubre": [
+   {
+    "id": "m3_bonacca",
+    "es": "Bonacca: un pueblo de casas sobre pilotes frente a Guanaja.",
+    "en": "Bonacca: a town of stilt houses just off Guanaja."
+   }
+  ]
+ },
+ {
+  "id": "m3_abierto",
+  "mision": "1-3",
+  "nombre": "Caribe abierto",
+  "nombre_en": "Open Caribbean",
+  "fuente": [
+   "https://www.allaboutbirds.org/guide/Magnificent_Frigatebird/overview"
+  ],
+  "voz": "lug_m3_abierto",
+  "voz_es": "¡Cuidado con la merienda! Esa fragata les roba la comida a otras aves en pleno vuelo.",
+  "voz_en": "Guard your snacks! That frigatebird steals food from other birds in midair.",
+  "tarjeta_es": "Fragata: le dicen pirata del cielo porque roba comida en el aire.",
+  "tarjeta_en": "Frigatebird: called a pirate of the sky because it steals food in flight.",
+  "descubre": [
+   {
+    "id": "m3_fragata",
+    "es": "Fragata: alas larguísimas y cola en tijera.",
+    "en": "Frigatebird: very long wings and a scissor tail."
+   }
+  ]
+ },
+ {
+  "id": "m3_tromba",
+  "mision": "1-3",
+  "nombre": "La tromba",
+  "nombre_en": "The waterspout",
+  "fuente": [
+   "https://oceanservice.noaa.gov/facts/waterspout.html"
+  ],
+  "voz": "lug_m3_tromba",
+  "voz_es": "¡Eso es una tromba: un remolino de aire sobre el mar! De verdad, lejos. En el juego… ¡agarrate!",
+  "voz_en": "That's a waterspout: a whirling column over the sea! In real life, stay far away. In the game, hold on!",
+  "tarjeta_es": "Tromba marina: columna de aire que gira sobre el agua. En la vida real, lejos.",
+  "tarjeta_en": "Waterspout: a column of air spinning over water. In real life, keep well away.",
+  "descubre": [
+   {
+    "id": "m3_tromba_d",
+    "es": "Muchas trombas empiezan en el agua y crecen hacia arriba.",
+    "en": "Many waterspouts start at the water and grow upward."
+   }
+  ]
+ },
+ {
+  "id": "m4_plaplaya",
+  "mision": "1-4",
+  "nombre": "Plaplaya, La Mosquitia",
+  "nombre_en": "Plaplaya, La Mosquitia",
+  "fuente": [
+   "https://iucn.org/es/node/41635",
+   "https://www.laprensa.hn/honduras/plaplaya-santuario-tortuga-marina-honduras-gracias-a-dios-GELP1181575"
+  ],
+  "voz": "lug_m4_plaplaya",
+  "voz_es": "Plaplaya, comunidad garífuna de La Mosquitia. Aquí llevan unos treinta años cuidando tortugas. ¡Eso es macizo!",
+  "voz_en": "Plaplaya, a Garifuna community in La Mosquitia. They've cared for sea turtles for some thirty years. Respect!",
+  "tarjeta_es": "Plaplaya: comunidad garífuna que cuida 4 especies de tortugas marinas.",
+  "tarjeta_en": "Plaplaya: a Garifuna community caring for 4 species of sea turtles.",
+  "descubre": [
+   {
+    "id": "m4_limpieza",
+    "es": "Playa limpia: las tortugas confunden el plástico con medusas.",
+    "en": "Clean beach: turtles mistake plastic for jellyfish."
+   }
+  ]
+ },
+ {
+  "id": "m4_nidos",
+  "mision": "1-4",
+  "nombre": "Playa de anidación",
+  "nombre_en": "Nesting beach",
+  "fuente": [
+   "https://www.nps.gov/drto/learn/nature/seaturtleslight.htm",
+   "https://worldheritageoutlook.iucn.org/node/991"
+  ],
+  "voz": "lug_m4_nidos",
+  "voz_es": "Shhh… apagá esa luz. Las tortuguitas siguen el brillo del mar para llegar a casa.",
+  "voz_en": "Shhh, lights off. Baby turtles follow the glow of the sea to find their way.",
+  "tarjeta_es": "Una luz en la playa puede desviar a las tortuguitas. A oscuras encuentran el mar.",
+  "tarjeta_en": "A light on the beach can lead hatchlings astray. In the dark, they find the sea.",
+  "descubre": [
+   {
+    "id": "m4_huellas",
+    "es": "Huellas en la arena: por aquí pasó una mamá tortuga.",
+    "en": "Tracks in the sand: a mother turtle came through here."
+   },
+   {
+    "id": "m4_baula",
+    "es": "Tortuga baula: visita estas costas y es la tortuga marina más grande del mundo.",
+    "en": "Leatherback: it visits these shores and is the largest sea turtle in the world."
+   }
+  ]
+ },
+ {
+  "id": "m4_ibans",
+  "mision": "1-4",
+  "nombre": "Raista y Belén, laguna de Ibans",
+  "nombre_en": "Raista and Belén, Ibans Lagoon",
+  "fuente": [
+   "https://www.frommers.com/destinations/raista-belen/"
+  ],
+  "voz": "lug_m4_ibans",
+  "voz_es": "Mirá qué lugar: de un lado el mar, del otro la laguna de Ibans, ¡y en medio, pueblos miskitos!",
+  "voz_en": "What a spot: the sea on one side, Ibans Lagoon on the other, and Miskito towns in between!",
+  "tarjeta_es": "Raista y Belén: pueblos miskitos en una franja delgada entre el Caribe y la laguna.",
+  "tarjeta_en": "Raista and Belén: Miskito towns on a thin strip between the Caribbean and the lagoon.",
+  "descubre": [
+   {
+    "id": "m4_casa",
+    "es": "Casas de madera, sombra de árboles y senderos entre la laguna y el mar.",
+    "en": "Wooden houses, tree shade and footpaths between lagoon and sea."
+   }
+  ]
+ },
+ {
+  "id": "m5_rio_bajo",
+  "mision": "1-5",
+  "nombre": "Río Plátano, tierras bajas",
+  "nombre_en": "Río Plátano lowlands",
+  "fuente": [
+   "https://whc.unesco.org/en/list/196",
+   "https://worldheritageoutlook.iucn.org/node/991"
+  ],
+  "voz": "lug_m5_rio_bajo",
+  "voz_es": "¡El río Plátano! Desde la montaña donde nace hasta el mar, todo su camino está en la reserva.",
+  "voz_en": "The Río Plátano! From the mountains where it's born to the sea, its whole path is in the reserve.",
+  "tarjeta_es": "Biósfera del Río Plátano: Patrimonio Mundial desde 1982.",
+  "tarjeta_en": "Río Plátano Biosphere: World Heritage since 1982.",
+  "descubre": [
+   {
+    "id": "m5_manati",
+    "es": "Manatí: grandote, tranquilo y vulnerable. Vive en lagunas y ríos de la costa.",
+    "en": "Manatee: big, gentle and vulnerable. It lives in coastal lagoons and rivers."
+   },
+   {
+    "id": "m5_guara",
+    "es": "Guacamaya verde mayor: está en peligro y vive en esta selva.",
+    "en": "Great green macaw: endangered, and at home in this forest."
+   }
+  ]
+ },
+ {
+  "id": "m5_las_marias",
+  "mision": "1-5",
+  "nombre": "Las Marías",
+  "nombre_en": "Las Marías",
+  "fuente": [
+   "https://www.frommers.com/destinations/brus-laguna/side-trips/",
+   "https://worldheritageoutlook.iucn.org/node/991"
+  ],
+  "voz": "lug_m5_las_marias",
+  "voz_es": "Las Marías, pueblo de raíz pech, río adentro. Aquí se viaja en pipante, ¡y sin tirar llantas, Don Guazalo!",
+  "voz_en": "Las Marías, a town with Pech roots, far upriver. Folks travel by pipante here, and nobody throws tires, Don Guazalo!",
+  "tarjeta_es": "Las Marías: comunidad tradicionalmente pech a orillas del río Plátano.",
+  "tarjeta_en": "Las Marías: a traditionally Pech community on the banks of the Río Plátano.",
+  "descubre": [
+   {
+    "id": "m5_pipante",
+    "es": "Pipante: canoa larga y angosta para subir el río.",
+    "en": "Pipante: a long, narrow canoe for going upriver."
+   }
+  ]
+ },
+ {
+  "id": "m5_petroglifos",
+  "mision": "1-5",
+  "nombre": "Petroglifos de Walpaulban Sirpi",
+  "nombre_en": "Walpaulban Sirpi petroglyphs",
+  "fuente": [
+   "https://www.frommers.com/destinations/brus-laguna/side-trips/",
+   "https://whc.unesco.org/en/list/196"
+  ],
+  "voz": "lug_m5_petroglifos",
+  "voz_es": "¡Pará, pará! Esas piedras tienen dibujos muy antiguos. Se miran, se respetan y no se tocan.",
+  "voz_en": "Whoa, whoa! Those rocks carry ancient carvings. We look, we respect, we don't touch.",
+  "tarjeta_es": "Walpaulban Sirpi: figuras talladas en piedra en medio del río.",
+  "tarjeta_en": "Walpaulban Sirpi: figures carved in stone in the middle of the river.",
+  "descubre": [
+   {
+    "id": "m5_petro",
+    "es": "Petroglifo: dibujo tallado en la roca hace muchísimo tiempo.",
+    "en": "Petroglyph: a picture carved into rock a very long time ago."
+   }
+  ]
+ },
+ {
+  "id": "m5_pico_dama",
+  "mision": "1-5",
+  "nombre": "Pico Dama",
+  "nombre_en": "Pico Dama",
+  "fuente": [
+   "https://en.wikipedia.org/wiki/R%C3%ADo_Pl%C3%A1tano_Biosphere_Reserve",
+   "https://worldheritageoutlook.iucn.org/node/991"
+  ],
+  "voz": "lug_m5_pico_dama",
+  "voz_es": "¡Ahí asoma Pico Dama! Una mole de granito parada sobre la selva. ¡Hoy no hay tiempo para la foto!",
+  "voz_en": "There's Pico Dama! A giant of granite standing over the jungle. No time for a photo today!",
+  "tarjeta_es": "Pico Dama: gran formación de granito en la Biósfera del Río Plátano.",
+  "tarjeta_en": "Pico Dama: a huge granite formation in the Río Plátano Biosphere.",
+  "descubre": []
+ }
+]

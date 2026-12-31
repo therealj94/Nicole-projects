@@ -1,0 +1,47 @@
+/* Honduras Secreta · panel de voz con Colmillín (chat y Mi Colmillín) */
+.vpanel{flex:none;display:flex;align-items:center;gap:12px;margin:0 12px 8px;padding:10px 12px;border-radius:22px;background:linear-gradient(135deg,#fff4e6,#ffe3ec);box-shadow:0 4px 16px #cb194e22,inset 0 0 0 2px #fff;animation:vzIn .3s cubic-bezier(.2,.9,.3,1.3) both}
+.vpanel[hidden]{display:none}
+@keyframes vzIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.vz-av{position:relative;width:74px;height:74px;flex:none;display:grid;place-items:center}
+.vz-av img{position:relative;z-index:2;width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 3px 4px #0003);transition:transform .12s}
+.vz-av .r{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle,#ffb34755,#cb194e22 60%,transparent 70%);transform:scale(calc(1 + var(--lv,0)*.9));transition:transform .09s linear;z-index:1}
+.vz-av .r2{position:absolute;inset:2px;border-radius:50%;border:3px solid #cb194e55;z-index:1}
+.vpanel.listening .r2,.vpanel.noaudio .r2{animation:vzRing 1.6s ease-out infinite}
+.vpanel.listening .r2.b{animation-delay:.8s}
+@keyframes vzRing{from{transform:scale(.8);opacity:1}to{transform:scale(1.45);opacity:0}}
+.vpanel.thinking .vz-av img{animation:vzBob 1s ease-in-out infinite}
+@keyframes vzBob{50%{transform:translateY(-4px) rotate(-3deg)}}
+.vpanel.connecting .r2,.vpanel.reconnecting .r2{border-style:dashed;animation:vzSpin 1.4s linear infinite}
+@keyframes vzSpin{to{transform:rotate(1turn)}}
+.vz-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vz-tx b{font:900 17px/1.2 'Baloo 2',Nunito,sans-serif;color:#14204a}
+.vz-tx small{font-size:12.5px;font-weight:700;color:#5a6384;line-height:1.3}
+.vz-bars{display:flex;gap:3px;align-items:flex-end;height:20px;margin-top:3px}
+.vz-bars i{width:5px;border-radius:3px;background:#cb194e;height:20%;transition:height .08s}
+.vpanel.speaking .vz-bars i{background:#1e66d0}
+.vz-bt{display:flex;flex-direction:column;gap:6px;flex:none}
+.vz-bt button{border:0;border-radius:999px;padding:9px 12px;font:900 13.5px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.vz-end{background:linear-gradient(135deg,#cb194e,#a0103a);color:#fff;box-shadow:0 3px 0 #6d0a27}
+.vz-type{background:#fff;color:#14204a;box-shadow:inset 0 0 0 2px #e3e7f3}
+.vpanel.noaudio{background:linear-gradient(135deg,#fff7d6,#ffe9c2)}
+.vz-help{margin:6px 0 2px;padding-left:20px;font-size:14px;line-height:1.5}
+.vz-help li{margin:2px 0}
+.vz-card{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px #14204a12}
+.vz-card b{display:block;margin-bottom:2px}
+/* Mi Colmillín: estado de la voz arriba de la barra de escribir */
+.pw-vs{position:absolute;left:50%;bottom:calc(200px + var(--bot,0px));transform:translateX(-50%) translateY(10px);z-index:10;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:#000b;color:#fff;font:900 14px Nunito,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:all .3s}
+.pw-vs.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.pw-vs .dot{width:12px;height:12px;border-radius:50%;background:#5ff08a;box-shadow:0 0 0 0 #5ff08a99;animation:pwVsP 1.3s infinite}
+.pw-vs.speaking .dot{background:#6cb6ff}.pw-vs.thinking .dot{background:#ffd34d}.pw-vs.noaudio .dot,.pw-vs.reconnecting .dot,.pw-vs.connecting .dot{background:#ffb347}
+@keyframes pwVsP{70%{box-shadow:0 0 0 9px #5ff08a00}}
+.pw-vs button{border:0;border-radius:999px;padding:7px 12px;font:900 13px Nunito,sans-serif;background:#cb194e;color:#fff;cursor:pointer}
+.pw-vs button.t{background:#fff;color:#14204a}
+.pw-vhelp{position:absolute;left:12px;right:12px;bottom:calc(170px + var(--bot,0px));z-index:12;max-width:520px;margin:0 auto;background:#fff;color:#14204a;border-radius:22px;padding:14px 16px;box-shadow:0 10px 30px #0006;font:700 14px/1.4 Nunito,sans-serif}
+.pw-vhelp h3{margin:0 0 4px;font:900 18px 'Baloo 2',Nunito,sans-serif}
+.pw-vhelp .row{display:flex;gap:8px;margin-top:10px}
+.pw-vhelp .row button{flex:1;border:0;border-radius:999px;padding:10px;font:900 14px Nunito,sans-serif;cursor:pointer;background:#1e66d0;color:#fff}
+.pw-vhelp .row button.s{background:#eef1f8;color:#14204a}
+.fab .fmic{cursor:pointer}
+.fab .fmic::after{content:'';position:absolute;inset:-5px}
+.chead img.vtap{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.vpanel .r2,.vpanel .vz-av img,.pw-vs .dot{animation:none!important}}

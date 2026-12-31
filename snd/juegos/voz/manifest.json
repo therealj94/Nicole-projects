@@ -1,0 +1,122 @@
+{
+"l10": {
+"es": "snd/juegos/voz/l10_es.mp3",
+"en": "snd/juegos/voz/l10_en.mp3",
+"es_txt": "¡Nivel 10, vamos!",
+"en_txt": "Level 10, let's go!"
+},
+"l2": {
+"es": "snd/juegos/voz/l2_es.mp3",
+"en": "snd/juegos/voz/l2_en.mp3",
+"es_txt": "¡Nivel 2, vamos!",
+"en_txt": "Level two, let's go!"
+},
+"l3": {
+"es": "snd/juegos/voz/l3_es.mp3",
+"en": "snd/juegos/voz/l3_en.mp3",
+"es_txt": "¡Nivel 3, vamos!",
+"en_txt": "Level three, let's go!"
+},
+"l4": {
+"es": "snd/juegos/voz/l4_es.mp3",
+"en": "snd/juegos/voz/l4_en.mp3",
+"es_txt": "¡Nivel 4, vamos!",
+"en_txt": "Level 4, let's go!"
+},
+"l5": {
+"es": "snd/juegos/voz/l5_es.mp3",
+"en": "snd/juegos/voz/l5_en.mp3",
+"es_txt": "¡Nivel 5, vamos!",
+"en_txt": "Level five, let's go!"
+},
+"l6": {
+"es": "snd/juegos/voz/l6_es.mp3",
+"en": "snd/juegos/voz/l6_en.mp3",
+"es_txt": "¡Nivel 6, vamos!",
+"en_txt": "Level 6, let's go!"
+},
+"l7": {
+"es": "snd/juegos/voz/l7_es.mp3",
+"en": "snd/juegos/voz/l7_en.mp3",
+"es_txt": "¡Nivel 7, vamos!",
+"en_txt": "Level 7, let's go!"
+},
+"l8": {
+"es": "snd/juegos/voz/l8_es.mp3",
+"en": "snd/juegos/voz/l8_en.mp3",
+"es_txt": "¡Nivel 8, vamos!",
+"en_txt": "Level eight, let's go!"
+},
+"l9": {
+"es": "snd/juegos/voz/l9_es.mp3",
+"en": "snd/juegos/voz/l9_en.mp3",
+"es_txt": "¡Nivel 9, vamos!",
+"en_txt": "Level nine, let's go!"
+},
+"lv": {
+"es": "snd/juegos/voz/lv_es.mp3",
+"en": "snd/juegos/voz/lv_en.mp3",
+"es_txt": "¡Nivel nuevo, vamos!",
+"en_txt": "New level, let's go!"
+},
+"z0": {
+"es": "snd/juegos/voz/z0_es.mp3",
+"en": "snd/juegos/voz/z0_en.mp3",
+"es_txt": "¡Vamos a la selva de Pico Bonito!",
+"en_txt": "Let's go to the Pico Bonito rainforest!"
+},
+"z1": {
+"es": "snd/juegos/voz/z1_es.mp3",
+"en": "snd/juegos/voz/z1_en.mp3",
+"es_txt": "¡Mira, el Lago de Yojoa!",
+"en_txt": "Look, Lake Yojoa!"
+},
+"z2": {
+"es": "snd/juegos/voz/z2_es.mp3",
+"en": "snd/juegos/voz/z2_en.mp3",
+"es_txt": "¡Qué catarata, Pulhapanzak!",
+"en_txt": "What a waterfall, Pulhapanzak!"
+},
+"z3": {
+"es": "snd/juegos/voz/z3_es.mp3",
+"en": "snd/juegos/voz/z3_en.mp3",
+"es_txt": "¡Llegamos a Copán!",
+"en_txt": "We made it to Copán!"
+},
+"z4": {
+"es": "snd/juegos/voz/z4_es.mp3",
+"en": "snd/juegos/voz/z4_en.mp3",
+"es_txt": "¡Bienvenidos a Gracias!",
+"en_txt": "Welcome to Gracias!"
+},
+"z5": {
+"es": "snd/juegos/voz/z5_es.mp3",
+"en": "snd/juegos/voz/z5_en.mp3",
+"es_txt": "¡A la playa en Tela!",
+"en_txt": "Beach time in Tela!"
+},
+"z6": {
+"es": "snd/juegos/voz/z6_es.mp3",
+"en": "snd/juegos/voz/z6_en.mp3",
+"es_txt": "¡Bienvenidos a Roatán!",
+"en_txt": "Welcome to Roatán!"
+},
+"z7": {
+"es": "snd/juegos/voz/z7_es.mp3",
+"en": "snd/juegos/voz/z7_en.mp3",
+"es_txt": "¡Utila, tierra del tiburón ballena!",
+"en_txt": "Utila, home of the whale shark!"
+},
+"z8": {
+"es": "snd/juegos/voz/z8_es.mp3",
+"en": "snd/juegos/voz/z8_en.mp3",
+"es_txt": "¡Mira, la isla de Amapala!",
+"en_txt": "We reached Amapala!"
+},
+"z9": {
+"es": "snd/juegos/voz/z9_es.mp3",
+"en": "snd/juegos/voz/z9_en.mp3",
+"es_txt": "¡A la Mosquitia!",
+"en_txt": "Off to La Mosquitia!"
+}
+}

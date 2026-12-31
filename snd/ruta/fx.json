@@ -1,0 +1,842 @@
+{
+ "abejas_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "abejas_pasan": {
+  "dur": 1.48,
+  "loop": false
+ },
+ "alas_abre": {
+  "dur": 0.84,
+  "loop": false
+ },
+ "alas_bate": {
+  "dur": 0.7,
+  "loop": false
+ },
+ "aleteo": {
+  "dur": 0.88,
+  "loop": false
+ },
+ "aterriza": {
+  "dur": 0.32,
+  "loop": false
+ },
+ "barco_desploma": {
+  "dur": 4.07,
+  "loop": false
+ },
+ "bum_grave": {
+  "dur": 1.49,
+  "loop": false
+ },
+ "cacao_brilla": {
+  "dur": 1.32,
+  "loop": false
+ },
+ "cacao_halla": {
+  "dur": 1.84,
+  "loop": false
+ },
+ "cafetal_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "caldera_revienta": {
+  "dur": 3.4,
+  "loop": false
+ },
+ "cangrejos": {
+  "dur": 1.32,
+  "loop": false
+ },
+ "carreta_esquiva": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "carreta_pasa": {
+  "dur": 2.8,
+  "loop": false
+ },
+ "casco_cruje": {
+  "dur": 2.88,
+  "loop": false
+ },
+ "chapuzon": {
+  "dur": 2.03,
+  "loop": false
+ },
+ "chatarra_desarma": {
+  "dur": 3.89,
+  "loop": false
+ },
+ "chatarra_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "choque": {
+  "dur": 1.09,
+  "loop": false
+ },
+ "claxon": {
+  "dur": 1.0,
+  "loop": false
+ },
+ "cocina_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "cofre_abre": {
+  "dur": 1.79,
+  "loop": false
+ },
+ "cohete_revienta": {
+  "dur": 1.7,
+  "loop": false
+ },
+ "cohete_sube": {
+  "dur": 1.29,
+  "loop": false
+ },
+ "cohetes_cielo": {
+  "dur": 4.28,
+  "loop": false
+ },
+ "color_vuelve": {
+  "dur": 3.52,
+  "loop": false
+ },
+ "columna_agua": {
+  "dur": 2.37,
+  "loop": false
+ },
+ "comal_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "combo_1": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_2": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_3": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_4": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "combo_5": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "corazon": {
+  "dur": 2.79,
+  "loop": false
+ },
+ "corriente_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "cuerda_cruje": {
+  "dur": 2.0,
+  "loop": false
+ },
+ "derrota": {
+  "dur": 1.99,
+  "loop": false
+ },
+ "desliza": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "despegue": {
+  "dur": 2.08,
+  "loop": false
+ },
+ "empedrado_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "estrella": {
+  "dur": 1.28,
+  "loop": false
+ },
+ "explosion": {
+  "dur": 2.61,
+  "loop": false
+ },
+ "explosion_barriles": {
+  "dur": 3.36,
+  "loop": false
+ },
+ "fogata_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "garza": {
+  "dur": 1.48,
+  "loop": false
+ },
+ "gas_burbuja": {
+  "dur": 1.56,
+  "loop": false
+ },
+ "gas_puf": {
+  "dur": 1.55,
+  "loop": false
+ },
+ "gaviotas": {
+  "dur": 2.0,
+  "loop": false
+ },
+ "girasoles_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "girasoles_roza": {
+  "dur": 1.15,
+  "loop": false
+ },
+ "girasoles_voltean": {
+  "dur": 3.0,
+  "loop": false
+ },
+ "giro": {
+  "dur": 1.28,
+  "loop": false
+ },
+ "gris_avanza_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "guacamayas_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "guacamayas_vuelan": {
+  "dur": 1.33,
+  "loop": false
+ },
+ "isl_boya_enciende": {
+  "dur": 0.94,
+  "loop": false
+ },
+ "isl_burbuja_loop": {
+  "dur": 9.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 9.1
+ },
+ "isl_semillas": {
+  "dur": 1.4,
+  "loop": false
+ },
+ "isl_tambor_golpe": {
+  "dur": 0.73,
+  "loop": false
+ },
+ "jade": {
+  "dur": 1.11,
+  "loop": false
+ },
+ "jade_debil": {
+  "dur": 1.74,
+  "loop": false
+ },
+ "lancha_pasa": {
+  "dur": 3.6,
+  "loop": false
+ },
+ "latido": {
+  "dur": 0.9,
+  "loop": false
+ },
+ "latido_loop": {
+  "dur": 4.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.1
+ },
+ "lianas": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "llanta_charco": {
+  "dur": 0.88,
+  "loop": false
+ },
+ "madera_cae": {
+  "dur": 1.93,
+  "loop": false
+ },
+ "madera_cruje": {
+  "dur": 1.2,
+  "loop": false
+ },
+ "manglar_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mercado_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "moneda": {
+  "dur": 0.44,
+  "loop": false
+ },
+ "mos_boca": {
+  "dur": 1.0,
+  "loop": false
+ },
+ "mos_eco_abajo": {
+  "dur": 2.11,
+  "loop": false
+ },
+ "mos_eco_arriba": {
+  "dur": 1.51,
+  "loop": false
+ },
+ "mos_eco_arriba_1": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "mos_eco_der": {
+  "dur": 1.55,
+  "loop": false
+ },
+ "mos_eco_izq": {
+  "dur": 1.55,
+  "loop": false
+ },
+ "mos_laguna_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_mar_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_noche_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "mos_risas": {
+  "dur": 2.25,
+  "loop": false
+ },
+ "mos_silbo_abajo": {
+  "dur": 1.21,
+  "loop": false
+ },
+ "mos_silbo_apawsa": {
+  "dur": 2.9,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_arriba": {
+  "dur": 0.61,
+  "loop": false
+ },
+ "mos_silbo_arriba_1": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "mos_silbo_der": {
+  "dur": 0.65,
+  "loop": false
+ },
+ "mos_silbo_izq": {
+  "dur": 0.65,
+  "loop": false
+ },
+ "mos_silbo_medio": {
+  "dur": 1.7,
+  "loop": false
+ },
+ "mos_silbo_nely": {
+  "dur": 3.0,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa": {
+  "dur": 3.3,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa_jade": {
+  "dur": 3.9,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_silbo_papa_lejos": {
+  "dur": 4.0,
+  "loop": false,
+  "notas": [
+   {
+    "nota": "izq",
+    "ini": 0.0,
+    "dur": 0.4
+   },
+   {
+    "nota": "der",
+    "ini": 0.5,
+    "dur": 0.4
+   },
+   {
+    "nota": "arriba",
+    "ini": 1.02,
+    "dur": 0.3
+   },
+   {
+    "nota": "abajo",
+    "ini": 1.44,
+    "dur": 0.96
+   }
+  ]
+ },
+ "mos_tambor_corta": {
+  "dur": 3.37,
+  "loop": false
+ },
+ "mos_trompetilla": {
+  "dur": 1.52,
+  "loop": false
+ },
+ "mototaxi_arranca": {
+  "dur": 2.8,
+  "loop": false
+ },
+ "mototaxi_bocina": {
+  "dur": 0.78,
+  "loop": false
+ },
+ "mototaxi_cae": {
+  "dur": 1.08,
+  "loop": false
+ },
+ "mototaxi_derrape": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "mototaxi_dosruedas": {
+  "dur": 1.83,
+  "loop": false
+ },
+ "mototaxi_frena": {
+  "dur": 1.6,
+  "loop": false
+ },
+ "mototaxi_marcha_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "mototaxi_ralenti_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "mototaxi_rapido_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "mototaxi_salta": {
+  "dur": 1.39,
+  "loop": false
+ },
+ "muelle_golpe": {
+  "dur": 0.62,
+  "loop": false
+ },
+ "muelle_loop": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
+ },
+ "olas_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "olla": {
+  "dur": 0.91,
+  "loop": false
+ },
+ "olla_flota": {
+  "dur": 1.2,
+  "loop": false
+ },
+ "pelicano": {
+  "dur": 0.68,
+  "loop": false
+ },
+ "pelicano_vuela": {
+  "dur": 2.0,
+  "loop": false
+ },
+ "perro": {
+  "dur": 0.83,
+  "loop": false
+ },
+ "piedra_golpe": {
+  "dur": 0.74,
+  "loop": false
+ },
+ "piedra_moler": {
+  "dur": 2.8,
+  "loop": false
+ },
+ "piedras_ruedan": {
+  "dur": 1.65,
+  "loop": false
+ },
+ "pirata_manglar_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "planeo_rapido_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "planeo_suave_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "poder": {
+  "dur": 1.18,
+  "loop": false
+ },
+ "pueblo_apaga": {
+  "dur": 2.58,
+  "loop": false
+ },
+ "pueblo_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "puente_cierra": {
+  "dur": 2.3,
+  "loop": false
+ },
+ "rafaga": {
+  "dur": 1.61,
+  "loop": false
+ },
+ "rama_azota": {
+  "dur": 0.7,
+  "loop": false
+ },
+ "rayo": {
+  "dur": 2.15,
+  "loop": false
+ },
+ "rayo_mastil": {
+  "dur": 2.67,
+  "loop": false
+ },
+ "red_cae": {
+  "dur": 1.35,
+  "loop": false
+ },
+ "remo": {
+  "dur": 1.0,
+  "loop": false
+ },
+ "remolino_loop": {
+  "dur": 7.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 7.1
+ },
+ "rio_cruza": {
+  "dur": 2.76,
+  "loop": false
+ },
+ "rio_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
+ "roce": {
+  "dur": 0.55,
+  "loop": false
+ },
+ "roce_agua": {
+  "dur": 0.81,
+  "loop": false
+ },
+ "salpica": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "salpicon_grande": {
+  "dur": 2.71,
+  "loop": false
+ },
+ "salto": {
+  "dur": 0.5,
+  "loop": false
+ },
+ "selva_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "slowmo_in": {
+  "dur": 1.45,
+  "loop": false
+ },
+ "slowmo_out": {
+  "dur": 1.1,
+  "loop": false
+ },
+ "sombrero_vuela": {
+  "dur": 1.3,
+  "loop": false
+ },
+ "tabla_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "tabla_rapida_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ },
+ "techo_golpe": {
+  "dur": 1.1,
+  "loop": false
+ },
+ "techo_lamina_loop": {
+  "dur": 3.99998,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 4.09998
+ },
+ "teja_color": {
+  "dur": 1.06,
+  "loop": false
+ },
+ "tejas_ola": {
+  "dur": 2.48,
+  "loop": false
+ },
+ "termales_burbuja": {
+  "dur": 1.21,
+  "loop": false
+ },
+ "termales_loop": {
+  "dur": 11.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 11.1
+ },
+ "tiburon_salta": {
+  "dur": 3.92,
+  "loop": false
+ },
+ "tierra_loop": {
+  "dur": 6.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 6.1
+ },
+ "toldo_rebota": {
+  "dur": 0.8,
+  "loop": false
+ },
+ "tomates_caen": {
+  "dur": 1.19,
+  "loop": false
+ },
+ "tortilla_palmea": {
+  "dur": 2.4,
+  "loop": false
+ },
+ "tronco_rueda": {
+  "dur": 2.6,
+  "loop": false
+ },
+ "trueno": {
+  "dur": 3.5,
+  "loop": false
+ },
+ "tunel_entra": {
+  "dur": 1.6,
+  "loop": false
+ },
+ "tunel_loop": {
+  "dur": 10.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 10.1
+ },
+ "tunel_sale": {
+  "dur": 1.8,
+  "loop": false
+ },
+ "turbo": {
+  "dur": 1.15,
+  "loop": false
+ },
+ "vaca": {
+  "dur": 1.2,
+  "loop": false
+ },
+ "vapor_chorro": {
+  "dur": 1.4,
+  "loop": false
+ },
+ "victoria": {
+  "dur": 3.09,
+  "loop": false
+ },
+ "viento_loop": {
+  "dur": 8.0,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 8.1
+ }
+}

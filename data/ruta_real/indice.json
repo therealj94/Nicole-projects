@@ -1,0 +1,127 @@
+{
+ "lugar": "oak_ridge",
+ "tramos": [
+  {
+   "id": "llegada",
+   "nombre": "Llegada a Oak Ridge",
+   "json": "data/ruta_real/llegada.json",
+   "video": {
+    "a": "vid/ruta_real/llegada_a.mp4",
+    "b": "vid/ruta_real/llegada_b.mp4"
+   },
+   "peso": {
+    "a": 7078193,
+    "b": 2377988
+   },
+   "sigue": [
+    {
+     "id": "canales"
+    }
+   ]
+  },
+  {
+   "id": "canales",
+   "nombre": "Los canales de Oak Ridge",
+   "json": "data/ruta_real/canales.json",
+   "video": {
+    "a": "vid/ruta_real/canales_a.mp4",
+    "b": "vid/ruta_real/canales_b.mp4"
+   },
+   "peso": {
+    "a": 13339045,
+    "b": 4468452
+   },
+   "sigue": [
+    {
+     "id": "boca"
+    }
+   ]
+  },
+  {
+   "id": "boca",
+   "nombre": "La boca del manglar",
+   "json": "data/ruta_real/boca.json",
+   "video": {
+    "a": "vid/ruta_real/boca_a.mp4",
+    "b": "vid/ruta_real/boca_b.mp4"
+   },
+   "peso": {
+    "a": 10371553,
+    "b": 3520790
+   },
+   "sigue": [
+    {
+     "id": "manglar"
+    }
+   ]
+  },
+  {
+   "id": "manglar",
+   "nombre": "El manglar de los piratas",
+   "json": "data/ruta_real.json",
+   "video": {
+    "a": "vid/ruta_real/manglar_a.mp4",
+    "b": "vid/ruta_real/manglar_b.mp4"
+   },
+   "peso": {
+    "a": 10243402,
+    "b": 3632093
+   },
+   "sigue": [
+    {
+     "id": "arrecife"
+    }
+   ]
+  },
+  {
+   "id": "arrecife",
+   "nombre": "El arrecife",
+   "json": "data/ruta_real/arrecife.json",
+   "video": {
+    "a": "vid/ruta_real/arrecife_a.mp4",
+    "b": "vid/ruta_real/arrecife_b.mp4"
+   },
+   "peso": {
+    "a": 11220289,
+    "b": 3697694
+   },
+   "sigue": [
+    {
+     "id": "vuelo"
+    }
+   ]
+  },
+  {
+   "id": "vuelo",
+   "nombre": "Sobre Oak Ridge",
+   "json": "data/ruta_real/vuelo.json",
+   "video": {
+    "a": "vid/ruta_real/vuelo_a.mp4",
+    "b": "vid/ruta_real/vuelo_b.mp4"
+   },
+   "peso": {
+    "a": 15400279,
+    "b": 5038860
+   },
+   "sigue": [
+    {
+     "id": "bahia"
+    }
+   ]
+  },
+  {
+   "id": "bahia",
+   "nombre": "La bahía de Oak Ridge",
+   "json": "data/ruta_real/bahia.json",
+   "video": {
+    "a": "vid/ruta_real/bahia_a.mp4",
+    "b": "vid/ruta_real/bahia_b.mp4"
+   },
+   "peso": {
+    "a": 8459463,
+    "b": 2856586
+   },
+   "sigue": []
+  }
+ ]
+}

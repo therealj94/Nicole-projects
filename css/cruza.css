@@ -1,0 +1,106 @@
+/* Honduras Secreta · «¡Cruzá, Colmillín!» (js/cruza.js). Juego arriba, controles abajo (de lado en horizontal).
+   Animaciones solo con transform y opacity; sin backdrop-filter ni drop-shadow animados. */
+.cz-root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--gold:#ffc21a;--ink:#1d1838;
+ position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;background:#17122e;color:#fff;font-family:Nunito,system-ui,sans-serif;
+ opacity:0;transform:translateY(16px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation;overflow:hidden}
+.cz-root.on{opacity:1;transform:none}
+.cz-root button{font-family:inherit;cursor:pointer}
+.cz-i{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:-4px}
+
+/* ---------- escenario ---------- */
+.cz-stage{position:relative;flex:none;height:60vh;height:60dvh;min-height:300px;overflow:hidden;background:#5d5a57}
+.cz-cv{position:absolute;inset:0;display:block}
+.cz-top{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(8px + var(--t)) 10px 8px;background:linear-gradient(180deg,#000a,#0000)}
+.cz-ib{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #ffffff30;background:#120c26cc;color:#fff;font:900 24px/1 Nunito,sans-serif;display:grid;place-items:center;padding:0 0 3px}
+.cz-bal{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px;height:42px;border-radius:99px;border:2px solid #ffffff30;background:#120c26cc;color:#fff;font:900 17px Nunito,sans-serif;padding:0 12px}
+.cz-bal .cz-i{width:24px;height:24px}.cz-bal i{width:1px;height:20px;background:#ffffff40;margin:0 6px}
+.cz-prize{position:absolute;left:50%;top:calc(60px + var(--t));z-index:3;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:6px 14px 6px 12px;border-radius:18px;
+ background:#120c26e0;border:2px solid #ffc21a88;box-shadow:0 6px 18px #0006;white-space:nowrap}
+.cz-prize[hidden]{display:none}
+.cz-prize small{font:800 12px Nunito,sans-serif;color:#ffe9a8;text-transform:uppercase;letter-spacing:.5px}
+.cz-prize b{display:flex;align-items:center;gap:5px;font:800 32px/1 'Baloo 2',Nunito,sans-serif;color:#fff}.cz-prize b .cz-i{width:28px;height:28px;vertical-align:0}
+.cz-prize i{font:800 15px 'Baloo 2',Nunito,sans-serif;font-style:normal;background:var(--gold);color:#4a2a00;border-radius:99px;padding:1px 9px}
+.cz-prize.bump{animation:czBump .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes czBump{30%{transform:translateX(-50%) scale(1.13)}}
+.cz-zone{position:absolute;left:50%;top:calc(116px + var(--t));z-index:3;transform:translate(-50%,-14px);opacity:0;background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px;font-weight:900;font-size:14.5px;white-space:nowrap;box-shadow:0 4px 12px #0005;pointer-events:none}
+.cz-zone.on{animation:czZone 2.6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes czZone{12%,80%{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-8px)}}
+.cz-say{position:absolute;left:50%;bottom:22px;z-index:4;transform:translate(-50%,10px);opacity:0;background:#fff;color:var(--ink);border-radius:18px;padding:8px 14px;font-weight:900;font-size:14.5px;max-width:80%;text-align:center;pointer-events:none;transition:opacity .2s,transform .3s}
+.cz-say.on{opacity:1;transform:translate(-50%,0)}
+.cz-res{position:absolute;left:50%;top:calc(118px + var(--t));z-index:5;width:min(300px,82%);transform:translate(-50%,0) scale(.6);opacity:0;background:#fff;color:var(--ink);border-radius:24px;padding:14px 16px 12px;text-align:center;box-shadow:0 14px 40px #0008;display:flex;flex-direction:column;gap:2px;border:4px solid #3fbf5a;transition:opacity .25s,transform .25s}
+.cz-res[hidden]{display:none}
+.cz-res.ko{border-color:#ff4d6d}
+.cz-res.on{animation:czRes .5s cubic-bezier(.2,1.4,.4,1) forwards}
+.cz-res.on.min{animation:none;opacity:0;transform:translate(-50%,-20px) scale(.9);pointer-events:none}
+@keyframes czRes{to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.cz-res .h{font:800 22px/1.1 'Baloo 2',Nunito,sans-serif;color:#1f7a34}.cz-res.ko .h{color:#c4203f}
+.cz-res .big{font:800 38px/1.05 'Baloo 2',Nunito,sans-serif;color:#1d1838;display:flex;align-items:center;justify-content:center;gap:6px}.cz-res .big .cz-i{width:34px;height:34px;vertical-align:0}
+.cz-res .big.ko{color:#c4203f}
+.cz-res .sub{font-weight:900;font-size:15px;color:#7a4a00}.cz-res small{font-size:12.5px;color:#565c78;font-weight:700}
+.cz-demo{position:absolute;left:10px;bottom:10px;z-index:4;border:0;border-radius:99px;background:#120c26d9;color:#fff;font-size:12.5px;padding:7px 12px}
+
+/* ---------- panel de controles ---------- */
+.cz-panel{position:relative;z-index:6;flex:1;min-height:0;margin-top:-18px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#2a2152,#17122e 70%);box-shadow:0 -6px 20px #0006;
+ display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;padding:14px max(14px,calc((100% - 560px)/2)) calc(12px + var(--b));box-sizing:border-box;overflow:auto}
+.cz-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0000004d;border-radius:99px;padding:4px}
+.cz-tabs button{border:0;border-radius:99px;background:none;color:#c9c6ec;padding:6px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.05;transition:transform .1s}
+.cz-tabs b{font:800 15px Nunito,sans-serif}.cz-tabs small{font-size:11px;font-weight:800;opacity:.85}
+.cz-tabs button[aria-selected=true]{background:linear-gradient(180deg,#ffe07a,#ffb300);color:#4a2a00;box-shadow:0 3px 0 #b36b00}
+.cz-tabs button:disabled{cursor:default}.cz-tabs button:disabled:not([aria-selected=true]){opacity:.45}
+.cz-betrow{display:flex;align-items:center;gap:8px}
+.cz-rb{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;font:900 26px/1 Nunito,sans-serif;padding:0 0 3px}
+.cz-rb:active{transform:scale(.92)}
+.cz-bet{flex:none;min-width:92px;display:flex;align-items:center;justify-content:center;gap:5px;background:#0000004d;border-radius:14px;height:44px;padding:0 10px}
+.cz-bet .cz-i{width:24px;height:24px;vertical-align:0}.cz-bet b{font:800 24px/1 'Baloo 2',Nunito,sans-serif}.cz-bet small{font-size:11px;color:#c9c6ec;font-weight:800}
+.cz-chips{flex:1;display:flex;justify-content:flex-end;gap:5px;min-width:0}
+.cz-chips button{flex:1;max-width:58px;height:36px;border-radius:99px;border:2px solid #ffffff2e;background:none;color:#fff;font:900 14px Nunito,sans-serif;padding:0}
+.cz-chips button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.cz-betrow button:disabled{opacity:.4;cursor:default}
+.cz-act{display:flex;gap:10px}
+.cz-main,.cz-save{border:0;border-radius:20px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:6px 8px;transition:transform .08s}
+.cz-main{flex:1;color:#fff;background:linear-gradient(180deg,#ff6b8f,#e0245e);box-shadow:0 5px 0 #8a0f33,0 10px 22px #0005}
+.cz-main span{font:800 23px/1.05 'Baloo 2',Nunito,sans-serif}.cz-main b{font-size:13px;font-weight:900;opacity:.95}
+.cz-main.go{animation:czGo 1.8s ease-in-out infinite}
+@keyframes czGo{50%{transform:scale(1.025)}}
+.cz-main.jump{background:linear-gradient(180deg,#ffe07a,#ffa800);color:#4a2a00;box-shadow:0 5px 0 #b06b00,0 10px 22px #0005}
+.cz-main.get{background:linear-gradient(180deg,#3fd0c9,#0f9a94);box-shadow:0 5px 0 #0b6a66,0 10px 22px #0005}
+.cz-save{flex:0 0 42%;color:#fff;background:linear-gradient(180deg,#5fd36e,#2a9a45);box-shadow:0 5px 0 #1b6b34,0 10px 22px #0005}
+.cz-save span{font:800 17px 'Baloo 2',Nunito,sans-serif}.cz-save b{font:800 18px 'Baloo 2',Nunito,sans-serif}
+.cz-main:active:not(:disabled),.cz-save:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #0006}
+.cz-main:disabled,.cz-save:disabled{opacity:.55;cursor:default;animation:none}
+
+/* ⋯ menú */
+.cz-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cz-mi{border:0;border-radius:16px;background:#f4f6fc;color:#1d2340;padding:12px 10px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;cursor:pointer;font-family:Nunito,sans-serif}
+.cz-mi span{font-size:24px}.cz-mi b{font-size:15px}.cz-mi small{font-size:12px;color:#5b6583;font-weight:700}
+.cz-mi .cz-i{width:16px;height:16px}
+
+/* teléfono acostado o pantallas bajas: juego a la izquierda, controles a la derecha */
+@media (orientation:landscape) and (max-height:620px){
+ .cz-root{flex-direction:row}
+ .cz-stage{height:auto;flex:1;min-height:0}
+ .cz-panel{flex:0 0 min(330px,42%);margin:0 0 0 -18px;border-radius:22px 0 0 22px;padding:calc(10px + var(--t)) calc(12px + env(safe-area-inset-right,0px)) calc(10px + var(--b)) 16px;gap:8px}
+ .cz-main,.cz-save{min-height:56px}.cz-act{flex-direction:column-reverse}.cz-save{flex:none}
+ .cz-prize{top:calc(58px + var(--t))}
+ .cz-res{top:calc(60px + var(--t));padding:8px 12px}.cz-res .big{font-size:30px}.cz-res .h{font-size:19px}
+}
+@media (max-height:700px) and (orientation:portrait){.cz-stage{height:56vh;height:56dvh}.cz-panel{gap:8px;padding-top:12px}.cz-main,.cz-save{min-height:56px}.cz-prize b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.cz-main.go,.cz-prize.bump{animation:none}}
+
+/* tarjeta del juego en la Sala (como las demás, con su ícono) y en el inicio */
+.cc-lobby .cc-gcard{margin-bottom:12px}
+.cc-lobby .cc-gcard .gm-ci{box-shadow:inset 0 0 0 3px #fff8,0 4px 10px #0003}
+.cc-lobby .cc-gcard .cc-new{top:8px;right:8px}
+.pcard .pim.cc-hico{width:72px;height:72px;margin:0;display:grid;place-items:center}
+.pcard .pim.cc-hico img{position:static;transform:none;width:72px;height:72px;border-radius:18px;object-fit:cover;animation:none;filter:none;box-shadow:0 4px 10px #0003}
+.cz-stage:has(.cz-demo) .cz-say{bottom:58px}
+/* todo lo que se toca mide al menos 44 px; las cantidades van separadas porque gastan tokens */
+.cz-bal{height:44px}.cz-demo{min-height:44px}.cz-stage:has(.cz-demo) .cz-say{bottom:68px}
+.cz-chips{gap:7px}.cz-chips button{height:44px;min-width:44px}
+@media (max-width:430px) and (orientation:portrait){.cz-betrow{gap:6px}.cz-bet{flex:1 1 auto;min-width:0;padding:0 6px}.cz-bet small{display:none}.cz-chips{flex:none}.cz-chips button{flex:none;width:46px}}
+@media (max-width:370px) and (orientation:portrait){.cz-chips button{width:44px}}
+@media (max-width:345px) and (orientation:portrait),(orientation:landscape) and (max-height:620px){.cz-betrow{flex-wrap:wrap;gap:8px}.cz-bet{flex:1}.cz-bet small{display:inline}.cz-chips{flex:1 0 100%;gap:10px}.cz-chips button{flex:1;width:auto;max-width:none}}
+@media (max-width:345px) and (orientation:portrait){.cz-stage{height:49vh;height:49dvh}}
+/* el panel monta 18 px sobre la calle: lo que se toca queda fuera de esa franja */
+@media (orientation:portrait){.cz-demo{bottom:24px}.cz-stage:has(.cz-demo) .cz-say{bottom:76px}}
+@media (orientation:landscape) and (max-height:620px){.cz-top{right:18px}}

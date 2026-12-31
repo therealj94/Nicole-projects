@@ -1,0 +1,222 @@
+/* Honduras Secreta · Niveles de Colmillín y Premios de verdad */
+:root{--lv-top:env(safe-area-inset-top,0px);--lv-bot:env(safe-area-inset-bottom,0px);--lv-gold:#f4b10e;--lv-red:#cb194e;--lv-ease:cubic-bezier(.2,.8,.2,1)}
+
+/* chip de nivel en el cuarto (junto al nombre) */
+.lv-chip{position:absolute;z-index:6;left:50%;top:calc(116px + var(--top,0px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 3px;max-width:100%;border:0;border-radius:99px;cursor:pointer;color:#fff;font:inherit;
+ background:linear-gradient(180deg,#0007,#0005);box-shadow:inset 0 0 0 1.5px #ffffff38,0 4px 14px #0005;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none;transition:transform .2s var(--lv-ease)}
+.lv-chip:active{transform:translateX(-50%) scale(.95)}
+#pet.bathing .lv-chip,#pet:has(.pw-panel.on) .lv-chip{opacity:0;pointer-events:none}
+@media(min-width:900px){.lv-chip{top:calc(122px + var(--top,0px))}}
+.lv-badge{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:900 13px/1 "Baloo 2",Nunito,sans-serif;color:#3a2300;
+ background:radial-gradient(circle at 35% 30%,#fff6c9,#f7c843 45%,#d38a07);box-shadow:inset 0 -2px 0 #0003,0 0 0 2px #fff8,0 2px 6px #0006}
+.lv-meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lv-nm{font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;line-height:1}
+.lv-bar{display:block;width:clamp(80px,26vw,150px);height:6px;border-radius:9px;background:#ffffff2e;overflow:hidden}
+.lv-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#ffe27a,#f4b10e,#ff8a00);box-shadow:0 0 8px #ffcf3f;transition:width 1.2s var(--lv-ease);position:relative}
+.lv-bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:lvShine 2.4s infinite}
+@keyframes lvShine{from{transform:translateX(-100%)}to{transform:translateX(200%)}}
+.lv-chip.t-plata .lv-badge,.lv-medal.t-plata{background:radial-gradient(circle at 35% 30%,#fff,#d7dee8 45%,#8d9bb0)}
+.lv-chip.t-bronce .lv-badge,.lv-medal.t-bronce{background:radial-gradient(circle at 35% 30%,#ffe3c4,#e09a5a 45%,#9b5a22)}
+.lv-chip.t-oro .lv-badge,.lv-medal.t-oro{background:radial-gradient(circle at 35% 30%,#fff6c9,#ffd23f 45%,#c98a07);box-shadow:0 0 0 2px #fff,0 0 16px #ffd23f}
+.lv-chip.t-dia .lv-badge,.lv-medal.t-dia{background:radial-gradient(circle at 35% 30%,#fff,#9fe8ff 40%,#5b7cff);box-shadow:0 0 0 2px #fff,0 0 18px #8fdcff}
+#lvBtn .ic{background:linear-gradient(160deg,#ffd75a,#f08a00)!important}
+#lvBtn .dot{position:absolute;top:0;right:2px;width:12px;height:12px;border-radius:50%;background:#ec4647;box-shadow:0 0 0 2px #fff}
+/* candado de nivel en la tienda */
+.pw-it.lv-lock{filter:saturate(.35) brightness(.85)}
+.pw-it.lv-lock .pr{opacity:.55}
+.lv-lk{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);padding:4px 9px;border-radius:99px;background:#1c1208e6;color:#ffd75a;font-size:11.5px;font-weight:900;white-space:nowrap;box-shadow:0 0 0 1.5px #ffd75a88,0 4px 12px #0007;filter:none}
+
+/* pantalla principal */
+#lvRoot{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;color:#fff;font-family:Nunito,system-ui,sans-serif;
+ background:radial-gradient(120% 70% at 50% 0%,#1d5fae 0%,#123b73 45%,#0b2347 100%);opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .35s,transform .45s var(--lv-ease)}
+#lvRoot.on{opacity:1;pointer-events:auto;transform:none}
+body.lvOn{overflow:hidden}
+.lv-top{display:flex;align-items:center;gap:10px;padding:calc(10px + var(--lv-top)) 14px 8px}
+.lv-x{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff22;color:#fff;font-size:28px;line-height:1;cursor:pointer;box-shadow:inset 0 0 0 1.5px #ffffff30}
+.lv-ttl{flex:1;font:800 22px/1.1 "Baloo 2",Nunito,sans-serif;text-shadow:0 2px 10px #0006}
+.lv-tk{padding:7px 12px;border-radius:99px;background:#0004;font-weight:900;box-shadow:inset 0 0 0 1.5px #ffd75a77}
+.lv-tabs{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}.lv-tabs::-webkit-scrollbar{display:none}
+.lv-tabs button{flex:none;border:0;border-radius:99px;padding:9px 14px;font:900 13.5px Nunito,sans-serif;color:#fff;background:#ffffff1c;cursor:pointer;transition:background .2s,transform .2s}
+.lv-tabs button[aria-pressed=true]{background:#fff;color:#123b73;box-shadow:0 6px 18px #0005}
+.lv-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 14px calc(30px + var(--lv-bot));scroll-behavior:smooth}
+.lv-body>*{max-width:760px;margin-left:auto;margin-right:auto}
+.lv-note{font-size:13.5px;line-height:1.45;opacity:.85;margin:8px 0}
+.lv-h3{display:block;font:800 17px/1.2 "Baloo 2",Nunito,sans-serif;margin:18px 0 8px}
+
+/* tarjeta del nivel actual */
+.lv-hero{position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;overflow:hidden;
+ background:linear-gradient(135deg,#ffffff26,#ffffff0d);box-shadow:inset 0 0 0 1.5px #ffffff30,0 14px 40px #0006}
+.lv-hero::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#ffd75a22,transparent 30%);animation:lvSpin 9s linear infinite}
+@keyframes lvSpin{to{transform:rotate(1turn)}}
+.lv-hero>*{position:relative}
+.lv-medal{flex:none;width:78px;height:78px;border-radius:50%;display:grid;place-items:center;position:relative;color:#3a2300;
+ background:radial-gradient(circle at 35% 30%,#fff6c9,#f7c843 45%,#d38a07);box-shadow:inset 0 -5px 0 #0003,0 0 0 4px #fff6,0 10px 24px #0007}
+.lv-medal .lv-ico{font-size:34px;filter:drop-shadow(0 2px 2px #0004)}
+.lv-medal b{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);min-width:30px;padding:2px 8px;border-radius:99px;background:var(--lv-red);color:#fff;font:900 14px/1.2 "Baloo 2",Nunito,sans-serif;box-shadow:0 0 0 2px #fff}
+.lv-hi{flex:1;min-width:0}
+.lv-k{font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#ffd75a}
+.lv-hi h2{color:#fff;margin:2px 0 8px;font:800 clamp(20px,5.6vw,26px)/1.05 "Baloo 2",Nunito,sans-serif}
+.lv-xp{height:12px;border-radius:9px;background:#0005;overflow:hidden;box-shadow:inset 0 1px 3px #0007}
+.lv-xp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffe27a,#f4b10e,#ff8a00);box-shadow:0 0 12px #ffcf3f;animation:lvGrow 1.4s var(--lv-ease) both;transform-origin:left;position:relative}
+.lv-xp i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fffa,transparent);animation:lvShine 2.4s infinite}
+@keyframes lvGrow{from{transform:scaleX(0)}}
+.lv-xpt,.lv-today{font-size:12.5px;font-weight:800;margin-top:6px;opacity:.92}
+.lv-today{display:inline-block;padding:3px 9px;border-radius:99px;background:#0003}
+.lv-pet{flex:none;width:clamp(70px,22vw,110px);margin:-10px -6px -16px 0;filter:drop-shadow(0 8px 12px #0006);animation:lvBob 2.6s ease-in-out infinite}
+@keyframes lvBob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.lv-cta,.lv-in{border:0;border-radius:16px;padding:11px 16px;font:900 14px Nunito,sans-serif;color:#3a2300;cursor:pointer;background:linear-gradient(180deg,#ffe27a,#f4b10e);box-shadow:0 4px 0 #b77800,0 8px 18px #0005;transition:transform .15s}
+.lv-cta{display:block;width:100%;margin-top:12px;font-size:16px}
+.lv-in:active,.lv-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b77800}
+.lv-in:disabled{filter:grayscale(.8);opacity:.6;cursor:default}
+.lv-in.cf{background:linear-gradient(180deg,#7fe08a,#38a84a);color:#fff;box-shadow:0 4px 0 #1f7a30}
+.lv-in.big{display:block;width:100%;padding:14px;font-size:17px;margin-top:10px}
+.lv-gift,.lv-win{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:10px 14px;border:0;border-radius:20px;color:#fff;text-align:left;cursor:pointer;font:inherit;
+ background:linear-gradient(135deg,#ff8a00,#cb194e);box-shadow:0 10px 26px #cb194e55;animation:lvPulse 2s ease-in-out infinite}
+.lv-win{background:linear-gradient(135deg,#41924a,#1f78c4)}
+@keyframes lvPulse{50%{transform:scale(1.02)}}
+.lv-gift img{width:52px;height:52px;object-fit:contain;animation:lvWob 1.6s ease-in-out infinite}
+@keyframes lvWob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.lv-gift>span:nth-child(2),.lv-win>span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.lv-sub{font-size:12.5px;opacity:.9;font-weight:700}
+.lv-go{font-size:28px}
+.lv-pill{padding:6px 12px;border-radius:99px;background:#fff;color:#1f78c4;font-weight:900;font-size:13px}
+.lv-how{margin-top:14px;padding:12px 14px;border-radius:20px;background:#ffffff12}
+.lv-how .lv-h3{margin-top:0}
+.lv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.lv-chips>span{padding:6px 10px;border-radius:99px;background:#ffffff1f;font-size:12.5px;font-weight:800}
+
+/* camino de niveles */
+.lv-road{position:relative;margin-top:16px;padding:10px 0 20px}
+.lv-path{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:visible}
+.lv-path path{fill:none;stroke-linecap:round}
+.lv-path .p0{stroke:#0005;stroke-width:22}
+.lv-path .p1{stroke:#f3e1b4;stroke-width:14;stroke-dasharray:1 26;stroke-width:8;stroke:#ffffff55}
+.lv-path .p2{stroke:url(#none);stroke:#ffd23f;stroke-width:8;filter:drop-shadow(0 0 6px #ffcf3f)}
+.lv-zone{position:relative;z-index:1;display:flex;justify-content:center;margin:14px 0 6px}
+.lv-zone span{padding:6px 14px;border-radius:99px;background:var(--z);font-weight:900;font-size:13px;box-shadow:0 0 0 2px #ffffff55,0 6px 16px #0005}
+.lv-node{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin:14px 0;width:100%}
+.lv-node.l{flex-direction:row;padding-left:4%}.lv-node.r{flex-direction:row-reverse;padding-right:4%}
+.lv-dot{flex:none;position:relative;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff6c9,#f7c843 45%,#d38a07);
+ box-shadow:inset 0 -4px 0 #0003,0 0 0 4px #ffffffaa,0 8px 18px #0007;transition:transform .2s}
+.lv-dot .ico{font-size:26px}
+.lv-dot b{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);padding:1px 7px;border-radius:99px;background:var(--lv-red);color:#fff;font:900 12px/1.3 "Baloo 2",Nunito,sans-serif;box-shadow:0 0 0 2px #fff}
+.lv-node.lock .lv-dot{background:radial-gradient(circle at 35% 30%,#8aa0bf,#4e6585 60%,#344863);box-shadow:inset 0 -4px 0 #0003,0 0 0 4px #ffffff33}
+.lv-node.lock .lv-dot .ico{filter:grayscale(1) opacity(.55)}
+.lv-dot .lk{position:absolute;top:-4px;right:-4px;font-style:normal;font-size:16px}
+.lv-node.cur .lv-dot{width:78px;height:78px;animation:lvGlow 1.8s ease-in-out infinite}
+@keyframes lvGlow{50%{box-shadow:inset 0 -4px 0 #0003,0 0 0 6px #fff,0 0 30px 8px #ffd23f}}
+.lv-me{position:absolute;width:54px;top:-40px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 4px 6px #0007);animation:lvBob 2.2s ease-in-out infinite}
+.lv-card{flex:1;max-width:min(330px,64%);padding:10px 12px;border-radius:18px;background:#ffffffee;color:#1f2a3c;box-shadow:0 10px 24px #0005}
+.lv-node.lock .lv-card{background:#ffffff1e;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff22}
+.lv-node.cur .lv-card{box-shadow:0 0 0 3px #ffd23f,0 12px 28px #0006}
+.lv-cn{display:block;font:800 15px/1.15 "Baloo 2",Nunito,sans-serif}
+.lv-cx{font-size:11px;font-weight:800;opacity:.6}
+.lv-rw{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+#lvRoot .rw,.lv-up .rw{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:99px;font-size:12px;font-weight:900;background:#fff3cc;color:#8a5a00}
+#lvRoot .rw img,.lv-up .rw img{width:15px;height:15px}
+#lvRoot .rw.t,.lv-up .rw.t{background:#ffe0ea;color:#a4133f}#lvRoot .rw.g,.lv-up .rw.g{background:#e2f3ff;color:#145c96}
+#lvRoot .lv-node.lock .rw{background:#ffffff26;color:#fff}
+.lv-un{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:7px}
+.lv-un .u{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f3ecdf;box-shadow:inset 0 0 0 1.5px #0001}
+.lv-node.lock .lv-un .u{background:#ffffff22}
+.lv-un .u img{width:32px;height:32px;object-fit:contain}
+.lv-un .ul{font-size:11px;font-weight:800;opacity:.7}
+.lv-pk{margin:6px 0 0;font-size:12px;font-weight:700;opacity:.8}
+.lv-pz{display:flex;align-items:center;gap:6px;width:100%;margin-top:7px;padding:7px 10px;border:0;border-radius:12px;cursor:pointer;text-align:left;font:900 12.5px Nunito,sans-serif;color:#fff;background:linear-gradient(135deg,#cb194e,#ff8a00)}
+.lv-end{position:relative;z-index:1;text-align:center;margin-top:24px;font:800 20px "Baloo 2",Nunito,sans-serif}
+
+/* premios */
+.lv-ph{padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#cb194e,#ff8a00);box-shadow:0 12px 30px #0005}
+.lv-ph>b{font:800 22px/1.1 "Baloo 2",Nunito,sans-serif}.lv-ph p{margin:6px 0 10px;font-size:13.5px;line-height:1.45}
+.lv-prizes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:14px;max-width:1100px!important}
+.lv-prize{border-radius:22px;overflow:hidden;background:#fff;color:#1f2a3c;box-shadow:0 14px 34px #0006;transition:box-shadow .3s}
+.lv-prize.hl{box-shadow:0 0 0 4px #ffd23f,0 14px 34px #0006}
+.lv-pi{position:relative;height:150px;background-size:cover;background-position:center}
+.lv-pi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 40%,#0008)}
+.lv-prize.ex .lv-pi{filter:saturate(.75)}
+.lv-ex{position:absolute;z-index:1;top:14px;right:-34px;transform:rotate(35deg);padding:4px 40px;background:#1c1208;color:#ffd75a;font-weight:900;font-size:11px;letter-spacing:1.5px}
+.lv-kind,.lv-st{position:absolute;z-index:1;left:10px;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}
+.lv-kind{top:10px;background:#fffffff0;color:#1f2a3c}
+.lv-st{bottom:10px;background:#ffd23f;color:#3a2300}
+.s-abierto .lv-st{background:#41924a;color:#fff;animation:lvPulse 1.6s infinite}
+.s-sorteado .lv-st,.s-entregado .lv-st{background:#fff;color:#1f2a3c}
+.lv-pb{padding:12px 14px 14px}
+.lv-pb h3{margin:0 0 4px;font:800 18px/1.15 "Baloo 2",Nunito,sans-serif}
+.lv-pb p{margin:0 0 8px;font-size:13px;line-height:1.4;color:#4a5568}
+.lv-pb dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 10px}
+.lv-pb dl div{padding:6px 9px;border-radius:12px;background:#f3f6fb}
+.lv-pb dt{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.4px;color:#7a8599}
+.lv-pb dd{margin:1px 0 0;font-size:13.5px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-pb dd a{color:#1f78c4}
+.lv-pf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lv-mine{font-size:12.5px;font-weight:800;color:#4a5568}
+.lv-need{font-size:12.5px;font-weight:900;color:#a4133f}
+.lv-link{display:block;margin:16px auto 0;border:0;background:none;color:#ffd75a;font:900 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:8px}
+.lv-sheet .lv-link{color:#1f78c4;margin:6px 0}
+
+/* boletos */
+.lv-tkh{display:flex;align-items:center;gap:16px;padding:16px;border-radius:22px;background:#ffffff18}
+.lv-big{display:flex;flex-direction:column;align-items:center;font-size:36px;line-height:1}
+.lv-big b{font:800 30px "Baloo 2",Nunito,sans-serif}
+.lv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lv-list li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:#ffffff14;font-size:13.5px}
+.lv-list li>span:nth-child(2){flex:1}
+.lv-list .ico{font-size:22px}
+
+/* ventanas */
+.lv-modal{position:fixed;inset:0;z-index:3;display:grid;place-items:end center;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s;padding:0}
+.lv-modal.on{opacity:1;pointer-events:auto}
+.lv-sheet{width:min(560px,100%);max-height:88vh;overflow-y:auto;padding:16px 18px calc(18px + var(--lv-bot));border-radius:26px 26px 0 0;background:#fff;color:#1f2a3c;transform:translateY(30px);transition:transform .35s var(--lv-ease)}
+.lv-modal.on .lv-sheet{transform:none}
+@media(min-width:760px){.lv-modal{place-items:center}.lv-sheet{border-radius:26px;padding-bottom:20px}}
+.lv-mh{display:flex;align-items:center;justify-content:space-between;font:800 19px "Baloo 2",Nunito,sans-serif;margin-bottom:6px}
+.lv-mx{width:38px;height:38px;border:0;border-radius:50%;background:#eef2f7;font-size:24px;cursor:pointer;color:#1f2a3c}
+.lv-rules{font-size:13.5px;line-height:1.55;color:#33415c;white-space:normal}
+.lv-sheet .lv-note{color:#4a5568;opacity:1}
+.lv-form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.lv-form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800}
+.lv-form input:not([type=checkbox]){font:700 16px Nunito,sans-serif;padding:12px;border-radius:12px;border:1.5px solid #d5dce8}
+.lv-form .ck{flex-direction:row;align-items:flex-start;gap:8px;font-weight:700}.lv-form .ck input{width:22px;height:22px;flex:none}
+.lv-err{color:#c0392b;font-weight:800;font-size:13px;min-height:1em;margin:0}
+.lv-rev{position:relative;text-align:center;padding:10px 0 4px;overflow:hidden}
+.lv-rev h3{position:relative;margin:4px 0;font:800 24px "Baloo 2",Nunito,sans-serif}
+.lv-box{width:130px;animation:lvShake .5s ease-in-out infinite}
+@keyframes lvShake{25%{transform:rotate(-7deg) scale(1.03)}75%{transform:rotate(7deg) scale(1.03)}}
+.lv-prz{position:relative;width:150px;height:150px;object-fit:contain;animation:lvPop .7s var(--lv-ease) both;filter:drop-shadow(0 10px 16px #0004)}
+@keyframes lvPop{from{transform:scale(.2) rotate(-20deg);opacity:0}60%{transform:scale(1.15)}}
+.lv-rar{position:relative;display:inline-block;padding:4px 12px;border-radius:99px;background:#eef2f7;font-weight:900;font-size:12px}
+.r-raro .lv-rar{background:#dcecff;color:#145c96}.r-epico .lv-rar{background:#efdcff;color:#6b2fa0}.r-legendario .lv-rar{background:#fff1c2;color:#8a5a00}
+.lv-rays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,#ffd23f33 0 10deg,transparent 10deg 20deg);animation:lvSpin 14s linear infinite;pointer-events:none}
+
+/* ¡Subiste de nivel! */
+.lv-up{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:calc(20px + var(--lv-top)) 18px calc(20px + var(--lv-bot));overflow:hidden;color:#fff;font-family:Nunito,system-ui,sans-serif;
+ background:radial-gradient(circle at 50% 40%,#ffb300 0%,#e2541d 40%,#7d1236 80%,#3c0a1c 100%);opacity:0;transition:opacity .35s}
+.lv-up.on{opacity:1}
+.lv-up .lv-rays{background:repeating-conic-gradient(from 0deg,#fff3 0 9deg,transparent 9deg 18deg)}
+.lv-uc{position:relative;width:min(420px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.lv-uk{font:800 clamp(26px,8vw,38px)/1 "Baloo 2",Nunito,sans-serif;text-shadow:0 4px 0 #0003,0 0 24px #ffd23f;animation:lvPop .8s var(--lv-ease) both}
+.lv-medal.big{width:120px;height:120px;margin:22px 0 12px;animation:lvPop 1s .15s var(--lv-ease) both,lvGlow2 2s 1s ease-in-out infinite}
+.lv-medal.big .lv-ico{font-size:56px}.lv-medal.big b{font-size:20px;bottom:-10px}
+@keyframes lvGlow2{50%{box-shadow:inset 0 -5px 0 #0003,0 0 0 6px #fff,0 0 50px 14px #ffd23f}}
+.lv-uc h2{color:#fff;margin:6px 0 0;font:800 clamp(22px,6.6vw,30px)/1.1 "Baloo 2",Nunito,sans-serif}
+.lv-up-pet{position:relative;margin-top:6px;display:flex;align-items:center;gap:6px}
+.lv-up-pet img{width:clamp(110px,34vw,150px);animation:lvBob 1.6s ease-in-out infinite;filter:drop-shadow(0 10px 14px #0006)}
+.lv-bub{max-width:170px;padding:10px 12px;border-radius:18px 18px 18px 4px;background:#fff;color:#1f2a3c;font-weight:900;font-size:13.5px;text-align:left;box-shadow:0 8px 20px #0005;animation:lvPop .6s .6s var(--lv-ease) both}
+.lv-rw.big{justify-content:center;gap:8px;margin-top:10px}.lv-up .lv-rw.big .rw{font-size:16px;padding:6px 12px}.lv-up .lv-rw.big .rw img{width:20px;height:20px}
+.lv-un.big{justify-content:center;gap:8px}.lv-un.big .u{width:72px;height:auto;padding:6px 4px;flex-direction:column;display:flex;align-items:center;gap:2px;background:#ffffffee;color:#1f2a3c;border-radius:16px;animation:lvPop .6s .9s var(--lv-ease) both}
+.lv-un.big .u img{width:46px;height:46px}.lv-un.big small{font-size:10px;font-weight:900;line-height:1.1}
+.lv-uc .lv-h3{margin:14px 0 6px}
+.lv-uc .lv-pk{font-size:13.5px;opacity:.95}
+.lv-ub{width:100%;margin-top:8px}.lv-ub .lv-link{color:#fff}
+.lv-conf{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.lv-conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:lvFall linear forwards}
+@keyframes lvFall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+.lv-fx{position:fixed;z-index:95;pointer-events:none;font-size:24px}
+@media(min-width:900px){.lv-node.l{padding-left:14%}.lv-node.r{padding-right:14%}.lv-hero{padding:22px}.lv-medal{width:96px;height:96px}}
+@media(prefers-reduced-motion:reduce){#lvRoot *,.lv-up *{animation:none!important}}
+.lv-up{overflow-y:auto;-webkit-overflow-scrolling:touch}.lv-up .lv-rays{position:fixed}.lv-uc{margin:auto 0}
+@media(max-height:900px){.lv-medal.big{width:96px;height:96px;margin:14px 0 8px}.lv-medal.big .lv-ico{font-size:44px}.lv-up-pet img{width:96px}.lv-un.big .u{width:64px}.lv-un.big .u img{width:38px;height:38px}.lv-uc .lv-h3{margin:8px 0 4px}.lv-in.big{padding:12px}}
+.lv-num{font:900 16px "Baloo 2",Nunito,monospace;letter-spacing:1.5px;color:#ffd35a}
+.lv-nums{max-height:340px;overflow:auto}
+/* orden 27: punto rojo en el chip de nivel solo si hay caja de regalo o premio por reclamar */
+.lv-chip.lv-dot::after{content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;border-radius:50%;background:#e6304a;border:2px solid #fff;box-shadow:0 2px 4px #0003}

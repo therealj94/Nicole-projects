@@ -1,0 +1,45 @@
+/* 🚪 entrada para personas nuevas: portada, final de la primera partida, registro corto e inicio */
+#intro .ent-w{display:none}
+#intro.ent .start>p,#intro.ent #tapGo{display:none}
+#intro.ent:not(.playing):not(.rev) .ent-w{display:block}
+#intro.ent .start{align-self:end;width:100%;max-width:560px;padding:24px 22px calc(26px + var(--bot))}
+#intro.ent .start>img{width:min(62vw,340px);margin-bottom:14px}
+#intro.ent .veil{background:linear-gradient(#0b123000 30%,#0b1230e6 72%)}
+#intro .ent-w h1{color:#fff;font-size:clamp(27px,7.6vw,38px);line-height:1.12;margin:0 0 16px;text-wrap:balance;text-shadow:0 2px 14px #000b}
+#intro .ent-w .btn{width:100%;min-height:62px;font-size:22px}
+#intro .ent-l{display:flex;justify-content:center;gap:10px;margin-top:10px}
+#intro .ent-l button{border:0;background:none;color:#fff;font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:0 14px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#intro .ent-w small{display:block;margin-top:6px;font-size:13px;font-weight:700;opacity:.9}
+@media(max-height:480px){#intro.ent .start{padding:8px 20px}#intro.ent .start>img{display:none}#intro .ent-w h1{font-size:23px;margin-bottom:8px}#intro .ent-w .btn{min-height:50px;font-size:18px;max-width:360px}#intro .ent-l{margin-top:2px}}
+/* primera partida: una sola indicación */
+.gm-tap.pri b{font-size:27px}.gm-tap.pri .dedo{display:block;font-size:46px;line-height:1;margin:6px auto 0;animation:entDedo 1s ease-in-out infinite}
+@keyframes entDedo{50%{transform:translateY(-10px) scale(.92)}}
+/* final */
+.ent-p{margin:8px 0 2px;font-size:19px;font-weight:900;line-height:1.25;min-height:24px}
+.ent-ok{margin:8px 0;padding:10px 12px;border-radius:14px;background:#e4f8e8;color:#14532d;font-weight:900;font-size:16px;line-height:1.3}
+.gm-rc .ent-2{width:100%;margin-top:9px;min-height:50px;border-radius:999px;border:2px solid #14204a33;background:#fff;color:#14204a;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+/* registro corto encima del juego */
+body.regOn #sAcc{z-index:70}
+#sAcc.pt .acc-top{display:none}
+#aMas{margin:2px 0 12px;border-radius:16px;background:var(--tint);padding:0 14px}
+#aMas summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--soft);cursor:pointer}
+#aMas summary::after{content:"›";margin-left:auto;font-size:22px;transform:rotate(90deg)}#aMas[open] summary::after{transform:rotate(-90deg)}
+/* inicio: Ruta Catracha primero */
+.ent-r{position:relative;display:block;width:100%;border:0;padding:0;margin:0 0 12px;border-radius:26px;overflow:hidden;min-height:190px;cursor:pointer;text-align:left;color:#fff;font:inherit;background:#0f635f url(../img/ruta/real_portada.webp) 50% 30%/cover;box-shadow:0 12px 28px #0f635f4d}
+.ent-r::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 25%,#06231fe0)}
+.ent-r>span{position:absolute;left:16px;right:70px;bottom:13px}.ent-r b{display:block;font-size:24px;line-height:1.1;font-weight:900}.ent-r small{display:block;margin-top:3px;font-size:14px;font-weight:700;line-height:1.25}
+.ent-r i{position:absolute;right:14px;bottom:16px;width:48px;height:48px;border-radius:50%;background:#ffd23f;color:#3b2500;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 3px 0 #c98f00}
+.ent-r:focus-visible{outline:4px solid #ffd23f}
+@media(min-width:700px){.ent-r{min-height:260px}}
+@media(prefers-reduced-motion:reduce){.gm-tap.pri .dedo{animation:none}}
+.gm-tap.pri img,.gm-rc .gm-rpet{margin-inline:auto}
+.gm-tap.pri img{display:none}
+#sAcc.pt .box{padding-top:20px}#sAcc.pt .gift{font-size:14px;padding:8px 12px;margin:8px 0}#sAcc.pt .field{margin-bottom:8px}#sAcc.pt .field input{min-height:48px;padding-top:8px;padding-bottom:8px}#sAcc.pt .field .note{font-size:13px;margin-top:2px!important}#sAcc.pt .chk{margin:4px 0 8px}#sAcc.pt #aMas{margin-bottom:8px}#sAcc.pt #accForm>.note{font-size:13px}#sAcc.pt #accForm>p{margin-top:2px;margin-bottom:2px}
+.gm-tap.pri{top:70%}@media(orientation:landscape){.gm-tap.pri{top:60%;left:66%}.gm-tap.pri .dedo{font-size:32px}}
+#newOnly[hidden],#aMas[hidden],#adultRow[hidden]{display:none}
+.gm-play:has(.gm-res.on [data-ma])~.gm-say{display:none}
+/* el cartel del lugar va sobre el suelo: nunca tapa a Colmillín ni los obstáculos */
+#gvZ{top:auto;bottom:calc(5px + var(--gm-bot));max-width:96%;padding:3px 14px 4px;border-width:1px;border-radius:14px;background:#000b}
+#gvZ b{font-size:18px}#gvZ small{font-size:12px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#intro .ent-w small{margin-top:2px}#entBa{display:inline-block;border:0;background:none;color:#fff;font:inherit;font-weight:900;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#sBases{z-index:70}#bsX{white-space:pre-line;font-size:15px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honduras Secreta</title>
+<meta name="claude:search" content="Borrador del sitio web de Honduras Secreta, una serie animada infantil para descubrir lugares, historia y cultura de Honduras. Tiene episodios por serie, fichas de destinos con empresas turísticas aliadas, personajes, tienda y una sección para patrocinadores. Página blanca y colorida con líneas paralelas y destellos en los colores del logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14204a;--soft:#4d5878;
+--g:#41924a;--b:#1e589d;--c:#2a9fd8;--p:#8a3fa8;--m:#cb194e;--o:#ec7a0e;--y:#f4b10e;
+--rb:linear-gradient(90deg,var(--g),var(--c),var(--b),var(--p),var(--m),var(--o),var(--y));
+--line:#e6e9f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,66px);font-weight:800;color:var(--b)}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;color:var(--b)}
+h3{font-size:21px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{position:relative;padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto;position:relative}
+.lead{font-size:18px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft)}
+/* líneas como las letras del logo */
+.rb{height:22px;background:var(--rb);-webkit-mask:repeating-linear-gradient(#000 0 3px,transparent 3px 6px);mask:repeating-linear-gradient(#000 0 3px,transparent 3px 6px)}
+.rb.thin{height:10px}
+.ttl{display:inline-block;position:relative;padding-bottom:12px;margin-bottom:10px}
+.ttl::after{content:"";position:absolute;left:0;right:20%;bottom:0;height:10px;background:var(--rb);-webkit-mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px);border-radius:4px}
+.spk{position:absolute;width:var(--s,26px);aspect-ratio:1;pointer-events:none;animation:tw 3.2s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.35;transform:scale(.6) rotate(20deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--m);color:#fff}
+.btn.sun{background:var(--y);color:var(--ink)}
+.btn.blue{background:var(--b);color:#fff}
+.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;background:#fff}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:8px max(5vw,16px);max-width:none}
+nav .logo img{height:clamp(56px,7vw,80px);width:auto}
+nav .links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;font-weight:800;padding:10px 12px;border-radius:999px;font-size:15px}
+nav .links a:nth-child(7n+1):hover{background:#41924a22}nav .links a:nth-child(7n+2):hover{background:#2a9fd822}nav .links a:nth-child(7n+3):hover{background:#1e589d22}nav .links a:nth-child(7n+4):hover{background:#8a3fa822}nav .links a:nth-child(7n+5):hover{background:#cb194e22}nav .links a:nth-child(7n+6):hover{background:#ec7a0e22}nav .links a:nth-child(7n+7):hover{background:#f4b10e33}
+
+.hero{padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(24px,4vw,56px)}
+.hero h1 span{display:block;font-size:.5em;color:var(--m);margin-bottom:.3em}
+.hero .lead{font-size:19px;color:var(--ink)}
+.hero .stage{position:relative;aspect-ratio:1/1;max-width:600px;justify-self:center;width:100%}
+.hero .rings{position:absolute;inset:0;width:100%;height:100%}
+.hero .pic{position:absolute;inset:16%;border-radius:50%;overflow:hidden;box-shadow:0 22px 50px #14204a33}
+.hero .pic img{width:100%;height:100%;object-fit:cover;object-position:18% 30%}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;color:#fff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .stage{max-width:420px}}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:14px 0 22px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:800 15px Nunito,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.reel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.reel article{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 3px var(--k,var(--c))}
+.reel img{aspect-ratio:9/16;width:100%;object-fit:cover}
+.reel .t{padding:10px 12px 14px}
+.reel .t b{display:block;font-size:15px;line-height:1.25}
+.reel .t span{font-size:13px;color:var(--soft)}
+.arrows{display:flex;gap:8px;justify-content:flex-end}
+.arrows button{width:46px;height:46px;border-radius:50%;border:0;background:var(--b);color:#fff;font-size:22px;cursor:pointer}
+.arrows button+button{background:var(--m)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px;margin-top:22px}
+.place{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 2px var(--line),0 12px 30px #14204a12}
+.place .im{position:relative}
+.place img{aspect-ratio:4/3;width:100%;object-fit:cover}
+.place .im::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--k);-webkit-mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px)}
+.place .b{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1}
+.place .dep{font-size:13px;font-weight:800;color:var(--k)}
+.place ul{margin:6px 0 14px;padding-left:18px;color:var(--soft);font-size:15px}
+.place .ally{margin-top:auto;font-size:14px;border-top:2px dotted var(--line);padding-top:10px}
+.place .ally b{color:var(--k)}
+
+.dir{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,48px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+select,input,textarea{font:16px Nunito,sans-serif;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);width:100%}
+.filters select{width:auto;flex:1 1 160px}
+.list{display:grid;gap:12px}
+.biz{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 16px}
+.biz .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;color:#fff}
+.biz small{color:var(--soft);display:block}
+.badge{display:inline-block;background:var(--y);color:var(--ink);font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+@media(max-width:860px){.dir{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.biz{grid-template-columns:auto minmax(0,1fr)}.biz .btn{grid-column:1/-1}}
+
+.chars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,310px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-top:20px}
+.chars article{scroll-snap-align:start;border-radius:22px;overflow:hidden;background:var(--k);color:#fff}
+.chars img{aspect-ratio:16/10;width:100%;object-fit:cover}
+.chars .t{padding:12px 16px 16px}
+.chars .t p{font-size:15px;margin:0;color:#ffffffe6}
+.chars h3{color:#fff}
+
+.shop .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.prod{background:#fff;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 2px var(--line)}
+.prod .art{aspect-ratio:1;border-radius:16px;overflow:hidden;background:var(--k)}
+.prod .art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.prod .p{font-weight:800;color:var(--k)}
+
+.sponsor .frame{border-radius:32px;padding:clamp(22px,4vw,48px);background:#fff;box-shadow:0 0 0 3px var(--y),0 20px 50px #f4b10e2b;position:relative}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.why div{border-top:4px solid var(--k);padding-top:10px;font-weight:700}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:24px}
+.pk article{border-radius:24px;padding:22px;display:flex;flex-direction:column;background:var(--k);color:#fff}
+.pk article.sun{color:var(--ink)}
+.pk h3{color:inherit}
+.pk ul{padding-left:18px;margin:6px 0 18px}
+.pk .btn{margin-top:auto;align-self:flex-start;background:#fff;color:var(--ink)}
+
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+form{display:grid;gap:10px}
+label{font-weight:800;font-size:15px}
+#ok{display:none;background:#fdf3d6;border-radius:14px;padding:12px 14px;font-weight:600}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(5vw,16px) 36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer img{height:72px;width:auto}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="st" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></symbol></svg>
+
+<nav><div class="wrap">
+ <a class="logo" href="#inicio" aria-label="Inicio"><img src="img/logo.png" alt="Honduras Secreta, más de lo que imaginas"></a>
+ <div class="links">
+  <a href="#videos">Episodios</a><a href="#destinos">Destinos</a><a href="#directorio">Directorio turístico</a><a href="#personajes">Personajes</a><a href="#tienda">Tienda</a><a href="#patrocina">Patrocina</a><a href="#contacto">Contacto</a>
+ </div>
+</div><div class="rb thin"></div></nav>
+
+<header class="band hero" id="inicio"><div class="wrap">
+ <svg class="spk" style="top:-8px;left:42%;--s:30px;fill:var(--y)"><use href="#st"/></svg>
+ <svg class="spk" style="top:56%;left:-6px;--s:22px;fill:var(--m);--d:1s"><use href="#st"/></svg>
+ <div>
+  <h1><span>¿Listo para la aventura?</span>Descubre los secretos de Honduras</h1>
+  <p class="lead">Cuevas con calaveras que brillan, un volcán que cuenta historias y una ciudad maya llena de guacamayas. Acompaña a Colmillín, Kevin, Camila y Lucía a descubrir la Honduras que nadie te había contado.</p>
+  <div class="cta">
+   <a class="btn red" href="#videos">Empieza la aventura</a>
+   <a class="btn blue" href="#destinos">Descubre los destinos</a>
+  </div>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div class="stage">
+  <svg class="rings" viewBox="0 0 200 200" aria-hidden="true">
+   <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#41924a"/><stop offset=".25" stop-color="#2a9fd8"/><stop offset=".45" stop-color="#1e589d"/><stop offset=".6" stop-color="#8a3fa8"/><stop offset=".75" stop-color="#cb194e"/><stop offset=".88" stop-color="#ec7a0e"/><stop offset="1" stop-color="#f4b10e"/></linearGradient></defs>
+   <g fill="none" stroke="url(#rg)" stroke-width="1.6"><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="75"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="85"/><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="95"/></g>
+  </svg>
+  <div class="pic"><img src="img/hero.jpg" alt="Colmillín, la guacamaya de Honduras Secreta, con un mapa del tesoro"></div>
+  <svg class="spk" style="top:6%;right:8%;--s:34px;fill:var(--o);--d:.5s"><use href="#st"/></svg>
+  <svg class="spk" style="bottom:10%;left:6%;--s:26px;fill:var(--c);--d:1.6s"><use href="#st"/></svg>
+  <svg class="spk" style="bottom:4%;right:18%;--s:18px;fill:var(--g);--d:2.2s"><use href="#st"/></svg>
+ </div>
+</div></header>
+<div class="rb"></div>
+
+<section class="band" id="videos"><div class="wrap">
+ <svg class="spk" style="top:4px;right:6%;--s:24px;fill:var(--p)"><use href="#st"/></svg>
+ <h2 class="ttl">Episodios</h2>
+ <p class="lead">Aventuras cortas para redes y episodios completos, organizados por serie.</p>
+ <div class="tabs" id="tabs" role="group" aria-label="Series"></div>
+ <div class="reel" id="reel"></div>
+ <div class="arrows"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Siguiente">›</button></div>
+</div></section>
+
+<section class="band" id="destinos"><div class="wrap">
+ <svg class="spk" style="top:0;right:12%;--s:28px;fill:var(--g);--d:.8s"><use href="#st"/></svg>
+ <h2 class="ttl">Visita los lugares de los episodios</h2>
+ <p class="lead">Cada destino que aparece en un video tiene su ficha: qué ver, datos curiosos y empresas turísticas aliadas para organizar el viaje.</p>
+ <div class="grid" id="places"></div>
+ <p class="note">Los nombres de empresas son ejemplos del formato; se reemplazan por los aliados reales.</p>
+</div></section>
+
+<section class="band" id="directorio"><div class="wrap dir">
+ <div>
+  <h2 class="ttl">Directorio turístico</h2>
+  <p class="lead">Hoteles, tours y restaurantes aliados, con contacto directo. Las empresas con la insignia Aliado aparecen también en los episodios y en las fichas de destino.</p>
+  <a class="btn red" href="#patrocina">Registrar mi empresa</a>
+ </div>
+ <div>
+  <div class="filters">
+   <select id="fDest" aria-label="Destino"></select>
+   <select id="fType" aria-label="Tipo"><option value="">Todos los tipos</option><option>Hotel</option><option>Tour</option><option>Restaurante</option><option>Transporte</option></select>
+  </div>
+  <div class="list" id="biz"></div>
+  <p class="note">Empresas de ejemplo para mostrar el diseño.</p>
+ </div>
+</div></section>
+
+<div class="rb"></div>
+<section class="band" id="personajes"><div class="wrap">
+ <svg class="spk" style="top:0;right:4%;--s:30px;fill:var(--m);--d:1.2s"><use href="#st"/></svg>
+ <h2 class="ttl">Los personajes</h2>
+ <p class="lead">Todos llevan el logo de Honduras Secreta: son personajes originales de la marca.</p>
+ <div class="chars" id="chars"></div>
+</div></section>
+
+<section class="band shop" id="tienda"><div class="wrap">
+ <h2 class="ttl">Tienda Honduras Secreta</h2>
+ <p class="lead">Productos de los personajes para regalar, aprender y llevar Honduras a casa.</p>
+ <div class="grid" id="prods"></div>
+ <p class="note">Productos propuestos; precios y existencias por definir.</p>
+</div></section>
+
+<section class="band sponsor" id="patrocina"><div class="wrap frame">
+ <svg class="spk" style="top:-14px;left:8%;--s:30px;fill:var(--y)"><use href="#st"/></svg>
+ <svg class="spk" style="bottom:-12px;right:10%;--s:24px;fill:var(--o);--d:1.4s"><use href="#st"/></svg>
+ <h2 class="ttl">Patrocina Honduras Secreta</h2>
+ <p class="lead">Tu marca junto a contenido familiar que enseña y enorgullece a los hondureños dentro y fuera del país.</p>
+ <div class="why">
+  <div style="--k:var(--g)">Contenido para toda la familia, sin violencia ni polémica</div>
+  <div style="--k:var(--c)">Datos verificados con fuentes</div>
+  <div style="--k:var(--m)">Personajes propios que se pueden licenciar</div>
+  <div style="--k:var(--o)">Audiencia en Honduras y en la diáspora</div>
+ </div>
+ <div class="pk">
+  <article style="--k:var(--g)"><h3>Aliado turístico</h3><p>Para hoteles, tours y restaurantes.</p><ul><li>Ficha en el directorio</li><li>Mención en la ficha de su destino</li><li>Insignia Aliado</li></ul><a class="btn" href="#contacto">Quiero ser aliado</a></article>
+  <article style="--k:var(--m)"><h3>Patrocinio de episodio</h3><p>Para marcas que quieren estar en una aventura.</p><ul><li>"Este episodio es posible gracias a…"</li><li>Logo en el cierre del video</li><li>Publicaciones en redes</li></ul><a class="btn" href="#contacto">Patrocinar un episodio</a></article>
+  <article style="--k:var(--b)"><h3>Serie o temporada</h3><p>Para marcas que quieren acompañar una serie completa.</p><ul><li>Presencia en todos los episodios</li><li>Producto o lugar dentro de la historia</li><li>Licencia de personajes</li></ul><a class="btn" href="#contacto">Hablemos</a></article>
+ </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+ <div>
+  <h2 class="ttl">Escríbenos</h2>
+  <p class="lead">Patrocinios, alianzas turísticas, tienda o colaboraciones con escuelas.</p>
+  <p>Síguenos en Instagram, TikTok, YouTube y Facebook como Honduras Secreta.</p>
+ </div>
+ <form id="form">
+  <label for="nom">Nombre</label><input id="nom" autocomplete="name">
+  <label for="mail">Correo</label><input id="mail" type="email" autocomplete="email">
+  <label for="tipo">Me interesa</label>
+  <select id="tipo"><option>Ser aliado turístico</option><option>Patrocinar un episodio</option><option>Comprar en la tienda</option><option>Otro</option></select>
+  <label for="msg">Mensaje</label><textarea id="msg" rows="4"></textarea>
+  <button class="btn red" type="submit">Enviar</button>
+  <p id="ok">Borrador: este formulario todavía no envía mensajes.</p>
+ </form>
+</div></section>
+
+<div class="rb"></div>
+<footer><div class="wrap">
+ <img src="img/logo.png" alt="Honduras Secreta">
+ <span>Videos animados para descubrir Honduras</span>
+</div></footer>
+
+<script>
+{
+const S=[
+ {s:'Colmillín y sus amigos',t:'Navidad catracha: 3 maneras',d:'Chimeneas, posadas y Wanaragua',i:'m_navidad'},
+ {s:'Colmillín y sus amigos',t:'El secreto de Amapala',d:'Don Amapo cuenta su historia',i:'m_amapala'},
+ {s:'Colmillín y sus amigos',t:'Cuevas de Talgua',d:'Las calaveras que brillan',i:'m_talgua'},
+ {s:'Colmillín y sus amigos',t:'Lago de Yojoa',d:'Un secreto maya bajo el agua',i:'m_yojoa'},
+ {s:'Colmillín y sus amigos',t:'Valle de Ángeles',d:'Un pueblo colonial de artistas',i:'m_valle'},
+ {s:'Colmillín y sus amigos',t:'Río Plátano',d:'Apawsa y la biosfera',i:'m_platano'},
+ {s:'Pueblos de Honduras',t:'Los lencas',d:'Barro, maíz y tradición',i:'m_lencas'},
+ {s:'Pueblos de Honduras',t:'Los isleños',d:'Honduras también habla inglés',i:'m_islenos'},
+ {s:'Pueblos de Honduras',t:'Wanaragua',d:'La danza de las máscaras',i:'m_wanaragua'},
+ {s:'Rutas secretas',t:'Fuerte de Omoa',d:'Secretos de la fortaleza',i:'m_omoa'},
+ {s:'Kevin y las estatuas',t:'El reino de Copán',d:'Partes 1 y 2',i:'m_copan'},
+ {s:'Rutas secretas',t:'Arrecife de Roatán',d:'Partes 1 y 2',i:'m_roatan'}];
+const KK=['var(--g)','var(--c)','var(--b)','var(--p)','var(--m)','var(--o)'];
+const series=['Todas',...new Set(S.map(x=>x.s))];
+const tabs=document.getElementById('tabs'),reel=document.getElementById('reel');
+let cur='Todas';
+function drawReel(){reel.innerHTML=S.filter(x=>cur==='Todas'||x.s===cur).map((x,j)=>`<article style="--k:${KK[j%6]}"><img src="img/${x.i}.jpg" alt="Miniatura: ${x.t}"><div class="t"><b>${x.t}</b><span>${x.d}</span></div></article>`).join('');reel.scrollLeft=0}
+tabs.innerHTML=series.map(s=>`<button type="button" aria-pressed="${s===cur}">${s}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawReel()});
+drawReel();
+const step=d=>reel.scrollBy({left:d*reel.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+reel.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});reel.tabIndex=0;
+
+const P=[
+ {n:'Copán Ruinas',d:'Copán',i:'m_copan',f:['Escalinata de los Jeroglíficos','Cancha de pelota con guacamayas','Templo Rosalila (réplica en el museo)']},
+ {n:'Roatán',d:'Islas de la Bahía',i:'m_roatan',f:['Arrecife de coral','Comunidades isleñas de habla inglesa','Pan de coco']},
+ {n:'Omoa',d:'Cortés',i:'d_omoa',f:['Fortaleza de San Fernando de Omoa','Playas del Caribe']},
+ {n:'Lago de Yojoa',d:'Cortés, Comayagua y Santa Bárbara',i:'d_yojoa',f:['El lago natural más grande del país','Sitio arqueológico Los Naranjos']},
+ {n:'Cuevas de Talgua',d:'Olancho',i:'d_talgua',f:['Las calaveras que brillan','Bosque y río Talgua']},
+ {n:'Amapala',d:'Valle',i:'d_amapala',f:['Isla del Tigre y su volcán','Golfo de Fonseca']},
+ {n:'Valle de Ángeles',d:'Francisco Morazán',i:'d_valle',f:['Pueblo colonial','Artesanías y pinos']},
+ {n:'Río Plátano',d:'La Mosquitia',i:'d_platano',f:['Reserva de la Biosfera','Guacamaya verde y selva']}];
+const ally=['Hotel','Tour','Restaurante'];
+document.getElementById('places').innerHTML=P.map((p,k)=>`<article class="place" style="--k:${KK[k%6]}"><div class="im"><img src="img/${p.i}.jpg" alt="${p.n} en Honduras Secreta"></div><div class="b"><span class="dep">${p.d}</span><h3>${p.n}</h3><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ally">Aliados: <b>${ally[k%3]} de ejemplo</b> y 2 más</div></div></article>`).join('');
+
+const C=['#cb194e','#1e589d','#41924a','#ec7a0e'];
+const B=P.flatMap((p,k)=>[{n:`${['Posada','Hotel','Cabañas'][k%3]} ${p.n.split(' ')[0]}`,t:'Hotel',d:p.n,a:k%2===0},{n:`Tours ${p.n.split(' ').pop()}`,t:'Tour',d:p.n,a:k%3===0},{n:`Comedor ${['La Abuela','El Puerto','Doña Rosa','El Mirador'][k%4]}`,t:'Restaurante',d:p.n,a:false}]);
+B.push({n:'Transporte Catracho',t:'Transporte',d:'Copán Ruinas',a:true});
+const fD=document.getElementById('fDest'),fT=document.getElementById('fType'),bz=document.getElementById('biz');
+fD.innerHTML='<option value="">Todos los destinos</option>'+P.map(p=>`<option>${p.n}</option>`).join('');
+function drawBiz(){const r=B.filter(b=>(!fD.value||b.d===fD.value)&&(!fT.value||b.t===fT.value)).sort((a,b)=>b.a-a.a).slice(0,8);
+ bz.innerHTML=r.length?r.map((b,i)=>`<div class="biz"><div class="ic" style="background:${C[['Hotel','Tour','Restaurante','Transporte'].indexOf(b.t)]}">${b.t[0]}</div><div><b>${b.n}</b>${b.a?'<span class="badge">Aliado</span>':''}<small>${b.t} · ${b.d}</small></div><a class="btn line" href="#contacto">Contactar</a></div>`).join(''):'<p>No hay empresas con esos filtros todavía.</p>'}
+fD.onchange=drawBiz;fT.onchange=drawBiz;drawBiz();
+
+const K=[
+ {n:'Colmillín',i:'hero',d:'Guacamaya roja y guía de la serie. Curioso, divertido y orgulloso de ser catracho.'},
+ {n:'Kevin',i:'p_kevin',d:'El explorador del grupo: linterna, brújula y muchas preguntas.'},
+ {n:'Camila',i:'p_camila',d:'Lee todo y siempre sabe el dato histórico exacto.'},
+ {n:'Lucía',i:'p_lucia',d:'La más pequeña y la más valiente, aunque a veces se asusta.'},
+ {n:'Dulce y Moski',i:'p_dulce',d:'Una niña de La Mosquitia y su amigo, un jaguar con manchas de jade.'},
+ {n:'Apawsa',i:'p_apawsa',d:'Guacamaya verde del Río Plátano que enseña palabras en misquito.'},
+ {n:'Don Amapo',i:'p_amapo',d:'El volcán de Amapala, sabio y cuentacuentos.'},
+ {n:'Don Billetón',i:'p_billeton',d:'El villano cómico de la película, que al final aprende a cuidar Honduras.'}];
+document.getElementById('chars').innerHTML=K.map((c,j)=>`<article style="--k:${KK[(j+2)%6]}"><img src="img/${c.i}.jpg" alt="${c.n}"><div class="t"><h3>${c.n}</h3><p>${c.d}</p></div></article>`).join('');
+
+const R=[
+ {n:'Peluche de Colmillín',i:'hero',c:'var(--m)'},
+ {n:'Libro de aventuras para colorear',i:'p_kevin',c:'var(--c)'},
+ {n:'Stickers de los personajes',i:'p_dulce',c:'var(--g)'},
+ {n:'Camiseta Honduras es más de lo que imaginas',i:'p_camila',c:'var(--y)'}];
+document.getElementById('prods').innerHTML=R.map(p=>`<article class="prod" style="--k:${p.c}"><div class="art"><img src="img/${p.i}.jpg" alt=""></div><h3>${p.n}</h3><span class="p">Próximamente</span><a class="btn line" href="#contacto">Avísame</a></article>`).join('');
+
+document.getElementById('chips').innerHTML=['Copán','Roatán','Omoa','Lago de Yojoa','La Mosquitia','Amapala'].map((c,j)=>`<span style="background:${KK[j]}">${c}</span>`).join('');
+const form=document.getElementById('form');
+form.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

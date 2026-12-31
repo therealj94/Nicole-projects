@@ -1,0 +1,69 @@
+/* Honduras Secreta · Tour guiado por Colmillín */
+#tour{position:fixed;inset:0;z-index:90;display:none;height:100vh;height:100dvh;font-family:Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;cursor:pointer;
+ --tr-top:env(safe-area-inset-top,0px);--tr-bot:env(safe-area-inset-bottom,0px)}
+#tour.on{display:block;animation:trIn .35s ease both}
+#tour.out{animation:trOut .38s ease both;pointer-events:none}
+body.tourOn{overflow:hidden}
+body.tourOn .fab .bub{display:none!important}
+
+/* foco: un hueco con una sombra enorme que oscurece el resto */
+.tr-hole{position:absolute;left:50%;top:40%;width:0;height:0;border-radius:20px;pointer-events:none;
+ box-shadow:0 0 0 3px #ffd23f,0 0 26px 6px #ffd23f88,0 0 0 200vmax rgba(8,12,34,.74);
+ transition:left .5s cubic-bezier(.6,.05,.2,1),top .5s cubic-bezier(.6,.05,.2,1),width .5s cubic-bezier(.6,.05,.2,1),height .5s cubic-bezier(.6,.05,.2,1),border-radius .5s,box-shadow .4s}
+.tr-hole.none{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent,0 0 0 200vmax rgba(8,12,34,.8)}
+.tr-pulse{position:absolute;inset:-6px;border-radius:inherit;border:3px solid #ffd23f;opacity:0;animation:trPulse 1.8s ease-out infinite}
+.tr-hole.none .tr-pulse{display:none}
+
+/* tarjeta con Colmillín y su burbuja */
+.tr-card{position:absolute;left:50%;width:min(calc(100vw - 24px),440px);transform:translateX(-50%);display:flex;align-items:flex-end;gap:4px;cursor:default;
+ transition:top .5s cubic-bezier(.6,.05,.2,1),opacity .25s,transform .35s cubic-bezier(.3,1.4,.5,1)}
+.tr-safe{position:absolute;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tr-card.swap{opacity:0;transform:translateX(-50%) translateY(10px) scale(.96)}
+.tr-col{position:relative;flex:0 0 auto;width:104px;height:118px;margin-right:-14px;z-index:2}
+.tr-glow{position:absolute;left:50%;bottom:6px;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle,#ffd23faa,#ffd23f00 68%);animation:trGlow 2.4s ease-in-out infinite}
+.tr-spr{position:absolute;left:0;bottom:0;width:104px;height:118px;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 8px 10px #0007);transform-origin:50% 100%;cursor:pointer;animation:trBob 2.6s ease-in-out infinite}
+.tr-spr.hop{animation:trHop .55s cubic-bezier(.3,1.6,.5,1),trBob 2.6s ease-in-out .55s infinite}
+.tr-card.talking .tr-spr{animation:trTalk .32s ease-in-out infinite}
+.tr-wave{position:absolute;right:2px;top:10px;display:flex;gap:3px;align-items:flex-end;height:18px;opacity:0;transition:opacity .2s}
+.tr-wave i{width:4px;height:30%;border-radius:2px;background:#ffd23f;box-shadow:0 0 6px #ffd23f}
+.tr-card.talking .tr-wave{opacity:1}
+.tr-card.talking .tr-wave i{animation:trEq .5s ease-in-out infinite alternate}
+.tr-card.talking .tr-wave i:nth-child(2){animation-delay:.15s}.tr-card.talking .tr-wave i:nth-child(3){animation-delay:.3s}
+
+.tr-bub{position:relative;flex:1 1 auto;min-width:0;background:#fff;color:#1d2340;border-radius:22px;padding:12px 14px 12px 22px;
+ box-shadow:0 14px 40px #0008,0 0 0 3px #ffd23f inset;margin-bottom:8px}
+.tr-bub::before{content:"";position:absolute;left:-7px;bottom:24px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-left:3px solid #ffd23f;border-bottom:3px solid #ffd23f;border-radius:0 0 0 4px}
+.tr-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.tr-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#e63b2e}
+.tr-mute,.tr-skip{border:0;background:#eef1fb;color:#3b4270;font:inherit;font-weight:800;font-size:12px;border-radius:999px;padding:6px 10px;cursor:pointer;min-height:30px}
+.tr-mute{width:34px;padding:0;font-size:15px}
+.tr-skip[hidden]{display:none}
+.tr-txt{margin:0 0 10px;font-size:15.5px;line-height:1.38;font-weight:700;min-height:3.9em}
+.tr-bot{display:flex;align-items:center;gap:10px}
+.tr-dots{flex:1;min-width:0;display:flex;gap:4px;flex-wrap:nowrap;align-items:center}
+.tr-dots i{flex:0 0 auto;width:6px;height:6px;border-radius:3px;background:#d5daee;transition:width .3s,background .3s}
+.tr-dots i.past{background:#f7a823}
+.tr-dots i.on{width:16px;background:linear-gradient(90deg,#e63b2e,#f7a823)}
+.tr-next{border:0;border-radius:999px;padding:10px 18px;min-height:42px;font:inherit;font-weight:900;font-size:15px;color:#fff;cursor:pointer;white-space:nowrap;
+ background:linear-gradient(135deg,#e63b2e,#f7a823);box-shadow:0 6px 16px #e63b2e66;transition:transform .15s}
+.tr-next:active{transform:scale(.94)}
+.tr-next:focus-visible,.tr-mute:focus-visible,.tr-skip:focus-visible{outline:3px solid #1fa3d6;outline-offset:2px}
+
+@media(min-width:900px){.tr-card{width:470px}.tr-txt{font-size:16.5px}.tr-col,.tr-spr{width:120px;height:136px}}
+@media(max-width:360px){.tr-col,.tr-spr{width:84px;height:96px}.tr-txt{font-size:14.5px}}
+@media(max-width:400px){.tr-n{letter-spacing:.3px}.tr-skip{padding:6px 9px}}
+
+@keyframes trIn{from{opacity:0}to{opacity:1}}
+@keyframes trOut{to{opacity:0}}
+@keyframes trPulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
+@keyframes trGlow{50%{transform:scale(1.15);opacity:.7}}
+@keyframes trBob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes trHop{0%{transform:scale(.4) translateY(30px);opacity:0}60%{transform:scale(1.1) translateY(-8px);opacity:1}100%{transform:none}}
+@keyframes trTalk{0%,100%{transform:scale(1,1) rotate(0)}50%{transform:scale(1.03,.97) rotate(1.5deg)}}
+@keyframes trEq{from{height:20%}to{height:100%}}
+
+@media(prefers-reduced-motion:reduce){
+ #tour.on,#tour.out,.tr-pulse,.tr-glow,.tr-spr,.tr-spr.hop,.tr-card.talking .tr-spr,.tr-card.talking .tr-wave i{animation:none!important}
+ .tr-hole,.tr-card{transition:none!important}
+ .tr-card.swap{transform:translateX(-50%)}
+}

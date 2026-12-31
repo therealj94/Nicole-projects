@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel admin · Honduras Secreta</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="preload" href="fonts/nunito-latin-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+.viz-root{color-scheme:light;--surface-1:#ffffff;--bg:#f4f6fc;--text-primary:#14204a;--text-secondary:#5b6583;--grid:#e8ebf3;
+--series-1:#257de0;--series-2:#f47230;--good:#008a17;--critical:#ec4647;
+--rb:linear-gradient(90deg,#41924a,#2a9fd8,#1e589d,#8a3fa8,#cb194e,#ec7a0e,#f4b10e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:15px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0}
+h2{font-size:20px;margin-bottom:12px}
+button,input,select{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ec7a0e;outline-offset:2px}
+.stripes{height:6px;background:var(--rb);-webkit-mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px);mask:repeating-linear-gradient(#000 0 2px,transparent 2px 4px)}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:0;font-weight:900;cursor:pointer;background:#fff;box-shadow:inset 0 0 0 2px var(--grid);text-decoration:none}
+.btn.pri{background:linear-gradient(135deg,#2a9fd8,#1e589d);color:#fff;box-shadow:none}
+.btn:disabled{opacity:.5}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{background:#fff;border-radius:26px;padding:28px;width:min(420px,100%);box-shadow:0 20px 50px #14204a1f}
+#login img{width:240px;margin:0 auto 14px;display:block}
+#login label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.pw{position:relative;display:block}.pw input{padding-right:54px!important}.pw .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer;border-radius:12px}.pw .eye:focus-visible{outline:3px solid #2a9fd8}
+#login input{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--grid);padding:0 14px}
+.err{color:var(--critical);font-weight:800;min-height:22px;margin:8px 0}
+/* panel */
+#app{display:none}
+header{position:sticky;top:0;z-index:5;background:#ffffffe6;backdrop-filter:blur(12px)}
+header .in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(3vw,14px)}
+header img{height:46px}
+header h1{font-size:20px;margin-right:auto}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer;color:var(--text-secondary)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--text-primary);box-shadow:0 2px 6px #0001}
+nav.tabs{display:flex;gap:4px;padding:0 max(3vw,14px);overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:10px 14px;font-weight:900;color:var(--text-secondary);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--text-primary);border-color:#cb194e}
+main{padding:18px max(3vw,14px) 60px;max-width:1400px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 14px #14204a0d;border-top:4px solid var(--k,#2a9fd8)}
+.kpi .l{font-size:13px;color:var(--text-secondary);font-weight:800}
+.kpi .v{font:800 30px/1.1 "Baloo 2";font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--text-secondary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 4px 14px #14204a0d}
+.card.wide{grid-column:1/-1}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--text-secondary);margin:-4px 0 6px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:Nunito}
+.tip{position:absolute;pointer-events:none;background:var(--text-primary);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.4;white-space:nowrap;opacity:0;transform:translate(-50%,-110%);transition:opacity .12s;z-index:3}
+.tip.on{opacity:1}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(90px,38%) 1fr auto;gap:10px;align-items:center;font-size:14px;position:relative}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:14px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--series-1);border-radius:0 4px 4px 0}
+.bar b{font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--grid);vertical-align:middle}
+th{font-size:12px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:900;background:var(--bg)}
+.pill.g{background:#e3f3e5;color:#0b6a1a}.pill.r{background:#fde8e8;color:#b3262a}
+.empty{color:var(--text-secondary);padding:20px;text-align:center}
+.feed li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.feed ul{list-style:none;margin:0;padding:0}
+.feed time{color:var(--text-secondary);font-size:12px;min-width:70px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.row input,#tEps input:not([type=checkbox]){min-height:40px;border-radius:999px;border:2px solid var(--grid);padding:0 16px;flex:1 1 220px}
+#tEps input:not([type=checkbox]){padding:0 10px;border-radius:10px;flex:none}
+.note{font-size:12px;color:var(--text-secondary)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+dialog{border:0;border-radius:24px;padding:22px;width:min(640px,94vw);box-shadow:0 30px 80px #14204a55;color:var(--text-primary)}
+dialog::backdrop{background:#0b1230aa;backdrop-filter:blur(4px)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}
+.dgrid label{font-weight:800;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.dgrid label.full{grid-column:1/-1}
+.dgrid input:not([type=checkbox]),.dgrid select,.dgrid textarea,.sel{min-height:42px;border-radius:12px;border:2px solid var(--grid);padding:6px 12px;font:inherit;background:#fff}
+.dgrid textarea{min-height:76px;resize:vertical}
+.dgrid .chk{flex-direction:row;align-items:center;gap:8px}
+.dgrid .tagsel{display:flex;flex-wrap:wrap;gap:6px}.dgrid .tagsel label{flex-direction:row;gap:4px;font-weight:700;background:var(--bg);border-radius:999px;padding:5px 10px}
+.thumb{width:64px;height:44px;border-radius:10px;object-fit:cover;background:var(--bg)}
+.imgrow{display:flex;gap:10px;align-items:center}.imgrow img{width:96px;height:64px;border-radius:12px;object-fit:cover;background:var(--bg)}
+.qrbox{text-align:center;padding:8px}.qrbox canvas{width:min(320px,70vw);height:auto;image-rendering:pixelated}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+@media(min-width:701px){#uDlg{width:min(760px,96vw)}}
+.uh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.uh img{width:64px;height:64px;border-radius:50%;object-fit:cover}.uh h2{margin:0;font-size:22px}
+.uk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.ul{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}.ul li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--grid);font-size:14px}
+.ul li span{color:var(--text-secondary)}
+.usec{margin-top:14px}.usec h3{font-size:15px;margin:0 0 6px}
+.danger{border:2px solid #f3c2c2;border-radius:16px;padding:12px;margin-top:16px;background:#fff7f7}
+.give{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.give input{width:110px;min-height:42px;border-radius:12px;border:2px solid var(--grid);padding:0 12px}
+/* ===== vista de teléfono ===== */
+nav.tabs{scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:none;scroll-snap-align:start}
+@media(max-width:700px){
+ header .in{gap:8px;padding:8px 12px}
+ header img{height:34px}
+ header h1{font-size:16px;line-height:1.15;flex:1 1 auto}
+ .filters{width:100%;flex-wrap:wrap;gap:6px}
+ .seg{flex:1 1 100%;justify-content:space-between}.seg button{flex:1;padding:7px 4px;font-size:14px}
+ .filters .btn{flex:none;min-height:38px;padding:0 12px;font-size:14px}
+ nav.tabs{padding:0 8px;position:relative}
+ nav.tabs button{padding:10px 12px;font-size:15px}
+ main{padding:12px 10px 50px}
+ .kpis{grid-template-columns:1fr 1fr;gap:8px}
+ .kpi{padding:10px 12px;border-radius:16px}.kpi .l{font-size:12px}.kpi .v{font-size:24px}.kpi .s{font-size:11px}
+ .card{padding:12px;border-radius:16px}
+ .card h2{font-size:17px}
+ .row{gap:6px}.row .btn{min-height:40px}
+ .bar{grid-template-columns:minmax(70px,40%) 1fr auto;font-size:13px;gap:6px}
+ /* tablas como tarjetas */
+ .tw table,.tw tbody,.tw tr,.tw td{display:block;width:100%}
+ .tw thead{display:none}
+ .tw tr{background:#fff;border:1px solid var(--grid);border-radius:14px;padding:8px 10px;margin-bottom:8px}
+ .tw td{border:0;padding:4px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;font-size:14px;overflow-wrap:anywhere}
+ .tw td.n{text-align:right}
+ .tw td[data-l]::before{content:attr(data-l);font-size:11px;font-weight:900;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.03em;text-align:left;flex:none;max-width:45%}
+ .tw td:not([data-l]),.tw td[data-l=""]{justify-content:flex-end}
+ .tw td[data-l=""]::before{content:none}
+ .tw td .thumb{width:100%;height:120px}
+ .tw td.empty{display:block;text-align:center}
+ .tw td input:not([type=checkbox]),.tw td select{max-width:60%}
+ dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:16px}
+ .imgrow{flex-wrap:wrap}
+}
+
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:12px 0}
+.ph{border:1px solid var(--grid);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ph .im{aspect-ratio:4/3;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--text-secondary);font-size:13px;cursor:zoom-in}
+.ph .tx{padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:2px}.ph .tx span{color:var(--text-secondary);font-size:12.5px}
+.ph .ac{display:flex;gap:6px;padding:0 10px 10px;flex-wrap:wrap}.ph .ac .btn{flex:1;min-height:38px;padding:0 10px;font-size:14px;justify-content:center}
+.btn.ok{background:#e3f3e5;color:#0b6a1a;box-shadow:none}.btn.no{background:#fde8e8;color:#b3262a;box-shadow:none}
+.pi-in{width:86px;min-height:36px;border-radius:10px;border:2px solid var(--grid);padding:0 8px}
+
+.fot-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:12px}
+.fot{border:1px solid var(--grid);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.fot .im{aspect-ratio:4/3;background:#111 center/contain no-repeat;cursor:zoom-in;display:grid;place-items:center;color:#fff;font-size:13px}
+.fot .tx{padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:3px}.fot .tx span{color:var(--text-secondary);font-size:12.5px}
+.fot .ac{display:flex;gap:6px;padding:0 10px 12px;flex-wrap:wrap}.fot .ac .btn{flex:1;min-height:40px;justify-content:center}
+.fot .perm{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:800}
+.fot-f .fot-ck{flex-direction:row;align-items:center;gap:8px;align-self:center}.fot-f .fot-ck input,.fot .perm input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.fot-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;align-items:end}.fot-f label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:800}
+#phZoom{padding:0;border:0;background:#000;max-width:96vw;max-height:92vh}#phZoom img{display:block;max-width:96vw;max-height:92vh}
+
+/* solicitudes de aliados */
+.alh{display:flex;gap:14px;align-items:center;margin-bottom:10px;flex-wrap:wrap}.alh h2{margin:0;font-size:24px}
+.alg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.alg figure{margin:0;border:1px solid var(--grid);border-radius:14px;overflow:hidden;background:#fff}
+.alg .im{aspect-ratio:4/3;background:var(--bg) center/cover no-repeat;display:grid;place-items:center;color:var(--text-secondary);font-size:13px;cursor:zoom-in}
+.alg figcaption{padding:6px 8px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.alg figcaption a{font-weight:900}
+.ald{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:4px 12px;font-size:14px;margin:8px 0}
+.ald dt{color:var(--text-secondary);font-weight:800}.ald dd{margin:0;overflow-wrap:anywhere}
+.pill.y{background:#fff3d6;color:#8a5a00}.pill.b{background:#e3effd;color:#1e589d}
+.free{display:inline-block;background:#e3f3e5;color:#0b6a1a;border-radius:12px;padding:4px 10px;font-weight:900}
+/* tómbola del Giveaway */
+#gvT{position:fixed;inset:0;z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;text-align:center;padding:20px;
+ background:radial-gradient(circle at 50% 35%,#18b6a2 0%,#0a5f7a 55%,#06283a 100%)}
+#gvT.on{display:flex}
+#gvT h3{margin:0;font-size:clamp(20px,4vw,34px);letter-spacing:.04em}
+#gvT .drum{position:relative;width:min(560px,92vw);height:clamp(110px,22vw,170px);border-radius:28px;background:#0008;box-shadow:inset 0 0 0 6px #f7a823,0 20px 60px #0008;display:grid;place-items:center;overflow:hidden}
+#gvT .drum::before,#gvT .drum::after{content:"";position:absolute;left:0;right:0;height:30%;z-index:1;pointer-events:none}
+#gvT .drum::before{top:0;background:linear-gradient(#000a,transparent)}#gvT .drum::after{bottom:0;background:linear-gradient(transparent,#000a)}
+#gvT .num{font:900 clamp(34px,9vw,84px)/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;white-space:nowrap;text-shadow:0 4px 18px #000a}
+#gvT .num.win{color:#ffd35a;animation:gvPop .6s ease-out}
+#gvT .who{min-height:2.6em;font-size:clamp(16px,3vw,24px);font-weight:900}
+#gvT .subs{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#gvT .subs div{background:#fff2;border-radius:16px;padding:10px 16px;font-weight:800}
+#gvT .subs b{display:block;font:900 22px ui-monospace,Menlo,monospace;color:#bff3ea}
+#gvT .tot{opacity:.85;font-weight:800}
+#gvT .x{position:absolute;top:14px;right:14px;color:#14204a}
+@keyframes gvPop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+</style>
+</head>
+<body class="viz-root">
+
+<section id="login">
+ <div class="card">
+  <img src="img/logo.png" alt="Honduras Secreta">
+  <h2 style="text-align:center">Panel de administración</h2>
+  <form id="fLogin">
+   <label for="lm">Correo</label><input id="lm" type="email" autocomplete="email" required>
+   <label for="lp">Contraseña</label><input id="lp" type="password" autocomplete="current-password" required>
+   <div class="err" id="lErr" role="alert"></div>
+   <button class="btn pri" style="width:100%;justify-content:center" id="lGo">Entrar</button>
+  </form>
+  <p class="note" style="margin-top:12px">Usa la misma cuenta de la app. Solo entran las cuentas marcadas como administrador.</p>
+  <p style="text-align:center;margin:8px 0 0"><a href="./" class="note">← Volver a la app</a></p>
+ </div>
+</section>
+
+<div id="app">
+ <header>
+  <div class="in">
+   <img src="img/logo.png" alt="Honduras Secreta">
+   <h1>Panel de administración</h1>
+   <div class="filters">
+    <div class="seg" id="range" role="group" aria-label="Periodo">
+     <button data-d="1" aria-pressed="false">Hoy</button><button data-d="7" aria-pressed="false">7 días</button><button data-d="30" aria-pressed="true">30 días</button><button data-d="90" aria-pressed="false">90 días</button><button data-d="365" aria-pressed="false">1 año</button>
+    </div>
+    <button class="btn" id="refresh" title="Actualizar">↻ Actualizar</button>
+    <a class="btn" href="./">App</a>
+    <button class="btn" id="out">Salir</button>
+   </div>
+  </div>
+  <nav class="tabs" role="tablist">
+   <button role="tab" data-t="res" aria-selected="true">Resumen</button>
+   <button role="tab" data-t="aud" aria-selected="false">Audiencia</button>
+   <button role="tab" data-t="con" aria-selected="false">Contenido y clics</button>
+   <button role="tab" data-t="lug" aria-selected="false">Lugares y empresas</button>
+   <button role="tab" data-t="ali" aria-selected="false">🤝 Solicitudes de aliados <span class="pill r" id="aliBadge" hidden></span></button>
+   <button role="tab" data-t="vid" aria-selected="false">Videos y minutos</button>
+   <button role="tab" data-t="shp" aria-selected="false">Tienda y novedades</button>
+   <button role="tab" data-t="usr" aria-selected="false">Usuarios</button>
+   <button role="tab" data-t="pet" aria-selected="false">🦜 Colmillín <span class="pill r" id="petBadge" hidden></span></button>
+   <button role="tab" data-t="lvl" aria-selected="false">🏆 Niveles y premios <span class="pill r" id="lvlBadge" hidden></span></button>
+   <button role="tab" data-t="games" aria-selected="false">🎮 Juegos</button>
+   <button role="tab" data-t="cacao" aria-selected="false">🍫 Tokens y cacao <span class="pill r" id="ccBadge" hidden></span></button>
+   <button role="tab" data-t="fot" aria-selected="false">📸 Fotos de usuarios <span class="pill r" id="fotBadge" hidden></span></button>
+   <button role="tab" data-t="cup" aria-selected="false">Cupones</button>
+   <button role="tab" data-t="act" aria-selected="false">Actividad en vivo</button>
+  </nav>
+  <div class="stripes"></div>
+ </header>
+
+ <main>
+  <section class="view on" id="v-res">
+   <div class="kpis" id="kpis"></div>
+   <div class="grid">
+    <div class="card wide"><h2>Visitantes y visitas por día</h2>
+     <div class="legend"><span><i style="background:var(--series-1)"></i>Visitantes únicos</span><span><i style="background:var(--series-2)"></i>Visitas</span></div>
+     <div class="chart" id="cDaily"></div></div>
+    <div class="card"><h2>Registros y episodios terminados por día</h2>
+     <div class="legend"><span><i style="background:var(--series-1)"></i>Cuentas nuevas</span><span><i style="background:var(--series-2)"></i>Episodios terminados</span></div>
+     <div class="chart" id="cDaily2"></div></div>
+    <div class="card"><h2>Países (visitantes)</h2><div class="bars" id="bCountry"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-aud">
+   <div class="grid">
+    <div class="card wide"><h2>Países</h2><div class="tw"><table id="tCountry"></table></div></div>
+    <div class="card"><h2>Dispositivo</h2><div class="bars" id="bDev"></div></div>
+    <div class="card"><h2>Sistema</h2><div class="bars" id="bOs"></div></div>
+    <div class="card"><h2>Navegador</h2><div class="bars" id="bBr"></div></div>
+    <div class="card"><h2>De dónde llegan</h2><div class="bars" id="bRef"></div></div>
+    <div class="card wide"><h2>Hora del día (hora de Honduras)</h2><div class="chart" id="cHours"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-con">
+   <div class="grid">
+    <div class="card wide"><h2>Episodios</h2><div class="tw"><table id="tEp"></table></div></div>
+    <div class="card"><h2>Acciones en la app</h2><div class="bars" id="bAct"></div></div>
+    <div class="card"><h2>Operadores contactados</h2><div class="bars" id="bOpC"></div></div>
+    <div class="card"><h2>Operadores guardados</h2><div class="bars" id="bOpS"></div></div>
+    <div class="card"><h2>Destinos elegidos</h2><div class="bars" id="bDest"></div></div>
+    <div class="card"><h2>Secciones visitadas</h2><div class="bars" id="bTab"></div></div>
+    <div class="card"><h2>Búsquedas</h2><div class="bars" id="bSearch"></div></div>
+    <div class="card"><h2>Productos más pedidos</h2><div class="bars" id="bProd"></div></div>
+    <div class="card"><h2>Recompensas canjeadas</h2><div class="bars" id="bRew"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-lug">
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Empresas y aliados</h2><div class="row" style="margin:0"><select id="oF" aria-label="Filtrar por lugar" class="sel"></select><button class="btn pri" id="addOp">+ Agregar empresa</button></div></div>
+     <div class="tw"><table id="tOps"></table></div>
+     <p class="note">Aliado = aparece primero y puede dar sellos del Pasaporte Secreto. Imprime su QR y pégalo en el local: el turista lo escanea y gana tokens. Contactos = toques en WhatsApp, Instagram, web o llamar.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Lugares</h2><button class="btn pri" id="addPl">+ Agregar lugar</button></div>
+     <div class="tw"><table id="tPls"></table></div></div>
+    <div class="card wide"><h2>Solicitudes de negocios</h2><div class="tw"><table id="tLeads"></table></div></div>
+    <div class="card wide"><h2>Lo que le preguntan a Colmillín</h2><div class="bars" id="bChat"></div><p class="note">Mensajes escritos en el chat en el periodo elegido. Sirve para saber qué lugares y empresas agregar.</p></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-ali">
+   <div class="kpis" id="aliK"></div>
+   <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Solicitudes de aliados</h2>
+    <div class="row" style="margin:0"><select id="aliF" class="sel" aria-label="Filtrar por estado"><option value="">Todas</option><option value="nuevo">Nuevas</option><option value="revision">En revisión</option><option value="aprobado">Aprobadas</option><option value="publicado">Publicadas</option><option value="rechazado">Rechazadas</option><option value="subiendo">Fotos incompletas</option><option value="mail">Correo pendiente</option></select>
+    <a class="btn" href="aliados.html" target="_blank" rel="noopener">Ver formulario ↗</a></div></div>
+    <div class="tw"><table id="tAli"></table></div>
+    <p class="note">Llegan desde <b>hondurassecreta.online/aliados.html</b>. Promo: 2 meses gratis para negocios que se unan hasta el 5 de enero de 2027, contados desde que se publican. Planes: mensual USD 20 o anual USD 200. Las fotos originales son privadas: solo las ven las administradoras (enlaces de descarga temporales). "Fotos incompletas" = el negocio no terminó de subir las fotos.</p></div>
+  </section>
+
+  <section class="view" id="v-shp">
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Novedades (campanita de la app)</h2><button class="btn pri" id="addNw">+ Publicar novedad</button></div>
+     <div class="tw"><table id="tNews"></table></div>
+     <p class="note">Cada novedad aparece en la campanita con un punto rojo. Si la persona activó los avisos y abre la app, también le sale una notificación en el teléfono.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Productos de la tienda</h2><button class="btn pri" id="addPr">+ Agregar producto</button></div>
+     <div class="tw"><table id="tProd"></table></div>
+     <p class="note">"En venta" muestra el precio y el botón "Lo quiero", que abre un pedido por WhatsApp con el cupón elegido. "Próximamente" muestra "Avísame".</p></div>
+    <div class="card wide"><h2>Datos de contacto</h2><form id="fSet" class="dgrid" style="margin-top:0">
+     <label>WhatsApp para pedidos<input name="whatsapp" inputmode="tel" placeholder="504 9999-9999"></label>
+     <label>Instagram (enlace https://…)<input name="instagram" placeholder="https://www.instagram.com/…"></label><label>TikTok (enlace https://…)<input name="tiktok" placeholder="https://www.tiktok.com/@…"></label>
+     <label>Facebook (enlace)<input name="facebook"></label><label>YouTube (enlace)<input name="youtube"></label><label>Correo<input name="email" type="email"></label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Guardar datos</button><span class="note" id="setMsg" role="status"></span></div></form></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-vid">
+   <div class="kpis" id="vk"></div>
+   <div class="grid">
+    <div class="card wide"><h2>Minutos vistos por episodio</h2><div class="tw"><table id="tWatch"></table></div>
+     <p class="note">Minutos: tiempo real de reproducción dentro de la app (visitantes y usuarios). Promedio: minutos ÷ personas que lo vieron.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">¿Hasta qué minuto llegan?</h2>
+     <select id="dEp" aria-label="Episodio" style="min-height:42px;border-radius:999px;border:2px solid var(--grid);padding:0 14px"></select></div>
+     <div class="chart" id="cDrop"></div><p class="note">Porcentaje de personas que siguen viendo en cada minuto. Donde la barra baja de golpe es donde más gente deja el video.</p></div>
+    <div class="card wide"><h2>Enlaces de YouTube</h2>
+     <p class="note" style="margin-top:-6px">Pega el enlace del video y su duración (por ejemplo 2:35). Sin enlace, el episodio sale como "Muy pronto" en la app. Activa "Permitir inserción" en YouTube.</p>
+     <div class="tw"><table id="tEps"></table></div>
+     <div class="row" style="margin-top:12px"><button class="btn" id="addEp">+ Agregar episodio nuevo</button><span class="note" id="epMsg" role="status"></span></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-usr">
+   <div class="card">
+    <div class="row"><input id="uq" type="search" placeholder="Buscar por nombre, correo o país" aria-label="Buscar usuarios"><button class="btn" id="uCsv">⬇ Exportar CSV</button></div>
+    <div class="tw"><table id="tUsr"></table></div>
+    <p class="note" style="margin-top:10px">Los correos son datos personales: no los compartas fuera del equipo.</p>
+   </div>
+  </section>
+
+  <section class="view" id="v-pet">
+   <div class="kpis" id="petK"></div>
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Fotos y capturas por revisar</h2>
+     <select id="phSt" class="sel" aria-label="Estado"><option value="pending">En revisión</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option><option value="all">Todas</option></select></div>
+     <div class="phg" id="phList"></div>
+     <p class="note">Las fotos son privadas: solo las ven su dueño y las administradoras. Al aprobar se suman los tokens de la misión. Rechaza cualquier foto con personas o caras. Puedes borrar la foto después de revisarla.</p></div>
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Misiones</h2><button class="btn pri" id="addMs">+ Nueva misión</button></div>
+     <div class="tw"><table id="tMs"></table></div>
+     <p class="note">Las capturas de redes y las fotos se aprueban arriba. Los enlaces de Instagram, TikTok, Facebook y YouTube se cambian en la pestaña Tienda → Datos de contacto; si un enlace está vacío, su misión no aparece. "Invita a un amigo": sus tokens son lo que gana quien invita.</p>
+     <p class="note">Cada día la app muestra las misiones "siempre", 3 diarias y 2 semanales que van rotando. Tipos: foto (la revisas tú), episode (terminar episodios), minutes (minutos vistos), stamp (sellos del pasaporte), care (cuidados distintos), feed (darle de comer), box (abrir cajas).</p></div>
+    <div class="card wide"><h2>Amigos invitados</h2><div class="tw"><table id="tRef"></table></div>
+     <p class="note">Cada fila es una cuenta nueva que entró con el código de otra persona. El código solo sirve en cuentas nuevas con el correo confirmado, una vez por persona y con tope por mes y en total.</p></div>
+    <div class="card wide"><h2>Tienda de Colmillín (precios y caja)</h2><div class="tw"><table id="tPi"></table></div>
+     <p class="note">"Tienda" lo muestra a la venta; "Caja" permite que salga en la caja misteriosa según su rareza. Los cambios se guardan al salir de cada casilla.</p></div>
+    <div class="card"><h2>Tokens, caja y avisos</h2><form id="fPet" class="dgrid" style="margin-top:0">
+     <label>Tokens por cuidado<input name="pet_care_pts" type="number" min="0" max="10"></label>
+     <label>Tope diario por cuidados<input name="pet_care_cap" type="number" min="0" max="50"></label>
+     <label>Bono máximo de racha<input name="pet_streak_bonus_max" type="number" min="0" max="10"></label>
+     <label>Premios del calendario (7 días)<input name="login_rewards" placeholder="1,1,2,2,3,3,8"></label>
+     <label>Precio de la caja<input name="box_cost" type="number" min="1" max="1000"></label>
+     <label>Cajas máximas por día<input name="box_daily_max" type="number" min="0" max="20"></label>
+     <label>Racha para caja gratis (días)<input name="box_free_streak" type="number" min="1" max="60"></label>
+     <label>Avisos máximos por día<input name="push_max_day" type="number" min="0" max="3"></label>
+     <label>Fotos o capturas por día<input name="mission_photo_day" type="number" min="1" max="20"></label>
+     <label>Tokens para el amigo invitado<input name="ref_coins_friend" type="number" min="0" max="100"></label>
+     <label>Amigos por mes (máximo)<input name="ref_max_month" type="number" min="0" max="50"></label>
+     <label>Amigos en total (máximo)<input name="ref_max_total" type="number" min="0" max="500"></label>
+     <label>Días para usar un código<input name="ref_days" type="number" min="1" max="60"></label>
+     <label class="chk full"><input type="checkbox" name="push_missions_on"> Aviso de las 7 p. m. "Te faltan N misiones hoy"</label>
+     <label class="full">Probabilidades de la caja (%)<input name="box_odds" placeholder='{"comun":70,"raro":22,"epico":7,"legendario":1}'></label>
+     <label class="full">Tokens por repetido<input name="box_dup" placeholder='{"comun":3,"raro":8,"epico":20,"legendario":60}'></label>
+     <label class="chk full"><input type="checkbox" name="push_on"> Avisos automáticos encendidos</label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Guardar</button><span class="note" id="petMsg" role="status"></span></div></form></div>
+    <div class="card"><h2>Enviar un aviso a todos</h2><form id="fPush" class="dgrid" style="margin-top:0">
+     <label class="full">Título<input name="title" maxlength="80" required placeholder="¡Colmillín estrenó sombrero! 🎩"></label>
+     <label class="full">Mensaje<input name="body" maxlength="160" placeholder="Entra a verlo y gana una caja"></label>
+     <label class="full">Abre<select name="url"><option value="./#colmillin">Mi Colmillín</option><option value="./#episodios">Episodios</option><option value="./#puntos">Premios</option><option value="./#tienda">Tienda</option><option value="./">Inicio</option></select></label>
+     <div class="row" style="grid-column:1/-1;margin:4px 0 0"><button class="btn pri">Enviar aviso</button><span class="note" id="pushMsg" role="status"></span></div>
+     <p class="note full" style="grid-column:1/-1">Llega solo a quienes activaron los avisos de Colmillín. Úsalo con medida (máximo uno al día).</p></form></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-lvl">
+   <div class="kpis" id="lvK"></div>
+   <div class="card wide" id="gvCard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🏝️ Sorteo del Giveaway de Roatán</h2><button class="btn" id="gvLoad" type="button">↻ Actualizar</button></div>
+    <div id="gvBox"><div class="empty">Abre esta pestaña para cargar los boletos.</div></div>
+    <p class="note">Cada boleto tiene un número único al azar (HS-123456). Solo participan los boletos metidos en el Giveaway (nivel, misiones, juegos y cacao) y los de referidos, que entran solos. El servidor elige con aleatoriedad segura 1 ganador y 2 suplentes (personas distintas); cada boleto vale lo mismo. Solo se puede sortear después del cierre (29 de enero, 11:59 p. m. hora de Honduras). El resultado queda guardado una vez; repetirlo pide un motivo y queda registrado.</p></div>
+   <div class="grid">
+    <div class="card wide"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Premios de verdad</h2><button class="btn pri" id="addPz">+ Nuevo premio</button></div>
+     <div class="tw"><table id="tPz"></table></div>
+     <p class="note">Estados: <b>Oculto</b> (no se ve), <b>Próximamente</b> (se ve, sin boletos), <b>Abierto</b> (reciben boletos hasta la fecha límite), <b>Cerrado</b> (listo para sortear), <b>Sorteado</b>, <b>Entregado</b>. Los premios de <b>ejemplo</b> no se pueden sortear: edítalos con el premio real y quita la marca de ejemplo. El sorteo se hace al azar en el servidor; cada boleto es una oportunidad y queda guardada la semilla y la lista para auditarlo. Si gana un menor, el premio lo reclama un adulto (nombre, teléfono y aceptación de bases).</p></div>
+    <div class="card wide"><h2>Niveles (curva, recompensas y nombres)</h2><div class="tw"><table id="tLv"></table></div>
+     <p class="note">La XP se gana sola en el servidor: cada token ganado por cuidar (×5), entrar cada día (×3), sellos (×3), minutos y episodios (×2) y misiones (×2) suma XP, con tope diario. Los cambios se guardan al salir de cada casilla.</p>
+     <form id="fXp" class="row" style="margin-top:8px;gap:8px;flex-wrap:wrap"><label>Tope de XP por día <input name="xp_daily_cap" type="number" min="10" max="2000" style="width:90px"></label><label class="full">Multiplicadores <input name="xp_rates" style="width:330px"></label><button class="btn pri">Guardar</button><span class="note" id="xpMsg"></span></form></div>
+    <div class="card"><h2>Desbloqueos de la tienda por nivel</h2><div class="tw"><table id="tLi"></table></div><p class="note">Nivel mínimo para comprar cada objeto. Quien ya lo tiene lo conserva.</p></div>
+    <div class="card"><h2>Misiones que dan boletos</h2><div class="tw"><table id="tLm"></table></div><p class="note">Boletos extra al cumplir la misión (la misión debe dar al menos 1 token).</p>
+     <h2 style="margin-top:18px">Más XP</h2><div class="tw"><table id="tTop"></table></div></div>
+    <div class="card wide"><h2>Bases del sorteo</h2><form id="fRules"><textarea name="body" id="rulesTx" rows="14" style="width:100%;font:inherit" maxlength="12000"></textarea>
+     <div class="row" style="margin-top:6px"><button class="btn pri">Guardar bases</button><span class="note" id="rulesMsg"></span></div></form>
+     <p class="note">Se muestran en la app con el enlace "Bases del sorteo". Revísalas con asesoría legal antes de publicar premios reales.</p></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-games">
+   <div class="kpis" id="gmK"></div>
+   <div class="grid">
+    <div class="card"><h2>Valores y topes</h2><form id="fGm" class="row" style="flex-direction:column;align-items:stretch;gap:6px"></form>
+     <p class="note">Los tokens de juegos no tienen tope diario: <b>games_daily_coins</b> y <b>games_daily_plays</b> en 0 = sin límite. En cada juego: <b>min_s</b> duración mínima para dar tokens, <b>pps</b> puntaje máximo por segundo (anti-trampa), <b>div</b> puntaje por token, <b>max</b> tokens por partida, <b>medals</b> bronce/plata/oro, <b>ch</b> meta del desafío del día. Aviso push de récord: activa <b>games_push_record</b> después de desplegar push-send.</p></div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Ranking de la semana</h2><button class="btn" id="gmReset">Cerrar semana y reiniciar</button></div>
+     <div id="gmRk"></div><p class="note">Al cerrar la semana, el primer lugar de cada juego gana 1 boleto (respetando el tope semanal) y el ranking semanal vuelve a cero. El récord histórico se conserva.</p></div>
+    <div class="card" id="rutaCard"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🗺️ Ruta Catracha</h2><span class="pill" id="rtOn">…</span></div>
+     <form id="rtF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
+      <label class="row"><input type="checkbox" name="on"> <b>Lanzado (visible para todos)</b></label>
+      <label>Capítulos abiertos<input name="chapters" type="number" min="1" max="99" step="1" required style="width:90px"></label>
+      <label>Tokens por misión nueva<input name="mission" type="number" min="0" max="100" step="1" required style="width:90px"></label>
+      <label>Tokens por estrella extra<input name="star" type="number" min="0" max="100" step="1" required style="width:90px"></label>
+      <label>Cacao por capítulo<input name="cacao" type="number" min="0" max="200" step="1" required style="width:90px"></label>
+      <label>Meta reto fácil<input name="facil" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label>Meta reto medio<input name="medio" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label>Meta reto hardcore<input name="hard" type="number" min="1" max="100000" step="1" required style="width:90px"></label>
+      <label class="row"><input type="checkbox" name="boletos_juego"> Infinito: boleto por medalla de oro y primer lugar semanal</label>
+      <button class="btn pri">Guardar</button></form><p class="note" id="rtMsg"></p>
+     <div id="rtSt"></div>
+     <p class="note">Apagado = solo se ve entrando con <code>?ruta=1</code>. Cada misión y cada estrella paga una sola vez; repetir no paga. En la historia solo puede salir el boleto dorado, con las mismas reglas de los demás juegos.</p></div>
+    <div class="card" id="rcCard"><h2>🏁 La Gran Carrera del Corazón</h2>
+     <div class="row" style="flex-wrap:wrap;gap:8px"><select id="rcM" aria-label="Misión"></select>
+      <select id="rcL" aria-label="Nivel"><option value="explorador">Explorador</option><option value="aventurero">Aventurero</option><option value="leyenda">Leyenda</option></select>
+      <select id="rcP" aria-label="Periodo"><option value="week">Esta semana</option><option value="all">Histórico</option></select></div>
+     <p class="note" id="rcSt"></p><div id="rcDif" style="overflow-x:auto"></div><div id="rcTop" style="overflow-x:auto"></div><div id="rcHid"></div>
+     <h3>Tiempos y metas de este nivel</h3><form id="rcF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"></form>
+     <h3>Cofre, cacao dorado, escondites y piezas</h3><form id="rcG" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end"></form><p class="note" id="rcMsg"></p>
+     <p class="note"><b>Abierta de más</b> = segundos entre el tiempo enviado y el reloj del servidor: unas pausas son normales, mucho es sospechoso. Quitar a alguien del ranking no le borra nada y se puede deshacer. El boleto dorado se ajusta en "Fotos de usuarios".</p></div>
+   </div>
+  </section>
+  <section class="view" id="v-cacao">
+   <div class="kpis" id="ccK"></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Pedidos de premios de cacao</h2><select id="ccOSt"><option value="abiertos">Abiertos</option><option value="entregado">Entregados</option><option value="cancelado">Cancelados</option><option value="todos">Todos</option></select></div>
+    <div id="ccOrd"></div><p class="note">Cancelar devuelve el cacao y el inventario (y quita el boleto extra si era boleto). Los datos de entrega son privados: úsalos solo para enviar el premio.</p></div>
+   <div class="grid">
+    <div class="card"><h2>Premios de verdad (inventario y precio)</h2><div id="ccRw"></div><button class="btn" id="ccRwNew" type="button">+ Premio nuevo</button><p class="note"><b>cost</b> en cacao · <b>stock</b> vacío = sin límite · <b>per_user</b> máximo por persona · <b>cost_lps</b> costo real para el reporte. Precios vigentes: boleto del sorteo de Roatán 3000 (premio top, sale primero: <b>sort</b> 1) · peluche 1500 · llavero 800 · sticker 300.</p></div>
+    <div class="card"><h2>🔄 Cambio de tokens por cacao</h2><form id="tcF" class="row" style="flex-wrap:wrap;gap:10px;align-items:flex-end">
+     <label>Tokens por 1 cacao<input name="rate" type="number" min="1" max="1000" step="1" required style="width:110px"></label>
+     <label>Máximo de cacao por semana y persona<input name="week" type="number" min="0" max="100000" step="1" required style="width:130px"></label>
+     <label class="row"><input type="checkbox" name="on"> Cambio abierto</label>
+     <button class="btn">Guardar</button></form><p class="note" id="tcMsg"></p><div id="tcSt"></div>
+     <p class="note">Una sola dirección: tokens → cacao. <b>0</b> en el máximo semanal = sin límite (no recomendado: un jugador muy bueno podría pedir muchos premios). Por defecto 10 tokens = 1 cacao y 150 cacao por semana (ver <code>cacao_reglas.md</code>). La semana empieza el lunes, hora de Honduras.</p></div>
+    <div class="card"><h2>Configuración (JSON)</h2><form id="ccCfg" style="display:flex;flex-direction:column;gap:6px">
+     <label>Tokens y ¡Cruzá! (niveles p, n, min, t, cap; diario, cambio; rate_min = partidas por minuto; rate_day y mission_max: 0 = sin límite)<textarea name="f" rows="8" style="font:12px monospace"></textarea></label>
+     <label>Modo Reto (day_max: 0 = retos sin límite; cacao_day = tope diario de cacao)<textarea name="r" rows="6" style="font:12px monospace"></textarea></label>
+     <label>Fuentes de cacao<textarea name="c" rows="5" style="font:12px monospace"></textarea></label>
+     <label>Invita amigos<textarea name="ref" rows="4" style="font:12px monospace"></textarea></label>
+     <label class="row"><input type="checkbox" name="on"> Canje de premios de verdad abierto</label>
+     <button class="btn">Guardar configuración</button><p class="note" id="ccMsg"></p></form>
+     <p class="note">p = probabilidad de pasar cada casilla; el multiplicador es (1−edge)/p^k. Revisa <code>cacao_reglas.md</code> antes de cambiar valores: subir t, cap o los bonos acelera los premios físicos.</p></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Partidas (30 días)</h2><div id="ccKind"></div></div>
+    <div class="card"><h2>Cacao por semana</h2><div id="ccWk"></div></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Saldos (top 40)</h2><div id="ccTop"></div>
+     <form id="ccGive" class="row"><input name="nick" placeholder="Apodo exacto" required><select name="cur"><option value="f">tokens</option><option value="c">cacao</option></select><input name="amt" type="number" required style="width:90px" placeholder="±n"><input name="why" placeholder="Motivo"><button class="btn">Ajustar</button></form></div>
+    <div class="card"><h2>Últimas partidas</h2><div id="ccRuns" style="max-height:420px;overflow:auto"></div></div>
+   </div>
+   <div class="grid">
+    <div class="card"><h2>Top invitadores</h2><div id="ccRefTop"></div><p class="note">Válido = entró con el código, no está marcado 🚩 y terminó al menos 1 partida validada. Cada 10 válidos = 1 boleto directo al Giveaway (máximo 6, aparte de los 20). El tope de 2 amigos por semana solo aplica a tokens y cacao.</p></div>
+    <div class="card"><h2>Referidos recientes</h2><div id="ccRefL" style="max-height:420px;overflow:auto"></div><p class="note">🚩 = marcado (mismo teléfono o sospechoso): no recibe premios.</p></div>
+   </div>
+  </section>
+  <section class="view" id="v-fot">
+   <div class="kpis" id="fotK"></div>
+   <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">📸 Honduras en fotos: por revisar</h2><select id="fotSt"><option value="pending">Pendientes</option><option value="approved">Aprobadas</option><option value="rejected">Rechazadas</option></select></div>
+    <div id="fotList" class="fot-list"></div>
+    <p class="note">Aprueba solo fotos de <b>comida hondureña</b> o de <b>lugares de Honduras</b>, <b>sin personas, sin niños y sin datos personales</b> (placas, direcciones, nombres). Cada foto aprobada da 1 sello 📸 y el cacao de abajo; cada 5 sellos el servidor entrega 1 boleto directo al sorteo de Roatán. Las fotos son privadas: solo las ve la persona y la administración. Las rechazadas se pueden borrar para siempre.</p></div>
+   <div class="grid">
+    <div class="card"><h2>📸 Ajustes de fotos</h2><form id="fotF" class="fot-f">
+     <label>Sellos por boleto<input name="per" type="number" min="1" max="50" required></label>
+     <label>Máximo de boletos por fotos<input name="max" type="number" min="0" max="20" required></label>
+     <label>Fotos por día y persona<input name="day" type="number" min="1" max="20" required></label>
+     <label>Cacao por foto aprobada<input name="cacao" type="number" min="0" max="500" required></label>
+     <label class="fot-ck"><input type="checkbox" name="on"> Subir fotos abierto</label></form>
+     <p class="note">Por defecto: 5 sellos = 1 boleto, máximo 4 boletos, 3 fotos por día, 20 cacao por foto.</p></div>
+    <div class="card"><h2>🎟️ Boleto dorado</h2><form id="golF" class="fot-f">
+     <label>1 de cada … partidas validadas<input name="game_n" type="number" min="1" max="100000" required></label>
+     <label>1 de cada … cajas misteriosas<input name="box_n" type="number" min="1" max="100000" required></label>
+     <label>Máximo por día y persona<input name="day" type="number" min="0" max="10" required></label>
+     <label>Máximo en total por persona<input name="max" type="number" min="0" max="20" required></label>
+     <label class="fot-ck"><input type="checkbox" name="on"> Boletos dorados activos</label></form>
+     <p class="note">Por defecto: 1 de cada 120 partidas (Vuelo, Atrapa, Memoria, Trivia, Modo Reto y ¡Cruzá!), 1 de cada 150 cajas, máximo 1 al día y 5 en total. El servidor decide al empezar cada partida si aparece y lo valida al reclamarlo. <b>1</b> = aparece siempre (solo para pruebas).</p>
+     <div id="golSt"></div></div>
+   </div>
+   <div class="card"><div class="row"><button class="btn" id="fotSave" type="button">Guardar ajustes</button><button class="btn" id="fotDef" type="button">Volver a los valores por defecto</button><span class="note" id="fotMsg"></span></div>
+    <p class="note">Los boletos de fotos (máx. 4) y dorados (máx. 5) van aparte del máximo de 20 (nivel, misiones, juegos y cacao) y de los 6 de referidos: máximo total por persona 35. Solo hasta el cierre del Giveaway (29 de enero, 11:59 p. m.).</p></div>
+  </section>
+  <section class="view" id="v-cup">
+   <div class="card">
+    <div class="row"><input id="cq" type="search" placeholder="Buscar código o usuario" aria-label="Buscar cupones"><button class="btn" id="cCsv">⬇ Exportar CSV</button></div>
+    <div class="tw"><table id="tCup"></table></div>
+   </div>
+  </section>
+
+  <section class="view" id="v-act">
+   <div class="card feed"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Últimos 200 eventos</h2><span class="note" id="liveNote">Se actualiza cada 30 segundos</span></div><ul id="feed"></ul></div>
+  </section>
+ </main>
+</div>
+<div class="tip" id="tip"></div>
+<dialog id="dlg"><form method="dialog" id="dForm"><h2 id="dT"></h2><div id="dBody" class="dgrid"></div><div class="err" id="dErr" role="alert"></div>
+ <div class="row" style="justify-content:flex-end;margin:12px 0 0"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="dOk" value="ok">Guardar</button></div></form></dialog>
+<dialog id="uDlg" aria-labelledby="uT"><button class="btn" style="float:right" onclick="this.closest('dialog').close()" aria-label="Cerrar">✕</button><div id="uBody"></div></dialog>
+<dialog id="phZoom" onclick="this.close()"><img alt="Foto de misión"></dialog>
+<dialog id="qrDlg"><div id="qrBox" class="qrbox"></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri" id="qrDl">⬇ Descargar para imprimir</button><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
+
+<div id="gvT" role="dialog" aria-modal="true" aria-label="Tómbola del sorteo"><button class="btn x" type="button" id="gvTX">Cerrar</button>
+ <h3>🏝️ Sorteo de viaje a Roatán · Honduras Secreta</h3><div class="tot" id="gvTT"></div><div class="drum"><div class="num" id="gvTN">HS-000000</div></div>
+ <div class="who" id="gvTW"></div><div class="subs" id="gvTS"></div></div>
+<script src="js/supabase.min.js"></script>
+<script src="js/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const SB=supabase.createClient('https://aicwdhnqlcopllqkcmzk.supabase.co','sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('es-HN');
+const CN=(()=>{try{return new Intl.DisplayNames(['es'],{type:'region'})}catch(e){return null}})();
+const flag=c=>c&&c.length===2&&c!=='??'?String.fromCodePoint(...[...c.toUpperCase()].map(x=>127397+x.charCodeAt(0))):'🌐';
+const cname=c=>!c||c==='??'?'Desconocido':(CN?CN.of(c):c);
+const ACT={product_order:'Pedido por WhatsApp',product_view:'Vio un producto',news_open:'Abrió una novedad',visit:'Visitas',tab:'Cambio de sección',episode_play:'Episodio iniciado',chat_open:'Abrió el chat',chat_msg:'Mensaje al chat',chat_surprise:'Sorpréndeme',itinerary:'Itinerario armado',itinerary_save:'Guardó itinerario',itinerary_share:'Compartió itinerario',stamp:'Sello del pasaporte',lead_open:'Abrió "Quiero ser aliado"',lead_sent:'Envió solicitud',watch_min:'Minuto visto',watch_stop:'Cerró el video',episode_complete:'Episodio terminado',operator_contact:'Contacto a operador',operator_save:'Operador guardado',dest_select:'Destino elegido',search:'Búsqueda',product_notify:'Aviso de producto',notif_optin:'Activó avisos',install:'Instaló la app',signup:'Cuenta creada',login:'Inicio de sesión',logout:'Cierre de sesión',redeem:'Canje de cupón',intro_play:'Vio la intro',intro_skip:'Saltó la intro',pet_open:'Abrió Mi Colmillín',pet_feed:'Colmillín: comer',pet_bath:'Colmillín: baño',pet_sleep:'Colmillín: dormir',pet_wake:'Colmillín: despertar',pet_play:'Colmillín: jugar',pet_pet:'Colmillín: mimos',pet_buy:'Colmillín: compra',pet_box:'Caja misteriosa',pet_chat:'Colmillín: mensaje',pet_voice:'Colmillín: voz',pet_ai:'Colmillín respondió',pet_parrot:'Modo loro',pet_panel:'Colmillín: panel',mission_claim:'Misión cobrada',mission_photo:'Foto de misión',push_on:'Activó avisos de Colmillín',push_off:'Apagó avisos de Colmillín'};
+const epName=id=>{const x=S&&S.episodes.find(e=>e.id===id);return x?x.title:id};
+const TAB={turismo:'Turismo',episodios:'Episodios',puntos:'Puntos',tienda:'Tienda',mas:'Más'};
+let days=30,S=null,U=[],C=[],sortU={k:'created_at',d:-1};
+
+/* ---------- acceso ---------- */
+async function boot(){const {data:{session}}=await SB.auth.getSession();if(!session){show(false);return}
+ const {data:adm}=await SB.rpc('is_admin');
+ if(!adm){show(false);$('lErr').textContent='Esta cuenta no tiene acceso de administrador.';await SB.auth.signOut();return}
+ show(true);loadAll()}
+function show(ok){$('login').style.display=ok?'none':'grid';$('app').style.display=ok?'block':'none'}
+$('fLogin').onsubmit=async e=>{e.preventDefault();$('lErr').textContent='';$('lGo').disabled=true;
+ const {error}=await SB.auth.signInWithPassword({email:$('lm').value.trim(),password:$('lp').value});$('lGo').disabled=false;
+ if(error){$('lErr').textContent=/Invalid/i.test(error.message)?'Correo o contraseña incorrectos.':/confirm/i.test(error.message)?'Primero confirma tu correo.':'No se pudo entrar.';return}boot()};
+$('out').onclick=async()=>{await SB.auth.signOut();location.reload()};
+
+/* ---------- datos ---------- */
+async function loadAll(){$('refresh').disabled=true;
+ const [s,u,c]=await Promise.all([SB.rpc('admin_stats',{days}),SB.rpc('admin_users'),SB.rpc('admin_coupons')]);
+ $('refresh').disabled=false;
+ if(s.error){alert('No se pudieron cargar los datos: '+s.error.message);return}
+ S=s.data;U=u.data||[];C=c.data||[];await loadLug();loadAli();loadShp();loadPet();drawRes();drawAud();drawCon();drawWatch();drawUsers();drawCup();loadFeed();loadEps()}
+async function loadFeed(){const {data}=await SB.rpc('admin_recent',{n:200});
+ $('feed').innerHTML=(data||[]).map(e=>`<li><time>${new Date(e.created_at).toLocaleTimeString('es-HN',{hour:'2-digit',minute:'2-digit'})}<br>${new Date(e.created_at).toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</time><div><b>${esc(ACT[e.type]||e.type)}</b>${e.target?` · ${esc(e.type==='tab'?TAB[e.target]||e.target:/^episode_/.test(e.type)?epName(e.target):e.target)}`:''}<br><span class="note">${flag(e.country)} ${esc(cname(e.country))} · ${esc(e.device||'')} ${esc(e.os||'')}${e.user_name?' · '+esc(e.user_name):' · visitante'}</span></div></li>`).join('')||'<li class="empty">Todavía no hay actividad.</li>'}
+setInterval(()=>{if($('app').style.display==='block'&&!document.hidden)loadFeed()},30000);
+$('range').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;days=+b.dataset.d;$('range').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadAll()};
+$('refresh').onclick=loadAll;
+document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;
+ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.t));if(b.dataset.t!=='res')requestAnimationFrame(()=>drawHours())};
+
+/* ---------- piezas ---------- */
+function bars(id,rows,label=r=>r.k,val=r=>r.n){const el=$(id);rows=rows.filter(r=>val(r)>0);
+ if(!rows.length){el.innerHTML='<div class="empty">Sin datos en este periodo</div>';return}
+ const m=Math.max(...rows.map(val));el.innerHTML=rows.slice(0,12).map(r=>`<div class="bar"><span class="t" title="${esc(label(r))}">${label(r)}</span><span class="tr"><i style="width:${Math.max(2,val(r)/m*100)}%"></i></span><b>${fmt(val(r))}</b></div>`).join('')}
+const tip=$('tip');
+function lineChart(id,data,keys,lab){const el=$(id),W=Math.max(320,el.clientWidth||700),H=240,P={l:36,r:10,t:10,b:26};
+ if(!data.length){el.innerHTML='<div class="empty">Sin datos</div>';return}
+ const max=Math.max(1,...data.flatMap(d=>keys.map(k=>d[k])));const nice=Math.ceil(max/4)*4||4;
+ const x=i=>P.l+(data.length<2?0:i*(W-P.l-P.r)/(data.length-1)),y=v=>P.t+(H-P.t-P.b)*(1-v/nice);
+ const col=['var(--series-1)','var(--series-2)'];
+ let g='';for(let i=0;i<=4;i++){const v=nice/4*i;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${fmt(v)}</text>`}
+ const step=Math.ceil(data.length/7);data.forEach((d,i)=>{if(i%step===0||i===data.length-1)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${new Date(d.day+'T12:00').toLocaleDateString('es-HN',{day:'numeric',month:'short'})}</text>`});
+ const lines=keys.map((k,j)=>`<path d="${data.map((d,i)=>(i?'L':'M')+x(i)+','+y(d[k])).join('')}" fill="none" stroke="${col[j]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica por día">${g}${lines}<line id="${id}x" y1="${P.t}" y2="${H-P.b}" stroke="var(--text-secondary)" stroke-dasharray="3 3" opacity="0"/>${keys.map((k,j)=>`<circle id="${id}d${j}" r="5" fill="${col[j]}" stroke="#fff" stroke-width="2" opacity="0"/>`).join('')}<rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent"/></svg>`;
+ const svg=el.querySelector('svg');
+ const mv=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(data.length-1,Math.round((px-P.l)/((W-P.l-P.r)/Math.max(1,data.length-1)))));const d=data[i];
+  const cx=svg.querySelector('#'+id+'x');cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('opacity',1);
+  keys.forEach((k,j)=>{const c=svg.querySelector('#'+id+'d'+j);c.setAttribute('cx',x(i));c.setAttribute('cy',y(d[k]));c.setAttribute('opacity',1)});
+  tip.innerHTML=`<b>${new Date(d.day+'T12:00').toLocaleDateString('es-HN',{weekday:'short',day:'numeric',month:'short'})}</b><br>`+keys.map((k,j)=>`${lab[j]}: <b>${fmt(d[k])}</b>`).join('<br>');
+  tip.style.left=(r.left+x(i)*r.width/W+scrollX)+'px';tip.style.top=(r.top+y(Math.max(...keys.map(k=>d[k])))*r.height/H+scrollY-8)+'px';tip.classList.add('on')};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',()=>{tip.classList.remove('on');svg.querySelectorAll('circle,#'+id+'x').forEach(c=>c.setAttribute('opacity',0))})}
+function drawHours(){if(!S)return;const el=$('cHours');const W=Math.max(320,el.clientWidth||700),H=200,P={l:30,r:6,t:8,b:24};
+ const h=Array.from({length:24},(_,i)=>(S.hours.find(x=>x.h===i)||{n:0}).n);const m=Math.max(1,...h);const bw=(W-P.l-P.r)/24;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actividad por hora">${[0,.5,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${P.t+(H-P.t-P.b)*(1-f)}" y2="${P.t+(H-P.t-P.b)*(1-f)}" stroke="var(--grid)"/><text x="${P.l-5}" y="${P.t+(H-P.t-P.b)*(1-f)+4}" text-anchor="end">${fmt(Math.round(m*f))}</text>`).join('')}${h.map((v,i)=>{const bh=(H-P.t-P.b)*v/m;return `<g><title>${i}:00 · ${fmt(v)} eventos</title><rect x="${P.l+i*bw+1}" y="${H-P.b-bh}" width="${Math.max(2,bw-2)}" height="${Math.max(0,bh)}" rx="3" fill="var(--series-1)"/>${i%3===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}h</text>`:''}</g>`}).join('')}</svg>`}
+
+/* ---------- lugares y empresas ---------- */
+const ZONES={occidente:'Occidente',norte:'Norte / Caribe',islas:'Islas de la Bahía',centro:'Centro',sur:'Sur',oriente:'Oriente / Olancho',mosquitia:'La Mosquitia'};
+const TAGS={playa:'Playa',historia:'Historia',naturaleza:'Naturaleza',aventura:'Aventura',cultura:'Cultura',compras:'Compras'};
+const OTYPES=['Hotel','Tour','Restaurante','Transporte','Tienda','Otro'];
+let PLS=[],OPS=[],LEADS=[];
+const imgUrl=x=>!x?'img/hero.jpg':/^https?:/.test(x)?x:`img/${x}.jpg`;
+const plN=id=>(PLS.find(x=>x.id===id)||{}).name||id;
+async function loadLug(){const [a,b,c]=await Promise.all([SB.from('places').select('*').order('sort'),SB.rpc('admin_operators'),SB.rpc('admin_leads')]);
+ PLS=a.data||[];OPS=b.data||[];LEADS=c.data||[];
+ const f=$('oF').value;$('oF').innerHTML='<option value="">Todos los lugares</option>'+PLS.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');$('oF').value=f;drawLug()}
+function drawLug(){const f=$('oF').value;const ops=OPS.filter(o=>!f||o.place_id===f);
+ $('tOps').innerHTML=`<thead><tr><th></th><th>Empresa</th><th>Lugar</th><th>Tipo</th><th>WhatsApp</th><th>Aliado</th><th class="n">Sellos</th><th class="n">Contactos</th><th>Visible</th><th></th></tr></thead><tbody>`+
+  (ops.map(o=>`<tr><td><img class="thumb" src="${esc(imgUrl(o.img||(PLS.find(p=>p.id===o.place_id)||{}).img))}" alt=""></td><td><b>${esc(o.name)}</b></td><td>${esc(plN(o.place_id))}</td><td>${esc(o.type)}</td><td>${o.whatsapp?'+'+esc(o.whatsapp):'—'}</td>
+   <td>${o.ally?'<span class="pill g">★ Aliado</span>':'—'}</td><td class="n">${fmt(o.stamps)}</td><td class="n">${fmt(o.contacts)}</td><td>${o.active?'Sí':'<span class="pill r">Oculta</span>'}</td>
+   <td style="white-space:nowrap"><button class="btn" data-eo="${o.id}">Editar</button> ${o.ally?`<button class="btn" data-qr="${o.id}">QR</button>`:''}</td></tr>`).join('')||'<tr><td colspan="10" class="empty">Todavía no hay empresas. Toca "+ Agregar empresa".</td></tr>')+'</tbody>';
+ $('tPls').innerHTML=`<thead><tr><th></th><th>Lugar</th><th>Departamento</th><th>Zona</th><th>Temas</th><th class="n">Empresas</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+
+  PLS.map(p=>`<tr><td><img class="thumb" src="${esc(imgUrl(p.img))}" alt=""></td><td><b>${esc(p.name)}</b></td><td>${esc(p.dept||'')}</td><td>${esc(ZONES[p.zone]||p.zone)}</td><td>${(p.tags||[]).map(t=>TAGS[t]||t).join(', ')}</td>
+   <td class="n">${OPS.filter(o=>o.place_id===p.id).length}</td><td class="n">${p.sort}</td><td>${p.active?'Sí':'<span class="pill r">Oculto</span>'}</td><td><button class="btn" data-ep="${esc(p.id)}">Editar</button></td></tr>`).join('')+'</tbody>';
+ const LS={nuevo:'Nuevo',contactado:'Contactado',aliado:'Ya es aliado',descartado:'Descartado'};
+ $('tLeads').innerHTML=`<thead><tr><th>Fecha</th><th>Negocio</th><th>Contacto</th><th>WhatsApp</th><th>Lugar</th><th>Tipo</th><th>Nota</th><th>Estado</th><th></th></tr></thead><tbody>`+
+  (LEADS.map(l=>`<tr><td>${dt(l.created_at)}</td><td><b>${esc(l.business)}</b></td><td>${esc(l.contact)}</td><td>${l.whatsapp?`<a href="https://wa.me/${esc(l.whatsapp.replace(/\D/g,'').replace(/^(\d{8})$/,'504$1'))}" target="_blank" rel="noopener">${esc(l.whatsapp)}</a>`:'—'}</td><td>${esc(l.place||'')}</td><td>${esc(l.type||'')}</td><td>${esc(l.note||'')}</td>
+   <td><select class="sel" data-ls="${l.id}">${Object.keys(LS).map(k=>`<option value="${k}" ${l.status===k?'selected':''}>${LS[k]}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn" data-lc="${l.id}">Crear empresa</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">Aún no hay solicitudes. Llegan desde el botón "Quiero ser aliado" de la app.</td></tr>')+'</tbody>';
+ if(S)bars('bChat',S.targets.filter(x=>x.type==='chat_msg'),r=>esc(r.target))}
+$('oF').onchange=drawLug;
+async function upload(file){const big=1600;const bmp=await createImageBitmap(file);const sc=Math.min(1,big/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const path=`subidas/${Date.now()}-${Math.random().toString(36).slice(2,7)}.jpg`;
+ const {error}=await SB.storage.from('media').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'});if(error)throw error;return SB.storage.from('media').getPublicUrl(path).data.publicUrl}
+function form(title,html,onOk){$('dT').textContent=title;$('dBody').innerHTML=html;$('dErr').textContent='';const d=$('dlg');
+ d.querySelectorAll('input[type=file]').forEach(fi=>fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const prev=fi.closest('.imgrow').querySelector('img');prev.style.opacity=.4;$('dErr').textContent='Subiendo foto…';
+  try{const u=await upload(f);fi.closest('.imgrow').querySelector('[name=img]').value=u;prev.src=u;$('dErr').textContent=''}catch(x){$('dErr').textContent='No se pudo subir la foto: '+x.message}prev.style.opacity=1});
+ $('dForm').onsubmit=async e=>{if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();const fd=Object.fromEntries(new FormData($('dForm')));
+  $('dBody').querySelectorAll('input[type=checkbox][name]').forEach(c=>fd[c.name]=c.checked);$('dOk').disabled=true;
+  try{await onOk(fd);d.close();await loadLug()}catch(x){$('dErr').textContent=x.message||'No se pudo guardar'}finally{$('dOk').disabled=false}};
+ d.showModal()}
+const inp=(n,l,v,a='')=>`<label${/full/.test(a)?' class="full"':''}>${l}<input name="${n}" value="${esc(v??'')}" ${a.replace('full','')}></label>`;
+const imgF=v=>`<label class="full">Foto<div class="imgrow"><img src="${esc(imgUrl(v))}" alt=""><input type="file" accept="image/*"><input type="hidden" name="img" value="${esc(v||'')}"></div></label>`;
+function editOp(o){o=o||{place_id:$('oF').value||(PLS[0]||{}).id,type:'Tour',stamp_points:20,sort:100,active:true,ally:false};
+ form(o.id?'Editar empresa':'Nueva empresa',inp('name','Nombre',o.name,'required maxlength=80 full')+
+  `<label>Lugar<select name="place_id">${PLS.map(p=>`<option value="${esc(p.id)}" ${p.id===o.place_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`+
+  `<label>Tipo<select name="type">${OTYPES.map(t=>`<option ${t===o.type?'selected':''}>${t}</option>`).join('')}</select></label>`+
+  `<label class="full">Descripción corta<textarea name="descr" maxlength="300">${esc(o.descr||'')}</textarea></label>`+
+  inp('whatsapp','WhatsApp (con o sin 504)',o.whatsapp,'inputmode=tel')+inp('phone','Teléfono',o.phone)+inp('instagram','Instagram (usuario)',o.instagram)+inp('website','Sitio web',o.website)+
+  `<label>Precio<select name="price"><option value="">—</option>${[1,2,3].map(n=>`<option value="${n}" ${o.price==n?'selected':''}>${'$'.repeat(n)}</option>`).join('')}</select></label>`+inp('sort','Orden',o.sort,'type=number')+
+  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Tokens por sello',o.stamp_points,'type=number min=0 max=100')+
+  `<label class="chk"><input type="checkbox" name="active" ${o.active?'checked':''}> Visible en la app</label>`+(o.id?`<label class="chk"><button type="button" class="btn" id="delO" style="color:var(--critical)">Eliminar empresa</button></label>`:''),
+  async fd=>{const {error}=await SB.rpc('admin_save_operator',{p:{...fd,id:o.id||null}});if(error)throw error});
+ const del=$('delO');if(del)del.onclick=async()=>{if(!confirm(`¿Eliminar "${o.name}"? Se borran también sus sellos.`))return;const {error}=await SB.rpc('admin_delete',{kind:'operator',key:String(o.id)});if(error)return alert(error.message);$('dlg').close();loadLug()}}
+function editPl(p){p=p||{zone:'centro',tags:[],highlights:[],days:1,sort:(PLS.length+1),active:true};
+ form(p.id?'Editar lugar':'Nuevo lugar',inp('name','Nombre',p.name,'required maxlength=60')+inp('dept','Departamento',p.dept)+
+  `<label>Zona<select name="zone">${Object.keys(ZONES).map(z=>`<option value="${z}" ${z===p.zone?'selected':''}>${ZONES[z]}</option>`).join('')}</select></label>`+
+  `<label>Episodio<select name="episode_id"><option value="">—</option>${EPS.map(e=>`<option value="${esc(e.id)}" ${e.id===p.episode_id?'selected':''}>${esc(e.title)}</option>`).join('')}</select></label>`+
+  `<label class="full">Temas (para el chat de Colmillín)<div class="tagsel">${Object.keys(TAGS).map(t=>`<label><input type="checkbox" data-tag="${t}" ${(p.tags||[]).includes(t)?'checked':''}>${TAGS[t]}</label>`).join('')}</div></label>`+
+  `<label class="full">Descripción (solo datos verificados)<textarea name="descr" maxlength="300">${esc(p.descr||'')}</textarea></label>`+
+  `<label class="full">Qué hacer (una actividad por línea)<textarea name="hl">${esc((p.highlights||[]).join('\n'))}</textarea></label>`+
+  inp('days','Días sugeridos',p.days,'type=number min=1 max=5')+inp('sort','Orden',p.sort,'type=number')+imgF(p.img)+
+  `<label class="chk"><input type="checkbox" name="active" ${p.active?'checked':''}> Visible en la app</label>`,
+  async fd=>{const tags=[...$('dBody').querySelectorAll('[data-tag]:checked')].map(c=>c.dataset.tag);const highlights=String(fd.hl||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8);delete fd.hl;
+   const {error}=await SB.rpc('admin_save_place',{p:{...fd,id:p.id||null,tags,highlights}});if(error)throw error})}
+$('addOp').onclick=()=>editOp();$('addPl').onclick=()=>editPl();
+$('tOps').onclick=e=>{const b=e.target.closest('[data-eo]');if(b)editOp(OPS.find(o=>o.id==b.dataset.eo));const q=e.target.closest('[data-qr]');if(q)showQR(OPS.find(o=>o.id==q.dataset.qr))};
+$('tPls').onclick=e=>{const b=e.target.closest('[data-ep]');if(b)editPl(PLS.find(p=>p.id===b.dataset.ep))};
+$('tLeads').onchange=async e=>{const s=e.target.closest('[data-ls]');if(!s)return;const {error}=await SB.rpc('admin_lead_status',{lid:+s.dataset.ls,st:s.value});if(error)alert(error.message)};
+$('tLeads').onclick=e=>{const b=e.target.closest('[data-lc]');if(!b)return;const l=LEADS.find(x=>x.id==b.dataset.lc);const pl=PLS.find(p=>p.name===l.place);
+ editOp({name:l.business,place_id:pl?pl.id:(PLS[0]||{}).id,type:OTYPES.includes(l.type)?l.type:'Otro',whatsapp:l.whatsapp,descr:l.note,stamp_points:20,sort:100,active:true,ally:true})};
+function showQR(o){const url=`https://hondurassecreta.online/?sello=${o.stamp_code}`;const q=qrcode(0,'H');q.addData(url);q.make();
+ const n=q.getModuleCount(),cell=12,pad=4*cell,W=n*cell+pad*2,H=W+190;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#14204a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(pad+k*cell,pad+r*cell,cell,cell);
+ x.textAlign='center';x.font='800 34px "Baloo 2",sans-serif';x.fillText('Pasaporte Secreto',W/2,W+40);x.font='700 24px Nunito,sans-serif';x.fillStyle='#5b6583';
+ x.fillText(o.name.slice(0,34),W/2,W+80);x.fillText('Escanéame y gana +'+o.stamp_points+' tokens',W/2,W+116);x.font='800 26px monospace';x.fillStyle='#14204a';x.fillText(o.stamp_code,W/2,W+160);
+ const g=x.createLinearGradient(0,0,W,0);['#41924a','#2a9fd8','#1e589d','#8a3fa8','#cb194e','#ec7a0e','#f4b10e'].forEach((h,i)=>g.addColorStop(i/6,h));x.fillStyle=g;x.fillRect(0,H-14,W,14);
+ const logo=new Image();logo.onload=()=>{const lw=W*.26,lh=logo.height*lw/logo.width;x.fillStyle='#fff';x.fillRect(W/2-lw/2-10,pad+n*cell/2-lh/2-8,lw+20,lh+16);x.drawImage(logo,W/2-lw/2,pad+n*cell/2-lh/2,lw,lh)};logo.src='img/logo.png';
+ $('qrBox').innerHTML='';$('qrBox').appendChild(c);$('qrDl').onclick=()=>{const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download=`QR-sello-${o.name.replace(/[^\w]+/g,'-')}.png`;a.click()};$('qrDlg').showModal()}
+
+/* ---------- tienda, novedades y ajustes ---------- */
+let PRD=[],NWS=[];const PST={venta:'En venta',pronto:'Próximamente',agotado:'Agotado'},NKD={video:'Episodio nuevo',aliado:'Nuevo aliado',producto:'Tienda',aviso:'Aviso'};
+async function loadShp(){const [a,b,c]=await Promise.all([SB.rpc('admin_products'),SB.rpc('admin_news'),SB.from('settings').select('key,value')]);PRD=a.data||[];NWS=b.data||[];
+ (c.data||[]).forEach(x=>{const i=$('fSet').elements[x.key];if(i)i.value=x.value||''});drawShp()}
+function drawShp(){
+ $('tNews').innerHTML=`<thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Texto</th><th>Abre</th><th>Visible</th><th></th></tr></thead><tbody>`+(NWS.map(n=>`<tr><td>${dt(n.created_at)}</td><td>${NKD[n.kind]}</td><td><b>${esc(n.title)}</b></td><td>${esc(n.body||'')}</td><td>${esc(n.url||'—')}</td><td>${n.active?'Sí':'<span class="pill r">Oculta</span>'}</td><td><button class="btn" data-en="${n.id}">Editar</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Aún no hay novedades.</td></tr>')+'</tbody>';
+ $('tProd').innerHTML=`<thead><tr><th></th><th>Producto</th><th class="n">Precio</th><th>Estado</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+(PRD.map(p=>`<tr><td><img class="thumb" src="${esc(imgUrl(p.img))}" alt=""></td><td><b>${esc(p.name)}</b></td><td class="n">${p.price!=null?'L. '+fmt(p.price):'—'}</td><td>${PST[p.status]}</td><td class="n">${p.sort}</td><td>${p.active?'Sí':'<span class="pill r">Oculto</span>'}</td><td><button class="btn" data-pr="${p.id}">Editar</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Aún no hay productos.</td></tr>')+'</tbody>'}
+const delBtn=(id,t)=>id?`<label class="chk"><button type="button" class="btn" id="delX" style="color:var(--critical)">Eliminar ${t}</button></label>`:'';
+function bindDel(kind,id,name){const b=$('delX');if(b)b.onclick=async()=>{if(!confirm(`¿Eliminar "${name}"?`))return;const {error}=await SB.rpc('admin_delete2',{kind,key:id});if(error)return alert(error.message);$('dlg').close();loadShp()}}
+function editPr(p){p=p||{status:'venta',sort:PRD.length+1,active:true};
+ form(p.id?'Editar producto':'Nuevo producto',inp('name','Nombre',p.name,'required maxlength=80 full')+`<label class="full">Descripción<textarea name="descr" maxlength="300">${esc(p.descr||'')}</textarea></label>`+
+  inp('price','Precio en lempiras',p.price,'type=number min=0 step=0.01')+`<label>Estado<select name="status">${Object.keys(PST).map(k=>`<option value="${k}" ${k===p.status?'selected':''}>${PST[k]}</option>`).join('')}</select></label>`+
+  inp('sort','Orden',p.sort,'type=number')+imgF(p.img)+`<label class="chk"><input type="checkbox" name="active" ${p.active?'checked':''}> Visible en la app</label>`+delBtn(p.id,'producto'),
+  async fd=>{const {error}=await SB.rpc('admin_save_product',{p:{...fd,id:p.id||null}});if(error)throw error;await loadShp()});bindDel('product',p.id,p.name)}
+function editNw(n){n=n||{kind:'video',active:true,url:'#episodios'};
+ form(n.id?'Editar novedad':'Nueva novedad',`<label>Tipo<select name="kind">${Object.keys(NKD).map(k=>`<option value="${k}" ${k===n.kind?'selected':''}>${NKD[k]}</option>`).join('')}</select></label>`+
+  `<label>Al tocarla abre<select name="url">${[['#episodios','Episodios'],['#turismo','Turismo'],['#tienda','Tienda'],['#puntos','Premios'],['','Nada']].map(([v,t])=>`<option value="${v}" ${v===(n.url||'')?'selected':''}>${t}</option>`).join('')}${n.url&&!/^#/.test(n.url)?`<option value="${esc(n.url)}" selected>${esc(n.url)}</option>`:''}</select></label>`+
+  inp('title','Título',n.title,'required maxlength=90 full')+`<label class="full">Texto corto<textarea name="body" maxlength="300">${esc(n.body||'')}</textarea></label>`+imgF(n.img)+
+  `<label class="chk"><input type="checkbox" name="active" ${n.active?'checked':''}> Visible en la app</label>`+delBtn(n.id,'novedad'),
+  async fd=>{const {error}=await SB.rpc('admin_save_news',{p:{...fd,id:n.id||null}});if(error)throw error;await loadShp()});bindDel('news',n.id,n.title)}
+$('addPr').onclick=()=>editPr();$('addNw').onclick=()=>editNw();
+$('tProd').onclick=e=>{const b=e.target.closest('[data-pr]');if(b)editPr(PRD.find(x=>x.id==b.dataset.pr))};
+$('tNews').onclick=e=>{const b=e.target.closest('[data-en]');if(b)editNw(NWS.find(x=>x.id==b.dataset.en))};
+$('fSet').onsubmit=async e=>{e.preventDefault();$('setMsg').textContent='Guardando…';const f=$('fSet').elements;
+ const wa=f.whatsapp.value.replace(/\D/g,'').replace(/^(\d{8})$/,'504$1');f.whatsapp.value=wa;
+ try{for(const k of ['whatsapp','instagram','tiktok','facebook','youtube','email']){const {error}=await SB.rpc('admin_set_setting',{k,v:f[k].value});if(error)throw error}$('setMsg').textContent='✓ Guardado. La app ya lo usa.'}catch(x){$('setMsg').textContent='No se pudo guardar: '+x.message}};
+
+
+/* ---------- ficha de usuario ---------- */
+const KIND={min:'Minutos de video',bonus:'Episodio terminado',guest:'Pasados de invitado',extra:'Regalo del admin',stamp:'Sello del pasaporte',welcome:'Regalo de bienvenida'};
+const dth=v=>v?new Date(v).toLocaleString('es-HN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'—';
+async function openUser(id){$('uBody').innerHTML='<p class="empty">Cargando…</p>';$('uDlg').showModal();
+ const {data:d,error}=await SB.rpc('admin_user_detail',{uid:id});if(error){$('uBody').innerHTML=`<p class="empty">${esc(error.message)}</p>`;return}
+ const li=(a,f,e)=>a.length?`<ul class="ul">${a.map(f).join('')}</ul>`:`<p class="note">${e}</p>`;
+ const bal=d.earned-d.spent;
+ $('uBody').innerHTML=`<div class="uh"><img src="img/av_${({hero:'colmillin',p_kevin:'kevin',p_camila:'camila',p_lucia:'lucia',p_dulce:'dulce',p_apawsa:'apawsa'})[d.avatar]||'colmillin'}.webp" alt=""><div><h2 id="uT">${esc(d.name||'—')}</h2><div class="note">${esc(d.email)} · ${flag(d.country)} ${esc(cname(d.country))}${d.is_admin?' · <span class="pill g">Admin</span>':''}</div>
+  <div class="note">Registro: ${dth(d.created_at)} · Última vez: ${dth(d.last_sign_in)} · Visitas: ${fmt(d.visits)}</div></div></div>
+ <div class="uk">${[['Puntos disponibles',bal,'#f4b10e'],['Ganados en total',d.earned,'#41924a'],['Gastados en cupones',d.spent,'#cb194e'],['Ganados hoy (videos y sellos)',d.today,'#2a9fd8']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('')}</div>
+ <div class="usec"><h3>De dónde salieron sus puntos</h3>${li(Object.entries(d.by_kind),([k,v])=>`<li>${esc(KIND[k]||k)}<b>${fmt(v)}</b></li>`,'Todavía no ha ganado puntos.')}</div>
+ <div class="usec"><h3>Videos que ha visto</h3>${li(d.watch,w=>`<li><div>${esc(w.episode)}<br><span>${w.completed?'✓ Terminado':'Sin terminar'} · ${w.minutes} min vistos${w.duration?' de '+Math.round(w.duration/60*10)/10:''}</span></div><b>${fmt(w.credited)} pts</b></li>`,'Todavía no ha visto videos.')}</div>
+ <div class="usec"><h3>Cupones</h3>${li(d.coupons,c=>`<li><div><b>${esc(c.code)}</b> · ${esc(c.reward)}<br><span>${dth(c.at)}</span></div>${c.used?`<span class="pill g">Usado</span>`:`<span class="pill">Sin usar</span>`}</li>`,'No ha canjeado cupones.')}</div>
+ <div class="usec"><h3>Sellos del Pasaporte</h3>${li(d.stamps,s=>`<li>${esc(s.business)}<span>${dth(s.at)}</span></li>`,'Todavía no tiene sellos.')}</div>
+ <div class="usec"><h3>Movimientos de puntos</h3>${li(d.log,l=>`<li><div>${esc(KIND[l.kind]||l.kind)}${l.episode?' · '+esc(l.episode):''}<br><span>${dth(l.at)}</span></div><b>+${fmt(l.amount)}</b></li>`,'Sin movimientos.')}</div>
+ <div class="usec"><h3>Actividad reciente</h3>${li(d.activity,a=>`<li><div>${esc(ACT[a.type]||a.type)}${a.target?' · '+esc(a.target):''}<br><span>${esc(a.device||'')} ${esc(a.os||'')}</span></div><span>${dth(a.at)}</span></li>`,'Sin actividad registrada.')}</div>
+ <div class="usec"><h3>Regalar puntos</h3><div class="give"><input id="gAmt" type="number" min="1" max="500" value="10" aria-label="Tokens a regalar"><button class="btn pri" id="gGo">🎁 Regalar puntos</button><span class="note" id="gMsg" role="status"></span></div></div>
+ ${d.is_admin?'':`<div class="danger"><h3 style="margin:0 0 6px;color:var(--critical)">Borrar usuario</h3><p class="note" style="margin:0 0 8px">Borra la cuenta, sus tokens, cacao, minutos, cupones y sellos. No se puede deshacer. Las visitas quedan en las estadísticas sin nombre.</p><button class="btn" id="uDel" style="color:var(--critical);box-shadow:inset 0 0 0 2px #f3c2c2">🗑 Borrar a ${esc(d.name||d.email)}</button></div>`}`;
+ $('gGo').onclick=async()=>{const n=+$('gAmt').value;if(!(n>=1&&n<=500)){$('gMsg').textContent='Escribe entre 1 y 500';return}
+  if(!confirm(`¿Regalar ${n} puntos a ${d.name||d.email}?`))return;$('gGo').disabled=true;const {error}=await SB.rpc('admin_give_points',{uid:id,amt:n});$('gGo').disabled=false;
+  if(error){$('gMsg').textContent=error.message;return}await loadAll();openUser(id)};
+ const del=$('uDel');if(del)del.onclick=async()=>{const t=prompt(`Para borrar a ${d.name||d.email} escribe BORRAR`);if(t!=='BORRAR')return;
+  const {error}=await SB.rpc('admin_delete_user',{uid:id});if(error){alert(error.message);return}$('uDlg').close();await loadAll();alert('Usuario borrado')}}
+/* ---------- videos y minutos ---------- */
+const mmss=s=>s?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'';
+const ytId=v=>{v=String(v||'').trim();const m=v.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([A-Za-z0-9_-]{11})/);return m?m[1]:/^[A-Za-z0-9_-]{11}$/.test(v)?v:''};
+const toSec=v=>{v=String(v||'').trim();if(!v)return null;const p=v.split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)};
+function drawWatch(){const W=S.watch_eps||[],t=S.totals;
+ $('vk').innerHTML=[['Minutos vistos',t.watch_minutes,'en el periodo','#ec7a0e'],['Personas que vieron',t.watch_viewers,'al menos un minuto','#2a9fd8'],
+  ['Promedio por persona',t.watch_viewers?(t.watch_minutes/t.watch_viewers).toFixed(1):0,'minutos','#8a3fa8'],['Episodios terminados',t.completions,'con cuenta','#41924a']]
+  .map(k=>`<div class="kpi" style="--k:${k[3]}"><div class="l">${k[0]}</div><div class="v">${typeof k[1]==='string'?k[1]:fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
+ $('tWatch').innerHTML=`<thead><tr><th>Episodio</th><th class="n">Duración</th><th class="n">Minutos vistos</th><th class="n">Personas</th><th class="n">Promedio (min)</th><th class="n">Terminados</th></tr></thead><tbody>`+
+  W.map(e=>`<tr><td><b>${esc(e.title)}</b>${e.has_video?'':' <span class="pill">sin video</span>'}</td><td class="n">${mmss(e.duration_s)||'—'}</td><td class="n">${fmt(e.minutes)}</td><td class="n">${fmt(e.viewers)}</td><td class="n">${e.viewers?(e.minutes/e.viewers).toFixed(1):'—'}</td><td class="n">${fmt(e.completions)}</td></tr>`).join('')+'</tbody>';
+ const sel=$('dEp'),prev=sel.value;sel.innerHTML=W.filter(e=>e.has_video).map(e=>`<option value="${esc(e.id)}">${esc(e.title)}</option>`).join('')||'<option value="">Sin videos todavía</option>';
+ if([...sel.options].some(o=>o.value===prev))sel.value=prev;drawDrop()}
+function drawDrop(){const el=$('cDrop'),e=(S.watch_eps||[]).find(x=>x.id===$('dEp').value);
+ const h=e?e.dropoff:[];const tot=h.reduce((a,b)=>a+b.n,0);if(!tot){el.innerHTML='<div class="empty">Todavía nadie ha visto este episodio en la app</div>';return}
+ const last=Math.max(Math.ceil((e.duration_s||60)/60)-1,...h.map(x=>x.m));const ret=[];for(let m=0;m<=last;m++)ret.push(Math.round(h.filter(x=>x.m>=m).reduce((a,b)=>a+b.n,0)/tot*100));
+ const W=Math.max(320,el.clientWidth||700),H=220,P={l:40,r:8,t:10,b:26},bw=(W-P.l-P.r)/ret.length,y=v=>P.t+(H-P.t-P.b)*(1-v/100);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Personas que siguen viendo por minuto">${[0,50,100].map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${P.l-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('')}${ret.map((v,i)=>`<g><title>Minuto ${i}: ${v}% sigue viendo</title><rect x="${P.l+i*bw+1}" y="${y(v)}" width="${Math.max(2,bw-2)}" height="${H-P.b-y(v)}" rx="3" fill="var(--series-1)"/>${ret.length<=16||i%Math.ceil(ret.length/12)===0?`<text x="${P.l+i*bw+bw/2}" y="${H-6}" text-anchor="middle">${i}</text>`:''}</g>`).join('')}</svg>`}
+$('dEp').onchange=drawDrop;
+let EPS=[];
+async function loadEps(){const {data,error}=await SB.rpc('admin_episodes');if(error){$('tEps').innerHTML=`<tr><td class="empty">${esc(error.message)}</td></tr>`;return}EPS=data||[];drawEps();autoDur()}
+/* Duración automática: si un episodio tiene enlace de YouTube pero no duración, la leemos del reproductor y la guardamos */
+let ytApi=null;function loadYT(){return ytApi||(ytApi=new Promise(r=>{if(window.YT&&YT.Player)return r();window.onYouTubeIframeAPIReady=r;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}))}
+async function ytDuration(id){await loadYT();return new Promise(res=>{const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;width:320px;height:180px';document.body.appendChild(h);const d=document.createElement('div');h.appendChild(d);let done=false;
+ const end=v=>{if(done)return;done=true;try{pl.destroy()}catch(e){}h.remove();res(v)};const pl=new YT.Player(d,{videoId:id,playerVars:{mute:1,playsinline:1},events:{onReady:()=>{let n=0;const t=setInterval(()=>{const v=Math.round(pl.getDuration()||0);if(v>0||++n>20){clearInterval(t);end(v)}},300)},onError:()=>end(0)}});setTimeout(()=>end(0),15000)})}
+let autoBusy=false;async function autoDur(){if(autoBusy)return;const todo=EPS.filter(e=>e.youtube_id&&!(e.duration_s>0));if(!todo.length)return;autoBusy=true;let ok=0;
+ for(const e of todo){const v=await ytDuration(e.youtube_id);if(v>0){const {error}=await SB.rpc('admin_save_episode',{p_id:e.id,p_title:e.title,p_series:e.series,p_descr:e.descr||null,p_youtube:e.youtube_id,p_duration:v,p_sort:e.sort,p_active:e.active});if(!error){e.duration_s=v;ok++}}}
+ autoBusy=false;if(ok){drawEps();$('epMsg').textContent=`✓ Duración leída de YouTube en ${ok} episodio${ok>1?'s':''}.`}}
+function drawEps(){$('tEps').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th><th>Enlace de YouTube</th><th>Duración</th><th class="n">Orden</th><th>Visible</th><th></th></tr></thead><tbody>`+
+ EPS.map((e,i)=>`<tr data-i="${i}"><td><input data-f="title" value="${esc(e.title)}" aria-label="Título" style="min-width:170px"></td><td><input data-f="series" value="${esc(e.series)}" aria-label="Serie" style="min-width:130px"></td>
+  <td><input data-f="yt" value="${e.youtube_id?'https://youtu.be/'+esc(e.youtube_id):''}" placeholder="https://youtu.be/…" aria-label="Enlace de YouTube" style="min-width:210px"></td>
+  <td><input data-f="dur" value="${mmss(e.duration_s)}" placeholder="2:35" aria-label="Duración" style="width:70px"></td><td class="n"><input data-f="sort" type="number" value="${e.sort}" aria-label="Orden" style="width:60px"></td>
+  <td><input data-f="active" type="checkbox" ${e.active?'checked':''} aria-label="Visible en la app"></td><td><button class="btn" data-save="${i}">Guardar</button></td></tr>`).join('')+'</tbody>'}
+$('tEps').onclick=async e=>{const b=e.target.closest('[data-save]');if(!b)return;const tr=b.closest('tr'),g=f=>tr.querySelector(`[data-f=${f}]`),ep=EPS[+b.dataset.save];
+ const raw=g('yt').value.trim(),yt=ytId(raw),dur=toSec(g('dur').value);
+ if(raw&&!yt)return $('epMsg').textContent='Ese enlace de YouTube no es válido.';
+ if(yt&&!(dur>0))return $('epMsg').textContent='Escribe la duración del video, por ejemplo 2:35.';
+ b.disabled=true;const {data,error}=await SB.rpc('admin_save_episode',{p_id:ep.id||null,p_title:g('title').value,p_series:g('series').value,p_descr:ep.descr||null,p_youtube:yt||null,p_duration:yt?dur:null,p_sort:+g('sort').value||100,p_active:g('active').checked});
+ b.disabled=false;$('epMsg').textContent=error?'No se pudo guardar: '+error.message:'✓ Guardado. La app ya lo muestra.';if(!error){ep.id=data;loadEps()}};
+$('addEp').onclick=()=>{EPS.push({id:'',title:'',series:'Colmillín y sus amigos',descr:null,youtube_id:null,duration_s:null,sort:(EPS.length+1),active:true});drawEps();
+ const r=$('tEps').querySelector('tbody tr:last-child input');r&&r.focus()};
+
+/* ---------- vistas ---------- */
+function drawRes(){const t=S.totals;const K=[
+ ['Visitantes únicos',t.visitors,'personas distintas','#2a9fd8'],['Visitas',t.visits,`${fmt(t.app_visits)} desde la app instalada`,'#1e589d'],
+ ['Clics y acciones',t.clicks,'toques dentro de la app','#8a3fa8'],['Usuarios',t.users_total,`+${fmt(t.users_new)} en el periodo`,'#cb194e'],
+ ['Episodios terminados',t.completions,'por usuarios con cuenta','#ec7a0e'],['Tokens entregados',t.points_issued,`${fmt(t.points_redeemed)} canjeados`,'#f4b10e'],
+ ['Cupones',t.coupons,'canjeados en el periodo','#41924a'],['Instalaciones',t.installs,'agregada a inicio (Android)','#2a9fd8'],
+ ['Avisos activados',t.notif_optins,'personas que quieren avisos','#8a3fa8'],['Contactos a operadores',t.contacts,'clics en Contactar','#cb194e'],
+ ['Países',t.countries,'con al menos una visita','#41924a'],['Minutos vistos',t.watch_minutes,`por ${fmt(t.watch_viewers)} personas`,'#ec7a0e']];
+ $('kpis').innerHTML=K.map(k=>`<div class="kpi" style="--k:${k[3]}"><div class="l">${k[0]}</div><div class="v">${fmt(k[1])}</div><div class="s">${k[2]}</div></div>`).join('');
+ lineChart('cDaily',S.daily,['visitors','visits'],['Visitantes únicos','Visitas']);
+ lineChart('cDaily2',S.daily,['signups','completions'],['Cuentas nuevas','Episodios terminados']);
+ bars('bCountry',S.countries,r=>`${flag(r.country)} ${esc(cname(r.country))}`,r=>r.visitors)}
+function drawAud(){$('tCountry').innerHTML=`<thead><tr><th>País</th><th class="n">Visitantes</th><th class="n">Visitas</th><th class="n">Clics</th><th class="n">% visitantes</th></tr></thead><tbody>`+
+ (S.countries.length?S.countries.map(r=>{const tot=S.countries.reduce((a,b)=>a+b.visitors,0)||1;return `<tr><td>${flag(r.country)} ${esc(cname(r.country))}</td><td class="n">${fmt(r.visitors)}</td><td class="n">${fmt(r.visits)}</td><td class="n">${fmt(r.clicks)}</td><td class="n">${(r.visitors/tot*100).toFixed(1)}%</td></tr>`}).join(''):'<tr><td colspan="5" class="empty">Sin datos</td></tr>')+'</tbody>';
+ const cap=s=>esc(s.charAt(0).toUpperCase()+s.slice(1));
+ bars('bDev',S.devices,r=>cap(r.k));bars('bOs',S.os,r=>esc(r.k));bars('bBr',S.browsers,r=>esc(r.k));bars('bRef',S.referrers,r=>esc(r.k));drawHours()}
+function drawCon(){$('tEp').innerHTML=`<thead><tr><th>Episodio</th><th>Serie</th><th class="n">Iniciados</th><th class="n">Terminados (con cuenta)</th></tr></thead><tbody>`+
+ S.episodes.map(e=>`<tr><td><b>${esc(e.title)}</b></td><td>${esc(e.series)}</td><td class="n">${fmt(e.plays)}</td><td class="n">${fmt(e.completions)}</td></tr>`).join('')+'</tbody>';
+ bars('bAct',S.actions,r=>esc(ACT[r.k]||r.k));
+ const T=type=>S.targets.filter(x=>x.type===type);
+ const oN=r=>{const o=OPS.find(x=>String(x.id)===String(r.target));return esc(o?o.name:r.target)};bars('bOpC',T('operator_contact'),oN);bars('bOpS',T('operator_save'),oN);bars('bDest',T('dest_select'),r=>esc(r.target));
+ bars('bTab',T('tab'),r=>esc(TAB[r.target]||r.target));bars('bSearch',T('search'),r=>esc(r.target));bars('bProd',T('product_notify'),r=>esc(r.target));
+ bars('bRew',S.rewards,r=>esc(r.title))}
+const dt=v=>v?new Date(v).toLocaleDateString('es-HN',{day:'numeric',month:'short',year:'numeric'}):'—';
+function drawUsers(){const q=$('uq').value.trim().toLowerCase();
+ const rows=U.filter(u=>!q||[u.name,u.email,u.country,cname(u.country)].join(' ').toLowerCase().includes(q)).sort((a,b)=>{const A=a[sortU.k],B=b[sortU.k];return (A>B?1:A<B?-1:0)*sortU.d});
+ const H=[['name','Usuario'],['email','Correo'],['country','País'],['points','Tokens','n'],['minutes','Minutos','n'],['episodes','Terminados','n'],['coupons','Cupones','n'],['created_at','Registro'],['last_sign_in','Última vez'],['confirmed','Correo'],['is_admin','Admin'],['','']];
+ $('tUsr').innerHTML=`<thead><tr>${H.map(h=>`<th class="${h[2]||''}" data-k="${h[0]}">${h[1]}${sortU.k===h[0]?(sortU.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`+
+ (rows.map(u=>`<tr><td><img class="av" src="img/av_${({hero:'colmillin',p_kevin:'kevin',p_camila:'camila',p_lucia:'lucia',p_dulce:'dulce',p_apawsa:'apawsa'})[u.avatar]||'colmillin'}.webp" alt=""> <b>${esc(u.name||'—')}</b></td><td>${esc(u.email)}</td><td>${flag(u.country)} ${esc(cname(u.country))}</td><td class="n">${fmt(u.points)}</td><td class="n">${fmt(u.minutes)}</td><td class="n">${fmt(u.episodes)}</td><td class="n">${fmt(u.coupons)}</td><td>${dt(u.created_at)}</td><td>${dt(u.last_sign_in)}</td><td>${u.confirmed?'<span class="pill g">✓ Confirmado</span>':'<span class="pill r">Pendiente</span>'}</td><td><label><input type="checkbox" data-adm="${u.id}" ${u.is_admin?'checked':''}> Admin</label></td><td><button class="btn pri" data-ver="${u.id}">Ver ficha</button></td></tr>`).join('')||'<tr><td colspan="12" class="empty">Todavía no hay usuarios</td></tr>')+'</tbody>'}
+$('tUsr').onclick=e=>{const v=e.target.closest('[data-ver]');if(v)return openUser(v.dataset.ver);const th=e.target.closest('th[data-k]');if(th&&!th.dataset.k)return;if(th){sortU=sortU.k===th.dataset.k?{k:sortU.k,d:-sortU.d}:{k:th.dataset.k,d:-1};drawUsers()}};
+$('tUsr').onchange=async e=>{const c=e.target.closest('[data-adm]');if(!c)return;
+ if(!confirm(c.checked?'¿Dar acceso de administrador a esta cuenta?':'¿Quitar el acceso de administrador?')){c.checked=!c.checked;return}
+ const {error}=await SB.rpc('admin_set_admin',{uid:c.dataset.adm,val:c.checked});if(error){alert(error.message);c.checked=!c.checked}else{const u=U.find(x=>x.id===c.dataset.adm);if(u)u.is_admin=c.checked}};
+$('uq').oninput=drawUsers;
+function drawCup(){const q=$('cq').value.trim().toLowerCase();const rows=C.filter(c=>!q||[c.code,c.user_name,c.email,c.reward].join(' ').toLowerCase().includes(q));
+ $('tCup').innerHTML=`<thead><tr><th>Código</th><th>Recompensa</th><th class="n">Cacao</th><th>Usuario</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>`+
+ (rows.map(c=>`<tr><td><b>${esc(c.code)}</b></td><td>${esc(c.reward)}</td><td class="n">${fmt(c.cost)}</td><td>${esc(c.user_name||'—')}<br><span class="note">${esc(c.email)}</span></td><td>${dt(c.created_at)}</td><td>${c.used_at?`<span class="pill g">Usado ${dt(c.used_at)}</span>`:`<button class="btn" data-use="${c.id}">Marcar como usado</button>`}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Todavía no hay cupones</td></tr>')+'</tbody>'}
+$('cq').oninput=drawCup;
+$('tCup').onclick=async e=>{const b=e.target.closest('[data-use]');if(!b||!confirm('¿Marcar este cupón como usado?'))return;
+ const {error}=await SB.rpc('admin_use_coupon',{cid:+b.dataset.use});if(error)return alert(error.message);const c=C.find(x=>x.id==b.dataset.use);if(c)c.used_at=new Date().toISOString();drawCup()};
+function csv(name,head,rows){const q=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+ const blob=new Blob(['\ufeff'+[head.join(','),...rows.map(r=>r.map(q).join(','))].join('\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('uCsv').onclick=()=>csv('usuarios_honduras_secreta.csv',['Nombre','Correo','País','Tokens','Minutos','Episodios terminados','Cupones','Registro','Última vez','Confirmado','Admin'],U.map(u=>[u.name,u.email,cname(u.country),u.points,u.minutes,u.episodes,u.coupons,u.created_at,u.last_sign_in,u.confirmed?'sí':'no',u.is_admin?'sí':'no']));
+$('cCsv').onclick=()=>csv('cupones_honduras_secreta.csv',['Código','Recompensa','Cacao','Usuario','Correo','Fecha','Usado'],C.map(c=>[c.code,c.reward,c.cost,c.user_name,c.email,c.created_at,c.used_at||'']));
+/* ---------- Mi Colmillín: fotos, misiones, tienda, ajustes y avisos ---------- */
+let MSS=[],PIS=[];const RRZ={comun:'Común',raro:'Raro',epico:'Épico',legendario:'Legendario'};
+async function loadPet(){const [k,m,i,st]=await Promise.all([SB.rpc('admin_pet_stats'),SB.rpc('admin_missions'),SB.rpc('admin_pet_items'),SB.from('settings').select('key,value')]);
+ const K=k.data||{};$('petK').innerHTML=[['Mascotas creadas',K.pets,'#cb194e'],['Cuidaron hoy',K.active_today,'#41924a'],['Fotos por revisar',K.pending_photos,'#ec7a0e'],['Cajas abiertas hoy',K.boxes_today,'#8a3fa8'],['Tokens gastados (total)',K.spent_total,'#f4b10e'],['Avisos activos',K.push_subs,'#2a9fd8'],['Avisos enviados hoy',K.push_sent_today,'#1e589d']]
+  .map(([l,v,c])=>`<div class="kpi" style="--k:${c}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('petBadge').hidden=!K.pending_photos;$('petBadge').textContent=K.pending_photos||'';
+ MSS=m.data||[];PIS=i.data||[];
+ const F=$('fPet').elements;(st.data||[]).forEach(x=>{const e=F[x.key];if(!e)return;if(e.type==='checkbox')e.checked=x.value==='true';else e.value=x.value||''});
+ drawMs();drawPi();loadPh();loadRef()}
+async function loadRef(){const {data,error}=await SB.rpc('admin_referrals');const L=data||[];
+ $('tRef').innerHTML=`<thead><tr><th>Fecha</th><th>Invitó</th><th>Amigo nuevo</th><th class="n">Tokens (invitó / amigo)</th><th class="n">Total de esa persona</th></tr></thead><tbody>`+(error?`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`:L.map(r=>`<tr><td>${dt(r.at)}</td><td>${esc(r.inviter||'—')}</td><td>${esc(r.friend||'—')}</td><td class="n">${r.coins_inviter} / ${r.coins_friend}</td><td class="n">${r.inviter_total}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Todavía nadie invitó amigos.</td></tr>')+'</tbody>'}
+async function loadPh(){const el=$('phList');el.innerHTML='<p class="note">Cargando…</p>';const {data,error}=await SB.rpc('admin_mission_queue',{st:$('phSt').value});
+ if(error){el.innerHTML=`<p class="note">${esc(error.message)}</p>`;return}const L=data||[];
+ if(!L.length){el.innerHTML='<p class="empty">No hay fotos aquí. 🎉</p>';return}
+ const paths=L.map(x=>x.path).filter(Boolean);let urls={};
+ if(paths.length){const {data:sg}=await SB.storage.from('misiones').createSignedUrls(paths,3600);(sg||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ el.innerHTML=L.map(x=>`<div class="ph"><div class="im" data-z="${esc(urls[x.path]||'')}" style="${urls[x.path]?`background-image:url('${esc(urls[x.path])}')`:''}">${urls[x.path]?'':'Foto borrada'}</div>
+  <div class="tx"><b>${esc(x.mission)} · +${x.points}${x.tickets?' · 🎟️'+x.tickets:''}</b><span class="pill">${MKIND[x.kind]||x.kind||'Foto'}${x.net?' · '+esc(x.net):''}</span><span>${esc(x.user||'Sin nombre')} · ${dt(x.at)}</span>${x.status!=='pending'?`<span>${x.status==='approved'?'<span class="pill g">Aprobada</span>':'<span class="pill r">Rechazada</span>'} ${esc(x.note||'')}</span>`:''}</div>
+  <div class="ac">${x.status==='pending'?`<button class="btn ok" data-ok="${x.id}">✓ Aprobar</button><button class="btn no" data-no="${x.id}">✕ Rechazar</button>`:''}${urls[x.path]&&x.status!=='pending'?`<button class="btn" data-del="${esc(x.path)}">🗑 Borrar foto</button>`:''}</div></div>`).join('');
+ el.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{if(!d.dataset.z)return;$('phZoom').querySelector('img').src=d.dataset.z;$('phZoom').showModal()});
+ el.querySelectorAll('[data-ok],[data-no]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.ok,id=+(b.dataset.ok||b.dataset.no);let why=null;
+  if(!ok){why=prompt('Motivo del rechazo (lo verá la persona):','La foto debe mostrar solo el lugar o la comida, sin personas.');if(why===null)return}
+  b.disabled=true;const {error}=await SB.rpc('admin_mission_decide',{cid:id,ok,why});if(error){alert(error.message);b.disabled=false;return}loadPet()});
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar esta foto para siempre?'))return;const {error}=await SB.storage.from('misiones').remove([b.dataset.del]);if(error)return alert(error.message);loadPh()})}
+$('phSt').onchange=loadPh;
+const PER={daily:'Diaria',weekly:'Semanal',once:'Una vez'};const MKIND={photo:'Foto',social:'Captura de redes'};
+function drawMs(){$('tMs').innerHTML=`<thead><tr><th></th><th>Misión</th><th>Tipo</th><th>Período</th><th class="n">Meta</th><th class="n">Tokens</th><th>Visible</th><th></th></tr></thead><tbody>`+
+ (MSS.map(m=>`<tr><td>${esc(m.icon||'⭐')}</td><td><b>${esc(m.title)}</b>${m.always?' <span class="pill">siempre</span>':''}<br><span class="note">${esc(m.descr||'')}</span></td><td>${esc(m.kind)}</td><td>${PER[m.period]||m.period}</td><td class="n">${m.target}</td><td class="n">${m.points}</td><td>${m.active?'Sí':'<span class="pill r">Oculta</span>'}</td><td><button class="btn" data-em="${esc(m.id)}">Editar</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">Sin misiones.</td></tr>')+'</tbody>';
+ $('tMs').querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>editMs(MSS.find(x=>x.id===b.dataset.em)))}
+function editMs(m){m=m||{kind:'photo',period:'daily',target:1,points:8,sort:100,active:true,icon:'📸'};
+ form(m.id?'Editar misión':'Nueva misión',inp('title','Título',m.title,'required maxlength=80 full')+inp('title_en','Título en inglés',m.title_en,'maxlength=80 full')+inp('descr','Descripción',m.descr,'maxlength=200 full')+inp('descr_en','Descripción en inglés',m.descr_en,'maxlength=200 full')+
+  `<label>Tipo<select name="kind">${['photo','social','episode','minutes','stamp','care','feed','box','streak','profile','install','push','trivia','chest','ref'].map(k=>`<option ${k===m.kind?'selected':''}>${k}</option>`).join('')}</select></label>`+
+  `<label>Período<select name="period"><option value="daily" ${m.period==='daily'?'selected':''}>Diaria</option><option value="weekly" ${m.period==='weekly'?'selected':''}>Semanal</option><option value="once" ${m.period==='once'?'selected':''}>Una vez por cuenta</option></select></label>`+
+  `<label>Red (solo capturas)<select name="net"><option value="">—</option>${['instagram','tiktok','facebook','youtube'].map(k=>`<option ${k===m.net?'selected':''}>${k}</option>`).join('')}</select></label>`+
+  inp('icon','Ícono (emoji)',m.icon,'maxlength=8')+inp('target','Meta (cantidad)',m.target,'type=number min=1 max=600')+inp('points','Tokens',m.points,'type=number min=0 max=200')+inp('sort','Orden',m.sort,'type=number')+
+  `<label class="chk"><input type="checkbox" name="always" ${m.always?'checked':''}> Mostrar siempre</label><label class="chk"><input type="checkbox" name="active" ${m.active!==false?'checked':''}> Visible</label>`,
+  async fd=>{const {error}=await SB.rpc('admin_save_mission',{p:{...fd,id:m.id||''}});if(error)throw error;loadPet()})}
+$('addMs').onclick=()=>editMs();
+const PKIND={food:'Comida',hat:'Sombrero',eyes:'Lentes',neck:'Cuello',body:'Ropa',back:'Capa',room:'Cuarto',ride:'Vehículo'};
+function drawPi(){$('tPi').innerHTML=`<thead><tr><th></th><th>Artículo</th><th>Tipo</th><th class="n">Precio</th><th>Rareza</th><th>Tienda</th><th>Caja</th><th>Visible</th><th class="n">Lo tienen</th></tr></thead><tbody>`+
+ PIS.map(i=>`<tr data-pi="${esc(i.id)}"><td><img class="thumb" src="img/pet/${esc(i.img)}.webp" alt="" style="object-fit:contain;background:var(--bg)"></td><td><b>${esc(i.name)}</b></td><td>${PKIND[i.kind]||i.kind}</td>
+  <td class="n"><input class="pi-in" type="number" min="0" max="100000" name="cost" value="${i.cost}" aria-label="Precio"></td>
+  <td><select class="pi-in" name="rarity" style="width:auto">${Object.entries(RRZ).map(([k,v])=>`<option value="${k}" ${k===i.rarity?'selected':''}>${v}</option>`).join('')}</select></td>
+  <td><input type="checkbox" name="in_shop" ${i.in_shop?'checked':''} aria-label="En tienda"></td><td><input type="checkbox" name="in_box" ${i.in_box?'checked':''} aria-label="En caja"></td><td><input type="checkbox" name="active" ${i.active?'checked':''} aria-label="Visible"></td><td class="n">${fmt(i.owners)}</td></tr>`).join('')+'</tbody>';
+ $('tPi').querySelectorAll('tr[data-pi]').forEach(r=>r.querySelectorAll('input,select').forEach(e=>e.onchange=async()=>{const p={id:r.dataset.pi};r.querySelectorAll('input,select').forEach(x=>p[x.name]=x.type==='checkbox'?x.checked:x.value);
+  e.style.outline='2px solid #f4b10e';const {error}=await SB.rpc('admin_save_pet_item',{p});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)}))}
+$('fPet').onsubmit=async e=>{e.preventDefault();const F=$('fPet').elements;$('petMsg').textContent='Guardando…';
+ try{for(const k of ['box_odds','box_dup']){const v=F[k].value.trim();if(v){const o=JSON.parse(v);if(!['comun','raro','epico','legendario'].every(r=>Number.isFinite(+o[r])&&+o[r]>=0))throw new Error('Revisa las rarezas en '+k)}}
+  if(!/^\d+(,\d+){6}$/.test(F.login_rewards.value.replace(/\s/g,'')))throw new Error('El calendario necesita 7 números separados por coma');
+  for(const k of ['pet_care_pts','pet_care_cap','pet_streak_bonus_max','login_rewards','box_cost','box_daily_max','box_free_streak','push_max_day','box_odds','box_dup','push_on','mission_photo_day','ref_coins_friend','ref_max_month','ref_max_total','ref_days','push_missions_on']){
+   const v=F[k].type==='checkbox'?String(F[k].checked):F[k].value.replace(k==='login_rewards'?/\s/g:/^$/,'');const {error}=await SB.rpc('admin_set_setting',{k,v});if(error)throw error}
+  $('petMsg').textContent='✓ Guardado. La app ya lo usa.'}catch(x){$('petMsg').textContent='No se pudo guardar: '+x.message}};
+$('fPush').onsubmit=async e=>{e.preventDefault();const F=Object.fromEntries(new FormData($('fPush')));if(!confirm(`¿Enviar "${F.title}" a todas las personas con avisos activos?`))return;
+ $('pushMsg').textContent='Enviando…';try{const {data:{session}}=await SB.auth.getSession();
+  const r=await fetch('https://aicwdhnqlcopllqkcmzk.supabase.co/functions/v1/push-send',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'},body:JSON.stringify({mode:'manual',...F})});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));$('pushMsg').textContent=`✓ Enviado a ${j.sent} teléfonos (${j.users} personas).`;loadPet()}
+ catch(x){$('pushMsg').textContent=/Failed to fetch|404|NOT_FOUND/i.test(x.message)?'El servicio de avisos aún no está publicado en Supabase.':'No se pudo enviar: '+x.message}};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(S){drawRes();drawHours()}},200)});
+/* ---------- niveles y premios ---------- */
+let LVO=null;const PZS={oculto:'Oculto',proximamente:'Próximamente',abierto:'Abierto',cerrado:'Cerrado',sorteado:'Sorteado',entregado:'Entregado'};
+const PZK={vuelo:'✈️ Vuelo',tour:'🧭 Tour',hotel:'🏨 Hotel',experiencia:'🌋 Experiencia',producto:'🎁 Producto',otro:'⭐ Otro'};
+const WST={ganador:'Ganador (por reclamar)',reclamado:'Reclamado',entregado:'Entregado',anulado:'Anulado'};
+const pzImg=v=>!v?'img/hero.jpg':v;
+async function loadLvl(){const {data,error}=await SB.rpc('admin_lvl_overview');if(error){$('tPz').innerHTML=`<tbody><tr><td class="empty">${esc(error.message)}</td></tr></tbody>`;return}LVO=data;
+ const pend=LVO.prizes.reduce((a,p)=>a+p.winners.filter(w=>w.status==='reclamado').length,0);$('lvlBadge').hidden=!pend;$('lvlBadge').textContent=pend;
+ $('lvK').innerHTML=[['Personas con nivel',LVO.people,'#f4b10e'],['Boletos sin usar',LVO.tickets_out,'#cb194e'],['Premios abiertos',LVO.prizes.filter(p=>p.status==='abierto').length,'#41924a'],['Por entregar',pend,'#2a9fd8']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('tPz').innerHTML=`<thead><tr><th></th><th>Premio</th><th>Tipo</th><th>Aliado</th><th class="n">Nivel</th><th class="n">Cantidad</th><th>Fecha límite</th><th>Estado</th><th class="n">Participan</th><th>Ganadores</th><th></th></tr></thead><tbody>`+
+  (LVO.prizes.map(p=>`<tr><td><img class="thumb" src="${esc(pzImg(p.img))}" alt=""></td><td><b>${esc(p.title)}</b>${p.is_example?' <span class="pill r">EJEMPLO</span>':''}</td><td>${PZK[p.kind]||p.kind}</td><td>${esc(p.partner||'—')}</td><td class="n">${p.min_level}</td><td class="n">${p.stock}</td><td>${p.ends_at?dt(p.ends_at+'T12:00'):'—'}</td>
+   <td>${PZS[p.status]||p.status}</td><td class="n">${fmt(p.people)} · ${fmt(p.total)} 🎟️</td>
+   <td>${p.winners.map(w=>`<div style="margin-bottom:6px"><b>${esc(w.user||'—')}</b> · ${WST[w.status]}${w.adult?`<br><span class="note">Adulto: ${esc(w.adult)} · ${esc(w.phone||'')}</span>`:''}<br><span class="note" title="Semilla ${esc(w.seed)} · boleto ${w.pick} de ${w.total}">boleto #${w.pick+1} de ${w.total}</span><br>
+    <select class="sel" data-wm="${w.id}" aria-label="Estado del ganador">${Object.entries(WST).map(([k,v])=>`<option value="${k}" ${k===w.status?'selected':''}>${v}</option>`).join('')}</select></div>`).join('')||'—'}</td>
+   <td style="white-space:nowrap"><button class="btn" data-pe="${p.id}">Editar</button> <button class="btn" data-pp="${p.id}">Participantes</button> ${['abierto','cerrado','sorteado'].includes(p.status)&&!p.is_example&&p.id!==GVP?`<button class="btn pri" data-pd="${p.id}">🎲 Sortear</button>`:''} ${!p.people?`<button class="btn" data-px="${p.id}">Borrar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="11" class="empty">Sin premios todavía.</td></tr>')+'</tbody>';
+ $('tPz').querySelectorAll('[data-pe]').forEach(b=>b.onclick=()=>editPz(LVO.prizes.find(x=>x.id==b.dataset.pe)));
+ $('tPz').querySelectorAll('[data-pp]').forEach(b=>b.onclick=async()=>{const {data,error}=await SB.rpc('admin_prize_entries',{pid:+b.dataset.pp});if(error)return alert(error.message);
+  form('Participantes',`<div class="full tw"><table><thead><tr><th>Nombre</th><th>Correo</th><th class="n">Nivel</th><th class="n">Boletos</th><th>Fecha</th></tr></thead><tbody>${(data||[]).map(e=>`<tr><td>${esc(e.name)}</td><td>${esc(e.email||'')}</td><td class="n">${e.level||1}</td><td class="n">${e.tickets}</td><td>${dt(e.at)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nadie participa todavía.</td></tr>'}</tbody></table></div>`,async()=>{})});
+ $('tPz').querySelectorAll('[data-pd]').forEach(b=>b.onclick=async()=>{const p=LVO.prizes.find(x=>x.id==b.dataset.pd);if(!confirm(`¿Sortear "${p.title}" ahora? Se elegirán ${p.stock} ganador(es) al azar entre ${p.total} boletos.`))return;
+  b.disabled=true;const {data,error}=await SB.rpc('admin_prize_draw',{pid:p.id});b.disabled=false;if(error)return alert(error.message);alert(`✓ Sorteo hecho: ${data.length} ganador(es). Avísales para que un adulto reclame el premio.`);loadLvl()});
+ $('tPz').querySelectorAll('[data-px]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar este premio?'))return;const {error}=await SB.rpc('admin_delete_prize',{pid:+b.dataset.px});if(error)return alert(error.message);loadLvl()});
+ $('tPz').querySelectorAll('[data-wm]').forEach(s=>s.onchange=async()=>{let why=null;if(s.value==='anulado'){why=prompt('Motivo (por ejemplo: no reclamó a tiempo)');if(why===null){loadLvl();return}}
+  const {error}=await SB.rpc('admin_prize_mark',{did:+s.dataset.wm,st:s.value,why});if(error)alert(error.message);loadLvl()});
+ $('tLv').innerHTML=`<thead><tr><th class="n">Nivel</th><th>Ícono</th><th>Nombre</th><th>Nombre en inglés</th><th class="n">XP total</th><th class="n">Tokens</th><th class="n">Boletos</th><th class="n">Cajas</th><th>Premio extra (texto)</th><th class="n">Personas</th></tr></thead><tbody>`+
+  LVO.levels.map(l=>`<tr data-lv="${l.lvl}"><td class="n"><b>${l.lvl}</b></td><td><input class="pi-in" name="icon" value="${esc(l.icon)}" style="width:52px" aria-label="Ícono"></td><td><input class="pi-in" name="name" value="${esc(l.name)}" maxlength="40" aria-label="Nombre"></td><td><input class="pi-in" name="name_en" value="${esc(l.name_en||'')}" maxlength="40" aria-label="Nombre en inglés"></td>
+   <td class="n"><input class="pi-in" type="number" name="xp" value="${l.xp}" ${l.lvl===1?'disabled':''} style="width:80px" aria-label="XP"></td><td class="n"><input class="pi-in" type="number" name="coins" value="${l.coins}" style="width:70px" aria-label="Tokens"></td>
+   <td class="n"><input class="pi-in" type="number" name="tickets" value="${l.tickets}" min="0" max="20" style="width:60px" aria-label="Boletos"></td><td class="n"><input class="pi-in" type="number" name="gift_boxes" value="${l.gift_boxes}" min="0" max="10" style="width:60px" aria-label="Cajas"></td>
+   <td><input class="pi-in" name="perk" value="${esc(l.perk||'')}" maxlength="120" aria-label="Premio extra"><input type="hidden" name="perk_en" value="${esc(l.perk_en||'')}"></td><td class="n">${fmt(l.people)}</td></tr>`).join('')+'</tbody>';
+ $('tLv').querySelectorAll('tr[data-lv]').forEach(r=>r.querySelectorAll('input').forEach(e=>e.onchange=async()=>{const p={lvl:+r.dataset.lv};r.querySelectorAll('input').forEach(x=>p[x.name]=x.value);
+  e.style.outline='2px solid #f4b10e';const {error}=await SB.rpc('admin_save_level',{p});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)}));
+ $('tLi').innerHTML=`<thead><tr><th></th><th>Objeto</th><th class="n">Precio</th><th class="n">Nivel</th></tr></thead><tbody>`+LVO.items.filter(i=>i.cost>0).map(i=>`<tr><td><img class="thumb" src="img/pet/${esc(i.img)}.webp" alt="" style="object-fit:contain;background:var(--bg)"></td><td>${esc(i.name)}</td><td class="n">${i.cost}</td><td class="n"><input class="pi-in" type="number" min="1" max="99" value="${i.min_level}" data-il="${esc(i.id)}" style="width:60px" aria-label="Nivel mínimo"></td></tr>`).join('')+'</tbody>';
+ $('tLi').querySelectorAll('[data-il]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_item_level',{item:e.dataset.il,lvl:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
+ $('tLm').innerHTML=`<thead><tr><th>Misión</th><th class="n">Tokens</th><th class="n">Boletos</th></tr></thead><tbody>`+LVO.missions.map(m=>`<tr><td>${esc(m.icon||'')} ${esc(m.title)} <span class="note">${m.period==='weekly'?'semanal':'diaria'}</span></td><td class="n">${m.points}</td><td class="n"><input class="pi-in" type="number" min="0" max="10" value="${m.tickets}" data-mt="${esc(m.id)}" style="width:60px" aria-label="Boletos"></td></tr>`).join('')+'</tbody>';
+ $('tLm').querySelectorAll('[data-mt]').forEach(e=>e.onchange=async()=>{const {error}=await SB.rpc('admin_set_mission_tickets',{mid:e.dataset.mt,n:+e.value});e.style.outline=error?'2px solid #ec4647':'2px solid #41924a';if(error)alert(error.message);setTimeout(()=>e.style.outline='',1500)});
+ $('tTop').innerHTML=`<thead><tr><th>Nombre</th><th class="n">Nivel</th><th class="n">XP</th><th class="n">Boletos</th></tr></thead><tbody>`+(LVO.top.map(t=>`<tr><td>${esc(t.name||'—')}</td><td class="n">${t.level}</td><td class="n">${fmt(t.xp)}</td><td class="n">${t.tickets}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Sin datos</td></tr>')+'</tbody>';
+ if(document.activeElement!==$('rulesTx'))$('rulesTx').value=LVO.rules||'';
+ const {data:st}=await SB.from('settings').select('key,value').in('key',['xp_daily_cap','xp_rates']);(st||[]).forEach(x=>{const f=$('fXp').elements[x.key];if(f)f.value=x.value})}
+function editPz(p){p=p||{kind:'tour',stock:1,min_level:5,max_tickets:10,status:'proximamente',sort:100,is_example:false};
+ form(p.id?'Editar premio':'Nuevo premio',inp('title','Nombre del premio',p.title,'required maxlength=80 full')+inp('title_en','Nombre en inglés',p.title_en,'maxlength=80 full')+
+  `<label class="full">Descripción y condiciones<textarea name="descr" maxlength="400">${esc(p.descr||'')}</textarea></label>`+`<label class="full">Descripción en inglés<textarea name="descr_en" maxlength="400">${esc(p.descr_en||'')}</textarea></label>`+
+  `<label class="full">Foto<div class="imgrow"><img src="${esc(pzImg(p.img))}" alt=""><input type="file" accept="image/*"><input type="hidden" name="img" value="${esc(p.img||'')}"></div></label>`+
+  `<label>Tipo<select name="kind">${Object.entries(PZK).map(([k,v])=>`<option value="${k}" ${k===p.kind?'selected':''}>${v}</option>`).join('')}</select></label>`+
+  `<label>Estado<select name="status">${Object.entries(PZS).map(([k,v])=>`<option value="${k}" ${k===p.status?'selected':''}>${v}</option>`).join('')}</select></label>`+
+  inp('partner','Aliado o patrocinador',p.partner,'maxlength=80')+inp('partner_url','Enlace del aliado',p.partner_url,'type=url maxlength=300')+
+  inp('min_level','Nivel requerido',p.min_level,'type=number min=1 max=99')+inp('stock','Cantidad disponible',p.stock,'type=number min=1 max=100')+
+  inp('max_tickets','Máximo de boletos por persona',p.max_tickets,'type=number min=1 max=100')+inp('ends_at','Fecha límite',p.ends_at,'type=date')+inp('sort','Orden',p.sort,'type=number')+
+  `<label class="chk"><input type="checkbox" name="is_example" ${p.is_example?'checked':''}> Es un ejemplo (no se puede sortear)</label>`,
+  async fd=>{const {error}=await SB.rpc('admin_save_prize',{p:{...fd,id:p.id||''}});if(error)throw error;loadLvl()})}
+$('addPz').onclick=()=>editPz();
+$('fRules').onsubmit=async e=>{e.preventDefault();$('rulesMsg').textContent='Guardando…';const {error}=await SB.rpc('admin_save_rules',{body:$('rulesTx').value});$('rulesMsg').textContent=error?'No se pudo guardar: '+error.message:'✓ Guardado. La app ya lo muestra.'};
+$('fXp').onsubmit=async e=>{e.preventDefault();const F=$('fXp').elements;try{JSON.parse(F.xp_rates.value);for(const k of ['xp_daily_cap','xp_rates']){const {error}=await SB.rpc('admin_set_setting',{k,v:F[k].value});if(error)throw error}$('xpMsg').textContent='✓ Guardado'}catch(x){$('xpMsg').textContent='No se pudo guardar: '+x.message}};
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t=lvl]');if(b)loadLvl()});
+setTimeout(()=>{SB.auth.getSession().then(({data})=>{if(data.session)loadLvl().catch(()=>{})})},1500);
+/* ---------- juegos ---------- */
+const GMN={vuelo:'🦜 Vuelo',atrapa:'🫓 Atrapa',memoria:'🃏 Memoria',trivia:'❓ Trivia',ruta:'🗺️ Ruta (infinito)'};
+async function loadGames(){const {data,error}=await SB.rpc('game_admin');if(error){$('gmRk').textContent=error.message;return}const s=data.settings||{},t=data.today||{};
+ $('gmK').innerHTML=[['Partidas hoy',t.plays],['Jugadores hoy',t.players],['Tokens hoy',t.coins],['Rechazadas hoy',t.rejected],['Boletos esta semana',data.awards]].map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${fmt(v||0)}</b></div>`).join('');
+ $('fGm').innerHTML=Object.keys(s).filter(k=>k!=='games_week_reset').sort().map(k=>`<label>${esc(k)} <input name="${esc(k)}" value="${esc(s[k])}" maxlength="200" style="width:100%"></label>`).join('')+'<button class="btn pri">Guardar</button><span class="note" id="gmMsg"></span>';
+ $('gmRk').innerHTML=Object.keys(GMN).map(g=>`<b>${GMN[g]}</b><ol>${(data.rank[g]||[]).map(r=>`<li>${esc(r.nick)} · <b>${r.best}</b></li>`).join('')||'<li class="note">Sin partidas</li>'}</ol>`).join('')+`<p class="note">Semana desde ${dt(data.week_from)}</p>`;
+ $('fGm').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);let bad='';for(const [k,v] of fd){const {error}=await SB.rpc('admin_set_setting',{k,v:String(v)});if(error)bad=error.message}$('gmMsg').textContent=bad||'✓ Guardado';loadGames()}}
+$('gmReset').onclick=async()=>{if(!confirm('¿Cerrar la semana? El primer lugar de cada juego recibe 1 boleto y el ranking semanal vuelve a cero.'))return;const {data,error}=await SB.rpc('game_admin_reset_week');if(error)return alert(error.message);alert(`✓ Semana cerrada. Boletos entregados: ${data.winners}`);loadGames()};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]'))loadGames()});
+/* ---------- 🗺️ Ruta Catracha (24_ruta.sql: ruta_admin, ruta_admin_save) ---------- */
+let RTC=null;
+function rutaPaint(d){RTC=d.cfg;const f=$('rtF').elements,c=d.cfg,I=d.inf||{};f.on.checked=c.on===true;f.boletos_juego.checked=c.boletos_juego===true;f.chapters.max=d.max_chapter;
+ ['chapters','mission','star','cacao'].forEach(k=>f[k].value=c[k]);['facil','medio','hard'].forEach(k=>f[k].value=c.reto?.[k]?.goal??'');
+ $('rtOn').textContent=c.on?'Lanzado':'Oculto';$('rtOn').className='pill '+(c.on?'g':'r');
+ $('rtSt').innerHTML=`<div style="overflow-x:auto"><table><thead><tr><th>Misión</th><th>La probaron</th><th>La terminaron</th><th>Con 3 ⭐</th><th>Partidas</th><th>Rechazadas</th></tr></thead><tbody>${(d.missions||[]).map(m=>`<tr><td>${esc(m.id)} · ${esc(m.es)}</td><td>${fmt(m.tried)}</td><td><b>${fmt(m.done)}</b></td><td>${fmt(m.stars3)}</td><td>${fmt(m.runs)}</td><td>${fmt(m.rejected)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Jugadores: <b>${fmt(d.players)}</b> · Capítulos completos: ${Object.entries(d.done||{}).map(([k,v])=>`${esc(k)} → <b>${fmt(v)}</b>`).join(' · ')||'0'} · Entregado: ${fmt(d.tokens)} tokens y ${fmt(d.cacao)} cacao · Infinito: ${fmt(I.plays)} partidas, récord ${fmt(I.best)}</p>`}
+async function loadRuta(){const {data,error}=await SB.rpc('ruta_admin');if(error){$('rtMsg').textContent=error.message;return}rutaPaint(data)}
+$('rtF').onsubmit=async e=>{e.preventDefault();if(!RTC)return;const f=e.target.elements,on=f.on.checked;
+ if(on!==(RTC.on===true)&&!confirm(on?'¿Lanzar Ruta Catracha para todas las personas?':'¿Ocultar Ruta Catracha? El progreso se conserva.'))return;
+ const cfg={on,boletos_juego:f.boletos_juego.checked,reto:{}};['chapters','mission','star','cacao'].forEach(k=>cfg[k]=+f[k].value);['facil','medio','hard'].forEach(k=>cfg.reto[k]={goal:+f[k].value});
+ $('rtMsg').textContent='Guardando…';const {data,error}=await SB.rpc('ruta_admin_save',{cfg});$('rtMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)rutaPaint(data)};
+/* Carrera, cofres, cacao dorado, derrotas y piezas (27_ruta_carrera.sql y 30_ruta_cacao.sql: ruta_race_admin, ruta_race_admin_hide, ruta_race_admin_save) */
+let RCD=null;const rcSeg=ms=>(ms/1000).toFixed(1)+' s';
+const RCF=[['guazalo_ms','Don Guazalo (s)',1000],['min_ms','Mínimo posible (s)',1000],['max_ms','Máximo (s)',1000],['jade_ms','Límite jade (s)',1000],['style_max','Estilo máximo',1],['disc_max','Descubrimientos',1]],RCN=['Bronce','Plata','Oro','Jade'];
+const rcNums=v=>String(v).split(/[ ,;]+/).filter(Boolean).map(Number);
+function rcPaint(d){RCD=d;const m=$('rcM'),cur=m.value||'1-1',ms=[...new Set(d.levels.map(l=>l.mission))];m.innerHTML=ms.map(x=>`<option value="${esc(x)}"${x===cur?' selected':''}>${esc(x)} ${esc((d.names||{})[x]||'')}</option>`).join('');
+ const T=d.stats||{},L=d.levels.find(l=>l.mission===m.value&&l.lv===$('rcL').value),P=(d.spots||[]).find(x=>x.mission===m.value)||{gold_at:[],chest_at:[]},C=d.cfg.chest,K=d.cfg.cacao||{on:false,n:6,amount:[3,6],day:4,rolls:40},D=d.diff||{},O=d.pods||{},F=d.fails||[];
+ $('rcSt').textContent=`${fmt(T.runs)} carreras de ${fmt(T.players)} personas · ${fmt(T.unranked)} sin ranking · ${fmt(T.rejected)} rechazadas · ${fmt(T.tokens)} tokens · ${fmt(T.chests)} cofres · ${fmt(T.gold)} boletos dorados · ${fmt(O.got)} cacaos dorados (${fmt(O.cacao)} de cacao; salieron ${fmt(O.out)}) · repeticiones: ${fmt(d.ghosts)} (${fmt(d.ghosts_kb)} KB)`;
+ const mxF=Math.max(1,...F.map(x=>x.n));$('rcDif').innerHTML=`<h3>¿Dónde pierden en este nivel?</h3><p class="note">${fmt(D.starts)} carreras empezadas por ${fmt(D.people)} personas · ganadas ${fmt(D.won)} (${D.starts?Math.round(100*D.won/D.starts):0} %) por ${fmt(D.won_people)} personas · sin ganar tras perder ${fmt(D.lost)} · abandonadas sin perder ${fmt(D.left)}</p>`+(F.length?`<table><thead><tr><th>Tramo</th><th>Derrotas</th><th></th><th>Personas</th><th>Motivos</th></tr></thead><tbody>${F.map(x=>`<tr><td>${x.seg?x.seg+' ':''}${esc(x.name||(x.seg?'':'Sin dato'))}</td><td><b>${fmt(x.n)}</b></td><td style="width:90px"><div style="height:8px;border-radius:4px;background:currentColor;opacity:.55;width:${Math.round(100*x.n/mxF)}%"></div></td><td>${fmt(x.people)}</td><td>${Object.entries(x.why||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${esc(k)} ${fmt(v)}`).join(', ')}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Todavía nadie ha perdido aquí.</p>')+'<h3>Ranking</h3>';
+ $('rcTop').innerHTML=(d.top||[]).length?`<table><thead><tr><th>#</th><th>Apodo</th><th>Puntaje</th><th>Tiempo</th><th>Abierta de más</th><th>Intentos raros</th><th></th></tr></thead><tbody>${d.top.map(x=>`<tr><td>${x.pos}</td><td>${esc(x.nick)}</td><td><b>${fmt(x.score)}</b></td><td>${rcSeg(x.ms)}</td><td>${x.extra_s==null?'—':fmt(x.extra_s)+' s'}</td><td>${fmt(x.bad)}</td><td><button class="btn no" type="button" data-rch="${esc(x.user_id)}">Quitar</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Todavía no hay carreras aquí.</p>';
+ $('rcHid').innerHTML=(d.hidden||[]).map(x=>`<p class="note">Fuera del ranking: <b>${esc(x.nick)}</b> ${esc(x.why||'')} <button class="btn" type="button" data-rcs="${esc(x.user_id)}">Volver a mostrar</button></p>`).join('');
+ const num=(n,l,v)=>`<label>${l}<input name="${n}" type="number" min="0" step="any" value="${esc(v)}" required style="width:110px"></label>`,txt=(n,l,v)=>`<label>${l}<input name="${n}" value="${esc(v)}" style="width:190px"></label>`;
+ $('rcF').innerHTML=L?RCF.map(([k,l,q])=>num(k,l,L[k]/q)).join('')+RCN.map((l,i)=>num('m'+i,'Puntaje '+l,L.medals[i])).join('')+'<button class="btn pri">Guardar nivel</button>':'';
+ $('rcG').innerHTML=`<label class="row"><input type="checkbox" name="on" ${C.on?'checked':''}> Cofres encendidos</label>`+txt('tk','Tokens del cofre (de, a)',C.tokens.join(', '))+txt('ca','Cacao del cofre (de, a)',C.cacao.join(', '))+['tokens','cacao','pieza'].map(k=>num('o_'+k,'Peso: '+k,C.odds[k])).join('')
+  +txt('ga','Boleto dorado: segundo mínimo de cada escondite',P.gold_at.join(', '))+txt('cb','Cofre: segundo mínimo de cada escondite',P.chest_at.join(', '))
+  +`<label class="row"><input type="checkbox" name="k_on" ${K.on?'checked':''}> Cacao dorado encendido</label>`+num('k_n','Cacao dorado: 1 de cada',K.n)+txt('k_a','Cacao dorado: cantidad (de, a)',K.amount.join(', '))+num('k_d','Cacao dorado: máximo al día',K.day)+num('k_r','Cacao dorado: carreras con sorteo al día',K.rolls)+txt('k_s','Cacao dorado: escondites propios (vacío = los del cofre)',(P.cacao_at||[]).join(', '))
+  +(d.items||[]).map(i=>`<label class="row"><input type="checkbox" name="i_${esc(i.id)}" ${i.active?'checked':''}> ${esc(i.es)} (${fmt(i.got)} la tienen)</label>`).join('')+'<button class="btn pri">Guardar</button>'}
+async function loadRc(){const {data,error}=await SB.rpc('ruta_race_admin',{m:$('rcM').value||'1-1',nivel:$('rcL').value,per:$('rcP').value});if(error){$('rcMsg').textContent=error.message;return}rcPaint(data)}
+async function rcSave(a){$('rcMsg').textContent='Guardando…';const {error}=await SB.rpc('ruta_race_admin_save',a);$('rcMsg').textContent=error?error.message:'✓ Guardado. El juego ya lo usa.';if(!error)loadRc()}
+['rcM','rcL','rcP'].forEach(i=>$(i).onchange=loadRc);
+$('rcF').onsubmit=e=>{e.preventDefault();const f=e.target.elements,o={mission:$('rcM').value,lv:$('rcL').value,medals:RCN.map((_,i)=>Math.round(+f['m'+i].value))};RCF.forEach(([k,,q])=>o[k]=Math.round(+f[k].value*q));rcSave({lv:[o]})};
+$('rcG').onsubmit=e=>{e.preventDefault();const f=e.target.elements;rcSave({cfg:{chest:{on:f.on.checked,tokens:rcNums(f.tk.value),cacao:rcNums(f.ca.value),odds:{tokens:+f.o_tokens.value,cacao:+f.o_cacao.value,pieza:+f.o_pieza.value}},cacao:{on:f.k_on.checked,n:+f.k_n.value,amount:rcNums(f.k_a.value),day:+f.k_d.value,rolls:+f.k_r.value}},
+ spots:[{mission:$('rcM').value,gold_at:rcNums(f.ga.value),chest_at:rcNums(f.cb.value),cacao_at:rcNums(f.k_s.value)}],items:(RCD.items||[]).map(i=>({id:i.id,active:f['i_'+i.id].checked}))})};
+$('rcCard').addEventListener('click',async e=>{const h=e.target.closest('[data-rch]'),v=e.target.closest('[data-rcs]');if(!h&&!v)return;let why=null;if(h){why=prompt('¿Quitar a esta persona de los rankings de la carrera? Motivo (solo lo ve el panel):','Tiempo sospechoso');if(why===null)return}
+ const {error}=await SB.rpc('ruta_race_admin_hide',{uid:(h||v).dataset.rch||(h||v).dataset.rcs,hide:!!h,why});if(error)return alert(error.message);loadRc()});
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=games]')){loadRuta();loadRc()}});
+/* ---------- Sorteo del Giveaway (supabase/17_referidos_boletos.sql: giveaway_admin, giveaway_draw) ---------- */
+const GVP=1;let GVD=null;
+const gvF=d=>d?new Date(d).toLocaleString('es-HN',{timeZone:'America/Tegucigalpa',dateStyle:'medium',timeStyle:'short'}):'';
+async function loadGv(){const box=$('gvBox');const {data,error}=await SB.rpc('giveaway_admin',{pid:GVP});if(error){box.innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}
+ const d=GVD=data,cur=(d.draws||[]).find(x=>x.status==='vigente'),src=d.by_src||{};
+ const SRCN={nivel:'nivel',misiones:'misiones',juegos:'juegos',cacao:'cacao',referidos:'referidos',otro:'otros'};
+ box.innerHTML=`<div class="kpis" style="margin:10px 0"><div class="kpi" style="--k:#0a8fb0"><div class="l">Boletos en el sorteo</div><div class="v">${fmt(d.total)}</div><div class="s">${Object.entries(src).map(([k,v])=>`${SRCN[k]||k} ${v}`).join(' · ')||'—'}</div></div>
+  <div class="kpi" style="--k:#18b6a2"><div class="l">Personas</div><div class="v">${fmt(d.people)}</div></div><div class="kpi" style="--k:#f7a823"><div class="l">Cierre</div><div class="v" style="font-size:16px">${gvF(d.ends)}</div><div class="s">${d.can_draw?'✅ Ya cerró: se puede sortear':'⏳ Todavía no se puede sortear'}</div></div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" id="gvGo" type="button" ${d.can_draw&&d.total?'':'disabled'}>🎲 ${cur?'Repetir sorteo (con motivo)':'Hacer sorteo'}</button>${cur?'<button class="btn" id="gvRe" type="button">▶ Ver la tómbola otra vez (para grabar)</button>':''}</div>
+  ${(d.draws||[]).map(x=>`<div class="card" style="margin-top:10px;${x.status==='repetido'?'opacity:.6':''}"><b>${x.status==='vigente'?'✅ Resultado oficial':'↩️ Repetido'}</b> · ${gvF(x.at)} · ${fmt(x.total)} boletos de ${fmt(x.people)} personas${x.reason?`<br><span class="note">Motivo de repetir: ${esc(x.reason)}</span>`:''}
+   <div class="tw"><table><thead><tr><th>Puesto</th><th>Boleto</th><th>Apodo</th><th>Nombre</th><th>Correo</th><th>Adulto que reclama</th></tr></thead><tbody>${(x.picks||[]).map(k=>`<tr><td>${k.rank===1?'🏆 Ganador':'Suplente '+(k.rank-1)}</td><td><b>${esc(k.num)}</b></td><td>${esc(k.nick||'')}</td><td>${esc(k.name||'')}</td><td>${esc(k.email||'')}</td><td>${k.adult?esc(k.adult)+' · '+esc(k.phone||''):'—'}</td></tr>`).join('')}</tbody></table></div>
+   <p class="note">Huella de los boletos (md5): <code>${esc(x.hash)}</code> · azar: <code>${esc((x.rnd||'').slice(0,48))}</code></p></div>`).join('')}`;
+ const g=$('gvGo');if(g)g.onclick=async()=>{let why=null;
+  if(cur){why=prompt('El sorteo ya se hizo. ¿Por qué hay que repetirlo? (queda registrado)');if(!why||why.trim().length<5)return alert('Escribe el motivo (mínimo 5 letras).')}
+  else if(!confirm(`¿Hacer el sorteo ahora? Participan ${d.total} boletos de ${d.people} personas. Se elige 1 ganador y 2 suplentes. Esto se hace una sola vez.`))return;
+  g.disabled=true;const {data:r,error:e}=await SB.rpc('giveaway_draw',{pid:GVP,why});g.disabled=false;if(e)return alert(e.message);GVD=r;const nw=(r.draws||[]).find(x=>x.status==='vigente');await loadGv();if(nw)tombola(nw)};
+ const re=$('gvRe');if(re)re.onclick=()=>tombola(cur)}
+function tombola(x){const T=$('gvT'),N=$('gvTN'),W=$('gvTW'),S=$('gvTS');T.classList.add('on');N.classList.remove('win');W.textContent='';S.innerHTML='';$('gvTT').textContent=`${fmt(x.total)} boletos · ${fmt(x.people)} participantes`;
+ const pool=(GVD&&GVD.sample&&GVD.sample.length?GVD.sample:['HS-000000']);const P=x.picks||[];let step=0;
+ const spin=(target,ms,done)=>{const t0=performance.now();let last=0;const f=now=>{const k=Math.min(1,(now-t0)/ms),gap=30+520*k*k*k;
+   if(now-last>gap){last=now;N.textContent=k>=1?target:pool[Math.floor(Math.random()*pool.length)]}
+   if(k<1)requestAnimationFrame(f);else{N.textContent=target;N.classList.add('win');done()}};requestAnimationFrame(f)};
+ const next=()=>{const k=P[step];if(!k)return;N.classList.remove('win');
+  spin(k.num,step===0?7000:4000,()=>{if(step===0){W.textContent=`🏆 ¡Ganador! ${k.nick||''}`}else{S.insertAdjacentHTML('beforeend',`<div>Suplente ${step}<b>${esc(k.num)}</b>${esc(k.nick||'')}</div>`)}step++;if(P[step])setTimeout(next,2600)})};
+ W.textContent='🎲 Girando…';setTimeout(next,600)}
+$('gvTX').onclick=()=>$('gvT').classList.remove('on');
+$('gvLoad').onclick=loadGv;
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t=lvl]'))loadGv()});
+boot();
+
+document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('span');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Mostrar contraseña');b.textContent='👁';w.appendChild(b);
+ b.onclick=()=>{const v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'🙈':'👁';b.setAttribute('aria-label',v?'Ocultar contraseña':'Mostrar contraseña');i.focus()}});
+
+
+/* etiquetas para ver las tablas como tarjetas en el teléfono */
+function labelTables(root){(root||document).querySelectorAll('.tw table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
+ t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{if(td.colSpan>1)return;const l=h[i]||'';if(td.dataset.l!==l)td.dataset.l=l}))})}
+
+/* ---------- Tokens y cacao (supabase/15_cacao.sql, 16_referidos.sql) ---------- */
+let CCD=null,CCU=[];
+const ccT=(rows,cols)=>rows.length?`<div style="overflow:auto"><table><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin datos</div>';
+const ccD=d=>d?new Date(d).toLocaleString('es-HN',{dateStyle:'short',timeStyle:'short'}):'';
+async function loadCacao(){const [a,o,r]=await Promise.all([SB.rpc('fichas_admin'),SB.rpc('cacao_admin_orders',{st:$('ccOSt').value}),SB.rpc('ref_admin')]);
+ if(a.error){$('ccK').innerHTML=`<div class="empty">${esc(a.error.message)}</div>`;return}const d=CCD=a.data,t=d.today||{};
+ const open=(o.data||[]).filter(x=>x.status==='pendiente').length;const bd=$('ccBadge');bd.hidden=!open;bd.textContent=open;
+ $('ccK').innerHTML=[['Partidas hoy',t.plays,'#2a9fd8'],['Jugadores hoy',t.players,'#41924a'],['Tokens usados hoy',t.bet,'#8a3fa8'],['Tokens devueltos hoy',t.paid,'#ec7a0e'],['Cacao de juegos hoy',t.cacao,'#7a4a24'],['Pedidos pendientes',open,'#cb194e']].map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
+ $('ccOrd').innerHTML=ccT(o.data||[],[['Fecha',x=>ccD(x.at)],['Premio',x=>esc(x.reward)+' · '+x.cost+' 🍫'],['Usuario',x=>esc(x.nick||x.user)],['Adulto',x=>esc(x.adult||'')+'<br>'+esc(x.phone||'')],['Dirección',x=>esc(x.address||'—')],
+  ['Estado',x=>`<select data-ord="${x.id}">${['pendiente','preparando','enviado','entregado','cancelado'].map(v=>`<option ${v===x.status?'selected':''}>${v}</option>`).join('')}</select>${x.note?`<br><small>${esc(x.note)}</small>`:''}`]]);
+ $('ccRw').innerHTML=ccT(d.rewards||[],[['Premio',x=>`<img src="${esc(x.img||'')}" alt="" style="width:34px;vertical-align:middle"> ${esc(x.name)}`],['Cacao',x=>x.cost],['Stock',x=>x.stock??'∞'],['Por persona',x=>x.per_user],['L',x=>x.cost_lps??''],['Activo',x=>x.active?'✓':'—'],['',x=>`<button class="btn" data-rw="${esc(x.id)}" type="button">Editar</button>`]]);
+ const f=$('ccCfg');f.f.value=JSON.stringify(d.fichas_cfg,null,1);f.r.value=JSON.stringify(d.reto,null,1);f.c.value=JSON.stringify(d.cacao_cfg,null,1);f.ref.value=JSON.stringify((r.data||{}).cfg||{},null,1);f.on.checked=String(d.real_on)==='true';
+ $('ccKind').innerHTML=ccT(d.by_kind||[],[['Tipo',x=>x.kind+(x.game?' · '+x.game:'')],['Nivel',x=>x.lvl||''],['Partidas',x=>fmt(x.plays)],['Ganadas',x=>fmt(x.won)],['Retorno tokens',x=>(x.rtp??'—')+' %'],['Cacao',x=>fmt(x.cacao||0)],['Rechazadas',x=>x.rejected]]);
+ $('ccWk').innerHTML=ccT(d.weeks||[],[['Semana',x=>x.week],['Cacao emitido',x=>fmt(x.emitted)],['Canjeado',x=>fmt(x.redeemed)],['Usuarios',x=>x.users],['Por fuente',x=>Object.entries(x.by_src||{}).map(([k,v])=>`${k} ${v}`).join(' · ')],['Costo premios (L)',x=>fmt((d.week_cost||[]).filter(c=>c.week===x.week).reduce((a,c)=>a+(+c.lps||0),0))]]);
+ CCU=d.top||[];$('ccTop').innerHTML=ccT(CCU,[['Apodo',x=>esc(x.nick)],['Nombre',x=>esc(x.name||'')],['Tokens',x=>fmt(x.fichas)],['Cacao',x=>fmt(x.cacao)]]);
+ $('ccRuns').innerHTML=ccT(d.runs||[],[['Hora',x=>ccD(x.started_at)],['Apodo',x=>esc(x.nick)],['Juego',x=>x.kind==='cruza'?'¡Cruzá! '+x.lvl:'Reto '+x.game+' '+x.lvl],['Tokens',x=>x.bet+' → '+(x.payout||0)],['Paso/crash',x=>x.step+' / '+(x.crash??'·')],['Estado',x=>x.status+(x.why?' ('+esc(x.why)+')':'')],['Cacao',x=>x.cacao||0]]);
+ const R=r.data||{};$('ccRefTop').innerHTML=ccT(R.top||[],[['Apodo',x=>esc(x.nick)],['Invitados',x=>x.total],['✅ Válidos (jugaron)',x=>x.valid||0],['⏳ Pendientes',x=>x.pending||0],['🎟️ Boletos',x=>(x.tk||0)+'/6'],['Activos',x=>x.active],['Nivel 10',x=>x.l10],['🚩',x=>x.flagged],['Cacao',x=>x.cacao||0]]);
+ $('ccRefL').innerHTML=ccT(R.list||[],[['Fecha',x=>ccD(x.at)],['Invita',x=>esc(x.inviter_nick)],['Amigo',x=>esc(x.friend_nick)+' (nv '+x.friend_lvl+')'],['Etapa',x=>x.flagged?'🚩 '+esc(x.flagged):(x.l10_at?'nivel 10':x.active_at?'activo':'registro')],['Jugó',x=>x.played_at?'✅ '+ccD(x.played_at):'⏳'],['Cacao inv/amigo',x=>(x.cacao_inviter||0)+' / '+(x.cacao_friend||0)]])}
+async function loadTc(){const {data,error}=await SB.rpc('tc_admin');if(error){$('tcSt').innerHTML=`<div class="empty">${esc(error.message)}</div>`;return}const f=$('tcF'),c=data.cfg||{};
+ f.rate.value=c.rate??10;f.week.value=c.week??150;f.on.checked=c.on!==false;const w=data.week||{};
+ $('tcSt').innerHTML=`<p class="note">Esta semana: <b>${fmt(w.cacao||0)}</b> cacao cambiado por <b>${fmt(w.users||0)}</b> personas.</p>`+ccT(data.weeks||[],[['Semana',x=>x.week],['Cacao por cambio',x=>fmt(x.cacao)],['Personas',x=>x.users]])}
+$('tcF').onsubmit=async e=>{e.preventDefault();const f=e.target;const {error}=await SB.rpc('tc_admin_save',{cfg:{rate:+f.rate.value,week:+f.week.value,on:f.on.checked}});$('tcMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)loadTc()};
+$('ccOSt').onchange=loadCacao;
+$('ccOrd').onchange=async e=>{const s=e.target.closest('[data-ord]');if(!s)return;let why=null;if(s.value==='cancelado'){why=prompt('Motivo de la cancelación (se devuelve el cacao):');if(why===null){loadCacao();return}}
+ const {error}=await SB.rpc('cacao_admin_order_set',{oid:+s.dataset.ord,st:s.value,why});if(error)alert(error.message);loadCacao()};
+function ccRwEdit(x){x=x||{kind:'fisico',active:true,per_user:1,sort:100};const F=['id','kind','name','name_en','descr','descr_en','img','cost','stock','per_user','cost_lps','sort'];
+ $('dT').textContent=x.id?'Editar premio':'Premio nuevo';$('dErr').textContent='';
+ $('dBody').innerHTML=F.map(k=>`<label>${k}<input name="${k}" value="${esc(x[k]??'')}" ${k==='id'&&x.id?'readonly':''}></label>`).join('')+`<label><input type="checkbox" name="active" ${x.active?'checked':''}> activo</label>`;
+ const fm=$('dForm');fm.onsubmit=async e=>{if(e.submitter&&e.submitter.value==='cancel')return;e.preventDefault();const p={};F.forEach(k=>p[k]=fm.elements[k].value);p.active=fm.elements.active.checked;
+  const {error}=await SB.rpc('cacao_admin_reward_save',{p});if(error){$('dErr').textContent=error.message;return}$('dlg').close();loadCacao()};$('dlg').showModal()}
+$('ccRw').onclick=e=>{const b=e.target.closest('[data-rw]');if(b)ccRwEdit((CCD.rewards||[]).find(r=>r.id===b.dataset.rw))};$('ccRwNew').onclick=()=>ccRwEdit();
+$('ccCfg').onsubmit=async e=>{e.preventDefault();const f=e.target;let J;try{J=[f.f.value,f.r.value,f.c.value,f.ref.value].map(v=>JSON.parse(v))}catch(x){$('ccMsg').textContent='JSON no válido: '+x.message;return}
+ const a=await SB.rpc('fichas_admin_save',{fcfg:J[0],reto:J[1],ccfg:J[2],real_on:f.on.checked});const b=await SB.rpc('ref_admin_save',{cfg:J[3]});$('ccMsg').textContent=(a.error||b.error)?.message||'✓ Guardado. La app ya lo usa.';if(!a.error)loadCacao()};
+$('ccGive').onsubmit=async e=>{e.preventDefault();const f=e.target,u=CCU.find(x=>x.nick===f.nick.value.trim());if(!u)return alert('No encontré ese apodo en el top. Usa el apodo exacto.');
+ if(!confirm(`¿Ajustar ${f.amt.value} ${f.cur.value==='f'?'tokens':'cacao'} a ${u.nick}?`))return;const {error}=await SB.rpc('fichas_admin_give',{uid:u.user_id,cur:f.cur.value,amt:+f.amt.value,why:f.why.value||null});if(error)return alert(error.message);f.reset();loadCacao()};
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t="cacao"]');if(b){loadCacao();loadTc()}});
+/* ---------- solicitudes de aliados (aliados.html) ---------- */
+const AST={subiendo:['Fotos incompletas','y'],nuevo:['Nueva','r'],revision:['En revisión','b'],aprobado:['Aprobada','g'],publicado:['Publicada','g'],rechazado:['Rechazada','']};
+const AMAIL={pendiente:['Correo pendiente','y'],enviado:['Correo enviado','g'],error:['Error de correo','r']};
+const APLAN={mensual:'Mensual · USD 20/mes',anual:'Anual · USD 200/año'};
+let ALI=[];
+const aPlace=a=>a.place_id?plN(a.place_id):(a.place_other?a.place_other+' (otro)':'—');
+const aFree=a=>a.free_until?new Date(a.free_until+'T12:00:00').toLocaleDateString('es-HN',{day:'numeric',month:'long',year:'numeric'}):'';
+const aSize=n=>(n/1048576).toFixed(1).replace('.',',')+' MB';
+async function loadAli(){if(!PLS.length)await loadLug().catch(()=>{});const {data,error}=await SB.rpc('admin_ally_list');if(error){$('tAli').innerHTML=`<tr><td class="empty">${esc(error.message)}</td></tr>`;return}
+ ALI=data||[];const n=ALI.filter(a=>a.status==='nuevo').length;$('aliBadge').hidden=!n;$('aliBadge').textContent=n||'';drawAli()}
+function drawAli(){const f=$('aliF').value;const L=ALI.filter(a=>!f||(f==='mail'?a.mail_status!=='enviado'&&a.status!=='subiendo':a.status===f));
+ const c=k=>ALI.filter(a=>a.status===k).length;
+ $('aliK').innerHTML=[['Nuevas',c('nuevo'),'#cb194e'],['En revisión',c('revision'),'#2a9fd8'],['Aprobadas',c('aprobado'),'#41924a'],['Publicadas',c('publicado'),'#8a3fa8'],
+  ['Correo pendiente',ALI.filter(a=>a.mail_status!=='enviado'&&a.status!=='subiendo').length,'#f4b10e'],['Plan anual',ALI.filter(a=>a.plan==='anual').length,'#ec7a0e']]
+  .map(([l,v,k])=>`<div class="kpi" style="--k:${k}"><div class="l">${l}</div><div class="v">${fmt(v)}</div></div>`).join('');
+ $('tAli').innerHTML=`<thead><tr><th>Fecha</th><th>Negocio</th><th>Destino</th><th>Plan</th><th class="n">Fotos</th><th>Estado</th><th>Correo</th><th>Gratis hasta</th><th></th></tr></thead><tbody>`+
+  (L.map(a=>`<tr><td>${dt(a.created_at)}</td><td><b>${esc(a.name)}</b><br><span class="note">${esc(a.type)}</span></td><td>${esc(aPlace(a))}</td><td>${esc(APLAN[a.plan]||a.plan)}</td><td class="n">${(a.photos||[]).length}</td>
+   <td><span class="pill ${AST[a.status][1]}">${AST[a.status][0]}</span></td><td>${a.status==='subiendo'?'—':`<span class="pill ${AMAIL[a.mail_status][1]}">${AMAIL[a.mail_status][0]}</span>`}</td>
+   <td>${a.free_until?`<span class="free">${esc(aFree(a))}</span>`:'—'}</td><td><button class="btn pri" data-al="${a.id}">Ver ficha</button></td></tr>`).join('')||'<tr><td colspan="9" class="empty">No hay solicitudes con este filtro. Comparte el enlace hondurassecreta.online/aliados.html</td></tr>')+'</tbody>'}
+$('aliF').onchange=drawAli;
+$('tAli').onclick=e=>{const b=e.target.closest('[data-al]');if(b)openAli(b.dataset.al)};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t="ali"]'))loadAli()});
+async function openAli(id){const a=ALI.find(x=>x.id===id);if(!a)return;const P=a.photos||[];
+ let urls={};if(P.length){const {data}=await SB.storage.from('aliados').createSignedUrls(P.map(p=>p.path),3600);(data||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ const fn=p=>`${a.name.replace(/[^\p{L}\p{N}]+/gu,'_').slice(0,40)}_${p.path.split('/')[1]}`;
+ const row=(k,v)=>v===null||v===undefined||v===''?'':`<dt>${k}</dt><dd>${v}</dd>`;
+ const wa=`https://wa.me/${esc(a.whatsapp)}?text=${encodeURIComponent(`Hola ${a.contact_name} 👋 Te escribimos de Honduras Secreta por la solicitud de aliado de "${a.name}".`)}`;
+ $('uBody').innerHTML=`<div class="alh"><h2 id="uT">${esc(a.name)}</h2><span class="pill ${AST[a.status][1]}">${AST[a.status][0]}</span>${a.status!=='subiendo'?`<span class="pill ${AMAIL[a.mail_status][1]}">${AMAIL[a.mail_status][0]}</span>`:''}
+  ${a.free_until?`<span class="free">🎁 Gratis hasta: ${esc(aFree(a))}</span>`:''}</div>
+  <div class="usec"><h3>Fotos en calidad original (${P.length})</h3>${P.length?`<div class="alg">${P.map(p=>`<figure><div class="im" data-zoom="${esc(urls[p.path]||'')}" style="background-image:url('${esc(urls[p.path]||'')}')">${/\.(heic|heif)$/i.test(p.path)?'HEIC (descárgala para verla)':''}</div>
+   <figcaption><span>${p.main?'⭐ Principal':'Adicional'} · ${aSize(p.size)}</span><a href="#" data-dl="${esc(p.path)}" data-fn="${esc(fn(p))}">⬇ Original</a></figcaption></figure>`).join('')}</div>`:'<p class="note">Sin fotos registradas.</p>'}</div>
+  <div class="usec"><h3>Negocio</h3><dl class="ald">${row('Tipo',esc(a.type))}${row('Destino',esc(aPlace(a)))}${row('Descripción',esc(a.descr))}${row('Promo para usuarios',esc(a.promo))}${row('Pasaporte Secreto',a.passport?'Sí, quiere ser parada':'No')}
+   ${row('Plan',esc(APLAN[a.plan]))}${row('Promo 2 meses',a.promo_free?'Sí (se unió antes del 5 de enero de 2027)':'No')}</dl></div>
+  <div class="usec"><h3>Contacto público (se muestra en la app)</h3><dl class="ald">${row('WhatsApp',`<a href="${wa}" target="_blank" rel="noopener">+${esc(a.whatsapp)}</a>`)}${row('Teléfono',esc(a.phone))}
+   ${row('Instagram',a.instagram?`<a href="https://instagram.com/${esc(a.instagram)}" target="_blank" rel="noopener">@${esc(a.instagram)}</a>`:'')}${row('Sitio web',esc(a.website))}${row('Precios',a.price?'$'.repeat(a.price):'')}</dl></div>
+  <div class="usec"><h3>Contacto interno (no se publica)</h3><dl class="ald">${row('Persona',esc(a.contact_name))}${row('Correo',a.contact_email?`<a href="mailto:${esc(a.contact_email)}">${esc(a.contact_email)}</a>`:'')}${row('Teléfono',esc(a.contact_phone))}
+   ${row('Idioma',a.lang==='en'?'Inglés':'Español')}${row('Enviada',new Date(a.created_at).toLocaleString('es-HN'))}${row('Publicada',a.published_at?new Date(a.published_at).toLocaleString('es-HN'):'')}${row('Correo',a.mail_error?esc(a.mail_error):a.mail_sent_at?'Enviado el '+new Date(a.mail_sent_at).toLocaleString('es-HN'):'')}</dl></div>
+  <div class="usec"><h3>Seguimiento</h3><div class="dgrid" style="margin-top:0"><label>Estado<select id="alSt">${['nuevo','revision','aprobado','publicado','rechazado'].map(k=>`<option value="${k}" ${a.status===k?'selected':''}>${AST[k][0]}</option>`).join('')}</select></label>
+   <label class="full">Notas del admin<textarea id="alNo" maxlength="2000">${esc(a.admin_notes||'')}</textarea></label></div>
+   <div class="row" style="margin-top:8px"><button class="btn pri" id="alSave">Guardar estado y notas</button><span class="note" id="alMsg" role="status"></span></div></div>
+  <div class="row" style="margin-top:10px">${a.status!=='publicado'?'<button class="btn pri" id="alPub">🚀 Publicar como empresa</button>':(a.operator_id?`<span class="pill g">Empresa #${a.operator_id} creada</span>`:'')}
+   <button class="btn" id="alMail">✉️ ${a.mail_status==='enviado'?'Reenviar correo':'Reenviar correo (pendiente)'}</button><a class="btn" href="${wa}" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+  <div class="danger"><div class="row" style="margin:0;justify-content:space-between"><span class="note">Borra la solicitud y sus fotos originales para siempre.</span><button class="btn" id="alDel" style="color:var(--critical)">Borrar solicitud</button></div></div>`;
+ const D=$('uDlg');if(!D.open)D.showModal();
+ $('uBody').querySelectorAll('[data-zoom]').forEach(x=>x.onclick=()=>{if(!x.dataset.zoom||/HEIC/.test(x.textContent))return;$('phZoom').querySelector('img').src=x.dataset.zoom;$('phZoom').showModal()});
+ $('uBody').querySelectorAll('[data-dl]').forEach(x=>x.onclick=async e=>{e.preventDefault();const {data,error}=await SB.storage.from('aliados').createSignedUrl(x.dataset.dl,600,{download:x.dataset.fn});if(error)return alert(error.message);location.href=data.signedUrl});
+ $('alSave').onclick=async()=>{$('alMsg').textContent='Guardando…';const {error}=await SB.rpc('admin_ally_update',{aid:a.id,st:$('alSt').value,notes:$('alNo').value||null});
+  if(error){$('alMsg').textContent=error.message;return}$('alMsg').textContent='✓ Guardado';await loadAli();openAli(a.id)};
+ $('alMail').onclick=async()=>{const b=$('alMail');b.disabled=true;b.textContent='Enviando…';
+  try{const {data:{session}}=await SB.auth.getSession();const r=await fetch('https://aicwdhnqlcopllqkcmzk.supabase.co/functions/v1/aliado-nuevo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+session.access_token,apikey:'sb_publishable_YLEBx7SyxL6ULxptWZMIFw_5khH62Vn'},body:JSON.stringify({id:a.id,resend:true})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||('error '+r.status));
+   alert(j.mail==='enviado'?'✓ Correo enviado a hondurassecreta@gmail.com':j.mail==='pendiente'?'El correo sigue pendiente: falta configurar la clave BREVO_API_KEY en Supabase (Edge Functions → Secrets).':'No se pudo enviar: '+(j.mail_error||'error del proveedor'))}
+  catch(x){alert('No se pudo enviar: '+x.message)}await loadAli();openAli(a.id)};
+ $('alDel').onclick=async()=>{if(!confirm(`¿Borrar la solicitud de "${a.name}" y sus fotos para siempre?`))return;
+  if(P.length){const {error}=await SB.storage.from('aliados').remove(P.map(p=>p.path));if(error)return alert(error.message)}
+  const {error}=await SB.rpc('admin_ally_delete',{aid:a.id});if(error)return alert(error.message);D.close();loadAli()};
+ const pub=$('alPub');if(pub)pub.onclick=()=>publishAli(a,urls)}
+async function publishAli(a,urls){const main=(a.photos||[]).find(p=>p.main);let img='',warn='';
+ if(!PLS.length)await loadLug();
+ const b=$('alPub');b.disabled=true;b.textContent='Preparando la foto…';
+ // la foto principal se copia a "media" (pública) en tamaño para la app; la original queda en el bucket privado
+ if(main&&urls[main.path]){try{const r=await fetch(urls[main.path]);if(!r.ok)throw new Error(r.status);img=await upload(await r.blob())}catch(x){warn='No se pudo convertir la foto principal (si es HEIC, descárgala y súbela aquí como JPG).'}}
+ b.disabled=false;b.textContent='🚀 Publicar como empresa';$('uDlg').close();
+ const o={name:a.name,place_id:a.place_id||$('oF').value||(PLS[0]||{}).id,type:a.type,descr:a.descr,whatsapp:a.whatsapp,phone:a.phone,instagram:a.instagram,website:a.website,price:a.price,sort:100,img,ally:a.passport,stamp_points:20,active:true};
+ form('Publicar como empresa',(a.place_id?'':`<p class="note full" style="grid-column:1/-1;color:var(--critical)">El negocio escribió otro destino: "${esc(a.place_other||'')}". Elige el lugar más cercano o crea el lugar primero.</p>`)+
+  (warn?`<p class="note full" style="grid-column:1/-1;color:var(--critical)">${esc(warn)}</p>`:'')+inp('name','Nombre',o.name,'required maxlength=80 full')+
+  `<label>Lugar<select name="place_id">${PLS.map(p=>`<option value="${esc(p.id)}" ${p.id===o.place_id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`+
+  `<label>Tipo<select name="type">${OTYPES.map(t=>`<option ${t===o.type?'selected':''}>${t}</option>`).join('')}</select></label>`+
+  `<label class="full">Descripción corta<textarea name="descr" maxlength="300">${esc(o.descr||'')}</textarea></label>`+
+  inp('whatsapp','WhatsApp (con o sin 504)',o.whatsapp,'inputmode=tel')+inp('phone','Teléfono',o.phone)+inp('instagram','Instagram (usuario)',o.instagram)+inp('website','Sitio web',o.website)+
+  `<label>Precio<select name="price"><option value="">—</option>${[1,2,3].map(n=>`<option value="${n}" ${o.price==n?'selected':''}>${'$'.repeat(n)}</option>`).join('')}</select></label>`+inp('sort','Orden',o.sort,'type=number')+
+  imgF(o.img)+`<label class="chk"><input type="checkbox" name="ally" ${o.ally?'checked':''}> Aliado (da sellos)</label>`+inp('stamp_points','Tokens por sello',o.stamp_points,'type=number min=0 max=100')+
+  `<label class="chk"><input type="checkbox" name="active" checked> Visible en la app</label>`,
+  async fd=>{if(!fd.img&&!confirm('La empresa no tiene foto. ¿Publicar igual?'))throw new Error('Agrega una foto');
+   const {data:oid,error}=await SB.rpc('admin_save_operator',{p:{...fd,id:null}});if(error)throw error;
+   const {data:fu,error:e2}=await SB.rpc('admin_ally_publish',{aid:a.id,oid});if(e2)throw e2;
+   await loadAli();setTimeout(()=>alert(`✓ "${fd.name}" ya está visible en la app.${fu?`\nGratis hasta: ${new Date(fu+'T12:00:00').toLocaleDateString('es-HN',{day:'numeric',month:'long',year:'numeric'})}`:''}`),50)});
+ $('dOk').textContent='Publicar';$('dlg').addEventListener('close',()=>{$('dOk').textContent='Guardar'},{once:true})}
+/* ---------- 📸 Fotos de usuarios y 🎟️ boleto dorado (23_fotos_boletos_dorados.sql) ---------- */
+const FOT_DEF={fotos:{on:true,per:5,max:4,day:3,cacao:20},gold:{on:true,game_n:25,box_n:30,day:1,max:5}};
+const GKIND={vuelo:'Vuelo',atrapa:'Atrapa',memoria:'Memoria',trivia:'Trivia',cruza:'¡Cruzá!',caja:'Caja misteriosa',ruta:'Ruta Catracha'};
+function fotFill(c){const a=$('fotF').elements,b=$('golF').elements;['per','max','day','cacao'].forEach(k=>a[k].value=c.fotos[k]);a.on.checked=c.fotos.on!==false;
+ ['game_n','box_n','day','max'].forEach(k=>b[k].value=c.gold[k]);b.on.checked=c.gold.on!==false}
+async function loadFot(){const {data:A,error}=await SB.rpc('bol_admin');if(error){$('fotK').innerHTML=`<p class="note">${esc(error.message)}</p>`;return}
+ const P=A.photos||{},K=A.tickets||{};$('fotBadge').hidden=!P.pending;$('fotBadge').textContent=P.pending||'';
+ $('fotK').innerHTML=[['Fotos por revisar',P.pending,'#ec7a0e'],['Aprobadas',P.approved,'#41924a'],['Rechazadas (sin borrar)',P.rejected,'#cb194e'],['Personas que subieron',P.people,'#2a9fd8'],['Boletos por fotos',K.fotos,'#8a3fa8'],['Boletos dorados',K.dorado,'#f4b10e'],['Dorados hoy',A.gold_today,'#1e589d']]
+  .map(([l,v,c])=>`<div class="kpi" style="--k:${c}"><div class="l">${l}</div><div class="v">${fmt(v||0)}</div></div>`).join('');
+ fotFill({fotos:A.fotos,gold:A.gold});const gb=A.gold_by||{};$('golSt').innerHTML=Object.keys(gb).length?`<p class="note">Entregados: ${Object.entries(gb).map(([k,v])=>`${GKIND[k]||k} ${v}`).join(' · ')}</p>`:'<p class="note">Todavía no sale ningún boleto dorado.</p>';
+ loadFotList()}
+async function loadFotList(){const el=$('fotList');el.innerHTML='<p class="note">Cargando…</p>';const {data,error}=await SB.rpc('admin_photos',{st:$('fotSt').value});
+ if(error){el.innerHTML=`<p class="note">${esc(error.message)}</p>`;return}const L=data||[];if(!L.length){el.innerHTML='<p class="empty">No hay fotos aquí. 🎉</p>';return}
+ const paths=L.filter(x=>!x.deleted).map(x=>x.path);let urls={};if(paths.length){const {data:sg}=await SB.storage.from('fotos').createSignedUrls(paths,3600);(sg||[]).forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
+ el.innerHTML=L.map(x=>{const u=urls[x.path];return `<div class="fot"><div class="im" data-z="${esc(u||'')}" style="${u?`background-image:url('${esc(u)}')`:''}">${u?'':'Foto borrada'}</div>
+  <div class="tx"><b>${x.cat==='comida'?'🍽️ Comida':'🏞️ Lugar'}${x.title?' · '+esc(x.title):''}${x.city?' · '+esc(x.city):''}</b>${x.idea?`<span>🎯 Reto: ${esc(x.idea)}</span>`:''}
+   <span>👤 ${esc(x.nick||'—')} · ${esc(x.name||'Sin nombre')} · ${esc(x.email||'')}</span><span>Nivel ${x.lvl} · 📸 ${x.sellos} sellos · ❌ ${x.rech} rechazadas · 🎟️ ${x.tk} boletos por fotos</span><span>${dt(x.at)}</span>
+   <label class="perm"><input type="checkbox" disabled ${x.share_ok?'checked':''}> Permiso para mostrar (lo aceptó la persona; no hay galería todavía)</label>
+   ${x.status!=='pending'?`<span>${x.status==='approved'?`<span class="pill g">Aprobada · +${x.cacao} cacao</span>`:'<span class="pill r">Rechazada</span>'} ${esc(x.note||'')}</span>`:''}</div>
+  <div class="ac">${x.status==='pending'?`<button class="btn ok" data-fok="${x.id}">✓ Aprobar</button><button class="btn no" data-fno="${x.id}">✕ Rechazar</button>`:''}${x.status==='rejected'&&!x.deleted?`<button class="btn" data-fdel="${x.id}">🗑 Borrar foto</button>`:''}</div></div>`}).join('');
+ el.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{if(!d.dataset.z)return;$('phZoom').querySelector('img').src=d.dataset.z;$('phZoom').showModal()});
+ el.querySelectorAll('[data-fok],[data-fno]').forEach(b=>b.onclick=async()=>{const ok=!!b.dataset.fok,id=+(b.dataset.fok||b.dataset.fno);let why=null;
+  if(!ok){why=prompt('Motivo del rechazo (lo verá la persona):','La foto debe mostrar solo comida o un lugar de Honduras, sin personas ni datos personales.');if(why===null||!why.trim())return}
+  b.disabled=true;const {data:r,error}=await SB.rpc('admin_photo_decide',{pid:id,ok,why});if(error){alert(error.message);b.disabled=false;return}
+  if(ok&&r&&r.tickets&&r.tickets.length)alert(`🎟️ Con esta foto la persona juntó ${r.info.per*r.info.n} sellos y ganó el boleto ${r.tickets.join(', ')}.`);loadFot()});
+ el.querySelectorAll('[data-fdel]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Borrar esta foto rechazada para siempre?'))return;b.disabled=true;
+  const {data:r,error}=await SB.rpc('admin_photo_delete',{pid:+b.dataset.fdel});if(error){alert(error.message);b.disabled=false;return}
+  const {error:e2}=await SB.storage.from('fotos').remove([r.path]);if(e2)alert(e2.message);loadFot()})}
+$('fotSt').onchange=loadFotList;
+async function fotSave(c){$('fotMsg').textContent='Guardando…';const {error}=await SB.rpc('bol_admin_save',{fotos:c.fotos,gold:c.gold});$('fotMsg').textContent=error?error.message:'✓ Guardado. La app ya lo usa.';if(!error)loadFot()}
+$('fotSave').onclick=()=>{const a=$('fotF').elements,b=$('golF').elements;fotSave({fotos:{on:a.on.checked,per:+a.per.value,max:+a.max.value,day:+a.day.value,cacao:+a.cacao.value},gold:{on:b.on.checked,game_n:+b.game_n.value,box_n:+b.box_n.value,day:+b.day.value,max:+b.max.value}})};
+$('fotDef').onclick=()=>{if(confirm('¿Volver a los valores por defecto de fotos y boletos dorados?'))fotSave(FOT_DEF)};
+document.querySelector('nav.tabs').addEventListener('click',e=>{if(e.target.closest('[data-t="fot"]'))loadFot()});
+SB.rpc('bol_admin').then(({data})=>{if(data&&data.photos){$('fotBadge').hidden=!data.photos.pending;$('fotBadge').textContent=data.photos.pending||''}}).catch(()=>{});
+new MutationObserver(()=>labelTables()).observe(document.getElementById('app'),{childList:true,subtree:true});
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})});
+}
+</script>
+
+</body>
+</html>

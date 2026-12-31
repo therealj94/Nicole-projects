@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prueba V2</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17302c">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<style>
+html,body{margin:0;height:100%;background:#17302c;overflow:hidden;overscroll-behavior:none;font:600 14px system-ui,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+#v{position:fixed;inset:0;background:#0d1b19;opacity:0;pointer-events:none;transition:opacity .22s}
+#v.s{opacity:1}
+#c0{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#17302c;text-align:center;padding:24px}
+#c0 i{display:block;width:200px;height:8px;border-radius:8px;background:#ffffff2e;overflow:hidden}
+#c0 b{display:block;height:100%;width:4%;background:#f3b63c;border-radius:8px;transition:width .3s}
+#m{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 8px);pointer-events:none;display:none}
+#m div{display:inline-block;max-width:100%;box-sizing:border-box;background:#0b1715c9;border-radius:10px;padding:7px 10px;font:11px/1.45 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#m p{margin:6px 0 0;display:flex;gap:6px}
+#m button{pointer-events:auto;min-height:44px;padding:0 16px;border:0;border-radius:10px;font:600 14px system-ui,sans-serif;background:#f3d9a4;color:#20302c}
+#m button+button{background:#0b1715c9;color:#fff}
+#m textarea{pointer-events:auto;width:100%;box-sizing:border-box;height:150px;margin-top:6px;border-radius:10px;border:0;padding:8px;font:12px monospace}
+</style>
+</head>
+<body>
+<!-- Prueba oculta del aspecto V2: 150 m en vivo con medidor. Sin enlace desde la app -->
+<canvas id="c"></canvas><div id="v"></div>
+<div id="m"><div></div><p><button type="button">Copiar</button><button type="button">Ver todo</button></p></div>
+<div id="c0"><span>Cargando la pista</span><i><b></b></i></div>
+<script type="module">
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),V='v2-2',ERR=[],T0=performance.now();let per=0;
+addEventListener('error',e=>ERR.push(String(e.message||'archivo que no cargó').slice(0,140)));addEventListener('unhandledrejection',e=>ERR.push(String(e.reason?.message||e.reason).slice(0,140)));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+// escalones de calidad: [nivel, puntos por pixel de pantalla]. Baja solo si no llega a unos 50 cuadros por segundo
+const ESC=[[2,1.6],[2,1.25],[1,1.25],[1,1],[0,1],[0,.8]],NO=['bajo','medio','alto'],fijo=Q.get('q');let e=fijo!=null?+fijo:+(ls.get('hs_pv2_esc')??((navigator.deviceMemory||8)<=3?2:0));e=Math.min(ESC.length-1,Math.max(0,e|0));const e0=e;
+const talla=()=>{const d=Math.min(devicePixelRatio||1,ESC[e][1]);return{W:Math.max(2,Math.round(innerWidth*d/2)*2),H:Math.max(2,Math.round(innerHeight*d/2)*2)}};
+const TOT=48;let car=0;new PerformanceObserver(l=>{car+=l.getEntries().length;$('#c0 b').style.width=Math.min(96,4+car/TOT*92)+'%'}).observe({type:'resource',buffered:true});
+const cv=$('#c');cv.addEventListener('webglcontextlost',x=>{x.preventDefault();per++;ERR.push('se perdió el contexto gráfico')});
+let t,m;try{const{tramo}=await import('./pruebav2/tramo.js');const z=talla();t=await tramo(cv,z.W,z.H,{tex:'pruebav2/tex/',pista:'pruebav2/pista.json',basis:'pruebav2/basis/',nivel:ESC[e][0]});m=t.m;t.cuadro(0,0)}catch(x){ERR.push(String(x.message||x));$('#c0').innerHTML='<span>No se pudo abrir la prueba en este teléfono.<br>'+String(x.message||x).replace(/[<&]/g,'').slice(0,160)+'</span>';throw x}
+const carga=(performance.now()-T0)/1000;$('#c0').remove();$('#m').style.display='block';
+let kb=0;for(const x of performance.getEntriesByType('resource'))kb+=x.encodedBodySize||x.transferSize||0;
+const ajusta=()=>m.ajusta({nivel:ESC[e][0],...talla()});addEventListener('resize',()=>{clearTimeout(ajusta.t);ajusta.t=setTimeout(()=>m.ajusta(talla()),150)});
+// medidor
+const med=(L,u=.5)=>{if(!L.length)return 0;const s=[...L].sort((a,b)=>a-b);return s[Math.floor((s.length-1)*u)]},f1=x=>x?(1000/x).toFixed(0):'-';
+const M={lag:0,seg:0,todo:[],ini:[],fin:[],js:[],v:[],vs:0,mal:0,baj:0,f:0,inf:{},tapa:0,espera:2},DUR=60;
+function mide(d,js){if(d>400&&++M.lag<4){M.espera=1;return}if(d<=400)M.lag=0;if(M.espera>0){M.espera-=d/1000;return}M.f+=(d-M.f)*(M.f?.05:1);
+ if(M.seg<DUR){M.seg+=d/1000;M.todo.push(d);M.js.push(js);if(M.seg<10)M.ini.push(d);else if(M.seg>DUR-10)M.fin.push(d);}
+ if(fijo!=null||M.tapa)return;M.v.push(d);M.vs+=d/1000;if(M.vs>2){const a=med(M.v),s=med(M.v,.8)-med(M.v,.2);M.v=[];M.vs=0;if(a<20.6){M.mal=0;ls.set('hs_pv2_esc',e)}else if(++M.mal>1){M.mal=0;M.a0??=a;
+  if(e<ESC.length-1){e++;M.baj++;ajusta();M.espera=.6}else{M.tapa=1;if(Math.abs(a-33.3)<2.6&&Math.abs(M.a0-33.3)<2.6&&s<5){M.ahorro=1;e=e0;ajusta()}else ls.set('hs_pv2_esc',e)}}}}
+function informe(){const n=navigator,g=m.r.getContext(),x=g.getExtension('WEBGL_debug_renderer_info'),b=m.memoria(),z=m.r.domElement;return[
+ `Prueba ${V} · ${M.seg<DUR?'va por '+M.seg.toFixed(0)+' de '+DUR+' s':'prueba completa de '+DUR+' s'}`,
+ `equipo ${(n.userAgent.match(/\(([^)]+)\)/)||[])[1]||'?'} · ${(n.userAgent.match(/(CriOS|Chrome|Version|Firefox|FxiOS|SamsungBrowser)\/[\d.]+/g)||[]).join(' ')}`,
+ `gráficos ${x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'?'} · núcleos ${n.hardwareConcurrency||'?'} · RAM ${n.deviceMemory||'?'} GB`,
+ `pantalla ${innerWidth}x${innerHeight} @${(devicePixelRatio||1).toFixed(2)} · dibujo ${z.width}x${z.height}`,
+ `cuadros por segundo: ahora ${f1(M.f)} · mediana ${f1(med(M.todo))} · 5 % peor ${f1(med(M.todo,.95))}`,
+ `inicio ${f1(med(M.ini))} · final ${M.fin.length?f1(med(M.fin)):'falta'} (si baja, es calor)`,
+ `proceso ${med(M.js).toFixed(1)} ms por cuadro · 5 % peor ${med(M.js,.95).toFixed(1)}`,
+ `${M.inf.dib||0} llamadas · ${((M.inf.tri||0)/1000).toFixed(0)} mil triángulos`,
+ `texturas ${b.lista.length} · ${b.texturas.toFixed(0)} MB (más ${b.extra.toFixed(0)} MB de trabajo)`,
+ `descarga ${(kb/1048576).toFixed(1)} MB · abrió en ${carga.toFixed(1)} s`,
+ `calidad ${NO[ESC[e][0]]} (escalón ${e+1} de ${ESC.length}, bajó ${M.baj}${M.ahorro?', 30 fijos por ahorro de batería':''}${fijo!=null?', fija':''})`,
+ `errores ${ERR.length?ERR.slice(0,4).join(' | '):'ninguno'} · contexto perdido ${per}`].join('\n')}
+let abierto=false;const [bc,bv]=document.querySelectorAll('#m button'),ta=$('#m div');
+const pinta=()=>{ta.textContent=abierto?informe():`${f1(M.f)} cps · calidad ${NO[ESC[e][0]]} · ${M.seg<DUR?`midiendo ${M.seg.toFixed(0)}/${DUR} s`:'medición lista: tocá Copiar'}${ERR.length?' · '+ERR.length+' errores':''}`};
+bv.onclick=()=>{abierto=!abierto;bv.textContent=abierto?'Achicar':'Ver todo';pinta()};
+bc.onclick=async()=>{const s=informe();let ok=true;try{await navigator.clipboard.writeText(s)}catch(x){ok=false;let a=$('#m textarea');if(!a){a=document.createElement('textarea');a.readOnly=true;$('#m').append(a)}a.value=s;a.focus();a.select();try{ok=document.execCommand('copy')}catch(y){}}bc.textContent=ok?'Copiado':'Copialo de abajo';setTimeout(()=>bc.textContent='Copiar',1800)};
+// bucle: los 150 m se repiten con un fundido corto
+let re=0,ul=performance.now(),n=0,ot=false;const gira=()=>{requestAnimationFrame(gira);const a=performance.now(),d=a-ul;ul=a;if(document.hidden||per){M.espera=1;return}re+=Math.min(.05,d/1000);if(re>t.dura-.25&&!ot){ot=true;$('#v').classList.add('s')}if(re>t.dura){re=0;ot=false;$('#v').classList.remove('s')}
+ M.inf=t.cuadro(re,Math.min(.05,d/1000));mide(d,performance.now()-a);if(n++%20===0)pinta()};gira();window.pv2={t,M,informe,escalon:k=>{e=k;ajusta()}};
+</script>
+</body>
+</html>
