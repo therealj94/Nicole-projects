@@ -1,8 +1,8 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · las reglas, sin dibujo y con semilla. Física, derrape, rebufo y choques: los mismos de carrera-logica.js.
    8 corredores, 3 vueltas, nadie sale a media carrera. Los rivales usan la misma física, los mismos topes y los mismos objetos que la persona: sin ventaja escondida. */
-import {Juego,CORR,RIV,DT,VU,G,GIRO,AYUDA} from './carrera-logica.js?v=12';
-import {azar} from './carrera-pistas.js?v=12';
-import {Circuito,LARGO} from './carrera-gp-pista.js?v=12';
+import {Juego,CORR,RIV,DT,VU,G,GIRO,AYUDA} from './carrera-logica.js?v=13';
+import {azar} from './carrera-pistas.js?v=13';
+import {Circuito,LARGO} from './carrera-gp-pista.js?v=13';
 export {DT,CORR,LARGO,VU};
 /* medida real de cada vehículo 3D: medio ancho y medio largo, en metros */const OR=[0,0],ALTO=1.95;export const MEDIDA={colmillin:[.75,1.2],kevin:[.48,1.1],lucia:[.74,1.24],camila:[.75,1.26],beto:[.64,1.19],apawsa:[.77,1.39],dulce:[.79,1.33],guazalo:[.72,1.24]};
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sg=v=>v<0?-1:1;
@@ -36,13 +36,17 @@ export class GP{
   if(this.fase==='cuenta'){const a=this.cu;this.cu-=dt;for(const[n,q]of[[1,MARCAS],[2,LISTOS]])if(a>q&&this.cu<=q)this.ev.push(['luz',n]);/* arranque turbo: tocar justo cuando se prenden todos los faroles; muy antes, patina */const to=(en&&(en.tap||en.usa));if(to&&!y.ia&&this.cu<1&&!y.sal_)y.sal_=Math.abs(this.cu)<=.32?1:-1;if(this.cu<=0){this.fase='corre';this.ev.push(['ya']);for(const c of this.C){if(c.ia)c.sal_=c.ia.sal<.12+c.ia.ma*.55?1:c.ia.sal>.93?-1:0;c.v=2}}return this.C.forEach(c=>c.y=P.suelo(c.s,c.x))}
   this.t+=dt;P.mueve(this.t);/* medio segundo de gracia después del ¡YA! para tocar */if(!y.ia&&!y.sal_&&this.t<.34&&en&&(en.tap||en.usa))y.sal_=1;
   for(const c of this.C)if(c.sal_&&!c.salio){c.salio=1;if(c.sal_>0){this.impulso(c,1.15,.3,'salida');c.v=Math.max(c.v,9);if(c===y)this.ev.push(['turbo',1])}else{c.pat=.75;if(c===y)this.ev.push(['turbo',0])}}
-  for(const c of this.C){let u;if(c===y&&!c.ia)u=en||{x:0};else u=this.piloto(c,dt);{/* botón de saltar: apretarlo en el aire, o justo antes del borde de una rampa, da la voltereta */const pr=!!u.sal&&!c.sl;c.sl=!!u.sal;c.bt=pr?.3:Math.max(0,(c.bt||0)-dt);c.pr=pr;if(pr&&c.air)u.tap=true}if(c.usT>0)c.usT-=dt;if(u.usa&&c.it&&c.gi<=0&&!c.fin)this.usa(c);const s0=c.s;if(c.pat>0){c.pat-=dt;c.v=Math.min(c.v,3.2)}c.cie=Math.max(0,c.cie-dt);this.mueve(c,{x:u.x||0,tap:!!u.tap&&!!c.air},dt);const ag=c.y-P.suelo(c.s,c.x)<.3&&P.agua(c.s,c.x);if(ag){if(!c.agua&&c.v>12)this.ev.push(['agua',c]);c.v-=c.v*.09*dt}c.agua=ag;if(c.fin){c.it=null;c.ru=0;c.v=Math.min(c.v,20)}
-   /* vueltas y meta */const v0=Math.floor(s0/LARGO),v1=Math.floor(c.s/LARGO);if(v1>v0&&v1>c.vta){if(v1>0){const tv=this.t-c.tv;c.prv.push(tv);if(!c.mej||tv<c.mej)c.mej=tv}c.tv=this.t;c.vta=v1;if(c.s>=this.meta&&!c.fin){/* al centésimo: se descuenta lo que se pasó */c.fin=this.t-(c.s-this.meta)/Math.max(1,c.v);this.pos();this.ev.push(['meta',c,c.puesto]);if(c===y)this.termina()}else this.ev.push(['vuelta_n',c,v1+1])}
+  for(const c of this.C){let u;if(c===y&&!c.ia)u=en||{x:0};else u=this.piloto(c,dt);{/* botón de saltar: apretarlo en el aire, o justo antes del borde de una rampa, da la voltereta */const pr=!!u.sal&&!c.sl;c.sl=!!u.sal;c.bt=pr?.3:Math.max(0,(c.bt||0)-dt);c.pr=pr;if(pr&&c.air)u.tap=true}if(c.usT>0)c.usT-=dt;if(u.usa&&c.it&&c.gi<=0&&!c.fin)this.usa(c);if(c.pat>0){c.pat-=dt;c.v=Math.min(c.v,3.2)}c.cie=Math.max(0,c.cie-dt);if(c===y&&!c.fin)this.suelto(c,u.x||0,dt);this.mueve(c,{x:u.x||0,tap:!!u.tap&&!!c.air},dt);const ag=c.y-P.suelo(c.s,c.x)<.3&&P.agua(c.s,c.x);if(ag){if(!c.agua&&c.v>12)this.ev.push(['agua',c]);c.v-=c.v*.09*dt}c.agua=ag;if(c.fin){c.it=null;c.ru=0;c.v=Math.min(c.v,20)}
    /* trabado: si en tres segundos no avanza, se endereza solo hacia el centro */if(!c.fin){if(c.s-(c.us||-99)>5){c.us=c.s;c.ut=this.t}else if(this.t-c.ut>3){c.ut=this.t;const O=P.orillas(c.s);c.x=clamp(c.x,O[0]+3,O[1]-3);c.vd=0;c.vx=0;c.v=8;this.trab=(this.trab||0)+1}}}
-  this.choques(dt);this.vuelan(dt);this.roza();const p0=y.puesto;this.pos();if(y.puesto<p0)this.St.reb++;
+  this.choques(dt);/* la vuelta se cuenta después de los empujones, y contra las ya contadas: ni se pierde una ni se cuenta dos veces */this.cruza();this.vuelan(dt);this.roza();const p0=y.puesto;this.pos();if(y.puesto<p0)this.St.reb++;
   const T=P.tramo(y.s);if(T!==this.T){this.T=T;this.ev.push(['zona',T])}
   {const m=((y.s%LARGO)+LARGO)%LARGO;for(const q of P.atajos)if(m>q.s0&&m<q.s0+12&&(y.x-q.x)*q.l>0){const v=q.id+Math.floor(y.s/LARGO);if(this.atV!==v){this.atV=v;this.ev.push(['atajo',y])}}}
   if(this.fin&&(this.finT-=dt)<=0)this.fase='listo'}
+ /* nadie maneja: si en cinco segundos no se mueve el volante, el vehículo afloja; en cuanto se mueve, vuelve la fuerza. La carrera no se pasa sola */
+ suelto(c,x,dt){if(Math.abs(x-(c.qx||0))>.06){c.qx=x;c.qt=0}else c.qt=(c.qt||0)+dt;const q=c.qt>5?1:0;if(q&&!c.qd)this.ev.push(['suelto']);c.qd=q;c.gas=clamp((c.gas??1)+(q?-.12:.8)*dt,this.sg_??.8,1)}
+ /* vueltas y meta. Primero se anotan todos los que cruzaron en este cuadro, al centésimo; después se dan los puestos */
+ cruza(){let fi=null;for(const c of this.C){const v=Math.floor(c.s/LARGO);if(v<=c.vta)continue;const tv=this.t-c.tv;c.prv.push(tv);if(!c.mej||tv<c.mej)c.mej=tv;c.tv=this.t;c.vta=v;if(c.s>=this.meta&&!c.fin){c.fin=this.t-(c.s-this.meta)/Math.max(1,c.v);(fi=fi||[]).push(c)}else this.ev.push(['vuelta_n',c,v+1])}
+  if(fi){this.pos();for(const c of fi)this.ev.push(['meta',c,c.puesto]);if(fi.includes(this.yo))this.termina()}}
  /* choques con la medida real de cada vehículo y girados como van: nadie se mete dentro de otro. Empuje según el peso */
  cabe(c){const P=this.P,w=c.k.an+.02,O=P.orillas(c.s,OR);let x=clamp(c.x,O[0]+w,O[1]-w);for(const q of P.islas){const u=((c.s%LARGO)+LARGO)%LARGO,h=q.an/2+w;if(u>q.s0&&u<q.s1&&Math.abs(x-q.x)<h)x=q.x+sg(x-q.x)*h}const f=x-c.x;c.x=x;return f}
  choques(dt){const C=this.C,T=this.tocan||(this.tocan=new Map());for(let v=0;v<5;v++){let hay=0;for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const a=C[i],b=C[j],ds=b.s-a.s;if(ds>3.2||ds<-3.2||Math.abs(a.y-b.y)>ALTO)continue;const dx=b.x-a.x,[wa,la]=MEDIDA[a.id],[wb,lb]=MEDIDA[b.id];const ca=Math.cos(a.vd),na=Math.sin(a.vd),cb=Math.cos(b.vd),nb=Math.sin(b.vd);

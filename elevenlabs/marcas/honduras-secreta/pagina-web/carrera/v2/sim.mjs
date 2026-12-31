@@ -1,6 +1,6 @@
 /* Simulador sin pantalla del Gran Premio. Jugadores automáticos de distinto nivel: son SIMULACIONES, no datos de gente.
    node carrera/v2/sim.mjs [copas por nivel] [niveles] */
-import {GP,LARGO,OBJ} from '../../borrador/js/carrera-gp-logica.js?v=12';
+import {GP,LARGO,OBJ} from '../../borrador/js/carrera-gp-logica.js?v=13';
 const N=+process.argv[2]||20,Q=(process.argv[3]||'primera,normal,bueno,muybueno').split(',');
 /* de reacción · ma manejo · er errores por segundo · lat retraso del dedo · te temblor · atajo · sal acierto en la salida */
 /* um cuánto hay que girar para que decida derrapar (menos = lo busca) · esq qué tanto esquiva lo que el juego le avisa · pre qué tan seguido suelta justo al cambiar de color */

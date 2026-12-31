@@ -1,6 +1,6 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto) · dibujar solo lo que se ve.
    Las mallas fijas se parten en cuadros del mapa (comparten vértices: no gastan más memoria) y cada cuadro se salta si no entra en la cámara o en la sombra. */
-import {T3 as T} from './carrera-kit.js?v=12';
+import {T3 as T} from './carrera-kit.js?v=13';
 const LADO=150;
 export function trocea(E){for(const o of E.children.slice()){const g=o.geometry;if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||!g||g.isInstancedBufferGeometry||!g.index||g.index.count<900||!o.matrix.equals(ID))continue;
   const P=g.attributes.position,I=g.index.array,C=new Map();for(let i=0;i<I.length;i+=3){const x=(P.getX(I[i])+P.getX(I[i+1])+P.getX(I[i+2]))/3,z=(P.getZ(I[i])+P.getZ(I[i+1])+P.getZ(I[i+2]))/3,k=Math.floor(x/LADO)*1000+Math.floor(z/LADO);let L=C.get(k);L||C.set(k,L=[]);L.push(I[i],I[i+1],I[i+2])}

@@ -1,10 +1,10 @@
 /* Honduras Secreta · carrera (oculta, solo ?foto=1) · fondo hecho de fotos tomadas a lo largo del camino.
    Cada foto trae la distancia de lo que se ve (profundidad); con eso se dobla en una malla y la cámara se puede correr de lado, girar e inclinar sin que se note.
    Siempre se ven dos: la de atrás (completa) y la que viene, que entra de a poco. Van por posición, no por tiempo: frenar o acelerar no cambia nada. */
-import {Mundo,Rep,Cinta} from './carrera-mundo.js?v=12';
-import {T3,V} from './carrera-kit.js?v=12';
-import {Bodega} from './carrera-bodega.js?v=12';
-import {RUTA} from './carrera-pistas.js?v=12';
+import {Mundo,Rep,Cinta} from './carrera-mundo.js?v=13';
+import {T3,V} from './carrera-kit.js?v=13';
+import {Bodega} from './carrera-bodega.js?v=13';
+import {RUTA} from './carrera-pistas.js?v=13';
 const B='img/carrera/foto/',Q=new URLSearchParams(location.search),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(b,a,Math.exp(-k*dt)),C=c=>new T3.Color(c),G=Math.PI/180;
 const EJ=new T3.Vector3(0,1,0),v0=new T3.Vector3(),q0=new T3.Quaternion(),q1=new T3.Quaternion(),e0=new T3.Euler(0,0,0,'YXZ'),O=new T3.Object3D();O.rotation.order='YXZ';
 const mat=(x,y,z,ry,sx=1,sz=sx,rx=0,rz=0)=>{O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.set(sx,1,sz);O.updateMatrix();return O.matrix};

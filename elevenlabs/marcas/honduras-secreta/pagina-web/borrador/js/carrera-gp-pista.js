@@ -1,7 +1,7 @@
 /* Honduras Secreta · Gran Premio Catracho (oculto, ?carrera=1&v2=1) · el circuito: solo datos y geometría, sin dibujo.
    Anillo cerrado de 1200 m. s = metros desde la meta (sigue creciendo vuelta tras vuelta); x = metros a la derecha del centro.
    Los atajos van por dentro de las curvas: la pista se abre hacia ese lado y una isla los separa. Ahí se recorre menos de verdad, sin trucos. */
-import {FIRMES,azar} from './carrera-pistas.js?v=12';
+import {FIRMES,azar} from './carrera-pistas.js?v=13';
 export const PASO=2,LARGO=1300;
 Object.assign(FIRMES,{raiz:{r:1.1,f:.4},cangrejo:{r:1,f:.32},gallina:{r:.75,f:.18},maceta:{r:1,f:.3}});
 /* por dónde pasa: [x, z, alto, ancho], calcado de muestras/7_circuito. Curva suave cerrada que pasa cerca de estos puntos; la meta queda en (0,0) */

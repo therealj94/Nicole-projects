@@ -1,6 +1,6 @@
 /* Honduras Secreta · carrera (oculta) · el dibujo: pista en trozos, piezas repetidas, vehículos, clima, cámara. No decide nada del juego. */
-import {T3,Kit,par} from './carrera-kit.js?v=12';
-import {Pista,PASO,azar} from './carrera-pistas.js?v=12';
+import {T3,Kit,par} from './carrera-kit.js?v=13';
+import {Pista,PASO,azar} from './carrera-pistas.js?v=13';
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(b,a,Math.exp(-k*dt)),C=c=>new T3.Color(c);
 const TR=40,VE=6,ATR=1;/* metros por trozo, trozos a la vista adelante y atrás */
 /* luz de cada momento */

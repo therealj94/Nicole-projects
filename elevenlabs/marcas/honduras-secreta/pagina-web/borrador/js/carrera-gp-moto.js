@@ -1,10 +1,10 @@
-import {bin} from './carrera-gp-bin.js?v=12';
+import {bin} from './carrera-gp-bin.js?v=13';
 // Mototaxi 3D con Colmillín: una sola malla con huesos, una llamada de dibujo. Origen en el suelo bajo el centro, frente hacia -Z, metros.
 //   const m=await carga(T,{malla:'…/mototaxi',color,orm,bruma});  // color y orm: texturas ya cargadas (color en sRGB, orm lineal); bruma(material) opcional
 //   m.mueve(e,dt); m.grupo; m.suelta()
 // e = {x,y,z,alt,giro,sube,lado,vel,vx,dir,ac,der,golpe,golpeLado,gesto,volt,trompo,turbo}. La suspensión, las llantas, el techo, la bandera y la mirada se calculan aquí
 const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),mz=(a,b,k)=>a+(b-a)*k,suav=x=>x*x*(3-2*x);
-export async function carga(T,op){const[J,B]=await Promise.all([fetch(op.malla+'.json?v=12').then(r=>r.json()),bin(op.malla+'.bin')]);const n=J.v;let o=0;const g=new T.BufferGeometry(),mete=(k,A,c,nor,L=n)=>{const a=new A(B,o,L*c);o+=a.byteLength;if(k)g.setAttribute(k,new T.BufferAttribute(a,c,nor));return a};
+export async function carga(T,op){const[J,B]=await Promise.all([fetch(op.malla+'.json?v=13').then(r=>r.json()),bin(op.malla+'.bin')]);const n=J.v;let o=0;const g=new T.BufferGeometry(),mete=(k,A,c,nor,L=n)=>{const a=new A(B,o,L*c);o+=a.byteLength;if(k)g.setAttribute(k,new T.BufferAttribute(a,c,nor));return a};
  mete('position',Int16Array,4,true);mete('normal',Int8Array,4,true);mete('uv',Uint16Array,2,true);mete('skinIndex',Uint8Array,4,false);mete('skinWeight',Uint8Array,4,true);const I=mete('',Uint16Array,3,false,J.ti||J.t);g.userData.l=J.l;g.setIndex(new T.BufferAttribute(I,1));return crea(T,g,J,op)}
 export function crea(T,g,J,op){const E=4,hu=J.huesos.map(([n])=>{const b=new T.Bone();b.name=n;return b}),h={};J.huesos.forEach(([n,p,v],i)=>{const q=p==null?[0,0,0]:J.huesos[p][2];hu[i].position.set(v[0]-q[0],v[1]-q[1],v[2]-q[2]);hu[i].base=hu[i].position.clone();if(p!=null)hu[p].add(hu[i]);h[n]=hu[i]});
  // ojos pintados en el sombreador: iris ámbar que gira hacia donde mira y párpados que bajan y suben (uOj: giro, alto; uPa: arriba, abajo, 0 abierto y 1 cerrado)
