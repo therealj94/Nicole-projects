@@ -39,6 +39,10 @@ def fondo(i):
     B = cv2.remap(cv2.imread(PR+'/%04d.jpg' % i).astype(np.float32), px, py, cv2.INTER_CUBIC); c_ = np.clip(S/.15, 0, 1); hueco = S < 1e-3; A /= np.maximum(S, 1e-4)[..., None]; A = np.clip(A, 0, 255)
     m = (c_ > .9) & (z < 30) & (v > H*.45); 
     if m.sum() > 999: B = np.clip((B-B[m].mean(0))*np.clip(A[m].std(0)/B[m].std(0), .7, 1.5)+A[m].mean(0), 0, 255)
+    if hueco.any():                                                       # hueco: se extiende la foto vecina y se desenfoca; el modelo 3D nunca se ve
+        lle = A.astype(np.float32)*(c_ > .5)[..., None]; pe_ = (c_ > .5).astype(np.float32); E = np.zeros_like(lle); fal = np.ones((H, W), np.float32)
+        for sg in (3, 8, 20, 50): kk = cv2.GaussianBlur(pe_, (0, 0), sg); nn = cv2.GaussianBlur(lle, (0, 0), sg)/np.maximum(kk, 1e-4)[..., None]; w_ = fal*np.clip(kk*6, 0, 1); E += nn*w_[..., None]; fal -= w_
+        g_ = cv2.GaussianBlur(B.astype(np.float32), (0, 0), 9); B = E+B*fal[..., None]+(B-g_)*.35*(1-fal)[..., None]                       # solo el grano fino del modelo
     c_ = cv2.GaussianBlur(cv2.erode(c_.astype(np.float32), np.ones((3, 3))), (0, 0), 1.5)[..., None]; A = A*c_+B*(1-c_)
     return A, z, P, R, o, hueco.mean()
 _z = {}; MZ = cv2.imread(FO+'/../prof.png')
@@ -118,18 +122,23 @@ def agua(A, R, o, s0, X, tro, sem):                                       # salp
     C = np.zeros((H, W, 3), np.float32); al = np.zeros((H, W), np.float32)
     for e in range(9):                                                   # emitidas en los últimos 9 cuadros
         s = s0-e*.5; r = np.random.default_rng(int(round(s*2))*7+sem); 
-        if alto(s) > .05: continue
-        for _ in range(85):
+        if alto(s) > .05 or 118 < s0 < SAL_S+VUE: continue
+        for _ in range(130):
             t = tro[r.integers(len(tro))]; vs, vx, vy = r.uniform(.15, .75), r.normal(0, .35)+np.sign(t)*r.uniform(.1, 1.3), r.uniform(.5, 2.4); ed = e/24+r.uniform(0, .04)
-            p = [(s-.3+vs*12*q*.35, X(s)+t+vx*q+np.sign(t)*.1, .03+vy*q-4.9*q*q) for q in (ed, max(ed-.03, 0))]
+            js = r.uniform(0, .5); p = [(s-.3-js+vs*12*q*.35, X(s)+t+vx*q+np.sign(t)*.1, .03+vy*q-4.9*q*q) for q in (ed, max(ed-.03, 0))]
             if p[0][2] < 0: continue
             a, b = (proy(pista(*k)[0], R, o) for k in p)
             if a[2] < .8: continue
-            cv2.line(al, tuple(int(k*8) for k in a[:2]), tuple(int(k*8) for k in b[:2]), float(r.uniform(.12, .5)*(1-e/10)), max(1, int(r.uniform(.003, .012)*F/a[2])), cv2.LINE_AA, 3)
+            cv2.line(al, tuple(int(k*8) for k in a[:2]), tuple(int(k*8) for k in b[:2]), float(r.uniform(.12, .5)*(1-e/10)), max(1, int(r.uniform(.004, .017)*F/a[2])), cv2.LINE_AA, 3)
         for t in tro:
             x, y, zz = proy(pista(s-.5-e*.18, X(s)+t*1.12, .10+.05*e)[0], R, o)
-            if zz > 1: rr = (.10+.045*e)*F/zz; al = np.maximum(al, .42*(1-e/9)*np.exp(-(((u-x)/rr)**2+((v-y)/(rr*.8))**2)).astype(np.float32)*(.75+.25*r.uniform()))
+            if zz > 1: rr = (.13+.05*e)*F/zz; al = np.maximum(al, .34*(1-e/9)*np.exp(-(((u-x)/rr)**2+((v-y)/(rr*.8))**2)).astype(np.float32)*(.75+.25*r.uniform()))
     al = cv2.GaussianBlur(al, (0, 0), .8)[..., None]; return A*(1-al)+np.array([205, 226, 244], np.float32)*al
+AZ, EL = np.radians(30.), np.radians(13.); SOL = np.array([np.sin(AZ)*np.cos(EL), np.sin(EL), -np.cos(AZ)*np.cos(EL)])   # sol bajo, siempre en el mismo lugar del mundo
+_rn = np.random.default_rng(5); FA = [(k, _rn.uniform(0, 6.28), _rn.uniform(.5, 1)) for k in (7, 11, 17, 23, 31)]
+def soles(R):
+    d = SOL@R; zc = max(-d[2], .12); x, y = d[0]/zc*F+W/2, -d[1]/zc*F+H/2; a = np.arctan2(v-y, u-x); r_ = np.hypot(u-x, v-y)/H; ra = sum(w*np.sin(a*k+f) for k, f, w in FA)/sum(w for *_, w in FA)
+    return np.exp(-(r_/.20)**2), np.clip(.45+1.1*ra, 0, 1)**1.5*np.exp(-r_/.55)*np.clip(r_/.12, 0, 1)
 def corre(i):
     c = CAM[i]; sc = c['s']; sp = sc+6.2; A, z, P, R, o, hu = fondo(i); A = moja(A, z, P, o, R, sc); A, z, P = pon_rampa(A, z, P, R, o); V = []
     for id_, s, X, dim, tro, ru in [('col', sp, XC, (.58, 1.0), (-.55, .55), COL)]+[(k, r[0](sp), *r[1:]) for k, r in RIV.items() if k in LAM]:
@@ -146,21 +155,24 @@ def corre(i):
     # desenfoque por velocidad (obturador de medio cuadro) y por distancia, solo al fondo
     _, Rn, on = mira(min(i+1, len(CAM)-1)); q = (P-on)@Rn; zz = np.maximum(-q[..., 2], .3); fx = np.clip(q[..., 0]/zz*F+W/2-u, -200, 200)*.5; fy = np.clip(-q[..., 1]/zz*F+H/2-v, -200, 200)*.5; fx[z > 5e3] = 0; fy[z > 5e3] = 0; fx = cv2.GaussianBlur(fx.astype(np.float32), (0, 0), 4); fy = cv2.GaussianBlur(fy.astype(np.float32), (0, 0), 4)
     A = A.astype(np.float32); B = sum(cv2.remap(A, (u-.5+fx*t).astype(np.float32), (v-.5+fy*t).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for t in np.linspace(-.5, .5, 31))/31
-    ce_ = (np.clip((7.8-z)/3.2, 0, 1)*(v > H*.5)*.8).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; BL = sum(cv2.remap(B, (u-.5+np.clip(fx*t, -150, 150)).astype(np.float32), (v-.5+np.clip(fy*t, -150, 150)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101) for t in np.linspace(-3.2, 3.2, 41))/41; B = B*(1-ce_)+cv2.GaussianBlur(BL, (0, 0), 4)*ce_
+    ce_ = (np.clip((7.8-z)/3.2, 0, 1)*(v > H*.5)*.8).astype(np.float32); ce_ = cv2.GaussianBlur(ce_, (0, 0), 6)[..., None]; BL = sum(cv2.remap(B, (u-.5+np.clip(fx*t, -150, 150)).astype(np.float32), (v-.5+np.clip(fy*t, -150, 150)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101) for t in np.linspace(-3.2, 3.2, 41))/41; BL = cv2.GaussianBlur(BL, (0, 0), 4); cp = ((P-pista(sp, 0)[0])@pista(sp, 0)[3]); pq = np.exp(-(cp/.12)**2)*(z < 45); K_ = np.array([.114, .587, .299], np.float32); mt = (pq > .5) & (z > 6.5) & (z < 11)
+    if mt.sum() > 500: lo = cv2.GaussianBlur((BL@K_).astype(np.float32), (0, 0), 28); tono = np.median((B@K_)[mt])*.86; BL = BL*(1+(np.clip(tono/np.maximum(lo, 8), .55, 1.7)-1)*cv2.GaussianBlur(pq.astype(np.float32), (0, 0), 5))[..., None]
+    B = B*(1-ce_)+BL*ce_
     n_ = ((P-pista(sp, 0)[0])@pista(sp, 0)[3]); pm = np.exp(-(n_/.12)**2)*(z < 45)*(1-(ce_[..., 0] > 2)); lx = np.exp(-(((u-W*.55)/(W*.30))**2)); br2 = lx*np.clip((z-4)/6, 0, 1)*np.exp(-np.maximum(z-16, 0)/14); g_ = B@np.array([.114, .587, .299], np.float32)
-    br2 = cv2.GaussianBlur((br2*pm).astype(np.float32), (0, 0), 2)*np.clip((g_-35)/60, .25, 1.3); B = B+br2[..., None]*np.array([44, 52, 58], np.float32)                                                       # brillo del cielo en el agua, por encima del barrido                   # las juntas de cerca no dejan rayas
+    br2 = cv2.GaussianBlur((br2*pm).astype(np.float32), (0, 0), 2)*np.clip((g_-35)/60, .25, 1.3); B = B+br2[..., None]*np.array([54, 68, 80], np.float32)                                                       # brillo del cielo en el agua, por encima del barrido                   # las juntas de cerca no dejan rayas
     A = B                                                                  # sombra y reflejo van con el vehículo: no se barren
     for q in V:
         hr = rampa(q['s']); pe = np.arctan((rampa(q['s']+.3)-rampa(q['s']-.3))/.6) if 118.3 < q['s'] < 125.7 else 0; adr = q['ad']*np.cos(pe)+q['up']*np.sin(pe); upr = q['up']*np.cos(pe)-q['ad']*np.sin(pe); so = sombra(P, q['G']+q['up']*hr, q['lat'], adr, upr, *q['dim'], q['h']-hr, q['ruedas']); so = cv2.GaussianBlur(so.astype(np.float32), (0, 0), 1.5); A = A*(1-so[..., None]*np.array([.975, .975, .955], np.float32))
         if q['h'] < .02:                                                 # reflejo en la piedra mojada
-            pi = proy(q['G'], R, o); c = q['l'].c; M = np.array([[q['esc'], 0, pi[0]-c/2*q['esc']], [0, -q['esc']*.8, pi[1]+(q['l'].j['pie'][1]+c*.02)*q['esc']*.8]]); s = cv2.GaussianBlur(cv2.warpAffine(q['cel'], M, (W, H)), (0, 0), 9); k = .10*(z > q['zv']-3)[..., None]; A = A*(1-s[..., 3:]/255*k)+s[..., :3]*k
+            pi = proy(q['G'], R, o); c = q['l'].c; M = np.array([[q['esc'], 0, pi[0]-c/2*q['esc']], [0, -q['esc']*.8, pi[1]+(q['l'].j['pie'][1]+c*.02)*q['esc']*.8]]); s = cv2.GaussianBlur(cv2.warpAffine(q['cel'], M, (W, H)), (0, 0), 9); k = .10*(z > q['zv']-.2)[..., None]; A = A*(1-s[..., 3:]/255*k)+s[..., :3]*k
     B = A.astype(np.float32)
     le = np.clip((z-16)/60, 0, 1)**.7*.9; ce = np.clip((4.3-z)/1.5, 0, 1); k = cv2.GaussianBlur(np.maximum(le, ce).astype(np.float32), (0, 0), 3)[..., None]; B = B*(1-k)+cv2.GaussianBlur(B, (0, 0), 3.2)*k
-    br_ = lambda zz: (1-np.exp(-np.maximum(zz-9, 0)/125))[..., None]*.9; BR = np.array([213, 222, 230], np.float32); s_ = np.exp(-(((u-W*.60)/(W*.42))**2+((v-H*.16)/(H*.26))**2))[..., None]; k = np.clip(br_(np.minimum(z, 260))*(.62+.38*s_), 0, .75); k[z > 9e3] = .12+.30*s_[z > 9e3]; g = B@np.array([.114, .587, .299], np.float32); B = (B*.86+g[..., None]*.14)*np.where((z > 60)[..., None], np.array([.99, .99, 1.0], np.float32), np.array([.975, 1.01, 1.085], np.float32)); B = B*(1-k)+(BR+s_*np.array([4, 9, 12], np.float32))*k
+    br_ = lambda zz: (1-np.exp(-np.maximum(zz-9, 0)/125))[..., None]*.9; BR = np.array([206, 218, 229], np.float32); s0_, ray = soles(R); s_ = np.exp(-(((u-W*.60)/(W*.42))**2+((v-H*.16)/(H*.26))**2))[..., None]*.45+s0_[..., None]*.55; k = np.clip(br_(np.minimum(z, 260))*(.62+.38*s_), 0, .75); k[z > 9e3] = .12+.30*s_[z > 9e3]; g = B@np.array([.114, .587, .299], np.float32); B = np.clip(g[..., None]+(B-g[..., None])*1.08, 0, 255); B = B*np.where((z > 60)[..., None], np.array([1.0, .99, .985], np.float32), np.array([.985, 1.0, 1.065], np.float32)); B = B+(B-118)*.10*np.clip(B/60, 0, 1); B = B*(1-k)+(BR+s_*np.array([4, 9, 12], np.float32))*k
+    B = B+(ray*np.clip((z-5)/14, .10, 1)*np.clip((H*.80-v)/(H*.3), 0, 1))[..., None]*np.array([34, 58, 78], np.float32)+(s0_*(z > 25))[..., None]*np.array([16, 26, 34], np.float32)                                # rayos de sol en la bruma
     for q in sorted(V, key=lambda q: -q['zv']):
         bq = float(br_(np.array(q['zv'])).ravel()[0])*.7; q['cel'] = q['cel'].copy(); q['cel'][..., :3] = q['cel'][..., :3]*(1-bq)+BR*(q['cel'][..., 3:]/255)*bq
         if q['zv'] > 9: q['cel'] = cv2.GaussianBlur(q['cel'], (0, 0), max(.3, (q['zv']-9)*.11/q['esc']))
-        B = pinta(B, z, q['l'], q['cel'], q['esc'], q['giro'], q['x'], q['y'], q['zv'], np.array([.92, .97, 1.10], np.float32)); B = agua(B, R, o, q['s'], q['X'], q['tro'], 3 if q['id'] == 'col' else 11)
+        B = pinta(B, z, q['l'], q['cel'], q['esc'], q['giro'], q['x'], q['y'], q['zv'], np.array([.88, .98, 1.13], np.float32)); B = agua(B, R, o, q['s'], q['X'], q['tro'], 3 if q['id'] == 'col' else 11)
     br = cv2.GaussianBlur(np.clip(B-205, 0, 50), (0, 0), 22); B = B+br*.8; r = np.hypot((u/W-.5)*1.0, (v/H-.5)*.9); B *= (1-.32*np.clip(r-.25, 0, 1))[..., None]; return np.clip(B, 0, 255).astype(np.uint8), hu, V
 if __name__ == '__main__':
     for i in range(I0, I1, PASO):
