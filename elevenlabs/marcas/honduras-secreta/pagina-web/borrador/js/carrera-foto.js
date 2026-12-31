@@ -1,10 +1,10 @@
 /* Honduras Secreta · carrera (oculta, solo ?foto=1) · fondo hecho de fotos tomadas a lo largo del camino.
    Cada foto trae la distancia de lo que se ve (profundidad); con eso se dobla en una malla y la cámara se puede correr de lado, girar e inclinar sin que se note.
    Siempre se ven dos: la de atrás (completa) y la que viene, que entra de a poco. Van por posición, no por tiempo: frenar o acelerar no cambia nada. */
-import {Mundo,Rep,Cinta} from './carrera-mundo.js?v=8';
-import {T3,V} from './carrera-kit.js?v=8';
-import {Bodega} from './carrera-bodega.js?v=8';
-import {RUTA} from './carrera-pistas.js?v=8';
+import {Mundo,Rep,Cinta} from './carrera-mundo.js?v=9';
+import {T3,V} from './carrera-kit.js?v=9';
+import {Bodega} from './carrera-bodega.js?v=9';
+import {RUTA} from './carrera-pistas.js?v=9';
 const B='img/carrera/foto/',Q=new URLSearchParams(location.search),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,damp=(a,b,k,dt)=>lerp(b,a,Math.exp(-k*dt)),C=c=>new T3.Color(c),G=Math.PI/180;
 const EJ=new T3.Vector3(0,1,0),v0=new T3.Vector3(),q0=new T3.Quaternion(),q1=new T3.Quaternion(),e0=new T3.Euler(0,0,0,'YXZ'),O=new T3.Object3D();O.rotation.order='YXZ';
 const mat=(x,y,z,ry,sx=1,sz=sx,rx=0,rz=0)=>{O.position.set(x,y,z);O.rotation.set(rx,ry,rz);O.scale.set(sx,1,sz);O.updateMatrix();return O.matrix};
@@ -63,7 +63,7 @@ export class MundoFoto extends Mundo{
   if(this.F.size>10)for(const [k,f] of this.F)if(!vis.has(k)){f.m.dispose();f.z.dispose();this.F.delete(k)}
   if((this.su=(this.su||0)-1)<0){this.su=6;const T=P.tramo(s),g_=P.lugar==='gira',sg=g_?P.ord[(P.iv+1)%P.ord.length]:null;this.bo.surte(ce,T.lugar,Math.max(0,Math.floor((s-T.s0)/c)),sg);if(g_&&T.lugar!==this.lu){this.lu=T.lugar;this.bo.suelta([T.lugar,sg,P.tramos.at(-1).lugar],this.uno)}}
   let a=g,b=g+j,A,Bb;while(a>=0&&a>g-8*j&&!(A=has(a)))a-=j;while(b<=g+7*j&&!(Bb=has(b)))b+=j;const [ma,mb]=this.L2;this.tarde=A&&a!==g?1:0;const pn=(m,F)=>{const u=m.material.uniforms;u.m.value=F[0].m;u.z.value=F[0].z;this.pose(F[1],u);return u};
-  if(A)pn(ma,A);else if(Bb)pn(ma,Bb);ma.visible=!!ma.material.uniforms.m.value;mb.visible=!!Bb&&!!A;/* una foto atrasada nunca se estira a la vista: se cierra con bruma hasta que llegue la que toca */if(!A||g-a>j)this.U.nb.value=Math.max(this.U.nb.value,.16);if(mb.visible)pn(mb,Bb).f.value=clamp((s-a*c)/((b-a)*c),0,1)}
+  if(A)pn(ma,A);else if(Bb)pn(ma,Bb);ma.visible=!!ma.material.uniforms.m.value;mb.visible=!!Bb&&!!A;/* una foto atrasada nunca se estira a la vista: se cierra con bruma hasta que llegue la que toca */if(!A||g-a>j){this.U.nb.value=Math.max(this.U.nb.value,.16);if(!A||g-a>3*j){this.U.nb.value=.6;ma.visible=mb.visible=false}}/* y detrás de todo, bruma: nunca se ve negro */{const h=this.U.br.value,t=this.U.ti.value;this.R.setClearColor((this.cBru||(this.cBru=C('#fff'))).setRGB(Math.min(1,h.r*Math.sqrt(t.r)),Math.min(1,h.g*Math.sqrt(t.g)),Math.min(1,h.b*Math.sqrt(t.b)),T3.SRGBColorSpace),1)}if(mb.visible)pn(mb,Bb).f.value=clamp((s-a*c)/((b-a)*c),0,1)}
  /* ---- lo que la pista de siempre hace y aquí no hace falta ---- */
  nivel(q){this.q=clamp(q,-1,3);const d=devicePixelRatio||1;this.pr=Math.min(d,[.8,1,1.25,1.6,2][this.q+1]);if(this.U)this.U.nt.value=[3,4,5,7,9][this.q+1];this.mide()}
  viste(){}env(){}trozos(){}
