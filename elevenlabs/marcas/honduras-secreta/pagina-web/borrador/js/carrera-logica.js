@@ -1,7 +1,7 @@
 /* Honduras Secreta · carrera (oculta) · las reglas, sin dibujo y con semilla: el mismo código corre en el teléfono y en el simulador (carrera/sim.mjs).
    Reto «El último queda fuera»: 8 corredores; cada tantos segundos sale el último. Los rivales usan la misma física, los mismos topes y los mismos objetos que la persona. */
-import {Pista,FIRMES,azar} from './carrera-pistas.js?v=10';
-/* valores que se calibran con carrera/sim.mjs */export const VU={cae:.45,abre:.42,c1:.36,c2:1,c3:2.5,i1:1,i2:2,p1:.26,p2:.31,jv:.3,jt:1.8,jp:.06,cad:.021,roz:.35,prot:2,b0:.026,br:-.012,g0:.021,gr:-.009};
+import {Pista,FIRMES,azar} from './carrera-pistas.js?v=11';
+/* valores que se calibran con carrera/sim.mjs */export const VU={cae:.45,abre:.42,c1:.36,c2:1,c3:2.5,i1:1,i2:2,i3:2.5,p1:.26,p2:.31,p3:.335,jv:.3,jt:1.8,jp:.06,cad:.021,roz:.35,prot:2,b0:.026,br:-.012,g0:.021,gr:-.009};
 export const DT=1/60,G=21,GIRO=27,AYUDA=.3;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,sg=v=>v<0?-1:1;
 /* corredores: diferencias chicas y a la vista. vm tope · ac arranque · ag agarre · ma peso */
@@ -65,10 +65,10 @@ export class Juego{
   if(c.air){c.ta+=dt;c.r+=(c.st*Y*.35-c.r)*Math.min(1,dt*5);if(u.tap&&c.fl<0){c.fl=0;this.ev.push(['voltea',c])}if(c.fl>=0){c.fl+=dt/.6;if(c.fl>=1){c.fl=-1;c.nf++;this.ev.push(['vuelta',c,c.nf])}}}
   else{
    if(u.tap&&c.it&&c.gi<=0)this.usa(c);
-   const a=Math.abs(c.st);
-   if(!c.dr){c.dq=a>.74&&c.v>13&&c.gi<=0?c.dq+dt:0;if(c.dq>.1){c.dr=sg(c.st);c.dc=0;c.dn=0;if(yo)this.ev.push(['derrapa'])}}
-   else{const q=c.st*c.dr;/* carga: más rápido si el derrape va con la curva */c.dc+=dt*(.5+.35*Math.max(0,q)+.45*clamp(K*c.dr*38,0,1));const n=c.dc>VU.c3?3:c.dc>VU.c2?2:c.dc>VU.c1?1:0;if(n>(c.dn||0))c.djt=this.t;if(n!==c.dn){c.dn=n;if(yo)this.ev.push(['carga',n])}
-    if(q<.22||c.v<9||c.gi>0){if(c.gi<=0&&c.v>=9&&(n===1||n===2)){if(yo)this.St.derr++;c.gv=0;/* soltar justo cuando cambia el color rinde más: premia la precisión, para la persona y para los rivales */const j=this.t-(c.djt||-9)<VU.jv;this.impulso(c,(n===2?VU.i2:VU.i1)*(j?VU.jt:1),(n===2?VU.p2:VU.p1)+(j?VU.jp:0),'derrape'+n+(j?'j':''));this.suma(c,n)}else if(n===3&&yo)this.ev.push(['quemado']);c.dr=0;c.dc=0;c.dq=0;c.dn=0}}
+   const a=Math.abs(c.st),dr0=c.dr;
+   if(this.salt)this.saltito(c,u,a,dt);else if(!c.dr){c.dq=a>.74&&c.v>13&&c.gi<=0?c.dq+dt:0;if(c.dq>.1){c.dr=sg(c.st);c.dc=0;c.dn=0;if(yo)this.ev.push(['derrapa'])}}
+   if(dr0){const q=c.st*c.dr;/* carga: más rápido si el derrape va con la curva */c.dc+=dt*(.5+.35*Math.max(0,q)+.45*clamp(K*c.dr*38,0,1));const n=c.dc>VU.c3?3:c.dc>VU.c2?2:c.dc>VU.c1?1:0;if(n>(c.dn||0))c.djt=this.t;if(n!==c.dn){c.dn=n;if(yo)this.ev.push(['carga',n])}
+    if((c.db?!c.sl:q<.22)||c.v<9||c.gi>0){if(c.gi<=0&&c.v>=9&&(n===1||n===2||n===3&&this.salt)){if(yo)this.St.derr++;c.gv=0;/* soltar justo cuando cambia el color rinde más: premia la precisión, para la persona y para los rivales */const j=this.t-(c.djt||-9)<VU.jv;this.impulso(c,(n===3?VU.i3:n===2?VU.i2:VU.i1)*(j?VU.jt:1),(n===3?VU.p3:n===2?VU.p2:VU.p1)+(j?VU.jp:0),'derrape'+n+(j?'j':''));this.suma(c,n)}else if(n===3&&yo)this.ev.push(['quemado']);c.dr=0;c.dc=0;c.dq=0;c.dn=0}}
    const yw=c.dr?c.dr*lerp(VU.abre,1.55,clamp((c.st*c.dr+1)/2,0,1))*Y:c.st*Y;c.r+=(yw-c.r)*Math.min(1,dt*13)}
   /* rebufo: ir pegado detrás de alguien */let reb=0;if(!c.air)for(const o of this.C){if(o===c||o.out||o.esp)continue;const d=o.s-c.s;if(d>2.4&&d<15&&Math.abs(o.x-c.x)<1.7&&o.v>12){reb=1;break}}const d0=c.df;c.df=clamp(c.df+(reb?dt/1.0:-dt/.9),0,1);if(d0<1&&c.df>=1){if(yo)this.ev.push(['rebufo']);this.suma(c)}
   /* velocidad */const top=L.v*k.vm*Math.min(1,c.gas)*(1+c.bp)*(1+.075*c.df)*(1+VU.cad*(c.cad||0))*(c.lo>0&&c.bo<=0?.62:1),pe=(P.alto(c.s+3)-P.alto(c.s-1))/4;
@@ -79,10 +79,10 @@ export class Juego{
   const s0=c.s,x0=c.x;c.s+=ds;c.x+=c.vx*dt;
   /* rampas: de costado son pared */const ra=P.rampaEn(c.s,c.x);if(ra&&!P.rampaEn(s0,x0)&&c.y<P.suelo(c.s,c.x)-.55){c.x=ra.x+sg(c.x-ra.x)*(ra.an/2+.25);c.vx*=-.2;c.vd*=.3;c.v*=.985}
   /* quien toma la rampa se acomoda para que las dos llantas vayan sobre la madera */if(!c.air){const r=P.rampaEn(c.s,c.x)||P.rampaEn(c.s+6,c.x);if(r){const m=Math.max(.2,r.an/2-k.an-.15),q=r.x+clamp(c.x-r.x,-m,m);c.x+=clamp(q-c.x,-3.6*dt,3.6*dt)}}
-  /* suelo y aire */const gy=P.suelo(c.s,c.x);if(c.air){c.vy-=G*dt;c.y+=c.vy*dt;if(c.y<=gy){this.cae(c,gy)}}else{const vg=(gy-c.y)/dt,ny=c.y+(c.vy-G*dt)*dt;if(ny>gy+.035&&c.v>9){c.air=1;c.ta=0;c.fl=-1;c.nf=0;c.y=ny;c.vy-=G*dt;c.dr=0;c.dc=0;if(yo&&c.vy>4)this.ev.push(['salta'])}else{c.vy=clamp(vg,-14,14);c.y=gy}}
+  /* suelo y aire */const gy=P.suelo(c.s,c.x);if(c.air){c.vy-=G*dt;c.y+=c.vy*dt;if(c.y<=gy){this.cae(c,gy)}}else{const vg=(gy-c.y)/dt,ny=c.y+(c.vy-G*dt)*dt;if(ny>gy+.035&&c.v>9){c.air=1;c.ta=0;c.fl=-1;c.nf=0;c.y=ny;c.vy-=G*dt;c.dr=0;c.dc=0;if(yo&&c.vy>4)this.ev.push(['salta']);if(this.salt){c.ho=c.hy=0;if(c.bt>0&&c.vy>4){c.fl=0;this.ev.push(['voltea',c])}}}else{c.vy=clamp(vg,-14,14);c.y=gy}}
   /* bordes *//* con fotos, el borde se siente antes: pegado a una olla la imagen se deforma */this.borde(c,dt);
   /* cosas del piso */const alto=c.y-gy;P.cerca(c.s-9,c.s+3,o=>{const d=o.s-c.s;if(o.k==='charco'){if(alto<.3&&Math.abs(d)<o.L&&Math.abs(o.x-c.x)<o.an)c.lo=Math.max(c.lo,.12);return}if(o.k==='pad'){if(alto<.4&&Math.abs(d)<o.L&&Math.abs(o.x-c.x)<o.r+.3&&!(c.pa===o.n)){c.pa=o.n;this.impulso(c,.85,.26,'pad')}return}
-   if(Math.abs(d)>3||alto>1.9)return;if(o.t!=null&&this.t-o.t<(o.k==='caja'?1.6:1e9))return;const rr=o.r+k.an;if(d*d+(o.x-c.x)*(o.x-c.x)>rr*rr)return;
+   if(Math.abs(d)>3||alto>1.9||c.hy>.14&&o.k==='raiz')return;if(o.t!=null&&this.t-o.t<(o.k==='caja'?1.6:1e9))return;const rr=o.r+k.an;if(d*d+(o.x-c.x)*(o.x-c.x)>rr*rr)return;
    if(o.k==='caja'){o.t=this.t;if(!c.it&&c.ru<=0)c.ru=this.ruT||.7;this.ev.push(['caja',c,o]);return}
    const F=FIRMES[o.k];if(F.rompe){o.t=this.t;this.ev.push(['rompe',c,o]);this.golpe(c,F.f,0,o.k);c.re=.15}else{if(this.golpe(c,F.f,.4,o.k)){}/* se resbala por el lado */const e=sg((c.x-o.x)||.1);c.x=o.x+e*Math.sqrt(Math.max(0,rr*rr-d*d));c.vx=e*4;c.vd=e*.12}});
   }

@@ -10,12 +10,14 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="preload" href="fonts/baloo2-latin-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/carrera/v2/espera.webp" as="image" media="(orientation:portrait)">
+<link rel="preload" href="img/carrera/v2/espera_h.webp" as="image" media="(orientation:landscape)">
 <link rel="stylesheet" href="fonts/fonts.css">
-<style>html,body{margin:0;height:100%;background:#17302c;overflow:hidden;overscroll-behavior:none}</style>
+<style>html,body{margin:0;height:100%;background:#17302c url(img/carrera/v2/espera.webp) center/cover;overflow:hidden;overscroll-behavior:none}@media (orientation:landscape){html,body{background-image:url(img/carrera/v2/espera_h.webp)}}</style>
 </head>
 <body>
 <!-- Prueba de manejo (oculta): nadie llega aquí desde la app -->
 <script>(function(){var q=new URLSearchParams(location.search);q.set('carrera','1');q.set('manejo','1');q.set('diag','1');if(!q.get('n'))q.set('n','1');history.replaceState(null,'','manejo.html?'+q)})()</script>
-<script type="module">import('./js/carrera.js?v=10').catch(e=>console.error(e))</script>
+<script type="module">import('./js/carrera.js?v=11').catch(e=>console.error(e))</script>
 </body>
 </html>

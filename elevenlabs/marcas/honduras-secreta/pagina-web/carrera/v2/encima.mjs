@@ -1,0 +1,8 @@
+/* ¿Cuánto se enciman los vehículos 3D? Simulación sin pantalla con la medida real de cada uno. node carrera/v2/encima.mjs [carreras] */
+import {GP,MEDIDA} from '../../borrador/js/carrera-gp-logica.js?v=11';
+const M=MEDIDA||{colmillin:[.75,1.2],kevin:[.48,1.1],lucia:[.74,1.24],camila:[.75,1.26],beto:[.64,1.19],apawsa:[.77,1.39],dulce:[.79,1.33],guazalo:[.72,1.24]};
+const N=+process.argv[2]||12,H=[0,0,0,0],B=[.05,.15,.3,9];let cu=0,max=0,mm='',pares=0,yo=0;
+/* profundidad con cajas giradas (ejes separadores) */
+function prof(a,b){const [wa,la]=M[a.id],[wb,lb]=M[b.id],dx=b.x-a.x,ds=b.s-a.s;let m=9;for(const t of[a.vd,a.vd+Math.PI/2,b.vd,b.vd+Math.PI/2]){const ux=Math.sin(t),us=Math.cos(t),r=(c,w,l)=>l*Math.abs(Math.sin(c.vd)*ux+Math.cos(c.vd)*us)+w*Math.abs(Math.cos(c.vd)*ux-Math.sin(c.vd)*us);const p=r(a,wa,la)+r(b,wb,lb)-Math.abs(dx*ux+ds*us);if(p<=0)return 0;m=Math.min(m,p)}return m}
+for(let i=0;i<N;i++){const J=new GP(9000+i*131,{n:1+i%5,piloto:{p:'limpio',bl:0,rx:0,ob:1,e:0,usa:1,ma:.5,er:.15}});let k=0;while(J.fase!=='listo'&&k++<60*300){J.paso();J.ev.length=0;if(J.fase==='cuenta')continue;cu++;for(let a=0;a<8;a++)for(let b=a+1;b<8;b++){const p=J.C[a],q=J.C[b];if(p.fin&&q.fin||Math.abs(p.s-q.s)>4||Math.abs(p.y-q.y)>1.5)continue;pares++;const d=prof(p,q);if(d>0){H[B.findIndex(z=>d<=z)]++;if((p===J.yo||q===J.yo)&&d>.15)yo++;if(d>max){max=d;mm=[p.id,q.id,'s',p.s.toFixed(0),'t',J.t.toFixed(1),'dx',(q.x-p.x).toFixed(2),'ds',(q.s-p.s).toFixed(2),'vd',p.vd.toFixed(2),q.vd.toFixed(2),'y',(q.y-p.y).toFixed(2)].join(' ')}}}}}
+console.log(`${N} carreras, ${cu} cuadros. Cuadros-par encimados: hasta 5 cm ${H[0]}, 5-15 cm ${H[1]}, 15-30 cm ${H[2]}, más de 30 cm ${H[3]} (con quien juega, más de 15 cm: ${yo}) · peor ${max.toFixed(2)} m: ${mm}`);

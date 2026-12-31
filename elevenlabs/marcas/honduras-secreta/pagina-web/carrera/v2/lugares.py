@@ -11,10 +11,17 @@ def orla(A,C,k): # orilla de hojas dispareja para que el muro de monte no termin
     r,q=divmod(k,4);z=A[r*C:(r+1)*C,q*C:(q+1)*C];R=np.random.RandomState(3);m=np.zeros((C,C),np.float32)
     n=sum(cv2.resize(R.rand(g,g).astype(np.float32),(C,C),interpolation=cv2.INTER_CUBIC)*p for g,p in((9,.45),(24,.35),(60,.2)))
     xs=np.where(z[...,3].max(0)>110)[0];x=np.arange(C);d=np.minimum(x-xs.min(),xs.max()-x)/C;z[...,3]*=np.clip((d[None]-(n-.28)*.30)*60,0,1)
+def palma(A,C): # hojas de palma menos secas: el naranja pasa a verde, el tronco no se toca
+    z=A[:int(C*.80),:3*C];B,G,R=z[...,0],z[...,1],z[...,2];p=np.clip((G-1.22*B)/(.10*G+6),0,1)*np.clip((R-.86*G)/(.16*G+4),0,1);l=.3*R+.59*G+.11*B;z[...,2]=R*(1-p)+(G*.80+.04*R)*p;z[...,1]=G*(1-p)+(l*1.02)*p
 def w(n,i,q=82):
     if n=='selva':orla(i,768,6);verde(i,768,range(8));i[...,:3]=255*np.clip(i[...,:3]/255*1.04,0,1)**.92
+    if n=='playa':verde(i,768,(0,1,2,3,10));palma(i,768)
+    if n=='playa':i[...,:3]=255*np.clip(i[...,:3]/255*1.04,0,1)**.90
+    if n=='calle':verde(i,768,(8,))
     w0(n,i,q)
 hoja('selva','selva',False,'arbolon arbolalto helechon rama helecho hojota espesura heliconias estela piedras tronco cascada'.split(),768)
+hoja('playa','playa',False,'cocoladea cocorecto cocotres uvaplaya palafito champa cayuco parasol cangrejo rocas cocos deriva'.split(),768)
+hoja('calle','calle',False,'iglesia farola tapia fuente geranio agave carretilla gallina muralla balcon farolpared barriles'.split(),768)
 json.dump(at,open(S+'recortes.json','w'))
 s=L('suelos2');h=s.shape[0]//2;c=lambda a,b:s[a*h+14:a*h+h-14,b*h+14:b*h+h-14]
 for n,i,f in(('lodo',c(0,0),2.2),('arena',c(0,1),1.7),('roca',c(1,1),2.4)):
