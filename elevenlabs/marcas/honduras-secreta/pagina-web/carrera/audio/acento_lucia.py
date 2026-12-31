@@ -46,7 +46,7 @@ if __name__=="__main__" and sys.argv[1]=="elige":      # solo toca estas 7 frase
 if __name__=="__main__" and sys.argv[1]=="muestra":    # 1 = voz de ahora (Lía), 2 = barbara, 3 = betty
     Q=A.parent/"opc"; AC=json.loads((Q/"ac.json").read_text()); X=[]; t0=0; sil=lambda s:np.zeros(int(s*SR))
     for n,w in enumerate((None,"barbara","betty")):
-        r=A/f"rot{n}.mp3"; r.exists() or tts(r,VZ["col"][0],"v4",("Lucía, opción uno.","Opción dos.","Opción tres.")[n],1,"claro, amable"); print(n+1,w or "lia","empieza en",round(sum(map(len,X))/SR,1)); X+=[nivela(recorta(leer(r)),-18,.82),sil(.35)]
+        r=A/f"rot{n}.mp3"; r.exists() or tts(r,VZ["col"][0],"v4",("Lucía, opción uno.","Opción dos.","Opción tres.")[n],1,"friendly"); print(n+1,w or "lia","empieza en",round(sum(map(len,X))/SR,1)); X+=[nivela(recorta(leer(r)),-18,.82),sil(.35)]
         for i in ("lucia_salida_1","lucia_pasa_1","lucia_tira_1","lucia_rebasado_1","lucia_fuera_1"):
             if w is None: x=leer(SAL/f"{i}_es.mp3")
             else:
