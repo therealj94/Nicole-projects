@@ -1528,5 +1528,35 @@
   "t_en": "Go get 'em, mijo!",
   "dur_en": 1.73,
   "a_veces": 0.35
+ },
+ "derrape_salta": {
+  "q": "colmillin",
+  "uso": "v2",
+  "es": "derrape_salta_es.mp3",
+  "t_es": "¡Saltá!",
+  "dur_es": 0.95,
+  "en": "derrape_salta_en.mp3",
+  "t_en": "Jump!",
+  "dur_en": 0.69
+ },
+ "derrape_gira": {
+  "q": "colmillin",
+  "uso": "v2",
+  "es": "derrape_gira_es.mp3",
+  "t_es": "¡Mantené y girá!",
+  "dur_es": 1.6,
+  "en": "derrape_gira_en.mp3",
+  "t_en": "Hold and turn!",
+  "dur_en": 1.43
+ },
+ "derrape_solta": {
+  "q": "colmillin",
+  "uso": "v2",
+  "es": "derrape_solta_es.mp3",
+  "t_es": "¡Soltá!",
+  "dur_es": 0.95,
+  "en": "derrape_solta_en.mp3",
+  "t_en": "Let go!",
+  "dur_en": 0.95
  }
 }

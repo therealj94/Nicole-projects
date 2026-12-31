@@ -1272,6 +1272,125 @@
   "dur": 3.7,
   "uso": "v2"
  },
+ "desliza_adoquin": {
+  "f": [
+   "desliza_adoquin.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4,
+  "uso": "v2"
+ },
+ "desliza_tierra": {
+  "f": [
+   "desliza_tierra.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4,
+  "uso": "v2"
+ },
+ "desliza_madera": {
+  "f": [
+   "desliza_madera.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4,
+  "uso": "v2"
+ },
+ "desliza_arena": {
+  "f": [
+   "desliza_arena.mp3"
+  ],
+  "vol": 0.5,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.5,
+  "dur": 2.4,
+  "uso": "v2"
+ },
+ "chispas": {
+  "f": [
+   "chispas.mp3"
+  ],
+  "vol": 0.45,
+  "loop": true,
+  "loop_start": 0.1,
+  "loop_end": 2.1,
+  "dur": 2.0,
+  "uso": "v2"
+ },
+ "saltito": {
+  "f": [
+   "saltito.mp3"
+  ],
+  "vol": 0.7,
+  "dur": 0.38,
+  "uso": "v2"
+ },
+ "saltito_cae": {
+  "f": [
+   "saltito_cae.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 0.33,
+  "uso": "v2"
+ },
+ "chispa_1": {
+  "f": [
+   "chispa_1.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 0.6,
+  "uso": "v2"
+ },
+ "chispa_2": {
+  "f": [
+   "chispa_2.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 0.75,
+  "uso": "v2"
+ },
+ "chispa_3": {
+  "f": [
+   "chispa_3.mp3"
+  ],
+  "vol": 0.75,
+  "dur": 0.81,
+  "uso": "v2"
+ },
+ "turbo_1": {
+  "f": [
+   "turbo_1.mp3"
+  ],
+  "vol": 0.8,
+  "dur": 0.65,
+  "uso": "v2"
+ },
+ "turbo_2": {
+  "f": [
+   "turbo_2.mp3"
+  ],
+  "vol": 0.85,
+  "dur": 0.95,
+  "uso": "v2"
+ },
+ "turbo_3": {
+  "f": [
+   "turbo_3.mp3"
+  ],
+  "vol": 0.95,
+  "dur": 1.35,
+  "uso": "v2"
+ },
  "_uso": {
   "musica": "Las 4 capas de un lugar arrancan en el mismo instante y duran lo mismo; solo se les mueve el volumen (fundido de 0.8 s). compas = segundo dentro del bucle donde cae el primer tiempo fuerte.",
   "capas_por_ronda": {
@@ -1318,6 +1437,7 @@
   "reloj": "5 s exactos: el final cae en la eliminación. Lanzarlo cuando falten 5 s.",
   "v2_circuito": "Un solo reloj t0 para toda la carrera. Cada zona: start(ahora, loop_start + ((ahora - t0) % dur)) y cruce de 1.2 s; todas van a 140 en el mismo compás y en tonos vecinos. plaza y calle = circuito_calle; puente y selva = circuito_selva. circuito_tension va encima de cualquiera (último puesto o recta final) con el mismo t0.",
   "v2_ultima_vuelta": "Sonar el efecto ultima_vuelta, bajar la música normal en 0.3 s y arrancar circuito_<zona>_final a los 'entra' segundos con t0 nuevo. Misma altura, 12.5 % más rápida: no tocar playbackRate.",
-  "uso": "v1 = solo el modo viejo (se guardan); v2 = Gran Premio; sin marca = los dos."
+  "uso": "v1 = solo el modo viejo (se guardan); v2 = Gran Premio; sin marca = los dos.",
+  "v2_derrape": "desliza_<adoquin|tierra|madera|arena> (bucle) según el piso, con playbackRate 0.9 a 1.15 según lo cerrado de la curva. chispas (bucle) encima desde el nivel 1, con playbackRate 1 / 1.15 / 1.3 por nivel. chispa_1.._3 una vez al llegar a cada nivel. turbo_1.._3 al soltar."
  }
 }
