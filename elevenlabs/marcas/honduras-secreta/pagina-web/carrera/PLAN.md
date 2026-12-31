@@ -127,3 +127,16 @@ Medidas en metros, `y` hacia arriba, la salida avanza hacia -z. `s` = metros des
 
 ## Salida: "En sus marcas… listos… ¡FUERA!" (pedido de la usuaria)
 Reemplaza al 3-2-1-¡YA!. Lo dice Doña Mina, la abuela de Beto (que corre), parada al lado del arco con una bandera a cuadros que baja en "¡FUERA!". Luces: ámbar, ámbar, verde. Letrero grande con cada frase, sin tapar el logo ni las caras. El arranque turbo se toca en "¡FUERA!". Inglés: "On your marks… get set… GO!".
+
+## Nivel visual final (pedido de la usuaria)
+"Si, sigue con la playa y los personajes y terminar todo, ve más allá en lo visual, cómo se ve, necesito realismo tipo Mario Kart". Voz de Doña Mina: aprobada.
+Meta: acabado de juego de consola, con diseño propio (nada de nombres, formas, objetos ni sonidos de otros juegos).
+1. **Luz con dirección:** sol claro, sombras de color, rebote cálido, brillo en pintura y agua; cada lugar con su paleta y cambio suave entre uno y otro.
+2. **Todo vivo:** palmeras y banderas con viento, olas que rompen, público que salta cuando pasás, aves que salen volando, frutas que ruedan, hojas y polvo.
+3. **Vehículos expresivos:** se aplastan y estiran un poco al caer y al turbo, chispas de derrape que cambian de color por nivel, humo de llanta, barro que se pega y se lava en el agua, marcas en el suelo.
+4. **Personajes que actúan:** miran al que rebasan, celebran, se enojan; gesto propio al ganar y al perder; podio en 3D con los tres primeros.
+5. **Objetos con peso:** caja que se rompe en pedazos, mango que revienta en pulpa, llanta que rebota, café con vapor y estela, abejas en enjambre, lodo que escurre en pantalla. Sin tapar la pista más de 1 s.
+6. **Cámara:** se abre con la velocidad, tiembla poco en golpes, baja en los saltos, cámara lenta corta en la meta.
+7. **Un momento grande por lugar:** plaza (cohetes y público), mercado (puesto que se derrumba), cafetal (salto sobre los patios), puente (cascada), selva (guacamayas), playa (ola que moja la pista), túnel (luces y eco), calle (papel picado y recta final).
+8. **Limpio:** nada flota, nada atraviesa, orillas y siguiente curva siempre claras, letras legibles.
+Se prueba en niveles: alto, medio y bajo; la meta en teléfono mediano es 30 cuadros estables como mínimo. Si algo no cabe, se quita primero lo que menos se nota.
